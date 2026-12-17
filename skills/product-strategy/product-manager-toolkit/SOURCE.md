@@ -4,10 +4,10 @@ Vendored by skillworld from **[davila7/claude-code-templates](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **82.6** | 7.6/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
+| **84.0** | 9.0/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
 
-Rank 16 in Product & Business. Beat 1 similar skill(s).
+Rank 13 in Product & Business. Beat 1 similar skill(s).
 
 Also considered:
 
-- product-manager-toolkit (alirezarezvani/claude-skills) — 81.4
+- product-manager-toolkit (alirezarezvani/claude-skills) — 82.8

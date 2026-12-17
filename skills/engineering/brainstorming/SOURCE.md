@@ -10,4 +10,4 @@ Rank 3 in Engineering Workflow. Beat 1 similar skill(s).
 
 Also considered:
 
-- brainstorming (davila7/claude-code-templates) — 76.0
+- brainstorming (davila7/claude-code-templates) — 77.4

@@ -6,9 +6,9 @@ Vendored by skillworld from **[mattpocock/skills](https://github.com/mattpocock/
 |---|---|---|---|---|---|---|
 | **75.0** | 25.0/25 | 10.0/10 | 11/15 | 5.0/30 | 15/15 | 5/5 |
 
-Rank 419 in Engineering Workflow. Beat 2 similar skill(s).
+Rank 487 in Engineering Workflow. Beat 2 similar skill(s).
 
 Also considered:
 
 - grilling (mattpocock/skills) — 83.8
-- grill-me (alirezarezvani/claude-skills) — 70.5
+- grill-me (alirezarezvani/claude-skills) — 72.0

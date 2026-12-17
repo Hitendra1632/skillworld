@@ -4,10 +4,11 @@ Vendored by skillworld from **[wshobson/agents](https://github.com/wshobson/agen
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **78.3** | 13.1/25 | 10.0/10 | 15/15 | 20.2/30 | 15/15 | 5/5 |
+| **80.3** | 15.1/25 | 10.0/10 | 15/15 | 20.2/30 | 15/15 | 5/5 |
 
-Rank 6 in Writing & Content. Beat 1 similar skill(s).
+Rank 5 in Writing & Content. Beat 2 similar skill(s).
 
 Also considered:
 
-- avoid-ai-writing (davila7/claude-code-templates) — 70.6
+- avoid-ai-writing (conorbronsdon/avoid-ai-writing) — 77.3
+- avoid-ai-writing (davila7/claude-code-templates) — 72.0

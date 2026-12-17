@@ -4,12 +4,12 @@ Vendored by skillworld from **[coreyhaines31/marketingskills](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **86.8** | 16.8/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 5/5 |
+| **88.7** | 18.7/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 5/5 |
 
-Rank 7 in SEO & AI Search. Beat 3 similar skill(s).
+Rank 12 in SEO & AI Search. Beat 3 similar skill(s).
 
 Also considered:
 
-- seo-audit (AgriciDaniel/claude-seo) — 81.1
-- seo-audit (davila7/claude-code-templates) — 72.6
-- seo-audit (alirezarezvani/claude-skills) — 76.4
+- seo-audit (AgriciDaniel/claude-seo) — 83.9
+- seo-audit (davila7/claude-code-templates) — 74.0
+- seo-audit (alirezarezvani/claude-skills) — 77.8

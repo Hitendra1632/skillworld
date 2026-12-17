@@ -4,6 +4,6 @@ Vendored by skillworld from **[obsidianmd/obsidian-skills](https://github.com/ob
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **89.4** | 17.4/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
+| **91.6** | 19.6/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
-Rank 6 in Productivity & Knowledge. Beat 0 similar skill(s).
+Rank 5 in Productivity & Knowledge. Beat 0 similar skill(s).

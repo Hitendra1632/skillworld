@@ -20,6 +20,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ---------------------------------------------------------------- verticals
 VERTICALS = [  # (slug, title, keywords) - first match wins, order matters
+    ("mobile", "Mobile Development", r"\bios\b|swiftui|\bswift\b|xcode|android|kotlin|jetpack|compose-|\bcompose\b|flutter|dart\b|react-native|react native|expo\b|app-store|testflight|uikit|appkit|watchos|visionos|macos"),
+    ("education", "Education & Teaching", r"teach|lesson|curricul|pedagog|classroom|student|educat|learning-objective|assessment|rubric|tutor|syllabus"),
+    ("finance-legal", "Finance & Legal", r"financ|stock|equity|options-|trading|portfolio|valuation|invest|accounting|tax|invoice|budget|legal|contract|nda\b|clause|compliance-|gdpr|privacy-policy|terms-of"),
+    ("career", "Career & Hiring", r"resume|\bcv\b|cover-letter|job-search|interview-prep|linkedin-profile|career|hiring|recruit"),
     ("security", "Security (defensive)", r"secur|forensic|vulnerab|owasp|threat|pentest|sast|stride|pci|compliance-audit|cve|secret-scan|auth-implementation"),
     ("seo-ai-search", "SEO & AI Search", r"\bseo|geo-|\bgeo\b|schema-markup|\bschema\b|sitemap|hreflang|serp|keyword|backlink|ai-seo|llms\.txt|search-console|rank-track|programmatic-seo"),
     ("marketing-growth", "Marketing & Growth", r"marketing|copywrit|\bcro\b|conversion|landing|launch|pricing|onboard|signup|email|newsletter|\bads?\b|ad-creative|campaign|growth|referral|churn|paywall|lead|social|influencer|brand-voice|outreach|cold-email|prospect|sales|revops|\bpr\b|public-relations|tiktok|instagram|linkedin|twitter|youtube|content-strateg|aso\b|popup"),
@@ -44,18 +48,47 @@ REPO_VERTICAL_HINT = {  # whole repo leans one way; used when keywords are ambig
     "zubair-trabzada/geo-seo-claude": "seo-ai-search", "phuryn/pm-skills": "product-strategy",
     "ScrapeCreators/social-media-research-skills": "marketing-growth", "google-labs-code/stitch-skills": "design-frontend",
     "emilkowalski/skills": "design-frontend", "obsidianmd/obsidian-skills": "productivity",
-    "Vincentwei1021/video-shotcraft": "media", "Trystan-SA/product-engineer-skills": "product-strategy",
+    "Vincentwei1021/video-shotcraft": "media",
+    "evolsb/claude-legal-skill": "finance-legal", "AlphaGBM/skills": "finance-legal",
+    "GarethManning/education-agent-skills": "education", "callstackincubator/agent-skills": "mobile",
+    "rshankras/claude-code-apple-skills": "mobile", "new-silvermoon/awesome-android-agent-skills": "mobile",
+    "evanca/flutter-ai-rules": "mobile", "skydoves/compose-performance-skills": "mobile",
+    "conorbronsdon/avoid-ai-writing": "writing", "Nanako0129/sepia": "writing",
+    "Master-cai/Research-Paper-Writing-Skills": "writing", "iart-ai/motion-skills": "media",
+    "haidrrrry/claude-remotion-skill": "media", "Agents365-ai/video-podcast-maker": "media",
+    "doorlessai/explainer-video": "media", "Melvynx/video-agent-skills": "media", "heygen-com/hyperframes": "media",
+    "LukasNiessen/kubernetes-skill": "devops-cloud", "LukasNiessen/terrashark": "devops-cloud",
+    "akin-ozer/cc-devops-skills": "devops-cloud", "AgriciDaniel/claude-ads": "marketing-growth",
+    "shawnpang/startup-founder-skills": "product-strategy", "Paramchoudhary/ResumeSkills": "career",
+    "brycewang-stanford/Awesome-Journal-Skills": "science-research", "nexu-io/open-design": "design-frontend", "Trystan-SA/product-engineer-skills": "product-strategy",
 }
 VTITLE = {v[0]: v[1] for v in VERTICALS}
 VTITLE["other"] = "Other"
 
+STRONG_HINT = {  # specialist repos: every skill belongs to the repo's vertical
+    "K-Dense-AI/scientific-agent-skills", "gamedev-skills/awesome-gamedev-agent-skills", "arpitg1304/robotics-agent-skills",
+    "evolsb/claude-legal-skill", "AlphaGBM/skills", "GarethManning/education-agent-skills", "callstackincubator/agent-skills",
+    "rshankras/claude-code-apple-skills", "new-silvermoon/awesome-android-agent-skills", "evanca/flutter-ai-rules",
+    "skydoves/compose-performance-skills", "conorbronsdon/avoid-ai-writing", "Nanako0129/sepia",
+    "Master-cai/Research-Paper-Writing-Skills", "iart-ai/motion-skills", "haidrrrry/claude-remotion-skill",
+    "Agents365-ai/video-podcast-maker", "doorlessai/explainer-video", "Melvynx/video-agent-skills", "heygen-com/hyperframes",
+    "LukasNiessen/kubernetes-skill", "LukasNiessen/terrashark", "akin-ozer/cc-devops-skills", "AgriciDaniel/claude-ads",
+    "Paramchoudhary/ResumeSkills", "brycewang-stanford/Awesome-Journal-Skills", "nexu-io/open-design",
+    "Vincentwei1021/video-shotcraft", "obsidianmd/obsidian-skills", "google-labs-code/stitch-skills", "emilkowalski/skills",
+}
+NAME_ONLY = {"mobile", "education", "finance-legal", "career"}  # too broad to match on descriptions
+
 def classify(repo, name, desc, path):
     """Score every vertical by keyword hits (name counts 4x, path 2x) and take the best."""
     hint = REPO_VERTICAL_HINT.get(repo)
+    if hint and repo in STRONG_HINT:
+        return hint
     nm = name.lower().replace("_", "-")
     best, best_score = None, 0
     for i, (slug, _, rx) in enumerate(VERTICALS):
-        sc = 4 * len(re.findall(rx, nm)) + 2 * len(re.findall(rx, path.lower())) + len(re.findall(rx, desc.lower()))
+        sc = 4 * len(re.findall(rx, nm)) + 2 * len(re.findall(rx, path.lower()))
+        if slug not in NAME_ONLY:
+            sc += len(re.findall(rx, desc.lower()))
         sc -= i * 0.01  # stable tie-break by list order
         if sc > best_score:
             best, best_score = slug, sc
@@ -117,7 +150,7 @@ def score_skill(sk, repo_meta, src, n_skills_in_repo, now):
     notes = []
     # A. Adoption (25): repo stars, log-scaled, discounted for huge packs/aggregators
     stars = repo_meta.get("stars") or 0
-    a = lin(math.log10(max(stars, 1)), 3.0, math.log10(350_000))
+    a = lin(math.log10(max(stars, 1)), 2.0, math.log10(350_000))  # 100 stars = 0, 350k = full
     focus = 1.0 if n_skills_in_repo <= 30 else max(0.5, 1 - 0.25 * math.log10(n_skills_in_repo / 30))
     if src.get("kind") == "aggregator":
         focus = min(focus, 0.5)
@@ -250,10 +283,11 @@ def main():
         found = {}
         for root, ds, fs in os.walk(rdir):
             ds[:] = [x for x in ds if x not in (".git", "node_modules")]
-            if "SKILL.md" not in fs: continue
+            sk_file = next((f for f in fs if f.lower() == "skill.md"), None)
+            if not sk_file: continue
             rel = "/" + os.path.relpath(root, rdir) + "/"
             if any(x in rel for x in src.get("exclude_paths", [])): continue
-            md = open(os.path.join(root, "SKILL.md"), errors="ignore").read()
+            md = open(os.path.join(root, sk_file), errors="ignore").read()
             fm, body = parse(md)
             name = (fm.get("name") or os.path.basename(root)).strip()
             if name in src.get("exclude_skills", []) or os.path.basename(root) in src.get("exclude_skills", []): continue
@@ -311,7 +345,8 @@ def main():
     # final set: cluster winners above the bar, capped per vertical
     CAP = {"engineering": 40, "design-frontend": 35, "marketing-growth": 25, "data-ai": 25, "science-research": 20,
            "product-strategy": 20, "seo-ai-search": 20, "devops-cloud": 15, "security": 15, "writing": 12,
-           "agents-skills": 15, "docs-office": 12, "productivity": 12, "gamedev": 10, "media": 10, "robotics": 10}
+           "agents-skills": 15, "docs-office": 12, "productivity": 12, "gamedev": 10, "media": 15, "robotics": 10,
+           "mobile": 20, "education": 12, "finance-legal": 15, "career": 8}
     pins = set(cur.get("pin", []))
     for s in all_skills:
         if f"{s['repo']}::{s['name']}" in pins and not s["excluded"] and s["safety"] >= 10:

@@ -4,7 +4,7 @@ Every `SKILL.md` found in a tracked repo gets a score out of **100** from six pa
 
 | Part | Points | What it measures | How |
 |---|--:|---|---|
-| **Adoption** | 25 | Do people actually use it? | Repo stars, log-scaled (1k stars ≈ 0, 350k ≈ full). Discounted for huge packs (a skill that is one of 1,000 doesn't get its repo's full credit) and halved for aggregators that copy other repos. |
+| **Adoption** | 25 | Do people actually use it? | Repo stars, log-scaled (100 stars ≈ 0, 350k ≈ full). Discounted for huge packs (a skill that is one of 1,000 doesn't get its repo's full credit) and halved for aggregators that copy other repos. |
 | **Freshness** | 10 | Is it maintained? | Days since the repo's last push: full marks within 2 weeks, zero after a year. |
 | **Spec compliance** | 15 | Will an agent load and trigger it correctly? | Has `name` and `description` frontmatter; name is lowercase-hyphenated, matches its folder and is ≤64 chars; description is 40–1024 chars and says **when** to use it ("Use when…"). |
 | **Instruction quality** | 30 | Will it actually change what the agent does? | Right length (not a stub, not a wall); headings; numbered steps or checklists; examples or code; a verification / "done when" / anti-pattern section; progressive disclosure (references/ scripts/ assets/). Penalties for a 500+ line SKILL.md with no reference files, and for skills welded to one framework's own binaries (they break when copied out). |
@@ -14,7 +14,7 @@ Every `SKILL.md` found in a tracked repo gets a score out of **100** from six pa
 ## From score to final set
 
 1. **Dedupe exact copies.** Identical skill bodies are credited to the original repo, never the aggregator that copied them.
-2. **Classify** each skill into one of 16 verticals using keyword matching on its name, path and description.
+2. **Classify** each skill into one of 20 verticals using keyword matching on its name, path and description.
 3. **Cluster** skills that do the same job: same normalised name, or strongly overlapping descriptions in the same vertical.
 4. **Pick one winner per cluster:** the top scorer, if it scores ≥ 72 and has safety ≥ 10.
 5. **Cap per vertical** (40 engineering, 35 design, 25 marketing and data, 20 for the rest, 6–12 for small verticals) so the final set stays installable.

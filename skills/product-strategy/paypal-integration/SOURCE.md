@@ -4,6 +4,6 @@ Vendored by skillworld from **[wshobson/agents](https://github.com/wshobson/agen
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **81.9** | 13.1/25 | 10.0/10 | 15/15 | 23.9/30 | 15/15 | 5/5 |
+| **83.9** | 15.1/25 | 10.0/10 | 15/15 | 23.9/30 | 15/15 | 5/5 |
 
-Rank 18 in Product & Business. Beat 0 similar skill(s).
+Rank 17 in Product & Business. Beat 0 similar skill(s).
