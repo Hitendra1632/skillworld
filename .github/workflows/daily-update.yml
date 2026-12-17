@@ -1,0 +1,51 @@
+name: Daily update
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # every day, 02:17 UTC (10:17 Singapore)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache source clones
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: sources-${{ github.run_id }}
+          restore-keys: sources-
+
+      - name: Pull every source repo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/fetch.py
+
+      - name: Score, rank and rebuild the final set
+        run: python3 scripts/evaluate.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "world-skills-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A skills data LEADERBOARD.md CHANGELOG.md README.md
+          if git diff --cached --quiet; then
+            echo "No changes today."
+          else
+            git commit -m "Daily update $(date -u +%Y-%m-%d): $(python3 -c 'import json;s=json.load(open("data/summary.json"));print(f"{s[\"winners\"]} skills in final set, {s[\"skills\"]} scored")')"
+            git push
+          fi
