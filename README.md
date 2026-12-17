@@ -14,15 +14,77 @@ Hundreds of repos now ship `SKILL.md` files for Claude Code, Codex, Cursor and o
 
 ## Install
 
+A skill is just a folder with a `SKILL.md` in it. Installing means copying that folder to where your agent looks for skills.
+
+**1. Get skillworld** (once):
+
 ```bash
 git clone --depth 1 https://github.com/Hitendra1632/skillworld
-# one skill, for all your projects:
-cp -r skillworld/skills/engineering/systematic-debugging ~/.claude/skills/
-# a whole vertical:
-cp -r skillworld/skills/design-frontend/* ~/.claude/skills/
 ```
 
-Don't install everything. Agents choose worse when they have hundreds of skills loaded. Pick 10–20 from the verticals you actually work in.
+**2. Copy a skill into your agent's folder.** Run these from the folder where you cloned. Swap `engineering/systematic-debugging` for any skill under [`skills/`](skills).
+
+| Agent | All your projects | One project only |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| OpenAI Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` | `.github/skills/` |
+| Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
+
+**Claude Code**
+
+```bash
+mkdir -p ~/.claude/skills && cp -r skillworld/skills/engineering/systematic-debugging ~/.claude/skills/
+```
+
+**OpenAI Codex**
+
+```bash
+mkdir -p ~/.agents/skills && cp -r skillworld/skills/engineering/systematic-debugging ~/.agents/skills/
+```
+
+**Cursor**
+
+```bash
+mkdir -p ~/.cursor/skills && cp -r skillworld/skills/engineering/systematic-debugging ~/.cursor/skills/
+```
+
+**GitHub Copilot**
+
+```bash
+mkdir -p ~/.copilot/skills && cp -r skillworld/skills/engineering/systematic-debugging ~/.copilot/skills/
+```
+
+**Gemini CLI**
+
+```bash
+mkdir -p ~/.gemini/skills && cp -r skillworld/skills/engineering/systematic-debugging ~/.gemini/skills/
+```
+
+**Claude app (claude.ai and desktop)**
+
+1. Zip the skill folder (the folder itself, not just the files inside it):
+   ```bash
+   (cd skillworld/skills/engineering && zip -r ~/systematic-debugging.zip systematic-debugging)
+   ```
+2. In Claude, open **Customize → Skills**, click **+**, choose **Create skill → Upload a skill**, and pick the ZIP.
+3. Turn the skill on. Code execution must be enabled in your settings.
+
+**Windows (PowerShell)**: change the last folder to match your agent.
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills"
+Copy-Item -Recurse skillworld\skills\engineering\systematic-debugging "$HOME\.claude\skills\"
+```
+
+**3. Start a new session** and ask for the task as usual; the agent picks up the skill when it fits. You can also name it ("use the systematic-debugging skill").
+
+**Whole vertical:** add `/*` to copy every skill in it, e.g. `cp -r skillworld/skills/design-frontend/* ~/.claude/skills/`.
+
+**Update:** run `git -C skillworld pull`, then copy again. **Remove:** delete the skill's folder.
+
+Don't install everything. Agents choose worse when they have hundreds of skills loaded. Pick 10–20 from the verticals you actually work in. Some skills also need tools from their original repo (check the skill's `SOURCE.md`), and skills can include scripts, so read one before you install it.
 
 ## Starter pack
 
