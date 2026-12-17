@@ -1,6 +1,6 @@
 # planning-with-files
 
-Vendored by World Skills from **[OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files/tree/master/.mastracode/skills/planning-with-files)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files/tree/master/.mastracode/skills/planning-with-files)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # onboarding
 
-Vendored by World Skills from **[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills/tree/main/skills/onboarding)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills/tree/main/skills/onboarding)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

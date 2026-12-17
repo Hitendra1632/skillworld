@@ -1,6 +1,6 @@
 # Leaderboard
 
-Updated 2026-12-17 14:09 UTC · 2727 unique skills scored from 45 repos · 290 made the final set.
+Updated 2026-12-17 15:54 UTC · 2727 unique skills scored from 45 repos · 290 made the final set.
 
 Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final set (`skills/`).
 
@@ -760,7 +760,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 70.9 | 9643 | MIT |
 | [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 2 | 69.5 | 458 | Apache-2.0 |
 | [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 0 | 69.2 | 24387 | MIT |
-| [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | github-search | 15 | 0 | 63.1 | 2084 | MIT |
+| [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | github-search | 15 | 0 | 63.0 | 2084 | MIT |
 | [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | — | — |
 | [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28630 | NOASSERTION |
 | [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60206 | NOASSERTION |

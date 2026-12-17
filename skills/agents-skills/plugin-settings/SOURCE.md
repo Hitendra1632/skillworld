@@ -1,6 +1,6 @@
 # plugin-settings
 
-Vendored by World Skills from **[anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/plugin-dev/skills/plugin-settings)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/plugin-dev/skills/plugin-settings)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

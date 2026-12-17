@@ -1,6 +1,6 @@
 # security-audit
 
-Vendored by World Skills from **[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

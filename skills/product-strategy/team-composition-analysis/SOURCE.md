@@ -1,6 +1,6 @@
 # team-composition-analysis
 
-Vendored by World Skills from **[wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/startup-business-analyst/skills/team-composition-analysis)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/startup-business-analyst/skills/team-composition-analysis)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

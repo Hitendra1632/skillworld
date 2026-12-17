@@ -1,6 +1,6 @@
 # langchain-architecture
 
-Vendored by World Skills from **[wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/llm-application-dev/skills/langchain-architecture)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/llm-application-dev/skills/langchain-architecture)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

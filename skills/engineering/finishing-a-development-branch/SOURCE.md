@@ -1,6 +1,6 @@
 # finishing-a-development-branch
 
-Vendored by World Skills from **[obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/finishing-a-development-branch)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/finishing-a-development-branch)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

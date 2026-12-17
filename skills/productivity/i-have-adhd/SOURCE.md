@@ -1,6 +1,6 @@
 # i-have-adhd
 
-Vendored by World Skills from **[ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # caveman-setup
 
-Vendored by World Skills from **[JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-setup)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-setup)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

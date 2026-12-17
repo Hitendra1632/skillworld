@@ -1,6 +1,6 @@
 # impeccable
 
-Vendored by World Skills from **[pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/main/plugin/skills/impeccable)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/main/plugin/skills/impeccable)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

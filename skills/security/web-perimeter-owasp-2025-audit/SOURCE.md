@@ -1,6 +1,6 @@
 # web-perimeter-owasp-2025-audit
 
-Vendored by World Skills from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/skills/web-perimeter-owasp-2025-audit)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/skills/web-perimeter-owasp-2025-audit)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

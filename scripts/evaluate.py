@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""World Skills evaluator.
+"""skillworld evaluator.
 
 Scans every source repo listed in sources.json (cloned into CACHE_DIR), scores
 every SKILL.md with the rubric in METHODOLOGY.md, clusters skills that do the
@@ -369,7 +369,7 @@ def write_outputs(skills, repos, args, now):
                     shutil.copy(os.path.join(lic_src, lf), os.path.join(dst, "UPSTREAM-" + lf)); break
             alts = [x for x in skills if x["cluster"] == s["cluster"] and x is not s][:5]
             with open(os.path.join(dst, "SOURCE.md"), "w") as f:
-                f.write(f"# {s['name']}\n\nVendored by World Skills from **[{s['repo']}]({s['url']})** "
+                f.write(f"# {s['name']}\n\nVendored by skillworld from **[{s['repo']}]({s['url']})** "
                         f"(license: {s['license'] or 'see upstream'}). Upstream owns this skill; changes belong there.\n\n"
                         f"| Score | Adoption | Freshness | Spec | Quality | Safety | Curation |\n|---|---|---|---|---|---|---|\n"
                         f"| **{s['score']}** | {s['adoption']}/25 | {s['freshness']}/10 | {s['spec']}/15 | {s['quality']}/30 | {s['safety']}/15 | {s['curation']}/5 |\n\n"

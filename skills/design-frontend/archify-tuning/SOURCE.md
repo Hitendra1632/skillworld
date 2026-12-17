@@ -1,6 +1,6 @@
 # archify-tuning
 
-Vendored by World Skills from **[tt-a1i/archify](https://github.com/tt-a1i/archify/tree/main/.agents/skills/archify-tuning)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[tt-a1i/archify](https://github.com/tt-a1i/archify/tree/main/.agents/skills/archify-tuning)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # humanizer
 
-Vendored by World Skills from **[blader/humanizer](https://github.com/blader/humanizer/tree/main/.)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[blader/humanizer](https://github.com/blader/humanizer/tree/main/.)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

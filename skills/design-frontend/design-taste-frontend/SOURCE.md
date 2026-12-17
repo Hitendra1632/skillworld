@@ -1,6 +1,6 @@
 # design-taste-frontend
 
-Vendored by World Skills from **[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

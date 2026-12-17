@@ -1,6 +1,6 @@
 # frontend-design
 
-Vendored by World Skills from **[anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

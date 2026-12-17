@@ -1,6 +1,6 @@
 # diagram-design
 
-Vendored by World Skills from **[cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

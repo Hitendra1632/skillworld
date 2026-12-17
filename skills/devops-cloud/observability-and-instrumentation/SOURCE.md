@@ -1,6 +1,6 @@
 # observability-and-instrumentation
 
-Vendored by World Skills from **[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/observability-and-instrumentation)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/observability-and-instrumentation)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

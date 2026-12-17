@@ -1,6 +1,6 @@
 # pybamm
 
-Vendored by World Skills from **[K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/pybamm)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/pybamm)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

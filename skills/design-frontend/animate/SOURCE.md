@@ -1,6 +1,6 @@
 # animate
 
-Vendored by World Skills from **[emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/animate)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/animate)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

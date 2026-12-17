@@ -1,6 +1,6 @@
 # seo-firecrawl
 
-Vendored by World Skills from **[AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo/tree/main/extensions/firecrawl/skills/seo-firecrawl)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo/tree/main/extensions/firecrawl/skills/seo-firecrawl)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

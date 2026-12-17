@@ -1,6 +1,6 @@
 # ci-cd-and-automation
 
-Vendored by World Skills from **[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/ci-cd-and-automation)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/ci-cd-and-automation)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

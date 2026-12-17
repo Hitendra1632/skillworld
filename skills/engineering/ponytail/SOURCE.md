@@ -1,6 +1,6 @@
 # ponytail
 
-Vendored by World Skills from **[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # hallmark
 
-Vendored by World Skills from **[Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[Nutlope/hallmark](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

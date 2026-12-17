@@ -1,6 +1,6 @@
 # animation-performance
 
-Vendored by World Skills from **[emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/animation-performance)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/animation-performance)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

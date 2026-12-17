@@ -1,6 +1,6 @@
 # frontend-ui-engineering
 
-Vendored by World Skills from **[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

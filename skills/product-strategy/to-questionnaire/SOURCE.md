@@ -1,6 +1,6 @@
 # to-questionnaire
 
-Vendored by World Skills from **[mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/to-questionnaire)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/to-questionnaire)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

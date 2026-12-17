@@ -1,6 +1,6 @@
 # find-docs
 
-Vendored by World Skills from **[upstash/context7](https://github.com/upstash/context7/tree/master/skills/find-docs)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[upstash/context7](https://github.com/upstash/context7/tree/master/skills/find-docs)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

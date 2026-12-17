@@ -1,6 +1,6 @@
 # embedded-systems
 
-Vendored by World Skills from **[Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/embedded-systems)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/embedded-systems)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # last30days
 
-Vendored by World Skills from **[mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill/tree/main/skills/last30days)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill/tree/main/skills/last30days)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

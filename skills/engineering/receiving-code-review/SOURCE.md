@@ -1,6 +1,6 @@
 # receiving-code-review
 
-Vendored by World Skills from **[obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/receiving-code-review)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/receiving-code-review)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 # cocoindex
 
-Vendored by World Skills from **[davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/cocoindex)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/cocoindex)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

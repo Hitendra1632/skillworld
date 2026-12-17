@@ -1,6 +1,6 @@
 # unslop
 
-Vendored by World Skills from **[heydamir/unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop)** (license: CC-BY-4.0). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[heydamir/unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop)** (license: CC-BY-4.0). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

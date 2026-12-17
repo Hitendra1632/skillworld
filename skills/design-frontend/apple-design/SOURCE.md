@@ -1,6 +1,6 @@
 # apple-design
 
-Vendored by World Skills from **[emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/apple-design)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/apple-design)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
