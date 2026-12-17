@@ -6,7 +6,7 @@ Vendored by skillworld from **[wshobson/agents](https://github.com/wshobson/agen
 |---|---|---|---|---|---|---|
 | **78.1** | 13.1/25 | 10.0/10 | 15/15 | 20.0/30 | 15/15 | 5/5 |
 
-Rank 70 in Product & Business. Beat 2 similar skill(s).
+Rank 64 in Product & Business. Beat 2 similar skill(s).
 
 Also considered:
 

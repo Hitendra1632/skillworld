@@ -6,4 +6,4 @@ Vendored by skillworld from **[anthropics/skills](https://github.com/anthropics/
 |---|---|---|---|---|---|---|
 | **83.0** | 22.8/25 | 10.0/10 | 11/15 | 15.2/30 | 15/15 | 5/5 |
 
-Rank 37 in Design & Frontend. Beat 0 similar skill(s).
+Rank 36 in Design & Frontend. Beat 0 similar skill(s).

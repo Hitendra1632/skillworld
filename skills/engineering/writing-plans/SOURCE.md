@@ -10,5 +10,5 @@ Rank 26 in Engineering Workflow. Beat 2 similar skill(s).
 
 Also considered:
 
-- plan-writing (davila7/claude-code-templates) — 77.6
 - writing-plans (davila7/claude-code-templates) — 72.6
+- plan-writing (davila7/claude-code-templates) — 77.6

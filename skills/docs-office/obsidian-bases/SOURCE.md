@@ -6,7 +6,7 @@ Vendored by skillworld from **[obsidianmd/obsidian-skills](https://github.com/ob
 |---|---|---|---|---|---|---|
 | **85.4** | 17.4/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 2/5 |
 
-Rank 7 in Documents & Office. Beat 1 similar skill(s).
+Rank 8 in Documents & Office. Beat 1 similar skill(s).
 
 Also considered:
 

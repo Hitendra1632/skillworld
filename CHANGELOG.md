@@ -2,6 +2,51 @@
 
 ## 2026-12-17
 
+- 168 new skills found upstream
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::analytical-method-validation`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::literature-review`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::neurokit2`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pybamm`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pycalphad`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pyhealth`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::scholar-evaluation`
+- ➕ entered final set: `addyosmani/agent-skills::api-and-interface-design`
+- ➕ entered final set: `affaan-m/ECC::fal-ai-media`
+- ➕ entered final set: `alirezarezvani/claude-skills::chief-ai-officer-advisor`
+- ➕ entered final set: `alirezarezvani/claude-skills::vpe-advisor`
+- ➕ entered final set: `anthropics/claude-plugins-official::build-mcpb`
+- ➕ entered final set: `anthropics/claude-plugins-official::skill-development`
+- ➕ entered final set: `coreyhaines31/marketingskills::attribution`
+- ➕ entered final set: `davila7/claude-code-templates::isms-audit-expert`
+- ➕ entered final set: `davila7/claude-code-templates::mobile-design`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::godot-multiplayer`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::godot-signals-groups`
+- ➕ entered final set: `wshobson/agents::ml-pipeline-workflow`
+- ➕ entered final set: `wshobson/agents::multi-cloud-architecture`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::13c-metabolic-flux`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::cantera`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::cellxgene-census`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::market-research-reports`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::neuropixels-analysis`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::omero-integration`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::pennylane`
+- ➖ left final set: `addyosmani/agent-skills::documentation-and-adrs`
+- ➖ left final set: `affaan-m/ECC::ios-icon-gen`
+- ➖ left final set: `affaan-m/ECC::skill-stocktake`
+- ➖ left final set: `affaan-m/ECC::springboot-security`
+- ➖ left final set: `affaan-m/ECC::videodb`
+- ➖ left final set: `affaan-m/ECC::visa-doc-translate`
+- ➖ left final set: `alirezarezvani/claude-skills::andreessen`
+- ➖ left final set: `alirezarezvani/claude-skills::pm-skills`
+- ➖ left final set: `anthropics/claude-plugins-official::agent-development`
+- ➖ left final set: `coreyhaines31/marketingskills::analytics`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::phaser-core`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::threejs-materials-lighting`
+- ➖ left final set: `wshobson/agents::finetuning-method-selection`
+- ➖ left final set: `wshobson/agents::github-actions-templates`
+
+## 2026-12-17
+
 - 5 new skills found upstream
 - ➕ entered final set: `K-Dense-AI/scientific-agent-skills::cantera`
 - ➕ entered final set: `K-Dense-AI/scientific-agent-skills::flowkit`

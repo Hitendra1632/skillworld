@@ -6,4 +6,4 @@ Vendored by skillworld from **[davila7/claude-code-templates](https://github.com
 |---|---|---|---|---|---|---|
 | **73.6** | 7.6/25 | 10.0/10 | 15/15 | 21.0/30 | 15/15 | 5/5 |
 
-Rank 11 in Writing & Content. Beat 0 similar skill(s).
+Rank 10 in Writing & Content. Beat 0 similar skill(s).

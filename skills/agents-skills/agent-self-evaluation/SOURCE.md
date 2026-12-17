@@ -1,6 +1,6 @@
 # agent-self-evaluation
 
-Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/skills/agent-self-evaluation)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/pi/core/skills/agent-self-evaluation)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

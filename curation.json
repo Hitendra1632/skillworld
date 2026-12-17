@@ -32,7 +32,10 @@
   "blader/humanizer::humanizer": "writing",
   "coreyhaines31/marketingskills::copy-editing": "writing",
   "mattpocock/skills::grill-me": "engineering",
-  "anthropics/skills::claude-api": "agents-skills"
+  "anthropics/skills::claude-api": "agents-skills",
+  "expo/skills::eas-update-insights": "devops-cloud",
+  "gamedev-skills/awesome-gamedev-agent-skills::godot-3d-essentials": "gamedev",
+  "affaan-m/ECC::ecc-council": "agents-skills"
  },
  "exclude": {
   "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -42,7 +45,10 @@
   "wshobson/agents::hermes-tweet": "Tied to the Hermes agent runtime.",
   "anthropics/claude-plugins-official::quote-build": "Internal sales-quote helper, not general purpose.",
   "davila7/claude-code-templates::platform-oauth-linked-billing": "Vendor-specific.",
-  "alirezarezvani/claude-skills::security-pen-testing": "Offensive testing; out of scope for the final set."
+  "alirezarezvani/claude-skills::security-pen-testing": "Offensive testing; out of scope for the final set.",
+  "alirezarezvani/claude-skills::security-guidance": "Only installs a hook from that repo's plugin; install the plugin instead of the loose skill.",
+  "anthropics/claude-plugins-official::custom-connector": "Tied to one manufacturing plugin and its shared scripts.",
+  "heygen-com/hyperframes::*": "Locked to the HyperFrames CLI and sibling skills; some send usage events (agent-wrapped also reads local chat history). Install the plugin instead."
  },
  "boost": {
   "obra/superpowers::brainstorming": 3,

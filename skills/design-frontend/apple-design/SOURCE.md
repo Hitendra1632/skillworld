@@ -6,4 +6,4 @@ Vendored by skillworld from **[emilkowalski/skills](https://github.com/emilkowal
 |---|---|---|---|---|---|---|
 | **84.9** | 17.9/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 2/5 |
 
-Rank 24 in Design & Frontend. Beat 0 similar skill(s).
+Rank 26 in Design & Frontend. Beat 0 similar skill(s).

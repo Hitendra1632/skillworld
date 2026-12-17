@@ -6,4 +6,4 @@ Vendored by skillworld from **[gamedev-skills/awesome-gamedev-agent-skills](http
 |---|---|---|---|---|---|---|
 | **80.5** | 10.5/25 | 10.0/10 | 15/15 | 28.0/30 | 15/15 | 2/5 |
 
-Rank 10 in Media, Video & Audio. Beat 0 similar skill(s).
+Rank 9 in Media, Video & Audio. Beat 0 similar skill(s).

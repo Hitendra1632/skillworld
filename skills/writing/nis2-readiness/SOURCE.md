@@ -6,4 +6,4 @@ Vendored by skillworld from **[alirezarezvani/claude-skills](https://github.com/
 |---|---|---|---|---|---|---|
 | **75.0** | 7.4/25 | 10.0/10 | 15/15 | 23.6/30 | 15/15 | 4/5 |
 
-Rank 10 in Writing & Content. Beat 0 similar skill(s).
+Rank 9 in Writing & Content. Beat 0 similar skill(s).

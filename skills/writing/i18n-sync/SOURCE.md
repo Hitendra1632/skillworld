@@ -6,4 +6,4 @@ Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tre
 |---|---|---|---|---|---|---|
 | **72.3** | 12.3/25 | 10.0/10 | 15/15 | 16.0/30 | 15/15 | 4/5 |
 
-Rank 12 in Writing & Content. Beat 0 similar skill(s).
+Rank 11 in Writing & Content. Beat 0 similar skill(s).
