@@ -6,7 +6,7 @@ Vendored by skillworld from **[mattpocock/skills](https://github.com/mattpocock/
 |---|---|---|---|---|---|---|
 | **75.8** | 25.0/25 | 10.0/10 | 11/15 | 6.8/30 | 15/15 | 5/5 |
 
-Rank 454 in Engineering Workflow. Beat 4 similar skill(s).
+Rank 460 in Engineering Workflow. Beat 4 similar skill(s).
 
 Also considered:
 

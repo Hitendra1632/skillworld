@@ -6,4 +6,4 @@ Vendored by skillworld from **[JuliusBrussee/caveman](https://github.com/JuliusB
 |---|---|---|---|---|---|---|
 | **84.9** | 20.7/25 | 10.0/10 | 15/15 | 20.2/30 | 15/15 | 4/5 |
 
-Rank 14 in Productivity & Knowledge. Beat 0 similar skill(s).
+Rank 15 in Productivity & Knowledge. Beat 0 similar skill(s).

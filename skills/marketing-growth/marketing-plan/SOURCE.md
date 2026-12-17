@@ -6,4 +6,4 @@ Vendored by skillworld from **[coreyhaines31/marketingskills](https://github.com
 |---|---|---|---|---|---|---|
 | **91.8** | 16.8/25 | 10.0/10 | 15/15 | 29.9/30 | 15/15 | 5/5 |
 
-Rank 4 in Marketing & Growth. Beat 0 similar skill(s).
+Rank 3 in Marketing & Growth. Beat 0 similar skill(s).

@@ -6,7 +6,7 @@ Vendored by skillworld from **[anthropics/claude-plugins-official](https://githu
 |---|---|---|---|---|---|---|
 | **89.5** | 15.5/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 4/5 |
 
-Rank 7 in Agents, MCP & Skill Building. Beat 1 similar skill(s).
+Rank 10 in Agents, MCP & Skill Building. Beat 1 similar skill(s).
 
 Also considered:
 

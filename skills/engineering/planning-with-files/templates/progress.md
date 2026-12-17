@@ -1,14 +1,12 @@
 # Progress Log
 
-Use this file as a chronological record of work completed, files changed, tests run, and errors encountered.
+Use this file as the chronological record of work performed, files changed, validation results, and errors.
 
 ## Session: [DATE]
 
-Record the date of this work session.
+Replace `[DATE]` with the date of this work session.
 
 ### Phase 1: [Title]
-
-Record actions and files for this phase. Use only `pending`, `in_progress`, or `complete` for status, and include the start timestamp.
 
 - **Status:** in_progress
 - **Started:** [timestamp]
@@ -17,9 +15,9 @@ Record actions and files for this phase. Use only `pending`, `in_progress`, or `
 - Files created/modified:
   -
 
-### Phase 2: [Title]
+Use the same status values as `task_plan.md`: `pending`, `in_progress`, or `complete`. Add concrete actions and paths as the phase advances.
 
-Use the same structure for each additional phase.
+### Phase 2: [Title]
 
 - **Status:** pending
 - Actions taken:
@@ -29,7 +27,7 @@ Use the same structure for each additional phase.
 
 ## Test Results
 
-Record each test, its input, expected result, actual result, and status.
+Record each validation command or scenario, its expected result, and the observed outcome.
 
 | Test | Input | Expected | Actual | Status |
 |------|-------|----------|--------|--------|
@@ -37,7 +35,7 @@ Record each test, its input, expected result, actual result, and status.
 
 ## Error Log
 
-Record distinct errors with timestamps, attempt numbers, and resolutions so failed approaches are not repeated.
+Record errors promptly, including the attempt number and resolution. Change the approach before retrying a failed action.
 
 | Timestamp | Error | Attempt | Resolution |
 |-----------|-------|---------|------------|
@@ -45,7 +43,7 @@ Record distinct errors with timestamps, attempt numbers, and resolutions so fail
 
 ## 5-Question Reboot Check
 
-Complete this table when resuming work to confirm the current phase, destination, goal, findings, and completed actions.
+Use this table when resuming to confirm the current phase, destination, goal, findings, and completed work.
 
 | Question | Answer |
 |----------|--------|
@@ -57,4 +55,4 @@ Complete this table when resuming work to confirm the current phase, destination
 
 ---
 
-*Update this log after completing a phase or encountering an error.*
+*Update this file after completing a phase, running validation, or encountering an error.*

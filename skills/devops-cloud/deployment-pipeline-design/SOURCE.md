@@ -6,4 +6,4 @@ Vendored by skillworld from **[wshobson/agents](https://github.com/wshobson/agen
 |---|---|---|---|---|---|---|
 | **84.1** | 13.1/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 5/5 |
 
-Rank 14 in DevOps & Cloud. Beat 0 similar skill(s).
+Rank 12 in DevOps & Cloud. Beat 0 similar skill(s).
