@@ -10,4 +10,4 @@ Rank 3 in Documents & Office. Beat 1 similar skill(s).
 
 Also considered:
 
-- docx (davila7/claude-code-templates) — 82.4
+- docx-official (davila7/claude-code-templates) — 82.4

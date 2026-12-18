@@ -1,6 +1,6 @@
 # coherent-rubric-logic-builder
 
-Vendored by skillworld from **[GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/coherent-rubric-logic-builder)** (license: NOASSERTION). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/education-agent-skills/skills/coherent-rubric-logic-builder)** (license: NOASSERTION). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|

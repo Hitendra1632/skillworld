@@ -1,9 +1,0 @@
-# godot-nodes-scenes
-
-Vendored by skillworld from **[gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-nodes-scenes)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
-
-| Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
-|---|---|---|---|---|---|---|
-| **85.8** | 13.8/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
-
-Rank 6 in Game Development. Beat 0 similar skill(s).

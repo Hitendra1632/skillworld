@@ -1,5 +1,95 @@
 # Changelog
 
+## 2026-12-18
+
+- ➖ left final set: `AlphaGBM/skills::alphagbm-causal-research`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-dca-plan`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-etf-strategy`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-greeks`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-investment-review`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-momentum-following`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-news-impact`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-report-breakdown`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-smart-money`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-stock-research`
+
+## 2026-12-18
+
+- 18 new skills found upstream
+- ➕ entered final set: `AlphaGBM/skills::alphagbm-dca-plan`
+- ➕ entered final set: `AlphaGBM/skills::alphagbm-greeks`
+- ➕ entered final set: `GarethManning/education-agent-skills::contextualisation-skill-builder`
+- ➕ entered final set: `GarethManning/education-agent-skills::corroboration-skill-builder`
+- ➕ entered final set: `GarethManning/education-agent-skills::discipline-specific-critical-thinking-task-designer`
+- ➕ entered final set: `GarethManning/education-agent-skills::document-based-lesson-designer`
+- ➕ entered final set: `GarethManning/education-agent-skills::project-brief-designer`
+- ➕ entered final set: `GarethManning/education-agent-skills::seeds-regenerative-inquiry-cycle`
+- ➕ entered final set: `Jeffallan/claude-skills::devops-engineer`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::analytical-method-validation`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::flowkit`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::literature-review`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::neurokit2`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::polars-bio`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pytdc`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::scholar-evaluation`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::shap`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::treatment-plans`
+- ➕ entered final set: `addyosmani/agent-skills::browser-testing-with-devtools`
+- ➕ entered final set: `affaan-m/ECC::benchmark-methodology`
+- ➕ entered final set: `affaan-m/ECC::competitive-platform-analysis`
+- ➕ entered final set: `affaan-m/ECC::eval-harness`
+- ➕ entered final set: `affaan-m/ECC::fal-ai-media`
+- ➕ entered final set: `affaan-m/ECC::mle-workflow`
+- ➕ entered final set: `affaan-m/ECC::web-perimeter-owasp-2025-audit`
+- ➕ entered final set: `anthropics/claude-plugins-official::skill-development`
+- ➕ entered final set: `davila7/claude-code-templates::building-blog`
+- ➕ entered final set: `davila7/claude-code-templates::scikit-survival`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::defold-core`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::love2d-core`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::roblox-datastores`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::roblox-luau`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::app-intents`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::coding-best-practices`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::design-system`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::ui-review-tahoe`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-grid-plan`
+- ➖ left final set: `AlphaGBM/skills::alphagbm-vol-smile`
+- ➖ left final set: `GarethManning/education-agent-skills::cognitive-tutoring-architecture-designer`
+- ➖ left final set: `GarethManning/education-agent-skills::developmental-band-system-designer`
+- ➖ left final set: `GarethManning/education-agent-skills::developmental-progression-synthesis`
+- ➖ left final set: `GarethManning/education-agent-skills::formative-assessment-technique-selector`
+- ➖ left final set: `GarethManning/education-agent-skills::learning-target-authoring-guide`
+- ➖ left final set: `GarethManning/education-agent-skills::scope-and-sequence-designer`
+- ➖ left final set: `Jeffallan/claude-skills::sre-engineer`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::13c-metabolic-flux`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::aeon`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::astropy`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::cellxgene-census`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::cirq`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::flowio`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::neuropixels-analysis`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::omero-integration`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::simpy`
+- ➖ left final set: `addyosmani/agent-skills::documentation-and-adrs`
+- ➖ left final set: `affaan-m/ECC::cisco-ios-patterns`
+- ➖ left final set: `affaan-m/ECC::context-budget`
+- ➖ left final set: `affaan-m/ECC::council`
+- ➖ left final set: `affaan-m/ECC::dart-flutter-patterns`
+- ➖ left final set: `affaan-m/ECC::springboot-security`
+- ➖ left final set: `affaan-m/ECC::swift-concurrency-6-2`
+- ➖ left final set: `affaan-m/ECC::visa-doc-translate`
+- ➖ left final set: `alirezarezvani/claude-skills::internal-comms`
+- ➖ left final set: `alirezarezvani/claude-skills::vendor-management`
+- ➖ left final set: `anthropics/claude-plugins-official::agent-development`
+- ➖ left final set: `davila7/claude-code-templates::pufferlib`
+- ➖ left final set: `davila7/claude-code-templates::pydicom`
+- ➖ left final set: `davila7/claude-code-templates::stable-baselines3`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::godot-nodes-scenes`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::phaser-arcade-physics`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::phaser-core`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::threejs-gltf-loading`
+- ➖ left final set: `rshankras/claude-code-apple-skills::store-growth-audit`
+
 ## 2026-12-17
 
 - 5327 new skills found upstream

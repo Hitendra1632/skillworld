@@ -56,7 +56,8 @@
   "alirezarezvani/claude-skills::security-guidance": "Only installs a hook from that repo's plugin; install the plugin instead of the loose skill.",
   "anthropics/claude-plugins-official::custom-connector": "Tied to one manufacturing plugin and its shared scripts.",
   "heygen-com/hyperframes::*": "Locked to the HyperFrames CLI and sibling skills; some send usage events (agent-wrapped also reads local chat history). Install the plugin instead.",
-  "affaan-m/ECC::osint-investigation": "Gathers information on people; out of scope for a recommended set."
+  "affaan-m/ECC::osint-investigation": "Gathers information on people; out of scope for a recommended set.",
+  "AlphaGBM/skills::*": "Vendor-tied: skills tell the agent to show AlphaGBM branding/promotion and depend on its paid service."
  },
  "boost": {
   "obra/superpowers::brainstorming": 3,

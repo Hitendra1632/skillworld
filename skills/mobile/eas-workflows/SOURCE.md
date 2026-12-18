@@ -6,4 +6,4 @@ Vendored by skillworld from **[expo/skills](https://github.com/expo/skills/tree/
 |---|---|---|---|---|---|---|
 | **80.6** | 11.6/25 | 10.0/10 | 15/15 | 27.0/30 | 15/15 | 2/5 |
 
-Rank 13 in Mobile Development. Beat 0 similar skill(s).
+Rank 11 in Mobile Development. Beat 0 similar skill(s).
