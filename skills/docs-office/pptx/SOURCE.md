@@ -4,10 +4,11 @@ Vendored by skillworld from **[anthropics/skills](https://github.com/anthropics/
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **98.2** | 23.4/25 | 10.0/10 | 15/15 | 29.8/30 | 15/15 | 5/5 |
+| **98.3** | 23.4/25 | 10.0/10 | 15/15 | 29.8/30 | 15/15 | 5/5 |
 
-Rank 1 in Documents & Office. Beat 1 similar skill(s).
+Rank 1 in Documents & Office. Beat 2 similar skill(s).
 
 Also considered:
 
-- pptx (davila7/claude-code-templates) — 84.0
+- pptx (davila7/claude-code-templates) — 78.0
+- pptx-official (davila7/claude-code-templates) — 84.0

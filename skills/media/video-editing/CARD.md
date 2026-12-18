@@ -6,7 +6,7 @@
 - **You get:** An edited video workflow and output.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 82.4/100
+- **Score:** 86.4/100
 
 **Try this in Claude:**
 

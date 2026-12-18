@@ -6,7 +6,7 @@
 - **You get:** A PowerPoint file.
 - **Needs:** code execution
 - **Level:** beginner
-- **Score:** 98.2/100
+- **Score:** 98.3/100
 
 **Try this in Claude:**
 

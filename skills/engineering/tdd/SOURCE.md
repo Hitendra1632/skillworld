@@ -11,5 +11,5 @@ Rank 25 in Engineering Workflow. Beat 3 similar skill(s).
 Also considered:
 
 - tdd-workflow (davila7/claude-code-templates) — 68.9
-- tdd-workflow (affaan-m/ECC) — 81.4
+- tdd-workflow (affaan-m/ECC) — 73.4
 - tdd-guide (alirezarezvani/claude-skills) — 82.8

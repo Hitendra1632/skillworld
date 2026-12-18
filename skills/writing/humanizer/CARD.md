@@ -6,7 +6,7 @@
 - **You get:** Rewritten text that sounds natural.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 87.9/100
+- **Score:** 88.0/100
 
 **Try this in Claude:**
 

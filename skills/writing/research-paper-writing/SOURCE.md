@@ -6,4 +6,4 @@ Vendored by skillworld from **[Master-cai/Research-Paper-Writing-Skills](https:/
 |---|---|---|---|---|---|---|
 | **78.1** | 13.8/25 | 5.3/10 | 15/15 | 27.0/30 | 15/15 | 2/5 |
 
-Rank 9 in Writing & Content. Beat 0 similar skill(s).
+Rank 8 in Writing & Content. Beat 0 similar skill(s).

@@ -4,7 +4,7 @@ Vendored by skillworld from **[blader/humanizer](https://github.com/blader/human
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **87.9** | 20.5/25 | 10.0/10 | 13/15 | 22.4/30 | 15/15 | 4/5 |
+| **88.0** | 20.6/25 | 10.0/10 | 13/15 | 22.4/30 | 15/15 | 4/5 |
 
 Rank 3 in Writing & Content. Beat 1 similar skill(s).
 

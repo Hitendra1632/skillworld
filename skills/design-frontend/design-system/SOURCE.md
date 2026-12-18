@@ -11,5 +11,5 @@ Rank 1 in Design & Frontend. Beat 3 similar skill(s).
 Also considered:
 
 - design-system-patterns (wshobson/agents) — 86.1
-- design-system (affaan-m/ECC) — 60.4
+- design-system (affaan-m/ECC) — 75.6
 - design-system (alirezarezvani/claude-skills) — 82.8

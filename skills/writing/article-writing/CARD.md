@@ -6,7 +6,7 @@
 - **You get:** A long-form piece in the chosen voice.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 80.7/100
+- **Score:** 75.7/100
 
 **Try this in Claude:**
 
