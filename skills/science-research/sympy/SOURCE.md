@@ -4,10 +4,10 @@ Vendored by skillworld from **[K-Dense-AI/scientific-agent-skills](https://githu
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **88.2** | 14.2/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 4/5 |
+| **89.9** | 15.9/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 4/5 |
 
-Rank 6 in Science & Research. Beat 1 similar skill(s).
+Rank 17 in Science & Research. Beat 1 similar skill(s).
 
 Also considered:
 
-- sympy (davila7/claude-code-templates) — 82.6
+- sympy (davila7/claude-code-templates) — 84.0

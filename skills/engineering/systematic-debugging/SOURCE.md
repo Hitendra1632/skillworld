@@ -10,4 +10,4 @@ Rank 1 in Engineering Workflow. Beat 1 similar skill(s).
 
 Also considered:
 
-- systematic-debugging (davila7/claude-code-templates) — 82.6
+- systematic-debugging (davila7/claude-code-templates) — 84.0

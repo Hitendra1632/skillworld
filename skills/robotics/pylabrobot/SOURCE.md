@@ -1,13 +1,9 @@
 # pylabrobot
 
-Vendored by skillworld from **[K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/pylabrobot)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/scientific/pylabrobot)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **84.2** | 14.2/25 | 10.0/10 | 11/15 | 30/30 | 15/15 | 4/5 |
+| **82.0** | 9.0/25 | 10.0/10 | 15/15 | 28.0/30 | 15/15 | 5/5 |
 
-Rank 1 in Robotics & Hardware. Beat 1 similar skill(s).
-
-Also considered:
-
-- pylabrobot (davila7/claude-code-templates) — 80.6
+Rank 2 in Robotics & Hardware. Beat 0 similar skill(s).

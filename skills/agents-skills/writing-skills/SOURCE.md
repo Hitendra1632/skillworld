@@ -10,4 +10,4 @@ Rank 2 in Agents, MCP & Skill Building. Beat 1 similar skill(s).
 
 Also considered:
 
-- writing-skills (davila7/claude-code-templates) — 82.6
+- writing-skills (davila7/claude-code-templates) — 81.0

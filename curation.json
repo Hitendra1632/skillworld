@@ -35,7 +35,14 @@
   "anthropics/skills::claude-api": "agents-skills",
   "expo/skills::eas-update-insights": "devops-cloud",
   "gamedev-skills/awesome-gamedev-agent-skills::godot-3d-essentials": "gamedev",
-  "affaan-m/ECC::ecc-council": "agents-skills"
+  "affaan-m/ECC::ecc-council": "agents-skills",
+  "davila7/claude-code-templates::n8n-expression-syntax": "engineering",
+  "davila7/claude-code-templates::portfolio-case-study-writer": "career",
+  "davila7/claude-code-templates::interactive-portfolio": "career",
+  "Paramchoudhary/ResumeSkills::portfolio-case-study-writer": "career",
+  "alirezarezvani/claude-skills::nis2-readiness": "security",
+  "alirezarezvani/claude-skills::compliance-os": "security",
+  "alirezarezvani/claude-skills::syllabus": "education"
  },
  "exclude": {
   "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -48,7 +55,8 @@
   "alirezarezvani/claude-skills::security-pen-testing": "Offensive testing; out of scope for the final set.",
   "alirezarezvani/claude-skills::security-guidance": "Only installs a hook from that repo's plugin; install the plugin instead of the loose skill.",
   "anthropics/claude-plugins-official::custom-connector": "Tied to one manufacturing plugin and its shared scripts.",
-  "heygen-com/hyperframes::*": "Locked to the HyperFrames CLI and sibling skills; some send usage events (agent-wrapped also reads local chat history). Install the plugin instead."
+  "heygen-com/hyperframes::*": "Locked to the HyperFrames CLI and sibling skills; some send usage events (agent-wrapped also reads local chat history). Install the plugin instead.",
+  "affaan-m/ECC::osint-investigation": "Gathers information on people; out of scope for a recommended set."
  },
  "boost": {
   "obra/superpowers::brainstorming": 3,

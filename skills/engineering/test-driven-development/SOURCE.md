@@ -10,5 +10,5 @@ Rank 2 in Engineering Workflow. Beat 2 similar skill(s).
 
 Also considered:
 
-- test-driven-development (addyosmani/agent-skills) — 94.6
-- test-driven-development (davila7/claude-code-templates) — 82.6
+- test-driven-development (addyosmani/agent-skills) — 95.9
+- test-driven-development (davila7/claude-code-templates) — 84.0

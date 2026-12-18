@@ -4,11 +4,11 @@ Vendored by skillworld from **[coreyhaines31/marketingskills](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **89.8** | 16.8/25 | 10.0/10 | 15/15 | 28.0/30 | 15/15 | 5/5 |
+| **91.7** | 18.7/25 | 10.0/10 | 15/15 | 28.0/30 | 15/15 | 5/5 |
 
-Rank 13 in Marketing & Growth. Beat 2 similar skill(s).
+Rank 12 in Marketing & Growth. Beat 2 similar skill(s).
 
 Also considered:
 
-- onboarding (anthropics/claude-plugins-official) — 78.3
-- onboard (alirezarezvani/claude-skills) — 68.4
+- onboarding (anthropics/claude-plugins-official) — 80.5
+- onboard (alirezarezvani/claude-skills) — 69.8

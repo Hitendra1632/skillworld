@@ -4,10 +4,10 @@ Vendored by skillworld from **[coreyhaines31/marketingskills](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **89.4** | 16.8/25 | 10.0/10 | 15/15 | 27.6/30 | 15/15 | 5/5 |
+| **91.3** | 18.7/25 | 10.0/10 | 15/15 | 27.6/30 | 15/15 | 5/5 |
 
 Rank 14 in Marketing & Growth. Beat 1 similar skill(s).
 
 Also considered:
 
-- churn-prevention (alirezarezvani/claude-skills) — 74.4
+- churn-prevention (alirezarezvani/claude-skills) — 75.8

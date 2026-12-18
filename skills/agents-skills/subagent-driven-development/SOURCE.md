@@ -10,4 +10,4 @@ Rank 4 in Agents, MCP & Skill Building. Beat 1 similar skill(s).
 
 Also considered:
 
-- subagent-driven-development (davila7/claude-code-templates) — 78.6
+- subagent-driven-development (davila7/claude-code-templates) — 80.0

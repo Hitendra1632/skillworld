@@ -4,10 +4,10 @@ Vendored by skillworld from **[davila7/claude-code-templates](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **82.6** | 7.6/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
+| **84.0** | 9.0/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
 
-Rank 17 in Product & Business. Beat 1 similar skill(s).
+Rank 12 in Product & Business. Beat 1 similar skill(s).
 
 Also considered:
 
-- ceo-advisor (alirezarezvani/claude-skills) — 72.4
+- ceo-advisor (alirezarezvani/claude-skills) — 73.8

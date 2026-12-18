@@ -4,11 +4,6 @@ Vendored by skillworld from **[coreyhaines31/marketingskills](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **91.8** | 16.8/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
+| **93.7** | 18.7/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
 
-Rank 5 in Marketing & Growth. Beat 2 similar skill(s).
-
-Also considered:
-
-- launch-strategy (davila7/claude-code-templates) — 77.6
-- launch-strategy (alirezarezvani/claude-skills) — 76.4
+Rank 7 in Marketing & Growth. Beat 0 similar skill(s).

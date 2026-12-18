@@ -4,10 +4,10 @@ Vendored by skillworld from **[OthmanAdi/planning-with-files](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **85.7** | 14.3/25 | 10.0/10 | 15/15 | 24.4/30 | 15/15 | 4/5 |
+| **88.7** | 17.3/25 | 10.0/10 | 15/15 | 24.4/30 | 15/15 | 4/5 |
 
-Rank 83 in Engineering Workflow. Beat 1 similar skill(s).
+Rank 62 in Engineering Workflow. Beat 1 similar skill(s).
 
 Also considered:
 
-- planning-with-files (davila7/claude-code-templates) — 82.6
+- planning-with-files (davila7/claude-code-templates) — 83.2

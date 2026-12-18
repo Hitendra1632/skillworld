@@ -4,10 +4,10 @@ Vendored by skillworld from **[wshobson/agents](https://github.com/wshobson/agen
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **82.1** | 13.1/25 | 10.0/10 | 15/15 | 24.0/30 | 15/15 | 5/5 |
+| **84.1** | 15.1/25 | 10.0/10 | 15/15 | 24.0/30 | 15/15 | 5/5 |
 
-Rank 26 in Data, AI & ML. Beat 1 similar skill(s).
+Rank 19 in Data, AI & ML. Beat 1 similar skill(s).
 
 Also considered:
 
-- ml-pipeline (Jeffallan/claude-skills) — 79.8
+- ml-pipeline (Jeffallan/claude-skills) — 83.5

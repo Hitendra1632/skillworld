@@ -4,8 +4,8 @@ Vendored by skillworld from **[mvanhorn/last30days-skill](https://github.com/mva
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **80.6** | 19.0/25 | 10.0/10 | 11/15 | 22.6/30 | 13/15 | 2/5 |
+| **82.3** | 20.7/25 | 10.0/10 | 11/15 | 22.6/30 | 13/15 | 2/5 |
 
-Rank 151 in Science & Research. Beat 0 similar skill(s).
+Rank 153 in Science & Research. Beat 0 similar skill(s).
 
 **Review before use:** turns off permission prompts

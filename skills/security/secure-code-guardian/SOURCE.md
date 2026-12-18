@@ -4,6 +4,6 @@ Vendored by skillworld from **[Jeffallan/claude-skills](https://github.com/Jeffa
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **81.8** | 9.8/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
+| **85.5** | 13.5/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
-Rank 9 in Security (defensive). Beat 0 similar skill(s).
+Rank 7 in Security (defensive). Beat 0 similar skill(s).

@@ -4,6 +4,6 @@ Vendored by skillworld from **[anthropics/claude-plugins-official](https://githu
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **86.3** | 15.5/25 | 10.0/10 | 15/15 | 26.8/30 | 15/15 | 4/5 |
+| **88.5** | 17.7/25 | 10.0/10 | 15/15 | 26.8/30 | 15/15 | 4/5 |
 
 Rank 14 in Agents, MCP & Skill Building. Beat 0 similar skill(s).

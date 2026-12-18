@@ -4,6 +4,10 @@ Vendored by skillworld from **[Nutlope/hallmark](https://github.com/Nutlope/hall
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **84.6** | 18.2/25 | 9.4/10 | 15/15 | 22.0/30 | 15/15 | 5/5 |
+| **86.5** | 20.1/25 | 9.4/10 | 15/15 | 22.0/30 | 15/15 | 5/5 |
 
-Rank 27 in Design & Frontend. Beat 0 similar skill(s).
+Rank 29 in Design & Frontend. Beat 1 similar skill(s).
+
+Also considered:
+
+- hallmark (nexu-io/open-design) — 83.8

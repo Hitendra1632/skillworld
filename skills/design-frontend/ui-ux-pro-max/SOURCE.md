@@ -4,10 +4,11 @@ Vendored by skillworld from **[nextlevelbuilder/ui-ux-pro-max-skill](https://git
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **92.8** | 21.8/25 | 10.0/10 | 11/15 | 30/30 | 15/15 | 5/5 |
+| **93.7** | 22.7/25 | 10.0/10 | 11/15 | 30/30 | 15/15 | 5/5 |
 
-Rank 5 in Design & Frontend. Beat 1 similar skill(s).
+Rank 5 in Design & Frontend. Beat 2 similar skill(s).
 
 Also considered:
 
-- ui-ux-pro-max (davila7/claude-code-templates) — 76.6
+- ui-ux-pro-max (nexu-io/open-design) — 58.0
+- ui-ux-pro-max (davila7/claude-code-templates) — 78.0

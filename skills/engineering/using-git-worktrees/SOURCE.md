@@ -10,4 +10,4 @@ Rank 23 in Engineering Workflow. Beat 1 similar skill(s).
 
 Also considered:
 
-- using-git-worktrees (davila7/claude-code-templates) — 76.8
+- using-git-worktrees (davila7/claude-code-templates) — 78.2

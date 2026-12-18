@@ -4,12 +4,12 @@ Vendored by skillworld from **[nextlevelbuilder/ui-ux-pro-max-skill](https://git
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **96.8** | 21.8/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
+| **97.7** | 22.7/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
 
 Rank 1 in Design & Frontend. Beat 3 similar skill(s).
 
 Also considered:
 
-- design-system-patterns (wshobson/agents) — 84.1
-- design-system (affaan-m/ECC) — 60.3
-- design-system (alirezarezvani/claude-skills) — 81.4
+- design-system-patterns (wshobson/agents) — 86.1
+- design-system (affaan-m/ECC) — 75.6
+- design-system (alirezarezvani/claude-skills) — 82.8

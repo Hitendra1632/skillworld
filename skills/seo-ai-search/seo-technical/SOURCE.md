@@ -4,6 +4,10 @@ Vendored by skillworld from **[AgriciDaniel/claude-seo](https://github.com/Agric
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **85.4** | 15.2/25 | 10.0/10 | 15/15 | 25.2/30 | 15/15 | 5/5 |
+| **88.1** | 17.9/25 | 10.0/10 | 15/15 | 25.2/30 | 15/15 | 5/5 |
 
-Rank 13 in SEO & AI Search. Beat 0 similar skill(s).
+Rank 13 in SEO & AI Search. Beat 1 similar skill(s).
+
+Also considered:
+
+- seo-technical (shawnpang/startup-founder-skills) — 60.6

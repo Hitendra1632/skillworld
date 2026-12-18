@@ -4,10 +4,12 @@ Vendored by skillworld from **[anthropics/skills](https://github.com/anthropics/
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **93.0** | 22.8/25 | 10.0/10 | 15/15 | 25.2/30 | 15/15 | 5/5 |
+| **93.6** | 23.4/25 | 10.0/10 | 15/15 | 25.2/30 | 15/15 | 5/5 |
 
-Rank 4 in Design & Frontend. Beat 1 similar skill(s).
+Rank 7 in Design & Frontend. Beat 3 similar skill(s).
 
 Also considered:
 
-- artifacts-builder (davila7/claude-code-templates) — 77.8
+- web-artifacts-builder (nexu-io/open-design) — 59.2
+- artifacts-builder (nexu-io/open-design) — 59.2
+- artifacts-builder (davila7/claude-code-templates) — 79.2

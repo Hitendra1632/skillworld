@@ -4,6 +4,10 @@ Vendored by skillworld from **[wshobson/agents](https://github.com/wshobson/agen
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **88.1** | 13.1/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
+| **90.1** | 15.1/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
 
-Rank 3 in Security (defensive). Beat 0 similar skill(s).
+Rank 2 in Security (defensive). Beat 1 similar skill(s).
+
+Also considered:
+
+- pci-dss-compliance (BagelHole/DevOps-Security-Agent-Skills) — 67.8
