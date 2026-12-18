@@ -4,6 +4,6 @@ Vendored by skillworld from **[Master-cai/Research-Paper-Writing-Skills](https:/
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **78.1** | 13.8/25 | 5.3/10 | 15/15 | 27.0/30 | 15/15 | 2/5 |
+| **78.2** | 13.8/25 | 5.3/10 | 15/15 | 27.0/30 | 15/15 | 2/5 |
 
 Rank 8 in Writing & Content. Beat 0 similar skill(s).

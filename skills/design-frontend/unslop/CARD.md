@@ -6,7 +6,7 @@
 - **You get:** A cleaned-up interface with fixed spacing, color, type and copy.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 89.3/100
+- **Score:** 89.2/100
 
 **Try this in Claude:**
 

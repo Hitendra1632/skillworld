@@ -6,7 +6,7 @@
 - **You get:** Clearer sections and paragraph flow.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 78.1/100
+- **Score:** 78.2/100
 
 **Try this in Claude:**
 

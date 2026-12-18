@@ -4472,6 +4472,10 @@ def run(
     for stream_artifact in bundle.artifacts.get("grounding", []):
         if isinstance(stream_artifact, dict):
             warnings.extend(stream_artifact.get("x_receipts", []))
+    # The free treg calls ran out mid-run: later ones were paid.
+    treg_notice = treg.free_notice(config)
+    if treg_notice:
+        warnings.append(treg_notice)
     _lift_stream_artifacts(bundle)
     library_context, library_warning = _load_library_context(
         topic=topic,
@@ -4874,6 +4878,8 @@ def merge_drill_report(
         merged.errors_by_source,
         degraded_by_source,
     )
+    if treg.FREE_USED_UP_NOTICE in drill_report.warnings:
+        merged.warnings.append(treg.FREE_USED_UP_NOTICE)
     merged.artifacts.update(copy.deepcopy(drill_report.artifacts))
     history = list(merged.artifacts.get("drill_history") or [])
     history.append({
@@ -6098,10 +6104,11 @@ def _fetch_person_posts(
             posts, failure = list(stored_posts), None
         else:
             posts, failure = _read_person_posts(profile_url, config, from_date, mode)
-            if mode == "treg" and failure is not None and stored_posts:
+            if mode == "treg" and stored_posts and (failure is not None or not posts):
                 # The ScrapeCreators profile read already holds posts: use
-                # them, and say the treg read failed.
-                fallback_note = f"{failure['detail']}; used the posts from the profile read"
+                # them when treg failed or found none, and say which.
+                reason = failure["detail"] if failure is not None else "treg found no posts"
+                fallback_note = f"{reason}; used the posts from the profile read"
                 posts, failure = list(stored_posts), None
         in_window, older = _split_person_posts(
             posts, author=author, from_date=from_date, to_date=to_date,

@@ -671,18 +671,6 @@
   "source_hash": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552"
  },
  {
-  "name": "unslop",
-  "one_liner": "Turns generic AI-looking interfaces into designed ones with their own character.",
-  "who_its_for": "People whose AI-built app looks generic",
-  "try_this": "Unslop my app's interface so it looks designed and not generic.",
-  "you_get": "A cleaned-up interface with fixed spacing, color, type and copy.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "722481fe9782dcfb28f66620a208a105c53c22560d6fc609cdde5dee3f43962d"
- },
- {
   "name": "brand",
   "one_liner": "Keeps brand voice, visual identity and messaging consistent.",
   "who_its_for": "Marketers and brand managers",
@@ -693,6 +681,19 @@
   ],
   "level": "beginner",
   "source_hash": "1c24139633e2ebf11da4f97eaeb1c0564f8658a40b3ad779387a5b8c6cb76dbc"
+ },
+ {
+  "name": "unslop",
+  "one_liner": "Turns generic AI-looking interfaces into designed ones with their own character.",
+  "who_its_for": "People whose AI-built app looks generic",
+  "try_this": "Unslop my app's interface so it looks designed and not generic.",
+  "you_get": "A cleaned-up interface with fixed spacing, color, type and copy.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "722481fe9782dcfb28f66620a208a105c53c22560d6fc609cdde5dee3f43962d",
+  "stale": true
  },
  {
   "name": "diagram-design",

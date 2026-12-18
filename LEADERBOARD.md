@@ -1,6 +1,6 @@
 # Leaderboard
 
-Updated 2026-12-18 07:56 UTC · 8221 unique skills scored from 80 repos · 340 made the final set.
+Updated 2026-12-18 17:09 UTC · 8225 unique skills scored from 80 repos · 340 made the final set.
 
 Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final set (`skills/`).
 
@@ -106,7 +106,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Finance & Legal
 
-41 skills, 4 in final set. Top 40:
+44 skills, 4 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -115,41 +115,41 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 3 | ✅ | [privacy-policy](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/privacy-policy) | phuryn/pm-skills | **80.0** | 23.0 | 15 | Draft a detailed privacy policy covering data types, jurisdiction, GDPR and compliance considerations, and cla |
 | 4 |  | [osint-investigation](https://github.com/affaan-m/ECC/tree/main/skills/osint-investigation) | affaan-m/ECC | **77.6** | 21.2 | 15 | Sparse-clue OSINT investigation methodology for extracting overlooked leads, connecting fragmented evidence, a |
 | 5 | ✅ | [context-budget](https://github.com/affaan-m/ECC/tree/main/skills/context-budget) | affaan-m/ECC | **76.6** | 20.2 | 15 | Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bou |
-| 6 |  | [investigate-first](https://github.com/JuliusBrussee/caveman/tree/main/skills/investigate-first) | JuliusBrussee/caveman | **70.9** | 5.0 | 15 | Diagnose ambiguous failures before editing. Use for unknown causes, intermittent behavior, performance regress |
-| 7 |  | [alphagbm-stock-research](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-stock-research) | AlphaGBM/skills | **70.7** | 21.8 | 15 | Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research. |
-| 8 |  | [alphagbm-option-strategies](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-strategies) | AlphaGBM/skills | **70.6** | 21.8 | 15 | Availability guide (external service not released): Compare cash-backed, covered and protected option strategi |
-| 9 |  | [alphagbm-prediction-research](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-prediction-research) | AlphaGBM/skills | **70.3** | 21.4 | 15 | Availability guide (external service not released): Interpret a specified prediction event and its settlement  |
-| 10 |  | [fda-qsr-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/fda-qsr-audit-prep) | alirezarezvani/claude-skills | **69.8** | 17.0 | 15 | Use for /compliance-os:fda-qsr-audit-prep, or before an FDA inspection, QMSR internal audit or Form 483 respon |
-| 11 |  | [soc2-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/soc2-audit-prep) | alirezarezvani/claude-skills | **69.8** | 17.0 | 15 | Use for /compliance-os:soc2-audit-prep, or before or during a SOC 2 Type II observation period. |
-| 12 |  | [aims-audit](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/aims-audit) | alirezarezvani/claude-skills | **69.8** | 17.0 | 15 | ISO 42001 AI readiness check. Use before a stage 1 or internal audit, or /compliance-os:aims-audit. |
-| 13 | ↳ | [iso13485-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/iso13485-audit-prep) | alirezarezvani/claude-skills | **69.8** | 17.0 | 15 | Use for /compliance-os:iso13485-audit-prep, or before an ISO 13485 internal audit or DHF closure. |
-| 14 | ↳ | [iso27001-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/iso27001-audit-prep) | alirezarezvani/claude-skills | **69.8** | 17.0 | 15 | Use for /compliance-os:iso27001-audit-prep, or before an ISO 27001 internal, surveillance or stage 1 audit. |
-| 15 |  | [contract-review](https://github.com/evolsb/claude-legal-skill/tree/main/.) | evolsb/claude-legal-skill | **66.8** | 25.4 | 15 | Review legal contracts, NDAs, employment agreements, SaaS terms, and M&A documents. Identifies unfavorable ter |
-| 16 |  | [alphagbm-stocks-course](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-stocks-course) | AlphaGBM/skills | **66.1** | 17.2 | 15 | Navigate the stock course and authorized chapters; do not reproduce locked lessons. |
-| 17 |  | [alphagbm-guide](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-guide) | AlphaGBM/skills | **66.1** | 17.2 | 15 | Choose an AlphaGBM task or dataset, set up your AI host and understand account access; not an instruction to i |
-| 18 |  | [alphagbm-options-course](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-options-course) | AlphaGBM/skills | **66.1** | 17.2 | 15 | Navigate the options course and authorized chapters; do not reproduce locked lessons. |
-| 19 |  | [alphagbm-option-analysis](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-analysis) | AlphaGBM/skills | **66.1** | 17.2 | 15 | Availability guide (external service not released): Analyze an exact option contract, not an entire ticker sca |
-| 20 |  | [alphagbm-opportunities](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-opportunities) | AlphaGBM/skills | **65.9** | 17.1 | 15 | Read dated, eligible stock opportunities from the published opportunity feed. |
-| 21 |  | [ai-act-readiness](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/ai-act-readiness) | alirezarezvani/claude-skills | **65.8** | 17.0 | 15 | EU AI Act readiness: risk tier, duties, deadlines. Load whenever AI ships in the EU or the user asks if the Ac |
-| 22 |  | [compliance-readiness](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/compliance-readiness) | alirezarezvani/claude-skills | **65.8** | 13.0 | 15 | Use for /compliance-os:compliance-readiness, or before adding a framework or planning the annual audit calenda |
-| 23 |  | [alphagbm-data-hk-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-hk-filings) | AlphaGBM/skills | **65.7** | 16.9 | 15 | Availability guide (external service not released): Find Hong Kong issuer announcements; the current website l |
-| 24 |  | [alphagbm-data-options-activity](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-activity) | AlphaGBM/skills | **65.7** | 16.9 | 15 | Availability guide (external service not released): Retrieve scoped option volume, open interest and volume/OI |
-| 25 |  | [alphagbm-data-ndx-history](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ndx-history) | AlphaGBM/skills | **65.7** | 16.8 | 15 | Availability guide (external service not released): Study historical membership and valuation; existing intern |
-| 26 |  | [alphagbm-data-predictions](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-predictions) | AlphaGBM/skills | **65.7** | 16.8 | 15 | Availability guide (external service not released): Retrieve real prediction market contracts and probabilitie |
-| 27 |  | [alphagbm-data-options-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-chain) | AlphaGBM/skills | **65.7** | 16.8 | 15 | Availability guide (external service not released): Retrieve option chain and volatility fields without creati |
-| 28 |  | [alphagbm-data-earnings-calendar](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-earnings-calendar) | AlphaGBM/skills | **65.7** | 16.8 | 15 | Availability guide (external service not released): Find earnings dates with estimated/confirmed status; suppl |
-| 29 |  | [alphagbm-data-commodities](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-commodities) | AlphaGBM/skills | **65.6** | 16.7 | 15 | Availability guide (external service not released): Retrieve supported commodity quotes and historical contrac |
-| 30 |  | [alphagbm-data-stocks](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-stocks) | AlphaGBM/skills | **65.6** | 16.8 | 15 | Availability guide (external service not released): Retrieve stock quotes and fundamentals without generating  |
-| 31 |  | [alphagbm-data-social](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-social) | AlphaGBM/skills | **65.6** | 16.7 | 15 | Availability guide (external service not released): Find technology and investing social discussion data; no c |
-| 32 |  | [alphagbm-data-ashare-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ashare-filings) | AlphaGBM/skills | **65.6** | 16.7 | 15 | Availability guide (external service not released): Retrieve issuer filings and financial-report references wi |
-| 33 |  | [alphagbm-data-supply-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-supply-chain) | AlphaGBM/skills | **65.6** | 16.8 | 15 | Availability guide (external service not released): Query customer and supplier relationships when a licensed  |
-| 34 |  | [alphagbm-data-reports](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-reports) | AlphaGBM/skills | **65.5** | 16.6 | 15 | Find published research and its evidence; distinguish the public catalogue from account-scoped private reports |
-| 35 |  | [alphagbm-data-sentiment](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-sentiment) | AlphaGBM/skills | **65.4** | 16.5 | 15 | Read VIX, VHSI and China technology-growth RSI/MACD background indicators. |
-| 36 |  | [alphagbm-data-macro](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-macro) | AlphaGBM/skills | **65.2** | 16.3 | 15 | Read macro, energy and policy event records; not a complete economic time-series database. |
-| 37 |  | [alphagbm-data-compute](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-compute) | AlphaGBM/skills | **65.1** | 16.3 | 15 | Read H100/B200 perpetual contract data, not physical GPU rental prices. |
-| 38 |  | [alphagbm-data-hynix](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-hynix) | AlphaGBM/skills | **65.1** | 16.2 | 15 | Read published cross-listing, premium and buyback context. |
-| 39 |  | [alphagbm-data-news](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-news) | AlphaGBM/skills | **65.1** | 16.2 | 15 | Retrieve published financial news by topic or company; not research reports. |
-| 40 |  | [terms-of-service](https://github.com/shawnpang/startup-founder-skills/tree/main/skills/terms-of-service) | shawnpang/startup-founder-skills | **61.6** | 23.0 | 15 | When the user needs to draft, review, or update terms of service for their SaaS product or web application. |
+| 6 |  | [gbm-event-attribution](https://github.com/AlphaGBM/skills/tree/main/plugins/alphagbm-research-review/skills/gbm-event-attribution) | AlphaGBM/skills | **73.9** | 25.0 | 15 | AlphaGBM 财报与事件归因。用户输入 /gbm-event-attribution，或问财报为何引发涨跌、公告后的异常波动、电话会预期差时使用；核对公告时间、事前共识与同窗行情，用证据、反事实和替代解释归因。不把行 |
+| 7 |  | [investment-masters](https://github.com/AlphaGBM/skills/tree/main/plugins/alphagbm-investing-methods/skills/investment-masters) | AlphaGBM/skills | **72.3** | 19.4 | 15 | Compare 15 investing-method lenses, explain one approach, or review a company thesis using public evidence. Us |
+| 8 |  | [investigate-first](https://github.com/JuliusBrussee/caveman/tree/main/skills/investigate-first) | JuliusBrussee/caveman | **70.9** | 5.0 | 15 | Diagnose ambiguous failures before editing. Use for unknown causes, intermittent behavior, performance regress |
+| 9 |  | [alphagbm-stock-research](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-stock-research) | AlphaGBM/skills | **70.7** | 21.8 | 15 | Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research. |
+| 10 |  | [alphagbm-option-strategies](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-strategies) | AlphaGBM/skills | **70.6** | 21.8 | 15 | Availability guide (external service not released): Compare cash-backed, covered and protected option strategi |
+| 11 |  | [alphagbm-prediction-research](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-prediction-research) | AlphaGBM/skills | **70.3** | 21.4 | 15 | Availability guide (external service not released): Interpret a specified prediction event and its settlement  |
+| 12 |  | [fda-qsr-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/fda-qsr-audit-prep) | alirezarezvani/claude-skills | **69.8** | 17.0 | 15 | Use for /compliance-os:fda-qsr-audit-prep, or before an FDA inspection, QMSR internal audit or Form 483 respon |
+| 13 |  | [soc2-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/soc2-audit-prep) | alirezarezvani/claude-skills | **69.8** | 17.0 | 15 | Use for /compliance-os:soc2-audit-prep, or before or during a SOC 2 Type II observation period. |
+| 14 |  | [aims-audit](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/aims-audit) | alirezarezvani/claude-skills | **69.8** | 17.0 | 15 | ISO 42001 AI readiness check. Use before a stage 1 or internal audit, or /compliance-os:aims-audit. |
+| 15 | ↳ | [iso13485-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/iso13485-audit-prep) | alirezarezvani/claude-skills | **69.8** | 17.0 | 15 | Use for /compliance-os:iso13485-audit-prep, or before an ISO 13485 internal audit or DHF closure. |
+| 16 | ↳ | [iso27001-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/iso27001-audit-prep) | alirezarezvani/claude-skills | **69.8** | 17.0 | 15 | Use for /compliance-os:iso27001-audit-prep, or before an ISO 27001 internal, surveillance or stage 1 audit. |
+| 17 |  | [contract-review](https://github.com/evolsb/claude-legal-skill/tree/main/.) | evolsb/claude-legal-skill | **66.8** | 25.4 | 15 | Review legal contracts, NDAs, employment agreements, SaaS terms, and M&A documents. Identifies unfavorable ter |
+| 18 |  | [alphagbm-stocks-course](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-stocks-course) | AlphaGBM/skills | **66.1** | 17.2 | 15 | Navigate the stock course and authorized chapters; do not reproduce locked lessons. |
+| 19 |  | [alphagbm-guide](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-guide) | AlphaGBM/skills | **66.1** | 17.2 | 15 | Choose an AlphaGBM task or dataset, set up your AI host and understand account access; not an instruction to i |
+| 20 |  | [alphagbm-options-course](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-options-course) | AlphaGBM/skills | **66.1** | 17.2 | 15 | Navigate the options course and authorized chapters; do not reproduce locked lessons. |
+| 21 |  | [alphagbm-option-analysis](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-analysis) | AlphaGBM/skills | **66.1** | 17.2 | 15 | Availability guide (external service not released): Analyze an exact option contract, not an entire ticker sca |
+| 22 |  | [alphagbm-opportunities](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-opportunities) | AlphaGBM/skills | **65.9** | 17.1 | 15 | Read dated, eligible stock opportunities from the published opportunity feed. |
+| 23 |  | [ai-act-readiness](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/ai-act-readiness) | alirezarezvani/claude-skills | **65.8** | 17.0 | 15 | EU AI Act readiness: risk tier, duties, deadlines. Load whenever AI ships in the EU or the user asks if the Ac |
+| 24 |  | [compliance-readiness](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/compliance-readiness) | alirezarezvani/claude-skills | **65.8** | 13.0 | 15 | Use for /compliance-os:compliance-readiness, or before adding a framework or planning the annual audit calenda |
+| 25 |  | [alphagbm-data-hk-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-hk-filings) | AlphaGBM/skills | **65.7** | 16.9 | 15 | Availability guide (external service not released): Find Hong Kong issuer announcements; the current website l |
+| 26 |  | [alphagbm-data-options-activity](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-activity) | AlphaGBM/skills | **65.7** | 16.9 | 15 | Availability guide (external service not released): Retrieve scoped option volume, open interest and volume/OI |
+| 27 |  | [alphagbm-data-ndx-history](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ndx-history) | AlphaGBM/skills | **65.7** | 16.8 | 15 | Availability guide (external service not released): Study historical membership and valuation; existing intern |
+| 28 |  | [alphagbm-data-predictions](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-predictions) | AlphaGBM/skills | **65.7** | 16.8 | 15 | Availability guide (external service not released): Retrieve real prediction market contracts and probabilitie |
+| 29 |  | [alphagbm-data-options-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-chain) | AlphaGBM/skills | **65.7** | 16.8 | 15 | Availability guide (external service not released): Retrieve option chain and volatility fields without creati |
+| 30 |  | [alphagbm-data-earnings-calendar](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-earnings-calendar) | AlphaGBM/skills | **65.7** | 16.8 | 15 | Availability guide (external service not released): Find earnings dates with estimated/confirmed status; suppl |
+| 31 |  | [alphagbm-data-commodities](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-commodities) | AlphaGBM/skills | **65.6** | 16.7 | 15 | Availability guide (external service not released): Retrieve supported commodity quotes and historical contrac |
+| 32 |  | [alphagbm-data-stocks](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-stocks) | AlphaGBM/skills | **65.6** | 16.8 | 15 | Availability guide (external service not released): Retrieve stock quotes and fundamentals without generating  |
+| 33 |  | [alphagbm-data-social](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-social) | AlphaGBM/skills | **65.6** | 16.7 | 15 | Availability guide (external service not released): Find technology and investing social discussion data; no c |
+| 34 |  | [alphagbm-data-ashare-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ashare-filings) | AlphaGBM/skills | **65.6** | 16.7 | 15 | Availability guide (external service not released): Retrieve issuer filings and financial-report references wi |
+| 35 |  | [alphagbm-data-supply-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-supply-chain) | AlphaGBM/skills | **65.6** | 16.8 | 15 | Availability guide (external service not released): Query customer and supplier relationships when a licensed  |
+| 36 |  | [alphagbm-data-reports](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-reports) | AlphaGBM/skills | **65.5** | 16.6 | 15 | Find published research and its evidence; distinguish the public catalogue from account-scoped private reports |
+| 37 |  | [alphagbm-data-sentiment](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-sentiment) | AlphaGBM/skills | **65.4** | 16.5 | 15 | Read VIX, VHSI and China technology-growth RSI/MACD background indicators. |
+| 38 |  | [alphagbm-data-macro](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-macro) | AlphaGBM/skills | **65.2** | 16.3 | 15 | Read macro, energy and policy event records; not a complete economic time-series database. |
+| 39 |  | [alphagbm-data-compute](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-compute) | AlphaGBM/skills | **65.1** | 16.3 | 15 | Read H100/B200 perpetual contract data, not physical GPU rental prices. |
+| 40 |  | [alphagbm-data-hynix](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-hynix) | AlphaGBM/skills | **65.1** | 16.2 | 15 | Read published cross-listing, premium and buyback context. |
 
 ## Career & Hiring
 
@@ -280,7 +280,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Marketing & Growth
 
-252 skills, 25 in final set. Top 40:
+253 skills, 25 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -338,7 +338,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 5 | ✅ | [avoid-ai-writing](https://github.com/wshobson/agents/tree/main/plugins/avoid-ai-writing/skills/avoid-ai-writing) | wshobson/agents | **80.3** | 20.2 | 15 | Audit and rewrite prose so it stops reading as machine-generated. Use this skill when asked to remove AI-isms, |
 | 6 | ✅ | [ai-writing-detector](https://github.com/conorbronsdon/avoid-ai-writing/tree/main/skills/ai-writing-detector) | conorbronsdon/avoid-ai-writing | **78.9** | 24.0 | 15 | Use when the user asks to detect, scan, audit, score, or flag AI-writing patterns without rewriting the text,  |
 | 7 | ✅ | [content-humanizer](https://github.com/alirezarezvani/claude-skills/tree/main/marketing-skill/skills/content-humanizer) | alirezarezvani/claude-skills | **78.8** | 26.0 | 15 | Make a draft sound less like AI: fix generic, robotic text with rhythm, specifics, personality and brand voice |
-| 8 | ✅ | [research-paper-writing](https://github.com/Master-cai/Research-Paper-Writing-Skills/tree/main/research-paper-writing) | Master-cai/Research-Paper-Writing-Skills | **78.1** | 27.0 | 15 | Improve academic paper writing quality for ML/CV/NLP-style papers with clear section structure, paragraph flow |
+| 8 | ✅ | [research-paper-writing](https://github.com/Master-cai/Research-Paper-Writing-Skills/tree/main/research-paper-writing) | Master-cai/Research-Paper-Writing-Skills | **78.2** | 27.0 | 15 | Improve academic paper writing quality for ML/CV/NLP-style papers with clear section structure, paragraph flow |
 | 9 | ✅ | [visa-doc-translate](https://github.com/affaan-m/ECC/tree/main/skills/visa-doc-translate) | affaan-m/ECC | **77.4** | 21.0 | 15 | Translate visa document images (bank deposit, employment, income, and retirement certificates; HEIC, PNG, or J |
 | 10 | ↳ | [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing/tree/main/.) | conorbronsdon/avoid-ai-writing | **77.3** | 24.3 | 15 | Audit and rewrite content to remove AI writing patterns ("AI-isms"). Use this skill when asked to "remove AI-i |
 | 11 | ↳ | [copy-editing](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/business-marketing/copy-editing) | davila7/claude-code-templates | **77.0** | 23.0 | 15 | When the user wants to edit, review, or improve existing marketing copy. Also use when the user mentions 'edit |
@@ -377,8 +377,8 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 10 | ✅ | [visual-design-foundations](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/visual-design-foundations) | wshobson/agents | **90.1** | 30 | 15 | Apply typography, color theory, spacing systems, and iconography principles to create cohesive visual designs. |
 | 11 | ✅ | [banner-design](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/banner-design) | nextlevelbuilder/ui-ux-pro-max-skill | **89.7** | 26.0 | 15 | Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction optio |
 | 12 | ✅ | [theme-factory](https://github.com/anthropics/skills/tree/main/skills/theme-factory) | anthropics/skills | **89.4** | 25.0 | 15 | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing page |
-| 13 | ✅ | [unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop) | heydamir/unslop | **89.3** | 23.7 | 15 | Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the pr |
-| 14 | ✅ | [brand](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/brand) | nextlevelbuilder/ui-ux-pro-max-skill | **89.3** | 25.6 | 15 | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded  |
+| 13 | ✅ | [brand](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/brand) | nextlevelbuilder/ui-ux-pro-max-skill | **89.3** | 25.6 | 15 | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded  |
+| 14 | ✅ | [unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop) | heydamir/unslop | **89.2** | 23.6 | 15 | Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the pr |
 | 15 |  | [quote-build](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/quote-build) | anthropics/claude-plugins-official | **88.4** | 26.7 | 15 | Produces the make-to-order quote from the intake form, comparable prior jobs and cost history, with every numb |
 | 16 | ✅ | [diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design) | cathrynlavery/diagram-design | **88.2** | 24.6 | 15 | Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data |
 | 17 | ✅ | [design-taste-frontend](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill) | Leonxlnx/taste-skill | **88.0** | 20.0 | 15 | Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashb |
@@ -745,26 +745,26 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 2 | ✅ | [video](https://github.com/coreyhaines31/marketingskills/tree/main/skills/video) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to create video with AI tools or code, or asks which approach to use (screen recording, AI |
 | 3 | ✅ | [video-editing](https://github.com/affaan-m/ECC/tree/main/skills/video-editing) | affaan-m/ECC | **86.4** | 30 | 15 | AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. Covers the full pip |
 | 4 | ✅ | [videodb](https://github.com/affaan-m/ECC/tree/main/skills/videodb) | affaan-m/ECC | **86.4** | 30 | 15 | Ingest, index, search, edit, and monitor video and audio with the VideoDB Python SDK — upload from files, URLs |
-| 5 |  | [agent-wrapped](https://github.com/heygen-com/hyperframes/tree/main/skills/community/agent-wrapped) | heygen-com/hyperframes | **85.4** | 22.0 | 15 | Make a personal Wrapped video from local agent history, memories or supplied notes. Use for “make my Wrapped”, |
-| 6 |  | [figma](https://github.com/heygen-com/hyperframes/tree/main/skills/figma) | heygen-com/hyperframes | **84.4** | 21.0 | 15 | Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconst |
+| 5 |  | [agent-wrapped](https://github.com/heygen-com/hyperframes/tree/main/skills/community/agent-wrapped) | heygen-com/hyperframes | **85.5** | 22.0 | 15 | Make a personal Wrapped video from local agent history, memories or supplied notes. Use for “make my Wrapped”, |
+| 6 |  | [figma](https://github.com/heygen-com/hyperframes/tree/main/skills/figma) | heygen-com/hyperframes | **84.5** | 21.0 | 15 | Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconst |
 | 7 | ✅ | [luma-imagegen](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/luma-imagegen) | davila7/claude-code-templates | **84.0** | 30 | 15 | Use when the user asks to generate images via the Luma AI API (Dream Machine / Photon); collects a prompt and  |
 | 8 | ✅ | [imagegen](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/imagegen) | davila7/claude-code-templates | **84.0** | 30 | 15 | Use when the user asks to generate or edit images via the OpenAI Image API (for example: generate image, edit/ |
 | 9 | ✅ | [sora](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/video/sora) | davila7/claude-code-templates | **84.0** | 30 | 15 | Use when the user asks to generate, remix, poll, list, download, or delete Sora videos via OpenAI\u2019s video |
-| 10 |  | [remotion-to-hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/remotion-to-hyperframes) | heygen-com/hyperframes | **82.6** | 19.2 | 15 | Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remo |
+| 10 |  | [remotion-to-hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/remotion-to-hyperframes) | heygen-com/hyperframes | **82.7** | 19.2 | 15 | Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remo |
 | 11 | ✅ | [transcribe](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/media/transcribe) | davila7/claude-code-templates | **82.0** | 28.0 | 15 | Transcribe audio files to text with optional diarization and known-speaker hints. Use when a user asks to tran |
-| 12 |  | [style-sampling](https://github.com/heygen-com/hyperframes/tree/main/skills/style-sampling) | heygen-com/hyperframes | **81.4** | 18.0 | 15 | Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, |
+| 12 |  | [style-sampling](https://github.com/heygen-com/hyperframes/tree/main/skills/style-sampling) | heygen-com/hyperframes | **81.5** | 18.0 | 15 | Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, |
 | 13 | ✅ | [tasteforge-video](https://github.com/affaan-m/ECC/tree/main/skills/tasteforge-video) | affaan-m/ECC | **81.4** | 25.0 | 15 | Use for file-driven multimodal image, video, and 3D-asset discovery; taste interviews; distill or apply workfl |
 | 14 | ✅ | [remotion-motion-graphics](https://github.com/haidrrrry/claude-remotion-skill/tree/main/remotion-motion-graphics) | haidrrrry/claude-remotion-skill | **81.0** | 30 | 15 | Create and edit professional motion graphics videos with Remotion (React-based video). Use this skill EVERY ti |
 | 15 | ✅ | [javascript-animation](https://github.com/iart-ai/motion-skills/tree/master/skills/javascript-animation) | iart-ai/motion-skills | **80.7** | 28.0 | 15 | This skill should be used when the user asks to "draw every frame in JavaScript", "make an animation with no i |
-| 16 | ✅ | [repo-launch-video](https://github.com/iart-ai/motion-skills/tree/master/skills/repo-launch-video) | iart-ai/motion-skills | **79.7** | 27.0 | 15 | Make a short launch or release video for a software project from its own repository. Reads the README, package |
-| 17 |  | [hyperframes-cli](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-cli) | heygen-com/hyperframes | **79.6** | 20.2 | 15 | HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSO |
-| 18 |  | [reverse-any-video](https://github.com/heygen-com/hyperframes/tree/main/skills/reverse-any-video) | heygen-com/hyperframes | **79.4** | 16.0 | 15 | Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI- |
+| 16 |  | [hyperframes-cli](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-cli) | heygen-com/hyperframes | **79.7** | 20.2 | 15 | HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSO |
+| 17 | ✅ | [repo-launch-video](https://github.com/iart-ai/motion-skills/tree/master/skills/repo-launch-video) | iart-ai/motion-skills | **79.7** | 27.0 | 15 | Make a short launch or release video for a software project from its own repository. Reads the README, package |
+| 18 |  | [reverse-any-video](https://github.com/heygen-com/hyperframes/tree/main/skills/reverse-any-video) | heygen-com/hyperframes | **79.5** | 16.0 | 15 | Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI- |
 | 19 | ✅ | [3d-web-experience](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/3d-web-experience) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | Expert in building 3D experiences for the web - Three.js, React Three Fiber, Spline, WebGL, and interactive 3D |
 | 20 | ✅ | [council](https://github.com/affaan-m/ECC/tree/main/skills/council) | affaan-m/ECC | **78.8** | 22.4 | 15 | Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls. Use when multiple valid p |
 | 21 | ✅ | [video-director](https://github.com/alirezarezvani/claude-skills/tree/main/video/skills/video-director) | alirezarezvani/claude-skills | **78.8** | 26.0 | 15 | Use whenever the user asks you to make, plan or produce a whole video - a launch teaser, promo, explainer, tra |
 | 22 |  | [short-video-distribution](https://github.com/affaan-m/ECC/tree/main/skills/short-video-distribution) | affaan-m/ECC | **78.4** | 22.0 | 15 | Ship a finished vertical video to TikTok, YouTube Shorts, and Instagram Reels. Checks the file against each pl |
 | 23 |  | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft/tree/main/.) | Vincentwei1021/video-shotcraft | **78.2** | 21.0 | 15 | Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot car |
-| 24 |  | [canopy-part-title](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/canopy-part-title) | heygen-com/hyperframes | **78.0** | 18.6 | 15 | Leaves sweep through the frame and part to reveal the headline. HyperFrames block, 1920×1080, 12s, 11 variable |
+| 24 |  | [canopy-part-title](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/canopy-part-title) | heygen-com/hyperframes | **78.1** | 18.6 | 15 | Leaves sweep through the frame and part to reveal the headline. HyperFrames block, 1920×1080, 12s, 11 variable |
 | 25 |  | [chart-animation](https://github.com/iart-ai/motion-skills/tree/master/skills/chart-animation) | iart-ai/motion-skills | **77.9** | 25.2 | 15 | This skill should be used when the user asks to "make a bar chart race", "turn a CSV into a video", "make a mo |
 | 26 |  | [remotion-video](https://github.com/iart-ai/motion-skills/tree/master/skills/remotion-video) | iart-ai/motion-skills | **77.9** | 25.2 | 15 | This skill should be used when the user asks to "make a video with Remotion", "create a programmatic/data-driv |
 | 27 |  | [animated-infographic](https://github.com/iart-ai/motion-skills/tree/master/skills/animated-infographic) | iart-ai/motion-skills | **77.9** | 25.2 | 15 | This skill should be used when the user asks to "make an animated infographic", "create an infographic video", |
@@ -774,13 +774,13 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 31 |  | [fal-ai-media](https://github.com/affaan-m/ECC/tree/main/skills/fal-ai-media) | affaan-m/ECC | **77.4** | 21.0 | 15 | Unified media generation via fal.ai MCP — image, video, and audio. Covers text-to-image (Nano Banana), text/im |
 | 32 |  | [customs-trade-compliance](https://github.com/affaan-m/ECC/tree/main/skills/customs-trade-compliance) | affaan-m/ECC | **77.3** | 21.0 | 15 | Codified customs and trade compliance expertise — HS/HTS tariff classification with GRI rules, commercial invo |
 | 33 |  | [video-podcast-maker-lite](https://github.com/Agents365-ai/video-podcast-maker/tree/main/skills/video-podcast-maker-lite) | Agents365-ai/video-podcast-maker | **76.8** | 26.0 | 15 | Minimal personal narrated-video pipeline — a topic becomes a talking-head-free explainer MP4 (1080p or 4K) via |
-| 34 |  | [hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes) | heygen-com/hyperframes | **76.4** | 17.0 | 15 | Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including lau |
-| 35 |  | [frost-sequence-camera-orbit](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/frost-sequence-camera-orbit) | heygen-com/hyperframes | **76.0** | 16.6 | 15 | An orbiting camera follows an ice logo as it breaks apart, reforms into two text moments, and fades. HyperFram |
-| 36 |  | [wireframe-portal-title](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/wireframe-portal-title) | heygen-com/hyperframes | **76.0** | 16.6 | 15 | A wireframe portal bursts open, the title comes through, then its letters swap into a second phrase. HyperFram |
-| 37 |  | [slideshow](https://github.com/heygen-com/hyperframes/tree/main/skills/slideshow) | heygen-com/hyperframes | **75.4** | 12.0 | 15 | Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mod |
-| 38 |  | [cuboid-carousel](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/cuboid-carousel) | heygen-com/hyperframes | **75.0** | 15.6 | 15 | A chain of bevelled cuboids rides a travelling wave as a content carousel. HyperFrames block, 1920×1080, 6.666 |
-| 39 |  | [glass-shard-title](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/glass-shard-title) | heygen-com/hyperframes | **75.0** | 15.6 | 15 | Glass shards fly in through fog and tile themselves into the headline. HyperFrames block, 1920×1080, 12.16s, 1 |
-| 40 |  | [orbit-card](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/orbit-card) | heygen-com/hyperframes | **75.0** | 15.6 | 15 | A single feature card orbits a dot sphere on approved Blender camera motion. HyperFrames block, 1920×1080, 10s |
+| 34 |  | [hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes) | heygen-com/hyperframes | **76.5** | 17.0 | 15 | Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including lau |
+| 35 |  | [frost-sequence-camera-orbit](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/frost-sequence-camera-orbit) | heygen-com/hyperframes | **76.1** | 16.6 | 15 | An orbiting camera follows an ice logo as it breaks apart, reforms into two text moments, and fades. HyperFram |
+| 36 |  | [wireframe-portal-title](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/wireframe-portal-title) | heygen-com/hyperframes | **76.1** | 16.6 | 15 | A wireframe portal bursts open, the title comes through, then its letters swap into a second phrase. HyperFram |
+| 37 |  | [slideshow](https://github.com/heygen-com/hyperframes/tree/main/skills/slideshow) | heygen-com/hyperframes | **75.5** | 12.0 | 15 | Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mod |
+| 38 |  | [cuboid-carousel](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/cuboid-carousel) | heygen-com/hyperframes | **75.1** | 15.6 | 15 | A chain of bevelled cuboids rides a travelling wave as a content carousel. HyperFrames block, 1920×1080, 6.666 |
+| 39 |  | [glass-shard-title](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/glass-shard-title) | heygen-com/hyperframes | **75.1** | 15.6 | 15 | Glass shards fly in through fog and tile themselves into the headline. HyperFrames block, 1920×1080, 12.16s, 1 |
+| 40 |  | [orbit-card](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/orbit-card) | heygen-com/hyperframes | **75.1** | 15.6 | 15 | A single feature card orbits a dot sphere on approved Blender camera motion. HyperFrames block, 1920×1080, 10s |
 
 ## Game Development
 
@@ -862,7 +862,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 25 |  | [robotics-security](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-security) | arpitg1304/robotics-agent-skills | **66.7** | 22.0 | 13 | Security hardening and best practices for robotic systems, covering SROS2 DDS security, network segmentation,  |
 | 26 |  | [docker-ros2-development](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/docker-ros2-development) | arpitg1304/robotics-agent-skills | **66.6** | 21.9 | 13 | Best practices for Docker-based ROS2 development including multi-stage Dockerfiles, docker-compose for multi-c |
 | 27 |  | [ros2-web-integration](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/ros2-web-integration) | arpitg1304/robotics-agent-skills | **65.4** | 20.7 | 13 | Patterns and best practices for integrating ROS2 systems with web technologies including REST APIs, WebSocket  |
-| 28 |  | [robot-bringup](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-bringup) | arpitg1304/robotics-agent-skills | **64.9** | 20.2 | 13 | Bringing up a complete ROS2 system on a robot's onboard computer: systemd services, launch file composition, o |
+| 28 |  | [robot-bringup](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-bringup) | arpitg1304/robotics-agent-skills | **65.0** | 20.2 | 13 | Bringing up a complete ROS2 system on a robot's onboard computer: systemd services, launch file composition, o |
 | 29 |  | [robotics-software-principles](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-software-principles) | arpitg1304/robotics-agent-skills | **64.7** | 18.0 | 15 | Foundational software design principles applied specifically to robotics module development. Use this skill wh |
 | 30 |  | [armature-authoring](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/armature-authoring) | arpitg1304/robotics-agent-skills | **63.7** | 17.0 | 15 | Create, patch, preflight and run ARMATURE Studio workcells and scripted tasks from JSON with rah author. Use f |
 | 31 |  | [robotics-testing](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-testing) | arpitg1304/robotics-agent-skills | **60.7** | 14.0 | 15 | Testing strategies, patterns, and tools for robotics software. Use this skill when writing unit tests, integra |
@@ -918,87 +918,87 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | Repo | Found via | Skills | In final | Avg top-10 | Stars | License |
 |---|---|--:|--:|--:|--:|---|
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.8 | 125531 | MIT |
-| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.7 | 339998 | MIT |
-| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.1 | 209200 | Apache-2.0 |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 34 | 94.0 | 66957 | MIT |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 351248 | MIT |
-| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 16 | 91.1 | 50131 | Apache-2.0 |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.7 | 165121 | MIT |
-| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.3 | 36163 | MIT |
-| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 173 | 39 | 90.1 | 43903 | MIT |
-| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.0 | 88654 | MIT |
-| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.9 | 66953 | MIT |
-| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 60889 | MIT |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.3 | 31396 | CC-BY-4.0 |
-| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 88.2 | 82772 | MIT |
-| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.0 | 81948 | MIT |
-| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 17 | 0 | 87.7 | 123278 | Apache-2.0 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.5 | 127885 | Apache-2.0 |
-| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 71 | 10 | 87.2 | 144731 | MIT |
-| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.5 | 71168 | MIT |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 15 | 86.4 | 324468 | MIT |
-| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 85.9 | 16225 | Apache-2.0 |
-| [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 85.9 | 112654 | Apache-2.0 |
-| [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | editorial-list | 7 | 1 | 85.5 | 28656 | MIT |
-| [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 13 | 85.5 | 12739 | MIT |
-| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 1 | 84.6 | 66582 | MIT |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 23 | 4 | 84.5 | 66451 | MIT |
-| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 84.1 | 111985 | Apache-2.0 |
-| [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 801 | 21 | 84.0 | 35103 | MIT |
-| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.4 | 127346 | Apache-2.0 |
-| [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 83.2 | 15303 | MIT |
-| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.0 | 27525 | Apache-2.0 |
-| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 11 | 82.8 | 31394 | MIT |
-| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.3 | 85477 | MIT |
-| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 9567 | MIT |
-| [expo/skills](https://github.com/expo/skills) | github-search | 25 | 6 | 81.6 | 4421 | MIT |
-| [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | github-search | 1 | 1 | 81.5 | 8320 | MIT |
-| [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.0 | 1883 | MIT |
-| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 59197 | MIT |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.2 | 215632 | MIT |
-| [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 80.1 | 28826 | MIT |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 18 | 0 | 79.9 | 109792 | Apache-2.0 |
-| [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 79.5 | 11324 | MIT |
-| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 79.2 | 34706 | MIT |
-| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 78.9 | 18377 | Apache-2.0 |
-| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 0 | 78.2 | 27749 | Apache-2.0 |
-| [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | github-search | 1 | 1 | 78.1 | 9097 | MIT |
-| [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | github-search | 16 | 0 | 78.0 | 12377 | MIT |
-| [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 77.9 | 3731 | Apache-2.0 |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.8 | 125603 | MIT |
+| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.7 | 340274 | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.1 | 209326 | Apache-2.0 |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 34 | 94.0 | 67033 | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 351794 | MIT |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 16 | 91.1 | 50160 | Apache-2.0 |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.7 | 165291 | MIT |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.3 | 36219 | MIT |
+| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 173 | 39 | 90.1 | 43916 | MIT |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.0 | 88750 | MIT |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.9 | 67018 | MIT |
+| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 60922 | MIT |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.2 | 31535 | CC-BY-4.0 |
+| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 88.2 | 82838 | MIT |
+| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.0 | 82099 | MIT |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 17 | 0 | 87.7 | 123320 | Apache-2.0 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.5 | 128059 | Apache-2.0 |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 71 | 10 | 87.2 | 144810 | MIT |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.5 | 71255 | MIT |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 330 | 15 | 86.4 | 324641 | MIT |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 85.9 | 16347 | Apache-2.0 |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 85.9 | 112710 | Apache-2.0 |
+| [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | editorial-list | 7 | 1 | 85.5 | 28664 | MIT |
+| [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 13 | 85.5 | 12741 | MIT |
+| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 1 | 84.6 | 66611 | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 23 | 4 | 84.5 | 66576 | MIT |
+| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 84.1 | 112104 | Apache-2.0 |
+| [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 801 | 21 | 84.0 | 35109 | MIT |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.4 | 127466 | Apache-2.0 |
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 27567 | Apache-2.0 |
+| [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 83.2 | 15309 | MIT |
+| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 11 | 82.8 | 31407 | MIT |
+| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.3 | 85590 | MIT |
+| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 9593 | MIT |
+| [expo/skills](https://github.com/expo/skills) | github-search | 25 | 6 | 81.6 | 4423 | MIT |
+| [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | github-search | 1 | 1 | 81.5 | 8324 | MIT |
+| [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.0 | 1888 | MIT |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 59237 | MIT |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.2 | 215901 | MIT |
+| [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 80.1 | 28834 | MIT |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 18 | 0 | 80.0 | 110008 | Apache-2.0 |
+| [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 79.5 | 11326 | MIT |
+| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 79.2 | 34731 | MIT |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 78.9 | 18414 | Apache-2.0 |
+| [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | github-search | 1 | 1 | 78.2 | 9110 | MIT |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 0 | 78.2 | 27805 | Apache-2.0 |
+| [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | github-search | 16 | 0 | 78.0 | 12382 | MIT |
+| [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 77.9 | 3735 | Apache-2.0 |
 | [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills) | github-search | 182 | 2 | 77.6 | 952 | MIT |
-| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 96875 | MIT |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.7 | 130597 | MIT |
-| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.6 | 3297 | MIT |
-| [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 4 | 75.5 | 6781 | MIT |
-| [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3249 | MIT |
-| [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.2 | 9692 | MIT |
+| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 96940 | MIT |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.7 | 130905 | MIT |
+| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.6 | 3323 | MIT |
+| [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 4 | 75.5 | 6794 | MIT |
+| [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3251 | MIT |
+| [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.2 | 9726 | MIT |
 | [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) | github-search | 173 | 11 | 75.0 | 1163 | NOASSERTION |
-| [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | github-search | 2 | 0 | 74.8 | 1754 | MIT |
-| [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 74.7 | 4523 | MIT |
-| [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4166 | 0 | 74.6 | 1587 | MIT |
-| [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 7 | 74.2 | 463 | Apache-2.0 |
-| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 73.7 | 3339 | MIT |
-| [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 0 | 72.4 | 24438 | MIT |
+| [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | github-search | 2 | 0 | 74.8 | 1753 | MIT |
+| [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 74.7 | 4551 | MIT |
+| [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4166 | 0 | 74.6 | 1589 | MIT |
+| [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 7 | 74.2 | 466 | Apache-2.0 |
+| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 73.9 | 3531 | MIT |
+| [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 0 | 72.4 | 24469 | MIT |
 | [evanca/flutter-ai-rules](https://github.com/evanca/flutter-ai-rules) | github-search | 35 | 1 | 71.8 | 683 | MIT |
 | [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) | github-search | 10 | 0 | 70.2 | 1744 | MIT |
 | [BagelHole/DevOps-Security-Agent-Skills](https://github.com/BagelHole/DevOps-Security-Agent-Skills) | github-search | 163 | 0 | 69.3 | 1261 | MIT |
-| [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) | github-search | 22 | 0 | 69.3 | 3675 | MIT |
-| [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | github-search | 15 | 0 | 69.2 | 2085 | MIT |
-| [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | github-search | 34 | 0 | 69.0 | 11875 | MIT |
-| [anthropics/launch-your-agent](https://github.com/anthropics/launch-your-agent) | github-search | 2 | 0 | 69.0 | 1743 | Apache-2.0 |
-| [googleworkspace/cli](https://github.com/googleworkspace/cli) | github-search | 95 | 0 | 68.4 | 32813 | Apache-2.0 |
+| [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) | github-search | 22 | 0 | 69.3 | 3678 | MIT |
+| [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | github-search | 15 | 0 | 69.2 | 2084 | MIT |
+| [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | github-search | 34 | 0 | 69.0 | 11883 | MIT |
+| [anthropics/launch-your-agent](https://github.com/anthropics/launch-your-agent) | github-search | 2 | 0 | 69.0 | 1745 | Apache-2.0 |
+| [AlphaGBM/skills](https://github.com/AlphaGBM/skills) | github-search | 28 | 0 | 68.8 | 3461 | MIT |
+| [googleworkspace/cli](https://github.com/googleworkspace/cli) | github-search | 95 | 0 | 68.4 | 32820 | Apache-2.0 |
 | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | github-search | 31 | 0 | 68.1 | 353 | Apache-2.0 |
 | [LukasNiessen/terrashark](https://github.com/LukasNiessen/terrashark) | github-search | 1 | 0 | 68.1 | 534 | MIT |
-| [AlphaGBM/skills](https://github.com/AlphaGBM/skills) | github-search | 25 | 0 | 67.3 | 3457 | MIT |
-| [evolsb/claude-legal-skill](https://github.com/evolsb/claude-legal-skill) | github-search | 1 | 0 | 66.8 | 537 | MIT |
+| [evolsb/claude-legal-skill](https://github.com/evolsb/claude-legal-skill) | github-search | 1 | 0 | 66.8 | 538 | MIT |
 | [skydoves/compose-performance-skills](https://github.com/skydoves/compose-performance-skills) | github-search | 26 | 0 | 66.8 | 541 | Apache-2.0 |
-| [LukasNiessen/kubernetes-skill](https://github.com/LukasNiessen/kubernetes-skill) | github-search | 1 | 0 | 66.0 | 563 | MIT |
-| [sergiobanhos/generate-icons](https://github.com/sergiobanhos/generate-icons) | github-search | 1 | 0 | 65.5 | 331 | MIT |
-| [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) | github-search | 15 | 0 | 64.2 | 322 | MIT |
+| [LukasNiessen/kubernetes-skill](https://github.com/LukasNiessen/kubernetes-skill) | github-search | 1 | 0 | 66.0 | 564 | MIT |
+| [sergiobanhos/generate-icons](https://github.com/sergiobanhos/generate-icons) | github-search | 1 | 0 | 65.5 | 333 | MIT |
+| [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) | github-search | 15 | 0 | 64.2 | 327 | MIT |
 | [shawnpang/startup-founder-skills](https://github.com/shawnpang/startup-founder-skills) | github-search | 50 | 0 | 63.0 | 411 | MIT |
-| [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.3 | 4109 | MIT |
-| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 39307 | MIT |
-| [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28632 | NOASSERTION |
-| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60262 | NOASSERTION |
+| [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.3 | 4111 | MIT |
+| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 39402 | MIT |
+| [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28633 | NOASSERTION |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60289 | NOASSERTION |
 | [new-silvermoon/awesome-android-agent-skills](https://github.com/new-silvermoon/awesome-android-agent-skills) | github-search | 0 | 0 | — | 1029 | Apache-2.0 |
