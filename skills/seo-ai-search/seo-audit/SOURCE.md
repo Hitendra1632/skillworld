@@ -10,6 +10,6 @@ Rank 7 in SEO & AI Search. Beat 3 similar skill(s).
 
 Also considered:
 
-- seo-audit (AgriciDaniel/claude-seo) — 81.1
+- seo-audit (AgriciDaniel/claude-seo) — 81.2
 - seo-audit (davila7/claude-code-templates) — 72.6
 - seo-audit (alirezarezvani/claude-skills) — 76.4

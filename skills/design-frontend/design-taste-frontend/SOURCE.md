@@ -4,6 +4,6 @@ Vendored by skillworld from **[Leonxlnx/taste-skill](https://github.com/Leonxlnx
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **92.1** | 20.8/25 | 10.0/10 | 13/15 | 25.3/30 | 15/15 | 5/5 |
+| **86.8** | 20.8/25 | 10.0/10 | 13/15 | 20.0/30 | 15/15 | 5/5 |
 
-Rank 8 in Design & Frontend. Beat 0 similar skill(s).
+Rank 14 in Design & Frontend. Beat 0 similar skill(s).

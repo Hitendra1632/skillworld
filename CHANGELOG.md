@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18
+
+- 15 new skills found upstream
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::godot-nodes-scenes`
+- ➖ left final set: `davila7/claude-code-templates::develop-web-game`
+
 ## 2026-12-17
 
 - 168 new skills found upstream
