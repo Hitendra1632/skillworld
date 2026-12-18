@@ -38,6 +38,14 @@ jobs:
       - name: Score, rank and rebuild the final set
         run: python3 scripts/evaluate.py
 
+      - name: Cards, ZIPs, packs and website
+        run: |
+          python3 scripts/cards.py --build
+          python3 scripts/package.py
+          python3 scripts/check_zips.py
+          python3 scripts/packs.py
+          python3 scripts/build_site.py
+
       - name: Commit if anything changed
         run: |
           git config user.name "skillworld-bot"
@@ -49,3 +57,38 @@ jobs:
             git commit -m "Daily update $(date -u +%Y-%m-%d): $(python3 -c 'import json;s=json.load(open("data/summary.json"));print(f"{s[\"winners\"]} skills in final set, {s[\"skills\"]} scored")')"
             git push
           fi
+
+      - name: Publish ZIPs to the skills-latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view skills-latest >/dev/null 2>&1 || \
+            gh release create skills-latest --title "Latest skills" \
+              --notes "Rebuilt daily. Download any skill ZIP and upload it to Claude. See INSTALL.md."
+          gh release upload skills-latest dist/zips/*.zip dist/packs/*.zip --clobber
+          # remove ZIPs of skills that left the final set
+          keep=$(ls dist/zips dist/packs)
+          for a in $(gh release view skills-latest --json assets --jq '.assets[].name'); do
+            echo "$keep" | grep -qx "$a" || gh release delete-asset skills-latest "$a" -y
+          done
+
+      - uses: actions/configure-pages@v5
+        continue-on-error: true   # until GitHub Pages is switched on (Settings -> Pages -> Source: GitHub Actions)
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy-pages:
+    needs: update
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

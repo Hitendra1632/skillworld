@@ -4,6 +4,6 @@ Vendored by skillworld from **[addyosmani/agent-skills](https://github.com/addyo
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **90.9** | 21.9/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 4/5 |
+| **90.8** | 21.9/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 4/5 |
 
 Rank 3 in Product & Business. Beat 0 similar skill(s).

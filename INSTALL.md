@@ -1,0 +1,48 @@
+# How to install a skill in Claude (no code needed)
+
+A skill is a small set of instructions that teaches Claude how to do one job well. Installing one takes about a minute.
+
+You need a Claude account (Free, Pro, Max, Team or Enterprise). Skills work in the Claude app on the web and desktop, and skills you turn on there also load in Claude Code when you sign in with the same account.
+
+## 1. Turn on skills (once)
+
+In Claude, go to **Settings → Capabilities** and switch on **Code execution and file creation**
+(in the newer layout it's called **Create and edit files**). Skills need this.
+
+On Team and Enterprise plans an owner has to enable it first, in **Organization settings → Plugins → Policy**.
+
+## 2. Download the skill
+
+Find a skill on the [skillworld website](https://hitendra1632.github.io/skillworld/) or in the
+[starter packs](README.md#starter-packs-by-role), and click **Download for Claude**.
+**Don't unzip the file.** Claude wants the ZIP as it is.
+
+Direct link format, if you know the skill's name:
+`https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/<skill-name>.zip`
+
+## 3. Upload it to Claude
+
+1. Click **Plugins** in the sidebar (or go to [claude.ai/plugins](https://claude.ai/plugins)).
+2. Click **Add**, then **Upload plugin**.
+3. Choose the ZIP you downloaded. The skill appears under **Your plugins**.
+
+If your sidebar still says **Customize**, go to **Customize → Skills**, click **+**, then **+ Create skill**, then **Upload a skill**.
+
+## 4. Try it
+
+Open a new chat and paste the skill's **Try this** prompt from its card. Claude uses a skill when it fits your request.
+You can also say "use the *skill-name* skill".
+
+## If something goes wrong
+
+- **Upload error:** the ZIP is usually too large or the folder inside doesn't match the skill's name. Our ZIPs are built to avoid both, so re-download the file from skillworld and try again.
+- **I don't see Skills or Plugins:** make sure code execution is on (step 1), then reload the page.
+- **Claude doesn't use the skill:** say its name in your request, for example "use the humanizer skill to rewrite this".
+- **A card says "needs a terminal":** that skill is for developers and isn't offered as a download. See the engineer instructions in the [README](README.md#install).
+
+## Staying safe
+
+Skills can include scripts. Only install skills from sources you trust, and read one before you turn it on if you're unsure.
+skillworld skips any skill whose scan shows risks, such as turning off permission prompts or having no clear license, and keeps the author's credit and license inside every ZIP.
+
+Official help page: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).

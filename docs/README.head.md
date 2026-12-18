@@ -12,6 +12,35 @@ Hundreds of repos now ship `SKILL.md` files for Claude Code, Codex, Cursor and o
 - 🏆 **Publishes** the final set under [`skills/`](skills), grouped by vertical, each with a `SOURCE.md` scorecard and the upstream license
 - 🔁 **Refreshes daily**: a GitHub Action re-pulls every source, re-scores and commits; see [CHANGELOG.md](CHANGELOG.md)
 
+## Not an engineer? Start here
+
+No code needed. It takes about a minute.
+
+1. **Pick** a starter pack for your job below, or search all skills on the **[skillworld website](https://hitendra1632.github.io/skillworld/)**.
+2. **Download** the ZIP. Don't unzip a single skill's ZIP.
+3. **Upload** it to Claude: **Plugins → Add → Upload plugin**. Full steps with troubleshooting: **[INSTALL.md](INSTALL.md)**.
+
+Every skill also has a plain-English card (`CARD.md`) with a "Try this" prompt you can paste straight into Claude.
+
+## Starter packs by role
+
+A pack is a folder of skill ZIPs plus a `START-HERE.md`. Unzip the pack, then upload each skill ZIP to Claude.
+
+| Role | What it's for | Download |
+|---|---|---|
+| **Founder** | Founders testing an idea, pricing it and getting the first customers. | [⬇ Download](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/founder.zip) |
+| **Marketer** | Marketers who write copy, plan content and grow search traffic. | [⬇ Download](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/marketer.zip) |
+| **Writer** | Writers and editors who want clean drafts that sound human. | [⬇ Download](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/writer.zip) |
+| **Designer** | Designers making posters, banners, brand kits and clean interfaces. | [⬇ Download](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/designer.zip) |
+| **Developer** | Developers who want better planning, specs, reviews and write-ups before and after the code. | [⬇ Download](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/developer.zip) |
+| **Product Manager** | Product managers doing customer and competitor research and turning it into decisions. | [⬇ Download](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-manager.zip) |
+| **Teacher** | Teachers and trainers preparing courses, slides and handouts. | [⬇ Download](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/teacher.zip) |
+| **Researcher** | Researchers and students finding, reading and reviewing papers. | [⬇ Download](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/researcher.zip) |
+| **Lawyer & Finance** | People drafting simple legal documents and working with financial files. | [⬇ Download](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/lawyer-finance.zip) |
+| **Job Seeker** | People polishing their résumé material, portfolio and offers. | [⬇ Download](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/job-seeker.zip) |
+
+## For engineers
+
 ## Install
 
 A skill is just a folder with a `SKILL.md` in it. Installing means copying that folder to where your agent looks for skills.
@@ -86,7 +115,7 @@ Copy-Item -Recurse skillworld\skills\engineering\systematic-debugging "$HOME\.cl
 
 Don't install everything. Agents choose worse when they have hundreds of skills loaded. Pick 10–20 from the verticals you actually work in. Some skills also need tools from their original repo (check the skill's `SOURCE.md`), and skills can include scripts, so read one before you install it.
 
-## Starter pack
+## Engineer starter pack
 
 If you only install a handful, start with these:
 
