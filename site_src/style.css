@@ -30,7 +30,6 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 @keyframes drift{from{transform:translate(0,0) rotate(-2deg)}to{transform:translate(18px,-26px) rotate(2deg)}}
 .paused .drift span{animation-play-state:paused}
 .hero .wrap{position:relative;z-index:1}
-.pause{position:absolute;right:20px;top:14px;z-index:2;font:600 .78rem Inter,sans-serif;color:var(--mut);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer}.pause:hover{color:var(--ink)}
 .search{position:relative;max-width:680px;margin:0 auto}.search svg{position:absolute;left:20px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:var(--mut)}
 .search input{width:100%;font:500 1.08rem Inter,system-ui,sans-serif;padding:20px 22px 20px 54px;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 .search input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft),var(--shadow)}
@@ -111,3 +110,10 @@ details.skillmd{margin:30px 0}details.skillmd summary{cursor:pointer;font:600 1.
 .sim a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}.sim a:hover{border-color:var(--acc)}.sim b{display:block}.sim small{color:var(--mut)}
 @media(max-width:700px){section{padding:52px 0}.nav a.hide-s{display:none}.install{padding:24px 18px;border-radius:22px}.hero{padding-top:64px}.bar{grid-template-columns:100px 1fr 46px}.wrap{padding:0 18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}.pills.sub{margin-top:10px}.pills[hidden]{display:none}
+.pill{font:500 .95rem Inter,system-ui,sans-serif;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:.15s}
+.pill:hover{border-color:var(--acc);color:var(--acc)}.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pills.sub .pill{font-size:.88rem;padding:6px 13px;background:var(--tint);border-color:transparent}.pills.sub .pill[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.count{color:var(--mut);font-size:.95rem;margin:16px 0 18px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}

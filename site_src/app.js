@@ -7,12 +7,6 @@ var root=document.documentElement;
 var tb=$('#theme');
 if(tb)tb.addEventListener('click',function(){var d=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',d);try{localStorage.setItem('theme',d)}catch(e){}});
 
-/* hero animation pause */
-var pz=$('#pause');
-if(pz){var hero=$('.hero');
-  try{if(localStorage.getItem('paused')==='1'){hero.classList.add('paused');pz.setAttribute('aria-pressed','true');pz.textContent='Play motion'}}catch(e){}
-  pz.addEventListener('click',function(){var on=hero.classList.toggle('paused');pz.setAttribute('aria-pressed',on);pz.textContent=on?'Play motion':'Pause motion';try{localStorage.setItem('paused',on?'1':'0')}catch(e){}})}
-
 /* tabs (keyboard accessible) */
 $$('.tabs').forEach(function(list){
   var tabs=$$('[role=tab]',list),box=list.parentNode;
@@ -32,7 +26,7 @@ document.addEventListener('click',function(e){
 
 /* home: search, filters, sort */
 var grid=$('#grid');if(!grid)return;
-var cards=$$('.sk',grid),data=null,state={q:'',v:'',top:false,sort:'rank'};
+var cards=$$('.sk',grid),data=null,state={q:'',g:'',v:''};
 var SYN={cover:'resume career job application',letter:'resume career job writing',resume:'cv career job portfolio',cv:'resume career portfolio',slides:'pptx presentation deck powerpoint',slide:'pptx presentation deck powerpoint',presentation:'pptx slides deck',deck:'pptx slides presentation',spreadsheet:'xlsx excel data csv',spreadsheets:'xlsx excel data csv',analyse:'analyze analysis data',analyze:'analysis data statistics',excel:'xlsx spreadsheet',word:'docx document',pdf:'document pdf forms',contract:'legal nda agreement terms',contracts:'legal nda agreement terms',lawyer:'legal contract',legal:'contract nda privacy',trip:'travel itinerary plan',travel:'trip itinerary planning',website:'landing page web frontend seo',ads:'advertising marketing creative copy',email:'newsletter copywriting marketing',blog:'writing seo content',video:'media editing film',image:'media design graphics',teacher:'education lesson course syllabus',lesson:'education teaching course',job:'career resume interview',money:'finance budget accounting',invoice:'finance accounting'};
 var STOP={make:1,using:1,use:1,a:1,an:1,the:1,to:1,my:1,for:1,of:1,and:1,in:1,on:1,with:1,i:1,me:1,want:1,get:1,better:1,at:1,how:1,do:1,is:1,it:1,claude:1};
 function words(s){return s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)}
@@ -58,20 +52,18 @@ function apply(){
       scores[i]=tot;if(tot>max)max=tot}}
   var n=0,list=[];
   for(i=0;i<data.length;i++){var s2=data[i],ok=true;
+    if(state.g&&s2.g!==state.g)ok=false;
     if(state.v&&s2.v!==state.v)ok=false;
-    if(state.top&&!s2.pin)ok=false;
     if(qs.length&&(max===0||scores[i]<max*.45))ok=false;
     cards[i].hidden=!ok;
     if(ok){n++;list.push(i)}}
   list.sort(function(a,b){
-    if(qs.length&&state.sort==='rank'&&scores[a]!==scores[b])return scores[b]-scores[a];
-    if(state.sort==='new')return (data[b].seen||'').localeCompare(data[a].seen||'')||data[b].score-data[a].score;
-    if(state.sort==='stars')return data[b].stars-data[a].stars;
+    if(qs.length&&scores[a]!==scores[b])return scores[b]-scores[a];
     return a-b});
   list.forEach(function(idx,pos){cards[idx].style.order=pos});
   $('#count').textContent=n+' skill'+(n===1?'':'s');
   $('#empty').hidden=n!==0;
-  var t=$('#listtitle');t.textContent=state.q?'Results for “'+state.q+'”':state.v?$('[data-v="'+state.v+'"] b').textContent:'All skills';
+  var t=$('#listtitle');t.textContent=state.q?'Results for “'+state.q+'”':state.v?(vt[state.v]||'Skills'):state.g?$('.pill[data-g="'+state.g+'"]').textContent:'All skills';
 }
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function stars(n){return n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':String(n)}
@@ -81,11 +73,16 @@ fetch('skills.json').then(function(r){return r.json()}).then(function(d){data=d;
   var f=document.createDocumentFragment();for(var i=cards.length;i<data.length;i++){var el=build(data[i]);f.appendChild(el);cards.push(el)}grid.appendChild(f);
   prep();apply()});
 var q=$('#q');q.addEventListener('input',function(){state.q=q.value.trim();$$('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});if(data)apply()});
-$$('.chip').forEach(function(c){c.addEventListener('click',function(){q.value=c.textContent;state.q=c.textContent;$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});state.v='';sync();apply();$('#list').scrollIntoView()})});
-function sync(){$$('.tile').forEach(function(t){t.setAttribute('aria-pressed',t.getAttribute('data-v')===state.v)});$('#vsel').value=state.v}
-$$('.tile').forEach(function(t){t.addEventListener('click',function(){var v=t.getAttribute('data-v');state.v=state.v===v?'':v;sync();apply();$('#list').scrollIntoView()})});
-$('#vsel').addEventListener('change',function(e){state.v=e.target.value;sync();apply()});
-$('#top').addEventListener('change',function(e){state.top=e.target.checked;apply()});
-$('#sort').addEventListener('change',function(e){state.sort=e.target.value;apply()});
-$('#reset').addEventListener('click',function(){q.value='';state={q:'',v:'',top:false,sort:'rank'};$('#top').checked=false;$('#sort').value='rank';$$('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});sync();apply()});
+$$('.chip').forEach(function(c){c.addEventListener('click',function(){q.value=c.textContent;state.q=c.textContent;$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});state.g='';state.v='';sync();apply();$('#list').scrollIntoView()})});
+var vt={};
+function subs(){var box=$('#subs');box.innerHTML='';if(!state.g||!data){box.hidden=true;return}
+  var seen={},list=[];data.forEach(function(s){if(s.g===state.g&&!seen[s.v]){seen[s.v]=1;vt[s.v]=s.vtitle;list.push(s.v)}});
+  if(list.length<2){box.hidden=true;return}
+  var all=document.createElement('button');all.type='button';all.className='pill';all.textContent='Everything';all.setAttribute('aria-pressed',!state.v);all.onclick=function(){state.v='';sync();apply()};box.appendChild(all);
+  list.forEach(function(v){var p=document.createElement('button');p.type='button';p.className='pill';p.textContent=vt[v];p.setAttribute('aria-pressed',state.v===v);p.onclick=function(){state.v=state.v===v?'':v;sync();apply()};box.appendChild(p)});
+  box.hidden=false}
+function sync(){$$('.pill[data-g]').forEach(function(p){p.setAttribute('aria-pressed',p.getAttribute('data-g')===state.g)});$$('.tile').forEach(function(t){t.setAttribute('aria-pressed',t.getAttribute('data-g')===state.g)});subs()}
+function pickG(g,scroll){state.g=state.g===g&&g?'':g;state.v='';if(g){state.q='';q.value='';$$('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')})}sync();apply();if(scroll)$('#list').scrollIntoView()}
+$$('.pill[data-g]').forEach(function(p){p.addEventListener('click',function(){pickG(p.getAttribute('data-g'),false)})});
+$$('.tile').forEach(function(t){t.addEventListener('click',function(){state.g='';pickG(t.getAttribute('data-g'),true)})});
 })();

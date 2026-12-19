@@ -24,6 +24,22 @@ VERTICAL_ORDER = ["writing", "docs-office", "productivity", "career", "marketing
                   "media", "data-ai", "finance-legal", "education", "science-research", "product-strategy", "agents-skills",
                   "engineering", "mobile", "devops-cloud", "security", "gamedev", "robotics"]
 
+GROUPS = [
+    ("write", "Writing and documents", "Letters, reports, slides, spreadsheets, résumés.", ["writing", "docs-office", "productivity", "career", "finance-legal"],
+     '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/>'),
+    ("grow", "Marketing and SEO", "Campaigns, content plans, search rankings.", ["marketing-growth", "seo-ai-search"],
+     '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>'),
+    ("create", "Design and media", "Interfaces, images, video, brand.", ["design-frontend", "media"],
+     '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'),
+    ("think", "Data, AI and research", "Analysis, science, agents, automation.", ["data-ai", "science-research", "agents-skills"],
+     '<path d="M5 20V11M12 20V4M19 20v-6"/>'),
+    ("biz", "Business and learning", "Product thinking, teaching, curriculum.", ["product-strategy", "education"],
+     '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'),
+    ("dev", "Software and engineering", "Code, mobile, cloud, security, games, robots.", ["engineering", "mobile", "devops-cloud", "security", "gamedev", "robotics"],
+     '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'),
+]
+V2G = {v: g[0] for g in GROUPS for v in g[3]}
+
 V_ICON = {
     "engineering": '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
     "design-frontend": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
@@ -303,7 +319,7 @@ def main():
 
     # --- skills.json for client-side search ---
     sj = [dict(name=r["name"], slug=r["slug"], summary=r["summary"], v=r["v"], vtitle=r["vtitle"], score=r["score"], rank=r["rank"], repo=r["s"]["repo"],
-               stars=r["s"]["stars"], lic=r["s"]["license"] or "", pin=bool(r["s"].get("pinned")), seen=r["seen"], who=r["c"]["who_its_for"], new=r["new"]) for r in recs]
+               stars=r["s"]["stars"], lic=r["s"]["license"] or "", pin=bool(r["s"].get("pinned")), seen=r["seen"], who=r["c"]["who_its_for"], new=r["new"], g=V2G.get(r["v"], "dev")) for r in recs]
     json.dump(sj, open(os.path.join(SITE, "skills.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 
     # --- home page ---
@@ -315,12 +331,13 @@ def main():
                 f'<span>{E(s["repo"])} ★ {stars_fmt(s["stars"])}</span><span>{E(s["license"] or "see source")}</span></div>'
                 f'<a class="btn" href="skills/{r["slug"]}/#get">Get this skill</a></article>')
     tiles = ""
-    for v in VERTICAL_ORDER:
-        rs = [r for r in recs if r["v"] == v]
+    for gk, gt, gb, gv, gi in GROUPS:
+        rs = [r for r in recs if r["v"] in gv]
         if not rs: continue
-        tiles += (f'<button class="tile" type="button" data-v="{v}" aria-pressed="false"><div class="ti">{svg(V_ICON.get(v, V_ICON["agents-skills"]))}<span class="n">{len(rs)}</span></div>'
-                  f'<b>{E(titles.get(v, v))}</b><small>{E(", ".join(r["name"] for r in rs[:3]))}</small></button>')
-    opts = "".join(f'<option value="{v}">{E(titles.get(v, v))}</option>' for v in VERTICAL_ORDER if v in by_v)
+        tiles += (f'<button class="tile" type="button" data-g="{gk}" aria-pressed="false"><div class="ti">{svg(gi)}<span class="n">{len(rs)}</span></div>'
+                  f'<b>{E(gt)}</b><small>{E(gb)}</small></button>')
+    pills = '<button class="pill" type="button" data-g="" aria-pressed="true">All</button>' + "".join(
+        f'<button class="pill" type="button" data-g="{g[0]}" aria-pressed="false">{E(g[1])}</button>' for g in GROUPS)
     drift = "".join(f'<span><i></i>{E(r["name"])}</span>' for r in [x for x in recs if x["level"] != "engineer"][:6])
     chips = "".join(f'<button class="chip" type="button" aria-pressed="false">{E(t)}</button>' for t in ["Write a cover letter", "Make slides", "Analyse a spreadsheet", "Plan a trip", "Review a contract"])
     nz = sum(1 for r in recs if r["zip"])
@@ -334,7 +351,7 @@ def main():
     rbars = "".join(f'<div class="bar"><span>{n}</span><i><b style="width:{pct}%"></b></i><span>{pts}</span></div>' for n, pct, pts in
                     [("Instruction quality", 100, "30 pts"), ("Adoption", 83, "25 pts"), ("Spec compliance", 50, "15 pts"), ("Safety", 50, "15 pts"), ("Freshness", 33, "10 pts"), ("Human curation", 17, "5 pts")])
     ico = lambda p: f'<div class="ico">{svg(p)}</div>'
-    home = f'''<section class="hero" id="home"><div class="drift" aria-hidden="true">{drift}</div><button id="pause" class="pause" type="button" aria-pressed="false">Pause motion</button>
+    home = f'''<section class="hero" id="home"><div class="drift" aria-hidden="true">{drift}</div>
 <div class="wrap"><p class="eyebrow">Agent Skills for Claude</p><h1>Teach Claude <em>new skills</em> in one click.</h1>
 <p class="sub">The best Agent Skills on GitHub, tested, ranked and refreshed every day.</p>
 <div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What do you want Claude to get better at?" aria-label="Search skills" autocomplete="off"></div>
@@ -348,12 +365,10 @@ def main():
 <div class="steps"><div class="step"><div class="art" aria-hidden="true"><div class="mock-search">{svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 16)} make slides<b></b></div></div><h3>Find a skill</h3><p>Search for the job, or browse by category.</p></div>
 <div class="step"><div class="art" aria-hidden="true"><div class="mock-dl">{I_DL}</div></div><h3>Download it</h3><p>One button gives you a small ZIP file. No need to unzip it.</p></div>
 <div class="step"><div class="art" aria-hidden="true"><div class="mock-tog">pptx <i></i></div></div><h3>Add it to Claude</h3><p>Upload the ZIP in Claude and switch it on. That is it.</p></div></div></div></section>
-<section id="browse"><div class="wrap"><p class="eyebrow">Browse by category</p><h2>Pick a job. See the best skills for it.</h2><div class="tiles">{tiles}</div></div></section>
+<section id="browse"><div class="wrap"><p class="eyebrow">Browse by category</p><h2>Six places to start.</h2><div class="tiles">{tiles}</div></div></section>
 <section id="list" class="tight"><div class="wrap"><h2 id="listtitle">All skills</h2>
-<div class="toolbar"><label for="vsel" style="position:absolute;left:-9999px">Category</label><select id="vsel"><option value="">All categories</option>{opts}</select>
-<label class="tog"><input type="checkbox" id="top"> Top picks only</label>
-<label for="sort" style="position:absolute;left:-9999px">Sort</label><select id="sort"><option value="rank">Sort: Rank</option><option value="new">Sort: Newest</option><option value="stars">Sort: Most stars</option></select>
-<button class="btn ghost" id="reset" type="button" style="padding:9px 16px">Reset</button><span class="count" id="count" aria-live="polite">{len(recs)} skills</span></div>
+<div class="pills" id="pills" role="group" aria-label="Category">{pills}</div><div class="pills sub" id="subs" role="group" aria-label="Sub-category" hidden></div>
+<div class="count" id="count" aria-live="polite">{len(recs)} skills</div>
 <div class="grid" id="grid">{"".join(card(r) for r in recs[:PRERENDER])}</div><div class="empty" id="empty" hidden>No skill matches that yet. Try a simpler word, or <a href="{REPO}/issues/new?template=suggest-a-repo.md">suggest a repo</a>.</div></div></section>
 <section id="install"><div class="wrap"><div class="install"><p class="eyebrow">Install in 60 seconds</p><h2>Three ways in. Pick yours.</h2>{install_block(None, packs, bundle_info)}</div></div></section>
 <section id="how-we-rank"><div class="wrap"><p class="eyebrow">How we rank</p><h2>Scored the same way, every day.</h2>
