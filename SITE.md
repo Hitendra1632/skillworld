@@ -49,7 +49,7 @@ All headline and section text is in the `home` template inside `main()` in `scri
 
 ## Change the colours or fonts
 
-Open `site_src/style.css`. The top two lines define every colour as variables (`--acc` is the one accent colour, light and dark). Fonts are Fraunces (headlines) and Inter (body), loaded from Google Fonts with `display=swap` in the `FONTS` constant in `build_site.py`.
+Open `site_src/style.css`. The top two lines define every colour as variables (`--acc` is the one accent colour, light and dark). Theme v3 is "ink and coral": cool off-white page, near-black text, one coral accent (`#cf3f1a` light, `#ff7a59` dark; white text on it is 4.8:1, dark text on the dark-mode coral is 7.5:1) used only for the headline italic, eyebrows, numbers and the main button. Audience tags are colour-coded through `data-aud` and the `--t-<audience>` tint pairs at the end of the stylesheet: add a light and a dark pair for any new audience. Do not go back to brown or change the palette without asking the owner. Fonts are Fraunces (headlines) and Inter (body), loaded from Google Fonts with `display=swap` in the `FONTS` constant in `build_site.py`.
 
 ## Built-in safety checks
 

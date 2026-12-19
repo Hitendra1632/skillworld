@@ -127,7 +127,7 @@ def sentences(desc):
 
 # ---------- page shell ----------
 THEME_JS = "(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()"
-FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c4a2d'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23fff'/%3E%3C/svg%3E"
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23cf3f1a'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23fff'/%3E%3C/svg%3E"
 
 def fonts_html(root):
     # Fonts are self-hosted (site_src/fonts); preload the two used above the fold.
@@ -151,7 +151,7 @@ def page(title, desc, body, root, path):
     return (f'<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">'
-            f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#fbf8f3">'
+            f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#f7f8fa">'
             f'<script>{THEME_JS}</script>{fonts_html(root)}<link rel="stylesheet" href="{root}style.css"></head><body>'
             f'<a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{body}</main>{foot}<script src="{root}app.js" defer></script></body></html>')
 
@@ -284,7 +284,7 @@ def recipe_card(rc, root=""):
     chain = "".join(f'<span>{E(s["skill"])}</span>' for s in rc["steps"][:4]) + (f'<span class="more">+{len(rc["steps"]) - 4}</span>' if len(rc["steps"]) > 4 else "")
     outs = ", ".join(rc["outputs"][:4]) + ("…" if len(rc["outputs"]) > 4 else "")
     text = " ".join([rc["title"], rc["one_liner"], rc["audience"], " ".join(rc["skills"]), " ".join(rc["outputs"])]).lower()
-    return (f'<article class="rc" data-t="{E(text)}"><span class="aud">{E(rc["audience"])}</span><h3><a href="{root}recipes/{rc["slug"]}/">{E(rc["title"])}</a></h3><p>{E(rc["one_liner"])}</p>'
+    return (f'<article class="rc" data-t="{E(text)}"><span class="aud" data-aud="{E(rc["audience"])}">{E(rc["audience"])}</span><h3><a href="{root}recipes/{rc["slug"]}/">{E(rc["title"])}</a></h3><p>{E(rc["one_liner"])}</p>'
             f'<div class="chain" aria-label="Steps">{chain}</div><p class="gets"><b>You get:</b> {E(outs)}</p>'
             f'<div class="rmeta"><span>{len(rc["steps"])} steps</span><span>about {E(rc["time_estimate"])}</span><span>Free</span></div>'
             f'<a class="btn" href="{root}recipes/{rc["slug"]}/#get">Get this recipe</a></article>')
