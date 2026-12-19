@@ -2,7 +2,7 @@
 
 Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page.
 
-**For:** jobseeker · **Time:** 35 min · **Needs:** code execution
+**For:** jobseeker · **Time:** 35 min · **Needs:** nothing
 
 ## Steps
 

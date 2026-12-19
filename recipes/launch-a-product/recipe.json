@@ -34,7 +34,7 @@
       ],
       "produces": "concept.md",
       "checkpoint": false,
-      "how": "This skill is interactive: ask at most 3 questions, then write concept.md directly into the output folder (not into docs/)."
+      "how": "This skill is interactive: ask at most 3 questions, then write concept.md directly into the output folder (not into docs/). Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
     },
     {
       "id": "competitors",
@@ -46,7 +46,7 @@
       ],
       "produces": "competitors.md",
       "checkpoint": false,
-      "how": "If a web search tool is available, search first, cite sources, and mark unverified names [to confirm]. If you cannot search, do not invent company names, prices or numbers: describe the types of alternatives, mark names as [to confirm], and ask the person for names they know."
+      "how": "If a web search tool is available, search first, cite sources, and mark unverified names [to confirm]. If you cannot search, do not invent company names, prices or numbers: describe the types of alternatives, mark names as [to confirm], and ask the person for names they know. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
     },
     {
       "id": "positioning",
@@ -58,29 +58,31 @@
       ],
       "produces": "positioning.md",
       "checkpoint": true,
-      "how": "Write positioning.md in the output folder as a plain document (audience, problem, promise, proof). Do not create other files."
+      "how": "Write positioning.md in the output folder as a plain document (audience, problem, promise, proof). Do not create other files. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
     },
     {
       "id": "landing",
       "skill": "copywriting",
       "goal": "Write the landing page copy from the positioning.",
       "takes": [
-        "positioning.md"
+        "positioning.md",
+        "concept.md"
       ],
       "produces": "landing-page-copy.md",
       "checkpoint": false,
-      "how": "Write landing-page-copy.md only. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP."
+      "how": "Write landing-page-copy.md only. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers, scenarios) as [to confirm] or [example]. Do not add features that concept.md does not list, such as tracking views; leave them out rather than marking them. In the FAQ, say only 'about 8 weeks' and mark any beta date [to confirm]. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
     },
     {
       "id": "posts",
       "skill": "social",
       "goal": "Write launch posts for the main social networks.",
       "takes": [
-        "positioning.md"
+        "positioning.md",
+        "concept.md"
       ],
       "produces": "launch-posts.md",
       "checkpoint": false,
-      "how": "Write launch-posts.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP."
+      "how": "Write launch-posts.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP. Mark example scenarios [example]. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
     },
     {
       "id": "plan",
@@ -88,11 +90,12 @@
       "goal": "Plan the launch from early access to announcement day.",
       "takes": [
         "positioning.md",
-        "landing-page-copy.md"
+        "landing-page-copy.md",
+        "concept.md"
       ],
       "produces": "launch-plan.md",
       "checkpoint": false,
-      "how": "Write launch-plan.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP."
+      "how": "Write launch-plan.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP. The phases and dates here are the source of truth; landing FAQ dates must match them. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
     },
     {
       "id": "deck",
@@ -100,11 +103,12 @@
       "goal": "Build a short pitch deck from the positioning and competitor notes.",
       "takes": [
         "positioning.md",
-        "competitors.md"
+        "competitors.md",
+        "concept.md"
       ],
       "produces": "pitch-deck.pptx",
       "checkpoint": true,
-      "how": "Keep it to 8 slides or fewer. Check python-pptx or pptxgenjs is installed first. If neither works, write pitch-deck.md as a slide-by-slide outline and put SIMULATED on its first line. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP."
+      "how": "Keep it to 8 slides or fewer. Check python-pptx or pptxgenjs is installed first. If neither works, write pitch-deck.md as a slide-by-slide outline and put SIMULATED on its first line. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
     }
   ],
   "fallbacks": {

@@ -61,7 +61,7 @@
       ],
       "produces": "offer.md",
       "checkpoint": false,
-      "how": "Keep scope and support length modest; pricing may adjust tiers, so mark the offer as tier-dependent."
+      "how": "Keep scope and support length modest; pricing may adjust tiers, so mark the offer as tier-dependent. No contrast phrasing, no salesy wording."
     },
     {
       "id": "pricing",
@@ -74,7 +74,7 @@
       ],
       "produces": "pricing.md",
       "checkpoint": false,
-      "how": "This skill is built for software pricing. Adapt it to a fixed-price or day-rate service and give two or three package options. Mark every price, payment term and support length [to confirm] unless the freelancer gave it. Afterward reconcile with offer.md: update offer.md or note which tier each scope item, bonus and support period belongs to."
+      "how": "This skill is built for software pricing. Adapt it to a fixed-price or day-rate service and give two or three package options. Mark every price, payment term and support length [to confirm] unless the freelancer gave it. Afterward reconcile with offer.md: update offer.md or note which tier each scope item, bonus and support period belongs to. No contrast phrasing, no salesy wording."
     },
     {
       "id": "proposal",
@@ -87,7 +87,7 @@
       ],
       "produces": "proposal.md",
       "checkpoint": true,
-      "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. End with a line: 'Draft for the freelancer to review before sending.' If packages differ, list features per tier (or copy the tier table from pricing.md); do not present the top-tier feature set as the base deliverable. Mark every price and payment term [to confirm] if the freelancer has not given them."
+      "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. End with a line: 'Draft for the freelancer to review before sending.' If packages differ, list features per tier (or copy the tier table from pricing.md); do not present the top-tier feature set as the base deliverable. Mark every price and payment term [to confirm] if the freelancer has not given them. Write in first person as the freelancer; use their name only in the header and About, never in body text. Do not state the hourly rate behind a fixed price unless the freelancer asks. Do not present a hypothesis from client-insights.md (for example that a deadline is firm) as the client's stated position; use the client's own words from the brief. Mark every deliverable the freelancer did not state [to confirm] (training sessions, cheat sheets, notifications, defect-fix and guarantee terms), as well as prices and payment terms. Add nothing the inputs do not support. No contrast phrasing."
     },
     {
       "id": "word",
@@ -98,7 +98,7 @@
       ],
       "produces": "proposal.docx",
       "checkpoint": false,
-      "how": "If python-docx or node docx is missing, write proposal-outline.md (headings and tables as markdown) and say it is an outline. Save all files in ./win-a-client-output/."
+      "how": "If python-docx or node docx is missing, write proposal-outline.md instead of proposal.docx: label it 'SIMULATED proposal.docx' at the top, and include every heading and the full package table from proposal.md as markdown (the same structure as proposal.md). Save all files in ./win-a-client-output/."
     },
     {
       "id": "nda",
@@ -111,7 +111,7 @@
       ],
       "produces": "nda-draft.md",
       "checkpoint": false,
-      "how": "Fill what you know and use clear [PLACEHOLDERS] for the rest. Add at the top: 'Draft for a qualified lawyer to review. This is not legal advice.'"
+      "how": "Fill what you know and use clear [PLACEHOLDERS] for the rest. Add at the top: 'Draft for a qualified lawyer to review. This is not legal advice.' Do not mention test assumptions or harness text in the draft; write 'assumed, to confirm' instead."
     }
   ],
   "fallbacks": {},

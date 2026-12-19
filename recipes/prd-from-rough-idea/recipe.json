@@ -47,7 +47,7 @@
    ],
    "produces": "idea-brief.md",
    "checkpoint": true,
-   "how": "This skill is an interview. Ask at most 4 questions, one at a time, each with your best guess attached; skip any question the inputs already answer. Then show the 'Here's what I now think you want' summary (outcome, user, why now, success, constraint, out of scope) and wait for a clear yes. Write it as idea-brief.md in the output folder, not in docs/intent. Do not start the PRD in the same turn as the question round. If no user is available (unattended or test run), do not wait: mark each answer 'assumed', label the summary 'checkpoint simulated', and never state a number (such as a confidence percentage) that is not in the inputs."
+   "how": "This skill is an interview. Ask at most 4 questions, one at a time, each with your best guess attached; skip any question the inputs already answer. Then show the 'Here's what I now think you want' summary (outcome, user, why now, success, constraint, out of scope) and wait for a clear yes. Write it as idea-brief.md in the output folder, not in docs/intent. Do not start the PRD in the same turn as the question round. If no user is available (unattended or test run), do not wait: mark each answer 'assumed', label the summary 'checkpoint simulated', and never state a number (such as a confidence percentage) that is not in the inputs. In an unattended run, write idea-brief.md as a clean brief (the summary sections only, no simulation or meta text) and put the questions, guesses and assumption log in a short 'Appendix: assumptions' at the end. Do not add facts, numbers or channels that are not in the inputs; mark them [to confirm]."
   },
   {
    "id": "prd",
@@ -59,7 +59,7 @@
    ],
    "produces": "prd.md",
    "checkpoint": true,
-   "how": "Use the One-Page PRD template from the skill's PRD references and fill every section. Write prd.md directly; do not run the scripts and do not invent current values. Where a number is not in known_numbers write '[unknown: measure first]' in the Current column. Always include an explicit out-of-scope list and 3 to 5 open questions."
+   "how": "Use the One-Page PRD template from the skill's PRD references and fill every section. Write prd.md directly; do not run the scripts and do not invent current values. Where a number is not in known_numbers write '[unknown: measure first]' in the Current column. Always include an explicit out-of-scope list and 3 to 5 open questions. The Timeline section is a proposal: label it 'assumed' and give no dates the inputs do not support. If the rank step finds the effort does not fit the constraint, the rank step appends that finding to the Risks section of prd.md so both files agree. Do not add roles, channels or features that are not in the brief; mark them [to confirm]. No contrast phrasing ('not X, it's Y')."
   },
   {
    "id": "stories",
@@ -71,7 +71,7 @@
    ],
    "produces": "user-stories.md",
    "checkpoint": false,
-   "how": "Do not publish anything to an issue tracker, do not explore any code, do not add labels. Use only the 'User Stories' and 'Out of Scope' parts of the spec template, plus a short 'Problem' and 'Solution' line at the top. Write user-stories.md in the output folder. 10 to 20 stories, one line each, in the form 'As a ..., I want ..., so that ...'. This skill is not model-invocable and expects a repo and a tracker: read its SKILL.md and follow it directly with the inputs given (no interview, no publishing). Every story must describe a user capability, not an outcome metric (no 'I want fewer calls'). Do not add channels or features that are not in the brief or PRD; if you must, mark them [to confirm]."
+   "how": "Do not publish anything to an issue tracker, do not explore any code, do not add labels. Use only the 'User Stories' and 'Out of Scope' parts of the spec template, plus a short 'Problem' and 'Solution' line at the top. Write user-stories.md in the output folder. 10 to 20 stories, one line each, in the form 'As a ..., I want ..., so that ...'. This skill is not model-invocable and expects a repo and a tracker: read its SKILL.md and follow it directly with the inputs given (no interview, no publishing). Every story must describe a user capability, not an outcome metric (no 'I want fewer calls'). Do not add channels or features that are not in the brief or PRD; if you must, mark them [to confirm]. Every story must trace to the brief or the PRD scope. A story for a role or capability not in the PRD (for example a support agent view) is marked [to confirm] or dropped. Constraints and out-of-scope items are not stories (no 'I want my payment kept as is'); put them under Out of Scope. The to-spec skill is disable-model-invocation and conflicts with 'no publish': this recipe's no-publish, no-tracker rules override the skill. No contrast phrasing."
   },
   {
    "id": "rank",
@@ -84,7 +84,7 @@
    ],
    "produces": "rice-priorities.md",
    "checkpoint": false,
-   "how": "Group the stories into 5 to 8 features, score each with RICE (reach, impact, confidence, effort) and rank. You may run the skill's rice_prioritizer.py script on a small CSV if code can run; otherwise do the arithmetic by hand. Label every score a guess unless it comes from known_numbers. End with a plain-English 'build first / later / not now' list and the one assumption most likely to change the order. Enabling work such as tracking events is not a customer feature: do not give it reach equal to all orders; list it as a prerequisite outside the RICE ranking. Check the arithmetic (reach x impact x confidence / effort), and check that total effort fits the stated constraint (team size x weeks); flag the gap if it does not."
+   "how": "Group the stories into 5 to 8 features, score each with RICE (reach, impact, confidence, effort) and rank. You may run the skill's rice_prioritizer.py script on a small CSV if code can run; otherwise do the arithmetic by hand. Label every score a guess unless it comes from known_numbers. End with a plain-English 'build first / later / not now' list and the one assumption most likely to change the order. Enabling work such as tracking events is not a customer feature: do not give it reach equal to all orders; list it as a prerequisite outside the RICE ranking. Check the arithmetic (reach x impact x confidence / effort), and check that total effort fits the stated constraint (team size x weeks); flag the gap if it does not. Give each non-base reach value a stated ratio to the base reach (for example 'conflict cases = 30% of attempts') so every guess is traceable. Bundle features that cannot ship alone before scoring; do not rank them separately and explain them away afterwards. Every ranked feature must come from a story not marked [to confirm], or be flagged as scope creep. If effort does not fit the constraint, append the capacity finding to the Risks section of prd.md. No contrast phrasing."
   }
  ],
  "fallbacks": {
@@ -95,7 +95,7 @@
    "doc-coauthoring"
   ],
   "stories": [
-   "spec-driven-development"
+   "writing-plans"
   ]
  },
  "first_prompt": "Run the prd-from-rough-idea recipe. My idea is: <describe it, however rough>",

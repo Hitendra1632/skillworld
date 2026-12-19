@@ -63,7 +63,7 @@
     ],
     "produces": "interpretation.md",
     "checkpoint": true,
-    "how": "Only use the skill's analysis part: go through its checklist (sample size reached, significance, effect size, guardrails, early peeking, segments). Do not design a new test and do not ask setup questions. Write interpretation.md ending with what the result supports, what it does not, and a suggested decision. If the test was checked early, state the multiple-looks correction as an approximation (about 0.02 for three looks, rule of thumb, not computed) and say the ab-testing skill has no peeking-correction guidance. Record the checkpoint as 'confirmed by the person' or 'auto-approved (no one to ask)'; ask the person to confirm before the readout."
+    "how": "Read the ab-testing SKILL.md and follow only its analysis part directly with the inputs given: go through its checklist (sample size reached, significance, effect size, guardrails, early peeking, segments). Do not design a new test and do not ask setup questions. If the minimum detectable effect is missing, write the sample-size item exactly as 'Reached on volume; power unverified'. Do not add facts that are not in the inputs; mark gaps [to confirm]. Decision rule: recommend either a rerun with a pre-registered plan or shipping with monitoring. Do not suggest 'extend' (continuing data collection past the plan) and forbid it in the same file. Write interpretation.md ending with what the result supports, what it does not, and a suggested decision. No contrast phrasing anywhere, including 'not X, it's Y', 'X but not Y' and 'promising but not confirmed'; state each point on its own. If the test was checked early, state the multiple-looks correction as an approximation (about 0.02 for three looks, rule of thumb, not computed) and say the ab-testing skill has no peeking-correction guidance. Record the checkpoint as 'confirmed by the person' or 'auto-approved (no one to ask)'; ask the person to confirm before the readout."
    },
    {
     "id": "readout",
@@ -76,7 +76,7 @@
     ],
     "produces": "readout.md",
     "checkpoint": false,
-    "how": "Write readout.md in one pass from the files named; do not run the skill's interactive stages. Keep it to one page: question, result, how sure, recommendation, what is not known. Avoid contrast phrasing like 'not X but Y'. End with: 'Draft for the analyst to review before sharing.'"
+    "how": "Write readout.md in one pass from the files named; do not run the skill's interactive stages. Keep it to one page: question, result, how sure, recommendation, what is not known. No contrast phrasing ('not X but Y', 'X but not Y'). Add no facts beyond the files named; mark gaps [to confirm]. End with: 'Draft for the analyst to review before sharing.'"
    }
   ],
   "skills": [
@@ -88,10 +88,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/ab-test-readout.zip",
-  "bytes": 56344,
-  "sha256": "f6b6671ce57d6d1ee051e4d236e426c3ae01c766f88c9ef8f9677036447bda4e",
+  "bytes": 57039,
+  "sha256": "3fffd71f549263ca101f6b5a54e86ba281bb989c3a72b1415ca43c7bf8a35a4e",
   "conductor_zip": "dist/recipes/conductors/recipe-ab-test-readout.zip",
-  "conductor_sha256": "9501e0c9338a0482ee745e26ba64790af762d53a31be58e0b7d8d0a43424c088",
+  "conductor_sha256": "b5e234c7547b7e64d7bafac69f79a828919c4ff6d3d82fc5eb47701876f2ade4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-test-readout.zip"
  },
  {
@@ -155,7 +155,7 @@
     ],
     "produces": "product-context.md",
     "checkpoint": true,
-    "how": "Write product-context.md directly in the output folder, not in .agents/. Draft from the inputs only; do not read a codebase. Mark anything unknown as ASK instead of guessing. Ask at most 3 questions. If the inputs do not say whether customers may be quoted in ads, ask that as one of the questions. Brand colours are brand facts, not product facts."
+    "how": "Write product-context.md directly in the output folder, not in .agents/. Draft from the inputs only; do not read a codebase. Mark anything unknown as ASK instead of guessing. Ask at most 3 questions. If the inputs do not say whether customers may be quoted in ads, ask that as one of the questions. Brand colours are brand facts, not product facts. Read the skill's SKILL.md and follow it directly with the inputs given, skipping its codebase and .agents/ defaults. If the price has no currency, ask for the currency again at this checkpoint, and keep the price out of all copy until it is given."
    },
    {
     "id": "language",
@@ -180,7 +180,7 @@
     ],
     "produces": "ad-angles-and-copy.md",
     "checkpoint": true,
-    "how": "Generate from scratch (mode 1) and write the file directly. Treat customer-language.md as the grounded inputs, so do not stop to ask for folders. Every angle cites a numbered quote or is labelled 'untested idea'. Show the character count next to each line and keep within the platform limits; count every character exactly (use a script if you can, hand counts are often wrong). Give each angle a one-line test idea naming the number to watch. No invented statistics, testimonials or guarantees. Quote customers only verbatim; any paraphrase must keep their meaning, timing and amounts exactly (no 'worth it', no comparison the customer did not make). Never put placeholders such as [to confirm] inside a copy line; put them in a note or leave that line out of the ready-to-run set. Do not describe the product's own light or colour from brand_notes. Label Meta's 125/40/30 as 'recommended' and Google's 30/90 as hard limits."
+    "how": "Generate from scratch (mode 1) and write the file directly. Treat customer-language.md as the grounded inputs, so do not stop to ask for folders. Every angle cites a numbered quote or is labelled 'untested idea'. Show the character count next to each line and keep within the platform limits; count every character exactly (use a script if you can, hand counts are often wrong). Give each angle a one-line test idea naming the number to watch. No invented statistics, testimonials or guarantees. Quote customers only verbatim; any paraphrase must keep their meaning, timing and amounts exactly (no 'worth it', no comparison the customer did not make). Never put placeholders such as [to confirm] inside a copy line; put them in a note or leave that line out of the ready-to-run set. Do not describe the product's own light or colour from brand_notes. Label Meta's 125/40/30 as 'recommended' and Google's 30/90 as hard limits. Every line in ad-angles-and-copy.md must be within its hard limit before the file is saved; fix over-limit lines in this step and never leave them marked OVER for polish. Meta descriptions, Google headline 3 and Google descriptions must differ across angles, so the angles test different things. An offer fact such as 'Free delivery' may appear in at most 2 of the 5 angles, or in one headline slot only. When a headline turns one customer's report into a product outcome, attribute it ('one customer says') or keep it as quote text only; never state it as the product's own performance. Avoid vague effect promises ('see what X does for your Y'). Use 'not X' contrast headlines in at most one or two angles; no contrast phrasing in the other copy. If a quote contains a price objection and price or currency is unconfirmed, skip that quote as primary text or mark it 'needs currency'. Read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "pictures",
@@ -192,7 +192,7 @@
     ],
     "produces": "image-briefs.md",
     "checkpoint": false,
-    "how": "Write briefs only (subject, setting, text on image, size, what to avoid). Do not generate images, call any service or ask for API keys. Show only what the product facts say it has. Include the size for each brief, and give the exact word count of any text on the image (count with a script)."
+    "how": "Write briefs only (subject, setting, text on image, size, what to avoid). Do not generate images, call any service or ask for API keys. Show only what the product facts say it has. Include the size for each brief, and give the exact word count of any text on the image (count with a script). Any 'text on image' in quotation marks must be an exact fragment of the cited quote, or labelled 'paraphrase' or 'headline from the ad copy'. Never change what a quote refers to. Each brief keeps palette, style and avoids. No contrast phrasing in any text on image. Read the skill's SKILL.md and follow it directly with the inputs given; write briefs only, no generating."
    },
    {
     "id": "polish",
@@ -204,7 +204,7 @@
     ],
     "produces": "ad-set-final.md",
     "checkpoint": true,
-    "how": "Edit the copy lines only; keep each angle's source quote and character counts, and recount after editing. Save the complete set with its image briefs as ad-set-final.md. Put each angle's image brief directly under its copy and re-read the briefs against the edited copy. End ad-set-final.md with a visible 'Do not publish until' list (customer permission to quote, confirmed price and currency, offer limits, [to confirm] items)."
+    "how": "Edit the copy lines only; keep each angle's source quote and character counts, and recount after editing. Save the complete set with its image briefs as ad-set-final.md. Put each angle's image brief directly under its copy and re-read the briefs against the edited copy. End ad-set-final.md with a visible 'Do not publish until' list (customer permission to quote, confirmed price and currency, offer limits, [to confirm] items). Carry each full image brief (palette, style and avoids) into ad-set-final.md unchanged unless the copy changed; condensing must not drop brand notes. No contrast phrasing in edited copy; do not add facts, and mark unknowns [to confirm]."
    }
   ],
   "skills": [
@@ -218,10 +218,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/ad-creative-set.zip",
-  "bytes": 188714,
-  "sha256": "319c445c26fde17fcd3715dd739b31ae67eb260db667f660027c88d708bb3db6",
+  "bytes": 190573,
+  "sha256": "f1e9a373e1771f291712239ce4ffad78cb1af1fc45f41d3ced9f87f7e1b40fdf",
   "conductor_zip": "dist/recipes/conductors/recipe-ad-creative-set.zip",
-  "conductor_sha256": "92fca38a9c842b89928d72784179ffdea242b60a2ed0e7685b1555e02544326c",
+  "conductor_sha256": "838f4f341032d7eae7c21a9d04c296da9edcd10620c995c9d2cdc696eca07ad8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative-set.zip"
  },
  {
@@ -272,7 +272,7 @@
     ],
     "produces": "api-notes.md",
     "checkpoint": true,
-    "how": "Do not change or redesign the code. Read it and write api-notes.md: a table of functions, returns and errors, then a short list of inconsistencies a caller could trip over. Ask the person to confirm the list before the next step. Do not write test or approval remarks (such as 'pre-approved') into api-notes.md; record the checkpoint outcome in chat."
+    "how": "Do not change or redesign the code. Read it and write api-notes.md: a table of functions, returns and errors, then a short list of inconsistencies a caller could trip over. List the type errors for every parameter (for example slug as well as url), not just the first one found. Ask the person to confirm the list before the next step. If running unattended, state in chat that the list was auto-approved. Never write approval, pre-approved, or test wording into api-notes.md; record the checkpoint outcome in chat only. Before finishing, grep api-notes.md for approval, pre-approved and test, and remove any hit."
    },
    {
     "id": "reference",
@@ -296,7 +296,7 @@
     ],
     "produces": "api-reference-hads.md",
     "checkpoint": false,
-    "how": "Convert the facts in api-reference.md only; do not add new claims. Mark anything unverified with the [?] block. If the person does not want this format, skip the step."
+    "how": "Convert the facts in api-reference.md only; do not add new claims. Keep every quirk from the Known quirks section, and give each [BUG] a fix that has been checked against the code. Give each function its own example block. Mark anything unverified with the [?] block and [to confirm]. If the person does not want this format, skip the step."
    }
   ],
   "skills": [
@@ -308,10 +308,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/api-docs-from-code.zip",
-  "bytes": 25976,
-  "sha256": "7de012bc5c1a9532c52335fb6f8efbb5049d62b5dc74f304ebc6938cb579c84d",
+  "bytes": 26456,
+  "sha256": "74cb6911fbca44c7fd5607cad0edd4e23d94dc3afd11870861c0cfc8b383d743",
   "conductor_zip": "dist/recipes/conductors/recipe-api-docs-from-code.zip",
-  "conductor_sha256": "f473a69564f826a760062d3a175c4e3b9ac958ae659e5318e91e7ef697c2e9e6",
+  "conductor_sha256": "30f875b3fb7718c5b3948369cb619a00fe730bee79454ea6ad62c3f8e0cadfad",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/api-docs-from-code.zip"
  },
  {
@@ -366,7 +366,7 @@
     ],
     "produces": "needs.md",
     "checkpoint": true,
-    "how": "This skill is interactive: ask at most 3 questions, one at a time, each with your best guess attached. Read the inputs first and do not ask what they answer. If the inputs answer everything or the run is unattended, ask nothing: record your guessed answers in needs.md under 'Assumed' and mark the checkpoint 'not reviewed'. Write the restated needs (must-haves, nice-to-haves, deal-breakers, the budget ceiling, and weights adding to 100%) directly into needs.md in the output folder. Do not save anywhere else and do not hand off."
+    "how": "This skill is interactive: ask at most 3 questions, one at a time, each with your best guess attached. Read the inputs first and do not ask what they answer. If the inputs answer everything or the run is unattended, ask nothing: record your guessed answers in needs.md under 'Assumed' and mark the checkpoint 'not reviewed'. Write the restated needs (must-haves, nice-to-haves, deal-breakers, the budget ceiling, and weights adding to 100%) directly into needs.md in the output folder. Do not save anywhere else and do not hand off. Under 'Assumed', list every weight the inputs do not state. Do not add facts, prices or preferences the inputs do not give; mark any guess [to confirm]. No contrast phrasing."
    },
    {
     "id": "matrix",
@@ -378,7 +378,7 @@
     ],
     "produces": "options-matrix.xlsx",
     "checkpoint": false,
-    "how": "Keep the workbook small. First apply the deal-breakers in needs.md: an option that fails one (for example delivery too late or over budget) is marked out and not scored. Sheet 1: cost over the years of use (price plus running costs; repairs if known), counted once. Sheet 2: the weights from needs.md, one row per option, scores 1-10 and the weighted total by formula. Use only prices and facts from the options input; leave unknown cells empty and highlighted rather than guessing. Add a short legend saying which cells to edit. Recalculate and make sure there are no formula errors. Score cost 1-10 by scaling between the lowest and highest total cost of the options still in (lowest = 10, highest = 1), so a cost gap always shows in the score. If openpyxl or code execution is missing, write options-matrix.csv with the same columns and totals worked out by hand, and say which library to install. Check any claim about a weight tipping point against the sheet's own scores before stating it."
+    "how": "Keep the workbook small. First apply the deal-breakers in needs.md: an option that fails one (for example delivery too late or over budget) is marked out and not scored. Sheet 1: cost over the years of use (price plus running costs; repairs if known), counted once. Sheet 2: the weights from needs.md, one row per option, scores 1-10 and the weighted total by formula. Use only prices and facts from the options input; leave unknown cells empty and highlighted rather than guessing. Add a short legend saying which cells to edit. Recalculate and make sure there are no formula errors. Score cost proportionally: cost score = 10 * lowest total / this option's total, so a small cost gap gives a small score gap. For warranty, capacity and fit margin use fixed anchors written in the legend (for example fit margin = spare cm: 0 = 1, 5+ = 10; warranty: 1 year = 3, 5 years = 10). If openpyxl or code execution is missing, write options-matrix.csv (a fallback file, not a separate output) with the same columns, a first line 'SIMULATED / hand-computed totals', and totals worked out by hand. Do not mention SUMPRODUCT or editable formulas in the CSV; say 'recompute totals by hand after editing'. Say which library to install. Check any claim about a weight tipping point against the sheet's own scores before stating it."
    },
    {
     "id": "second-opinion",
@@ -390,7 +390,7 @@
     ],
     "produces": "second-opinion.md",
     "checkpoint": true,
-    "how": "Use the skill's divergent then convergent thinking on the decision in the files named (if the matrix was written as options-matrix.csv, use that); the output is advisory. Argue the strongest case against the favourite and ask what would change the answer. Do not save notes outside the output folder. End with a short verdict and one line: 'Check prices and reviews yourself before you pay; this does not look them up.' Only state a threshold or tipping point if the matrix scores support it; otherwise mark it [to confirm]."
+    "how": "Use the skill's divergent then convergent thinking on the decision in the files named (if the matrix was written as options-matrix.csv, use that); the output is advisory. Argue the strongest case against the favourite and ask what would change the answer. Do not save notes outside the output folder. End with a short verdict and one line: 'Check prices and reviews yourself before you pay; this does not look them up.' Only state a threshold or tipping point if the matrix scores support it; otherwise mark it [to confirm]. Do not extend a quote or figure about one item (such as a repair cost for the old machine) to another item unless marked [to confirm]. Say plainly that cost scores scale proportionally. No contrast phrasing."
    }
   ],
   "skills": [
@@ -402,10 +402,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/big-purchase-decision.zip",
-  "bytes": 208396,
-  "sha256": "a07f0bd65256a66cd828bfc00d51f7d871f68db18bccb594dacc17e511c1a88e",
+  "bytes": 209146,
+  "sha256": "fa107343ef1cc92d25d8724c94302a2b411040d218835244fbe8b172bd3e0909",
   "conductor_zip": "dist/recipes/conductors/recipe-big-purchase-decision.zip",
-  "conductor_sha256": "e655b2719ecfa719b82fcacd467391b0eae1f84b2a4332b620ede23642a997fa",
+  "conductor_sha256": "56c4e2a619b9ae8fbb23dc97f9e914c254475261624961d56849f63b83c4f0e2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/big-purchase-decision.zip"
  },
  {
@@ -458,7 +458,7 @@
     ],
     "produces": "brand-guide.md",
     "checkpoint": true,
-    "how": "Write brand-guide.md directly; do not run scripts or create other files. Use only facts from the input. Mark any claim not in the input (cadence, market day, web handle, sourcing practices) [to confirm] or leave it out."
+    "how": "Write brand-guide.md directly; do not run scripts or create other files. Use only facts from the input. Mark any claim not in the input (cadence, market day, web handle, sourcing practices) [to confirm] or leave it out. 'Traceable' and 'honest' describe what customers want, not proven practices: do not state them as claims the business meets without [to confirm]. Inferences such as 'roasted by the two of us' need the same [to confirm]. No contrast phrasing."
    },
    {
     "id": "theme",
@@ -481,7 +481,7 @@
     ],
     "produces": "visual-rules.md",
     "checkpoint": false,
-    "how": "Keep to at most 3 theme colours per piece, not counting the background and text colours; make the poster follow the same rule."
+    "how": "Colour rule: count Sage, Olive and any fill, including a Forest Green fill; at most 3 counted colours per piece. The text colour and page background are free. The banner and poster must follow the same rule. Say so in visual-rules.md."
    },
    {
     "id": "banner",
@@ -494,7 +494,7 @@
     ],
     "produces": "banner-brief.md",
     "checkpoint": false,
-    "how": "If banner_platforms is blank, default to website header, LinkedIn cover and Instagram post. A written brief only is acceptable; do not render images. Mark sizes and any claim not in the input [to confirm]."
+    "how": "If banner_platforms is blank, default to website header, LinkedIn cover and Instagram post. A written brief only is acceptable; do not render images. Mark sizes and any claim not in the input [to confirm]. Follow the colour rule in visual-rules.md. No contrast phrasing."
    },
    {
     "id": "poster",
@@ -506,7 +506,7 @@
     ],
     "produces": "poster.pdf",
     "checkpoint": true,
-    "how": "Use FreeSans if installed, otherwise Helvetica/Arial. Keep the headline clear of colour bands and check the preview image. No design-philosophy .md needed; skip it. If no PDF library is installed, hand-write a simple PDF; if you cannot create a PDF or image, write poster.md as a layout outline (headline, sub-line, blocks, colours, fonts) and say so. Print only facts from the input; mark anything else [to confirm] on the poster itself or leave it out."
+    "how": "Use FreeSans and FreeSerif if installed; otherwise fall back to Helvetica and Times Bold and note the fallback in the brand outputs. Follow the colour rule in visual-rules.md. Keep the headline clear of colour bands and check the preview image. No design-philosophy .md needed; skip it. If no PDF library is installed, hand-write a simple PDF; if you cannot create a PDF or image, write poster.md as a layout outline (headline, sub-line, blocks, colours, fonts) and say so. Print only facts from the input. Any draft tagline or headline not given in the input must carry a visible [to confirm] on the poster itself, or build the headline only from input phrases (for example 'Honest, traceable coffee, without the snobbery.'). No contrast phrasing."
    }
   ],
   "skills": [
@@ -520,10 +520,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/brand-kit.zip",
-  "bytes": 2849942,
-  "sha256": "fe96f5e0eb8743be72f0610cba1d26e20d0932ed55242a35661da0998f128e64",
+  "bytes": 2850695,
+  "sha256": "a16f50e3016ecc98636d7b3d03d566c9bf17680e2292cb0830a8d57c300593ca",
   "conductor_zip": "dist/recipes/conductors/recipe-brand-kit.zip",
-  "conductor_sha256": "c3225d4fb4c885364ec032c4dfa7e1a15dc732b438814fa53d455f4523742962",
+  "conductor_sha256": "cf5440f83307bee2dfd742cb68e79cae7c6079decb51a39aa2b97270835dac71",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/brand-kit.zip"
  },
  {
@@ -583,7 +583,7 @@
     ],
     "produces": "root-cause.md",
     "checkpoint": true,
-    "how": "Do not edit any code in this step. If project_location is read-only or must not change, work on a copy and record where it is. Reproduce the bug by running the code, trace it back to its source, and write root-cause.md: symptom, how you reproduced it, root cause, and the fix you propose. If you cannot reproduce it, stop and report 'cannot reproduce'; do not rebuild the original code from guesswork, and clearly label any reconstruction. Stop and ask the person to approve the cause before the next step."
+    "how": "Do not edit any code in this step. If project_location is read-only or must not change, work on a copy and record where it is. Reproduce the bug by running the code, trace it back to its source, and write root-cause.md: symptom, how you reproduced it, root cause, and the fix you propose. If you cannot reproduce it, stop and report 'cannot reproduce'; do not rebuild the original code from guesswork, and clearly label any reconstruction. Stop and ask the person to approve the cause before the next step. Keep the original buggy files untouched. If you must reconstruct code, save it as splitter.reconstructed.py and label it a reconstruction. Do not invent facts about the code or the bug; mark anything unverified [to confirm]. Write only plain content in root-cause.md, with no harness or meta lines such as 'Checkpoint: pre-approved'. No contrast phrasing."
    },
    {
     "id": "fix",
@@ -595,7 +595,7 @@
     ],
     "produces": "fix-notes.md",
     "checkpoint": false,
-    "how": "Edit the project files (or the copy from the diagnose step), but write fix-notes.md in the output folder. If a regression test for this bug already exists and passes, report that and do not write a duplicate. Otherwise run the tests once with only the new test added and save what failed (red), keeping the real test output. Then make the smallest change and run again (green). Record both runs in fix-notes.md. Do not tidy unrelated code or leave stray files in the output folder."
+    "how": "Make the changes in a copy of the project (see below) and write fix-notes.md in the output folder. If a regression test for this bug already exists and passes, report that and do not write a duplicate. Otherwise run the tests once with only the new test added and save what failed (red), keeping the real test output. Then make the smallest change and run again (green). Record both runs in fix-notes.md. Do not tidy unrelated code or leave stray files in the output folder. Apply the fix in a separate copy (for example fix-copy/) so the buggy original and the evidence stay intact. Save raw test output in a logs/ subfolder. Run logs and the copy live only in those two places, so there are no stray files. Do not write harness or meta lines in fix-notes.md. No contrast phrasing. If there is no live user, read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "verify",
@@ -608,7 +608,7 @@
     ],
     "produces": "verification.md",
     "checkpoint": false,
-    "how": "Run the full test command again now and read the result. Write verification.md as a short table: claim, command, result. List anything you did not check. Do not say it is done without a fresh run."
+    "how": "Run the full test command again now and read the result. Write verification.md as a short table: claim, command, result. List anything you did not check. Do not say it is done without a fresh run. Every row in the table must come from a run made in this step. A row backed by an earlier run must be labelled 'earlier run'. Do not write harness or meta lines in verification.md. No contrast phrasing."
    }
   ],
   "skills": [
@@ -620,10 +620,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/bug-to-fix-with-tests.zip",
-  "bytes": 34642,
-  "sha256": "f55b3114798cc2e3a159b4154b3258c3002f1a09cac4091274dc619a4b133d99",
+  "bytes": 35644,
+  "sha256": "a771a1ccd86c07afeaa8c42a6cc9dca67608feb863a20a09cdce598ee5a14a6a",
   "conductor_zip": "dist/recipes/conductors/recipe-bug-to-fix-with-tests.zip",
-  "conductor_sha256": "d5157340656fd86397032eeefe1fd263ddba5308025a72322d0cf7bd315d5f03",
+  "conductor_sha256": "2327eee16cf3bfee58e38b11a470c65cc88854f8897456efb06d62d733e10fc4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/bug-to-fix-with-tests.zip"
  },
  {
@@ -695,7 +695,7 @@
     ],
     "produces": "case-study-facts.md",
     "checkpoint": true,
-    "how": "Analyse only the transcript (analyse-existing-assets mode); do not search the web. Quote verbatim with a note of where in the transcript each quote sits. List every number the customer said and mark it 'customer's claim, not verified'. End with a short approval checklist: each quote, number and name to confirm with the customer. Do not infer the interviewee's role or title; put it under Gaps unless the transcript states it. Mark the frequency of any recurring activity [to confirm] and do not compare it with other time periods in later steps."
+    "how": "Analyse only the transcript (analyse-existing-assets mode); do not search the web. Quote verbatim with a note of where in the transcript each quote sits. List every number the customer said and mark it 'customer's claim, not verified'. End with a short approval checklist: each quote, number and name to confirm with the customer. Do not infer the interviewee's role or title; put it under Gaps unless the transcript states it. Mark the frequency of any recurring activity [to confirm] and do not compare it with other time periods in later steps. Read the skill's SKILL.md and follow it directly with the inputs given; do not wait for a live user."
    },
    {
     "id": "draft",
@@ -708,7 +708,7 @@
     ],
     "produces": "case-study-draft.md",
     "checkpoint": false,
-    "how": "Write up to 700 words using only case-study-facts.md; shorter is fine if the facts are thin. Never pad with invented detail. Answer the skill's product-marketing and audience questions from my_product and the transcript; do not ask them again. Do not invent numbers, quotes or timelines. If permission to name them is missing, use [CUSTOMER NAME] placeholders. Any number or quote marked 'NOT approved' in customer_permission must not appear in the headline or social posts; elsewhere tag it [numbers pending approval]. If quotes are approved but numbers are not, keep the quotes and tag the numbers. Put a line at the top: 'Draft: not approved by the customer.'"
+    "how": "Write up to 700 words using only case-study-facts.md; shorter is fine if the facts are thin. Never pad with invented detail. Answer the skill's product-marketing and audience questions from my_product and the transcript; do not ask them again. Do not invent numbers, quotes or timelines. If permission to name them is missing, use [CUSTOMER NAME] placeholders. Any number or quote marked 'NOT approved' in customer_permission must not appear in the headline or social posts; elsewhere tag it [numbers pending approval]. If quotes are approved but numbers are not, keep the quotes and tag the numbers. Put a line at the top: 'Draft: not approved by the customer.' The headline and any words about feelings must come from words in case-study-facts.md; add no emotion words the customer did not use. No contrast phrasing ('not X, it's Y'). Read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "edit",
@@ -720,7 +720,7 @@
     ],
     "produces": "case-study.md",
     "checkpoint": true,
-    "how": "Save the whole edited version of the case study only. Compare every quote with case-study-facts.md and keep them word for word. Keep only the 2 or 3 strongest quotes; drop any quote flagged sensitive in the approval checklist unless the user says to keep it. Remove any sentence not supported by case-study-facts.md, including summary or relief claims. Keep numbers or quotes marked 'NOT approved' out of the headline, or tag them [numbers pending approval]. Before the checkpoint, scan for AI-writing patterns (not X but Y, filler disclaimers, stock words) and fix them. Save edit notes to case-study-edit-notes.md or print them in chat; never append them to case-study.md. Keep the 'not approved' line until the person removes it."
+    "how": "Save the whole edited version of the case study only. Compare every quote with case-study-facts.md and keep them word for word. Keep only the 2 or 3 strongest quotes; drop any quote flagged sensitive in the approval checklist unless the user says to keep it. If a quote is flagged sensitive, also remove or tag [sensitive: confirm] the fact it states, and any other quote that alludes to it, unless the user says to keep it. Remove any sentence not supported by case-study-facts.md, including summary or relief claims. Keep numbers or quotes marked 'NOT approved' out of the headline, or tag them [numbers pending approval]. Before the checkpoint, scan for AI-writing patterns (not X but Y, filler disclaimers, stock words) and fix them. Save edit notes to case-study-edit-notes.md or print them in chat; never append them to case-study.md. Keep the 'not approved' line until the person removes it. Edit notes must list exactly what was removed or changed. No contrast phrasing. Read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "posts",
@@ -731,7 +731,7 @@
     ],
     "produces": "case-study-posts.md",
     "checkpoint": false,
-    "how": "Write only the posts; do not build a calendar or plan. Use only quotes and numbers that appear in case-study.md. Add: 'Do not post until the customer has approved.' Leave out any number or quote marked 'NOT approved' in customer_permission."
+    "how": "Write only the posts; do not build a calendar or plan. Use only quotes and numbers that appear in case-study.md. Add: 'Do not post until the customer has approved.' Leave out any number or quote marked 'NOT approved' in customer_permission. Do not add role, title or other claims about the customer. Refer to them exactly as in case-study.md (for example 'Priya Nair of Corner Loaf') and carry over every [to confirm] or [pending] tag. Do not add sequence words (then, after that) unless the facts file gives the order. No contrast phrasing. Read the skill's SKILL.md and follow it directly with the inputs given."
    }
   ],
   "skills": [
@@ -744,10 +744,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/case-study-from-transcript.zip",
-  "bytes": 145823,
-  "sha256": "3aa198d119a57e102b05aac55364298b4ebb0881f9bc69fbe8e0f2e02c9562a0",
+  "bytes": 146905,
+  "sha256": "da68d40d064c590df0763c14ae0f1d85e85a9be524a990c8b9514fc5fbc7603a",
   "conductor_zip": "dist/recipes/conductors/recipe-case-study-from-transcript.zip",
-  "conductor_sha256": "b558f5eedbd4108c7f6cc44720f806e1133274e9f593d646d0315cbbdcc24f01",
+  "conductor_sha256": "de93964ca8c21674325f6aefe3a419e854d12f33d32c7bc2d1cea4d769fc19b3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
  },
  {
@@ -757,7 +757,8 @@
   "audience": "jobseeker",
   "time_estimate": "30 min",
   "needs": [
-   "code execution"
+   "code execution",
+   "docx tooling (python-docx or docx npm), or the raw-XML fallback"
   ],
   "inputs": [
    {
@@ -803,7 +804,7 @@
     ],
     "produces": "priorities.md",
     "checkpoint": true,
-    "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached. Read the offers and my_situation first so you do not ask what they already answer. Then write the restated priorities (outcome, must-haves, deal-breakers, out of scope, and weights that add up to 100%) directly into priorities.md in the output folder. Do not save anywhere else and do not hand off to other skills. Mark each weight [assumed] or [confirmed]; if there is no live user to answer, say which answers you guessed."
+    "how": "Read the skill's SKILL.md and follow it directly with the inputs given. If there is no live user, do not ask questions: write best guesses and say so, even though the skill prefers interaction. With a live user, ask at most 4 questions, one at a time, each with your best guess attached. Read the offers and my_situation first so you do not ask what they already answer. Write the restated priorities (outcome, must-haves, deal-breakers, out of scope, and weights that add up to 100%) directly into priorities.md in the output folder. Do not save anywhere else and do not hand off to other skills. Label a weight [confirmed] only if the input states it or a live user said it. A weight you guessed is [assumed], even when it follows a stated preference. Facts given in the input, such as the deadline, are not guessed answers; list under 'guessed answers' only what you guessed. No contrast phrasing."
    },
    {
     "id": "compare",
@@ -840,7 +841,7 @@
     ],
     "produces": "decision-memo.docx",
     "checkpoint": false,
-    "how": "One page: the choice and why, the comparison table, the main risk of each offer, and 3 questions to ask the companies before you answer. Keep the figures exactly as in offer-comparison.md. Lead with the unknowns if the scores are too close to call, and list any open commute or assumption questions. If the docx tooling (docx npm package or python-docx) is missing, build the file from raw WordprocessingML with a styles part, or use the pdf fallback."
+    "how": "One page: the choice and why, the comparison table, the main risk of each offer, and 3 questions to ask the companies before you answer. Keep the figures exactly as in offer-comparison.md. Lead with the unknowns if the scores are too close to call, and list any open commute or assumption questions. If the docx tooling (docx npm package or python-docx) is missing, build the file from raw WordprocessingML with a styles part, or use the pdf fallback. Mark any [assumed] constant behind a figure shown in the memo, such as the commute hours. Do not claim more than the input supports (say the team exists, not that she will lead it now). If no live user confirmed the weights, say the lean rests on [assumed] weights and keep the wording tentative, not 'decide by' firm. Do not add facts not in the files; write [to confirm] for anything missing. No contrast phrasing. After building, render or check the page count if tooling allows; otherwise say the one-page fit is unverified."
    }
   ],
   "skills": [
@@ -853,10 +854,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/choose-between-job-offers.zip",
-  "bytes": 214755,
-  "sha256": "9ed72d6b0b9518cf16cb3ebf1bc7065a433c573bd7b74802f4b356169422b83c",
+  "bytes": 215766,
+  "sha256": "abe477aabc1bbe6b3f4537471d0c924ba57ca84bf07ae27e5f45754c7b01107f",
   "conductor_zip": "dist/recipes/conductors/recipe-choose-between-job-offers.zip",
-  "conductor_sha256": "634e6388a77e69d108e3adfa4aa95d4f0a6ef47dce584170d9f84de84b2d710d",
+  "conductor_sha256": "845b596b483e67c6c875e4439cde644bcbd87a56ca48e07a8c2ebbc1e2483665",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/choose-between-job-offers.zip"
  },
  {
@@ -871,7 +872,7 @@
   "inputs": [
    {
     "name": "what_i_sell",
-    "ask": "What do you sell and what result does it give? Include a rough price and who you work for, in a few sentences.",
+    "ask": "What do you sell and what result does it give? Include who you work for, in a few sentences. A price here is for context only and is not quoted in messages unless you fill price_to_quote below.",
     "required": true
    },
    {
@@ -896,7 +897,7 @@
    },
    {
     "name": "price_to_quote",
-    "ask": "The price you are happy to quote in messages. (optional; otherwise [price] stays as a placeholder)",
+    "ask": "The price you are happy to quote in messages. (optional; without it no price appears in the messages and [price] stays as a placeholder)",
     "required": false
    }
   ],
@@ -935,7 +936,7 @@
     ],
     "produces": "buyer-profile.md",
     "checkpoint": false,
-    "how": "Use the persona structure, built from what the person wrote, and mark it as a first guess to test with real calls. Do not invent statistics, quotes or named people. Do not run online research. Write buyer-profile.md in the output folder, one page. Do not state who else may hold the role or what the buyer's duties are beyond what the person wrote; mark inferences as assumptions."
+    "how": "Use the persona structure, built from what the person wrote, and mark it as a first guess to test with real calls. Do not invent statistics, quotes or named people. Do not run online research. Write buyer-profile.md in the output folder, one page. Do not state who else may hold the role or what the buyer's duties are beyond what the person wrote; mark inferences as assumptions. Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "hook",
@@ -948,7 +949,7 @@
     ],
     "produces": "hook-offer.md",
     "checkpoint": true,
-    "how": "Write hook-offer.md: 3 options for a small, low-risk first step (for example a short audit, a sample, a 15-minute call with something useful to leave behind), one recommended, with why. No fake scarcity, no deadlines that are not real, no guarantees the person has not agreed to."
+    "how": "Write hook-offer.md: 3 options for a small, low-risk first step (for example a short audit, a sample, a 15-minute call with something useful to leave behind), one recommended, with why. No fake scarcity, no deadlines that are not real, no guarantees the person has not agreed to. The recommended option must name exactly one leave-behind (one concrete item) and say it is the same one used in the emails and call script. Do not recommend a combination, and do not recommend an item that does not exist yet. No contrast phrasing ('not X, it's Y'). Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "emails",
@@ -964,7 +965,7 @@
     ],
     "produces": "email-sequence.md",
     "checkpoint": true,
-    "how": "Write email-sequence.md in one pass: first email under 100 words, three follow-ups each with something new (not just 'checking in'), a polite last email, and two subject lines for the first. Use [FIRST NAME] and [COMPANY] placeholders; if sample_prospect is given, show one filled-in example. Never claim results, customers or knowledge about the prospect that were not provided. Add a line at the top: 'Drafts only. Nothing has been sent. Check the email rules for your country and give an easy way to opt out.' Every email, including the polite last one, must end with an opt-out line, the sender name (or [SENDER NAME]) and a [POSTAL ADDRESS] placeholder. Do not make general claims about how practices or buyers usually behave unless the person supplied them; mark any such line [to confirm]. No generic closers such as 'Closing the loop' or 'good luck with the busy season'. Use [price] if no price_to_quote is given."
+    "how": "Write email-sequence.md in one pass: first email under 100 words, three follow-ups each with something new (not just 'checking in'), a polite last email, and two subject lines for the first. Use [FIRST NAME] and [COMPANY] placeholders; if sample_prospect is given, show one filled-in example. Never claim results, customers or knowledge about the prospect that were not provided. Add a line at the top: 'Drafts only. Nothing has been sent. Check the email rules for your country and give an easy way to opt out.' Every email, including the polite last one, must end with an opt-out line, the sender name (or [SENDER NAME]) and a [POSTAL ADDRESS] placeholder. Do not make general claims about how practices or buyers usually behave unless the person supplied them; mark any such line [to confirm]. No generic closers such as 'Closing the loop' or 'good luck with the busy season'. Use [price] if no price_to_quote is given. Space the four emails on days 1, 4, 8 and 12 and label each with its day. Use the exact leave-behind from hook-offer.md in every email that mentions it. If proof says no clients yet, do not write 'I work with' or 'I help' as though clients exist; write 'I am starting to work with' or 'I focus on'. Do not make the subject line assume a problem the prospect has not confirmed. Do not add vague phrases such as 'direct attention' that claim an effect without support; mark any such claim [to confirm]. No contrast phrasing ('not X, it's Y', 'X but not Y'). Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "call",
@@ -979,7 +980,7 @@
     ],
     "produces": "call-script-and-objections.md",
     "checkpoint": false,
-    "how": "Use only the cold-call opener, voicemail and objection-handling parts. Do not build a deck, one-pager or playbook. For each objection give one answer the person can say as written, and a follow-up question. Only use proof from the inputs. Write call-script-and-objections.md in the output folder. Do not promise a fixed quote, deliverable or follow-up email unless it appears in hook-offer.md or email-sequence.md; if the voicemail mentions an email, it must exist in the sequence. Each objection's follow-up question must move toward the hook. Ignore references to other skills."
+    "how": "Use only the cold-call opener, voicemail and objection-handling parts. Do not build a deck, one-pager or playbook. For each objection give one answer the person can say as written, and a follow-up question. Only use proof from the inputs. Write call-script-and-objections.md in the output folder. Do not promise a fixed quote, deliverable or follow-up email unless it appears in hook-offer.md or email-sequence.md; if the voicemail mentions an email, it must exist in the sequence. Each objection's follow-up question must move toward the hook. Ignore references to other skills. Spoken lines must be sayable as written; put [to confirm] notes outside the quoted words. Do not hint at a quote or number unless hook-offer.md includes it. If proof says no clients yet, do not write 'I work with' or 'I help' as though clients exist; say 'I am starting to work with' or 'I focus on'. Use the same single leave-behind as hook-offer.md. The voicemail may refer to the email only as 'the note I am sending on day 1' matching Email 1's timing in email-sequence.md. Each objection's follow-up question must ask for the specific thing the hook offers, not a general discovery question. No contrast phrasing ('not X, it's Y', 'X but not Y'). Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
    }
   ],
   "skills": [
@@ -992,10 +993,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/cold-outreach-kit.zip",
-  "bytes": 138268,
-  "sha256": "5d9ac937cdc5f6b16a12c3c4b5c5cad1ec7c9d026691ad677eb48aec0f7430c5",
+  "bytes": 140732,
+  "sha256": "176d512eb7e6cb600807dbf4898dddb57fabe741606a5b951911b327700578f4",
   "conductor_zip": "dist/recipes/conductors/recipe-cold-outreach-kit.zip",
-  "conductor_sha256": "a823a51c42771ce6484972511cab4e19e73a4bc72056dd837f15b43050913e45",
+  "conductor_sha256": "72286fee375ac43fc95a77f19003064fc87677238ebef1fd67876025ff499a25",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
  },
  {
@@ -1062,7 +1063,7 @@
     ],
     "produces": "competitor-profiles.md",
     "checkpoint": true,
-    "how": "Write ONE combined file, competitor-profiles.md, in the output folder. Do not create the skill's competitor-profiles/raw folder tree. Use only the pages and notes the person gave (open a page only if the person gave its address and you can reach it). Keep 'observed', 'inferred' and 'what it could mean' separate, add today's date, and write 'not observed in what was provided' instead of 'they do not have'. Never invent prices, features or numbers; mark unknowns [to confirm]. Never say why a competitor did something."
+    "how": "Write ONE combined file, competitor-profiles.md, in the output folder. Do not create the skill's competitor-profiles/raw folder tree. Use only the pages and notes the person gave (open a page only if the person gave its address and you can reach it). Keep 'observed', 'inferred' and 'what it could mean' separate, add today's date, and write 'not observed in what was provided' instead of 'they do not have'. Never invent prices, features or numbers; mark unknowns [to confirm]. Never say why a competitor did something. Paste-in notes are the expected input: read the skill's SKILL.md and follow it directly with the inputs given, skipping URL scraping."
    },
    {
     "id": "gaps",
@@ -1087,7 +1088,7 @@
     ],
     "produces": "positioning-map.md",
     "checkpoint": false,
-    "how": "Pick the two axes buyers care about most and draw the map as plain text. Give 2 or 3 ways to stand out, each with a plain-English reason and what would prove it wrong. Skip the long Porter's Five Forces and Blue Ocean analysis unless the person asked. Do not describe a competitor with words the person did not use (for example solo-only, strict); mark them as a guess. If a competitor's placement is unknown, say so in the text."
+    "how": "Pick the two axes buyers care about most and draw the map as plain text. Give 2 or 3 ways to stand out, each with a plain-English reason and what would prove it wrong. Skip the long Porter's Five Forces and Blue Ocean analysis unless the person asked. Do not describe a competitor with words the person did not use (for example solo-only, strict); mark them as a guess. If a competitor's placement is unknown, say so in the text. Place our own product only on axes the earlier files support; if our setup or price is [to confirm], say the placement is a guess and do not claim 'simple' or 'easy' for us. No contrast phrasing."
    },
    {
     "id": "battlecard",
@@ -1100,7 +1101,7 @@
     ],
     "produces": "battlecard.md",
     "checkpoint": false,
-    "how": "Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not state competitor motives. Do not list a win on a point the gap table marks [to confirm] for us; carry the [to confirm] into the card."
+    "how": "Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not state competitor motives. Do not list a win on a point the gap table marks [to confirm] for us; carry the [to confirm] into the card. No contrast phrasing. Do not call us simple or easy to start unless the person said so."
    }
   ],
   "skills": [
@@ -1113,10 +1114,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/competitor-teardown.zip",
-  "bytes": 80518,
-  "sha256": "e6ace4fedf7c83c12cda6e941c84fb7404b3d45dacf5b832daf1753d3b73965e",
+  "bytes": 80980,
+  "sha256": "7e0c35e78af8a9dc16f75eeb2f476246e1d4692f004169007458ddbfd1279536",
   "conductor_zip": "dist/recipes/conductors/recipe-competitor-teardown.zip",
-  "conductor_sha256": "e26ffdebbae74dd81f1d64594267727501221118a5a4e73ca6537e14e72bd1cc",
+  "conductor_sha256": "0b21f97be38187370f71f97d7624a2eee9c1b45f57e61c50bc28a1390588afb3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
  },
  {
@@ -1153,11 +1154,11 @@
   "outputs": [
    "content-plan.md",
    "article-brief.md",
+   "article-draft.md",
    "article.md",
    "social-posts.md",
    "newsletter.md",
-   "image-briefs.md",
-   "article-draft.md"
+   "image-briefs.md"
   ],
   "first_prompt": "Run the content-week recipe for: <topic and audience>",
   "version": "1.0.0",
@@ -1177,7 +1178,7 @@
     ],
     "produces": "content-plan.md",
     "checkpoint": true,
-    "how": "Use the goal if given. Plan seven days: what to publish, where, and in what order. Save files to the folder the person names, otherwise ./content-week-output/. Do not state product features or customer facts the person did not give; mark them [to confirm]."
+    "how": "Save every file in the folder the person names; that choice overrides ./content-week-output/. Use the goal if given. Plan a Monday to Sunday week: every day gets either a piece or an explicit rest day, and say where and in what order each piece publishes. Do not state product features or customer facts the person did not give; mark them [to confirm]."
    },
    {
     "id": "brief",
@@ -1201,7 +1202,7 @@
     ],
     "produces": "article-draft.md",
     "checkpoint": true,
-    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Match the brief's target word count (within about 10%). Write each section to its planned word count."
+    "how": "Write it in one pass. Read the skill's SKILL.md and follow it directly with the inputs given, without its interactive stages or reader testing; ask the person only for missing facts. Match the brief's target word count (within about 10%). After writing, count words per section and expand any section below 85% of its planned count. Do not add unplanned sections unless the total stays in range. Do not add prevalence claims ('most', 'rarely'), statistics or customer facts that are not in the brief; mark them [to confirm]. No contrast phrasing."
    },
    {
     "id": "human",
@@ -1212,7 +1213,7 @@
     ],
     "produces": "article.md",
     "checkpoint": false,
-    "how": "Check for and remove not-X-but-Y constructions and stock phrases. Keep placeholders and [to confirm] markers. If the skill's scripts cannot run, do the pass by hand and say so."
+    "how": "Read the skill's SKILL.md and follow it directly. Prefer a plain fix over any 'not X, but Y' construction. Do not add numbers, durations, statistics or claims that are not in the draft. Check the final word count is still within the brief's range. Cut slogan lines. Finish with a scan for negative parallelism, sentences repeated across article, posts and newsletter, and bold lead-ins. Keep placeholders and [to confirm] markers. If the skill's scripts cannot run, do the pass by hand and say so. No contrast phrasing."
    },
    {
     "id": "social",
@@ -1224,7 +1225,7 @@
     ],
     "produces": "social-posts.md",
     "checkpoint": false,
-    "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Do not state product features or customer facts the person did not give; mark them [to confirm]."
+    "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Add no benefit claims or time-saved claims ('save an afternoon', 'in an hour'). Use 'the guide' or 'the article', never first-person authorship ('I put together', 'our guide') unless the input gives a name. Do not state product features or customer facts the person did not give; mark them [to confirm]. No contrast phrasing."
    },
    {
     "id": "news",
@@ -1236,7 +1237,7 @@
     ],
     "produces": "newsletter.md",
     "checkpoint": false,
-    "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Do not state product features or customer facts the person did not give; mark them [to confirm]."
+    "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Add no benefit claims or time-saved claims ('save an afternoon', 'in an hour'). Use 'the guide' or 'the article', never first-person authorship ('I put together', 'our guide') unless the input gives a name. Do not state product features or customer facts the person did not give; mark them [to confirm]. No contrast phrasing."
    },
    {
     "id": "images",
@@ -1264,10 +1265,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/content-week.zip",
-  "bytes": 425857,
-  "sha256": "657b2f384a8dd557f8b41c677d3f9ee27f65155cb770544fbe7b3784bdf409d1",
+  "bytes": 427100,
+  "sha256": "872582a3dc4514a0e71d60a58c1a6d29f644008a33e3cd86bc5d5316836f590c",
   "conductor_zip": "dist/recipes/conductors/recipe-content-week.zip",
-  "conductor_sha256": "8b13608ac8b587bba3df51afc98e7472b05fb380b38cf10b6a5c64b248e1f77b",
+  "conductor_sha256": "ad9101f757a423d01d52772afe90d67f6190af9edde0c32bc570422c27f286ce",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
  },
  {
@@ -1337,7 +1338,7 @@
     ],
     "produces": "interview-script.md",
     "checkpoint": true,
-    "how": "Use only the skill's primary-research guidance (calls and the interview reference). Write interview-script.md directly. 8 to 10 questions, about real past behaviour, no pitching and no leading questions. At least 2 questions must be able to prove the person's biggest doubt wrong. Do not run online research or create a persona. Do not put example answers inside questions, ask one thing per question (no compound questions), and do not presuppose the answer (no \"what annoyed you\", no \"how does X change\"). Use call_length from the input, default 30 minutes."
+    "how": "Use only the skill's primary-research guidance (calls and the interview reference). Write interview-script.md directly. 8 to 10 questions, about real past behaviour, no pitching and no leading questions. At least 2 questions must be able to prove the person's biggest doubt wrong. Do not run online research or create a persona. Do not put example answers inside questions, ask one thing per question (no compound questions), and do not presuppose the answer (no \"what annoyed you\", no \"how does X change\"). Use call_length from the input, default 30 minutes. Questions must not presuppose an event happened: open with a screener such as \"Have you ever...? If yes, tell me about the last time\". Put probes on a separate line, not inside the question. Do not repeat the same ask across questions. Do not add facts not in the input; mark gaps [to confirm]. No contrast phrasing."
    },
    {
     "id": "invite",
@@ -1349,7 +1350,7 @@
     ],
     "produces": "outreach-message.md",
     "checkpoint": false,
-    "how": "Write outreach-message.md: one email version and one short chat or DM version, plus a list of 3 to 5 places to find people. Do not call it a 'research study', do not pitch the product, and do not invent a gift-card amount or company name: use [YOUR NAME] and [YOUR COMPANY] placeholders. Treat this as a point edit of a plain message, not a page. The places to find people must be actual venues or groups named in who_to_talk_to or clearly tied to it, not a generic habit. The audience wording in the email must match the age range or situation in the input exactly."
+    "how": "Write outreach-message.md: one email version and one short chat or DM version, plus a list of 3 to 5 places to find people. Do not call it a 'research study', do not pitch the product, and do not invent a gift-card amount or company name: use [YOUR NAME] and [YOUR COMPANY] placeholders. Treat this as a point edit of a plain message, not a page. The places to find people must be actual venues or groups named in who_to_talk_to or clearly tied to it, not a generic habit. The audience wording in the email must match the age range or situation in the input exactly. Name at least 3 venues or groups from the input; any '[to confirm]' items are extras and do not count toward the 3 to 5. Do not state conversion ratios or targets that are not in the input. No contrast phrasing."
    },
    {
     "id": "notes",
@@ -1374,7 +1375,7 @@
     ],
     "produces": "followup-questionnaire.md",
     "checkpoint": false,
-    "how": "Do not interview the person: the answers to the skill's two send questions are in who_to_talk_to and the script. Write the file as followup-questionnaire.md in the output folder (not to-questionnaire-<slug>.md in the current folder). 6 to 8 questions, each answerable in two minutes, with an answer stub under each. to-questionnaire has disable-model-invocation: read its SKILL.md and follow it directly with the inputs given (no interview, no publishing). Put the From/To/Use block on separate lines, use [DATE] and [YOUR NAME] placeholders, one question per item, do not tell the respondent which answers you hope for or fear, and end with how to send the answers back."
+    "how": "Do not interview the person: the answers to the skill's two send questions are in who_to_talk_to and the script. Write the file as followup-questionnaire.md in the output folder (not to-questionnaire-<slug>.md in the current folder). 6 to 8 questions, each answerable in two minutes, with an answer stub under each. to-questionnaire has disable-model-invocation: read its SKILL.md and follow it directly with the inputs given (no interview, no publishing). Put the From/To/Use block on separate lines, use [DATE] and [YOUR NAME] placeholders, one question per item, do not tell the respondent which answers you hope for or fear, and end with how to send the answers back. Do not name the product or its category in the purpose line, only the topic. Do not promise confidentiality or data handling beyond what the user supplied; use [YOUR PRIVACY NOTE] instead. The time estimate must equal question count times about two minutes. Put each From/To/Use item on its own line, separated by a blank line or two trailing spaces so markdown does not merge them. Each question asks one thing, with no parenthetical second ask and no presupposed event (screener first, then past behaviour). No contrast phrasing. No fallback is needed because the skill is read directly."
    }
   ],
   "skills": [
@@ -1387,10 +1388,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/customer-interview-kit.zip",
-  "bytes": 84910,
-  "sha256": "070a999713d0632d5c541dc29686d5a169b3a4e70da4f245ddace110a62b520f",
+  "bytes": 86073,
+  "sha256": "025035fa8384b67259a7b35c62339d4af72ebc5caa84ccb7dc9a4d10bebc7ee2",
   "conductor_zip": "dist/recipes/conductors/recipe-customer-interview-kit.zip",
-  "conductor_sha256": "28f0b36741421460ef2dd3f11b1065df3a48b79c6ae25fd209497b73e72dfe26",
+  "conductor_sha256": "35c9d571aef7d3348e8618b66b6cf9181139df666a07ad3e80f4839e8bcdb02e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
  },
  {
@@ -1441,7 +1442,7 @@
     ],
     "produces": "clean-data.xlsx",
     "checkpoint": false,
-    "how": "If you cannot create a .xlsx, save clean-data.csv and say so."
+    "how": "If you cannot create a .xlsx, save clean-data.csv and say so. Do not mention how the run was tested."
    },
    {
     "id": "analyse",
@@ -1453,7 +1454,7 @@
     ],
     "produces": "analysis.md",
     "checkpoint": true,
-    "how": "Read clean-data.xlsx, or clean-data.csv if that is what step 1 saved. Write analysis.md with the key numbers in tables. Compute per-order values only over rows that have a value. Flag any incomplete period; if the latest period has far fewer rows than the others and no target is given, say the question cannot be answered. Suggest a chart type for each finding. Use only numbers that are in the data."
+    "how": "Read clean-data.xlsx, or clean-data.csv if that is what step 1 saved. Write analysis.md with the key numbers in tables. Compute per-order values only over rows that have a value. Flag any incomplete period; if the latest period has far fewer rows than the others and no target is given, say the question cannot be answered. Suggest a chart type for each finding. Use only numbers that are in the data. Do not call anything 'efficient' or 'best' without cost data. If pandas is missing, use the Python standard library csv module. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested (no 'non-interactive' or 'pre-approved'). Do not point to files that do not exist (such as run notes). No contrast phrasing."
    },
    {
     "id": "theme",
@@ -1464,7 +1465,7 @@
     ],
     "produces": "theme-choice.md",
     "checkpoint": false,
-    "how": "Pick one theme and say why. If you cannot ask the user to choose, pick the best fit and say so."
+    "how": "Pick one theme and say why. If you cannot ask the user to choose, pick the best fit and say so. Do not mention how the run was tested (no 'non-interactive' or 'pre-approved'). Do not point to files that do not exist (such as run notes). No contrast phrasing."
    },
    {
     "id": "deck",
@@ -1477,7 +1478,7 @@
     ],
     "produces": "board-deck.pptx",
     "checkpoint": true,
-    "how": "If you cannot create a .pptx, write board-deck.md as a slide-by-slide outline with speaker notes and say so."
+    "how": "If you cannot create a .pptx, write board-deck.md as a slide-by-slide outline with speaker notes and say so. Fallback file board-deck.md counts as the deck output. Put the key tables inline on the slides or in the outline; no invented numbers, mark gaps [to confirm]. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested (no 'non-interactive' or 'pre-approved'). Do not point to files that do not exist (such as run notes). No contrast phrasing."
    }
   ],
   "skills": [
@@ -1490,10 +1491,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/data-to-board-deck.zip",
-  "bytes": 516936,
-  "sha256": "5c6ee74b0ac4080b51f0c62cafd4b68550b3c0b09ab397cf1373fa5f38aef237",
+  "bytes": 517986,
+  "sha256": "6ba3d865aed44ec6824c3e14b3139ab1211e1d33fdeaed2d6cafec59c3651092",
   "conductor_zip": "dist/recipes/conductors/recipe-data-to-board-deck.zip",
-  "conductor_sha256": "faf7e6b52a69be4e91eec12ee50b8aea33b7c24a2ee91f39147658efdbcea0cb",
+  "conductor_sha256": "4f140168c66ccbfe0a8adbe943719bf1277ae009a5d54bde7bcb8db685d2575d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-to-board-deck.zip"
  },
  {
@@ -1551,7 +1552,7 @@
     ],
     "produces": "critique-report.md",
     "checkpoint": true,
-    "how": "Do the written design review only (the 'critique' playbook, design-review half). Do not run any scripts or launchers, start servers, spawn helpers or open a browser. Write the report to critique-report.md, number each finding F1, F2 and so on with severity P0 to P3, and start the file with 'Review from the description only; nothing was rendered.' State only what the description says; label anything you infer (a missing action, an element not described) [inferred]. This recipe deliberately overrides impeccable's own playbook (no sub-agents, no closing questions)."
+    "how": "Do the written design review only (the 'critique' playbook, design-review half). Read the impeccable SKILL.md and follow it directly with the inputs given; no live user. Do not run any scripts or launchers, start servers, spawn helpers or open a browser. Write the report to critique-report.md, number each finding F1, F2 and so on with severity P0 to P3, and start the file with 'Review from the description only; nothing was rendered.' State only what the description says. Label anything you infer [inferred]: a missing action, an element not described, a persona, a usage scenario (for example 'phone, daylight'), a red flag or a severity claim that goes beyond the text. A heuristic with nothing described is n/a, not scored 3. No contrast phrasing ('not X, it's Y', 'rather than', 'instead of'). This recipe deliberately overrides impeccable's own playbook (no sub-agents, no closing questions)."
    },
    {
     "id": "audit",
@@ -1563,7 +1564,7 @@
     ],
     "produces": "slop-audit.md",
     "checkpoint": false,
-    "how": "Do the audit step only (go through the signs and list each one with where it lives). Do not edit or redesign anything, do not run scripts, do not generate images, and do not ask the person to choose a direction. Write slop-audit.md and say 'no signs found' plainly if the screen is clean."
+    "how": "Do the audit step only (go through the signs and list each one with where it lives). Do not edit or redesign anything, do not run scripts, do not generate images, and do not ask the person to choose a direction. Write slop-audit.md and say 'no signs found' plainly if the screen is clean. Add nothing the description does not state; label inferences [inferred]. No contrast phrasing."
    },
    {
     "id": "words",
@@ -1576,7 +1577,7 @@
     ],
     "produces": "ui-copy-fixes.md",
     "checkpoint": false,
-    "how": "Treat this as a point edit: list each line of text that should change as before, after and a one-line reason. Leave good copy alone and invent no features, claims or numbers. Do not assign prices or amounts to a plan unless the input does; if it does not map them, keep both as [to confirm] and say which plan each belongs to is unknown."
+    "how": "Treat this as a point edit: list each line of text that should change as before, after and a one-line reason. Leave good copy alone and invent no features, claims or numbers. Do not assign prices or amounts to a plan unless the input does; if it does not map them, keep both as [to confirm] and say which plan each belongs to is unknown. No contrast phrasing ('not X, it's Y') in any after text or reason."
    },
    {
     "id": "fixes",
@@ -1590,7 +1591,7 @@
     ],
     "produces": "fix-list.md",
     "checkpoint": true,
-    "how": "Write fix-list.md directly: fixes in the order spacing, colour, type, icons, copy. For each give the finding id, the current value, the new value and why. Check text contrast against the 4.5 to 1 guide and show the ratio you assume. Do not write a full design system. Mark every colour or value you assume rather than read from the input (for example text colour on a gradient) [assumed] or [to confirm] in the Current column. Use the audit skill's own rules (weights 400 to 500, 4px spacing scale) or state why you deviate."
+    "how": "Write fix-list.md directly: fixes in the order spacing, colour, type, icons, copy. For each give the finding id, the current value, the new value and a one-line reason written as a plain statement; no contrast phrasing ('not X', 'X but Y', 'rather than'). Check text contrast against the 4.5 to 1 guide and show the ratio you assume. Do not write a full design system. Mark every colour or value you assume rather than read from the input (for example text colour on a gradient) [assumed] or [to confirm] in the Current column. Use the 4px spacing scale from the audit and weights 400 to 500; ignore visual-design-foundations' 8-point grid default. Give one decision for the hero button treatment; use [to confirm] only on a single genuinely open point, never two alternatives. Read the skill's SKILL.md and follow it directly with the inputs given; no live user."
    }
   ],
   "skills": [
@@ -1603,10 +1604,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/design-critique-fix-list.zip",
-  "bytes": 2314466,
-  "sha256": "a27367cff814149a2b386ce478db0f8b2942687ee48bd1e93274d44b9249370c",
+  "bytes": 2315345,
+  "sha256": "4a2fa63ea34e017aa44d1f12413d90ce2ae52e76bf556e95543a75fb2a254089",
   "conductor_zip": "dist/recipes/conductors/recipe-design-critique-fix-list.zip",
-  "conductor_sha256": "c1864394d2f6f6d432e1eb517f50552477af8efac39a152531b7bf0385c07d55",
+  "conductor_sha256": "6a6a30e670f7e085a94ae106c84531c42e0779e67ed7039fba1ca63ea0c757f2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
  },
  {
@@ -1673,7 +1674,7 @@
     ],
     "produces": "assumptions.md",
     "checkpoint": true,
-    "how": "Keep the first model small: 12 months, three cases (conservative, base, optimistic). Ask at most 5 questions, then write assumptions.md as a table with the source of each number. Use only the person's numbers; where a case needs a guess, mark it as a guess. Never present the skill's benchmark ranges as facts about this business. List the gaps (founder pay, tax). Stop for approval. If you cannot ask questions, state the assumed answers, mark each [to confirm], and do not write 'approved' in the file. Also ask: do fixed costs include marketing or founder pay, and are there customers at the start? Derive conservative and optimistic cases from the base inputs by a stated percentage (for example new customers and growth -25% / +25%, churn +25% / -25%) and write that rule in the file, not a new guess each run."
+    "how": "Keep the first model small: 12 months, three cases (conservative, base, optimistic). Ask at most 5 questions, then write assumptions.md as a table with the source of each number. Use only the person's numbers; where a case needs a guess, mark it as a guess. Never present the skill's benchmark ranges as facts about this business. List the gaps (founder pay, tax). Stop for approval. If you cannot ask questions, state the assumed answers, mark each [to confirm], and do not write 'approved' in the file. Also ask: do fixed costs include marketing or founder pay, and are there customers at the start? Derive conservative and optimistic cases from the base inputs by a stated percentage (for example new customers and growth -25% / +25%, churn +25% / -25%) and write that rule in the file, not a new guess each run. Save every file in one folder, ./financial-model-starter-output/, unless the person names another folder; that choice wins. Do not add facts the person did not give; mark every gap [to confirm]."
    },
    {
     "id": "projections",
@@ -1684,7 +1685,7 @@
     ],
     "produces": "projections.md",
     "checkpoint": false,
-    "how": "Calculate with code, not by hand. Write projections.md: one summary table for the three cases and the base case month by month, then when cash runs out. Add a short sanity check computed by the code, not described by hand: assert the customer balance (start + new - churned = end) and print the actual cash ordering of the cases month by month; only state an ordering the code confirmed. Mark made-up numbers EXAMPLE."
+    "how": "Calculate with code, not by hand. Write projections.md: one summary table for the three cases and the base case month by month, then when cash runs out. Add a short sanity check computed by the code, not described by hand: assert the customer balance (start + new - churned = end) and print the actual cash ordering of the cases month by month; only state an ordering the code confirmed. Mark made-up numbers EXAMPLE. Fix and write down the timing convention: bill revenue on end-of-month customers, and new customers can churn only from the month after they join. Higher-new-customer cases spend more on CAC early, so cash may not follow the order conservative, base, optimistic; report the ordering the code printed and the crossover month, and do not assume a fixed order."
    },
    {
     "id": "metrics",
@@ -1696,7 +1697,7 @@
     ],
     "produces": "metrics.md",
     "checkpoint": false,
-    "how": "Use only the formulas, not the skill's benchmark numbers. Write metrics.md with a table showing how each number was worked out, then 'Questions for your accountant or adviser'. End with: 'Draft starter model for a finance professional to review. Not financial advice.'"
+    "how": "Use only the formulas, not the skill's benchmark numbers. Write metrics.md with a table showing how each number was worked out, then 'Questions for your accountant or adviser'. End with: 'Draft starter model for a finance professional to review. Not financial advice.' Run each calculation on unrounded inputs, or show working that reproduces the result exactly; round only the final figure. Add a one-line plain-words gloss in the table for MRR (monthly recurring revenue), ARR (MRR x 12), LTV (what one customer pays over their life) and CAC (cost to win one customer). No contrast phrasing."
    },
    {
     "id": "workbook",
@@ -1709,7 +1710,7 @@
     ],
     "produces": "financial-model.xlsx",
     "checkpoint": false,
-    "how": "Put assumptions on one sheet (input cells marked), monthly results on another using formulas, and a short legend of which cells to edit. If you cannot build an .xlsx file, write an outline named financial-model.xlsx.md that starts with 'SIMULATED:' and say so. Give each case its own input column and point its monthly formulas at that column. Find the first negative-cash month with a helper column, not an array formula. If no spreadsheet library exists, write assumptions.csv and monthly.csv (formulas as text) and say so; the 'SIMULATED:' outline is the last resort."
+    "how": "Put assumptions on one sheet (input cells marked), monthly results on another using formulas, and a short legend of which cells to edit. If you cannot build an .xlsx file, write an outline named financial-model.xlsx.md that starts with 'SIMULATED:' and say so. Give each case its own input column and point its monthly formulas at that column. Find the first negative-cash month with a helper column, not an array formula. If no spreadsheet library exists, write assumptions.csv and monthly.csv (formulas as text) and say so; the 'SIMULATED:' outline is the last resort. Needs openpyxl (pip install openpyxl) or LibreOffice; the pandas-pro fallback also needs openpyxl for .xlsx. If neither can be installed, the CSV pair plus the outline is an accepted result, not a failure; say which was used. The first-negative-cash helper must show a blank or 'none' when cash never goes negative (MIN returns 0 otherwise). In the CSV fallback write formulas with sheet-style references (Assumptions!B2) or state plainly that they need rewriting on import."
    }
   ],
   "skills": [
@@ -1721,10 +1722,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/financial-model-starter.zip",
-  "bytes": 195435,
-  "sha256": "de06d9e49ab767d8271d856e407d9e18bb420d195e547bae79e09b7b7082083b",
+  "bytes": 196832,
+  "sha256": "801417ea9f2ac94fda00389d9fae9e117eb445abe55ced96d8fdbf779af6f182",
   "conductor_zip": "dist/recipes/conductors/recipe-financial-model-starter.zip",
-  "conductor_sha256": "c827d7a81f00d5e7d6fc74aa83ebd50ff6371c29b82fc01256d58492df3edee9",
+  "conductor_sha256": "3b14a96a125ab8b76d59c1d371d757d0207a096443b8f8c46a041e6a5eed3b00",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
  },
  {
@@ -1741,6 +1742,11 @@
     "name": "project_path",
     "ask": "Where is the codebase (folder path)?",
     "required": true
+   },
+   {
+    "name": "threat_model",
+    "ask": "Who or what should the risk review assume as the threat (for example untrusted repo text, a malicious contributor, none)? Leave blank and the review states its own assumption.",
+    "required": false
    }
   ],
   "outputs": [
@@ -1778,7 +1784,7 @@
     ],
     "produces": "architecture.md",
     "checkpoint": true,
-    "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. End with a section listing which files were read in full and which only by grep."
+    "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. Size guide: for more than about 1,500 lines, read entry points and the largest files in full and list the rest as grep-only; this split is expected, so state it plainly without apology. End with a section listing which files were read in full and which only by grep. Do not add facts you did not read; mark guesses [to confirm]."
    },
    {
     "id": "risks",
@@ -1790,7 +1796,7 @@
     ],
     "produces": "risk-list.md",
     "checkpoint": false,
-    "how": "Do a focused read-only review; do not run scripts or change files, except the project's own test command (report pass or fail). Read the whole CI workflow file and every script that handles untrusted text. Mark each finding as confirmed (file and line) or [to confirm]; check .gitignore and the workflow before claiming anything about committed files."
+    "how": "Do a focused read-only review; do not run scripts or change files, except the project's own test command (report pass or fail). Use the security-audit skill as a checklist; read its SKILL.md and follow it directly with the inputs given, and do not run its bundled scripts. State the threat model you assume (use threat_model if given). Read the whole CI workflow file and every script that handles untrusted text. Mark each finding as confirmed (file and line) or [to confirm]. To decide tracked versus ignored files, check .gitignore and the workflow, and if git is unavailable read .git/index; say which source you used and settle the question rather than leaving it open. Do not claim behaviour of code you did not read."
    },
    {
     "id": "ideas",
@@ -1815,7 +1821,7 @@
     ],
     "produces": "onboarding-guide.md",
     "checkpoint": false,
-    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages. Carry over every [to confirm] marker; never turn one into a plain fact."
+    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages; read its SKILL.md and follow it directly with the inputs given. Carry over every [to confirm] marker; never turn one into a plain fact. Add no new facts. If the project has its own documented workflow order, quote it as the authority over this recipe's order. No contrast phrasing."
    }
   ],
   "skills": [
@@ -1828,10 +1834,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/inherit-a-codebase.zip",
-  "bytes": 654420,
-  "sha256": "de1d68674d8a9c5bc776dc4b2873ad73321c57b7d337e3f4f45b2f520df20a7e",
+  "bytes": 655501,
+  "sha256": "223d8442b32d356e963cbf0f4956aa3fdc8d08045a65a7f5669e0ca6dc43232b",
   "conductor_zip": "dist/recipes/conductors/recipe-inherit-a-codebase.zip",
-  "conductor_sha256": "c30f956bb2b6be77a82b94a7a6d787b80697790b5b56dc179e38efeb3d11edc6",
+  "conductor_sha256": "ecf4de30b0831edcef857810020b747dcecc0c175c2ab9cbb3f20f2518f2911f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
  },
  {
@@ -1877,7 +1883,7 @@
     ],
     "produces": "metrics.md",
     "checkpoint": false,
-    "how": "This skill is a reference sheet, not a calculator. Work out each metric yourself from the figures, show the arithmetic, and say which metrics cannot be worked out from what was given. If contraction MRR is not given, assume 0 and mark it [to confirm]. If quarterly or total revenue and expenses are missing, say burn multiple and Rule of 40 are not computed. After calculating, recheck that every ratio matches its stated formula, with a second pass over NDR and GRR."
+    "how": "This skill is a reference sheet, not a calculator. Work out each metric yourself from the figures, show the arithmetic, and say which metrics cannot be worked out from what was given. If contraction MRR is not given, assume 0 and mark it [to confirm]. If quarterly or total revenue and expenses are missing, say burn multiple and Rule of 40 are not computed. After calculating, recheck that every ratio matches its stated formula, with a second pass over NDR and GRR. Do not add a proxy burn multiple when its inputs are missing; write 'not computed'."
    },
    {
     "id": "sheet",
@@ -1889,7 +1895,7 @@
     ],
     "produces": "metrics.xlsx",
     "checkpoint": false,
-    "how": "If you cannot create a .xlsx, write metrics.csv and say so."
+    "how": "Read the xlsx skill's SKILL.md and follow it directly with the inputs given. Check for openpyxl and pip install it if absent, then write metrics.xlsx with figures, metrics, caveats and a not-computed list. Show percentages as readable values (for example 92%). If no .xlsx can be created, write metrics.csv with the same content and say so."
    },
    {
     "id": "update",
@@ -1901,7 +1907,7 @@
     ],
     "produces": "investor-update.md",
     "checkpoint": true,
-    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep the update to one or two pages. Keep the footer line exactly as specified in the pdf step, and do not state commitments or priorities that were not given."
+    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep the update to one or two pages. Keep the footer line exactly as specified in the pdf step, and do not state commitments or priorities that were not given. Headline words like 'solid' or 'healthy' must note the contraction = 0 [to confirm] assumption behind NDR and GRR, or be worded neutrally. No contrast phrasing. Do not add facts, names or numbers that were not given; mark gaps [to confirm]."
    },
    {
     "id": "pdf",
@@ -1912,7 +1918,7 @@
     ],
     "produces": "investor-update.pdf",
     "checkpoint": false,
-    "how": "Add a visible line at the bottom: 'Draft for review. Figures have not been audited.' Render the markdown properly (real headings, tables and bold, no raw #, | or * syntax), then look at the PDF to check nothing wraps mid-word. If no PDF library is installed, render with pandoc or the OS print path (cupsfilter on macOS). If you still cannot create a PDF, write investor-update.md only and say so."
+    "how": "Add a visible line at the bottom: 'Draft for review. Figures have not been audited.' Render the markdown properly (real headings, tables and bold, no raw #, | or * syntax), then look at the PDF to check nothing wraps mid-word. If no PDF library is installed, render with headless Chrome (convert the markdown to HTML, then print-to-pdf), pandoc, or the OS print path (cupsfilter on macOS). If you still cannot create a PDF, write investor-update.md only and say so."
    }
   ],
   "skills": [
@@ -1925,10 +1931,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/recipes/investor-update.zip",
-  "bytes": 219137,
-  "sha256": "c12da5bf31170d6ad713f60b028b895fe95b260b41961cad5dc76d5160d96ad8",
+  "bytes": 219855,
+  "sha256": "12b892b12a524144d6b4a4ccc26f3bd9ae5e9935c45a522e56291b51f5f7f9f1",
   "conductor_zip": "dist/recipes/conductors/recipe-investor-update.zip",
-  "conductor_sha256": "ff42c3e3fd3ccfa4bf2771a1c07fed4599b2b117839d43b82892c83ca1e6b475",
+  "conductor_sha256": "ca0282cbcd2c32d837c5b563f7e2f7436ce22fdfcab04b513e7d1fff32fa1fcf",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/investor-update.zip"
  },
  {
@@ -1982,7 +1988,7 @@
     ],
     "produces": "concept.md",
     "checkpoint": false,
-    "how": "This skill is interactive: ask at most 3 questions, then write concept.md directly into the output folder (not into docs/)."
+    "how": "This skill is interactive: ask at most 3 questions, then write concept.md directly into the output folder (not into docs/). Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
    },
    {
     "id": "competitors",
@@ -1994,7 +2000,7 @@
     ],
     "produces": "competitors.md",
     "checkpoint": false,
-    "how": "If a web search tool is available, search first, cite sources, and mark unverified names [to confirm]. If you cannot search, do not invent company names, prices or numbers: describe the types of alternatives, mark names as [to confirm], and ask the person for names they know."
+    "how": "If a web search tool is available, search first, cite sources, and mark unverified names [to confirm]. If you cannot search, do not invent company names, prices or numbers: describe the types of alternatives, mark names as [to confirm], and ask the person for names they know. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
    },
    {
     "id": "positioning",
@@ -2006,29 +2012,31 @@
     ],
     "produces": "positioning.md",
     "checkpoint": true,
-    "how": "Write positioning.md in the output folder as a plain document (audience, problem, promise, proof). Do not create other files."
+    "how": "Write positioning.md in the output folder as a plain document (audience, problem, promise, proof). Do not create other files. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
    },
    {
     "id": "landing",
     "skill": "copywriting",
     "goal": "Write the landing page copy from the positioning.",
     "takes": [
-     "positioning.md"
+     "positioning.md",
+     "concept.md"
     ],
     "produces": "landing-page-copy.md",
     "checkpoint": false,
-    "how": "Write landing-page-copy.md only. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP."
+    "how": "Write landing-page-copy.md only. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers, scenarios) as [to confirm] or [example]. Do not add features that concept.md does not list, such as tracking views; leave them out rather than marking them. In the FAQ, say only 'about 8 weeks' and mark any beta date [to confirm]. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
    },
    {
     "id": "posts",
     "skill": "social",
     "goal": "Write launch posts for the main social networks.",
     "takes": [
-     "positioning.md"
+     "positioning.md",
+     "concept.md"
     ],
     "produces": "launch-posts.md",
     "checkpoint": false,
-    "how": "Write launch-posts.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP."
+    "how": "Write launch-posts.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP. Mark example scenarios [example]. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
    },
    {
     "id": "plan",
@@ -2036,11 +2044,12 @@
     "goal": "Plan the launch from early access to announcement day.",
     "takes": [
      "positioning.md",
-     "landing-page-copy.md"
+     "landing-page-copy.md",
+     "concept.md"
     ],
     "produces": "launch-plan.md",
     "checkpoint": false,
-    "how": "Write launch-plan.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP."
+    "how": "Write launch-plan.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP. The phases and dates here are the source of truth; landing FAQ dates must match them. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
    },
    {
     "id": "deck",
@@ -2048,11 +2057,12 @@
     "goal": "Build a short pitch deck from the positioning and competitor notes.",
     "takes": [
      "positioning.md",
-     "competitors.md"
+     "competitors.md",
+     "concept.md"
     ],
     "produces": "pitch-deck.pptx",
     "checkpoint": true,
-    "how": "Keep it to 8 slides or fewer. Check python-pptx or pptxgenjs is installed first. If neither works, write pitch-deck.md as a slide-by-slide outline and put SIMULATED on its first line. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP."
+    "how": "Keep it to 8 slides or fewer. Check python-pptx or pptxgenjs is installed first. If neither works, write pitch-deck.md as a slide-by-slide outline and put SIMULATED on its first line. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
    }
   ],
   "skills": [
@@ -2068,10 +2078,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/launch-a-product.zip",
-  "bytes": 346873,
-  "sha256": "86b2704042677205f7672b4db0d3b6ce7be7b9e88b4564e368259b456acdb2ba",
+  "bytes": 348821,
+  "sha256": "6b2e5c409f0e5717c0b3d06861c56d70a8d8ef8e66debee3191d16c97e60580a",
   "conductor_zip": "dist/recipes/conductors/recipe-launch-a-product.zip",
-  "conductor_sha256": "e2686acf9b7847229fb933eb1725f9eeebf012965f5ef9b7b787e3b12810549b",
+  "conductor_sha256": "b28539ee1d558c8dca639bf79e637e4c5a42ec23f25d0d544f3b9cc4b61359b3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
  },
  {
@@ -2117,7 +2127,7 @@
     ],
     "produces": "scan.md",
     "checkpoint": false,
-    "how": "This works without Node or helper scripts; judge the patterns yourself and note the kind of text it is (email, post, report)."
+    "how": "Read the skill's SKILL.md and follow it directly with the inputs given; it works without Node or helper scripts. Judge the patterns yourself and note the kind of text it is (email, post, report). Write scan.md in plain words for a non-technical reader: no internal jargon such as 'P0' or 'profile'."
    },
    {
     "id": "rewrite",
@@ -2130,7 +2140,7 @@
     ],
     "produces": "rewritten.md",
     "checkpoint": false,
-    "how": "Do not invent facts, costs or claims the draft does not make; mark gaps as [NEED]. Keep business types as given. If voice_sample is absent, skip it. Put notes in the chat reply, not in rewritten.md. Tell the person if the text got noticeably shorter. Save each output as a file in the working folder."
+    "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Do not invent facts, costs, numbers or claims the draft does not make. For an unsupported claim (such as 'thousands of satisfied businesses'), drop it, or leave a short [to confirm] marker and explain in the chat reply, not in the copy. Markers stay short with no commentary. No contrast phrasing ('not X, it's Y'). Keep business types as given. If voice_sample is absent, skip it. Put notes in the chat reply, not in rewritten.md. Tell the person if the text got noticeably shorter."
    },
    {
     "id": "human",
@@ -2141,7 +2151,7 @@
     ],
     "produces": "humanized.md",
     "checkpoint": true,
-    "how": "Do not add claims or facts that are not in rewritten.md, and keep the business types as given. Put notes in the chat reply, not in humanized.md."
+    "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Do not add claims or facts that are not in rewritten.md, and keep the business types as given. No contrast phrasing ('not X, it's Y'). Keep any [to confirm] markers short and unchanged. Put notes in the chat reply, not in humanized.md. Continue only after a clear yes from the person, or an explicit pre-approval; never assume approval."
    },
    {
     "id": "edit",
@@ -2152,7 +2162,7 @@
     ],
     "produces": "final.md",
     "checkpoint": false,
-    "how": "Proofread against humanized.md and check the meaning still matches the original draft's facts (business types, claims). Do not invent facts; mark gaps as [NEED]. Do not add claims or numbers. Put notes in the chat reply, not in final.md."
+    "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Re-check each claim in humanized.md against the original draft and remove or mark [to confirm] anything the draft does not support. Compare the length with the original draft and tell the person in chat if the text got shorter. Fix grammar, repeated words and leftover pattern phrases. Do not add claims or numbers. No contrast phrasing ('not X, it's Y'). Collect all [to confirm] markers in one list in the chat reply, keep each marker in final.md short, with no commentary. Put notes in the chat reply, not in final.md."
    }
   ],
   "skills": [
@@ -2165,10 +2175,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/make-writing-human.zip",
-  "bytes": 410691,
-  "sha256": "1caa169d4472ac312c8c352833d2b8cf0e7c08a6bb2a1ff242fc277ad74a4774",
+  "bytes": 411783,
+  "sha256": "6dd25fb4740de4b6935e27855f50820c787f4ca0bb351a22082ae5754c764394",
   "conductor_zip": "dist/recipes/conductors/recipe-make-writing-human.zip",
-  "conductor_sha256": "c91beb007ce07e93a34b517d784173d3b847d721d22c6e90b148cb8e169120dc",
+  "conductor_sha256": "315b9144219238e4b838131c10773bb54be9f57ae3fd3b67172db5fbcd98e805",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-writing-human.zip"
  },
  {
@@ -2229,7 +2239,7 @@
     ],
     "produces": "data-issues.md",
     "checkpoint": true,
-    "how": "Do not change the data in this step. Use pandas if it is installed, otherwise plain Python. Write data-issues.md as a table: issue, how many rows, proposed fix. Flag anything ambiguous (dates, missing values, negatives) and ask the person to approve the choices. Do not save code files in the output folder. Also check near-duplicates (same store, product, units and amount on adjacent dates) and report row counts per issue, not per format."
+    "how": "Do not change the data in this step. Use pandas if it is installed, otherwise plain Python. Read the pandas-pro SKILL.md and follow it directly with the inputs given. Write data-issues.md as a table: issue number, issue, how many rows, proposed fix. Count rows per issue, not per format. Also check near-duplicates (same store, product, units and amount on adjacent dates). Tag every judgement-based fix, including duplicates, with [to confirm]. Keep run or test meta-commentary (such as 'pre-approved for this test run') out of the file. Flag anything ambiguous (dates, missing values, negatives) and ask the person to approve the choices. Do not save code files in the output folder. End the file with an 'Approved choices' block: one line per issue number, marked approve or reject."
    },
    {
     "id": "clean",
@@ -2241,7 +2251,7 @@
     ],
     "produces": "cleaned-data.csv",
     "checkpoint": false,
-    "how": "Apply only the fixes approved in data-issues.md. Never delete the original. Keep a list of every row you leave out and why; it goes into the report."
+    "how": "Read the 'Approved choices' block at the end of data-issues.md and apply only the approved fixes. Never delete the original. Keep a list of every row you leave out and why; the workbook's 'Left out' sheet and the report's table are the only record of it. Save cleaned-data.csv with capitalised headers (Date, Store, Product, Units, Revenue) and numbers with two decimals, so later recipes get a stable schema."
    },
    {
     "id": "workbook",
@@ -2267,7 +2277,7 @@
     ],
     "produces": "report.md",
     "checkpoint": false,
-    "how": "Write the report in one pass from the files named. Do not run the skill's interactive stages. Start with the answer, then what to fix at the source, then the rows left out. End with: 'Draft for you to check before using for decisions.' Take the figures from cleaned-data.csv, not summary.xlsx, as formula values may be uncalculated. Add one sentence naming which left-out rows could change the answer and by how much (e.g. if the duplicate row is a real sale, product X overtakes Y)."
+    "how": "Write the report in one pass from the files named. Do not run the skill's interactive stages. Start with the answer, then what to fix at the source, then the rows left out. End with: 'Draft for you to check before using for decisions.' Take the figures from cleaned-data.csv, not summary.xlsx, as formula values may be uncalculated. For every left-out row and every kept row marked [to confirm], including the near-duplicate, give one line on how it would change the ranking (e.g. if the duplicate row is a real sale, product X overtakes Y). Add no facts that are not in the files; mark any guess [to confirm]. No contrast phrasing ('not X, it is Y')."
    }
   ],
   "skills": [
@@ -2279,10 +2289,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/messy-spreadsheet-to-report.zip",
-  "bytes": 213825,
-  "sha256": "a41f47a2f1b6432bd7944b1b57f81113d6e9293ca71bfaeafe10f2d1bb979d87",
+  "bytes": 214642,
+  "sha256": "fd0d07a212923d763b089c5654df32de53d1bcc608f0535d413d05b9d8dec28b",
   "conductor_zip": "dist/recipes/conductors/recipe-messy-spreadsheet-to-report.zip",
-  "conductor_sha256": "aa6e94d9f86ebef13b91ac7dcb983a6ea79cca81b346ed6387a0cc92f314867f",
+  "conductor_sha256": "ee747fc44766b2c9c08398d1cc7c0109c232d9675f69502d84d6da98d564a5e7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/messy-spreadsheet-to-report.zip"
  },
  {
@@ -2345,7 +2355,7 @@
     ],
     "produces": "show-notes.md",
     "checkpoint": true,
-    "how": "Write show-notes.md directly from the transcript only. Chapter times must be timestamps that appear in the transcript. Do not invent quotes, guest credentials, links or claims. Use [ADD: ...] for anything missing. Ask at most 2 questions. Titles, description and takeaways may only use claims the speaker actually made: do not add words like 'online', 'what they would do differently' or benefit claims, and do not turn one anecdote into a general rule."
+    "how": "Write show-notes.md directly from the transcript only. Chapter times must be timestamps that appear in the transcript. Do not invent quotes, guest credentials, links or claims. Use [ADD: ...] for anything missing. Ask at most 2 questions. Titles, description and takeaways may only use claims the speaker actually made: do not add words like 'online', 'what they would do differently' or benefit claims, and do not turn one anecdote into a general rule. Titles may not add superlatives such as 'biggest' or swap the speaker's wording (for example 'favourite') for stronger words than the transcript uses. A chapter that starts at the sign-off turn may only state what the transcript shows there; add no content beyond it. A chapter uses the host's question timestamp, so it can sit just before a clip that uses the guest's answer timestamp (for example 18:45 and 19:00); this is intended. No contrast phrasing ('not X, it's Y')."
    },
    {
     "id": "clips",
@@ -2358,7 +2368,7 @@
     ],
     "produces": "clips-and-posts.md",
     "checkpoint": false,
-    "how": "Use the 'podcast to social' ideas only: list five clips (15 to 60 seconds) with a start time taken from the transcript and, for the end, the next timestamp in the transcript as an upper bound (or mark it [to confirm]); never invent an end time, why each works, and a caption that makes sense without the episode. Add one LinkedIn or X post. No calendars or strategy. Captions may only use claims the speaker actually made: no added benefits, 'only', or 'what she would do differently' unless said."
+    "how": "Use the 'podcast to social' ideas only: list five clips with a start time taken from the transcript, why each works, and a caption that makes sense without the episode. The transcript gives no end times, so write the length as [to confirm]; you may give the next transcript timestamp as an upper bound but never invent an end time or claim 15 to 60 seconds. Add one LinkedIn or X post. No calendars or strategy. Captions may only use claims the speaker actually made: no added benefits, 'only', or 'what she would do differently' unless said. No contrast phrasing ('not X, it's Y'); avoid formulaic phrasing in the post."
    },
    {
     "id": "cover",
@@ -2370,7 +2380,7 @@
     ],
     "produces": "cover-art-brief.md",
     "checkpoint": false,
-    "how": "Write the brief only (square size, text on image, mood, colours, what to avoid). Do not generate images or ask for API keys."
+    "how": "Write the brief only (square size, text on image, mood, colours, what to avoid). Do not generate images or ask for API keys. Mark the 3000x3000 cover size as general guidance and [to confirm] against the host's specs."
    },
    {
     "id": "final",
@@ -2383,7 +2393,7 @@
     ],
     "produces": "show-notes-final.md",
     "checkpoint": true,
-    "how": "Save the complete edited show notes as show-notes-final.md and the corrected clips as clips-and-posts-final.md, with no edit log inside either file. Put the edit log in a separate edit-notes.md. Compare each quote, timestamp and claim with the transcript and fix mismatches. Unsupported phrases in the clips or notes must be removed, not only flagged. Add no new facts."
+    "how": "Read the copy-editing SKILL.md and follow it directly with the inputs given. Save the complete edited show notes as show-notes-final.md and the corrected clips as clips-and-posts-final.md, with no edit log inside either file. The final clips file keeps the 'why it works' lines. Put the edit log in a separate edit-notes.md. Compare each quote, timestamp and claim with the transcript and fix mismatches. Unsupported phrases in the clips or notes must be removed, not only flagged. Make the edit log accurate: list only edits actually made, found by comparing the before and after files, and claim no change that is not in the final file. Add no new facts and no invented host name; keep [ADD: host name] if missing. No contrast phrasing."
    }
   ],
   "skills": [
@@ -2396,10 +2406,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/podcast-episode-kit.zip",
-  "bytes": 137160,
-  "sha256": "a15c0fb405c11d087c8764729e0728f36af25ce7f346a3abfb7f87356deb2423",
+  "bytes": 138264,
+  "sha256": "4dd06450eb5ccf7c25b2258568906d032e1afd39675a51f8662851e65859c66c",
   "conductor_zip": "dist/recipes/conductors/recipe-podcast-episode-kit.zip",
-  "conductor_sha256": "6ad0408cfc1b07f106b4cfa35012574d3998b81a68ca93fceae0e96ee26f239c",
+  "conductor_sha256": "d23ea799d712e52243409e70d997300b8b4764bc23149f7c84b2915c9ab5ea69",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/podcast-episode-kit.zip"
  },
  {
@@ -2409,7 +2419,7 @@
   "audience": "jobseeker",
   "time_estimate": "35 min",
   "needs": [
-   "code execution"
+   "nothing"
   ],
   "inputs": [
    {
@@ -2466,7 +2476,7 @@
     ],
     "produces": "case-study.md",
     "checkpoint": true,
-    "how": "Use only facts the person gave. Where a number or detail is missing, write [ADD: what is needed] instead of inventing one; the skill's example figures are samples only and must not appear. Do not write conclusions, lessons, reviewer or implementer roles the person did not state; put them in [ADD: ...]. Do not widen a figure's scope beyond what was given. Attach [ADD: confirm] to any figure the person labelled example, estimated or not sure. Leave image spots as [IMAGE: what to show]. Aim for at least 500-700 words, using [ADD] markers for thin sections."
+    "how": "Use only facts the person gave. Where a number or detail is missing, write [ADD: what is needed] instead of inventing one; the skill's example figures are samples only and must not appear. Do not write conclusions, lessons, reviewer or implementer roles the person did not state. Do not state why something was done or what a step showed unless the person said so (for example the purpose of a timing map); use [ADD: ...] instead. Do not widen a figure's scope. Attach [ADD: confirm] to any figure the person labelled example, estimated or not sure. Leave image spots as [IMAGE: what to show]. Write as much as the facts support and do not pad; mark every thin section with [ADD]. The 500-700 word target applies only when the person supplied enough facts. No contrast phrasing ('not X, it's Y'). Read the skill's SKILL.md and follow it directly with the inputs given, without waiting for a live user."
    },
    {
     "id": "voice",
@@ -2478,7 +2488,7 @@
     ],
     "produces": "case-study-final.md",
     "checkpoint": false,
-    "how": "Edit prose only. Keep every number, name, date, [ADD: ...] and [IMAGE: ...] marker exactly, and keep numerals as written (3, not three). If a writing sample is given use it for style; if not, keep a plain first-person voice. Write the result to the output folder, not over case-study.md. After the finished text, add a three-line list of what changed."
+    "how": "Edit prose only. Keep every number, name, date, [ADD: ...] and [IMAGE: ...] marker exactly, and keep numerals as written (3, not three). Do not add facts or reasons. No contrast phrasing. If a writing sample is given use it for style; if not, keep a plain first-person voice. Write the result to the output folder, not over case-study.md. Put the 3-line list of what changed after a '---' marker at the end and say it must be deleted before publishing."
    },
    {
     "id": "page-plan",
@@ -2490,7 +2500,7 @@
     ],
     "produces": "portfolio-page-plan.md",
     "checkpoint": false,
-    "how": "Write a plan only, no code and no website build: a project card (title, one-liner, result), the order of sections on the case study page, which visuals to prepare, and the 30-second test answered for this project. Keep it to one page and to what suits the target role. Do not claim a page length of more than the case study supports."
+    "how": "Write a plan only, no code and no website build: a project card (title, one-liner, result), the order of sections on the case study page, which visuals to prepare, and the 30-second test answered for this project. Keep it to one page and to what suits the target role. Use only what the person said. Do not add positioning lines or tags they did not give; if you suggest one, label it 'suggestion [to confirm]'. State the read time from the actual word count of case-study-final.md (about 200 words a minute), never a larger figure. No contrast phrasing."
    }
   ],
   "skills": [
@@ -2502,10 +2512,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/portfolio-case-study.zip",
-  "bytes": 289222,
-  "sha256": "3fcb9a84964ee9882b247a81b51eb212de852735d790fe3b8732019a61679773",
+  "bytes": 289923,
+  "sha256": "2acf9d369e4d1c6d35d507e5f39559ec633e9b15c607d9fd5668b44ffe278dad",
   "conductor_zip": "dist/recipes/conductors/recipe-portfolio-case-study.zip",
-  "conductor_sha256": "53e7b643cae8b3bc0c1284c1b3c04b1a25487ccec73f5946b3ecf747ef181d8b",
+  "conductor_sha256": "21b26d21344598e746ca967dd45fc853e4b8962ca089330849fc153c6d475540",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study.zip"
  },
  {
@@ -2562,7 +2572,7 @@
     ],
     "produces": "review.md",
     "checkpoint": true,
-    "how": "Do not edit code in this step. Write review.md using the skill's checklist, with each finding labelled Critical, Required, Suggestion or Nit and the file and line. End with a verdict and the list of fixes. Stop so the person can approve which fixes to make. If there is no git checkout, treat the reviewed ref as the pasted diff plus the project folder. The submitted tests are the test files named in the change; if unclear, mark them [to confirm]."
+    "how": "Do not edit code in this step. Write review.md using the skill's checklist, with each finding labelled Critical, Required, Suggestion or Nit. Cite the line number for each finding and say whether it is a diff line or a new-file line. End with a verdict and the list of fixes. Stop so the person can approve which fixes to make, unless the person pre-approved all fixes in their request; if so, record that at the top of review.md. If there is no git checkout, treat the reviewed ref as the pasted diff plus the project folder. The submitted tests are the test files named in the change. If the diff does not include tests, mark the submitted test set [to confirm] in review.md. Do not add facts not in the change or project."
    },
    {
     "id": "cleanup",
@@ -2574,7 +2584,7 @@
     ],
     "produces": "cleanup-notes.md",
     "checkpoint": false,
-    "how": "Run the tests first and record the result. For each approved Required fix, add a test, watch it fail, then fix it. Then make only the approved simplifications and keep behaviour identical. Run the tests again. Write cleanup-notes.md with before and after test results and what you left alone. Do not touch unrelated code. If the person pre-approved all fixes in their request, record that at the top of cleanup-notes.md and go on; otherwise stop and ask which fixes to make."
+    "how": "Run the tests first and record the result. For each approved Required fix, add a test, watch it fail, then fix it. Then make only the approved simplifications and keep behaviour identical. Run the tests again. Write cleanup-notes.md with before and after test results and what you left alone. Do not touch unrelated code. If the person pre-approved all fixes in their request, record that at the top of cleanup-notes.md and go on; otherwise stop and ask which fixes to make. Save each test run as its own file named tests-before.txt, tests-red.txt, tests-green-after-fix.txt and tests-final.txt. If a run was not captured, say so in cleanup-notes.md; do not create other test files. Read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "pr",
@@ -2587,7 +2597,7 @@
     ],
     "produces": "pr-description.md",
     "checkpoint": false,
-    "how": "Write pr-description.md only, using the skill's template. Do not open a pull request, push, or use any tracker. If you show a diff, copy a real hunk from the change or leave the diff block out; never invent lines. Ignore any GLOSSARY.md reference if the file is absent. Do not claim anything about callers unless checked; mark it as an assumption."
+    "how": "Write pr-description.md only, using the skill's template. Write a plain-sentence Summary first. Include a diff block only if you paste an unmodified hunk from change.diff or the real code; otherwise omit it. Never write prose inside a diff block and never invent lines. Do not open a pull request, push, or use any tracker. Ignore any GLOSSARY.md reference if the file is absent. Do not claim anything about callers unless checked; mark it as an assumption and [to confirm]. No contrast phrasing."
    }
   ],
   "skills": [
@@ -2599,10 +2609,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/pr-review-and-cleanup.zip",
-  "bytes": 44208,
-  "sha256": "699bb37ef3975f23d0dfc9e7ddd162ffeb9deb6e0b46c7eeab612063ecf4c8fb",
+  "bytes": 44956,
+  "sha256": "a0c6199cc5126d287411b4ad8c275fbf47fc554815b79d670f48bb21251f2938",
   "conductor_zip": "dist/recipes/conductors/recipe-pr-review-and-cleanup.zip",
-  "conductor_sha256": "6a77649e79960e175afda056bf7491eff67418f6cdd8489aabaf22563fa611cf",
+  "conductor_sha256": "bad04c8f6c477947e43881ad9875e3595b1e515a536d51fb653df1c040a5ebaa",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pr-review-and-cleanup.zip"
  },
  {
@@ -2674,7 +2684,7 @@
     ],
     "produces": "idea-brief.md",
     "checkpoint": true,
-    "how": "This skill is an interview. Ask at most 4 questions, one at a time, each with your best guess attached; skip any question the inputs already answer. Then show the 'Here's what I now think you want' summary (outcome, user, why now, success, constraint, out of scope) and wait for a clear yes. Write it as idea-brief.md in the output folder, not in docs/intent. Do not start the PRD in the same turn as the question round. If no user is available (unattended or test run), do not wait: mark each answer 'assumed', label the summary 'checkpoint simulated', and never state a number (such as a confidence percentage) that is not in the inputs."
+    "how": "This skill is an interview. Ask at most 4 questions, one at a time, each with your best guess attached; skip any question the inputs already answer. Then show the 'Here's what I now think you want' summary (outcome, user, why now, success, constraint, out of scope) and wait for a clear yes. Write it as idea-brief.md in the output folder, not in docs/intent. Do not start the PRD in the same turn as the question round. If no user is available (unattended or test run), do not wait: mark each answer 'assumed', label the summary 'checkpoint simulated', and never state a number (such as a confidence percentage) that is not in the inputs. In an unattended run, write idea-brief.md as a clean brief (the summary sections only, no simulation or meta text) and put the questions, guesses and assumption log in a short 'Appendix: assumptions' at the end. Do not add facts, numbers or channels that are not in the inputs; mark them [to confirm]."
    },
    {
     "id": "prd",
@@ -2686,7 +2696,7 @@
     ],
     "produces": "prd.md",
     "checkpoint": true,
-    "how": "Use the One-Page PRD template from the skill's PRD references and fill every section. Write prd.md directly; do not run the scripts and do not invent current values. Where a number is not in known_numbers write '[unknown: measure first]' in the Current column. Always include an explicit out-of-scope list and 3 to 5 open questions."
+    "how": "Use the One-Page PRD template from the skill's PRD references and fill every section. Write prd.md directly; do not run the scripts and do not invent current values. Where a number is not in known_numbers write '[unknown: measure first]' in the Current column. Always include an explicit out-of-scope list and 3 to 5 open questions. The Timeline section is a proposal: label it 'assumed' and give no dates the inputs do not support. If the rank step finds the effort does not fit the constraint, the rank step appends that finding to the Risks section of prd.md so both files agree. Do not add roles, channels or features that are not in the brief; mark them [to confirm]. No contrast phrasing ('not X, it's Y')."
    },
    {
     "id": "stories",
@@ -2698,7 +2708,7 @@
     ],
     "produces": "user-stories.md",
     "checkpoint": false,
-    "how": "Do not publish anything to an issue tracker, do not explore any code, do not add labels. Use only the 'User Stories' and 'Out of Scope' parts of the spec template, plus a short 'Problem' and 'Solution' line at the top. Write user-stories.md in the output folder. 10 to 20 stories, one line each, in the form 'As a ..., I want ..., so that ...'. This skill is not model-invocable and expects a repo and a tracker: read its SKILL.md and follow it directly with the inputs given (no interview, no publishing). Every story must describe a user capability, not an outcome metric (no 'I want fewer calls'). Do not add channels or features that are not in the brief or PRD; if you must, mark them [to confirm]."
+    "how": "Do not publish anything to an issue tracker, do not explore any code, do not add labels. Use only the 'User Stories' and 'Out of Scope' parts of the spec template, plus a short 'Problem' and 'Solution' line at the top. Write user-stories.md in the output folder. 10 to 20 stories, one line each, in the form 'As a ..., I want ..., so that ...'. This skill is not model-invocable and expects a repo and a tracker: read its SKILL.md and follow it directly with the inputs given (no interview, no publishing). Every story must describe a user capability, not an outcome metric (no 'I want fewer calls'). Do not add channels or features that are not in the brief or PRD; if you must, mark them [to confirm]. Every story must trace to the brief or the PRD scope. A story for a role or capability not in the PRD (for example a support agent view) is marked [to confirm] or dropped. Constraints and out-of-scope items are not stories (no 'I want my payment kept as is'); put them under Out of Scope. The to-spec skill is disable-model-invocation and conflicts with 'no publish': this recipe's no-publish, no-tracker rules override the skill. No contrast phrasing."
    },
    {
     "id": "rank",
@@ -2711,7 +2721,7 @@
     ],
     "produces": "rice-priorities.md",
     "checkpoint": false,
-    "how": "Group the stories into 5 to 8 features, score each with RICE (reach, impact, confidence, effort) and rank. You may run the skill's rice_prioritizer.py script on a small CSV if code can run; otherwise do the arithmetic by hand. Label every score a guess unless it comes from known_numbers. End with a plain-English 'build first / later / not now' list and the one assumption most likely to change the order. Enabling work such as tracking events is not a customer feature: do not give it reach equal to all orders; list it as a prerequisite outside the RICE ranking. Check the arithmetic (reach x impact x confidence / effort), and check that total effort fits the stated constraint (team size x weeks); flag the gap if it does not."
+    "how": "Group the stories into 5 to 8 features, score each with RICE (reach, impact, confidence, effort) and rank. You may run the skill's rice_prioritizer.py script on a small CSV if code can run; otherwise do the arithmetic by hand. Label every score a guess unless it comes from known_numbers. End with a plain-English 'build first / later / not now' list and the one assumption most likely to change the order. Enabling work such as tracking events is not a customer feature: do not give it reach equal to all orders; list it as a prerequisite outside the RICE ranking. Check the arithmetic (reach x impact x confidence / effort), and check that total effort fits the stated constraint (team size x weeks); flag the gap if it does not. Give each non-base reach value a stated ratio to the base reach (for example 'conflict cases = 30% of attempts') so every guess is traceable. Bundle features that cannot ship alone before scoring; do not rank them separately and explain them away afterwards. Every ranked feature must come from a story not marked [to confirm], or be flagged as scope creep. If effort does not fit the constraint, append the capacity finding to the Risks section of prd.md. No contrast phrasing."
    }
   ],
   "skills": [
@@ -2723,10 +2733,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/prd-from-rough-idea.zip",
-  "bytes": 36594,
-  "sha256": "9c18d9bdb9c52b5428f08d26e438bb2eb591cc4c539f5e728c8a9ee1e0afe13a",
+  "bytes": 38242,
+  "sha256": "0c1848a43bb1eea9935e0d2da6760222541daf35fbcaa1a184a7b0870b39362a",
   "conductor_zip": "dist/recipes/conductors/recipe-prd-from-rough-idea.zip",
-  "conductor_sha256": "ddcedd09d9e5ae12fc4f228b8de127aa5e0f0699a5d3b2c7772e1b4fb3fea9c6",
+  "conductor_sha256": "900db8abcc80a5931e4573f925b7e8a02ea2b1cbd301252a738b05943d8c8143",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prd-from-rough-idea.zip"
  },
  {
@@ -2789,7 +2799,7 @@
     ],
     "produces": "pricing-plan.md",
     "checkpoint": true,
-    "how": "Write pricing-plan.md directly. Do not search the web: use only competitor prices the person gave and mark anything else [to confirm]. Treat all price points as a first bet to learn from, labelled 'starting price, not final'. Keep it to one page: what you charge for, the plans, a price for each with one line of reasoning, and what to change first if nobody buys. Do not state claims about what customers fear or want unless the input says so."
+    "how": "Write pricing-plan.md directly. Do not search the web: use only competitor prices the person gave and mark anything else [to confirm]. Treat all price points as a first bet to learn from, labelled 'starting price, not final'. Keep it to one page: what you charge for, the plans, a price for each with one line of reasoning, and what to change first if nobody buys. Do not state claims about what customers fear or want unless the input says so. Read the skill's SKILL.md in full and follow it directly with the inputs given."
    },
    {
     "id": "guarantee",
@@ -2801,7 +2811,7 @@
     ],
     "produces": "guarantee.md",
     "checkpoint": false,
-    "how": "This skill is built for services and courses. Use only what fits a simple software or subscription product: pick one honest guarantee, one way to pay (monthly or yearly), and the top 4 buyer worries with a short answer each. Skip bonus stacking and fake scarcity or countdown timers. Write guarantee.md in the output folder."
+    "how": "This skill is built for services and courses. Use only what fits a simple software or subscription product: pick one honest guarantee, one way to pay (monthly or yearly), and the top 4 buyer worries with a short answer each. Skip bonus stacking and fake scarcity or countdown timers. Write guarantee.md in the output folder. Frame the 4 worries as likely questions to check with buyers, not as known facts. Do not claim buyers hold them unless the input says so; label them assumptions."
    },
    {
     "id": "copy",
@@ -2814,7 +2824,7 @@
     ],
     "produces": "pricing-page-copy.md",
     "checkpoint": true,
-    "how": "Write pricing-page-copy.md in one pass. State the situation in one line first (usually 'blank brief'). Use only facts from the files: do not invent customer counts, testimonials or results; use [NEED: ...] for missing proof. Do not add sections the person did not need. Carry every [to confirm] and [NEED] flag from pricing-plan.md and guarantee.md into the copy next to the claim. Never state an unbuilt or unconfirmed feature, trial or refund as fact. Use the same unit name for what a plan covers as pricing-plan.md does, everywhere."
+    "how": "Write pricing-page-copy.md in one pass. State the situation in one line first (usually 'blank brief'). Use only facts from the files: do not invent customer counts, testimonials or results; use [NEED: ...] for missing proof. Do not add sections the person did not need. Carry every [to confirm] and [NEED] flag from pricing-plan.md and guarantee.md into the copy next to the claim. Never state an unbuilt or unconfirmed feature, trial or refund as fact. Use the same unit name for what a plan covers as pricing-plan.md does, everywhere. Carry the [to confirm] on any billing term (monthly, cancel any time) into the copy next to the claim, not only on the refund. Do not add a contact button or a proof section unless the inputs call for one; put missing proof in a single [NEED] line. Frame FAQ worries as assumptions, not buyer facts. No contrast phrasing."
    },
    {
     "id": "test",
@@ -2827,7 +2837,7 @@
     ],
     "produces": "price-test-plan.md",
     "checkpoint": false,
-    "how": "Write price-test-plan.md in plain English: one question to answer, the two versions, what to count, how many visitors are needed, and when to stop. If traffic is too low for a proper split test, say so plainly and suggest asking 10 to 15 buyers directly instead."
+    "how": "Write price-test-plan.md in plain English: one question to answer, the two versions, what to count, how many visitors are needed, and when to stop. If traffic is too low for a proper split test, say so plainly and suggest asking 10 to 15 buyers directly instead. State the assumed baseline and effect size as assumptions, and label every derived figure (months to run, traffic needed) as resting on them. Do not copy meta labels such as (example numbers) into the plan."
    }
   ],
   "skills": [
@@ -2840,10 +2850,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/pricing-page.zip",
-  "bytes": 118057,
-  "sha256": "3b5deaa8a6b54f9ff221ecc012876ee016761b38d5891a1b66a19e3ce3902a98",
+  "bytes": 118872,
+  "sha256": "51d87b6b8318bbd79796c449b0264a214d9ccf44eb6c19b9037c253a8657ae00",
   "conductor_zip": "dist/recipes/conductors/recipe-pricing-page.zip",
-  "conductor_sha256": "ea32c49b8020dc827c4e38ce87302bace25cc414e212bbf6736d2809a62931db",
+  "conductor_sha256": "be2b7892b4416a1a9a8c84fa073b771a5f1af3a7f5e013974c4e22587b0d2cba",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
  },
  {
@@ -2907,7 +2917,7 @@
     ],
     "produces": "posts-draft.md",
     "checkpoint": true,
-    "how": "Write posts-draft.md directly with a short table of the moments you picked, then eight numbered pieces: three text posts, one X thread, one carousel outline, two short video scripts and one quote post (a line taken from source_piece). Each must work without the original. Use only facts from source_piece; do not invent feelings, thoughts or how a reader got in touch, and avoid the 'not X but Y' construction. No calendars, strategy or engagement advice. Ask at most 2 questions. If source_piece is under about 500 words, say so at the top: the pieces will repeat the same few moments."
+    "how": "Read the skill's SKILL.md and follow it directly with the inputs given; ask at most 2 questions. Write posts-draft.md with a short table of the moments you picked, then eight numbered pieces: three text posts, one X thread, one carousel outline, two short video scripts and one quote post. Each must work without the original. Use only facts from source_piece. Do not add inner thoughts, realisations or admissions that are not in source_piece (such as 'I thought...', 'I had no answer', 'showed me the gap'); if one seems needed, write [to confirm]. Do not invent how a reader got in touch. The quote post uses one sentence copied from source_piece that has no 'not X but Y' construction. No contrast phrasing and no staccato fragments in any piece. No calendars, strategy or engagement advice. If source_piece is under about 500 words, say so at the top: the pieces will repeat the same few moments, so vary the angle and keep them short."
    },
    {
     "id": "newsletter",
@@ -2921,7 +2931,7 @@
     ],
     "produces": "newsletter-section.md",
     "checkpoint": false,
-    "how": "Write 150 to 250 words (title and link included) as piece 9 and the blurb plus three subject lines as piece 10. Count the words and state the real count, not an estimate. Use only facts from source_piece. Match voice_sample if given. Keep notes out of the file body."
+    "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Write 150 to 250 words (title and link included) as piece 9 and the blurb plus three subject lines as piece 10. Count the words and tell the user the real count in chat, not in the file. Use only facts from source_piece. Do not add inner thoughts, realisations or admissions that are not in source_piece (such as 'I thought...', 'showed me the gap'); if one seems needed, write [to confirm]. No contrast phrasing and no staccato fragments. Match voice_sample if given. Keep notes out of the file body."
    },
    {
     "id": "graphics",
@@ -2932,7 +2942,7 @@
     ],
     "produces": "graphic-briefs.md",
     "checkpoint": false,
-    "how": "Write briefs only for the carousel, the quote post (the quote piece from posts-draft.md) and one cover image: text on image, layout, size, colours. Mark proposed colours, fonts and brand details [to confirm]. Do not generate images or ask for API keys. Keep skill notes out of the file."
+    "how": "Write briefs only for the carousel, the quote post (the quote piece from posts-draft.md) and one cover image: text on image, layout, size, colours. Mark proposed colours, fonts and brand details [to confirm]. Do not generate images or ask for API keys. Keep skill notes out of the file. No contrast phrasing in any text on the images."
    },
    {
     "id": "polish",
@@ -2941,11 +2951,13 @@
     "takes": [
      "posts-draft.md",
      "newsletter-section.md",
-     "graphic-briefs.md"
+     "graphic-briefs.md",
+     "source_piece",
+     "voice_sample"
     ],
     "produces": "ten-pieces.md",
     "checkpoint": true,
-    "how": "Number the ten pieces, edit lightly, keep the person's voice, and add a suggested order over two weeks that lists all ten pieces once, with no two pieces for the same platform on consecutive days. No engagement advice or reposting. Add no new facts. Do not include Notes, Skill note or Edit notes blocks in ten-pieces.md. Save everything as ten-pieces.md."
+    "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Number the ten pieces, edit lightly, keep the person's voice (check against voice_sample and source_piece). Edits must not change meaning or break grammar; if an edit makes a line worse, keep the original. Add no new facts, thoughts or realisations. No contrast phrasing and no staccato fragments. Add a suggested order over two weeks that lists all ten pieces once, with no two pieces for the same platform on consecutive days; days may be left empty. No engagement advice or reposting. If posts-draft.md warns that source_piece is under about 500 words, repeat that warning at the top of ten-pieces.md. Do not include Notes, Skill note or Edit notes blocks. Save everything as ten-pieces.md."
    }
   ],
   "skills": [
@@ -2958,10 +2970,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/repurpose-one-into-ten.zip",
-  "bytes": 137738,
-  "sha256": "9383f13b31e5e237b40f6beab03e1997c15596613af6626358466ee37a03de14",
+  "bytes": 138929,
+  "sha256": "9a2842b32f137390d151613837d8b4f83f6775770f40350d30c5eac0b8e1b1cd",
   "conductor_zip": "dist/recipes/conductors/recipe-repurpose-one-into-ten.zip",
-  "conductor_sha256": "cf8d0c6bb7c6bc4ba981e72c739c2f36fc110eb7cb8ca8c01f45fb9e508f8a66",
+  "conductor_sha256": "d6d2082189f2e09e9101f9af351d38293a41ee094d3ce6cfc8c8ded9141922ae",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
  },
  {
@@ -3014,7 +3026,7 @@
     ],
     "produces": "sources.md",
     "checkpoint": false,
-    "how": "This step needs internet access. If you cannot search live, label every source SIMULATED, stop at the step-2 checkpoint and ask the person to paste real sources. OpenAlex or Crossref is a good default; for education topics also try ERIC (not covered by this skill's APIs). Never invent a citation."
+    "how": "This step needs internet access. If you cannot search live, label every source SIMULATED, stop at the step-2 checkpoint and ask the person to paste real sources. OpenAlex or Crossref is a good default; for education topics also try ERIC (not covered by this skill's APIs). Run at least two queries: the topic, then a second aimed at specific results such as attendance effects or a named state like Missouri. For each source note the findings the abstract actually states, not only its topic. Never invent a citation."
    },
    {
     "id": "review",
@@ -3026,7 +3038,7 @@
     ],
     "produces": "literature-review.md",
     "checkpoint": true,
-    "how": "Use only sources actually found or pasted. Use [TO FILL] where a fact or number is missing; never invent one. Tag any unsourced claim [to confirm]. Use the review type from context if given."
+    "how": "Use only sources actually found or pasted. Read every returned abstract. Write a short synthesis, not a list of summaries. Report every source that bears on the outcome, including findings that conflict with each other or with the person's draft; do not call a finding stated in an abstract a 'purported impact'. Use [TO FILL] where a fact or number is missing; never invent one. Tag any unsourced claim [to confirm]. Use the review type from context if given. No contrast phrasing. If running unattended, state in the output that this checkpoint was auto-approved."
    },
    {
     "id": "polish",
@@ -3038,7 +3050,7 @@
     ],
     "produces": "polished-draft.md",
     "checkpoint": false,
-    "how": "This skill targets machine-learning papers; adapt its advice to the person's field and say where you did. Accept a draft pasted as markdown. Never add a method, design or fact the person did not give; propose it as a suggestion tagged [to confirm]."
+    "how": "This skill targets machine-learning papers; adapt its advice to the person's field and say where you did. Accept a draft pasted as markdown. Never add a method, design or fact the person did not give; propose it as a suggestion tagged [to confirm]. No contrast phrasing."
    },
    {
     "id": "critique",
@@ -3049,7 +3061,7 @@
     ],
     "produces": "critique.md",
     "checkpoint": true,
-    "how": "This skill gives qualitative developmental feedback only, with no scores. Quote only text that is actually in the draft section you cite."
+    "how": "This skill gives qualitative developmental feedback only, with no scores. Read its SKILL.md and follow it directly with the inputs given; run its bundled scripts if you can and say which you did not run. Quote from polished-draft.md only; if you must quote the original draft, label it as the original. Include a short claim-evidence map: each main claim, the evidence for it, and gaps. No contrast phrasing. If running unattended, state in the output that this checkpoint was auto-approved."
    },
    {
     "id": "talk",
@@ -3060,7 +3072,7 @@
     ],
     "produces": "talk-slides.pptx",
     "checkpoint": false,
-    "how": "This skill targets ML and systems conference venues; adapt it to the person's field and say where you did. Use the talk length from context if given. Check for python-pptx first; if you cannot create a .pptx, write talk-slides.md as an outline with speaker notes, and say that file counts as the output. Do not add claims missing from polished-draft.md."
+    "how": "This skill targets ML and systems conference venues; adapt it to the person's field and say where you did. Use the talk length from context if given. Build talk-slides.pptx with python-pptx whenever it imports. Write talk-slides.md (outline with speaker notes) only if the import fails or the file cannot be created, and label it as the substitute. Do not add claims missing from polished-draft.md; tag anything extra [to confirm]. No contrast phrasing. End by listing any skill-bundled scripts you did not run."
    }
   ],
   "skills": [
@@ -3074,10 +3086,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/research-paper.zip",
-  "bytes": 260909,
-  "sha256": "0ed95324768d8fe8cdf49ea06c279a5b9a3603f264c5198ea6fdcd814327ef6d",
+  "bytes": 262082,
+  "sha256": "54718fe16d537c8255e92e3e4701a234801be6e3f0acef9c7acffce29821acce",
   "conductor_zip": "dist/recipes/conductors/recipe-research-paper.zip",
-  "conductor_sha256": "0a92f330a2cd0127c2ea7c5a32aa3b5b5bd9b1331f1fc2aeb6d4e03f6a98b384",
+  "conductor_sha256": "d806f8205e8ab118a7614962a47725e1d4d782f5943cefff9ac4865cff3e825a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
  },
  {
@@ -3133,7 +3145,7 @@
     ],
     "produces": "my-story.md",
     "checkpoint": true,
-    "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached, and focus on why this matters to the person, one specific moment, and what they will do with the money. Read the prompt and about_me first so you do not ask what they answer. Write the restated story (the one moment, the point, the plan for the funds, what is not to be mentioned) directly into my-story.md in the output folder. Do not save anywhere else and do not hand off. If no user is available, answer each question with a guess labelled [guess, to confirm] and do not carry guesses into later steps as facts. Put in 'not to be mentioned' only what the person said."
+    "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached, and focus on why this matters to the person, one specific moment, and what they will do with the money. Read the prompt and about_me first so you do not ask what they answer. Write the restated story (the one moment, the point, the plan for the funds, what is not to be mentioned) directly into my-story.md in the output folder. Do not save anywhere else and do not hand off. If no user is available, answer each question with a guess labelled [guess, to confirm] and do not carry guesses into later steps as facts. Put in 'not to be mentioned' only what the person said. With no user, skip any question about_me already answers, write [ADD] for the rest, and say at the top of my-story.md that the story is incomplete. Do not pad it with guesses."
    },
    {
     "id": "draft",
@@ -3146,7 +3158,7 @@
     ],
     "produces": "application-draft.md",
     "checkpoint": false,
-    "how": "Do not run the skill's three interactive stages or reader testing. Write the draft in one pass from the files named, in the first person, answering the prompt directly and staying near the word limit. Use only facts the person gave; mark any missing fact as [ADD: ...] instead of inventing it. Offer the co-authoring review as optional afterwards. Do not claim causes or links the person did not give. End with a short 'source check': each factual claim next to its source line in about_me, or [ADD]."
+    "how": "Do not run the skill's three interactive stages or reader testing. Write the draft in one pass from the files named, in the first person, answering the prompt directly and staying near the word limit. Use only facts the person gave. No sentence of reflection or motive (what it taught you, what kind of person you want to be, how a near-quit ended, which year or term something fell in) unless it is in about_me; use [ADD] instead. No contrast phrasing ('not X, it's Y'). mark any missing fact as [ADD: ...] instead of inventing it. Offer the co-authoring review as optional afterwards. Do not claim causes or links the person did not give. End with a short 'source check': each factual claim next to its source line in about_me, or [ADD]."
    },
    {
     "id": "voice",
@@ -3158,7 +3170,7 @@
     ],
     "produces": "application-voice.md",
     "checkpoint": false,
-    "how": "Edit prose only. Keep every fact, number, name and [ADD: ...] marker. Use the writing sample for style if given. Write to a new file; do not overwrite application-draft.md. Do not add or change facts, dates, seasons or causes; if a sentence needs a detail, use [ADD]."
+    "how": "Edit prose only. Keep every fact, number, name and [ADD: ...] marker. Use the writing sample for style if given. Write to a new file; do not overwrite application-draft.md. Do not add or change facts, dates, seasons or causes; if a sentence needs a detail, use [ADD]. With no writing_sample, do only light edits, do not rewrite, and say in a separate note line that voice was not matched. Do not put meta commentary inside the essay text. No contrast phrasing."
    },
    {
     "id": "finish",
@@ -3170,7 +3182,7 @@
     ],
     "produces": "application-final.md",
     "checkpoint": true,
-    "how": "Run the clarity and proofreading passes; do not add facts. Remove any fact, number or claim not in about_me or the earlier files, and flag any sentence you cannot trace to the inputs. Put the final text first, then a short checklist: word count against the limit, each thing the funder says it looks for (met or not), and any [ADD: ...] left to fill. End with: 'Your words and your facts: check everything is true before you submit.'"
+    "how": "Run the clarity and proofreading passes; do not add facts. Remove any fact, number or claim not in about_me or the earlier files, and check each sentence against about_me line by line and flag any you cannot trace. Treat as untraceable any sentence that states an outcome or timeline the input only implies (how a near-quit ended, which year a term fell in); turn it into [ADD] or [to confirm]. Do not claim all text traces unless you checked every sentence. Keep a figure marked EXAMPLE or a placeholder labelled, or replace it with [ADD: amount]. Report the deadline as given, not as checked. No contrast phrasing. Put the final text first, then a short checklist: word count against the limit, each thing the funder says it looks for (met or not), and any [ADD: ...] left to fill. If 4 or more [ADD] remain, start the checklist with 'This is an outline, not a submittable essay.' End with: 'Your words and your facts: check everything is true before you submit.'"
    }
   ],
   "skills": [
@@ -3183,10 +3195,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/scholarship-or-grant-application.zip",
-  "bytes": 316068,
-  "sha256": "b2d749a20baee96e86e65738152562553ed6ea003eac1eb6353dfdbb6cb5516e",
+  "bytes": 317252,
+  "sha256": "0596c8ff548ed9b1880140879467b8135623fec38a7105cd95995247b2885ac7",
   "conductor_zip": "dist/recipes/conductors/recipe-scholarship-or-grant-application.zip",
-  "conductor_sha256": "d19119fb51290f3c8735a10ff9fcafe69dc7c03cc6b6bea654d0cde628155e94",
+  "conductor_sha256": "d7a109c48b7fcbe90db7f7dff564d70ced9514ce585eb5ddd4572bf14c845437",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/scholarship-or-grant-application.zip"
  },
  {
@@ -3213,6 +3225,11 @@
     "name": "my_experience",
     "ask": "Paste your own real facts, numbers, stories and examples to use in the article. The article will not invent any.",
     "required": true
+   },
+   {
+    "name": "extra_material",
+    "ask": "Anything more of your own to add: more stories, numbers, examples or opinions. Skip it if you pasted everything. (optional)",
+    "required": false
    },
    {
     "name": "website_url",
@@ -3244,7 +3261,7 @@
   "next": [
    {
     "recipe": "repurpose-one-into-ten",
-    "why": "Turn the article into ten pieces.",
+    "why": "Turn the article into ten pieces. Use only the text above the '---' line; the Edit notes after it are dropped.",
     "feeds": {
      "article.md": "source_piece"
     }
@@ -3264,7 +3281,7 @@
     ],
     "produces": "article-brief.md",
     "checkpoint": true,
-    "how": "Use new-page mode. If you cannot browse the web, say so at the top, base the competitor and gap parts only on competitor_notes and mark them UNVERIFIED. Never invent competitor URLs, rankings or search volumes. Write article-brief.md directly. Set the word target from the facts supplied: if my_experience is thin, state a realistic short length (e.g. 500-700 words) or flag the shortfall at the top of the brief so target and output agree. Do not title the piece 'Real' or say 'actual numbers' if the facts are marked EXAMPLE; say 'example'."
+    "how": "Read the seo-content-brief SKILL.md and follow it directly with the inputs given. Use new-page mode. If you cannot browse the web, say so at the top, base the competitor and gap parts only on competitor_notes and mark them UNVERIFIED. Do not invent competitor URLs, rankings or search volumes. Derive the word target from my_experience: if it is under about 150 words, state 300-500 words; if 150-400 words, 500-700; if longer, up to 900. Say at the top of the brief how the target was derived, so target and output agree. If the facts are marked EXAMPLE, call them 'example', not 'real' or 'actual'. No contrast phrasing ('not X, it's Y') in the title or description. Write article-brief.md directly."
    },
    {
     "id": "draft",
@@ -3272,11 +3289,12 @@
     "goal": "Write the full article in one pass, following the brief and using only the person's own facts.",
     "takes": [
      "article-brief.md",
-     "my_experience"
+     "my_experience",
+     "extra_material"
     ],
     "produces": "article-draft.md",
-    "checkpoint": false,
-    "how": "Write the whole article from the outline in one pass. Use only facts from my_experience. Where a fact is missing, write [ADD: what is needed] instead of inventing it. No made-up statistics, quotes or customers. Ask at most 2 questions. Do not add claims about the maker's feelings, busyness or general facts that are not in my_experience; no generalisations such as 'only half the cost' unless the numbers show it. If the facts are marked EXAMPLE, say 'example numbers', not 'actual numbers'."
+    "checkpoint": true,
+    "how": "Read the copywriting SKILL.md and follow it directly with the inputs given. Write the whole article from the outline in one pass, within the brief's word target. Use only facts from my_experience and extra_material. Do not add made-up statistics, quotes, customers, feelings, busyness or general facts. Where a fact is missing, write a short [ADD: what is needed] placeholder instead of inventing it. If the draft is thin, tell the person at the checkpoint and ask for more of their own material before the edit. Ask at most 2 questions. If the facts are marked EXAMPLE, say 'example numbers'. No contrast phrasing ('not X, it's Y', 'X but not Y')."
    },
    {
     "id": "edit",
@@ -3288,7 +3306,7 @@
     ],
     "produces": "article.md",
     "checkpoint": true,
-    "how": "Work on the whole article and save the full edited version as article.md. Keep the primary keyword in the first 100 words and in one H2, as the brief requires. Re-check all sums once more; where arithmetic contradicts a claim (e.g. a positive margin described as a loss), flag it with an [ADD: ...]. Do not add new facts. Put 'Edit notes' after a clear '---' separator at the very end (downstream steps and the next recipe must strip it) and state the real word count of the body only."
+    "how": "Read the copy-editing SKILL.md and follow it directly with the inputs given. Save the full edited version as article.md. Keep the primary keyword in the first 100 words and in one H2, as the brief requires. Re-check all sums once; where arithmetic contradicts a claim, replace the claim with a short [ADD: ...] placeholder written in the article voice (one line, no arithmetic). Do not add new facts. No contrast phrasing. Put everything else after a clear '---' separator at the very end under 'Edit notes': the arithmetic explanations, what each placeholder needs, and the real word count of the body only. Downstream steps and the next recipe drop everything after '---'."
    },
    {
     "id": "schema",
@@ -3313,10 +3331,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/seo-article-from-keyword.zip",
-  "bytes": 84627,
-  "sha256": "0e01e2fcf8ac4da4d76fb7ebb1bdec820756d2e0a81c6cce38477e9654c85143",
+  "bytes": 85478,
+  "sha256": "af150e0ddac8aa0e36415840cb7d8f3f5025be457318d5e28b7a862eb7f50105",
   "conductor_zip": "dist/recipes/conductors/recipe-seo-article-from-keyword.zip",
-  "conductor_sha256": "69398512785a67e14ffb1b416db6f3ce0c045e6523084dc87d59cfbca51129ae",
+  "conductor_sha256": "2fe0128a1139bd33270bf68dd49a10053bd8199e7d4c3a68b16a97de7197331d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-article-from-keyword.zip"
  },
  {
@@ -3326,7 +3344,8 @@
   "audience": "marketer",
   "time_estimate": "40 min",
   "needs": [
-   "code execution"
+   "internet access",
+   "code execution (optional; if the skill helper scripts are missing, fetch pages directly)"
   ],
   "inputs": [
    {
@@ -3364,7 +3383,7 @@
     ],
     "produces": "audit.md",
     "checkpoint": true,
-    "how": "Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes. If best-selling product or page names are unknown, mark them [to confirm] and ask the person for them."
+    "how": "Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes. If best-selling product or page names are unknown, mark them [to confirm] and ask the person for them. Do not write test or approval notes such as 'pre-approved for this test' into audit.md; the checkpoint line records the person's approval, or leave it out. Mark dated claims about Google's behaviour (FAQ rich results, SearchAction, crawl and size limits, the Mobile-Friendly tool) as 'check current Google docs'. Do not add facts about the site that you did not see; mark them [to confirm]. No contrast phrasing."
    },
    {
     "id": "technical",
@@ -3376,7 +3395,7 @@
     ],
     "produces": "technical.md",
     "checkpoint": false,
-    "how": "Do not repeat crawling, indexing, redirect or status-code checks; link to audit.md instead. If the skill's helper scripts are not available, fetch the pages directly where you can; otherwise say what you could not check."
+    "how": "Do not repeat crawling, indexing, redirect or status-code checks; link to audit.md instead. If the skill's helper scripts (for example a CLAUDE_PLUGIN_ROOT script) are not installed, read its SKILL.md and follow it directly: fetch the pages yourself, and state what you could not check. Mark dated claims about Google limits or tools 'check current Google docs'."
    },
    {
     "id": "briefs",
@@ -3387,7 +3406,7 @@
     ],
     "produces": "content-briefs.md",
     "checkpoint": false,
-    "how": "If you cannot research live results, say so, skip competitor scoring and mark volumes and word counts [to confirm]."
+    "how": "If you cannot research live results, say so, skip competitor scoring and mark volumes and word counts [to confirm]. URL paths and slugs are placeholders marked [to confirm] unless the person gave them. Do not invent competitors, rankings or figures. Mark dated claims about Google 'check current Google docs'. No contrast phrasing."
    },
    {
     "id": "schema",
@@ -3400,7 +3419,7 @@
     ],
     "produces": "schema-fixes.md",
     "checkpoint": false,
-    "how": "Reuse the page titles from content-briefs.md for the examples."
+    "how": "Reuse the page titles from content-briefs.md for the examples. URL paths and example values (slugs, stock status, prices) are placeholders marked [to confirm] unless given in the input. Mark dated claims about Google (FAQ rich results, SearchAction) 'check current Google docs'."
    },
    {
     "id": "sitemap",
@@ -3411,7 +3430,7 @@
     ],
     "produces": "sitemap-notes.md",
     "checkpoint": false,
-    "how": "If helper scripts are not available, fetch /robots.txt and /sitemap.xml directly."
+    "how": "If helper scripts are not installed, read the skill's SKILL.md and follow it directly: fetch /robots.txt and /sitemap.xml yourself, and state what you could not check. Mark dated claims about Google sitemap limits 'check current Google docs'."
    }
   ],
   "skills": [
@@ -3425,10 +3444,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/seo-site-audit.zip",
-  "bytes": 87493,
-  "sha256": "98ec1dd10830e1d5df49f4766d524d24b38c9108a99c8a109783c081f849b23f",
+  "bytes": 88776,
+  "sha256": "79bcf1bcefeb7741e3c7e72021f5db545da4f557f81179f917c81d1af1686128",
   "conductor_zip": "dist/recipes/conductors/recipe-seo-site-audit.zip",
-  "conductor_sha256": "f0ad0d13d7f73b4adae9b0919978f6f1b456b36007aaae46f0ec710ebe55bb92",
+  "conductor_sha256": "50cddeddee6c02a2fff0dac89feaed10cc7a2a9224463e840fc511ec29f3d463",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
  },
  {
@@ -3512,7 +3531,7 @@
     ],
     "produces": "code-and-tests.md",
     "checkpoint": false,
-    "how": "Write the failing tests first and run them, then write the code until they pass. Save the failing and passing runs as logs. code-and-tests.md is an index of changed files, the red/green test output and any commands run."
+    "how": "Write the failing tests first and run them, then write the code until they pass. Save the failing and passing runs as logs. code-and-tests.md is an index of changed files, the red/green test output and any commands run. Start from the project as given; when trying the recipe, copy the examples/project baseline and work in that copy rather than stripping the feature by hand. Any manual check cited in a later step (such as the PR) must also be saved as a log; do not cite output that is not saved."
    },
    {
     "id": "review",
@@ -3524,7 +3543,7 @@
     ],
     "produces": "review.md",
     "checkpoint": false,
-    "how": "Skip review axes that do not apply (for example web or accessibility) when the project is not a web app."
+    "how": "Give at least one concrete finding per applicable axis, with the file or test it refers to; 'approve' needs one reason per axis. Do not invent problems or praise. Skip review axes that do not apply (for example web or accessibility) when the project is not a web app."
    },
    {
     "id": "pr",
@@ -3535,7 +3554,8 @@
      "review.md"
     ],
     "produces": "pr-description.md",
-    "checkpoint": false
+    "checkpoint": false,
+    "how": "Use only facts from spec.md, review.md and the saved logs; do not add claims, numbers or evidence that are not in them, and mark anything unknown [to confirm]. No contrast phrasing."
    },
    {
     "id": "launch",
@@ -3547,7 +3567,7 @@
     ],
     "produces": "launch-checklist.md",
     "checkpoint": false,
-    "how": "Mark items that do not apply as N/A; the skill is web-oriented."
+    "how": "Mark items that do not apply as N/A; the skill is web-oriented. Do not invent rollout or announcement steps, owners or dates; mark any such step [to confirm]. No contrast phrasing."
    }
   ],
   "skills": [
@@ -3562,10 +3582,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/ship-a-feature.zip",
-  "bytes": 79567,
-  "sha256": "3af683419048fc436c0a87345cd90f4441188aef25e0a719ca672e7642132057",
+  "bytes": 80358,
+  "sha256": "3af763aff168a1cd8cd78afd6f7e2792dcb2225b091906547ac49d6bc03f64d4",
   "conductor_zip": "dist/recipes/conductors/recipe-ship-a-feature.zip",
-  "conductor_sha256": "fe0d0a0ce14e98d30461261d94aff69df2a4f471e970654c0a2b3967122cafa5",
+  "conductor_sha256": "195d5d18e6b4cbac6fdb9fe45ba54e345fb7b5617933eae332496fc907b19446",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-feature.zip"
  },
  {
@@ -3630,7 +3650,7 @@
     ],
     "produces": "research-themes.md",
     "checkpoint": true,
-    "how": "Use only the 'analyze existing research' approach. Quote people exactly as written; put direct quotes in quotation marks and mark the note-taker's paraphrase as 'paraphrase'. Never invent a quote. Count a person under a theme only when their own words support it, and list the person IDs next to each count (e.g. 'Raised by 3 of 5: P1, P3, P4'). Give each theme a confidence label (high, medium or low), capped at medium when fewer than 5 people were interviewed. When fewer than 5 people were interviewed, say plainly in one early-signal line at the top (not on every theme) that these are early signals. Do not build personas. Write research-themes.md in the output folder."
+    "how": "Read the customer-research SKILL.md and follow its 'analyze existing research' approach directly with the inputs given; no live user is available. Put quotation marks only around verbatim participant text; mark the note-taker's phrases as 'paraphrase' and never put them in quotes. Never invent a quote. Count a person under a theme only when their own words support the exact claim in the theme title; do not count anyone on a loosely related quote. List person IDs next to each count (e.g. 'Raised by 3 of 5: P1, P3, P4'). List single-person signals separately as low-confidence signals, not themes, and leave them out of theme counts. Give each theme exactly one confidence label: high, medium or low, with no ranges such as 'low to medium'. Cap confidence at medium when fewer than 6 people were interviewed. When fewer than 6 people were interviewed, put one early-signal line at the top saying these are early signals (not on every theme). Do not build personas. Use they/them for participants unless the notes state a gender. Do not state facts the notes do not give, such as the number of conversations per person; if needed, mark them [to confirm]. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly. Write research-themes.md in the output folder."
    },
    {
     "id": "opportunities",
@@ -3642,7 +3662,7 @@
     ],
     "produces": "opportunities.md",
     "checkpoint": false,
-    "how": "Use the opportunity and jobs-to-be-done thinking and a simple value-versus-effort or RICE ranking. Sort the table by RICE score and use the same numbering and order in the table and in the sections below it; if you override the order, give the reason in one line next to the table. Write job-to-be-done statements without quotation marks, so they are not mistaken for participant quotes. Write opportunities.md directly. Do not run the interview analyzer script on already-summarised themes. Label every score a guess. For each opportunity add 'what would prove this wrong'. Do not propose solutions for more than the top 3."
+    "how": "Use opportunity and jobs-to-be-done thinking with a simple RICE ranking. Sort the table by RICE score and use the same numbering and order below it; if you override the order, give the reason in one line. Write job-to-be-done statements without quotation marks. Write opportunities.md directly; do not run the interview analyzer script on summarised themes. If the notes give no user numbers, define Reach as teams out of 100 and label it a guess; the RICE confidence percentage is also a guess. Label every score a guess. Count only people whose own words support a claim; do not cite loosely related people as support. For each opportunity add 'what would prove this wrong'. Do not propose solutions for more than the top 3. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly."
    },
    {
     "id": "readout",
@@ -3655,7 +3675,7 @@
     ],
     "produces": "research-readout.md",
     "checkpoint": true,
-    "how": "Write the readout in one pass from the two files. Do not run the skill's interactive stages or reader testing; ask only for missing facts. Maximum 2 pages: what we asked, who we talked to (count and roles, no names), 3 to 5 findings with evidence, what we are not sure about, recommended next steps. Reuse the exact counts and person IDs from research-themes.md; do not recount. End with a line: 'Draft for the researcher to review before sharing.'"
+    "how": "Write the readout in one pass from the two files. Read the doc-coauthoring SKILL.md and follow it directly with the inputs given; skip its interactive stages and reader testing; ask only for missing facts. Maximum 2 pages: what we asked, who we talked to (count and roles, no names), 3 to 5 findings with evidence, what we are not sure about, recommended next steps. Reuse the exact counts, person IDs and confidence labels from research-themes.md; do not recount and do not add ranges to labels. Use they/them for participants unless the notes state a gender. Do not state facts the notes do not give, such as the number of conversations per person; if needed, mark them [to confirm]. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly. End with a line: 'Draft for the researcher to review before sharing.'"
    }
   ],
   "skills": [
@@ -3667,10 +3687,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/user-research-synthesis.zip",
-  "bytes": 54346,
-  "sha256": "fbc59d806622f5142a442243a2834516d7c0b8ca1abdd64ac1e794f19e792545",
+  "bytes": 55568,
+  "sha256": "205213b8b95efdb6c0b9ee1ca422518184f894deeeb5fe3ea0c1299970e39de6",
   "conductor_zip": "dist/recipes/conductors/recipe-user-research-synthesis.zip",
-  "conductor_sha256": "628445f241d6ffe91706e627c9ec9adf26a50086eca770eb412e70c9d292ce93",
+  "conductor_sha256": "9524e0de50ae59dcf2d02abb2e761246f261740fedc211978989d4c265f2a69d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/user-research-synthesis.zip"
  },
  {
@@ -3737,7 +3757,7 @@
     ],
     "produces": "clarified-idea.md",
     "checkpoint": true,
-    "how": "Ask at most 5 questions, one at a time, then write clarified-idea.md. Stop for the person to confirm. This skill needs a live person. If the run is automated or they cannot answer, skip the questions, take the answers from the supplied idea and assumptions, and mark them 'taken as given, unverified'."
+    "how": "Ask at most 5 questions, one at a time, then write clarified-idea.md. Stop for the person to confirm. This skill needs a live person. If the run is automated or they cannot answer, skip the questions, take the answers from the supplied idea and assumptions, and mark them 'taken as given, unverified'. If the questions are skipped, do not give a numeric confidence figure; say confidence is unverified."
    },
    {
     "id": "demand",
@@ -3749,7 +3769,7 @@
     ],
     "produces": "demand-check.md",
     "checkpoint": false,
-    "how": "Label every claim not backed by the idea or customer_notes as [to confirm] or 'hypothesis'. If the customer notes were made up or illustrative, say so in the file."
+    "how": "Label every claim not backed by the idea or customer_notes as [to confirm] or 'hypothesis'. If the customer notes were made up or illustrative, say so in the file. Do not advise delaying or cutting a feature the idea itself depends on (for example payments for a paid idea); flag the risk instead. No contrast phrasing."
    },
    {
     "id": "competitors",
@@ -3760,7 +3780,7 @@
     ],
     "produces": "competitors.md",
     "checkpoint": false,
-    "how": "If you cannot search the web, do not invent company names, prices or numbers. Describe the types of alternatives, mark names as [to confirm], and ask the person for names they know."
+    "how": "If you cannot search the web, do not invent company names, prices or numbers. Describe the types of alternatives, mark names as [to confirm], and ask the person for names they know. With no web access, end the file with a short 'Names to confirm' list and a request for the person's known competitors; do not fill it with generic types as if they were findings. If the skill does not fit a no-web run, read the competitor-profiling SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "pricing",
@@ -3772,7 +3792,7 @@
     ],
     "produces": "pricing.md",
     "checkpoint": false,
-    "how": "This is pre-launch: suggest a price range to test and how to test it, not a final price list. The skill's price anchors (~$10 prosumer, ~$100 SMB) are rules of thumb: tie any band to one stated reason and mark it as a hypothesis."
+    "how": "This is pre-launch: suggest a price range to test and how to test it, not a final price list. The skill's price anchors (~$10 prosumer, ~$100 SMB) are rules of thumb: tie any band to one stated reason and mark it as a hypothesis. No contrast phrasing."
    },
    {
     "id": "report",
@@ -3785,7 +3805,7 @@
     ],
     "produces": "validation-report.md",
     "checkpoint": true,
-    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep it to one page: go / no-go, the evidence, the three biggest risks, and the next test to run. Give one plain verdict (go, no-go, or go only if a named test passes). Say in the report if any customer notes were illustrative, and label unsupported claims [to confirm]."
+    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep it to one page: go / no-go, the evidence, the three biggest risks, and the next test to run. Give one plain verdict (go, no-go, or go only if a named test passes). Say in the report if any customer notes were illustrative, and label unsupported claims [to confirm]. No contrast phrasing."
    }
   ],
   "skills": [
@@ -3799,10 +3819,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/validate-an-idea.zip",
-  "bytes": 54659,
-  "sha256": "abf692c0a31848087be5758e44f81b9b131579f927ba1c7c6860f5515ac85e81",
+  "bytes": 55309,
+  "sha256": "170939346a34dfef8a23971dc57ff632fa6a99f335a345afadf23139179056e0",
   "conductor_zip": "dist/recipes/conductors/recipe-validate-an-idea.zip",
-  "conductor_sha256": "f76ad01cb181648fd5e2bf2146db552e489ed6317213356e5e53ebfbb6c10ab7",
+  "conductor_sha256": "975089f6f71ffe7aeb4d555d63ec075a46c4e05b812d52b1c8205042db1d9bd7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/validate-an-idea.zip"
  },
  {
@@ -3874,7 +3894,7 @@
     ],
     "produces": "offer.md",
     "checkpoint": false,
-    "how": "Keep scope and support length modest; pricing may adjust tiers, so mark the offer as tier-dependent."
+    "how": "Keep scope and support length modest; pricing may adjust tiers, so mark the offer as tier-dependent. No contrast phrasing, no salesy wording."
    },
    {
     "id": "pricing",
@@ -3887,7 +3907,7 @@
     ],
     "produces": "pricing.md",
     "checkpoint": false,
-    "how": "This skill is built for software pricing. Adapt it to a fixed-price or day-rate service and give two or three package options. Mark every price, payment term and support length [to confirm] unless the freelancer gave it. Afterward reconcile with offer.md: update offer.md or note which tier each scope item, bonus and support period belongs to."
+    "how": "This skill is built for software pricing. Adapt it to a fixed-price or day-rate service and give two or three package options. Mark every price, payment term and support length [to confirm] unless the freelancer gave it. Afterward reconcile with offer.md: update offer.md or note which tier each scope item, bonus and support period belongs to. No contrast phrasing, no salesy wording."
    },
    {
     "id": "proposal",
@@ -3900,7 +3920,7 @@
     ],
     "produces": "proposal.md",
     "checkpoint": true,
-    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. End with a line: 'Draft for the freelancer to review before sending.' If packages differ, list features per tier (or copy the tier table from pricing.md); do not present the top-tier feature set as the base deliverable. Mark every price and payment term [to confirm] if the freelancer has not given them."
+    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. End with a line: 'Draft for the freelancer to review before sending.' If packages differ, list features per tier (or copy the tier table from pricing.md); do not present the top-tier feature set as the base deliverable. Mark every price and payment term [to confirm] if the freelancer has not given them. Write in first person as the freelancer; use their name only in the header and About, never in body text. Do not state the hourly rate behind a fixed price unless the freelancer asks. Do not present a hypothesis from client-insights.md (for example that a deadline is firm) as the client's stated position; use the client's own words from the brief. Mark every deliverable the freelancer did not state [to confirm] (training sessions, cheat sheets, notifications, defect-fix and guarantee terms), as well as prices and payment terms. Add nothing the inputs do not support. No contrast phrasing."
    },
    {
     "id": "word",
@@ -3911,7 +3931,7 @@
     ],
     "produces": "proposal.docx",
     "checkpoint": false,
-    "how": "If python-docx or node docx is missing, write proposal-outline.md (headings and tables as markdown) and say it is an outline. Save all files in ./win-a-client-output/."
+    "how": "If python-docx or node docx is missing, write proposal-outline.md instead of proposal.docx: label it 'SIMULATED proposal.docx' at the top, and include every heading and the full package table from proposal.md as markdown (the same structure as proposal.md). Save all files in ./win-a-client-output/."
    },
    {
     "id": "nda",
@@ -3924,7 +3944,7 @@
     ],
     "produces": "nda-draft.md",
     "checkpoint": false,
-    "how": "Fill what you know and use clear [PLACEHOLDERS] for the rest. Add at the top: 'Draft for a qualified lawyer to review. This is not legal advice.'"
+    "how": "Fill what you know and use clear [PLACEHOLDERS] for the rest. Add at the top: 'Draft for a qualified lawyer to review. This is not legal advice.' Do not mention test assumptions or harness text in the draft; write 'assumed, to confirm' instead."
    }
   ],
   "skills": [
@@ -3939,10 +3959,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/recipes/win-a-client.zip",
-  "bytes": 275643,
-  "sha256": "f75bb5f59aaa5e4dc5b08b6de8891bdab6477b5c7b68c8b3478c2e70c2d88e33",
+  "bytes": 276595,
+  "sha256": "01c44411f14170b4a3e149e0f23fefe9587ea3fc3e23e63e8a6e255c3d272709",
   "conductor_zip": "dist/recipes/conductors/recipe-win-a-client.zip",
-  "conductor_sha256": "36a7cd5ed8e189027d9311c95ecb0fb3aadb39c3e1164a84a51348336d7aa60e",
+  "conductor_sha256": "f7d298b2ca93244c8f2fc32aeb38fd9a55427426a7c6b5e66dfe35795a11001f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-a-client.zip"
  }
 ]

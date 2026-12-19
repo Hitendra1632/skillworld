@@ -5,7 +5,7 @@
  "audience": "jobseeker",
  "time_estimate": "35 min",
  "needs": [
-  "code execution"
+  "nothing"
  ],
  "inputs": [
   {
@@ -46,7 +46,7 @@
    ],
    "produces": "case-study.md",
    "checkpoint": true,
-   "how": "Use only facts the person gave. Where a number or detail is missing, write [ADD: what is needed] instead of inventing one; the skill's example figures are samples only and must not appear. Do not write conclusions, lessons, reviewer or implementer roles the person did not state; put them in [ADD: ...]. Do not widen a figure's scope beyond what was given. Attach [ADD: confirm] to any figure the person labelled example, estimated or not sure. Leave image spots as [IMAGE: what to show]. Aim for at least 500-700 words, using [ADD] markers for thin sections."
+   "how": "Use only facts the person gave. Where a number or detail is missing, write [ADD: what is needed] instead of inventing one; the skill's example figures are samples only and must not appear. Do not write conclusions, lessons, reviewer or implementer roles the person did not state. Do not state why something was done or what a step showed unless the person said so (for example the purpose of a timing map); use [ADD: ...] instead. Do not widen a figure's scope. Attach [ADD: confirm] to any figure the person labelled example, estimated or not sure. Leave image spots as [IMAGE: what to show]. Write as much as the facts support and do not pad; mark every thin section with [ADD]. The 500-700 word target applies only when the person supplied enough facts. No contrast phrasing ('not X, it's Y'). Read the skill's SKILL.md and follow it directly with the inputs given, without waiting for a live user."
   },
   {
    "id": "voice",
@@ -58,7 +58,7 @@
    ],
    "produces": "case-study-final.md",
    "checkpoint": false,
-   "how": "Edit prose only. Keep every number, name, date, [ADD: ...] and [IMAGE: ...] marker exactly, and keep numerals as written (3, not three). If a writing sample is given use it for style; if not, keep a plain first-person voice. Write the result to the output folder, not over case-study.md. After the finished text, add a three-line list of what changed."
+   "how": "Edit prose only. Keep every number, name, date, [ADD: ...] and [IMAGE: ...] marker exactly, and keep numerals as written (3, not three). Do not add facts or reasons. No contrast phrasing. If a writing sample is given use it for style; if not, keep a plain first-person voice. Write the result to the output folder, not over case-study.md. Put the 3-line list of what changed after a '---' marker at the end and say it must be deleted before publishing."
   },
   {
    "id": "page-plan",
@@ -70,7 +70,7 @@
    ],
    "produces": "portfolio-page-plan.md",
    "checkpoint": false,
-   "how": "Write a plan only, no code and no website build: a project card (title, one-liner, result), the order of sections on the case study page, which visuals to prepare, and the 30-second test answered for this project. Keep it to one page and to what suits the target role. Do not claim a page length of more than the case study supports."
+   "how": "Write a plan only, no code and no website build: a project card (title, one-liner, result), the order of sections on the case study page, which visuals to prepare, and the 30-second test answered for this project. Keep it to one page and to what suits the target role. Use only what the person said. Do not add positioning lines or tags they did not give; if you suggest one, label it 'suggestion [to confirm]'. State the read time from the actual word count of case-study-final.md (about 200 words a minute), never a larger figure. No contrast phrasing."
   }
  ],
  "fallbacks": {

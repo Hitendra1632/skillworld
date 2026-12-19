@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "what_i_sell",
-      "ask": "What do you sell and what result does it give? Include a rough price and who you work for, in a few sentences.",
+      "ask": "What do you sell and what result does it give? Include who you work for, in a few sentences. A price here is for context only and is not quoted in messages unless you fill price_to_quote below.",
       "required": true
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "price_to_quote",
-      "ask": "The price you are happy to quote in messages. (optional; otherwise [price] stays as a placeholder)",
+      "ask": "The price you are happy to quote in messages. (optional; without it no price appears in the messages and [price] stays as a placeholder)",
       "required": false
     }
   ],
@@ -57,7 +57,7 @@
       ],
       "produces": "buyer-profile.md",
       "checkpoint": false,
-      "how": "Use the persona structure, built from what the person wrote, and mark it as a first guess to test with real calls. Do not invent statistics, quotes or named people. Do not run online research. Write buyer-profile.md in the output folder, one page. Do not state who else may hold the role or what the buyer's duties are beyond what the person wrote; mark inferences as assumptions."
+      "how": "Use the persona structure, built from what the person wrote, and mark it as a first guess to test with real calls. Do not invent statistics, quotes or named people. Do not run online research. Write buyer-profile.md in the output folder, one page. Do not state who else may hold the role or what the buyer's duties are beyond what the person wrote; mark inferences as assumptions. Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
     },
     {
       "id": "hook",
@@ -70,7 +70,7 @@
       ],
       "produces": "hook-offer.md",
       "checkpoint": true,
-      "how": "Write hook-offer.md: 3 options for a small, low-risk first step (for example a short audit, a sample, a 15-minute call with something useful to leave behind), one recommended, with why. No fake scarcity, no deadlines that are not real, no guarantees the person has not agreed to."
+      "how": "Write hook-offer.md: 3 options for a small, low-risk first step (for example a short audit, a sample, a 15-minute call with something useful to leave behind), one recommended, with why. No fake scarcity, no deadlines that are not real, no guarantees the person has not agreed to. The recommended option must name exactly one leave-behind (one concrete item) and say it is the same one used in the emails and call script. Do not recommend a combination, and do not recommend an item that does not exist yet. No contrast phrasing ('not X, it's Y'). Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
     },
     {
       "id": "emails",
@@ -86,7 +86,7 @@
       ],
       "produces": "email-sequence.md",
       "checkpoint": true,
-      "how": "Write email-sequence.md in one pass: first email under 100 words, three follow-ups each with something new (not just 'checking in'), a polite last email, and two subject lines for the first. Use [FIRST NAME] and [COMPANY] placeholders; if sample_prospect is given, show one filled-in example. Never claim results, customers or knowledge about the prospect that were not provided. Add a line at the top: 'Drafts only. Nothing has been sent. Check the email rules for your country and give an easy way to opt out.' Every email, including the polite last one, must end with an opt-out line, the sender name (or [SENDER NAME]) and a [POSTAL ADDRESS] placeholder. Do not make general claims about how practices or buyers usually behave unless the person supplied them; mark any such line [to confirm]. No generic closers such as 'Closing the loop' or 'good luck with the busy season'. Use [price] if no price_to_quote is given."
+      "how": "Write email-sequence.md in one pass: first email under 100 words, three follow-ups each with something new (not just 'checking in'), a polite last email, and two subject lines for the first. Use [FIRST NAME] and [COMPANY] placeholders; if sample_prospect is given, show one filled-in example. Never claim results, customers or knowledge about the prospect that were not provided. Add a line at the top: 'Drafts only. Nothing has been sent. Check the email rules for your country and give an easy way to opt out.' Every email, including the polite last one, must end with an opt-out line, the sender name (or [SENDER NAME]) and a [POSTAL ADDRESS] placeholder. Do not make general claims about how practices or buyers usually behave unless the person supplied them; mark any such line [to confirm]. No generic closers such as 'Closing the loop' or 'good luck with the busy season'. Use [price] if no price_to_quote is given. Space the four emails on days 1, 4, 8 and 12 and label each with its day. Use the exact leave-behind from hook-offer.md in every email that mentions it. If proof says no clients yet, do not write 'I work with' or 'I help' as though clients exist; write 'I am starting to work with' or 'I focus on'. Do not make the subject line assume a problem the prospect has not confirmed. Do not add vague phrases such as 'direct attention' that claim an effect without support; mark any such claim [to confirm]. No contrast phrasing ('not X, it's Y', 'X but not Y'). Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
     },
     {
       "id": "call",
@@ -101,7 +101,7 @@
       ],
       "produces": "call-script-and-objections.md",
       "checkpoint": false,
-      "how": "Use only the cold-call opener, voicemail and objection-handling parts. Do not build a deck, one-pager or playbook. For each objection give one answer the person can say as written, and a follow-up question. Only use proof from the inputs. Write call-script-and-objections.md in the output folder. Do not promise a fixed quote, deliverable or follow-up email unless it appears in hook-offer.md or email-sequence.md; if the voicemail mentions an email, it must exist in the sequence. Each objection's follow-up question must move toward the hook. Ignore references to other skills."
+      "how": "Use only the cold-call opener, voicemail and objection-handling parts. Do not build a deck, one-pager or playbook. For each objection give one answer the person can say as written, and a follow-up question. Only use proof from the inputs. Write call-script-and-objections.md in the output folder. Do not promise a fixed quote, deliverable or follow-up email unless it appears in hook-offer.md or email-sequence.md; if the voicemail mentions an email, it must exist in the sequence. Each objection's follow-up question must move toward the hook. Ignore references to other skills. Spoken lines must be sayable as written; put [to confirm] notes outside the quoted words. Do not hint at a quote or number unless hook-offer.md includes it. If proof says no clients yet, do not write 'I work with' or 'I help' as though clients exist; say 'I am starting to work with' or 'I focus on'. Use the same single leave-behind as hook-offer.md. The voicemail may refer to the email only as 'the note I am sending on day 1' matching Email 1's timing in email-sequence.md. Each objection's follow-up question must ask for the specific thing the hook offers, not a general discovery question. No contrast phrasing ('not X, it's Y', 'X but not Y'). Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
     }
   ],
   "fallbacks": {

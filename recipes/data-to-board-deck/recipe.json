@@ -40,7 +40,7 @@
    ],
    "produces": "clean-data.xlsx",
    "checkpoint": false,
-   "how": "If you cannot create a .xlsx, save clean-data.csv and say so."
+   "how": "If you cannot create a .xlsx, save clean-data.csv and say so. Do not mention how the run was tested."
   },
   {
    "id": "analyse",
@@ -52,7 +52,7 @@
    ],
    "produces": "analysis.md",
    "checkpoint": true,
-   "how": "Read clean-data.xlsx, or clean-data.csv if that is what step 1 saved. Write analysis.md with the key numbers in tables. Compute per-order values only over rows that have a value. Flag any incomplete period; if the latest period has far fewer rows than the others and no target is given, say the question cannot be answered. Suggest a chart type for each finding. Use only numbers that are in the data."
+   "how": "Read clean-data.xlsx, or clean-data.csv if that is what step 1 saved. Write analysis.md with the key numbers in tables. Compute per-order values only over rows that have a value. Flag any incomplete period; if the latest period has far fewer rows than the others and no target is given, say the question cannot be answered. Suggest a chart type for each finding. Use only numbers that are in the data. Do not call anything 'efficient' or 'best' without cost data. If pandas is missing, use the Python standard library csv module. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested (no 'non-interactive' or 'pre-approved'). Do not point to files that do not exist (such as run notes). No contrast phrasing."
   },
   {
    "id": "theme",
@@ -63,7 +63,7 @@
    ],
    "produces": "theme-choice.md",
    "checkpoint": false,
-   "how": "Pick one theme and say why. If you cannot ask the user to choose, pick the best fit and say so."
+   "how": "Pick one theme and say why. If you cannot ask the user to choose, pick the best fit and say so. Do not mention how the run was tested (no 'non-interactive' or 'pre-approved'). Do not point to files that do not exist (such as run notes). No contrast phrasing."
   },
   {
    "id": "deck",
@@ -76,12 +76,12 @@
    ],
    "produces": "board-deck.pptx",
    "checkpoint": true,
-   "how": "If you cannot create a .pptx, write board-deck.md as a slide-by-slide outline with speaker notes and say so."
+   "how": "If you cannot create a .pptx, write board-deck.md as a slide-by-slide outline with speaker notes and say so. Fallback file board-deck.md counts as the deck output. Put the key tables inline on the slides or in the outline; no invented numbers, mark gaps [to confirm]. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested (no 'non-interactive' or 'pre-approved'). Do not point to files that do not exist (such as run notes). No contrast phrasing."
   }
  ],
  "fallbacks": {
   "analyse": [
-   "sql-pro"
+   "no extra skill: use the Python standard library csv module"
   ]
  },
  "first_prompt": "Run the data-to-board-deck recipe. The question is: <my question>",

@@ -35,7 +35,7 @@
    ],
    "produces": "metrics.md",
    "checkpoint": false,
-   "how": "This skill is a reference sheet, not a calculator. Work out each metric yourself from the figures, show the arithmetic, and say which metrics cannot be worked out from what was given. If contraction MRR is not given, assume 0 and mark it [to confirm]. If quarterly or total revenue and expenses are missing, say burn multiple and Rule of 40 are not computed. After calculating, recheck that every ratio matches its stated formula, with a second pass over NDR and GRR."
+   "how": "This skill is a reference sheet, not a calculator. Work out each metric yourself from the figures, show the arithmetic, and say which metrics cannot be worked out from what was given. If contraction MRR is not given, assume 0 and mark it [to confirm]. If quarterly or total revenue and expenses are missing, say burn multiple and Rule of 40 are not computed. After calculating, recheck that every ratio matches its stated formula, with a second pass over NDR and GRR. Do not add a proxy burn multiple when its inputs are missing; write 'not computed'."
   },
   {
    "id": "sheet",
@@ -47,7 +47,7 @@
    ],
    "produces": "metrics.xlsx",
    "checkpoint": false,
-   "how": "If you cannot create a .xlsx, write metrics.csv and say so."
+   "how": "Read the xlsx skill's SKILL.md and follow it directly with the inputs given. Check for openpyxl and pip install it if absent, then write metrics.xlsx with figures, metrics, caveats and a not-computed list. Show percentages as readable values (for example 92%). If no .xlsx can be created, write metrics.csv with the same content and say so."
   },
   {
    "id": "update",
@@ -59,7 +59,7 @@
    ],
    "produces": "investor-update.md",
    "checkpoint": true,
-   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep the update to one or two pages. Keep the footer line exactly as specified in the pdf step, and do not state commitments or priorities that were not given."
+   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep the update to one or two pages. Keep the footer line exactly as specified in the pdf step, and do not state commitments or priorities that were not given. Headline words like 'solid' or 'healthy' must note the contraction = 0 [to confirm] assumption behind NDR and GRR, or be worded neutrally. No contrast phrasing. Do not add facts, names or numbers that were not given; mark gaps [to confirm]."
   },
   {
    "id": "pdf",
@@ -70,7 +70,7 @@
    ],
    "produces": "investor-update.pdf",
    "checkpoint": false,
-   "how": "Add a visible line at the bottom: 'Draft for review. Figures have not been audited.' Render the markdown properly (real headings, tables and bold, no raw #, | or * syntax), then look at the PDF to check nothing wraps mid-word. If no PDF library is installed, render with pandoc or the OS print path (cupsfilter on macOS). If you still cannot create a PDF, write investor-update.md only and say so."
+   "how": "Add a visible line at the bottom: 'Draft for review. Figures have not been audited.' Render the markdown properly (real headings, tables and bold, no raw #, | or * syntax), then look at the PDF to check nothing wraps mid-word. If no PDF library is installed, render with headless Chrome (convert the markdown to HTML, then print-to-pdf), pandoc, or the OS print path (cupsfilter on macOS). If you still cannot create a PDF, write investor-update.md only and say so."
   }
  ],
  "fallbacks": {

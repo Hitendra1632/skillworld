@@ -36,7 +36,7 @@
       ],
       "produces": "api-notes.md",
       "checkpoint": true,
-      "how": "Do not change or redesign the code. Read it and write api-notes.md: a table of functions, returns and errors, then a short list of inconsistencies a caller could trip over. Ask the person to confirm the list before the next step. Do not write test or approval remarks (such as 'pre-approved') into api-notes.md; record the checkpoint outcome in chat."
+      "how": "Do not change or redesign the code. Read it and write api-notes.md: a table of functions, returns and errors, then a short list of inconsistencies a caller could trip over. List the type errors for every parameter (for example slug as well as url), not just the first one found. Ask the person to confirm the list before the next step. If running unattended, state in chat that the list was auto-approved. Never write approval, pre-approved, or test wording into api-notes.md; record the checkpoint outcome in chat only. Before finishing, grep api-notes.md for approval, pre-approved and test, and remove any hit."
     },
     {
       "id": "reference",
@@ -60,7 +60,7 @@
       ],
       "produces": "api-reference-hads.md",
       "checkpoint": false,
-      "how": "Convert the facts in api-reference.md only; do not add new claims. Mark anything unverified with the [?] block. If the person does not want this format, skip the step."
+      "how": "Convert the facts in api-reference.md only; do not add new claims. Keep every quirk from the Known quirks section, and give each [BUG] a fix that has been checked against the code. Give each function its own example block. Mark anything unverified with the [?] block and [to confirm]. If the person does not want this format, skip the step."
     }
   ],
   "fallbacks": {

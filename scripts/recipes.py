@@ -111,7 +111,7 @@ Never skip a step silently.
 1. **Collect everything up front, in plain language.** Ask for:
 {chr(10).join(asks)}
 2. **Show the plan** (the steps below and the files they will get) and wait for a yes.
-3. **Run the steps in order.** Each step uses the skill named, reads the files listed, and saves its result into `./{r['slug']}-output/`.
+3. **Run the steps in order.** Each step uses the skill named, reads the files listed, and saves its result into `./{r['slug']}-output/` (or another folder if the person names one).
 4. **Stop at every checkpoint.** Show the result, then continue only after the person approves or asks for changes.
 5. **If a step fails or a skill is missing**, say so plainly and offer the fallback (below). Do not pretend it worked.
 6. **Finish with a short summary** and the list of files you saved.

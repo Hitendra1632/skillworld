@@ -2,7 +2,7 @@
 
 Find why a site is not ranking and get a prioritised fix list.
 
-**For:** marketer · **Time:** 40 min · **Needs:** code execution
+**For:** marketer · **Time:** 40 min · **Needs:** internet access, code execution (optional; if the skill helper scripts are missing, fetch pages directly)
 
 ## Steps
 

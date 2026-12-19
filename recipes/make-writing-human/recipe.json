@@ -35,7 +35,7 @@
       ],
       "produces": "scan.md",
       "checkpoint": false,
-      "how": "This works without Node or helper scripts; judge the patterns yourself and note the kind of text it is (email, post, report)."
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given; it works without Node or helper scripts. Judge the patterns yourself and note the kind of text it is (email, post, report). Write scan.md in plain words for a non-technical reader: no internal jargon such as 'P0' or 'profile'."
     },
     {
       "id": "rewrite",
@@ -48,7 +48,7 @@
       ],
       "produces": "rewritten.md",
       "checkpoint": false,
-      "how": "Do not invent facts, costs or claims the draft does not make; mark gaps as [NEED]. Keep business types as given. If voice_sample is absent, skip it. Put notes in the chat reply, not in rewritten.md. Tell the person if the text got noticeably shorter. Save each output as a file in the working folder."
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Do not invent facts, costs, numbers or claims the draft does not make. For an unsupported claim (such as 'thousands of satisfied businesses'), drop it, or leave a short [to confirm] marker and explain in the chat reply, not in the copy. Markers stay short with no commentary. No contrast phrasing ('not X, it's Y'). Keep business types as given. If voice_sample is absent, skip it. Put notes in the chat reply, not in rewritten.md. Tell the person if the text got noticeably shorter."
     },
     {
       "id": "human",
@@ -59,7 +59,7 @@
       ],
       "produces": "humanized.md",
       "checkpoint": true,
-      "how": "Do not add claims or facts that are not in rewritten.md, and keep the business types as given. Put notes in the chat reply, not in humanized.md."
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Do not add claims or facts that are not in rewritten.md, and keep the business types as given. No contrast phrasing ('not X, it's Y'). Keep any [to confirm] markers short and unchanged. Put notes in the chat reply, not in humanized.md. Continue only after a clear yes from the person, or an explicit pre-approval; never assume approval."
     },
     {
       "id": "edit",
@@ -70,7 +70,7 @@
       ],
       "produces": "final.md",
       "checkpoint": false,
-      "how": "Proofread against humanized.md and check the meaning still matches the original draft's facts (business types, claims). Do not invent facts; mark gaps as [NEED]. Do not add claims or numbers. Put notes in the chat reply, not in final.md."
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Re-check each claim in humanized.md against the original draft and remove or mark [to confirm] anything the draft does not support. Compare the length with the original draft and tell the person in chat if the text got shorter. Fix grammar, repeated words and leftover pattern phrases. Do not add claims or numbers. No contrast phrasing ('not X, it's Y'). Collect all [to confirm] markers in one list in the chat reply, keep each marker in final.md short, with no commentary. Put notes in the chat reply, not in final.md."
     }
   ],
   "fallbacks": {

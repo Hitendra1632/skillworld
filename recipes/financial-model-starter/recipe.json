@@ -43,7 +43,7 @@
    ],
    "produces": "assumptions.md",
    "checkpoint": true,
-   "how": "Keep the first model small: 12 months, three cases (conservative, base, optimistic). Ask at most 5 questions, then write assumptions.md as a table with the source of each number. Use only the person's numbers; where a case needs a guess, mark it as a guess. Never present the skill's benchmark ranges as facts about this business. List the gaps (founder pay, tax). Stop for approval. If you cannot ask questions, state the assumed answers, mark each [to confirm], and do not write 'approved' in the file. Also ask: do fixed costs include marketing or founder pay, and are there customers at the start? Derive conservative and optimistic cases from the base inputs by a stated percentage (for example new customers and growth -25% / +25%, churn +25% / -25%) and write that rule in the file, not a new guess each run."
+   "how": "Keep the first model small: 12 months, three cases (conservative, base, optimistic). Ask at most 5 questions, then write assumptions.md as a table with the source of each number. Use only the person's numbers; where a case needs a guess, mark it as a guess. Never present the skill's benchmark ranges as facts about this business. List the gaps (founder pay, tax). Stop for approval. If you cannot ask questions, state the assumed answers, mark each [to confirm], and do not write 'approved' in the file. Also ask: do fixed costs include marketing or founder pay, and are there customers at the start? Derive conservative and optimistic cases from the base inputs by a stated percentage (for example new customers and growth -25% / +25%, churn +25% / -25%) and write that rule in the file, not a new guess each run. Save every file in one folder, ./financial-model-starter-output/, unless the person names another folder; that choice wins. Do not add facts the person did not give; mark every gap [to confirm]."
   },
   {
    "id": "projections",
@@ -54,7 +54,7 @@
    ],
    "produces": "projections.md",
    "checkpoint": false,
-   "how": "Calculate with code, not by hand. Write projections.md: one summary table for the three cases and the base case month by month, then when cash runs out. Add a short sanity check computed by the code, not described by hand: assert the customer balance (start + new - churned = end) and print the actual cash ordering of the cases month by month; only state an ordering the code confirmed. Mark made-up numbers EXAMPLE."
+   "how": "Calculate with code, not by hand. Write projections.md: one summary table for the three cases and the base case month by month, then when cash runs out. Add a short sanity check computed by the code, not described by hand: assert the customer balance (start + new - churned = end) and print the actual cash ordering of the cases month by month; only state an ordering the code confirmed. Mark made-up numbers EXAMPLE. Fix and write down the timing convention: bill revenue on end-of-month customers, and new customers can churn only from the month after they join. Higher-new-customer cases spend more on CAC early, so cash may not follow the order conservative, base, optimistic; report the ordering the code printed and the crossover month, and do not assume a fixed order."
   },
   {
    "id": "metrics",
@@ -66,7 +66,7 @@
    ],
    "produces": "metrics.md",
    "checkpoint": false,
-   "how": "Use only the formulas, not the skill's benchmark numbers. Write metrics.md with a table showing how each number was worked out, then 'Questions for your accountant or adviser'. End with: 'Draft starter model for a finance professional to review. Not financial advice.'"
+   "how": "Use only the formulas, not the skill's benchmark numbers. Write metrics.md with a table showing how each number was worked out, then 'Questions for your accountant or adviser'. End with: 'Draft starter model for a finance professional to review. Not financial advice.' Run each calculation on unrounded inputs, or show working that reproduces the result exactly; round only the final figure. Add a one-line plain-words gloss in the table for MRR (monthly recurring revenue), ARR (MRR x 12), LTV (what one customer pays over their life) and CAC (cost to win one customer). No contrast phrasing."
   },
   {
    "id": "workbook",
@@ -79,7 +79,7 @@
    ],
    "produces": "financial-model.xlsx",
    "checkpoint": false,
-   "how": "Put assumptions on one sheet (input cells marked), monthly results on another using formulas, and a short legend of which cells to edit. If you cannot build an .xlsx file, write an outline named financial-model.xlsx.md that starts with 'SIMULATED:' and say so. Give each case its own input column and point its monthly formulas at that column. Find the first negative-cash month with a helper column, not an array formula. If no spreadsheet library exists, write assumptions.csv and monthly.csv (formulas as text) and say so; the 'SIMULATED:' outline is the last resort."
+   "how": "Put assumptions on one sheet (input cells marked), monthly results on another using formulas, and a short legend of which cells to edit. If you cannot build an .xlsx file, write an outline named financial-model.xlsx.md that starts with 'SIMULATED:' and say so. Give each case its own input column and point its monthly formulas at that column. Find the first negative-cash month with a helper column, not an array formula. If no spreadsheet library exists, write assumptions.csv and monthly.csv (formulas as text) and say so; the 'SIMULATED:' outline is the last resort. Needs openpyxl (pip install openpyxl) or LibreOffice; the pandas-pro fallback also needs openpyxl for .xlsx. If neither can be installed, the CSV pair plus the outline is an accepted result, not a failure; say which was used. The first-negative-cash helper must show a blank or 'none' when cash never goes negative (MIN returns 0 otherwise). In the CSV fallback write formulas with sheet-style references (Assumptions!B2) or state plainly that they need rewriting on import."
   }
  ],
  "fallbacks": {

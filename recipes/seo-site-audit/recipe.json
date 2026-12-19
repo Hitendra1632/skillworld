@@ -5,7 +5,8 @@
  "audience": "marketer",
  "time_estimate": "40 min",
  "needs": [
-  "code execution"
+  "internet access",
+  "code execution (optional; if the skill helper scripts are missing, fetch pages directly)"
  ],
  "inputs": [
   {
@@ -31,7 +32,7 @@
    ],
    "produces": "audit.md",
    "checkpoint": true,
-   "how": "Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes. If best-selling product or page names are unknown, mark them [to confirm] and ask the person for them."
+   "how": "Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes. If best-selling product or page names are unknown, mark them [to confirm] and ask the person for them. Do not write test or approval notes such as 'pre-approved for this test' into audit.md; the checkpoint line records the person's approval, or leave it out. Mark dated claims about Google's behaviour (FAQ rich results, SearchAction, crawl and size limits, the Mobile-Friendly tool) as 'check current Google docs'. Do not add facts about the site that you did not see; mark them [to confirm]. No contrast phrasing."
   },
   {
    "id": "technical",
@@ -43,7 +44,7 @@
    ],
    "produces": "technical.md",
    "checkpoint": false,
-   "how": "Do not repeat crawling, indexing, redirect or status-code checks; link to audit.md instead. If the skill's helper scripts are not available, fetch the pages directly where you can; otherwise say what you could not check."
+   "how": "Do not repeat crawling, indexing, redirect or status-code checks; link to audit.md instead. If the skill's helper scripts (for example a CLAUDE_PLUGIN_ROOT script) are not installed, read its SKILL.md and follow it directly: fetch the pages yourself, and state what you could not check. Mark dated claims about Google limits or tools 'check current Google docs'."
   },
   {
    "id": "briefs",
@@ -54,7 +55,7 @@
    ],
    "produces": "content-briefs.md",
    "checkpoint": false,
-   "how": "If you cannot research live results, say so, skip competitor scoring and mark volumes and word counts [to confirm]."
+   "how": "If you cannot research live results, say so, skip competitor scoring and mark volumes and word counts [to confirm]. URL paths and slugs are placeholders marked [to confirm] unless the person gave them. Do not invent competitors, rankings or figures. Mark dated claims about Google 'check current Google docs'. No contrast phrasing."
   },
   {
    "id": "schema",
@@ -67,7 +68,7 @@
    ],
    "produces": "schema-fixes.md",
    "checkpoint": false,
-   "how": "Reuse the page titles from content-briefs.md for the examples."
+   "how": "Reuse the page titles from content-briefs.md for the examples. URL paths and example values (slugs, stock status, prices) are placeholders marked [to confirm] unless given in the input. Mark dated claims about Google (FAQ rich results, SearchAction) 'check current Google docs'."
   },
   {
    "id": "sitemap",
@@ -78,7 +79,7 @@
    ],
    "produces": "sitemap-notes.md",
    "checkpoint": false,
-   "how": "If helper scripts are not available, fetch /robots.txt and /sitemap.xml directly."
+   "how": "If helper scripts are not installed, read the skill's SKILL.md and follow it directly: fetch /robots.txt and /sitemap.xml yourself, and state what you could not check. Mark dated claims about Google sitemap limits 'check current Google docs'."
   }
  ],
  "fallbacks": {

@@ -17,8 +17,9 @@ Never skip a step silently.
 
 1. **Collect everything up front, in plain language.** Ask for:
 - `project_path`: "Where is the codebase (folder path)?"
+- `threat_model`: "Who or what should the risk review assume as the threat (for example untrusted repo text, a malicious contributor, none)? Leave blank and the review states its own assumption." (optional)
 2. **Show the plan** (the steps below and the files they will get) and wait for a yes.
-3. **Run the steps in order.** Each step uses the skill named, reads the files listed, and saves its result into `./inherit-a-codebase-output/`.
+3. **Run the steps in order.** Each step uses the skill named, reads the files listed, and saves its result into `./inherit-a-codebase-output/` (or another folder if the person names one).
 4. **Stop at every checkpoint.** Show the result, then continue only after the person approves or asks for changes.
 5. **If a step fails or a skill is missing**, say so plainly and offer the fallback (below). Do not pretend it worked.
 6. **Finish with a short summary** and the list of files you saved.
@@ -26,10 +27,10 @@ Never skip a step silently.
 
 ## Steps
 
-- **Step 1. map**: use the `documentation-and-adrs` skill. Map the code and write the architecture notes. Reads: project_path. Saves: `architecture.md`. How: Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. End with a section listing which files were read in full and which only by grep. **Checkpoint: stop and show the person the result.**
-- **Step 2. risks**: use the `security-audit` skill. List security and reliability risks. Reads: project_path, architecture.md. Saves: `risk-list.md`. How: Do a focused read-only review; do not run scripts or change files, except the project's own test command (report pass or fail). Read the whole CI workflow file and every script that handles untrusted text. Mark each finding as confirmed (file and line) or [to confirm]; check .gitignore and the workflow before claiming anything about committed files.
+- **Step 1. map**: use the `documentation-and-adrs` skill. Map the code and write the architecture notes. Reads: project_path. Saves: `architecture.md`. How: Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. Size guide: for more than about 1,500 lines, read entry points and the largest files in full and list the rest as grep-only; this split is expected, so state it plainly without apology. End with a section listing which files were read in full and which only by grep. Do not add facts you did not read; mark guesses [to confirm]. **Checkpoint: stop and show the person the result.**
+- **Step 2. risks**: use the `security-audit` skill. List security and reliability risks. Reads: project_path, architecture.md. Saves: `risk-list.md`. How: Do a focused read-only review; do not run scripts or change files, except the project's own test command (report pass or fail). Use the security-audit skill as a checklist; read its SKILL.md and follow it directly with the inputs given, and do not run its bundled scripts. State the threat model you assume (use threat_model if given). Read the whole CI workflow file and every script that handles untrusted text. Mark each finding as confirmed (file and line) or [to confirm]. To decide tracked versus ignored files, check .gitignore and the workflow, and if git is unavailable read .git/index; say which source you used and settle the question rather than leaving it open. Do not claim behaviour of code you did not read.
 - **Step 3. ideas**: use the `codebase-design` skill. Suggest simplifications and design improvements. Reads: project_path, architecture.md, risk-list.md. Saves: `improvement-ideas.md`.
-- **Step 4. guide**: use the `doc-coauthoring` skill. Write an onboarding guide for the next person: what it is, how to run it, where things live, risks, first tasks. Reads: architecture.md, risk-list.md, improvement-ideas.md. Saves: `onboarding-guide.md`. How: Write it in one pass from the files named. Do not run the skill's interactive stages. Carry over every [to confirm] marker; never turn one into a plain fact.
+- **Step 4. guide**: use the `doc-coauthoring` skill. Write an onboarding guide for the next person: what it is, how to run it, where things live, risks, first tasks. Reads: architecture.md, risk-list.md, improvement-ideas.md. Saves: `onboarding-guide.md`. How: Write it in one pass from the files named. Do not run the skill's interactive stages; read its SKILL.md and follow it directly with the inputs given. Carry over every [to confirm] marker; never turn one into a plain fact. Add no new facts. If the project has its own documented workflow order, quote it as the authority over this recipe's order. No contrast phrasing.
 
 ## Fallbacks
 

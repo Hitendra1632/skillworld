@@ -48,7 +48,7 @@
    ],
    "produces": "product-context.md",
    "checkpoint": true,
-   "how": "Write product-context.md directly in the output folder, not in .agents/. Draft from the inputs only; do not read a codebase. Mark anything unknown as ASK instead of guessing. Ask at most 3 questions. If the inputs do not say whether customers may be quoted in ads, ask that as one of the questions. Brand colours are brand facts, not product facts."
+   "how": "Write product-context.md directly in the output folder, not in .agents/. Draft from the inputs only; do not read a codebase. Mark anything unknown as ASK instead of guessing. Ask at most 3 questions. If the inputs do not say whether customers may be quoted in ads, ask that as one of the questions. Brand colours are brand facts, not product facts. Read the skill's SKILL.md and follow it directly with the inputs given, skipping its codebase and .agents/ defaults. If the price has no currency, ask for the currency again at this checkpoint, and keep the price out of all copy until it is given."
   },
   {
    "id": "language",
@@ -73,7 +73,7 @@
    ],
    "produces": "ad-angles-and-copy.md",
    "checkpoint": true,
-   "how": "Generate from scratch (mode 1) and write the file directly. Treat customer-language.md as the grounded inputs, so do not stop to ask for folders. Every angle cites a numbered quote or is labelled 'untested idea'. Show the character count next to each line and keep within the platform limits; count every character exactly (use a script if you can, hand counts are often wrong). Give each angle a one-line test idea naming the number to watch. No invented statistics, testimonials or guarantees. Quote customers only verbatim; any paraphrase must keep their meaning, timing and amounts exactly (no 'worth it', no comparison the customer did not make). Never put placeholders such as [to confirm] inside a copy line; put them in a note or leave that line out of the ready-to-run set. Do not describe the product's own light or colour from brand_notes. Label Meta's 125/40/30 as 'recommended' and Google's 30/90 as hard limits."
+   "how": "Generate from scratch (mode 1) and write the file directly. Treat customer-language.md as the grounded inputs, so do not stop to ask for folders. Every angle cites a numbered quote or is labelled 'untested idea'. Show the character count next to each line and keep within the platform limits; count every character exactly (use a script if you can, hand counts are often wrong). Give each angle a one-line test idea naming the number to watch. No invented statistics, testimonials or guarantees. Quote customers only verbatim; any paraphrase must keep their meaning, timing and amounts exactly (no 'worth it', no comparison the customer did not make). Never put placeholders such as [to confirm] inside a copy line; put them in a note or leave that line out of the ready-to-run set. Do not describe the product's own light or colour from brand_notes. Label Meta's 125/40/30 as 'recommended' and Google's 30/90 as hard limits. Every line in ad-angles-and-copy.md must be within its hard limit before the file is saved; fix over-limit lines in this step and never leave them marked OVER for polish. Meta descriptions, Google headline 3 and Google descriptions must differ across angles, so the angles test different things. An offer fact such as 'Free delivery' may appear in at most 2 of the 5 angles, or in one headline slot only. When a headline turns one customer's report into a product outcome, attribute it ('one customer says') or keep it as quote text only; never state it as the product's own performance. Avoid vague effect promises ('see what X does for your Y'). Use 'not X' contrast headlines in at most one or two angles; no contrast phrasing in the other copy. If a quote contains a price objection and price or currency is unconfirmed, skip that quote as primary text or mark it 'needs currency'. Read the skill's SKILL.md and follow it directly with the inputs given."
   },
   {
    "id": "pictures",
@@ -85,7 +85,7 @@
    ],
    "produces": "image-briefs.md",
    "checkpoint": false,
-   "how": "Write briefs only (subject, setting, text on image, size, what to avoid). Do not generate images, call any service or ask for API keys. Show only what the product facts say it has. Include the size for each brief, and give the exact word count of any text on the image (count with a script)."
+   "how": "Write briefs only (subject, setting, text on image, size, what to avoid). Do not generate images, call any service or ask for API keys. Show only what the product facts say it has. Include the size for each brief, and give the exact word count of any text on the image (count with a script). Any 'text on image' in quotation marks must be an exact fragment of the cited quote, or labelled 'paraphrase' or 'headline from the ad copy'. Never change what a quote refers to. Each brief keeps palette, style and avoids. No contrast phrasing in any text on image. Read the skill's SKILL.md and follow it directly with the inputs given; write briefs only, no generating."
   },
   {
    "id": "polish",
@@ -97,7 +97,7 @@
    ],
    "produces": "ad-set-final.md",
    "checkpoint": true,
-   "how": "Edit the copy lines only; keep each angle's source quote and character counts, and recount after editing. Save the complete set with its image briefs as ad-set-final.md. Put each angle's image brief directly under its copy and re-read the briefs against the edited copy. End ad-set-final.md with a visible 'Do not publish until' list (customer permission to quote, confirmed price and currency, offer limits, [to confirm] items)."
+   "how": "Edit the copy lines only; keep each angle's source quote and character counts, and recount after editing. Save the complete set with its image briefs as ad-set-final.md. Put each angle's image brief directly under its copy and re-read the briefs against the edited copy. End ad-set-final.md with a visible 'Do not publish until' list (customer permission to quote, confirmed price and currency, offer limits, [to confirm] items). Carry each full image brief (palette, style and avoids) into ad-set-final.md unchanged unless the copy changed; condensing must not drop brand notes. No contrast phrasing in edited copy; do not add facts, and mark unknowns [to confirm]."
   }
  ],
  "fallbacks": {

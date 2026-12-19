@@ -1,139 +1,139 @@
 {
- "slug": "content-week",
- "title": "Content week",
- "one_liner": "A week of content from one topic: plan, article, social posts, newsletter and image ideas.",
- "audience": "marketer",
- "time_estimate": "40 min",
- "needs": [
-  "nothing"
- ],
- "inputs": [
-  {
-   "name": "topic_and_audience",
-   "ask": "What topic, and who is the audience?",
-   "required": true
-  },
-  {
-   "name": "product_name",
-   "ask": "Product or company name, plus any facts about it you want stated. (optional)",
-   "required": false
-  },
-  {
-   "name": "goal",
-   "ask": "What should this week of content achieve (sign-ups, awareness, sales)? (optional)",
-   "required": false
-  },
-  {
-   "name": "website_url",
-   "ask": "Your website address, if any. (optional)",
-   "required": false
-  }
- ],
- "outputs": [
-  "content-plan.md",
-  "article-brief.md",
-  "article.md",
-  "social-posts.md",
-  "newsletter.md",
-  "image-briefs.md",
-  "article-draft.md"
- ],
- "steps": [
-  {
-   "id": "plan",
-   "skill": "content-strategy",
-   "goal": "Plan the week's content and the order to publish it.",
-   "takes": [
-    "topic_and_audience",
-    "goal",
-    "product_name"
-   ],
-   "produces": "content-plan.md",
-   "checkpoint": true,
-   "how": "Use the goal if given. Plan seven days: what to publish, where, and in what order. Save files to the folder the person names, otherwise ./content-week-output/. Do not state product features or customer facts the person did not give; mark them [to confirm]."
-  },
-  {
-   "id": "brief",
-   "skill": "seo-content-brief",
-   "goal": "Write a detailed brief for the main article.",
-   "takes": [
-    "topic_and_audience",
+  "slug": "content-week",
+  "title": "Content week",
+  "one_liner": "A week of content from one topic: plan, article, social posts, newsletter and image ideas.",
+  "audience": "marketer",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "topic_and_audience",
+      "ask": "What topic, and who is the audience?",
+      "required": true
+    },
+    {
+      "name": "product_name",
+      "ask": "Product or company name, plus any facts about it you want stated. (optional)",
+      "required": false
+    },
+    {
+      "name": "goal",
+      "ask": "What should this week of content achieve (sign-ups, awareness, sales)? (optional)",
+      "required": false
+    },
+    {
+      "name": "website_url",
+      "ask": "Your website address, if any. (optional)",
+      "required": false
+    }
+  ],
+  "outputs": [
     "content-plan.md",
-    "website_url"
-   ],
-   "produces": "article-brief.md",
-   "checkpoint": false,
-   "how": "No site or web access: skip competitor scoring and website relevance, mark gaps [to confirm], but still output meta title and description, internal-link placeholders, a target word count and FAQ answers."
-  },
-  {
-   "id": "draft",
-   "skill": "doc-coauthoring",
-   "goal": "Co-write the main article from the brief.",
-   "takes": [
-    "article-brief.md"
-   ],
-   "produces": "article-draft.md",
-   "checkpoint": true,
-   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Match the brief's target word count (within about 10%). Write each section to its planned word count."
-  },
-  {
-   "id": "human",
-   "skill": "humanizer",
-   "goal": "Make the article sound like a person wrote it.",
-   "takes": [
-    "article-draft.md"
-   ],
-   "produces": "article.md",
-   "checkpoint": false,
-   "how": "Check for and remove not-X-but-Y constructions and stock phrases. Keep placeholders and [to confirm] markers. If the skill's scripts cannot run, do the pass by hand and say so."
-  },
-  {
-   "id": "social",
-   "skill": "social",
-   "goal": "Turn the article into five social posts.",
-   "takes": [
+    "article-brief.md",
+    "article-draft.md",
     "article.md",
-    "product_name"
-   ],
-   "produces": "social-posts.md",
-   "checkpoint": false,
-   "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Do not state product features or customer facts the person did not give; mark them [to confirm]."
+    "social-posts.md",
+    "newsletter.md",
+    "image-briefs.md"
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "skill": "content-strategy",
+      "goal": "Plan the week's content and the order to publish it.",
+      "takes": [
+        "topic_and_audience",
+        "goal",
+        "product_name"
+      ],
+      "produces": "content-plan.md",
+      "checkpoint": true,
+      "how": "Save every file in the folder the person names; that choice overrides ./content-week-output/. Use the goal if given. Plan a Monday to Sunday week: every day gets either a piece or an explicit rest day, and say where and in what order each piece publishes. Do not state product features or customer facts the person did not give; mark them [to confirm]."
+    },
+    {
+      "id": "brief",
+      "skill": "seo-content-brief",
+      "goal": "Write a detailed brief for the main article.",
+      "takes": [
+        "topic_and_audience",
+        "content-plan.md",
+        "website_url"
+      ],
+      "produces": "article-brief.md",
+      "checkpoint": false,
+      "how": "No site or web access: skip competitor scoring and website relevance, mark gaps [to confirm], but still output meta title and description, internal-link placeholders, a target word count and FAQ answers."
+    },
+    {
+      "id": "draft",
+      "skill": "doc-coauthoring",
+      "goal": "Co-write the main article from the brief.",
+      "takes": [
+        "article-brief.md"
+      ],
+      "produces": "article-draft.md",
+      "checkpoint": true,
+      "how": "Write it in one pass. Read the skill's SKILL.md and follow it directly with the inputs given, without its interactive stages or reader testing; ask the person only for missing facts. Match the brief's target word count (within about 10%). After writing, count words per section and expand any section below 85% of its planned count. Do not add unplanned sections unless the total stays in range. Do not add prevalence claims ('most', 'rarely'), statistics or customer facts that are not in the brief; mark them [to confirm]. No contrast phrasing."
+    },
+    {
+      "id": "human",
+      "skill": "humanizer",
+      "goal": "Make the article sound like a person wrote it.",
+      "takes": [
+        "article-draft.md"
+      ],
+      "produces": "article.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it directly. Prefer a plain fix over any 'not X, but Y' construction. Do not add numbers, durations, statistics or claims that are not in the draft. Check the final word count is still within the brief's range. Cut slogan lines. Finish with a scan for negative parallelism, sentences repeated across article, posts and newsletter, and bold lead-ins. Keep placeholders and [to confirm] markers. If the skill's scripts cannot run, do the pass by hand and say so. No contrast phrasing."
+    },
+    {
+      "id": "social",
+      "skill": "social",
+      "goal": "Turn the article into five social posts.",
+      "takes": [
+        "article.md",
+        "product_name"
+      ],
+      "produces": "social-posts.md",
+      "checkpoint": false,
+      "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Add no benefit claims or time-saved claims ('save an afternoon', 'in an hour'). Use 'the guide' or 'the article', never first-person authorship ('I put together', 'our guide') unless the input gives a name. Do not state product features or customer facts the person did not give; mark them [to confirm]. No contrast phrasing."
+    },
+    {
+      "id": "news",
+      "skill": "copywriting",
+      "goal": "Write a short newsletter that points to the article.",
+      "takes": [
+        "article.md",
+        "product_name"
+      ],
+      "produces": "newsletter.md",
+      "checkpoint": false,
+      "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Add no benefit claims or time-saved claims ('save an afternoon', 'in an hour'). Use 'the guide' or 'the article', never first-person authorship ('I put together', 'our guide') unless the input gives a name. Do not state product features or customer facts the person did not give; mark them [to confirm]. No contrast phrasing."
+    },
+    {
+      "id": "images",
+      "skill": "image",
+      "goal": "Write image briefs for the article header and social graphics.",
+      "takes": [
+        "article.md",
+        "social-posts.md"
+      ],
+      "produces": "image-briefs.md",
+      "checkpoint": false,
+      "how": "Describe each image in words (subject, style, size). Only generate images if an image tool is available."
+    }
+  ],
+  "fallbacks": {
+    "human": [
+      "content-humanizer",
+      "avoid-ai-writing"
+    ]
   },
-  {
-   "id": "news",
-   "skill": "copywriting",
-   "goal": "Write a short newsletter that points to the article.",
-   "takes": [
-    "article.md",
-    "product_name"
-   ],
-   "produces": "newsletter.md",
-   "checkpoint": false,
-   "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Do not state product features or customer facts the person did not give; mark them [to confirm]."
-  },
-  {
-   "id": "images",
-   "skill": "image",
-   "goal": "Write image briefs for the article header and social graphics.",
-   "takes": [
-    "article.md",
-    "social-posts.md"
-   ],
-   "produces": "image-briefs.md",
-   "checkpoint": false,
-   "how": "Describe each image in words (subject, style, size). Only generate images if an image tool is available."
-  }
- ],
- "fallbacks": {
-  "human": [
-   "content-humanizer",
-   "avoid-ai-writing"
-  ]
- },
- "first_prompt": "Run the content-week recipe for: <topic and audience>",
- "version": "1.0.0",
- "category": "market-and-grow",
- "difficulty": "standard",
- "added": "2026-12-01",
- "featured": false
+  "first_prompt": "Run the content-week recipe for: <topic and audience>",
+  "version": "1.0.0",
+  "category": "market-and-grow",
+  "difficulty": "standard",
+  "added": "2026-12-01",
+  "featured": false
 }

@@ -37,7 +37,7 @@
       ],
       "produces": "data-issues.md",
       "checkpoint": true,
-      "how": "Do not change the data in this step. Use pandas if it is installed, otherwise plain Python. Write data-issues.md as a table: issue, how many rows, proposed fix. Flag anything ambiguous (dates, missing values, negatives) and ask the person to approve the choices. Do not save code files in the output folder. Also check near-duplicates (same store, product, units and amount on adjacent dates) and report row counts per issue, not per format."
+      "how": "Do not change the data in this step. Use pandas if it is installed, otherwise plain Python. Read the pandas-pro SKILL.md and follow it directly with the inputs given. Write data-issues.md as a table: issue number, issue, how many rows, proposed fix. Count rows per issue, not per format. Also check near-duplicates (same store, product, units and amount on adjacent dates). Tag every judgement-based fix, including duplicates, with [to confirm]. Keep run or test meta-commentary (such as 'pre-approved for this test run') out of the file. Flag anything ambiguous (dates, missing values, negatives) and ask the person to approve the choices. Do not save code files in the output folder. End the file with an 'Approved choices' block: one line per issue number, marked approve or reject."
     },
     {
       "id": "clean",
@@ -49,7 +49,7 @@
       ],
       "produces": "cleaned-data.csv",
       "checkpoint": false,
-      "how": "Apply only the fixes approved in data-issues.md. Never delete the original. Keep a list of every row you leave out and why; it goes into the report."
+      "how": "Read the 'Approved choices' block at the end of data-issues.md and apply only the approved fixes. Never delete the original. Keep a list of every row you leave out and why; the workbook's 'Left out' sheet and the report's table are the only record of it. Save cleaned-data.csv with capitalised headers (Date, Store, Product, Units, Revenue) and numbers with two decimals, so later recipes get a stable schema."
     },
     {
       "id": "workbook",
@@ -75,7 +75,7 @@
       ],
       "produces": "report.md",
       "checkpoint": false,
-      "how": "Write the report in one pass from the files named. Do not run the skill's interactive stages. Start with the answer, then what to fix at the source, then the rows left out. End with: 'Draft for you to check before using for decisions.' Take the figures from cleaned-data.csv, not summary.xlsx, as formula values may be uncalculated. Add one sentence naming which left-out rows could change the answer and by how much (e.g. if the duplicate row is a real sale, product X overtakes Y)."
+      "how": "Write the report in one pass from the files named. Do not run the skill's interactive stages. Start with the answer, then what to fix at the source, then the rows left out. End with: 'Draft for you to check before using for decisions.' Take the figures from cleaned-data.csv, not summary.xlsx, as formula values may be uncalculated. For every left-out row and every kept row marked [to confirm], including the near-duplicate, give one line on how it would change the ranking (e.g. if the duplicate row is a real sale, product X overtakes Y). Add no facts that are not in the files; mark any guess [to confirm]. No contrast phrasing ('not X, it is Y')."
     }
   ],
   "fallbacks": {

@@ -2,7 +2,7 @@
 
 Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision.
 
-**For:** jobseeker · **Time:** 30 min · **Needs:** code execution
+**For:** jobseeker · **Time:** 30 min · **Needs:** code execution, docx tooling (python-docx or docx npm), or the raw-XML fallback
 
 ## Steps
 

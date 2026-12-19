@@ -36,7 +36,7 @@
    ],
    "produces": "brand-guide.md",
    "checkpoint": true,
-   "how": "Write brand-guide.md directly; do not run scripts or create other files. Use only facts from the input. Mark any claim not in the input (cadence, market day, web handle, sourcing practices) [to confirm] or leave it out."
+   "how": "Write brand-guide.md directly; do not run scripts or create other files. Use only facts from the input. Mark any claim not in the input (cadence, market day, web handle, sourcing practices) [to confirm] or leave it out. 'Traceable' and 'honest' describe what customers want, not proven practices: do not state them as claims the business meets without [to confirm]. Inferences such as 'roasted by the two of us' need the same [to confirm]. No contrast phrasing."
   },
   {
    "id": "theme",
@@ -59,7 +59,7 @@
    ],
    "produces": "visual-rules.md",
    "checkpoint": false,
-   "how": "Keep to at most 3 theme colours per piece, not counting the background and text colours; make the poster follow the same rule."
+   "how": "Colour rule: count Sage, Olive and any fill, including a Forest Green fill; at most 3 counted colours per piece. The text colour and page background are free. The banner and poster must follow the same rule. Say so in visual-rules.md."
   },
   {
    "id": "banner",
@@ -72,7 +72,7 @@
    ],
    "produces": "banner-brief.md",
    "checkpoint": false,
-   "how": "If banner_platforms is blank, default to website header, LinkedIn cover and Instagram post. A written brief only is acceptable; do not render images. Mark sizes and any claim not in the input [to confirm]."
+   "how": "If banner_platforms is blank, default to website header, LinkedIn cover and Instagram post. A written brief only is acceptable; do not render images. Mark sizes and any claim not in the input [to confirm]. Follow the colour rule in visual-rules.md. No contrast phrasing."
   },
   {
    "id": "poster",
@@ -84,7 +84,7 @@
    ],
    "produces": "poster.pdf",
    "checkpoint": true,
-   "how": "Use FreeSans if installed, otherwise Helvetica/Arial. Keep the headline clear of colour bands and check the preview image. No design-philosophy .md needed; skip it. If no PDF library is installed, hand-write a simple PDF; if you cannot create a PDF or image, write poster.md as a layout outline (headline, sub-line, blocks, colours, fonts) and say so. Print only facts from the input; mark anything else [to confirm] on the poster itself or leave it out."
+   "how": "Use FreeSans and FreeSerif if installed; otherwise fall back to Helvetica and Times Bold and note the fallback in the brand outputs. Follow the colour rule in visual-rules.md. Keep the headline clear of colour bands and check the preview image. No design-philosophy .md needed; skip it. If no PDF library is installed, hand-write a simple PDF; if you cannot create a PDF or image, write poster.md as a layout outline (headline, sub-line, blocks, colours, fonts) and say so. Print only facts from the input. Any draft tagline or headline not given in the input must carry a visible [to confirm] on the poster itself, or build the headline only from input phrases (for example 'Honest, traceable coffee, without the snobbery.'). No contrast phrasing."
   }
  ],
  "fallbacks": {},

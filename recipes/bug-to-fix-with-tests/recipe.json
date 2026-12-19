@@ -36,7 +36,7 @@
       ],
       "produces": "root-cause.md",
       "checkpoint": true,
-      "how": "Do not edit any code in this step. If project_location is read-only or must not change, work on a copy and record where it is. Reproduce the bug by running the code, trace it back to its source, and write root-cause.md: symptom, how you reproduced it, root cause, and the fix you propose. If you cannot reproduce it, stop and report 'cannot reproduce'; do not rebuild the original code from guesswork, and clearly label any reconstruction. Stop and ask the person to approve the cause before the next step."
+      "how": "Do not edit any code in this step. If project_location is read-only or must not change, work on a copy and record where it is. Reproduce the bug by running the code, trace it back to its source, and write root-cause.md: symptom, how you reproduced it, root cause, and the fix you propose. If you cannot reproduce it, stop and report 'cannot reproduce'; do not rebuild the original code from guesswork, and clearly label any reconstruction. Stop and ask the person to approve the cause before the next step. Keep the original buggy files untouched. If you must reconstruct code, save it as splitter.reconstructed.py and label it a reconstruction. Do not invent facts about the code or the bug; mark anything unverified [to confirm]. Write only plain content in root-cause.md, with no harness or meta lines such as 'Checkpoint: pre-approved'. No contrast phrasing."
     },
     {
       "id": "fix",
@@ -48,7 +48,7 @@
       ],
       "produces": "fix-notes.md",
       "checkpoint": false,
-      "how": "Edit the project files (or the copy from the diagnose step), but write fix-notes.md in the output folder. If a regression test for this bug already exists and passes, report that and do not write a duplicate. Otherwise run the tests once with only the new test added and save what failed (red), keeping the real test output. Then make the smallest change and run again (green). Record both runs in fix-notes.md. Do not tidy unrelated code or leave stray files in the output folder."
+      "how": "Make the changes in a copy of the project (see below) and write fix-notes.md in the output folder. If a regression test for this bug already exists and passes, report that and do not write a duplicate. Otherwise run the tests once with only the new test added and save what failed (red), keeping the real test output. Then make the smallest change and run again (green). Record both runs in fix-notes.md. Do not tidy unrelated code or leave stray files in the output folder. Apply the fix in a separate copy (for example fix-copy/) so the buggy original and the evidence stay intact. Save raw test output in a logs/ subfolder. Run logs and the copy live only in those two places, so there are no stray files. Do not write harness or meta lines in fix-notes.md. No contrast phrasing. If there is no live user, read the skill's SKILL.md and follow it directly with the inputs given."
     },
     {
       "id": "verify",
@@ -61,7 +61,7 @@
       ],
       "produces": "verification.md",
       "checkpoint": false,
-      "how": "Run the full test command again now and read the result. Write verification.md as a short table: claim, command, result. List anything you did not check. Do not say it is done without a fresh run."
+      "how": "Run the full test command again now and read the result. Write verification.md as a short table: claim, command, result. List anything you did not check. Do not say it is done without a fresh run. Every row in the table must come from a run made in this step. A row backed by an earlier run must be labelled 'earlier run'. Do not write harness or meta lines in verification.md. No contrast phrasing."
     }
   ],
   "fallbacks": {

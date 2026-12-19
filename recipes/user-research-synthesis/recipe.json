@@ -40,7 +40,7 @@
    ],
    "produces": "research-themes.md",
    "checkpoint": true,
-   "how": "Use only the 'analyze existing research' approach. Quote people exactly as written; put direct quotes in quotation marks and mark the note-taker's paraphrase as 'paraphrase'. Never invent a quote. Count a person under a theme only when their own words support it, and list the person IDs next to each count (e.g. 'Raised by 3 of 5: P1, P3, P4'). Give each theme a confidence label (high, medium or low), capped at medium when fewer than 5 people were interviewed. When fewer than 5 people were interviewed, say plainly in one early-signal line at the top (not on every theme) that these are early signals. Do not build personas. Write research-themes.md in the output folder."
+   "how": "Read the customer-research SKILL.md and follow its 'analyze existing research' approach directly with the inputs given; no live user is available. Put quotation marks only around verbatim participant text; mark the note-taker's phrases as 'paraphrase' and never put them in quotes. Never invent a quote. Count a person under a theme only when their own words support the exact claim in the theme title; do not count anyone on a loosely related quote. List person IDs next to each count (e.g. 'Raised by 3 of 5: P1, P3, P4'). List single-person signals separately as low-confidence signals, not themes, and leave them out of theme counts. Give each theme exactly one confidence label: high, medium or low, with no ranges such as 'low to medium'. Cap confidence at medium when fewer than 6 people were interviewed. When fewer than 6 people were interviewed, put one early-signal line at the top saying these are early signals (not on every theme). Do not build personas. Use they/them for participants unless the notes state a gender. Do not state facts the notes do not give, such as the number of conversations per person; if needed, mark them [to confirm]. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly. Write research-themes.md in the output folder."
   },
   {
    "id": "opportunities",
@@ -52,7 +52,7 @@
    ],
    "produces": "opportunities.md",
    "checkpoint": false,
-   "how": "Use the opportunity and jobs-to-be-done thinking and a simple value-versus-effort or RICE ranking. Sort the table by RICE score and use the same numbering and order in the table and in the sections below it; if you override the order, give the reason in one line next to the table. Write job-to-be-done statements without quotation marks, so they are not mistaken for participant quotes. Write opportunities.md directly. Do not run the interview analyzer script on already-summarised themes. Label every score a guess. For each opportunity add 'what would prove this wrong'. Do not propose solutions for more than the top 3."
+   "how": "Use opportunity and jobs-to-be-done thinking with a simple RICE ranking. Sort the table by RICE score and use the same numbering and order below it; if you override the order, give the reason in one line. Write job-to-be-done statements without quotation marks. Write opportunities.md directly; do not run the interview analyzer script on summarised themes. If the notes give no user numbers, define Reach as teams out of 100 and label it a guess; the RICE confidence percentage is also a guess. Label every score a guess. Count only people whose own words support a claim; do not cite loosely related people as support. For each opportunity add 'what would prove this wrong'. Do not propose solutions for more than the top 3. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly."
   },
   {
    "id": "readout",
@@ -65,7 +65,7 @@
    ],
    "produces": "research-readout.md",
    "checkpoint": true,
-   "how": "Write the readout in one pass from the two files. Do not run the skill's interactive stages or reader testing; ask only for missing facts. Maximum 2 pages: what we asked, who we talked to (count and roles, no names), 3 to 5 findings with evidence, what we are not sure about, recommended next steps. Reuse the exact counts and person IDs from research-themes.md; do not recount. End with a line: 'Draft for the researcher to review before sharing.'"
+   "how": "Write the readout in one pass from the two files. Read the doc-coauthoring SKILL.md and follow it directly with the inputs given; skip its interactive stages and reader testing; ask only for missing facts. Maximum 2 pages: what we asked, who we talked to (count and roles, no names), 3 to 5 findings with evidence, what we are not sure about, recommended next steps. Reuse the exact counts, person IDs and confidence labels from research-themes.md; do not recount and do not add ranges to labels. Use they/them for participants unless the notes state a gender. Do not state facts the notes do not give, such as the number of conversations per person; if needed, mark them [to confirm]. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly. End with a line: 'Draft for the researcher to review before sharing.'"
   }
  ],
  "fallbacks": {

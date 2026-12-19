@@ -67,7 +67,7 @@
    ],
    "produces": "code-and-tests.md",
    "checkpoint": false,
-   "how": "Write the failing tests first and run them, then write the code until they pass. Save the failing and passing runs as logs. code-and-tests.md is an index of changed files, the red/green test output and any commands run."
+   "how": "Write the failing tests first and run them, then write the code until they pass. Save the failing and passing runs as logs. code-and-tests.md is an index of changed files, the red/green test output and any commands run. Start from the project as given; when trying the recipe, copy the examples/project baseline and work in that copy rather than stripping the feature by hand. Any manual check cited in a later step (such as the PR) must also be saved as a log; do not cite output that is not saved."
   },
   {
    "id": "review",
@@ -79,7 +79,7 @@
    ],
    "produces": "review.md",
    "checkpoint": false,
-   "how": "Skip review axes that do not apply (for example web or accessibility) when the project is not a web app."
+   "how": "Give at least one concrete finding per applicable axis, with the file or test it refers to; 'approve' needs one reason per axis. Do not invent problems or praise. Skip review axes that do not apply (for example web or accessibility) when the project is not a web app."
   },
   {
    "id": "pr",
@@ -90,7 +90,8 @@
     "review.md"
    ],
    "produces": "pr-description.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "Use only facts from spec.md, review.md and the saved logs; do not add claims, numbers or evidence that are not in them, and mark anything unknown [to confirm]. No contrast phrasing."
   },
   {
    "id": "launch",
@@ -102,7 +103,7 @@
    ],
    "produces": "launch-checklist.md",
    "checkpoint": false,
-   "how": "Mark items that do not apply as N/A; the skill is web-oriented."
+   "how": "Mark items that do not apply as N/A; the skill is web-oriented. Do not invent rollout or announcement steps, owners or dates; mark any such step [to confirm]. No contrast phrasing."
   }
  ],
  "fallbacks": {

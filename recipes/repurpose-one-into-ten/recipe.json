@@ -1,112 +1,114 @@
 {
- "slug": "repurpose-one-into-ten",
- "title": "Turn one piece into ten",
- "one_liner": "Take one article, video script or newsletter you already made and get ten ready-to-post pieces for different platforms, with picture briefs.",
- "audience": "creator",
- "time_estimate": "40 min",
- "needs": [
-  "nothing"
- ],
- "inputs": [
-  {
-   "name": "source_piece",
-   "ask": "Paste the one piece you want to reuse (article, newsletter, script or transcript).",
-   "required": true
-  },
-  {
-   "name": "platforms",
-   "ask": "Which platforms do you post on (for example Instagram, LinkedIn, X, TikTok, a newsletter)?",
-   "required": true
-  },
-  {
-   "name": "voice_sample",
-   "ask": "Paste two or three posts you wrote that sound like you. The new pieces will match them. (optional)",
-   "required": false
-  },
-  {
-   "name": "link",
-   "ask": "The web address to point people to, if there is one. (optional)",
-   "required": false
-  }
- ],
- "outputs": [
-  "posts-draft.md",
-  "newsletter-section.md",
-  "graphic-briefs.md",
-  "ten-pieces.md"
- ],
- "steps": [
-  {
-   "id": "posts",
-   "skill": "social",
-   "goal": "Pick the best moments from your piece and turn eight of them into posts and short video scripts for your platforms.",
-   "takes": [
-    "source_piece",
-    "platforms",
-    "voice_sample",
-    "link"
-   ],
-   "produces": "posts-draft.md",
-   "checkpoint": true,
-   "how": "Write posts-draft.md directly with a short table of the moments you picked, then eight numbered pieces: three text posts, one X thread, one carousel outline, two short video scripts and one quote post (a line taken from source_piece). Each must work without the original. Use only facts from source_piece; do not invent feelings, thoughts or how a reader got in touch, and avoid the 'not X but Y' construction. No calendars, strategy or engagement advice. Ask at most 2 questions. If source_piece is under about 500 words, say so at the top: the pieces will repeat the same few moments."
-  },
-  {
-   "id": "newsletter",
-   "skill": "copywriting",
-   "goal": "Write a newsletter section and a short link-in-bio blurb with three subject lines from the same piece.",
-   "takes": [
-    "source_piece",
-    "posts-draft.md",
-    "voice_sample",
-    "link"
-   ],
-   "produces": "newsletter-section.md",
-   "checkpoint": false,
-   "how": "Write 150 to 250 words (title and link included) as piece 9 and the blurb plus three subject lines as piece 10. Count the words and state the real count, not an estimate. Use only facts from source_piece. Match voice_sample if given. Keep notes out of the file body."
-  },
-  {
-   "id": "graphics",
-   "skill": "image",
-   "goal": "Write short briefs for the pictures that go with the posts.",
-   "takes": [
-    "posts-draft.md"
-   ],
-   "produces": "graphic-briefs.md",
-   "checkpoint": false,
-   "how": "Write briefs only for the carousel, the quote post (the quote piece from posts-draft.md) and one cover image: text on image, layout, size, colours. Mark proposed colours, fonts and brand details [to confirm]. Do not generate images or ask for API keys. Keep skill notes out of the file."
-  },
-  {
-   "id": "polish",
-   "skill": "copy-editing",
-   "goal": "Tighten all ten pieces and put them in one file in posting order.",
-   "takes": [
+  "slug": "repurpose-one-into-ten",
+  "title": "Turn one piece into ten",
+  "one_liner": "Take one article, video script or newsletter you already made and get ten ready-to-post pieces for different platforms, with picture briefs.",
+  "audience": "creator",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "source_piece",
+      "ask": "Paste the one piece you want to reuse (article, newsletter, script or transcript).",
+      "required": true
+    },
+    {
+      "name": "platforms",
+      "ask": "Which platforms do you post on (for example Instagram, LinkedIn, X, TikTok, a newsletter)?",
+      "required": true
+    },
+    {
+      "name": "voice_sample",
+      "ask": "Paste two or three posts you wrote that sound like you. The new pieces will match them. (optional)",
+      "required": false
+    },
+    {
+      "name": "link",
+      "ask": "The web address to point people to, if there is one. (optional)",
+      "required": false
+    }
+  ],
+  "outputs": [
     "posts-draft.md",
     "newsletter-section.md",
-    "graphic-briefs.md"
-   ],
-   "produces": "ten-pieces.md",
-   "checkpoint": true,
-   "how": "Number the ten pieces, edit lightly, keep the person's voice, and add a suggested order over two weeks that lists all ten pieces once, with no two pieces for the same platform on consecutive days. No engagement advice or reposting. Add no new facts. Do not include Notes, Skill note or Edit notes blocks in ten-pieces.md. Save everything as ten-pieces.md."
-  }
- ],
- "fallbacks": {
-  "polish": [
-   "content-humanizer",
-   "humanizer"
+    "graphic-briefs.md",
+    "ten-pieces.md"
   ],
-  "graphics": [
-   "banner-design"
-  ]
- },
- "first_prompt": "Run the repurpose-one-into-ten recipe. I post on: <platforms>. I will paste the piece I want to reuse.",
- "version": "1.0.0",
- "category": "write-and-publish",
- "difficulty": "starter",
- "related": [
-  "content-week",
-  "make-writing-human",
-  "podcast-episode-kit"
- ],
- "featured": true,
- "added": "2026-12-20"
+  "steps": [
+    {
+      "id": "posts",
+      "skill": "social",
+      "goal": "Pick the best moments from your piece and turn eight of them into posts and short video scripts for your platforms.",
+      "takes": [
+        "source_piece",
+        "platforms",
+        "voice_sample",
+        "link"
+      ],
+      "produces": "posts-draft.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given; ask at most 2 questions. Write posts-draft.md with a short table of the moments you picked, then eight numbered pieces: three text posts, one X thread, one carousel outline, two short video scripts and one quote post. Each must work without the original. Use only facts from source_piece. Do not add inner thoughts, realisations or admissions that are not in source_piece (such as 'I thought...', 'I had no answer', 'showed me the gap'); if one seems needed, write [to confirm]. Do not invent how a reader got in touch. The quote post uses one sentence copied from source_piece that has no 'not X but Y' construction. No contrast phrasing and no staccato fragments in any piece. No calendars, strategy or engagement advice. If source_piece is under about 500 words, say so at the top: the pieces will repeat the same few moments, so vary the angle and keep them short."
+    },
+    {
+      "id": "newsletter",
+      "skill": "copywriting",
+      "goal": "Write a newsletter section and a short link-in-bio blurb with three subject lines from the same piece.",
+      "takes": [
+        "source_piece",
+        "posts-draft.md",
+        "voice_sample",
+        "link"
+      ],
+      "produces": "newsletter-section.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Write 150 to 250 words (title and link included) as piece 9 and the blurb plus three subject lines as piece 10. Count the words and tell the user the real count in chat, not in the file. Use only facts from source_piece. Do not add inner thoughts, realisations or admissions that are not in source_piece (such as 'I thought...', 'showed me the gap'); if one seems needed, write [to confirm]. No contrast phrasing and no staccato fragments. Match voice_sample if given. Keep notes out of the file body."
+    },
+    {
+      "id": "graphics",
+      "skill": "image",
+      "goal": "Write short briefs for the pictures that go with the posts.",
+      "takes": [
+        "posts-draft.md"
+      ],
+      "produces": "graphic-briefs.md",
+      "checkpoint": false,
+      "how": "Write briefs only for the carousel, the quote post (the quote piece from posts-draft.md) and one cover image: text on image, layout, size, colours. Mark proposed colours, fonts and brand details [to confirm]. Do not generate images or ask for API keys. Keep skill notes out of the file. No contrast phrasing in any text on the images."
+    },
+    {
+      "id": "polish",
+      "skill": "copy-editing",
+      "goal": "Tighten all ten pieces and put them in one file in posting order.",
+      "takes": [
+        "posts-draft.md",
+        "newsletter-section.md",
+        "graphic-briefs.md",
+        "source_piece",
+        "voice_sample"
+      ],
+      "produces": "ten-pieces.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Number the ten pieces, edit lightly, keep the person's voice (check against voice_sample and source_piece). Edits must not change meaning or break grammar; if an edit makes a line worse, keep the original. Add no new facts, thoughts or realisations. No contrast phrasing and no staccato fragments. Add a suggested order over two weeks that lists all ten pieces once, with no two pieces for the same platform on consecutive days; days may be left empty. No engagement advice or reposting. If posts-draft.md warns that source_piece is under about 500 words, repeat that warning at the top of ten-pieces.md. Do not include Notes, Skill note or Edit notes blocks. Save everything as ten-pieces.md."
+    }
+  ],
+  "fallbacks": {
+    "polish": [
+      "content-humanizer",
+      "humanizer"
+    ],
+    "graphics": [
+      "banner-design"
+    ]
+  },
+  "first_prompt": "Run the repurpose-one-into-ten recipe. I post on: <platforms>. I will paste the piece I want to reuse.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "starter",
+  "related": [
+    "content-week",
+    "make-writing-human",
+    "podcast-episode-kit"
+  ],
+  "featured": true,
+  "added": "2026-12-20"
 }

@@ -12,6 +12,11 @@
    "name": "project_path",
    "ask": "Where is the codebase (folder path)?",
    "required": true
+  },
+  {
+   "name": "threat_model",
+   "ask": "Who or what should the risk review assume as the threat (for example untrusted repo text, a malicious contributor, none)? Leave blank and the review states its own assumption.",
+   "required": false
   }
  ],
  "outputs": [
@@ -30,7 +35,7 @@
    ],
    "produces": "architecture.md",
    "checkpoint": true,
-   "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. End with a section listing which files were read in full and which only by grep."
+   "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. Size guide: for more than about 1,500 lines, read entry points and the largest files in full and list the rest as grep-only; this split is expected, so state it plainly without apology. End with a section listing which files were read in full and which only by grep. Do not add facts you did not read; mark guesses [to confirm]."
   },
   {
    "id": "risks",
@@ -42,7 +47,7 @@
    ],
    "produces": "risk-list.md",
    "checkpoint": false,
-   "how": "Do a focused read-only review; do not run scripts or change files, except the project's own test command (report pass or fail). Read the whole CI workflow file and every script that handles untrusted text. Mark each finding as confirmed (file and line) or [to confirm]; check .gitignore and the workflow before claiming anything about committed files."
+   "how": "Do a focused read-only review; do not run scripts or change files, except the project's own test command (report pass or fail). Use the security-audit skill as a checklist; read its SKILL.md and follow it directly with the inputs given, and do not run its bundled scripts. State the threat model you assume (use threat_model if given). Read the whole CI workflow file and every script that handles untrusted text. Mark each finding as confirmed (file and line) or [to confirm]. To decide tracked versus ignored files, check .gitignore and the workflow, and if git is unavailable read .git/index; say which source you used and settle the question rather than leaving it open. Do not claim behaviour of code you did not read."
   },
   {
    "id": "ideas",
@@ -67,7 +72,7 @@
    ],
    "produces": "onboarding-guide.md",
    "checkpoint": false,
-   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages. Carry over every [to confirm] marker; never turn one into a plain fact."
+   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages; read its SKILL.md and follow it directly with the inputs given. Carry over every [to confirm] marker; never turn one into a plain fact. Add no new facts. If the project has its own documented workflow order, quote it as the authority over this recipe's order. No contrast phrasing."
   }
  ],
  "fallbacks": {

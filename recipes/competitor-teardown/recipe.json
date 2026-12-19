@@ -42,7 +42,7 @@
    ],
    "produces": "competitor-profiles.md",
    "checkpoint": true,
-   "how": "Write ONE combined file, competitor-profiles.md, in the output folder. Do not create the skill's competitor-profiles/raw folder tree. Use only the pages and notes the person gave (open a page only if the person gave its address and you can reach it). Keep 'observed', 'inferred' and 'what it could mean' separate, add today's date, and write 'not observed in what was provided' instead of 'they do not have'. Never invent prices, features or numbers; mark unknowns [to confirm]. Never say why a competitor did something."
+   "how": "Write ONE combined file, competitor-profiles.md, in the output folder. Do not create the skill's competitor-profiles/raw folder tree. Use only the pages and notes the person gave (open a page only if the person gave its address and you can reach it). Keep 'observed', 'inferred' and 'what it could mean' separate, add today's date, and write 'not observed in what was provided' instead of 'they do not have'. Never invent prices, features or numbers; mark unknowns [to confirm]. Never say why a competitor did something. Paste-in notes are the expected input: read the skill's SKILL.md and follow it directly with the inputs given, skipping URL scraping."
   },
   {
    "id": "gaps",
@@ -67,7 +67,7 @@
    ],
    "produces": "positioning-map.md",
    "checkpoint": false,
-   "how": "Pick the two axes buyers care about most and draw the map as plain text. Give 2 or 3 ways to stand out, each with a plain-English reason and what would prove it wrong. Skip the long Porter's Five Forces and Blue Ocean analysis unless the person asked. Do not describe a competitor with words the person did not use (for example solo-only, strict); mark them as a guess. If a competitor's placement is unknown, say so in the text."
+   "how": "Pick the two axes buyers care about most and draw the map as plain text. Give 2 or 3 ways to stand out, each with a plain-English reason and what would prove it wrong. Skip the long Porter's Five Forces and Blue Ocean analysis unless the person asked. Do not describe a competitor with words the person did not use (for example solo-only, strict); mark them as a guess. If a competitor's placement is unknown, say so in the text. Place our own product only on axes the earlier files support; if our setup or price is [to confirm], say the placement is a guess and do not claim 'simple' or 'easy' for us. No contrast phrasing."
   },
   {
    "id": "battlecard",
@@ -80,7 +80,7 @@
    ],
    "produces": "battlecard.md",
    "checkpoint": false,
-   "how": "Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not state competitor motives. Do not list a win on a point the gap table marks [to confirm] for us; carry the [to confirm] into the card."
+   "how": "Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not state competitor motives. Do not list a win on a point the gap table marks [to confirm] for us; carry the [to confirm] into the card. No contrast phrasing. Do not call us simple or easy to start unless the person said so."
   }
  ],
  "fallbacks": {

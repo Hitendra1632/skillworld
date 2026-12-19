@@ -5,7 +5,8 @@
  "audience": "jobseeker",
  "time_estimate": "30 min",
  "needs": [
-  "code execution"
+  "code execution",
+  "docx tooling (python-docx or docx npm), or the raw-XML fallback"
  ],
  "inputs": [
   {
@@ -41,7 +42,7 @@
    ],
    "produces": "priorities.md",
    "checkpoint": true,
-   "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached. Read the offers and my_situation first so you do not ask what they already answer. Then write the restated priorities (outcome, must-haves, deal-breakers, out of scope, and weights that add up to 100%) directly into priorities.md in the output folder. Do not save anywhere else and do not hand off to other skills. Mark each weight [assumed] or [confirmed]; if there is no live user to answer, say which answers you guessed."
+   "how": "Read the skill's SKILL.md and follow it directly with the inputs given. If there is no live user, do not ask questions: write best guesses and say so, even though the skill prefers interaction. With a live user, ask at most 4 questions, one at a time, each with your best guess attached. Read the offers and my_situation first so you do not ask what they already answer. Write the restated priorities (outcome, must-haves, deal-breakers, out of scope, and weights that add up to 100%) directly into priorities.md in the output folder. Do not save anywhere else and do not hand off to other skills. Label a weight [confirmed] only if the input states it or a live user said it. A weight you guessed is [assumed], even when it follows a stated preference. Facts given in the input, such as the deadline, are not guessed answers; list under 'guessed answers' only what you guessed. No contrast phrasing."
   },
   {
    "id": "compare",
@@ -78,7 +79,7 @@
    ],
    "produces": "decision-memo.docx",
    "checkpoint": false,
-   "how": "One page: the choice and why, the comparison table, the main risk of each offer, and 3 questions to ask the companies before you answer. Keep the figures exactly as in offer-comparison.md. Lead with the unknowns if the scores are too close to call, and list any open commute or assumption questions. If the docx tooling (docx npm package or python-docx) is missing, build the file from raw WordprocessingML with a styles part, or use the pdf fallback."
+   "how": "One page: the choice and why, the comparison table, the main risk of each offer, and 3 questions to ask the companies before you answer. Keep the figures exactly as in offer-comparison.md. Lead with the unknowns if the scores are too close to call, and list any open commute or assumption questions. If the docx tooling (docx npm package or python-docx) is missing, build the file from raw WordprocessingML with a styles part, or use the pdf fallback. Mark any [assumed] constant behind a figure shown in the memo, such as the commute hours. Do not claim more than the input supports (say the team exists, not that she will lead it now). If no live user confirmed the weights, say the lean rests on [assumed] weights and keep the wording tentative, not 'decide by' firm. Do not add facts not in the files; write [to confirm] for anything missing. No contrast phrasing. After building, render or check the page count if tooling allows; otherwise say the one-page fit is unverified."
   }
  ],
  "fallbacks": {
