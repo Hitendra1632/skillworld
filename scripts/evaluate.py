@@ -384,8 +384,11 @@ def write_outputs(skills, repos, args, now):
     winners = [s for s in skills if s["status"] == "winner"]
     # vendor winners
     if not args.no_vendor:
-        out = os.path.join(ROOT, "skills")
+        final_out = os.path.join(ROOT, "skills")
+        out = final_out + ".new"          # build beside the live folder; swap only after the sanity check below
         shutil.rmtree(out, ignore_errors=True)
+        if not winners or (prev_win and len(winners) < 0.5 * len(prev_win)):
+            sys.exit(f"ABORT: only {len(winners)} winners (previous run {len(prev_win)}); skills/ left untouched. Check fetch/evaluate inputs.")
         used = set()
         for s in sorted(winners, key=lambda s: -s["score"]):
             nm = safe_name(s["name"])
@@ -393,11 +396,12 @@ def write_outputs(skills, repos, args, now):
             used.add((s["vertical"], nm))
             dst = os.path.join(out, s["vertical"], nm)
             s["local_path"] = f"skills/{s['vertical']}/{nm}"
-            shutil.copytree(s["dir"], dst, ignore=shutil.ignore_patterns(".git", "node_modules", "*.mp4", "*.mov", "*.webm", "*.zip", "*.gif"))
-            for root, ds, fs in os.walk(dst):  # drop oversized binaries
-                for f in fs:
+            shutil.copytree(s["dir"], dst, symlinks=True, ignore=shutil.ignore_patterns(".git", "node_modules", "*.mp4", "*.mov", "*.webm", "*.zip", "*.gif"))
+            for root, ds, fs in os.walk(dst):  # drop symlinks (untrusted repos must not pull in outside files) and oversized binaries
+                for f in fs + ds:
                     p = os.path.join(root, f)
-                    if os.path.getsize(p) > 3_000_000: os.remove(p)
+                    if os.path.islink(p): os.remove(p)
+                    elif os.path.isfile(p) and os.path.getsize(p) > 3_000_000: os.remove(p)
             lic_src = os.path.join(args.cache, s["repo"].replace("/", "__"))
             for lf in ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING"):
                 if os.path.exists(os.path.join(lic_src, lf)) and not os.path.exists(os.path.join(dst, "LICENSE.txt")) and not os.path.exists(os.path.join(dst, lf)):
@@ -413,6 +417,7 @@ def write_outputs(skills, repos, args, now):
                     f.write("\nAlso considered:\n\n" + "".join(f"- {a['name']} ({a['repo']}) — {a['score']}\n" for a in alts))
                 if s["risk_flags"]:
                     f.write("\n**Review before use:** " + "; ".join(s["risk_flags"]) + "\n")
+        shutil.rmtree(final_out, ignore_errors=True); os.rename(out, final_out)
     pub = [{k: v for k, v in s.items() if k not in ("dir", "ntok")} for s in skills]
     pub.sort(key=lambda s: (s["vertical"], -s["score"]))
     json.dump(pub, open(os.path.join(ROOT, "data", "skills.json"), "w"), indent=1)
