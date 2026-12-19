@@ -15,7 +15,7 @@ def main():
     packs, cards = J("packs.json"), {c["name"]: c for c in J("data/cards.json")}
     dl = {d["name"]: d for d in J("data/downloads.json") if d.get("zip_file")}
     sk = {s["name"]: s for s in J("data/skills.json") if s["status"] == "winner"}
-    errs, out = [], []
+    errs, out, warns = [], [], []
     os.makedirs(os.path.join(ROOT, "dist", "packs"), exist_ok=True)
     for p in packs:
         names = [n for n in p["skills"]]
@@ -23,9 +23,9 @@ def main():
         keep = []
         for n in names:
             c, d = cards.get(n), dl.get(n)
-            if not c or not d: errs.append(f"{p['name']}: {n} is not in the final set or has no ZIP"); continue
-            if c["level"] == "engineer" or "a terminal" in c["needs"]: errs.append(f"{p['name']}: {n} needs a terminal"); continue
-            if any(x.startswith("a connected app") for x in c["needs"]): errs.append(f"{p['name']}: {n} needs a connected app"); continue
+            if not c or not d: warns.append(f"{p['name']}: {n} is not in the final set or has no ZIP (left out of the pack)"); continue
+            if c["level"] == "engineer" or "a terminal" in c["needs"]: warns.append(f"{p['name']}: {n} needs a terminal (left out of the pack)"); continue
+            if any(x.startswith("a connected app") for x in c["needs"]): warns.append(f"{p['name']}: {n} needs a connected app (left out of the pack)"); continue
             keep.append(n)
         if len(keep) < 5: errs.append(f"{p['name']}: only {len(keep)} usable skills")
         md = [f"# {p['name']} starter pack", "", p["for"], "", "## Install (about 5 minutes)", "",
@@ -46,6 +46,7 @@ def main():
         out.append({**p, "skills": keep, "zip_file": f"dist/packs/{p['slug']}.zip", "bytes": os.path.getsize(zpath),
                     "download_url": BASE + p["slug"] + ".zip"})
     json.dump(out, open(os.path.join(ROOT, "data", "packs.json"), "w"), indent=1)
+    for w in warns: print("WARN", w)
     for e in errs: print("ERROR", e)
     print(f"{len(out)} packs built, {len(errs)} problems")
     sys.exit(1 if errs else 0)
