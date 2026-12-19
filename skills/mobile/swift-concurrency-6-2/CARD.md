@@ -1,23 +1,17 @@
 # swift-concurrency-6-2
 
-**Swift 6.2 Approachable Concurrency — single-threaded by default, @concurrent for explicit background offloading, isolated conformances…**
+**Swift 6.2 concurrency patterns: @concurrent and main-actor isolation.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Swift developers moving to 6.2
+- **You get:** Code changes and an explanation of the isolation rules.
+- **Needs:** a Swift project
+- **Level:** engineer
 - **Score:** 81.4/100
 
 **Try this in Claude:**
 
-> Use the swift-concurrency-6-2 skill to help me with: <your task>
+> Help me adopt Swift 6.2 concurrency in this file.
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/swift-concurrency-6-2.zip)
-
-1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the ZIP above and don't unzip it.
-3. Click **Plugins** in the sidebar → **Add** → **Upload plugin** → choose the ZIP.
-
-Full guide: [INSTALL.md](https://github.com/Hitendra1632/skillworld/blob/main/INSTALL.md)
+For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
 Source and credit: see [SOURCE.md](SOURCE.md). Website: https://hitendra1632.github.io/skillworld/

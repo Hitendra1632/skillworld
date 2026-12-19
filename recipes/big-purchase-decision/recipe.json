@@ -56,15 +56,15 @@
   },
   {
    "id": "second-opinion",
-   "skill": "council",
-   "goal": "Get four opposing views on the top options, including whether to wait or not buy at all.",
+   "skill": "idea-refine",
+   "goal": "Stress-test the leading choice: the strongest case against it, what you may be assuming, and whether to wait.",
    "takes": [
     "needs.md",
     "options-matrix.xlsx"
    ],
    "produces": "council-verdict.md",
    "checkpoint": true,
-   "how": "The decision is which option to buy, or whether to wait; the council is advisory. If you cannot start helper agents, write all four voices yourself in one pass, with the Skeptic asking whether the purchase is needed. Do not save notes outside the output folder. End with the compact verdict and one line: 'Check prices and reviews yourself before you pay; this does not look them up.'"
+   "how": "Use the skill's divergent then convergent thinking on the decision in the files named; the output is advisory. Argue the strongest case against the favourite and ask what would change the answer. Do not save notes outside the output folder. End with a short verdict and one line: 'Check prices and reviews yourself before you pay; this does not look them up.'"
   }
  ],
  "fallbacks": {

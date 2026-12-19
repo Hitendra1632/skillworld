@@ -3,7 +3,7 @@
 **Create well-organized new Claude Code skills.**
 
 - **Who it's for:** People writing their own skills
-- **You get:** A structured skill with templates.
+- **You get:** A structured skill with templates and tests.
 - **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 100/100

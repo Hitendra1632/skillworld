@@ -9,7 +9,7 @@ Work out what matters to you, compare the offers fairly, get a hard second opini
 
 ## Before you start
 
-Check that these skills are installed: `interview-me`, `offer-comparison-analyzer`, `council`, `docx`. If one is missing, tell the person plainly which one,
+Check that these skills are installed: `interview-me`, `offer-comparison-analyzer`, `idea-refine`, `docx`. If one is missing, tell the person plainly which one,
 give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently.
 
@@ -30,13 +30,13 @@ Never skip a step silently.
 
 - **Step 1. priorities**: use the `interview-me` skill. Find out what you really want from the next job, and how much each thing weighs. Reads: offers, my_situation. Saves: `priorities.md`. How: This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached. Read the offers and my_situation first so you do not ask what they already answer. Then write the restated priorities (outcome, must-haves, deal-breakers, out of scope, and weights that add up to 100%) directly into priorities.md in the output folder. Do not save anywhere else and do not hand off to other skills. **Checkpoint: stop and show the person the result.**
 - **Step 2. compare**: use the `offer-comparison-analyzer` skill. Compare the offers side by side: total yearly pay, perks, growth, risk and a weighted score. Reads: offers, priorities.md. Saves: `offer-comparison.md`. How: Use the weights in priorities.md for the scoring step instead of the skill's default weights. If a number is missing from the offers (for example the value of shares), ask for it or write 'unknown' and leave it out of the totals. Never invent figures. Show every calculation so the person can check it. Do not give a final recommendation in this file; list the key differences and the things to clarify with each company.
-- **Step 3. stress-test**: use the `council` skill. Get four opposing views on the choice, including the strongest case against the favourite. Reads: offer-comparison.md, priorities.md. Saves: `council-verdict.md`. How: The decision is the job choice described in the two files; the council is advisory only. If you cannot start helper agents, write all four voices yourself in one pass, with the Skeptic challenging the question itself. Do not save notes anywhere outside the output folder. End with the compact verdict (consensus, strongest dissent, recommendation) and one line: 'Advice to think with, not a decision for you.' **Checkpoint: stop and show the person the result.**
+- **Step 3. stress-test**: use the `idea-refine` skill. Stress-test the leading choice: the strongest case against it, what you may be assuming, and whether to wait. Reads: offer-comparison.md, priorities.md. Saves: `council-verdict.md`. How: Use the skill's divergent then convergent thinking on the decision in the files named; the output is advisory. Argue the strongest case against the favourite and ask what would change the answer. Do not save notes outside the output folder. End with a short verdict and one line: 'Advice to think with, not a decision for you.' **Checkpoint: stop and show the person the result.**
 - **Step 4. memo**: use the `docx` skill. Turn the result into a one-page decision memo you can keep or share with family or a mentor. Reads: priorities.md, offer-comparison.md, council-verdict.md. Saves: `decision-memo.docx`. How: One page: the choice and why, the comparison table, the main risk of each offer, and 3 questions to ask the companies before you answer. Keep the figures exactly as in offer-comparison.md.
 
 ## Fallbacks
 
 - Step `memo`: if `docx` is unavailable, use `pdf`.
-- Step `stress-test`: if `council` is unavailable, use `andreessen`.
+- Step `stress-test`: if `idea-refine` is unavailable, use `andreessen`.
 
 ## Output
 

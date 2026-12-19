@@ -1,16 +1,16 @@
 # pybamm
 
-**Simulates lithium-ion battery charge, discharge and rest experiments with PyBaMM, records parameter-set provenance, checks mesh…**
+**Simulates lithium-ion battery charge and discharge.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Battery researchers
+- **You get:** Voltage curves with checks on solver settings.
+- **Needs:** Python, PyBaMM
+- **Level:** engineer
 - **Score:** 89.9/100
 
 **Try this in Claude:**
 
-> Use the pybamm skill to help me with: <your task>
+> Simulate a 1C discharge and compare it to my cycling data.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 

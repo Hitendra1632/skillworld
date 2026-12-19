@@ -1,16 +1,16 @@
 # openpiv
 
-**Performs Particle Image Velocimetry (PIV) analysis with OpenPIV**
+**Extracts flow velocity from particle image pairs.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Fluid dynamics researchers
+- **You get:** Velocity fields and turbulence statistics.
+- **Needs:** Python, openpiv, image pairs
+- **Level:** engineer
 - **Score:** 89.9/100
 
 **Try this in Claude:**
 
-> Use the openpiv skill to help me with: <your task>
+> Analyze this pair of PIV images for velocity and vorticity.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 

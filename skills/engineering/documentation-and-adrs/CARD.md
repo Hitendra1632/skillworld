@@ -1,16 +1,16 @@
 # documentation-and-adrs
 
-**Records decisions and documentation, and detects when documentation has drifted from the code it describes**
+**Record design decisions and keep docs in step with the code.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
+- **Who it's for:** Developers and teams who document architecture
+- **You get:** A decision record and a check for stale docs.
+- **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 90.8/100
 
 **Try this in Claude:**
 
-> Use the documentation-and-adrs skill to help me with: <your task>
+> Help me write an ADR for <decision>.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/documentation-and-adrs.zip)
 

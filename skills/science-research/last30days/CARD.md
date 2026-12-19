@@ -1,16 +1,16 @@
 # last30days
 
-**Researches what happened on a topic over the last 30 days.**
+**Researches what people said about a topic in the last 30 days.**
 
-- **Who it's for:** Researchers and curious users
-- **You get:** A summary of recent news and discussion.
-- **Needs:** connected-app
+- **Who it's for:** Anyone tracking a topic or product
+- **You get:** A summary of recent discussion with sources.
+- **Needs:** web search, some sources may need keys
 - **Level:** intermediate
 - **Score:** 82.3/100
 
 **Try this in Claude:**
 
-> What happened with <topic> in the last 30 days?
+> last30days AI video tools
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 

@@ -1,23 +1,17 @@
 # cisco-ios-patterns
 
-**Cisco IOS and IOS-XE review patterns for show commands, config hierarchy, wildcard masks, ACL placement…**
+**Review Cisco IOS and IOS-XE configs and plan safe changes.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Network engineers
+- **You get:** A config review and a change-window checklist.
+- **Needs:** a Cisco config
+- **Level:** engineer
 - **Score:** 81.4/100
 
 **Try this in Claude:**
 
-> Use the cisco-ios-patterns skill to help me with: <your task>
+> Review this Cisco config and flag risks.
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cisco-ios-patterns.zip)
-
-1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the ZIP above and don't unzip it.
-3. Click **Plugins** in the sidebar → **Add** → **Upload plugin** → choose the ZIP.
-
-Full guide: [INSTALL.md](https://github.com/Hitendra1632/skillworld/blob/main/INSTALL.md)
+For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
 Source and credit: see [SOURCE.md](SOURCE.md). Website: https://hitendra1632.github.io/skillworld/

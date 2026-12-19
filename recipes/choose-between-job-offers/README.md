@@ -8,7 +8,7 @@ Work out what matters to you, compare the offers fairly, get a hard second opini
 
 1. **interview-me** (addyosmani): Find out what you really want from the next job, and how much each thing weighs.
 2. **offer-comparison-analyzer** (davila7): Compare the offers side by side: total yearly pay, perks, growth, risk and a weighted score.
-3. **council** (affaan-m): Get four opposing views on the choice, including the strongest case against the favourite.
+3. **idea-refine** (addyosmani): Stress-test the leading choice: the strongest case against it, what you may be assuming, and whether to wait.
 4. **docx** (anthropics): Turn the result into a one-page decision memo you can keep or share with family or a mentor.
 
 ## Try it

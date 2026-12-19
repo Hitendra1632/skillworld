@@ -2,6 +2,164 @@
 
 ## 2026-12-19
 
+- ➖ left final set: `GarethManning/education-agent-skills::coherent-rubric-logic-builder`
+- ➖ left final set: `GarethManning/education-agent-skills::contextualisation-skill-builder`
+- ➖ left final set: `GarethManning/education-agent-skills::corroboration-skill-builder`
+- ➖ left final set: `GarethManning/education-agent-skills::curriculum-knowledge-architecture-designer`
+- ➖ left final set: `GarethManning/education-agent-skills::discipline-specific-critical-thinking-task-designer`
+- ➖ left final set: `GarethManning/education-agent-skills::document-based-lesson-designer`
+- ➖ left final set: `GarethManning/education-agent-skills::kud-knowledge-type-mapper`
+- ➖ left final set: `GarethManning/education-agent-skills::pedagogical-content-knowledge-developer`
+- ➖ left final set: `GarethManning/education-agent-skills::project-brief-designer`
+- ➖ left final set: `GarethManning/education-agent-skills::seeds-regenerative-inquiry-cycle`
+- ➖ left final set: `GarethManning/education-agent-skills::single-point-rubric-designer`
+
+## 2026-12-19
+
+- ➕ entered final set: `affaan-m/ECC::cisco-ios-patterns`
+- ➕ entered final set: `affaan-m/ECC::context-budget`
+- ➕ entered final set: `affaan-m/ECC::dart-flutter-patterns`
+- ➕ entered final set: `affaan-m/ECC::swift-concurrency-6-2`
+- ➕ entered final set: `affaan-m/ECC::visa-doc-translate`
+- ➕ entered final set: `obsidianmd/obsidian-skills::obsidian-bases`
+- ➖ left final set: `affaan-m/ECC::council`
+- ➖ left final set: `conorbronsdon/avoid-ai-writing::voice-preserving-rewriter`
+- ➖ left final set: `rshankras/claude-code-apple-skills::app-intents`
+- ➖ left final set: `rshankras/claude-code-apple-skills::skill-creator`
+- ➖ left final set: `rshankras/claude-code-apple-skills::ui-review-tahoe`
+
+## 2026-12-19
+
+- ➕ entered final set: `JimLiu/baoyu-skills::baoyu-article-illustrator`
+- ➕ entered final set: `JimLiu/baoyu-skills::baoyu-cover-image`
+- ➕ entered final set: `JimLiu/baoyu-skills::baoyu-diagram`
+- ➕ entered final set: `JimLiu/baoyu-skills::baoyu-image-gen`
+- ➕ entered final set: `JimLiu/baoyu-skills::baoyu-post-to-wechat`
+- ➕ entered final set: `JimLiu/baoyu-skills::baoyu-slide-deck`
+- ➕ entered final set: `JimLiu/baoyu-skills::baoyu-translate`
+- ➕ entered final set: `JimLiu/baoyu-skills::baoyu-url-to-markdown`
+- ➕ entered final set: `addyosmani/agent-skills::documentation-and-adrs`
+- ➕ entered final set: `affaan-m/ECC::council`
+- ➕ entered final set: `nexu-io/open-design::deep-think-maximum-cognitive-effort-protocol-mq8kvw92`
+- ➕ entered final set: `nexu-io/open-design::gsap-scrolltrigger`
+- ➕ entered final set: `nexu-io/open-design::hatch-pet`
+- ➕ entered final set: `nexu-io/open-design::pptx-html-fidelity-audit`
+- ➖ left final set: `addyosmani/agent-skills::browser-testing-with-devtools`
+- ➖ left final set: `affaan-m/ECC::article-writing`
+- ➖ left final set: `affaan-m/ECC::brand-discovery`
+- ➖ left final set: `affaan-m/ECC::short-video-distribution`
+- ➖ left final set: `anthropics/claude-plugins-official::customer-inquiry-intake`
+- ➖ left final set: `anthropics/claude-plugins-official::playground`
+- ➖ left final set: `conorbronsdon/avoid-ai-writing::avoid-ai-writing-router`
+- ➖ left final set: `conorbronsdon/avoid-ai-writing::file-edit-in-place`
+- ➖ left final set: `davila7/claude-code-templates::building-blog`
+- ➖ left final set: `emilkowalski/skills::animate-expo`
+- ➖ left final set: `garrytan/gstack::design-motion`
+- ➖ left final set: `obsidianmd/obsidian-skills::obsidian-bases`
+- ➖ left final set: `tt-a1i/archify::archify-tuning`
+- ➖ left final set: `wshobson/agents::pptx-reference-deck-analysis`
+
+## 2026-12-19
+
+- 7 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `GarethManning/education-agent-skills::contextualisation-skill-builder`
+- ➕ entered final set: `GarethManning/education-agent-skills::corroboration-skill-builder`
+- ➕ entered final set: `GarethManning/education-agent-skills::discipline-specific-critical-thinking-task-designer`
+- ➕ entered final set: `GarethManning/education-agent-skills::document-based-lesson-designer`
+- ➕ entered final set: `GarethManning/education-agent-skills::project-brief-designer`
+- ➕ entered final set: `GarethManning/education-agent-skills::seeds-regenerative-inquiry-cycle`
+- ➕ entered final set: `Jeffallan/claude-skills::devops-engineer`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::analytical-method-validation`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pycalphad`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pytdc`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::qiskit`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::sympy`
+- ➕ entered final set: `addyosmani/agent-skills::spec-driven-development`
+- ➕ entered final set: `affaan-m/ECC::agent-self-evaluation`
+- ➕ entered final set: `affaan-m/ECC::article-writing`
+- ➕ entered final set: `affaan-m/ECC::brand-discovery`
+- ➕ entered final set: `affaan-m/ECC::short-video-distribution`
+- ➕ entered final set: `affaan-m/ECC::web-perimeter-owasp-2025-audit`
+- ➕ entered final set: `alirezarezvani/claude-skills::chief-ai-officer-advisor`
+- ➕ entered final set: `alirezarezvani/claude-skills::interview`
+- ➕ entered final set: `alirezarezvani/claude-skills::video-director`
+- ➕ entered final set: `anthropics/claude-plugins-official::customer-inquiry-intake`
+- ➕ entered final set: `anthropics/claude-plugins-official::playground`
+- ➕ entered final set: `anthropics/claude-plugins-official::skill-development`
+- ➕ entered final set: `arpitg1304/robotics-agent-skills::step-structured-programs`
+- ➕ entered final set: `conorbronsdon/avoid-ai-writing::avoid-ai-writing-router`
+- ➕ entered final set: `conorbronsdon/avoid-ai-writing::file-edit-in-place`
+- ➕ entered final set: `conorbronsdon/avoid-ai-writing::voice-preserving-rewriter`
+- ➕ entered final set: `coreyhaines31/marketingskills::aso`
+- ➕ entered final set: `davila7/claude-code-templates::building-blog`
+- ➕ entered final set: `davila7/claude-code-templates::cocoindex`
+- ➕ entered final set: `davila7/claude-code-templates::get-available-resources`
+- ➕ entered final set: `emilkowalski/skills::animate-expo`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::camera-systems`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::defold-core`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::love2d-core`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::physics-tuning`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::roblox-datastores`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::roblox-luau`
+- ➕ entered final set: `garrytan/gstack::design-motion`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::app-intents`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::design-system`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::skill-creator`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::ui-review-tahoe`
+- ➕ entered final set: `tt-a1i/archify::archify-tuning`
+- ➕ entered final set: `wshobson/agents::pptx-reference-deck-analysis`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+- ➖ left final set: `GarethManning/education-agent-skills::cognitive-tutoring-architecture-designer`
+- ➖ left final set: `GarethManning/education-agent-skills::developmental-band-system-designer`
+- ➖ left final set: `GarethManning/education-agent-skills::developmental-progression-synthesis`
+- ➖ left final set: `GarethManning/education-agent-skills::formative-assessment-technique-selector`
+- ➖ left final set: `GarethManning/education-agent-skills::learning-target-authoring-guide`
+- ➖ left final set: `GarethManning/education-agent-skills::scope-and-sequence-designer`
+- ➖ left final set: `Jeffallan/claude-skills::terraform-engineer`
+- ➖ left final set: `JimLiu/baoyu-skills::baoyu-article-illustrator`
+- ➖ left final set: `JimLiu/baoyu-skills::baoyu-cover-image`
+- ➖ left final set: `JimLiu/baoyu-skills::baoyu-diagram`
+- ➖ left final set: `JimLiu/baoyu-skills::baoyu-image-gen`
+- ➖ left final set: `JimLiu/baoyu-skills::baoyu-post-to-wechat`
+- ➖ left final set: `JimLiu/baoyu-skills::baoyu-slide-deck`
+- ➖ left final set: `JimLiu/baoyu-skills::baoyu-translate`
+- ➖ left final set: `JimLiu/baoyu-skills::baoyu-url-to-markdown`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::aeon`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::cellxgene-census`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::neuropixels-analysis`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::pennylane`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::simpy`
+- ➖ left final set: `addyosmani/agent-skills::documentation-and-adrs`
+- ➖ left final set: `affaan-m/ECC::cisco-ios-patterns`
+- ➖ left final set: `affaan-m/ECC::context-budget`
+- ➖ left final set: `affaan-m/ECC::continuous-learning-v2`
+- ➖ left final set: `affaan-m/ECC::council`
+- ➖ left final set: `affaan-m/ECC::dart-flutter-patterns`
+- ➖ left final set: `affaan-m/ECC::springboot-security`
+- ➖ left final set: `affaan-m/ECC::swift-concurrency-6-2`
+- ➖ left final set: `affaan-m/ECC::visa-doc-translate`
+- ➖ left final set: `alirezarezvani/claude-skills::competitive-intel`
+- ➖ left final set: `alirezarezvani/claude-skills::vpe-advisor`
+- ➖ left final set: `anthropics/claude-plugins-official::agent-development`
+- ➖ left final set: `arpitg1304/robotics-agent-skills::physical-safety-protocol`
+- ➖ left final set: `coreyhaines31/marketingskills::analytics`
+- ➖ left final set: `davila7/claude-code-templates::pufferlib`
+- ➖ left final set: `davila7/claude-code-templates::stable-baselines3`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::godot-nodes-scenes`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::phaser-arcade-physics`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::phaser-core`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::pixijs-rendering`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::threejs-gltf-loading`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::threejs-materials-lighting`
+- ➖ left final set: `nexu-io/open-design::deep-think-maximum-cognitive-effort-protocol-mq8kvw92`
+- ➖ left final set: `nexu-io/open-design::gsap-scrolltrigger`
+- ➖ left final set: `nexu-io/open-design::hatch-pet`
+- ➖ left final set: `nexu-io/open-design::pptx-html-fidelity-audit`
+- ➖ left final set: `rshankras/claude-code-apple-skills::ui-review`
+
+## 2026-12-19
+
 - 6 new skills found upstream
 - ➕ entered final set: `AgriciDaniel/claude-seo::seo-image-gen`
 - ➕ entered final set: `Jeffallan/claude-skills::terraform-engineer`

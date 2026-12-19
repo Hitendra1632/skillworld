@@ -1,16 +1,16 @@
 # videodb
 
-**Search, understand and act on video and audio, including live streams.**
+**Index, search and edit video and audio with the VideoDB SDK.**
 
 - **Who it's for:** Developers working with video
-- **You get:** Searchable moments and clips.
-- **Needs:** code execution, a connected app: VideoDB
+- **You get:** Searchable indexes, clips and edits.
+- **Needs:** VideoDB account and Python SDK
 - **Level:** engineer
 - **Score:** 86.4/100
 
 **Try this in Claude:**
 
-> Find the moments in this video where <topic> comes up: <file>.
+> Index this video and find the moments about <topic>.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 

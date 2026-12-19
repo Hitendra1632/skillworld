@@ -8,7 +8,7 @@ Work out what you need, score your options in a spreadsheet and get a tough seco
 
 1. **interview-me** (addyosmani): Pin down what you actually need versus what shops make you think you need.
 2. **xlsx** (anthropics): Build a spreadsheet that scores each option against your weights and shows the full cost over the years you will use it.
-3. **council** (affaan-m): Get four opposing views on the top options, including whether to wait or not buy at all.
+3. **idea-refine** (addyosmani): Stress-test the leading choice: the strongest case against it, what you may be assuming, and whether to wait.
 
 ## Try it
 

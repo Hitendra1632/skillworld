@@ -57,7 +57,8 @@
     "anthropics/claude-plugins-official::custom-connector": "Tied to one manufacturing plugin and its shared scripts.",
     "heygen-com/hyperframes::*": "Locked to the HyperFrames CLI and sibling skills; some send usage events (agent-wrapped also reads local chat history). Install the plugin instead.",
     "affaan-m/ECC::osint-investigation": "Gathers information on people; out of scope for a recommended set.",
-    "AlphaGBM/skills::*": "Vendor-tied: skills tell the agent to show AlphaGBM branding/promotion and depend on its paid service."
+    "AlphaGBM/skills::*": "Vendor-tied: skills tell the agent to show AlphaGBM branding/promotion and depend on its paid service.",
+    "GarethManning/education-agent-skills::*": "Licensed CC BY-SA 4.0 (share-alike), which is outside the permissive licences we ship (MIT, Apache-2.0, BSD, CC-BY). Revisit if the author adds a permissive licence."
   },
   "boost": {
     "obra/superpowers::brainstorming": 3,
@@ -111,7 +112,8 @@
     "JuliusBrussee/caveman::caveman",
     "ayghri/i-have-adhd::i-have-adhd",
     "wshobson/agents::stripe-integration",
-    "mvanhorn/last30days-skill::last30days"
+    "mvanhorn/last30days-skill::last30days",
+    "addyosmani/agent-skills::documentation-and-adrs"
   ],
   "extra_triggers": {
     "zero-to-launch": [

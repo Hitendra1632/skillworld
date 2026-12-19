@@ -9,7 +9,7 @@ Work out what you need, score your options in a spreadsheet and get a tough seco
 
 ## Before you start
 
-Check that these skills are installed: `interview-me`, `xlsx`, `council`. If one is missing, tell the person plainly which one,
+Check that these skills are installed: `interview-me`, `xlsx`, `idea-refine`. If one is missing, tell the person plainly which one,
 give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently.
 
@@ -30,12 +30,12 @@ Never skip a step silently.
 
 - **Step 1. needs**: use the `interview-me` skill. Pin down what you actually need versus what shops make you think you need. Reads: what_to_buy, budget_and_limits. Saves: `needs.md`. How: This skill is interactive: ask at most 3 questions, one at a time, each with your best guess attached. Read the inputs first and do not ask what they answer. Write the restated needs (must-haves, nice-to-haves, deal-breakers, the budget ceiling, and weights adding to 100%) directly into needs.md in the output folder. Do not save anywhere else and do not hand off. **Checkpoint: stop and show the person the result.**
 - **Step 2. matrix**: use the `xlsx` skill. Build a spreadsheet that scores each option against your weights and shows the full cost over the years you will use it. Reads: options, needs.md. Saves: `options-matrix.xlsx`. How: Keep the workbook small. First apply the deal-breakers in needs.md: an option that fails one (for example delivery too late or over budget) is marked out and not scored. Sheet 1: cost over the years of use (price plus running costs; repairs if known), counted once. Sheet 2: the weights from needs.md, one row per option, scores 1-10 and the weighted total by formula. Use only prices and facts from the options input; leave unknown cells empty and highlighted rather than guessing. Add a short legend saying which cells to edit. Recalculate and make sure there are no formula errors.
-- **Step 3. second-opinion**: use the `council` skill. Get four opposing views on the top options, including whether to wait or not buy at all. Reads: needs.md, options-matrix.xlsx. Saves: `council-verdict.md`. How: The decision is which option to buy, or whether to wait; the council is advisory. If you cannot start helper agents, write all four voices yourself in one pass, with the Skeptic asking whether the purchase is needed. Do not save notes outside the output folder. End with the compact verdict and one line: 'Check prices and reviews yourself before you pay; this does not look them up.' **Checkpoint: stop and show the person the result.**
+- **Step 3. second-opinion**: use the `idea-refine` skill. Stress-test the leading choice: the strongest case against it, what you may be assuming, and whether to wait. Reads: needs.md, options-matrix.xlsx. Saves: `council-verdict.md`. How: Use the skill's divergent then convergent thinking on the decision in the files named; the output is advisory. Argue the strongest case against the favourite and ask what would change the answer. Do not save notes outside the output folder. End with a short verdict and one line: 'Check prices and reviews yourself before you pay; this does not look them up.' **Checkpoint: stop and show the person the result.**
 
 ## Fallbacks
 
 - Step `needs`: if `interview-me` is unavailable, use `brainstorming`.
-- Step `second-opinion`: if `council` is unavailable, use `andreessen`.
+- Step `second-opinion`: if `idea-refine` is unavailable, use `andreessen`.
 
 ## Output
 

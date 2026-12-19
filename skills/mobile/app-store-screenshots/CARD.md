@@ -1,16 +1,16 @@
 # app-store-screenshots
 
-**Builds exportable App Store and Play Store marketing screenshots.**
+**Builds a Next.js editor to design and export App Store and Play screenshots.**
 
-- **Who it's for:** App developers and marketers
-- **You get:** A screenshot page exportable as images.
-- **Needs:** terminal
+- **Who it's for:** App makers
+- **You get:** An editor that exports ad-style screenshots.
+- **Needs:** Node.js, a terminal
 - **Level:** engineer
 - **Score:** 81.5/100
 
 **Try this in Claude:**
 
-> Create App Store screenshots for my iOS app.
+> Create App Store screenshots for my app.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
