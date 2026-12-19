@@ -1,6 +1,6 @@
 # Leaderboard
 
-Updated 2026-12-19 13:27 UTC · 8250 unique skills scored from 83 repos · 340 made the final set.
+Updated 2026-12-19 13:34 UTC · 8250 unique skills scored from 83 repos · 340 made the final set.
 
 Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final set (`skills/`).
 
@@ -134,20 +134,20 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 22 |  | [alphagbm-data-stocks](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-stocks) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve current provider stock quotes and fundamentals without generating analysis. |
 | 23 |  | [alphagbm-data-hk-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-hk-filings) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve Hong Kong issuer announcement metadata and original links from official HKEX search. |
 | 24 |  | [alphagbm-data-options-activity](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-activity) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve volume and open interest for one underlying and expiry. |
-| 25 |  | [alphagbm-data-predictions](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-predictions) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve one prediction contract, its outcome prices and settlement rules. |
-| 26 |  | [alphagbm-data-options-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-chain) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve a single expiry option chain with available quotes, IV and Greeks. |
-| 27 |  | [alphagbm-data-sentiment](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-sentiment) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve dated VIX, VHSI and China technology-growth indicators using shared account allowance. |
-| 28 |  | [alphagbm-data-supply-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-supply-chain) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Query company relationships from the published customer supply-chain snapshot. |
-| 29 |  | [alphagbm-data-earnings-calendar](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-earnings-calendar) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve provider-reported US earnings dates within a bounded date window. |
-| 30 |  | [alphagbm-prediction-research](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-prediction-research) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Explain one prediction contract using its actual outcome prices and settlement rules. |
-| 31 |  | [alphagbm-data-ashare-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ashare-filings) | AlphaGBM/skills | **66.8** | 18.0 | 15 | Retrieve A-share announcement metadata and original document links by company. |
-| 32 |  | [alphagbm-data-macro](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-macro) | AlphaGBM/skills | **66.8** | 17.9 | 15 | Read macro, energy and policy event records; not a complete economic time-series database. |
-| 33 |  | [alphagbm-option-analysis](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-analysis) | AlphaGBM/skills | **66.8** | 17.9 | 15 | Analyze one exact option contract using AlphaGBM website scores. |
-| 34 |  | [alphagbm-data-news](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-news) | AlphaGBM/skills | **66.8** | 18.0 | 15 | Retrieve published financial news by topic or company; not research reports. |
-| 35 |  | [contract-review](https://github.com/evolsb/claude-legal-skill/tree/main/.) | evolsb/claude-legal-skill | **66.7** | 25.4 | 15 | Review legal contracts, NDAs, employment agreements, SaaS terms, and M&A documents. Identifies unfavorable ter |
-| 36 |  | [alphagbm-data-compute](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-compute) | AlphaGBM/skills | **66.6** | 17.8 | 15 | Read H100/B200 perpetual contract data, not physical GPU rental prices. |
-| 37 |  | [alphagbm-guide](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-guide) | AlphaGBM/skills | **66.3** | 17.4 | 15 | Choose an AlphaGBM task or dataset, set up your AI host and understand account access; not an instruction to i |
-| 38 |  | [alphagbm-data-ndx-history](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ndx-history) | AlphaGBM/skills | **65.9** | 17.0 | 15 | Availability guide (external service not released): Study historical membership and valuation; existing intern |
+| 25 |  | [alphagbm-data-ndx-history](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ndx-history) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Query the published NDX snapshot: status, constituents, membership, changes and observations. |
+| 26 |  | [alphagbm-data-predictions](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-predictions) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve one prediction contract, its outcome prices and settlement rules. |
+| 27 |  | [alphagbm-data-options-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-chain) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve a single expiry option chain with available quotes, IV and Greeks. |
+| 28 |  | [alphagbm-data-sentiment](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-sentiment) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve dated VIX, VHSI and China technology-growth indicators using shared account allowance. |
+| 29 |  | [alphagbm-data-supply-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-supply-chain) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Query company relationships from the published customer supply-chain snapshot. |
+| 30 |  | [alphagbm-data-earnings-calendar](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-earnings-calendar) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve provider-reported US earnings dates within a bounded date window. |
+| 31 |  | [alphagbm-prediction-research](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-prediction-research) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Explain one prediction contract using its actual outcome prices and settlement rules. |
+| 32 |  | [alphagbm-data-ashare-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ashare-filings) | AlphaGBM/skills | **66.8** | 18.0 | 15 | Retrieve A-share announcement metadata and original document links by company. |
+| 33 |  | [alphagbm-data-macro](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-macro) | AlphaGBM/skills | **66.8** | 17.9 | 15 | Read macro, energy and policy event records; not a complete economic time-series database. |
+| 34 |  | [alphagbm-option-analysis](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-analysis) | AlphaGBM/skills | **66.8** | 17.9 | 15 | Analyze one exact option contract using AlphaGBM website scores. |
+| 35 |  | [alphagbm-data-news](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-news) | AlphaGBM/skills | **66.8** | 18.0 | 15 | Retrieve published financial news by topic or company; not research reports. |
+| 36 |  | [contract-review](https://github.com/evolsb/claude-legal-skill/tree/main/.) | evolsb/claude-legal-skill | **66.7** | 25.4 | 15 | Review legal contracts, NDAs, employment agreements, SaaS terms, and M&A documents. Identifies unfavorable ter |
+| 37 |  | [alphagbm-data-compute](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-compute) | AlphaGBM/skills | **66.6** | 17.8 | 15 | Read H100/B200 perpetual contract data, not physical GPU rental prices. |
+| 38 |  | [alphagbm-guide](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-guide) | AlphaGBM/skills | **66.3** | 17.4 | 15 | Choose an AlphaGBM task or dataset, set up your AI host and understand account access; not an instruction to i |
 | 39 |  | [alphagbm-data-social](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-social) | AlphaGBM/skills | **65.8** | 16.9 | 15 | Availability guide (external service not released): Find technology and investing social discussion data; no c |
 | 40 |  | [ai-act-readiness](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/ai-act-readiness) | alirezarezvani/claude-skills | **65.8** | 17.0 | 15 | EU AI Act readiness: risk tier, duties, deadlines. Load whenever AI ships in the EU or the user asks if the Ac |
 
@@ -923,59 +923,59 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | Repo | Found via | Skills | In final | Avg top-10 | Stars | License |
 |---|---|--:|--:|--:|--:|---|
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.8 | 125715 | MIT |
-| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.7 | 340708 | MIT |
-| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.1 | 209707 | Apache-2.0 |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.8 | 125716 | MIT |
+| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.7 | 340711 | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.1 | 209709 | Apache-2.0 |
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 34 | 94.0 | 67168 | MIT |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 352638 | MIT |
-| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 14 | 91.1 | 50215 | Apache-2.0 |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.7 | 165540 | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 352644 | MIT |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 14 | 91.1 | 50216 | Apache-2.0 |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.7 | 165543 | MIT |
 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.3 | 36274 | MIT |
 | [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 173 | 38 | 90.1 | 43943 | MIT |
-| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.0 | 88913 | MIT |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.0 | 88916 | MIT |
 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.9 | 67093 | MIT |
-| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 61002 | MIT |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.2 | 31774 | CC-BY-4.0 |
-| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 88.2 | 82946 | MIT |
-| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.0 | 82373 | MIT |
-| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 17 | 0 | 87.7 | 123406 | Apache-2.0 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.5 | 128349 | Apache-2.0 |
-| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 71 | 10 | 87.2 | 144944 | MIT |
+| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 61004 | MIT |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.2 | 31775 | CC-BY-4.0 |
+| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 88.2 | 82948 | MIT |
+| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.0 | 82377 | MIT |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 17 | 0 | 87.7 | 123409 | Apache-2.0 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.5 | 128350 | Apache-2.0 |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 71 | 10 | 87.2 | 144948 | MIT |
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.4 | 71398 | MIT |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 330 | 14 | 86.4 | 324910 | MIT |
-| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 85.9 | 16525 | Apache-2.0 |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 330 | 14 | 86.4 | 324913 | MIT |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 85.9 | 16526 | Apache-2.0 |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 85.9 | 112785 | Apache-2.0 |
 | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 13 | 85.5 | 12750 | MIT |
 | [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | github-search | 23 | 8 | 85.5 | 28522 | MIT |
 | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | editorial-list | 7 | 1 | 85.1 | 28677 | MIT |
-| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 1 | 84.6 | 66666 | MIT |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 23 | 4 | 84.5 | 66747 | MIT |
-| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 84.1 | 112274 | Apache-2.0 |
+| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 1 | 84.6 | 66665 | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 23 | 4 | 84.5 | 66748 | MIT |
+| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 84.1 | 112275 | Apache-2.0 |
 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 801 | 21 | 84.0 | 35127 | MIT |
-| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.4 | 127583 | Apache-2.0 |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.4 | 127584 | Apache-2.0 |
 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 27616 | Apache-2.0 |
 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 83.2 | 15319 | MIT |
-| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 10 | 82.8 | 31429 | MIT |
+| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 10 | 82.8 | 31430 | MIT |
 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.3 | 85799 | MIT |
 | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 9645 | MIT |
-| [expo/skills](https://github.com/expo/skills) | github-search | 25 | 6 | 81.6 | 4426 | MIT |
+| [expo/skills](https://github.com/expo/skills) | github-search | 25 | 6 | 81.6 | 4427 | MIT |
 | [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | github-search | 1 | 1 | 81.5 | 8328 | MIT |
-| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.1 | 17182 | MIT |
+| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.1 | 17183 | MIT |
 | [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.0 | 1894 | MIT |
-| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 59301 | MIT |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.2 | 216343 | MIT |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 59302 | MIT |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.2 | 216346 | MIT |
 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 80.1 | 28848 | MIT |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 18 | 0 | 80.0 | 110390 | Apache-2.0 |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 18 | 0 | 80.0 | 110393 | Apache-2.0 |
 | [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 79.5 | 11337 | MIT |
-| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 79.1 | 34759 | MIT |
+| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 79.1 | 34760 | MIT |
 | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 78.9 | 18467 | Apache-2.0 |
-| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 0 | 78.3 | 27926 | Apache-2.0 |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 0 | 78.3 | 27927 | Apache-2.0 |
 | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | github-search | 1 | 1 | 78.1 | 9119 | MIT |
 | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | github-search | 16 | 0 | 78.0 | 12388 | MIT |
 | [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 77.9 | 3739 | Apache-2.0 |
 | [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills) | github-search | 182 | 2 | 77.6 | 953 | MIT |
-| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 97013 | MIT |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.7 | 131220 | MIT |
+| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 97014 | MIT |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.7 | 131222 | MIT |
 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.7 | 3361 | MIT |
 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 1 | 75.5 | 6816 | MIT |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3255 | MIT |
@@ -986,15 +986,15 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 74.7 | 4614 | MIT |
 | [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4166 | 0 | 74.6 | 1589 | MIT |
 | [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 7 | 74.2 | 468 | Apache-2.0 |
-| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 74.1 | 3795 | MIT |
+| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 74.1 | 3796 | MIT |
 | [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 0 | 72.5 | 24512 | MIT |
 | [evanca/flutter-ai-rules](https://github.com/evanca/flutter-ai-rules) | github-search | 35 | 1 | 71.8 | 683 | MIT |
 | [AlphaGBM/skills](https://github.com/AlphaGBM/skills) | github-search | 28 | 0 | 70.3 | 3454 | MIT |
 | [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) | github-search | 10 | 0 | 70.1 | 1745 | MIT |
 | [BagelHole/DevOps-Security-Agent-Skills](https://github.com/BagelHole/DevOps-Security-Agent-Skills) | github-search | 163 | 0 | 69.2 | 1261 | MIT |
-| [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) | github-search | 22 | 0 | 69.2 | 3687 | MIT |
+| [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) | github-search | 22 | 0 | 69.2 | 3688 | MIT |
 | [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | github-search | 15 | 0 | 69.2 | 2084 | MIT |
-| [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | github-search | 34 | 0 | 69.0 | 11898 | MIT |
+| [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | github-search | 34 | 0 | 69.0 | 11899 | MIT |
 | [anthropics/launch-your-agent](https://github.com/anthropics/launch-your-agent) | github-search | 2 | 0 | 69.0 | 1750 | Apache-2.0 |
 | [googleworkspace/cli](https://github.com/googleworkspace/cli) | github-search | 95 | 0 | 68.4 | 32824 | Apache-2.0 |
 | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | github-search | 31 | 0 | 68.1 | 354 | Apache-2.0 |
@@ -1006,7 +1006,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) | github-search | 15 | 0 | 64.3 | 330 | MIT |
 | [shawnpang/startup-founder-skills](https://github.com/shawnpang/startup-founder-skills) | github-search | 50 | 0 | 63.0 | 411 | MIT |
 | [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.3 | 4117 | MIT |
-| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 39596 | MIT |
+| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 39598 | MIT |
 | [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28640 | NOASSERTION |
-| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60338 | NOASSERTION |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60339 | NOASSERTION |
 | [new-silvermoon/awesome-android-agent-skills](https://github.com/new-silvermoon/awesome-android-agent-skills) | github-search | 0 | 0 | — | 1029 | Apache-2.0 |
