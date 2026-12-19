@@ -1,0 +1,372 @@
+{
+ "cases": [
+  {
+   "task": "I need a pitch deck for my startup",
+   "expect": [
+    "launch-a-product",
+    "pptx"
+   ]
+  },
+  {
+   "task": "help me launch my new app",
+   "expect": [
+    "launch-a-product",
+    "launch"
+   ]
+  },
+  {
+   "task": "write an investor update for my board",
+   "expect": [
+    "investor-update"
+   ]
+  },
+  {
+   "task": "turn this spreadsheet into a presentation",
+   "expect": [
+    "data-to-board-deck",
+    "pptx",
+    "xlsx"
+   ]
+  },
+  {
+   "task": "why is my website not ranking on Google",
+   "expect": [
+    "seo-site-audit",
+    "seo-audit",
+    "seo"
+   ]
+  },
+  {
+   "task": "audit the SEO of my website",
+   "expect": [
+    "seo-site-audit",
+    "seo-audit",
+    "seo"
+   ]
+  },
+  {
+   "task": "create a brand style guide for my business",
+   "expect": [
+    "brand-kit",
+    "brand"
+   ]
+  },
+  {
+   "task": "write a proposal for a new client",
+   "expect": [
+    "win-a-client"
+   ]
+  },
+  {
+   "task": "draft an NDA for a contractor",
+   "expect": [
+    "draft-nda",
+    "win-a-client"
+   ]
+  },
+  {
+   "task": "write a literature review on remote work",
+   "expect": [
+    "research-paper",
+    "literature-review"
+   ]
+  },
+  {
+   "task": "make my writing sound less like AI",
+   "expect": [
+    "make-writing-human",
+    "humanizer",
+    "avoid-ai-writing",
+    "content-humanizer"
+   ]
+  },
+  {
+   "task": "plan a week of social media content",
+   "expect": [
+    "content-week",
+    "content-strategy",
+    "social"
+   ]
+  },
+  {
+   "task": "write LinkedIn posts for my product launch",
+   "expect": [
+    "social",
+    "launch-a-product",
+    "launch"
+   ]
+  },
+  {
+   "task": "validate my startup idea before I build it",
+   "expect": [
+    "validate-an-idea",
+    "before-you-build"
+   ]
+  },
+  {
+   "task": "analyze the competitors of my product",
+   "expect": [
+    "competitive-landscape",
+    "competitor-profiling",
+    "competitive-intel",
+    "validate-an-idea",
+    "launch-a-product"
+   ]
+  },
+  {
+   "task": "set the pricing for my product",
+   "expect": [
+    "pricing",
+    "validate-an-idea"
+   ]
+  },
+  {
+   "task": "create a PowerPoint presentation from my notes",
+   "expect": [
+    "pptx",
+    "launch-a-product"
+   ]
+  },
+  {
+   "task": "edit a Word document",
+   "expect": [
+    "docx"
+   ]
+  },
+  {
+   "task": "fill out a PDF form",
+   "expect": [
+    "pdf",
+    "pdf-processing-pro"
+   ]
+  },
+  {
+   "task": "clean up and analyse this CSV data",
+   "expect": [
+    "xlsx",
+    "pandas-pro",
+    "data-to-board-deck"
+   ]
+  },
+  {
+   "task": "write a privacy policy for my website",
+   "expect": [
+    "privacy-policy"
+   ]
+  },
+  {
+   "task": "compare two job offers",
+   "expect": [
+    "offer-comparison-analyzer"
+   ]
+  },
+  {
+   "task": "build a portfolio case study from my resume",
+   "expect": [
+    "portfolio-case-study-writer",
+    "interactive-portfolio"
+   ]
+  },
+  {
+   "task": "translate this article into Spanish",
+   "expect": [
+    "baoyu-translate"
+   ]
+  },
+  {
+   "task": "transcribe the recording of my meeting",
+   "expect": [
+    "transcribe"
+   ]
+  },
+  {
+   "task": "write the copy for my landing page",
+   "expect": [
+    "copywriting",
+    "launch-a-product",
+    "brand-landingpage"
+   ]
+  },
+  {
+   "task": "create a banner for social media",
+   "expect": [
+    "banner-design",
+    "brand-kit"
+   ]
+  },
+  {
+   "task": "design a poster for my event",
+   "expect": [
+    "canvas-design",
+    "brand-kit"
+   ]
+  },
+  {
+   "task": "build a financial model for my startup",
+   "expect": [
+    "startup-financial-modeling",
+    "investor-update"
+   ]
+  },
+  {
+   "task": "write a clear pull request description",
+   "expect": [
+    "pr",
+    "ship-a-feature"
+   ]
+  },
+  {
+   "task": "write the tests first for a new feature",
+   "expect": [
+    "test-driven-development",
+    "tdd",
+    "ship-a-feature"
+   ]
+  },
+  {
+   "task": "find out why this bug happens",
+   "expect": [
+    "systematic-debugging",
+    "debugging-and-error-recovery",
+    "diagnosing-bugs"
+   ]
+  },
+  {
+   "task": "review a pull request for quality",
+   "expect": [
+    "code-review-and-quality",
+    "code-review",
+    "ponytail-review",
+    "ship-a-feature"
+   ]
+  },
+  {
+   "task": "I inherited an old codebase and need to understand it",
+   "expect": [
+    "inherit-a-codebase"
+   ]
+  },
+  {
+   "task": "plan the marketing for my product",
+   "expect": [
+    "marketing-plan",
+    "launch-a-product",
+    "content-week"
+   ]
+  },
+  {
+   "task": "improve my App Store listing",
+   "expect": [
+    "app-store-optimization"
+   ]
+  },
+  {
+   "task": "write a blog article about remote onboarding",
+   "expect": [
+    "content-week",
+    "doc-coauthoring",
+    "content-strategy",
+    "seo-content-brief"
+   ]
+  },
+  {
+   "task": "reduce customer churn for my subscription product",
+   "expect": [
+    "churn-prevention"
+   ]
+  },
+  {
+   "task": "plan an A/B test",
+   "expect": [
+    "ab-testing"
+   ]
+  },
+  {
+   "task": "draw a diagram of our system architecture",
+   "expect": [
+    "diagram-design",
+    "baoyu-diagram"
+   ]
+  },
+  {
+   "task": "what's the capital of France",
+   "expect": null
+  },
+  {
+   "task": "thanks",
+   "expect": null
+  },
+  {
+   "task": "hello",
+   "expect": null
+  },
+  {
+   "task": "fix this typo",
+   "expect": null
+  },
+  {
+   "task": "what time is it",
+   "expect": null
+  },
+  {
+   "task": "tell me a joke",
+   "expect": null
+  },
+  {
+   "task": "can you explain what a variable is",
+   "expect": null
+  },
+  {
+   "task": "ok",
+   "expect": null
+  },
+  {
+   "task": "yes please",
+   "expect": null
+  },
+  {
+   "task": "summarise this sentence",
+   "expect": null
+  },
+  {
+   "task": "what does this error mean",
+   "expect": null
+  },
+  {
+   "task": "rename this variable",
+   "expect": null
+  },
+  {
+   "task": "how are you",
+   "expect": null
+  },
+  {
+   "task": "translate hello",
+   "expect": null
+  },
+  {
+   "task": "who won the world cup in 2018",
+   "expect": null
+  },
+  {
+   "task": "what is 15% of 80",
+   "expect": null
+  },
+  {
+   "task": "continue",
+   "expect": null
+  },
+  {
+   "task": "that looks good",
+   "expect": null
+  },
+  {
+   "task": "add a comma here",
+   "expect": null
+  },
+  {
+   "task": "make it shorter",
+   "expect": null
+  }
+ ]
+}

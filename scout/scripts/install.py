@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Skill Scout installer. Installs ONE skill or recipe from the skillworld index, only after an explicit --yes.
+
+  python3 install.py <name>          show what would be installed (nothing is written)
+  python3 install.py <name> --yes    install it
+Options: --force (replace an existing folder), --dest <folder> (default ~/.claude/skills), --project (use ./.claude/skills)
+
+Safety: only names found in the index are accepted (excluded skills are not in it); each ZIP's SHA-256 must match the published
+checksums.txt; ZIP paths must stay inside their folder; an existing folder is never overwritten without --force; nothing outside the
+skills folder is written; nothing from the installed skill is ever executed. Standard library only.
+"""
+import argparse, hashlib, io, json, os, re, shutil, stat, sys, tempfile, urllib.request, zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+INDEX = os.environ.get("SCOUT_INDEX") or os.path.join(HERE, "..", "index", "scout-index.json")
+NAME_OK = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+
+
+class Refused(Exception):
+    pass
+
+
+def get(url):
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return r.read()
+
+
+def safe_extract(zbytes, dest_root, force):
+    """Extract each top-level folder of the ZIP into dest_root. Returns the folder names installed or skipped."""
+    z = zipfile.ZipFile(io.BytesIO(zbytes))
+    tops = set()
+    for info in z.infolist():
+        n = info.filename
+        if n.startswith("/") or re.match(r"^[A-Za-z]:", n) or ".." in n.replace("\\", "/").split("/"):
+            raise Refused(f"unsafe path inside the ZIP: {n}")
+        if stat.S_ISLNK(info.external_attr >> 16):
+            raise Refused(f"symbolic link inside the ZIP: {n}")
+        top = n.split("/")[0]
+        if not top or not NAME_OK.match(top): raise Refused(f"unexpected top-level entry in the ZIP: {n}")
+        tops.add(top)
+    done, skipped = [], []
+    os.makedirs(dest_root, exist_ok=True)
+    real_root = os.path.realpath(dest_root)
+    for top in sorted(tops):
+        target = os.path.join(dest_root, top)
+        if os.path.exists(target) and not force:
+            skipped.append(top); continue
+        stage = tempfile.mkdtemp(prefix="scout-")
+        try:
+            for info in z.infolist():
+                if info.filename.split("/")[0] != top: continue
+                out = os.path.realpath(os.path.join(stage, info.filename))
+                if not out.startswith(os.path.realpath(stage) + os.sep) and out != os.path.realpath(stage): raise Refused("path escapes the folder")
+                if info.is_dir(): os.makedirs(out, exist_ok=True); continue
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                with z.open(info) as src, open(out, "wb") as dst: shutil.copyfileobj(src, dst)
+            if os.path.exists(target): shutil.rmtree(target)
+            if not os.path.realpath(target).startswith(real_root + os.sep): raise Refused("target is outside the skills folder")
+            shutil.move(os.path.join(stage, top), target)
+            done.append(top)
+        finally:
+            shutil.rmtree(stage, ignore_errors=True)
+    return done, skipped
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Install one skillworld skill or recipe after an explicit yes.")
+    ap.add_argument("name"); ap.add_argument("--yes", action="store_true"); ap.add_argument("--force", action="store_true")
+    ap.add_argument("--dest"); ap.add_argument("--project", action="store_true")
+    a = ap.parse_args(argv)
+    try:
+        data = json.load(open(INDEX))
+        base = (os.environ.get("SKILLWORLD_BASE") or data["base"]).rstrip("/")
+        if not NAME_OK.match(a.name): raise Refused("that is not a valid name")
+        entries = {e["name"]: e for e in data["entries"]}
+        e = entries.get(a.name)
+        if not e: raise Refused(f"'{a.name}' is not in the skillworld index (it may be excluded or unpackaged)")
+        dest = a.dest or (os.path.join(os.getcwd(), ".claude", "skills") if a.project else os.path.join(os.path.expanduser("~"), ".claude", "skills"))
+        parts = [("recipes/recipe-%s.zip" % e["slug"])] + [entries[s]["slug"] + ".zip" for s in e.get("skills", []) if s in entries] if e["kind"] == "recipe" else [e["slug"] + ".zip"]
+        print(f"Name: {e['name']} ({e['kind']})\nAuthor: {e['author']}\nLicence: {e['license']}\nWhat it does: {e['one_liner']}\nWill be installed into: {dest}\nFiles: {', '.join(parts)}")
+        if not a.yes:
+            print("\nNothing was installed. Run again with --yes after the person has said yes."); return 2
+        sums = {}
+        for line in get(base + "/downloads/checksums.txt").decode().splitlines():
+            p = line.split()
+            if len(p) == 2: sums[p[1]] = p[0]
+        installed, skipped = [], []
+        for rel in parts:
+            want = sums.get(rel)
+            if not want: raise Refused(f"{rel} is not in the published checksum list")
+            blob = get(base + "/downloads/" + rel)
+            got = hashlib.sha256(blob).hexdigest()
+            if got != want: raise Refused(f"checksum mismatch for {rel}. Nothing was installed from it.")
+            d, s = safe_extract(blob, dest, a.force)
+            installed += d; skipped += s
+        for n in installed: print(f"  installed {n}")
+        for n in skipped: print(f"  skipped {n} (already installed; use --force to replace)")
+        print(f"Done: {len(installed)} installed, {len(skipped)} skipped. Start a new session so Claude picks it up.")
+        return 0
+    except Refused as ex:
+        print(f"Refused: {ex}", file=sys.stderr); return 1
+    except Exception as ex:
+        print(f"Could not install: {ex}. You can download it by hand from https://hitendra1632.github.io/skillworld/", file=sys.stderr); return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
