@@ -4,6 +4,6 @@ Vendored by skillworld from **[heydamir/unslop](https://github.com/heydamir/unsl
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **89.2** | 17.6/25 | 10.0/10 | 15/15 | 23.6/30 | 15/15 | 5/5 |
+| **89.2** | 17.7/25 | 10.0/10 | 15/15 | 23.6/30 | 15/15 | 5/5 |
 
 Rank 14 in Design & Frontend. Beat 0 similar skill(s).
