@@ -1,0 +1,99 @@
+{
+ "slug": "user-research-synthesis",
+ "title": "Make sense of your user research",
+ "one_liner": "Turn a pile of interview notes into clear themes, a ranked list of opportunities and a short readout for your team.",
+ "audience": "pm",
+ "time_estimate": "40 min",
+ "needs": [
+  "nothing"
+ ],
+ "inputs": [
+  {
+   "name": "interview_notes",
+   "ask": "Paste your notes or transcripts from 3 or more customer or user conversations. Rough notes are fine. Please mark which notes belong to which person.",
+   "required": true
+  },
+  {
+   "name": "research_question",
+   "ask": "What were you trying to find out? One or two sentences.",
+   "required": true
+  },
+  {
+   "name": "readout_audience",
+   "ask": "Who will read the summary (team, leadership, a client) and what do they need to decide? (optional)",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "research-themes.md",
+  "opportunities.md",
+  "research-readout.md"
+ ],
+ "steps": [
+  {
+   "id": "themes",
+   "skill": "customer-research",
+   "goal": "Find the recurring pains, goals and surprises across the notes and say how sure you can be of each.",
+   "takes": [
+    "interview_notes",
+    "research_question"
+   ],
+   "produces": "research-themes.md",
+   "checkpoint": true,
+   "how": "Use only the 'analyze existing research' approach. Quote people exactly as written in the notes and never invent a quote. Give each theme a confidence label (high, medium or low) and how many of the people raised it. If there are fewer than 5 people, say plainly that these are early signals. Do not build personas. Write research-themes.md in the output folder."
+  },
+  {
+   "id": "opportunities",
+   "skill": "product-manager-toolkit",
+   "goal": "Turn the themes into opportunities (problems worth solving) and rank them.",
+   "takes": [
+    "research-themes.md",
+    "research_question"
+   ],
+   "produces": "opportunities.md",
+   "checkpoint": false,
+   "how": "Use the opportunity and jobs-to-be-done thinking and a simple value-versus-effort or RICE ranking. Write opportunities.md directly. Do not run the interview analyzer script on already-summarised themes. Label every score a guess. For each opportunity add 'what would prove this wrong'. Do not propose solutions for more than the top 3."
+  },
+  {
+   "id": "readout",
+   "skill": "doc-coauthoring",
+   "goal": "Write a short readout that tells the team what you learned and what to do next.",
+   "takes": [
+    "research-themes.md",
+    "opportunities.md",
+    "readout_audience"
+   ],
+   "produces": "research-readout.md",
+   "checkpoint": true,
+   "how": "Write the readout in one pass from the two files. Do not run the skill's interactive stages or reader testing; ask only for missing facts. Maximum 2 pages: what we asked, who we talked to (count only), 3 to 5 findings with evidence, what we are not sure about, recommended next steps. End with a line: 'Draft for the researcher to review before sharing.'"
+  }
+ ],
+ "fallbacks": {
+  "themes": [
+   "product-manager-toolkit"
+  ],
+  "readout": [
+   "product-marketing"
+  ]
+ },
+ "first_prompt": "Run the user-research-synthesis recipe. I was trying to find out: <your research question>. My notes are: <paste notes>",
+ "version": "1.0.0",
+ "category": "work-with-data",
+ "difficulty": "starter",
+ "related": [
+  "customer-interview-kit",
+  "prd-from-rough-idea",
+  "validate-an-idea"
+ ],
+ "featured": false,
+ "added": "2026-12-20",
+ "next": [
+  {
+   "recipe": "prd-from-rough-idea",
+   "why": "Turn what you learned into a plan.",
+   "feeds": {
+    "opportunities.md": "rough_idea"
+   }
+  }
+ ]
+}

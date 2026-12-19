@@ -1,0 +1,118 @@
+{
+ "slug": "case-study-from-transcript",
+ "title": "Case study from a customer call",
+ "one_liner": "Turn a recorded or typed customer conversation into a case study that uses their real words, plus a social post, with a checklist for getting their approval.",
+ "audience": "marketer",
+ "time_estimate": "35 min",
+ "needs": [
+  "nothing"
+ ],
+ "inputs": [
+  {
+   "name": "transcript",
+   "ask": "Paste the transcript or notes of your conversation with the customer. If you only have a recording, get it typed out first (most meeting tools can do this).",
+   "required": true
+  },
+  {
+   "name": "my_product",
+   "ask": "What do you sell, in one or two sentences?",
+   "required": true
+  },
+  {
+   "name": "customer_permission",
+   "ask": "Has the customer agreed to be named and quoted? Tell me what they agreed to (name, company, numbers, photo). If not yet, say so and the case study will use placeholders.",
+   "required": true
+  },
+  {
+   "name": "extra_facts",
+   "ask": "Any extra numbers or dates you can confirm from your own records. (optional)",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "case-study-facts.md",
+  "case-study-draft.md",
+  "case-study.md",
+  "case-study-posts.md"
+ ],
+ "steps": [
+  {
+   "id": "facts",
+   "skill": "customer-research",
+   "goal": "Pull out the customer's situation before, why they chose you, what changed, and their exact quotes. Flag every claim that needs their approval.",
+   "takes": [
+    "transcript",
+    "extra_facts",
+    "customer_permission"
+   ],
+   "produces": "case-study-facts.md",
+   "checkpoint": true,
+   "how": "Analyse only the transcript (analyse-existing-assets mode); do not search the web. Quote verbatim with a note of where in the transcript each quote sits. List every number the customer said and mark it 'customer's claim, not verified'. End with a short approval checklist: each quote, number and name to confirm with the customer."
+  },
+  {
+   "id": "draft",
+   "skill": "copywriting",
+   "goal": "Write the case study: challenge, solution, results, with two or three real quotes.",
+   "takes": [
+    "case-study-facts.md",
+    "my_product",
+    "customer_permission"
+   ],
+   "produces": "case-study-draft.md",
+   "checkpoint": false,
+   "how": "Write about 500 to 700 words in one pass using only case-study-facts.md. Do not invent numbers, quotes or timelines. If permission to name them is missing, use [CUSTOMER NAME] placeholders. Put a line at the top: 'Draft: not approved by the customer.'"
+  },
+  {
+   "id": "edit",
+   "skill": "copy-editing",
+   "goal": "Tighten the draft and make sure each quote is unchanged.",
+   "takes": [
+    "case-study-draft.md",
+    "case-study-facts.md"
+   ],
+   "produces": "case-study.md",
+   "checkpoint": true,
+   "how": "Save the whole edited version. Compare every quote with case-study-facts.md and keep them word for word. Keep the 'not approved' line until the person removes it."
+  },
+  {
+   "id": "posts",
+   "skill": "social",
+   "goal": "Write a post for LinkedIn and two short quote posts that point to the case study.",
+   "takes": [
+    "case-study.md"
+   ],
+   "produces": "case-study-posts.md",
+   "checkpoint": false,
+   "how": "Write only the posts; do not build a calendar or plan. Use only quotes and numbers that appear in case-study.md. Add: 'Do not post until the customer has approved.'"
+  }
+ ],
+ "fallbacks": {
+  "edit": [
+   "content-humanizer",
+   "avoid-ai-writing"
+  ],
+  "facts": [
+   "interview-me"
+  ]
+ },
+ "first_prompt": "Run the case-study-from-transcript recipe. My product: <one sentence>. I will paste the customer transcript when asked.",
+ "version": "1.0.0",
+ "category": "launch-and-sell",
+ "difficulty": "starter",
+ "related": [
+  "ad-creative-set",
+  "win-a-client",
+  "portfolio-case-study"
+ ],
+ "featured": false,
+ "added": "2026-12-20",
+ "next": [
+  {
+   "recipe": "repurpose-one-into-ten",
+   "why": "Turn the case study into ten posts.",
+   "feeds": {
+    "case-study.md": "source_piece"
+   }
+  }
+ ]
+}

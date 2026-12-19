@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # skillworld installer for Claude Code (macOS / Linux)
 #   curl -fsSL __BASE__/install.sh | bash -s -- <skill> [<skill> ...]
-# Options: --list  --bundle <name>  --recipe <slug>  --list-recipes  --flow <slug>  --list-flows  --all  --project  --force  --help
+# Options: --list  --bundle <name>  --recipe <slug>  --list-recipes  --flow <slug>  --list-flows  --path <slug>  --list-paths  --all  --project  --force  --help
 # Installs into ~/.claude/skills (or ./.claude/skills with --project). Never uses sudo.
 set -euo pipefail
 
 BASE="${SKILLWORLD_BASE:-__BASE__}"
 DEST="$HOME/.claude/skills"
-FORCE=0; MODE=skills; BUNDLE=""; RECIPE=""; FLOW=""; SLUGS=()
+FORCE=0; MODE=skills; BUNDLE=""; RECIPE=""; FLOW=""; PATHSLUG=""; SLUGS=()
 
 say()  { printf '%s\n' "$*"; }
 fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
@@ -21,6 +21,8 @@ usage() {
   say "  install.sh --list-recipes          show the recipes"
   say "  install.sh --flow <slug>           install a whole workflow: its conductor, its recipes and every skill"
   say "  install.sh --list-flows            show the workflows"
+  say "  install.sh --path <slug>           install every recipe in a path (recipes in order)"
+  say "  install.sh --list-paths            show the paths"
   say "  install.sh --all                   install the whole catalogue"
   say "  install.sh --project <skill>       install into ./.claude/skills (this project only)"
   say "  install.sh --force <skill>         replace a skill that is already installed"
@@ -34,6 +36,8 @@ while [ $# -gt 0 ]; do
     --all) MODE=all ;;
     --list-recipes) MODE=listrecipes ;;
     --list-flows) MODE=listflows ;;
+    --list-paths) MODE=listpaths ;;
+    --path) shift; [ $# -gt 0 ] || fail "--path needs a name, for example idea-to-first-customer"; MODE=path; PATHSLUG="$1" ;;
     --flow) shift; [ $# -gt 0 ] || fail "--flow needs a name, for example zero-to-launch"; MODE=flow; FLOW="$1" ;;
     --recipe) shift; [ $# -gt 0 ] || fail "--recipe needs a name, for example launch-a-product"; MODE=recipe; RECIPE="$1" ;;
     --bundle) shift; [ $# -gt 0 ] || fail "--bundle needs a name, for example top-25"; MODE=bundle; BUNDLE="$1" ;;
@@ -64,6 +68,14 @@ if [ "$MODE" = list ]; then
 fi
 if [ "$MODE" = listrecipes ] || [ "$MODE" = recipe ]; then
   curl -fsSL "$BASE/downloads/recipes.tsv" -o "$TMP/recipes.tsv" || fail "could not read the recipe list from $BASE"
+fi
+if [ "$MODE" = listpaths ] || [ "$MODE" = path ]; then
+  curl -fsSL "$BASE/downloads/paths.tsv" -o "$TMP/paths.tsv" || fail "could not read the path list from $BASE"
+  curl -fsSL "$BASE/downloads/recipes.tsv" -o "$TMP/recipes.tsv" || fail "could not read the recipe list from $BASE"
+fi
+if [ "$MODE" = listpaths ]; then
+  awk -F'\t' '{printf "%-26s %s\n", $1, $2}' "$TMP/paths.tsv"
+  exit 0
 fi
 if [ "$MODE" = listflows ] || [ "$MODE" = flow ]; then
   curl -fsSL "$BASE/downloads/flows.tsv" -o "$TMP/flows.tsv" || fail "could not read the workflow list from $BASE"
@@ -126,6 +138,21 @@ case "$MODE" in
             fetch "$s.zip" || say "  could not install $s; the recipe will tell you if it needs it"
           done
           say ""; say "Then start Claude Code and say: $(printf '%s' "$line" | awk -F'\t' '{print $4}')" ;;
+  path)   [[ "$PATHSLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "'$PATHSLUG' is not a valid path name (try --list-paths)"
+          pline="$(awk -F'\t' -v r="$PATHSLUG" '$1==r' "$TMP/paths.tsv")"
+          [ -n "$pline" ] || fail "no path called $PATHSLUG (try --list-paths)"
+          say "Installing path $PATHSLUG into $DEST: every recipe, in order"
+          for rs in $(printf '%s' "$pline" | awk -F'\t' '{print $3}'); do
+            [[ "$rs" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { say "  skipped '$rs'"; continue; }
+            rline="$(awk -F'\t' -v r="$rs" '$1==r' "$TMP/recipes.tsv")"
+            [ -n "$rline" ] || { say "  recipe $rs is not available right now"; continue; }
+            fetch "recipes/recipe-$rs.zip" || true
+            for s in $(printf '%s' "$rline" | awk -F'\t' '{print $3}'); do
+              [[ "$s" =~ ^[a-z0-9][a-z0-9._-]*$ ]] || continue
+              fetch "$s.zip" || true
+            done
+          done
+          say ""; say "Then start Claude Code and run the first recipe, then the next: $(printf '%s' "$pline" | awk -F'\t' '{print $4}')" ;;
   flow)   [[ "$FLOW" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "'$FLOW' is not a valid workflow name (try --list-flows)"
           line="$(awk -F'\t' -v r="$FLOW" '$1==r' "$TMP/flows.tsv")"
           [ -n "$line" ] || fail "no workflow called $FLOW (try --list-flows)"

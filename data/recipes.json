@@ -1,5 +1,412 @@
 [
  {
+  "slug": "ab-test-readout",
+  "title": "Read the results of an A/B test",
+  "one_liner": "Turn the numbers from a finished A/B test into a fair verdict, the caveats, and a one-page readout your team can act on.",
+  "audience": "analyst",
+  "time_estimate": "20 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "results",
+    "ask": "Paste the results: for each variant, the number of visitors and the number who did the thing you wanted (or give a CSV file path).",
+    "required": true
+   },
+   {
+    "name": "hypothesis",
+    "ask": "What did you change and what did you hope would happen?",
+    "required": true
+   },
+   {
+    "name": "test_plan",
+    "ask": "What was the plan: planned visitors per variant, how long it ran, the main measure, anything that must not get worse, and whether anyone checked results early?",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "test-numbers.md",
+   "interpretation.md",
+   "readout.md"
+  ],
+  "first_prompt": "Run the ab-test-readout recipe. We changed <what you changed>. Results: <visitors and conversions for each variant>.",
+  "version": "1.0.0",
+  "category": "work-with-data",
+  "difficulty": "starter",
+  "related": [
+   "messy-spreadsheet-to-report"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "numbers",
+    "skill": "pandas-pro",
+    "goal": "Work out the rates, the difference, the uncertainty and the p-value.",
+    "takes": [
+     "results",
+     "hypothesis"
+    ],
+    "produces": "test-numbers.md",
+    "checkpoint": false,
+    "how": "With a small summary table, calculate directly (plain Python is fine); use pandas only for a raw file. Show the formulas and results in test-numbers.md: rates, difference, 95% interval, p-value. Never invent or round away numbers; mark made-up examples EXAMPLE."
+   },
+   {
+    "id": "interpret",
+    "skill": "ab-testing",
+    "goal": "Judge what the numbers do and do not show.",
+    "takes": [
+     "test-numbers.md",
+     "hypothesis",
+     "test_plan"
+    ],
+    "produces": "interpretation.md",
+    "checkpoint": true,
+    "how": "Only use the skill's analysis part: go through its checklist (sample size reached, significance, effect size, guardrails, early peeking, segments). Do not design a new test and do not ask setup questions. Write interpretation.md ending with what the result supports, what it does not, and a suggested decision. Ask the person to confirm before the readout."
+   },
+   {
+    "id": "readout",
+    "skill": "doc-coauthoring",
+    "goal": "Write a one-page readout for the team.",
+    "takes": [
+     "interpretation.md",
+     "test-numbers.md",
+     "hypothesis"
+    ],
+    "produces": "readout.md",
+    "checkpoint": false,
+    "how": "Write readout.md in one pass from the files named; do not run the skill's interactive stages. Keep it to one page: question, result, how sure, recommendation, what is not known. End with: 'Draft for the analyst to review before sharing.'"
+   }
+  ],
+  "skills": [
+   "pandas-pro",
+   "ab-testing",
+   "doc-coauthoring"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/ab-test-readout.zip",
+  "bytes": 55889,
+  "sha256": "5a9adbc8712f5f9a676bc7e87c53fdd07489fa961be607e6923fa560eb82d39a",
+  "conductor_zip": "dist/recipes/conductors/recipe-ab-test-readout.zip",
+  "conductor_sha256": "4660e25e1ca5a54fb5eb3a7777c96f36defea3a61e4a370c10eb1d1f7de529f6",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-test-readout.zip"
+ },
+ {
+  "slug": "ad-creative-set",
+  "title": "Ad creative set",
+  "one_liner": "Get five tested-ready ad angles with headlines, text that fits each platform, and a brief for each picture, built from what your customers really say.",
+  "audience": "marketer",
+  "time_estimate": "45 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "product_and_offer",
+    "ask": "What are you advertising, what does it cost, and what is the offer (for example free delivery, a trial)?",
+    "required": true
+   },
+   {
+    "name": "audience_and_platforms",
+    "ask": "Who should see the ads, and where will they run (Meta, Google search, LinkedIn, TikTok)?",
+    "required": true
+   },
+   {
+    "name": "customer_words",
+    "ask": "Paste 5 to 50 real customer reviews, comments or messages. The ads quote these; nothing is invented. If you have none, say so and the ads are marked as untested ideas.",
+    "required": true
+   },
+   {
+    "name": "brand_notes",
+    "ask": "Brand colours, tone, words to avoid, and anything legally required (disclaimers). (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "product-context.md",
+   "customer-language.md",
+   "ad-angles-and-copy.md",
+   "image-briefs.md",
+   "ad-set-final.md"
+  ],
+  "first_prompt": "Run the ad-creative-set recipe. I am advertising: <product and offer>. I will paste my customer reviews when asked.",
+  "version": "1.0.0",
+  "category": "market-and-grow",
+  "difficulty": "standard",
+  "related": [
+   "launch-a-product",
+   "content-week",
+   "pricing-page"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "context",
+    "skill": "product-marketing",
+    "goal": "Write down who the product is for, what it promises, and what makes it different, so every ad starts from the same facts.",
+    "takes": [
+     "product_and_offer",
+     "audience_and_platforms",
+     "brand_notes"
+    ],
+    "produces": "product-context.md",
+    "checkpoint": true,
+    "how": "Write product-context.md directly in the output folder, not in .agents/. Draft from the inputs only; do not read a codebase. Mark anything unknown as ASK instead of guessing. Ask at most 3 questions."
+   },
+   {
+    "id": "language",
+    "skill": "customer-research",
+    "goal": "Pull the exact phrases, pains, wishes and objections out of the customer words.",
+    "takes": [
+     "customer_words",
+     "product-context.md"
+    ],
+    "produces": "customer-language.md",
+    "checkpoint": false,
+    "how": "Analyse only the pasted material (analyse-existing-assets mode). Quote verbatim and number each quote so ads can cite it. Do not search the web or invent quotes. If there are fewer than 5 quotes, say the conclusions are thin."
+   },
+   {
+    "id": "ads",
+    "skill": "ad-creative",
+    "goal": "Write five ad angles, each with headlines and text that fit the platform limits, and say which customer quote each one comes from.",
+    "takes": [
+     "product-context.md",
+     "customer-language.md",
+     "audience_and_platforms"
+    ],
+    "produces": "ad-angles-and-copy.md",
+    "checkpoint": true,
+    "how": "Generate from scratch (mode 1) and write the file directly. Treat customer-language.md as the grounded inputs, so do not stop to ask for folders. Every angle cites a numbered quote or is labelled 'untested idea'. Show the character count next to each line and keep within the platform limits; count every character exactly (use a script if you can, hand counts are often wrong). Give each angle a one-line test idea naming the number to watch. No invented statistics, testimonials or guarantees."
+   },
+   {
+    "id": "pictures",
+    "skill": "image",
+    "goal": "Write a clear brief for the picture that goes with each angle.",
+    "takes": [
+     "ad-angles-and-copy.md",
+     "brand_notes"
+    ],
+    "produces": "image-briefs.md",
+    "checkpoint": false,
+    "how": "Write briefs only (subject, setting, text on image, size, what to avoid). Do not generate images, call any service or ask for API keys. Show only what the product facts say it has."
+   },
+   {
+    "id": "polish",
+    "skill": "copy-editing",
+    "goal": "Tighten the ad copy and check every line still fits its limit.",
+    "takes": [
+     "ad-angles-and-copy.md",
+     "image-briefs.md"
+    ],
+    "produces": "ad-set-final.md",
+    "checkpoint": true,
+    "how": "Edit the copy lines only; keep each angle's source quote and character counts, and recount after editing. Save the complete set with its image briefs as ad-set-final.md."
+   }
+  ],
+  "skills": [
+   "product-marketing",
+   "customer-research",
+   "ad-creative",
+   "image",
+   "copy-editing"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/ad-creative-set.zip",
+  "bytes": 187626,
+  "sha256": "54cf7a0e6ac8376657b1145585b7c3de3c79fc6251eec4cc77d1f322db0929cc",
+  "conductor_zip": "dist/recipes/conductors/recipe-ad-creative-set.zip",
+  "conductor_sha256": "dd138f7a785c60635d42271c54a34e5de335e8c88f676a49ddac7012c2438fd7",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative-set.zip"
+ },
+ {
+  "slug": "api-docs-from-code",
+  "title": "Write the docs for your code's public functions",
+  "one_liner": "Read the code, list what each public function really does, and write a reference page with examples that have been run.",
+  "audience": "developer",
+  "time_estimate": "30 min",
+  "needs": [
+   "code execution",
+   "access to your project folder"
+  ],
+  "inputs": [
+   {
+    "name": "code_location",
+    "ask": "Which folder or files hold the code to document? Say which functions or endpoints are public.",
+    "required": true
+   },
+   {
+    "name": "audience_for_docs",
+    "ask": "Who will read the docs, and what do they already know?",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "api-notes.md",
+   "api-reference.md",
+   "api-reference-hads.md"
+  ],
+  "first_prompt": "Run the api-docs-from-code recipe. The code is in <folder>. The people who will use it are <describe them>.",
+  "version": "1.0.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "related": [
+   "inherit-a-codebase",
+   "bug-to-fix-with-tests"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "inventory",
+    "skill": "api-and-interface-design",
+    "goal": "List every public function, what it returns, how it fails, and where it behaves inconsistently.",
+    "takes": [
+     "code_location"
+    ],
+    "produces": "api-notes.md",
+    "checkpoint": true,
+    "how": "Do not change or redesign the code. Read it and write api-notes.md: a table of functions, returns and errors, then a short list of inconsistencies a caller could trip over. Ask the person to confirm the list before the next step."
+   },
+   {
+    "id": "reference",
+    "skill": "documentation-and-adrs",
+    "goal": "Write a one-page reference with a short example for each function.",
+    "takes": [
+     "api-notes.md",
+     "code_location",
+     "audience_for_docs"
+    ],
+    "produces": "api-reference.md",
+    "checkpoint": false,
+    "how": "Write only api-reference.md in the output folder. Do not write decision records or edit comments in the source. Run every example against the real code and fix the page if one is wrong. Put the inconsistencies under 'Known quirks'."
+   },
+   {
+    "id": "ai-version",
+    "skill": "hads",
+    "goal": "Make a compact version that both people and AI tools can read quickly.",
+    "takes": [
+     "api-reference.md"
+    ],
+    "produces": "api-reference-hads.md",
+    "checkpoint": false,
+    "how": "Convert the facts in api-reference.md only; do not add new claims. Mark anything unverified with the [?] block. If the person does not want this format, skip the step."
+   }
+  ],
+  "skills": [
+   "api-and-interface-design",
+   "documentation-and-adrs",
+   "hads"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/api-docs-from-code.zip",
+  "bytes": 25486,
+  "sha256": "b294420230c867d264724deb6516aee3d58449be37532df9c237226a91cb4423",
+  "conductor_zip": "dist/recipes/conductors/recipe-api-docs-from-code.zip",
+  "conductor_sha256": "555c2be1f09d6a6f71290c340cd4b2432f30dffdd5b736a430d1738fdc3cbe9c",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/api-docs-from-code.zip"
+ },
+ {
+  "slug": "big-purchase-decision",
+  "title": "Decide on a big purchase",
+  "one_liner": "Work out what you need, score your options in a spreadsheet and get a tough second opinion before you spend.",
+  "audience": "everyday",
+  "time_estimate": "30 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "what_to_buy",
+    "ask": "What are you thinking of buying, and why now (for example a washing machine, a laptop, a used car, a sofa)?",
+    "required": true
+   },
+   {
+    "name": "options",
+    "ask": "List the options you are looking at, with price and anything you know about each (size, features, warranty, running costs). Paste from shop pages if you like.",
+    "required": true
+   },
+   {
+    "name": "budget_and_limits",
+    "ask": "Your budget, and any must-haves (size, brand you avoid, delivery date, space at home).",
+    "required": true
+   }
+  ],
+  "outputs": [
+   "needs.md",
+   "options-matrix.xlsx",
+   "council-verdict.md"
+  ],
+  "first_prompt": "Run the big-purchase-decision recipe. I am thinking of buying: <item> and my options are: <list>",
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "related": [
+   "choose-between-job-offers"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "needs",
+    "skill": "interview-me",
+    "goal": "Pin down what you actually need versus what shops make you think you need.",
+    "takes": [
+     "what_to_buy",
+     "budget_and_limits"
+    ],
+    "produces": "needs.md",
+    "checkpoint": true,
+    "how": "This skill is interactive: ask at most 3 questions, one at a time, each with your best guess attached. Read the inputs first and do not ask what they answer. Write the restated needs (must-haves, nice-to-haves, deal-breakers, the budget ceiling, and weights adding to 100%) directly into needs.md in the output folder. Do not save anywhere else and do not hand off."
+   },
+   {
+    "id": "matrix",
+    "skill": "xlsx",
+    "goal": "Build a spreadsheet that scores each option against your weights and shows the full cost over the years you will use it.",
+    "takes": [
+     "options",
+     "needs.md"
+    ],
+    "produces": "options-matrix.xlsx",
+    "checkpoint": false,
+    "how": "Keep the workbook small. First apply the deal-breakers in needs.md: an option that fails one (for example delivery too late or over budget) is marked out and not scored. Sheet 1: cost over the years of use (price plus running costs; repairs if known), counted once. Sheet 2: the weights from needs.md, one row per option, scores 1-10 and the weighted total by formula. Use only prices and facts from the options input; leave unknown cells empty and highlighted rather than guessing. Add a short legend saying which cells to edit. Recalculate and make sure there are no formula errors."
+   },
+   {
+    "id": "second-opinion",
+    "skill": "council",
+    "goal": "Get four opposing views on the top options, including whether to wait or not buy at all.",
+    "takes": [
+     "needs.md",
+     "options-matrix.xlsx"
+    ],
+    "produces": "council-verdict.md",
+    "checkpoint": true,
+    "how": "The decision is which option to buy, or whether to wait; the council is advisory. If you cannot start helper agents, write all four voices yourself in one pass, with the Skeptic asking whether the purchase is needed. Do not save notes outside the output folder. End with the compact verdict and one line: 'Check prices and reviews yourself before you pay; this does not look them up.'"
+   }
+  ],
+  "skills": [
+   "interview-me",
+   "xlsx",
+   "council"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/big-purchase-decision.zip",
+  "bytes": 192355,
+  "sha256": "ac51e0038a2236520f2fac494933990848917f8e4deccb10c0e137feb693444d",
+  "conductor_zip": "dist/recipes/conductors/recipe-big-purchase-decision.zip",
+  "conductor_sha256": "b389d6b39cd7b893548f3b62807c2dda35c2fdfdc08c60f8d66fba6a7dfa637c",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/big-purchase-decision.zip"
+ },
+ {
   "slug": "brand-kit",
   "title": "Brand kit",
   "one_liner": "A voice guide, visual rules, a colour and font theme, a banner and a poster.",
@@ -29,6 +436,16 @@
   ],
   "first_prompt": "Run the brand-kit recipe for: <my business>",
   "version": "1.0.0",
+  "category": "design-and-brand",
+  "difficulty": "starter",
+  "featured": true,
+  "next": [
+   {
+    "recipe": "launch-a-product",
+    "why": "Use your new look in the launch."
+   }
+  ],
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "brand",
@@ -99,11 +516,590 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/brand-kit.zip",
-  "bytes": 2848739,
-  "sha256": "045c11e95f1b4270975c4d67433798e4ae95d473589c045ca583cc2844be4b91",
+  "bytes": 2848969,
+  "sha256": "69b084d7f68529ffc21bd51146cf27efb3ee3d0fdb09db3b5eb7185cdb3fe70c",
   "conductor_zip": "dist/recipes/conductors/recipe-brand-kit.zip",
-  "conductor_sha256": "c86bbe60bff1ea9e37c0ef58727c60b6617a0be6a5ee686e28ebd62f8c5bfeee",
+  "conductor_sha256": "459e1e873f0a1b1256363f777831c593b9f92c87606d54def5e07d3a176bff9f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/brand-kit.zip"
+ },
+ {
+  "slug": "bug-to-fix-with-tests",
+  "title": "Fix a bug and prove it",
+  "one_liner": "Find the real cause of a bug, write a test that fails because of it, fix it, and show the tests now pass.",
+  "audience": "developer",
+  "time_estimate": "30 min",
+  "needs": [
+   "code execution",
+   "access to your project folder"
+  ],
+  "inputs": [
+   {
+    "name": "bug_report",
+    "ask": "What goes wrong? Paste the error message or describe what you expected and what happened instead.",
+    "required": true
+   },
+   {
+    "name": "project_location",
+    "ask": "Which folder holds the code, and what command runs its tests (for example: python3 -m unittest or npm test)?",
+    "required": true
+   }
+  ],
+  "outputs": [
+   "root-cause.md",
+   "fix-notes.md",
+   "verification.md"
+  ],
+  "first_prompt": "Run the bug-to-fix-with-tests recipe. The bug is: <what goes wrong>. The code is in <folder> and the tests run with <command>.",
+  "version": "1.0.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "related": [
+   "ship-a-feature",
+   "inherit-a-codebase"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "pr-review-and-cleanup",
+    "why": "Review and tidy the fix before it goes out.",
+    "feeds": {
+     "fix-notes.md": "change"
+    }
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "diagnose",
+    "skill": "systematic-debugging",
+    "goal": "Reproduce the bug and find its real cause before touching any code.",
+    "takes": [
+     "bug_report",
+     "project_location"
+    ],
+    "produces": "root-cause.md",
+    "checkpoint": true,
+    "how": "Do not edit any code in this step. Reproduce the bug by running the code, trace it back to its source, and write root-cause.md: symptom, how you reproduced it, root cause, and the fix you propose. Stop and ask the person to approve the cause before the next step."
+   },
+   {
+    "id": "fix",
+    "skill": "test-driven-development",
+    "goal": "Write a test that fails because of the bug, make the smallest fix, and watch it pass.",
+    "takes": [
+     "root-cause.md",
+     "project_location"
+    ],
+    "produces": "fix-notes.md",
+    "checkpoint": false,
+    "how": "Edit the project files, but write fix-notes.md in the output folder. Run the tests once with only the new test added and save what failed (red). Then make the smallest change and run again (green). Record both runs in fix-notes.md. Do not tidy unrelated code."
+   },
+   {
+    "id": "verify",
+    "skill": "verification-before-completion",
+    "goal": "Re-run everything and confirm the original problem is really gone.",
+    "takes": [
+     "root-cause.md",
+     "fix-notes.md",
+     "project_location"
+    ],
+    "produces": "verification.md",
+    "checkpoint": false,
+    "how": "Run the full test command again now and read the result. Write verification.md as a short table: claim, command, result. List anything you did not check. Do not say it is done without a fresh run."
+   }
+  ],
+  "skills": [
+   "systematic-debugging",
+   "test-driven-development",
+   "verification-before-completion"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/bug-to-fix-with-tests.zip",
+  "bytes": 34177,
+  "sha256": "f5c78a54976e09306e21dc449297a65545e11df9ae8becf69b487cae747b8271",
+  "conductor_zip": "dist/recipes/conductors/recipe-bug-to-fix-with-tests.zip",
+  "conductor_sha256": "b9b16da9de069dac615fa062a951c3059daf4ddd634f6c42783be89725655a3f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/bug-to-fix-with-tests.zip"
+ },
+ {
+  "slug": "case-study-from-transcript",
+  "title": "Case study from a customer call",
+  "one_liner": "Turn a recorded or typed customer conversation into a case study that uses their real words, plus a social post, with a checklist for getting their approval.",
+  "audience": "marketer",
+  "time_estimate": "35 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "transcript",
+    "ask": "Paste the transcript or notes of your conversation with the customer. If you only have a recording, get it typed out first (most meeting tools can do this).",
+    "required": true
+   },
+   {
+    "name": "my_product",
+    "ask": "What do you sell, in one or two sentences?",
+    "required": true
+   },
+   {
+    "name": "customer_permission",
+    "ask": "Has the customer agreed to be named and quoted? Tell me what they agreed to (name, company, numbers, photo). If not yet, say so and the case study will use placeholders.",
+    "required": true
+   },
+   {
+    "name": "extra_facts",
+    "ask": "Any extra numbers or dates you can confirm from your own records. (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "case-study-facts.md",
+   "case-study-draft.md",
+   "case-study.md",
+   "case-study-posts.md"
+  ],
+  "first_prompt": "Run the case-study-from-transcript recipe. My product: <one sentence>. I will paste the customer transcript when asked.",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "starter",
+  "related": [
+   "ad-creative-set",
+   "win-a-client",
+   "portfolio-case-study"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "repurpose-one-into-ten",
+    "why": "Turn the case study into ten posts.",
+    "feeds": {
+     "case-study.md": "source_piece"
+    }
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "facts",
+    "skill": "customer-research",
+    "goal": "Pull out the customer's situation before, why they chose you, what changed, and their exact quotes. Flag every claim that needs their approval.",
+    "takes": [
+     "transcript",
+     "extra_facts",
+     "customer_permission"
+    ],
+    "produces": "case-study-facts.md",
+    "checkpoint": true,
+    "how": "Analyse only the transcript (analyse-existing-assets mode); do not search the web. Quote verbatim with a note of where in the transcript each quote sits. List every number the customer said and mark it 'customer's claim, not verified'. End with a short approval checklist: each quote, number and name to confirm with the customer."
+   },
+   {
+    "id": "draft",
+    "skill": "copywriting",
+    "goal": "Write the case study: challenge, solution, results, with two or three real quotes.",
+    "takes": [
+     "case-study-facts.md",
+     "my_product",
+     "customer_permission"
+    ],
+    "produces": "case-study-draft.md",
+    "checkpoint": false,
+    "how": "Write about 500 to 700 words in one pass using only case-study-facts.md. Do not invent numbers, quotes or timelines. If permission to name them is missing, use [CUSTOMER NAME] placeholders. Put a line at the top: 'Draft: not approved by the customer.'"
+   },
+   {
+    "id": "edit",
+    "skill": "copy-editing",
+    "goal": "Tighten the draft and make sure each quote is unchanged.",
+    "takes": [
+     "case-study-draft.md",
+     "case-study-facts.md"
+    ],
+    "produces": "case-study.md",
+    "checkpoint": true,
+    "how": "Save the whole edited version. Compare every quote with case-study-facts.md and keep them word for word. Keep the 'not approved' line until the person removes it."
+   },
+   {
+    "id": "posts",
+    "skill": "social",
+    "goal": "Write a post for LinkedIn and two short quote posts that point to the case study.",
+    "takes": [
+     "case-study.md"
+    ],
+    "produces": "case-study-posts.md",
+    "checkpoint": false,
+    "how": "Write only the posts; do not build a calendar or plan. Use only quotes and numbers that appear in case-study.md. Add: 'Do not post until the customer has approved.'"
+   }
+  ],
+  "skills": [
+   "customer-research",
+   "copywriting",
+   "copy-editing",
+   "social"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/case-study-from-transcript.zip",
+  "bytes": 144557,
+  "sha256": "1ebf4ac3741dfa7272ab72bc2f99152533a493c410835800d23c564e0ed65c62",
+  "conductor_zip": "dist/recipes/conductors/recipe-case-study-from-transcript.zip",
+  "conductor_sha256": "bc3f4f19e596083e098f8c2fd767eb00228a214b6cc56f3e5b6379dae440fcc3",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
+ },
+ {
+  "slug": "choose-between-job-offers",
+  "title": "Choose between two job offers",
+  "one_liner": "Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision.",
+  "audience": "jobseeker",
+  "time_estimate": "30 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "offers",
+    "ask": "Paste the details of each offer: pay, bonus, any shares, time off, hours, location, and anything promised in the interviews. Two or three offers is ideal.",
+    "required": true
+   },
+   {
+    "name": "my_situation",
+    "ask": "What is going on in your life right now that affects this choice (money needs, family, moving, how long you want to stay)? A few lines is fine.",
+    "required": false
+   },
+   {
+    "name": "decision_deadline",
+    "ask": "When do you have to answer? (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "priorities.md",
+   "offer-comparison.md",
+   "council-verdict.md",
+   "decision-memo.docx"
+  ],
+  "first_prompt": "Run the choose-between-job-offers recipe. My offers are: <paste each offer>",
+  "version": "1.0.0",
+  "category": "get-hired",
+  "difficulty": "starter",
+  "related": [
+   "portfolio-case-study",
+   "validate-an-idea"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "priorities",
+    "skill": "interview-me",
+    "goal": "Find out what you really want from the next job, and how much each thing weighs.",
+    "takes": [
+     "offers",
+     "my_situation"
+    ],
+    "produces": "priorities.md",
+    "checkpoint": true,
+    "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached. Read the offers and my_situation first so you do not ask what they already answer. Then write the restated priorities (outcome, must-haves, deal-breakers, out of scope, and weights that add up to 100%) directly into priorities.md in the output folder. Do not save anywhere else and do not hand off to other skills."
+   },
+   {
+    "id": "compare",
+    "skill": "offer-comparison-analyzer",
+    "goal": "Compare the offers side by side: total yearly pay, perks, growth, risk and a weighted score.",
+    "takes": [
+     "offers",
+     "priorities.md"
+    ],
+    "produces": "offer-comparison.md",
+    "checkpoint": false,
+    "how": "Use the weights in priorities.md for the scoring step instead of the skill's default weights. If a number is missing from the offers (for example the value of shares), ask for it or write 'unknown' and leave it out of the totals. Never invent figures. Show every calculation so the person can check it. Do not give a final recommendation in this file; list the key differences and the things to clarify with each company."
+   },
+   {
+    "id": "stress-test",
+    "skill": "council",
+    "goal": "Get four opposing views on the choice, including the strongest case against the favourite.",
+    "takes": [
+     "offer-comparison.md",
+     "priorities.md"
+    ],
+    "produces": "council-verdict.md",
+    "checkpoint": true,
+    "how": "The decision is the job choice described in the two files; the council is advisory only. If you cannot start helper agents, write all four voices yourself in one pass, with the Skeptic challenging the question itself. Do not save notes anywhere outside the output folder. End with the compact verdict (consensus, strongest dissent, recommendation) and one line: 'Advice to think with, not a decision for you.'"
+   },
+   {
+    "id": "memo",
+    "skill": "docx",
+    "goal": "Turn the result into a one-page decision memo you can keep or share with family or a mentor.",
+    "takes": [
+     "priorities.md",
+     "offer-comparison.md",
+     "council-verdict.md"
+    ],
+    "produces": "decision-memo.docx",
+    "checkpoint": false,
+    "how": "One page: the choice and why, the comparison table, the main risk of each offer, and 3 questions to ask the companies before you answer. Keep the figures exactly as in offer-comparison.md."
+   }
+  ],
+  "skills": [
+   "interview-me",
+   "offer-comparison-analyzer",
+   "council",
+   "docx"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/choose-between-job-offers.zip",
+  "bytes": 198592,
+  "sha256": "44526401fda17463a23928de75bd69bc9238940092de962436bcd96187cb6fc7",
+  "conductor_zip": "dist/recipes/conductors/recipe-choose-between-job-offers.zip",
+  "conductor_sha256": "273fd08db150911bef9bdb8b723e785c4712fb812bc4a228d11085545944d2f7",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/choose-between-job-offers.zip"
+ },
+ {
+  "slug": "cold-outreach-kit",
+  "title": "Cold outreach kit",
+  "one_liner": "Write the messages that start sales conversations: a clear picture of your buyer, a reason to reply, a 4-email sequence and a call script with answers to common pushback.",
+  "audience": "sales",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "what_i_sell",
+    "ask": "What do you sell and what result does it give? Include a rough price and who you work for, in a few sentences.",
+    "required": true
+   },
+   {
+    "name": "target_buyer",
+    "ask": "Who do you want to reach: job title, type and size of company, and what is happening in their world that makes them need you?",
+    "required": true
+   },
+   {
+    "name": "proof",
+    "ask": "Any real results, customers (with permission) or numbers you can state? Paste them. (optional; without proof the messages stay modest)",
+    "required": false
+   },
+   {
+    "name": "sample_prospect",
+    "ask": "Paste a few lines about one real prospect (company, role, something recent about them) so the first email can be shown personalised. (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "buyer-profile.md",
+   "hook-offer.md",
+   "email-sequence.md",
+   "call-script-and-objections.md"
+  ],
+  "first_prompt": "Run the cold-outreach-kit recipe. I sell: <what you sell> and I want to reach: <job title and company type>",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "related": [
+   "win-a-client",
+   "competitor-teardown",
+   "pricing-page"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "win-a-client",
+    "why": "When someone replies, turn it into a proposal."
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "buyer",
+    "skill": "customer-research",
+    "goal": "Write a one-page picture of the buyer: what triggers them, what they worry about and the words they use.",
+    "takes": [
+     "what_i_sell",
+     "target_buyer",
+     "proof"
+    ],
+    "produces": "buyer-profile.md",
+    "checkpoint": false,
+    "how": "Use the persona structure, built from what the person wrote, and mark it as a first guess to test with real calls. Do not invent statistics, quotes or named people. Do not run online research. Write buyer-profile.md in the output folder, one page."
+   },
+   {
+    "id": "hook",
+    "skill": "offers",
+    "goal": "Decide what you give or ask for in the first message so a busy person has a reason to reply.",
+    "takes": [
+     "what_i_sell",
+     "buyer-profile.md",
+     "proof"
+    ],
+    "produces": "hook-offer.md",
+    "checkpoint": true,
+    "how": "Write hook-offer.md: 3 options for a small, low-risk first step (for example a short audit, a sample, a 15-minute call with something useful to leave behind), one recommended, with why. No fake scarcity, no deadlines that are not real, no guarantees the person has not agreed to."
+   },
+   {
+    "id": "emails",
+    "skill": "copywriting",
+    "goal": "Write a first email and three short follow-ups that stay polite and specific.",
+    "takes": [
+     "buyer-profile.md",
+     "hook-offer.md",
+     "proof",
+     "sample_prospect"
+    ],
+    "produces": "email-sequence.md",
+    "checkpoint": true,
+    "how": "Write email-sequence.md in one pass: first email under 100 words, three follow-ups each with something new (not just 'checking in'), a polite last email, and two subject lines for the first. Use [FIRST NAME] and [COMPANY] placeholders; if sample_prospect is given, show one filled-in example. Never claim results, customers or knowledge about the prospect that were not provided. Add a line at the top: 'Drafts only. Nothing has been sent. Check the email rules for your country and give an easy way to opt out.'"
+   },
+   {
+    "id": "call",
+    "skill": "sales-enablement",
+    "goal": "Write a 30-second cold call opener, a voicemail and answers to the five most likely objections.",
+    "takes": [
+     "buyer-profile.md",
+     "hook-offer.md",
+     "email-sequence.md"
+    ],
+    "produces": "call-script-and-objections.md",
+    "checkpoint": false,
+    "how": "Use only the cold-call opener, voicemail and objection-handling parts. Do not build a deck, one-pager or playbook. For each objection give one answer the person can say as written, and a follow-up question. Only use proof from the inputs. Write call-script-and-objections.md in the output folder."
+   }
+  ],
+  "skills": [
+   "customer-research",
+   "offers",
+   "copywriting",
+   "sales-enablement"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/cold-outreach-kit.zip",
+  "bytes": 137116,
+  "sha256": "39f6216043090b01e90ef4fe94d14b51c48181acabde8122be8a7b54a968de1b",
+  "conductor_zip": "dist/recipes/conductors/recipe-cold-outreach-kit.zip",
+  "conductor_sha256": "01fe99bcdcd1c877dc207e8b07a750f5ad80b0a89b2e721a5e9c6052b0b12b7b",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
+ },
+ {
+  "slug": "competitor-teardown",
+  "title": "Competitor teardown",
+  "one_liner": "Study 2 to 4 competitors, see where you win and lose, find your open space and get a one-page battlecard.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "my_product",
+    "ask": "What is your product, who is it for and what makes it different? A few sentences.",
+    "required": true
+   },
+   {
+    "name": "competitors",
+    "ask": "Name 2 to 4 competitors. For each, paste what you know: website address, prices, features, and anything customers say about them (reviews, comments).",
+    "required": true
+   },
+   {
+    "name": "focus",
+    "ask": "What do you most want to learn: price, features, who they target, or how they talk about themselves? (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "competitor-profiles.md",
+   "gap-analysis.md",
+   "positioning-map.md",
+   "battlecard.md"
+  ],
+  "first_prompt": "Run the competitor-teardown recipe. My product is: <describe it>. The competitors are: <names and what you know>",
+  "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "standard",
+  "related": [
+   "launch-a-product",
+   "validate-an-idea",
+   "pricing-page"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "pricing-page",
+    "why": "Use what you learned to set your price.",
+    "feeds": {
+     "competitor-profiles.md": "competitor_prices"
+    }
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "profiles",
+    "skill": "competitor-profiling",
+    "goal": "Write one short, dated profile per competitor from the facts you have.",
+    "takes": [
+     "my_product",
+     "competitors",
+     "focus"
+    ],
+    "produces": "competitor-profiles.md",
+    "checkpoint": true,
+    "how": "Write ONE combined file, competitor-profiles.md, in the output folder. Do not create the skill's competitor-profiles/raw folder tree. Use only the pages and notes the person gave (open a page only if the person gave its address and you can reach it). Keep 'observed', 'inferred' and 'what it could mean' separate, add today's date, and write 'not observed in what was provided' instead of 'they do not have'. Never invent prices, features or numbers; mark unknowns [to confirm]. Never say why a competitor did something."
+   },
+   {
+    "id": "gaps",
+    "skill": "competitive-intel",
+    "goal": "Compare features and strengths side by side and see where you win and where you lose.",
+    "takes": [
+     "my_product",
+     "competitor-profiles.md"
+    ],
+    "produces": "gap-analysis.md",
+    "checkpoint": false,
+    "how": "Use only the feature gap table and a short strengths and weaknesses list per competitor. Skip the tracking system, cadence, funding and hiring signals. Include one honest section: 'where a competitor is the better choice'. Mark guesses as guesses."
+   },
+   {
+    "id": "map",
+    "skill": "competitive-landscape",
+    "goal": "Draw a simple 2-axis map of the market and find open space you could own.",
+    "takes": [
+     "my_product",
+     "competitor-profiles.md",
+     "gap-analysis.md"
+    ],
+    "produces": "positioning-map.md",
+    "checkpoint": false,
+    "how": "Pick the two axes buyers care about most and draw the map as plain text. Give 2 or 3 ways to stand out, each with a plain-English reason and what would prove it wrong. Skip the long Porter's Five Forces and Blue Ocean analysis unless the person asked."
+   },
+   {
+    "id": "battlecard",
+    "skill": "sales-enablement",
+    "goal": "Turn the findings into a one-page battlecard you can use in a conversation with a buyer.",
+    "takes": [
+     "competitor-profiles.md",
+     "gap-analysis.md",
+     "positioning-map.md"
+    ],
+    "produces": "battlecard.md",
+    "checkpoint": false,
+    "how": "Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not state competitor motives."
+   }
+  ],
+  "skills": [
+   "competitor-profiling",
+   "competitive-intel",
+   "competitive-landscape",
+   "sales-enablement"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/competitor-teardown.zip",
+  "bytes": 80178,
+  "sha256": "9e25a85e40340173a41a6b5ca34ca930f3d53aef3effb0d516dafd86f6fb9578",
+  "conductor_zip": "dist/recipes/conductors/recipe-competitor-teardown.zip",
+  "conductor_sha256": "e80648bf684fe8e886f6cdd7fa61f3fb870c560a571b51656ccac5627e5d724f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
  },
  {
   "slug": "content-week",
@@ -141,6 +1137,10 @@
   ],
   "first_prompt": "Run the content-week recipe for: <topic and audience>",
   "version": "1.0.0",
+  "category": "market-and-grow",
+  "difficulty": "standard",
+  "featured": false,
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "plan",
@@ -232,11 +1232,134 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/content-week.zip",
-  "bytes": 424383,
-  "sha256": "e9cbcbed2afac0b1c995999be0f6dc5756da0e6e49def440228d559ed4528b82",
+  "bytes": 424647,
+  "sha256": "00cb1632159d61b31e0247fce8d8e1bfbd72b5d713d9413a2f36c0c4c4f52715",
   "conductor_zip": "dist/recipes/conductors/recipe-content-week.zip",
-  "conductor_sha256": "be2662a829be9ef4eb91b64a4fb354b1e8e06f0e31a8a1df1886012271d30a4d",
+  "conductor_sha256": "803d5d4475d4d3bdf25367acb3e6444df1d3865d5470176acadb4ba18873f7c0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
+ },
+ {
+  "slug": "customer-interview-kit",
+  "title": "Customer interview kit",
+  "one_liner": "Get everything you need to talk to customers: a call script, an invite message, a notes sheet and a written backup questionnaire.",
+  "audience": "founder",
+  "time_estimate": "35 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "product_idea",
+    "ask": "What are you building or thinking of building, and for whom? A few sentences.",
+    "required": true
+   },
+   {
+    "name": "who_to_talk_to",
+    "ask": "Who do you want to talk to (job, situation) and where could you find them? Name any communities, customers or contacts.",
+    "required": true
+   },
+   {
+    "name": "biggest_doubt",
+    "ask": "What is the one thing you are least sure about and most afraid to hear? (optional)",
+    "required": false
+   },
+   {
+    "name": "call_length",
+    "ask": "How long should each call be? (optional; default 30 minutes)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "interview-script.md",
+   "outreach-message.md",
+   "notes-template.md",
+   "followup-questionnaire.md"
+  ],
+  "first_prompt": "Run the customer-interview-kit recipe. I am building: <describe your idea> and I want to talk to: <who>",
+  "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "starter",
+  "related": [
+   "validate-an-idea",
+   "user-research-synthesis",
+   "launch-a-product"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "user-research-synthesis",
+    "why": "Turn the notes from your calls into themes."
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "script",
+    "skill": "customer-research",
+    "goal": "Write the call script: opening, questions about what people did in the past, and a close that asks who else to talk to.",
+    "takes": [
+     "product_idea",
+     "who_to_talk_to",
+     "biggest_doubt",
+     "call_length"
+    ],
+    "produces": "interview-script.md",
+    "checkpoint": true,
+    "how": "Use only the skill's primary-research guidance (calls and the interview reference). Write interview-script.md directly. 8 to 10 questions, about real past behaviour, no pitching and no leading questions. At least 2 questions must be able to prove the person's biggest doubt wrong. Do not run online research or create a persona."
+   },
+   {
+    "id": "invite",
+    "skill": "copywriting",
+    "goal": "Write a short, friendly message to invite people to a call, plus a plan to find the first 10.",
+    "takes": [
+     "who_to_talk_to",
+     "interview-script.md"
+    ],
+    "produces": "outreach-message.md",
+    "checkpoint": false,
+    "how": "Write outreach-message.md: one email version and one short chat or DM version, plus a list of 3 to 5 places to find people. Do not call it a 'research study', do not pitch the product, and do not invent a gift-card amount or company name: use [YOUR NAME] and [YOUR COMPANY] placeholders. Treat this as a point edit of a plain message, not a page."
+   },
+   {
+    "id": "notes",
+    "skill": "product-manager-toolkit",
+    "goal": "Make a one-page notes sheet to fill in during each call so the answers can be compared later.",
+    "takes": [
+     "product_idea",
+     "interview-script.md"
+    ],
+    "produces": "notes-template.md",
+    "checkpoint": false,
+    "how": "Write notes-template.md directly using the skill's interview guide and what the interview analysis extracts (pains, workarounds, jobs, memorable quotes). Do not run any scripts. The sheet fits one page, has a blank block per question from the script, and a final line for 'who else should I talk to?'."
+   },
+   {
+    "id": "questionnaire",
+    "skill": "to-questionnaire",
+    "goal": "Write a short written questionnaire for people who cannot get on a call.",
+    "takes": [
+     "product_idea",
+     "who_to_talk_to",
+     "interview-script.md"
+    ],
+    "produces": "followup-questionnaire.md",
+    "checkpoint": false,
+    "how": "Do not interview the person: the answers to the skill's two send questions are in who_to_talk_to and the script. Write the file as followup-questionnaire.md in the output folder (not to-questionnaire-<slug>.md in the current folder). 6 to 8 questions, each answerable in two minutes, with an answer stub under each."
+   }
+  ],
+  "skills": [
+   "customer-research",
+   "copywriting",
+   "product-manager-toolkit",
+   "to-questionnaire"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/customer-interview-kit.zip",
+  "bytes": 83971,
+  "sha256": "274b64c93928e06fd4c98a749879a30d7981d7e6604c87f63eb04b9d50101e25",
+  "conductor_zip": "dist/recipes/conductors/recipe-customer-interview-kit.zip",
+  "conductor_sha256": "128be4fcb525f0c1dc4eedab01e47f127f617db868e67f3d6821dcff0a6c4fd9",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
  },
  {
   "slug": "data-to-board-deck",
@@ -267,6 +1390,10 @@
   ],
   "first_prompt": "Run the data-to-board-deck recipe. The question is: <my question>",
   "version": "1.0.0",
+  "category": "work-with-data",
+  "difficulty": "standard",
+  "featured": false,
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "clean",
@@ -325,11 +1452,241 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/data-to-board-deck.zip",
-  "bytes": 516105,
-  "sha256": "c2a9046e3e69b94e15de2c54631738ddf8038f9f69587cca58395a4120bd9af5",
+  "bytes": 516373,
+  "sha256": "eedb0531676d72eb36bfec107c72533269cd84c4d6e19e27cf28e4739bffd5d6",
   "conductor_zip": "dist/recipes/conductors/recipe-data-to-board-deck.zip",
-  "conductor_sha256": "80d3c40d07eafe7afdca561d1903893e7cb86d62ffc1eb64c007a72ec2111e54",
+  "conductor_sha256": "9edc2f728ae7f141b25898e926facaa932d8f6325e23bb1576259f3f19c7845f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-to-board-deck.zip"
+ },
+ {
+  "slug": "design-critique-fix-list",
+  "title": "Design critique and fix list",
+  "one_liner": "Get an honest review of one screen or page, and an ordered list of fixes with exact sizes, colours and wording that you or a developer can apply.",
+  "audience": "designer",
+  "time_estimate": "30 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "screen",
+    "ask": "Paste the page's HTML, or describe the screen in detail (every section, text, colours, fonts, sizes). A screenshot description works if you list what is on it.",
+    "required": true
+   },
+   {
+    "name": "goal_and_audience",
+    "ask": "What is this screen for, who uses it, and what should they do on it?",
+    "required": true
+   },
+   {
+    "name": "constraints",
+    "ask": "Brand colours, fonts, or parts that must not change. (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "critique-report.md",
+   "slop-audit.md",
+   "ui-copy-fixes.md",
+   "fix-list.md"
+  ],
+  "first_prompt": "Run the design-critique-fix-list recipe. The screen is: <paste HTML or describe it>. It is for: <who uses it and what they should do>.",
+  "version": "1.0.0",
+  "category": "design-and-brand",
+  "difficulty": "standard",
+  "related": [
+   "brand-kit",
+   "pricing-page",
+   "make-writing-human"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "critique",
+    "skill": "impeccable",
+    "goal": "Review the screen like a design director: what works, the biggest problems ranked by severity, and a score against ten usability rules.",
+    "takes": [
+     "screen",
+     "goal_and_audience",
+     "constraints"
+    ],
+    "produces": "critique-report.md",
+    "checkpoint": true,
+    "how": "Do the written design review only (the 'critique' playbook, design-review half). Do not run any scripts or launchers, start servers, spawn helpers or open a browser. Write the report to critique-report.md, number each finding F1, F2 and so on with severity P0 to P3, and start the file with 'Review from the description only; nothing was rendered.'"
+   },
+   {
+    "id": "audit",
+    "skill": "unslop",
+    "goal": "Check the screen against the list of tell-tale signs of generic, machine-made design and note where each one appears.",
+    "takes": [
+     "screen",
+     "critique-report.md"
+    ],
+    "produces": "slop-audit.md",
+    "checkpoint": false,
+    "how": "Do the audit step only (go through the signs and list each one with where it lives). Do not edit or redesign anything, do not run scripts, do not generate images, and do not ask the person to choose a direction. Write slop-audit.md and say 'no signs found' plainly if the screen is clean."
+   },
+   {
+    "id": "words",
+    "skill": "copywriting",
+    "goal": "Fix the words on the screen: headlines, buttons and labels, changing only what is weak.",
+    "takes": [
+     "screen",
+     "critique-report.md",
+     "goal_and_audience"
+    ],
+    "produces": "ui-copy-fixes.md",
+    "checkpoint": false,
+    "how": "Treat this as a point edit: list each line of text that should change as before, after and a one-line reason. Leave good copy alone and invent no features, claims or numbers."
+   },
+   {
+    "id": "fixes",
+    "skill": "visual-design-foundations",
+    "goal": "Turn all findings into one ordered fix list with exact type sizes, spacing steps and colour values.",
+    "takes": [
+     "critique-report.md",
+     "slop-audit.md",
+     "ui-copy-fixes.md",
+     "constraints"
+    ],
+    "produces": "fix-list.md",
+    "checkpoint": true,
+    "how": "Write fix-list.md directly: fixes in the order spacing, colour, type, icons, copy. For each give the finding id, the current value, the new value and why. Check text contrast against the 4.5 to 1 guide and show the ratio you assume. Do not write a full design system."
+   }
+  ],
+  "skills": [
+   "impeccable",
+   "unslop",
+   "copywriting",
+   "visual-design-foundations"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/design-critique-fix-list.zip",
+  "bytes": 2313918,
+  "sha256": "8827ac85f8a3ac2e18a87ccf4ecdb79ebe3cd45de64e3624a2b7b8f8684504b1",
+  "conductor_zip": "dist/recipes/conductors/recipe-design-critique-fix-list.zip",
+  "conductor_sha256": "bbf29c08099b24625380f0f204bbe09828ca7d46c4b855cca0d38ffaa1107db4",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
+ },
+ {
+  "slug": "financial-model-starter",
+  "title": "Build a starter financial model",
+  "one_liner": "Turn what you know about your business into assumptions, three 12-month cases, key numbers and a workbook, as a draft for your accountant to review.",
+  "audience": "legal-finance",
+  "time_estimate": "40 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "business",
+    "ask": "What does the business sell, to whom, and how does it charge?",
+    "required": true
+   },
+   {
+    "name": "numbers_i_know",
+    "ask": "Which numbers do you already know or can estimate: price, cash in the bank, monthly costs, new customers per month, how many cancel, what it costs to win a customer? Rough guesses are fine and will be marked as guesses.",
+    "required": true
+   },
+   {
+    "name": "purpose",
+    "ask": "What decision is this for (how long cash lasts, a loan, talking to an investor)?",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "assumptions.md",
+   "projections.md",
+   "metrics.md",
+   "financial-model.xlsx"
+  ],
+  "first_prompt": "Run the financial-model-starter recipe. My business is <describe it>. Numbers I know: <price, cash, costs>. This is a draft for my accountant to review.",
+  "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "standard",
+  "related": [
+   "investor-update",
+   "validate-an-idea"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "investor-update",
+    "why": "Use the model for your next investor update.",
+    "feeds": {
+     "financial-model.xlsx": "figures"
+    }
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "assumptions",
+    "skill": "startup-financial-modeling",
+    "goal": "Write down every assumption behind the model, with a source for each.",
+    "takes": [
+     "business",
+     "numbers_i_know",
+     "purpose"
+    ],
+    "produces": "assumptions.md",
+    "checkpoint": true,
+    "how": "Keep the first model small: 12 months, three cases (conservative, base, optimistic). Ask at most 5 questions, then write assumptions.md as a table with the source of each number. Use only the person's numbers; where a case needs a guess, mark it as a guess. Never present the skill's benchmark ranges as facts about this business. List the gaps (founder pay, tax). Stop for approval."
+   },
+   {
+    "id": "projections",
+    "skill": "startup-financial-modeling",
+    "goal": "Work out customers, revenue, costs and cash month by month for each case.",
+    "takes": [
+     "assumptions.md"
+    ],
+    "produces": "projections.md",
+    "checkpoint": false,
+    "how": "Calculate with code, not by hand. Write projections.md: one summary table for the three cases and the base case month by month, then when cash runs out. Add a short sanity check (customers and cash behave as expected). Mark made-up numbers EXAMPLE."
+   },
+   {
+    "id": "metrics",
+    "skill": "startup-metrics-framework",
+    "goal": "Work out the key numbers (run-rate, value of a customer, cost to win one) and what to ask a professional.",
+    "takes": [
+     "assumptions.md",
+     "projections.md"
+    ],
+    "produces": "metrics.md",
+    "checkpoint": false,
+    "how": "Use only the formulas, not the skill's benchmark numbers. Write metrics.md with a table showing how each number was worked out, then 'Questions for your accountant or adviser'. End with: 'Draft starter model for a finance professional to review. Not financial advice.'"
+   },
+   {
+    "id": "workbook",
+    "skill": "xlsx",
+    "goal": "Build a workbook with the assumptions as inputs and the results by formula.",
+    "takes": [
+     "assumptions.md",
+     "projections.md",
+     "metrics.md"
+    ],
+    "produces": "financial-model.xlsx",
+    "checkpoint": false,
+    "how": "Put assumptions on one sheet (input cells marked), monthly results on another using formulas, and a short legend of which cells to edit. If you cannot build an .xlsx file, write an outline named financial-model.xlsx.md that starts with 'SIMULATED:' and say so."
+   }
+  ],
+  "skills": [
+   "startup-financial-modeling",
+   "startup-metrics-framework",
+   "xlsx"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/financial-model-starter.zip",
+  "bytes": 194437,
+  "sha256": "ff9499b2e54859f64141f5f6a0380b9500c88501049ded8ffd94c4c655a25b76",
+  "conductor_zip": "dist/recipes/conductors/recipe-financial-model-starter.zip",
+  "conductor_sha256": "f190910a923ebd9efc5754913e206cbc05f3f9dea5f9feb06b79a9480ba7d259",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
  },
  {
   "slug": "inherit-a-codebase",
@@ -355,6 +1712,23 @@
   ],
   "first_prompt": "Run the inherit-a-codebase recipe for the project at: <path>",
   "version": "1.0.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "featured": false,
+  "next": [
+   {
+    "recipe": "bug-to-fix-with-tests",
+    "why": "Fix the most urgent problem the risk list found.",
+    "feeds": {
+     "risk-list.md": "bug_report"
+    }
+   },
+   {
+    "recipe": "ship-a-feature",
+    "why": "Add something new once you know the ground."
+   }
+  ],
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "map",
@@ -415,10 +1789,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/inherit-a-codebase.zip",
-  "bytes": 653636,
-  "sha256": "921a0f41ce8239735d242553c1449e8cbc11c05919d66acbd92affc606f42ecc",
+  "bytes": 653982,
+  "sha256": "f7f54cea41986331ec412968c68ae682f47b228464963e2f4cceca83edc3fd10",
   "conductor_zip": "dist/recipes/conductors/recipe-inherit-a-codebase.zip",
-  "conductor_sha256": "0c5d89ab2b56eb0387952354076e3393890ec98a83ab21553e0c17d1bff5a500",
+  "conductor_sha256": "f379e15e6a675b31d2b0e64d2f23fa40bc8837f47f5bd8dd143325349da846ce",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
  },
  {
@@ -450,6 +1824,10 @@
   ],
   "first_prompt": "Run the investor-update recipe. Here are my numbers: <paste figures>",
   "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "featured": false,
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "metrics",
@@ -508,10 +1886,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/recipes/investor-update.zip",
-  "bytes": 218028,
-  "sha256": "e473542b169209d8ff48cb8fb5a086f3490d57342f84e979171ef9913a647fe0",
+  "bytes": 218294,
+  "sha256": "dcca282165e1beaa5cb6f987acc0f46fd690519034a5be5db1b77890f5984c6d",
   "conductor_zip": "dist/recipes/conductors/recipe-investor-update.zip",
-  "conductor_sha256": "99fbbdcf9ac863b108ace44dd7eb896434047daadc88c0b5036c06317d67519f",
+  "conductor_sha256": "905a235e170dd69b0b68a48b59308707ef3c94f984142cff42ef460293e4a80c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/investor-update.zip"
  },
  {
@@ -541,6 +1919,19 @@
   ],
   "first_prompt": "Run the launch-a-product recipe for: <describe my product>",
   "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "featured": false,
+  "next": [
+   {
+    "recipe": "content-week",
+    "why": "Keep the momentum with a week of content.",
+    "feeds": {
+     "positioning.md": "topic_and_audience"
+    }
+   }
+  ],
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "concept",
@@ -634,10 +2025,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/launch-a-product.zip",
-  "bytes": 345023,
-  "sha256": "d4793067eedadfa288bcd782403f9e831d270927145dcec02f74de2486052d3e",
+  "bytes": 345520,
+  "sha256": "bf8ce9842de3b0f52f48ab08bcc159262d61c107f4877413eb2176cef89a20bc",
   "conductor_zip": "dist/recipes/conductors/recipe-launch-a-product.zip",
-  "conductor_sha256": "7dc19d4ce74bd505ae344f1d2e05eeb9275e2b786719f0403db0529fa434c7e8",
+  "conductor_sha256": "a9d723a0035b406e9eb8255a5a0d56a9da46a8f070b34ec2b6e82e7b0325cab0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
  },
  {
@@ -669,6 +2060,10 @@
   ],
   "first_prompt": "Run the make-writing-human recipe on this text: <paste text>",
   "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "starter",
+  "featured": true,
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "scan",
@@ -733,6 +2128,799 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-writing-human.zip"
  },
  {
+  "slug": "messy-spreadsheet-to-report",
+  "title": "Turn a messy spreadsheet into a clear report",
+  "one_liner": "Find what is wrong in a messy spreadsheet, clean it with your approval, and get a summary workbook and a short report that answers your question.",
+  "audience": "analyst",
+  "time_estimate": "30 min",
+  "needs": [
+   "code execution",
+   "a spreadsheet or CSV file"
+  ],
+  "inputs": [
+   {
+    "name": "spreadsheet",
+    "ask": "Which spreadsheet or CSV file should we use? Give the file path.",
+    "required": true
+   },
+   {
+    "name": "question",
+    "ask": "What do you want to find out from the data?",
+    "required": true
+   }
+  ],
+  "outputs": [
+   "data-issues.md",
+   "cleaned-data.csv",
+   "summary.xlsx",
+   "report.md"
+  ],
+  "first_prompt": "Run the messy-spreadsheet-to-report recipe. My file is <path>. I want to know: <your question>.",
+  "version": "1.0.0",
+  "category": "work-with-data",
+  "difficulty": "starter",
+  "related": [
+   "data-to-board-deck",
+   "ab-test-readout"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "data-to-board-deck",
+    "why": "Turn the clean data into a deck.",
+    "feeds": {
+     "cleaned-data.csv": "data_file"
+    }
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "audit",
+    "skill": "pandas-pro",
+    "goal": "Look through the data and list every problem, with a proposed fix for each.",
+    "takes": [
+     "spreadsheet",
+     "question"
+    ],
+    "produces": "data-issues.md",
+    "checkpoint": true,
+    "how": "Do not change the data in this step. Use pandas if it is installed, otherwise plain Python. Write data-issues.md as a table: issue, how many rows, proposed fix. Flag anything ambiguous (dates, missing values, negatives) and ask the person to approve the choices. Do not save code files in the output folder."
+   },
+   {
+    "id": "clean",
+    "skill": "pandas-pro",
+    "goal": "Apply the approved fixes and save a clean copy; the original file stays untouched.",
+    "takes": [
+     "spreadsheet",
+     "data-issues.md"
+    ],
+    "produces": "cleaned-data.csv",
+    "checkpoint": false,
+    "how": "Apply only the fixes approved in data-issues.md. Never delete the original. Keep a list of every row you leave out and why; it goes into the report."
+   },
+   {
+    "id": "workbook",
+    "skill": "xlsx",
+    "goal": "Build a summary workbook with totals that update by formula.",
+    "takes": [
+     "cleaned-data.csv",
+     "question"
+    ],
+    "produces": "summary.xlsx",
+    "checkpoint": false,
+    "how": "Put the cleaned data on one sheet and the totals that answer the question on others, using formulas not typed numbers. Add a sheet listing the rows left out. If you cannot build an .xlsx file, write a short outline named summary.xlsx.md that starts with 'SIMULATED:' and say so."
+   },
+   {
+    "id": "report",
+    "skill": "doc-coauthoring",
+    "goal": "Write a one-page report that answers the question and lists what to fix at the source.",
+    "takes": [
+     "question",
+     "data-issues.md",
+     "cleaned-data.csv",
+     "summary.xlsx"
+    ],
+    "produces": "report.md",
+    "checkpoint": false,
+    "how": "Write the report in one pass from the files named. Do not run the skill's interactive stages. Start with the answer, then what to fix at the source, then the rows left out. End with: 'Draft for you to check before using for decisions.'"
+   }
+  ],
+  "skills": [
+   "pandas-pro",
+   "xlsx",
+   "doc-coauthoring"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/messy-spreadsheet-to-report.zip",
+  "bytes": 213219,
+  "sha256": "43dd92695f653e9bd9e152cc01b46716ea95add44507e48eb0cd27d1fd23c27b",
+  "conductor_zip": "dist/recipes/conductors/recipe-messy-spreadsheet-to-report.zip",
+  "conductor_sha256": "75c57b389978338408e63a2b14fffa2a0f9fea5f5ce55023d58730b026b7c3c2",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/messy-spreadsheet-to-report.zip"
+ },
+ {
+  "slug": "podcast-episode-kit",
+  "title": "Podcast episode kit",
+  "one_liner": "From an episode transcript, get title options, show notes with chapters, clip picks with captions, and a cover-art brief.",
+  "audience": "creator",
+  "time_estimate": "35 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "transcript",
+    "ask": "Paste the episode transcript with timestamps. If you only have the audio, get it typed out first with your podcast host or a transcription tool.",
+    "required": true
+   },
+   {
+    "name": "show_info",
+    "ask": "Show name, who it is for, and the guest's name and role if there is one.",
+    "required": true
+   },
+   {
+    "name": "links",
+    "ask": "Links to mention (guest site, resources, sponsors). Only these will appear. (optional)",
+    "required": false
+   },
+   {
+    "name": "platforms",
+    "ask": "Where do you post clips (Instagram, TikTok, YouTube Shorts, LinkedIn, X)? (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "show-notes.md",
+   "clips-and-posts.md",
+   "cover-art-brief.md",
+   "show-notes-final.md"
+  ],
+  "first_prompt": "Run the podcast-episode-kit recipe. My show: <name and who it is for>. I will paste the episode transcript when asked.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "starter",
+  "related": [
+   "repurpose-one-into-ten",
+   "content-week",
+   "brand-kit"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "notes",
+    "skill": "copywriting",
+    "goal": "Write five title options, a short episode description, chapters with timestamps and key takeaways.",
+    "takes": [
+     "transcript",
+     "show_info",
+     "links"
+    ],
+    "produces": "show-notes.md",
+    "checkpoint": true,
+    "how": "Write show-notes.md directly from the transcript only. Chapter times must be timestamps that appear in the transcript. Do not invent quotes, guest credentials, links or claims. Use [ADD: ...] for anything missing. Ask at most 2 questions."
+   },
+   {
+    "id": "clips",
+    "skill": "social",
+    "goal": "Pick the best five moments to clip, with timestamps and a caption for each, plus one text post.",
+    "takes": [
+     "transcript",
+     "show-notes.md",
+     "platforms"
+    ],
+    "produces": "clips-and-posts.md",
+    "checkpoint": false,
+    "how": "Use the 'podcast to social' ideas only: list five clips (15 to 60 seconds) with start and end timestamps from the transcript, why each works, and a caption that makes sense without the episode. Add one LinkedIn or X post. No calendars or strategy."
+   },
+   {
+    "id": "cover",
+    "skill": "image",
+    "goal": "Write a brief for the episode cover picture.",
+    "takes": [
+     "show-notes.md",
+     "show_info"
+    ],
+    "produces": "cover-art-brief.md",
+    "checkpoint": false,
+    "how": "Write the brief only (square size, text on image, mood, colours, what to avoid). Do not generate images or ask for API keys."
+   },
+   {
+    "id": "final",
+    "skill": "copy-editing",
+    "goal": "Tighten the show notes and check every timestamp and quote against the transcript.",
+    "takes": [
+     "show-notes.md",
+     "clips-and-posts.md",
+     "transcript"
+    ],
+    "produces": "show-notes-final.md",
+    "checkpoint": true,
+    "how": "Save the complete edited show notes. Compare each quote and timestamp with the transcript and fix mismatches. Add no new facts."
+   }
+  ],
+  "skills": [
+   "copywriting",
+   "social",
+   "image",
+   "copy-editing"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/podcast-episode-kit.zip",
+  "bytes": 136453,
+  "sha256": "709ad4793e9ded32ffe66dff85d7ed6729d704c4bd47925f1b930cd74b266628",
+  "conductor_zip": "dist/recipes/conductors/recipe-podcast-episode-kit.zip",
+  "conductor_sha256": "56eeb98fd2a8a0fb5e14f42a3c4a83f3b75fb7d8069d228d783ba47d9228ab0f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/podcast-episode-kit.zip"
+ },
+ {
+  "slug": "portfolio-case-study",
+  "title": "Turn a resume bullet into a portfolio case study",
+  "one_liner": "Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page.",
+  "audience": "jobseeker",
+  "time_estimate": "35 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "resume_bullet",
+    "ask": "Paste the resume bullet (or a few lines) about the project you want to showcase.",
+    "required": true
+   },
+   {
+    "name": "project_facts",
+    "ask": "What else can you tell us: the problem, who you worked with, what you did yourself, what you tried, and what changed afterwards (numbers if you have them; say 'not sure' if you do not).",
+    "required": true
+   },
+   {
+    "name": "target_role",
+    "ask": "What kind of job are you showing this for (for example product manager, designer, marketer)?",
+    "required": true
+   },
+   {
+    "name": "writing_sample",
+    "ask": "A paragraph you wrote that sounds like you (optional; used to match your voice).",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "case-study.md",
+   "case-study-final.md",
+   "portfolio-page-plan.md"
+  ],
+  "first_prompt": "Run the portfolio-case-study recipe. My resume bullet is: <paste bullet>. I am applying for: <role>",
+  "version": "1.0.0",
+  "category": "get-hired",
+  "difficulty": "starter",
+  "related": [
+   "choose-between-job-offers",
+   "make-writing-human"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "choose-between-job-offers",
+    "why": "When offers come in, compare them clearly."
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "draft",
+    "skill": "portfolio-case-study-writer",
+    "goal": "Expand the bullet into a full case study: problem, process, solution, results, learnings.",
+    "takes": [
+     "resume_bullet",
+     "project_facts",
+     "target_role"
+    ],
+    "produces": "case-study.md",
+    "checkpoint": true,
+    "how": "Use only facts the person gave. Where a number or detail is missing, write [ADD: what is needed] instead of inventing one; the skill's example figures are samples only and must not appear. Leave image spots as [IMAGE: what to show]. Aim for a 3-5 minute read."
+   },
+   {
+    "id": "voice",
+    "skill": "humanizer",
+    "goal": "Make the draft sound like you, not like a template, without changing any fact.",
+    "takes": [
+     "case-study.md",
+     "writing_sample"
+    ],
+    "produces": "case-study-final.md",
+    "checkpoint": false,
+    "how": "Edit prose only. Keep every number, name, date, [ADD: ...] and [IMAGE: ...] marker exactly. If a writing sample is given use it for style; if not, keep a plain first-person voice. Write the result to the output folder, not over case-study.md. Return the finished text only, then a three-line list of what changed."
+   },
+   {
+    "id": "page-plan",
+    "skill": "interactive-portfolio",
+    "goal": "Plan how this case study appears on your portfolio page so a hiring manager gets it in 30 seconds.",
+    "takes": [
+     "case-study-final.md",
+     "target_role"
+    ],
+    "produces": "portfolio-page-plan.md",
+    "checkpoint": false,
+    "how": "Write a plan only, no code and no website build: a project card (title, one-liner, result), the order of sections on the case study page, which visuals to prepare, and the 30-second test answered for this project. Keep it to one page and to what suits the target role."
+   }
+  ],
+  "skills": [
+   "portfolio-case-study-writer",
+   "humanizer",
+   "interactive-portfolio"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/portfolio-case-study.zip",
+  "bytes": 288819,
+  "sha256": "0778e111c2920950a918323dfc52dc84484671738442ba8e220fac89cce5e96f",
+  "conductor_zip": "dist/recipes/conductors/recipe-portfolio-case-study.zip",
+  "conductor_sha256": "49d619a374ece858d39057b054589bfceb86002b2de9ad0ab8f41deaee53fe3d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study.zip"
+ },
+ {
+  "slug": "pr-review-and-cleanup",
+  "title": "Review a change and clean it up",
+  "one_liner": "Review a code change from several angles, fix what must be fixed, simplify it, and write the pull request description.",
+  "audience": "developer",
+  "time_estimate": "30 min",
+  "needs": [
+   "code execution",
+   "access to your project folder"
+  ],
+  "inputs": [
+   {
+    "name": "change",
+    "ask": "Which change should be reviewed? Name the branch, the files, or paste the diff.",
+    "required": true
+   },
+   {
+    "name": "change_goal",
+    "ask": "What is the change supposed to do? Paste the ticket or describe the goal in a few sentences.",
+    "required": true
+   },
+   {
+    "name": "project_location",
+    "ask": "Which folder holds the code, and what command runs its tests?",
+    "required": true
+   }
+  ],
+  "outputs": [
+   "review.md",
+   "cleanup-notes.md",
+   "pr-description.md"
+  ],
+  "first_prompt": "Run the pr-review-and-cleanup recipe. The change is <branch or files>. It is meant to <goal>. The code is in <folder>.",
+  "version": "1.0.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "related": [
+   "ship-a-feature",
+   "bug-to-fix-with-tests"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "review",
+    "skill": "code-review-and-quality",
+    "goal": "Review the change for correctness, readability, design, safety and speed.",
+    "takes": [
+     "change",
+     "change_goal",
+     "project_location"
+    ],
+    "produces": "review.md",
+    "checkpoint": true,
+    "how": "Do not edit code in this step. Write review.md using the skill's checklist, with each finding labelled Critical, Required, Suggestion or Nit and the file and line. End with a verdict and the list of fixes. Stop so the person can approve which fixes to make."
+   },
+   {
+    "id": "cleanup",
+    "skill": "code-simplification",
+    "goal": "Apply the approved fixes and simplify the code without changing what it does.",
+    "takes": [
+     "review.md",
+     "project_location"
+    ],
+    "produces": "cleanup-notes.md",
+    "checkpoint": false,
+    "how": "Run the tests first and record the result. For each approved Required fix, add a test, watch it fail, then fix it. Then make only the approved simplifications and keep behaviour identical. Run the tests again. Write cleanup-notes.md with before and after test results and what you left alone. Do not touch unrelated code."
+   },
+   {
+    "id": "pr",
+    "skill": "pr",
+    "goal": "Write the pull request description with evidence and the risk of merging.",
+    "takes": [
+     "review.md",
+     "cleanup-notes.md",
+     "change_goal"
+    ],
+    "produces": "pr-description.md",
+    "checkpoint": false,
+    "how": "Write pr-description.md only, using the skill's template. Do not open a pull request, push, or use any tracker."
+   }
+  ],
+  "skills": [
+   "code-review-and-quality",
+   "code-simplification",
+   "pr"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/pr-review-and-cleanup.zip",
+  "bytes": 43627,
+  "sha256": "211a8c8a9d0bf47cb249aa0232a1ef96f342b6b7d500d63168bc0715cfc58be1",
+  "conductor_zip": "dist/recipes/conductors/recipe-pr-review-and-cleanup.zip",
+  "conductor_sha256": "1b5531273ed2d111af6fd672f3f013aa7e980dc5fa38071ca2d211851c9f9841",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pr-review-and-cleanup.zip"
+ },
+ {
+  "slug": "prd-from-rough-idea",
+  "title": "Turn a rough idea into a product requirements doc",
+  "one_liner": "Start from a half-formed idea and end with a clear one-page brief, a short requirements doc, user stories and a ranked feature list.",
+  "audience": "pm",
+  "time_estimate": "45 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "rough_idea",
+    "ask": "Describe the idea in your own words, however rough. What should the product or feature do?",
+    "required": true
+   },
+   {
+    "name": "who_its_for",
+    "ask": "Who is it for, and what problem do they have today?",
+    "required": true
+   },
+   {
+    "name": "constraints",
+    "ask": "Any deadline, team size, tools or things that must not change? (optional)",
+    "required": false
+   },
+   {
+    "name": "known_numbers",
+    "ask": "Any numbers you already have: how many users, how often the problem happens, support tickets, revenue? (optional; guesses will be labelled as guesses)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "idea-brief.md",
+   "prd.md",
+   "user-stories.md",
+   "rice-priorities.md"
+  ],
+  "first_prompt": "Run the prd-from-rough-idea recipe. My idea is: <describe it, however rough>",
+  "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "standard",
+  "related": [
+   "validate-an-idea",
+   "user-research-synthesis",
+   "ship-a-feature"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "ship-a-feature",
+    "why": "Build the first thing in the plan.",
+    "feeds": {
+     "prd.md": "feature_request"
+    }
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "brief",
+    "skill": "interview-me",
+    "goal": "Sharpen the idea into a short statement of what you really want, for whom, what success looks like and what is out of scope.",
+    "takes": [
+     "rough_idea",
+     "who_its_for",
+     "constraints"
+    ],
+    "produces": "idea-brief.md",
+    "checkpoint": true,
+    "how": "This skill is an interview. Ask at most 4 questions, one at a time, each with your best guess attached; skip any question the inputs already answer. Then show the 'Here's what I now think you want' summary (outcome, user, why now, success, constraint, out of scope) and wait for a clear yes. Write it as idea-brief.md in the output folder, not in docs/intent. Do not start the PRD in the same turn as the question round."
+   },
+   {
+    "id": "prd",
+    "skill": "product-manager-toolkit",
+    "goal": "Write a one-page requirements doc: problem, solution, why now, success measures, scope and open questions.",
+    "takes": [
+     "idea-brief.md",
+     "known_numbers"
+    ],
+    "produces": "prd.md",
+    "checkpoint": true,
+    "how": "Use the One-Page PRD template from the skill's PRD references and fill every section. Write prd.md directly; do not run the scripts and do not invent current values. Where a number is not in known_numbers write '[unknown: measure first]' in the Current column. Always include an explicit out-of-scope list and 3 to 5 open questions."
+   },
+   {
+    "id": "stories",
+    "skill": "to-spec",
+    "goal": "List the user stories (who wants what, so that what) and what is out of scope.",
+    "takes": [
+     "idea-brief.md",
+     "prd.md"
+    ],
+    "produces": "user-stories.md",
+    "checkpoint": false,
+    "how": "Do not publish anything to an issue tracker, do not explore any code, do not add labels. Use only the 'User Stories' and 'Out of Scope' parts of the spec template, plus a short 'Problem' and 'Solution' line at the top. Write user-stories.md in the output folder. 10 to 20 stories, one line each, in the form 'As a ..., I want ..., so that ...'."
+   },
+   {
+    "id": "rank",
+    "skill": "product-manager-toolkit",
+    "goal": "Rank the features so you know what to build first, using simple scores for reach, impact, confidence and effort.",
+    "takes": [
+     "prd.md",
+     "user-stories.md",
+     "known_numbers"
+    ],
+    "produces": "rice-priorities.md",
+    "checkpoint": false,
+    "how": "Group the stories into 5 to 8 features, score each with RICE (reach, impact, confidence, effort) and rank. You may run the skill's rice_prioritizer.py script on a small CSV if code can run; otherwise do the arithmetic by hand. Label every score a guess unless it comes from known_numbers. End with a plain-English 'build first / later / not now' list and the one assumption most likely to change the order."
+   }
+  ],
+  "skills": [
+   "interview-me",
+   "product-manager-toolkit",
+   "to-spec"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/prd-from-rough-idea.zip",
+  "bytes": 35691,
+  "sha256": "6f1c4295eb4a76e9c96bef45a0008f304964f6acc66abb36c6e505c4babae639",
+  "conductor_zip": "dist/recipes/conductors/recipe-prd-from-rough-idea.zip",
+  "conductor_sha256": "e55411b12ec96b5559f5fa54efeddcfc96924cbbd89080f0fcc8ee7b66d08d1b",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prd-from-rough-idea.zip"
+ },
+ {
+  "slug": "pricing-page",
+  "title": "Build a pricing page from scratch",
+  "one_liner": "Choose your plans and prices, add a guarantee, write the pricing page and plan a simple price test.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "product_brief",
+    "ask": "What do you sell, who is it for, and what do they pay for it today (if anything)? A few sentences is enough.",
+    "required": true
+   },
+   {
+    "name": "competitor_prices",
+    "ask": "What do similar products or alternatives charge? Paste any prices you know. (optional; unknown prices will be marked [to confirm])",
+    "required": false
+   },
+   {
+    "name": "customer_feedback",
+    "ask": "Has anyone said anything about price, or how much they would pay? Paste it. (optional)",
+    "required": false
+   },
+   {
+    "name": "traffic",
+    "ask": "Roughly how many people visit your site per month, and how many sign up? (optional; used to say if a price test is realistic)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "pricing-plan.md",
+   "guarantee.md",
+   "pricing-page-copy.md",
+   "price-test-plan.md"
+  ],
+  "first_prompt": "Run the pricing-page recipe. My product is: <describe what you sell and who buys it>",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "related": [
+   "launch-a-product",
+   "validate-an-idea",
+   "win-a-client"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "plan",
+    "skill": "pricing",
+    "goal": "Choose what you charge for, 2 or 3 plans, and a first price for each.",
+    "takes": [
+     "product_brief",
+     "competitor_prices",
+     "customer_feedback"
+    ],
+    "produces": "pricing-plan.md",
+    "checkpoint": true,
+    "how": "Write pricing-plan.md directly. Do not search the web: use only competitor prices the person gave and mark anything else [to confirm]. Treat all price points as a first bet to learn from, labelled 'starting price, not final'. Keep it to one page: what you charge for, the plans, a price for each with one line of reasoning, and what to change first if nobody buys."
+   },
+   {
+    "id": "guarantee",
+    "skill": "offers",
+    "goal": "Add a fair guarantee and answer the main worries buyers have about paying.",
+    "takes": [
+     "product_brief",
+     "pricing-plan.md"
+    ],
+    "produces": "guarantee.md",
+    "checkpoint": false,
+    "how": "This skill is built for services and courses. Use only what fits a simple software or subscription product: pick one honest guarantee, one way to pay (monthly or yearly), and the top 4 buyer worries with a short answer each. Skip bonus stacking and fake scarcity or countdown timers. Write guarantee.md in the output folder."
+   },
+   {
+    "id": "copy",
+    "skill": "copywriting",
+    "goal": "Write the words for the pricing page: headline, plan cards, comparison, questions and buttons.",
+    "takes": [
+     "product_brief",
+     "pricing-plan.md",
+     "guarantee.md"
+    ],
+    "produces": "pricing-page-copy.md",
+    "checkpoint": true,
+    "how": "Write pricing-page-copy.md in one pass. State the situation in one line first (usually 'blank brief'). Use only facts from the files: do not invent customer counts, testimonials or results; use [NEED: ...] for missing proof. Do not add sections the person did not need."
+   },
+   {
+    "id": "test",
+    "skill": "ab-testing",
+    "goal": "Plan a simple, honest test of your first price so you can learn from real visitors.",
+    "takes": [
+     "pricing-plan.md",
+     "pricing-page-copy.md",
+     "traffic"
+    ],
+    "produces": "price-test-plan.md",
+    "checkpoint": false,
+    "how": "Write price-test-plan.md in plain English: one question to answer, the two versions, what to count, how many visitors are needed, and when to stop. If traffic is too low for a proper split test, say so plainly and suggest asking 10 to 15 buyers directly instead."
+   }
+  ],
+  "skills": [
+   "pricing",
+   "offers",
+   "copywriting",
+   "ab-testing"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/pricing-page.zip",
+  "bytes": 117711,
+  "sha256": "dc31fe789b661f94df9c313de546893287fd8ebbe52b898f1758fe92c911745d",
+  "conductor_zip": "dist/recipes/conductors/recipe-pricing-page.zip",
+  "conductor_sha256": "2aad4ca484a3173a8a7c5f824d479bc3c4402addb6d220bd6372f63ddd3289b8",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
+ },
+ {
+  "slug": "repurpose-one-into-ten",
+  "title": "Turn one piece into ten",
+  "one_liner": "Take one article, video script or newsletter you already made and get ten ready-to-post pieces for different platforms, with picture briefs.",
+  "audience": "creator",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "source_piece",
+    "ask": "Paste the one piece you want to reuse (article, newsletter, script or transcript).",
+    "required": true
+   },
+   {
+    "name": "platforms",
+    "ask": "Which platforms do you post on (for example Instagram, LinkedIn, X, TikTok, a newsletter)?",
+    "required": true
+   },
+   {
+    "name": "voice_sample",
+    "ask": "Paste two or three posts you wrote that sound like you. The new pieces will match them. (optional)",
+    "required": false
+   },
+   {
+    "name": "link",
+    "ask": "The web address to point people to, if there is one. (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "posts-draft.md",
+   "newsletter-section.md",
+   "graphic-briefs.md",
+   "ten-pieces.md"
+  ],
+  "first_prompt": "Run the repurpose-one-into-ten recipe. I post on: <platforms>. I will paste the piece I want to reuse.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "starter",
+  "related": [
+   "content-week",
+   "make-writing-human",
+   "podcast-episode-kit"
+  ],
+  "featured": true,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "posts",
+    "skill": "social",
+    "goal": "Pick the best moments from your piece and turn eight of them into posts and short video scripts for your platforms.",
+    "takes": [
+     "source_piece",
+     "platforms",
+     "voice_sample",
+     "link"
+    ],
+    "produces": "posts-draft.md",
+    "checkpoint": true,
+    "how": "Write posts-draft.md directly with a short table of the moments you picked, then eight numbered pieces (a mix of text posts, a thread, a carousel outline, and two short video scripts) that each work without the original. Use only facts from source_piece. No calendars, strategy or engagement advice. Ask at most 2 questions."
+   },
+   {
+    "id": "newsletter",
+    "skill": "copywriting",
+    "goal": "Write a newsletter section and a short link-in-bio blurb with three subject lines from the same piece.",
+    "takes": [
+     "source_piece",
+     "posts-draft.md",
+     "voice_sample",
+     "link"
+    ],
+    "produces": "newsletter-section.md",
+    "checkpoint": false,
+    "how": "Write about 150 to 250 words as piece 9 and the blurb plus three subject lines as piece 10. Use only facts from source_piece. Match voice_sample if given."
+   },
+   {
+    "id": "graphics",
+    "skill": "image",
+    "goal": "Write short briefs for the pictures that go with the posts.",
+    "takes": [
+     "posts-draft.md"
+    ],
+    "produces": "graphic-briefs.md",
+    "checkpoint": false,
+    "how": "Write briefs only for the carousel, the quote post and one cover image: text on image, layout, size, colours. Do not generate images or ask for API keys."
+   },
+   {
+    "id": "polish",
+    "skill": "copy-editing",
+    "goal": "Tighten all ten pieces and put them in one file in posting order.",
+    "takes": [
+     "posts-draft.md",
+     "newsletter-section.md",
+     "graphic-briefs.md"
+    ],
+    "produces": "ten-pieces.md",
+    "checkpoint": true,
+    "how": "Number the ten pieces, edit lightly, keep the person's voice, and add a suggested order over two weeks. Add no new facts. Save everything as ten-pieces.md."
+   }
+  ],
+  "skills": [
+   "social",
+   "copywriting",
+   "image",
+   "copy-editing"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/repurpose-one-into-ten.zip",
+  "bytes": 137031,
+  "sha256": "466b75cd9ad9e80690b05786f6c78fa90f0cf1ce359aec4f101f9e555f30010c",
+  "conductor_zip": "dist/recipes/conductors/recipe-repurpose-one-into-ten.zip",
+  "conductor_sha256": "e6b9f4a2345df0226511d6a430bb777fcc8383ba0cb77eca520980ce20ff3b93",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
+ },
+ {
   "slug": "research-paper",
   "title": "Research paper",
   "one_liner": "Find sources, review the literature, polish your draft, critique it and make talk slides.",
@@ -762,6 +2950,10 @@
   ],
   "first_prompt": "Run the research-paper recipe for the topic: <my topic>",
   "version": "1.0.0",
+  "category": "study-and-teach",
+  "difficulty": "standard",
+  "featured": false,
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "sources",
@@ -838,6 +3030,245 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
  },
  {
+  "slug": "scholarship-or-grant-application",
+  "title": "Write a scholarship or grant application",
+  "one_liner": "Find your real story, draft the essay or statement to the funder's rules, make it sound like you and trim it to the word limit.",
+  "audience": "student",
+  "time_estimate": "45 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "prompt_and_rules",
+    "ask": "Paste the funder's question or prompt and the rules: word limit, what they say they look for, and the deadline.",
+    "required": true
+   },
+   {
+    "name": "about_me",
+    "ask": "Tell us about yourself: what you study or do, what you have done so far, what the money would let you do. Rough notes are fine.",
+    "required": true
+   },
+   {
+    "name": "writing_sample",
+    "ask": "A paragraph you wrote that sounds like you (optional; used to match your voice).",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "my-story.md",
+   "application-draft.md",
+   "application-voice.md",
+   "application-final.md"
+  ],
+  "first_prompt": "Run the scholarship-or-grant-application recipe. The prompt and rules are: <paste them>",
+  "version": "1.0.0",
+  "category": "study-and-teach",
+  "difficulty": "standard",
+  "related": [
+   "portfolio-case-study",
+   "make-writing-human"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "story",
+    "skill": "interview-me",
+    "goal": "Find the true story behind your application and what the funder should remember.",
+    "takes": [
+     "prompt_and_rules",
+     "about_me"
+    ],
+    "produces": "my-story.md",
+    "checkpoint": true,
+    "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached, and focus on why this matters to the person, one specific moment, and what they will do with the money. Read the prompt and about_me first so you do not ask what they answer. Write the restated story (the one moment, the point, the plan for the funds, what is not to be mentioned) directly into my-story.md in the output folder. Do not save anywhere else and do not hand off."
+   },
+   {
+    "id": "draft",
+    "skill": "doc-coauthoring",
+    "goal": "Write a first full draft that answers the prompt and fits the funder's rules.",
+    "takes": [
+     "my-story.md",
+     "prompt_and_rules",
+     "about_me"
+    ],
+    "produces": "application-draft.md",
+    "checkpoint": false,
+    "how": "Do not run the skill's three interactive stages or reader testing. Write the draft in one pass from the files named, in the first person, answering the prompt directly and staying near the word limit. Use only facts the person gave; mark any missing fact as [ADD: ...] instead of inventing it. Offer the co-authoring review as optional afterwards."
+   },
+   {
+    "id": "voice",
+    "skill": "humanizer",
+    "goal": "Remove the stiff, generic feel so it sounds like you.",
+    "takes": [
+     "application-draft.md",
+     "writing_sample"
+    ],
+    "produces": "application-voice.md",
+    "checkpoint": false,
+    "how": "Edit prose only. Keep every fact, number, name and [ADD: ...] marker. Use the writing sample for style if given. Write to a new file; do not overwrite application-draft.md."
+   },
+   {
+    "id": "finish",
+    "skill": "copy-editing",
+    "goal": "Fix errors, trim to the word limit and check the essay against the funder's rules.",
+    "takes": [
+     "application-voice.md",
+     "prompt_and_rules"
+    ],
+    "produces": "application-final.md",
+    "checkpoint": true,
+    "how": "Run the clarity and proofreading passes; do not add facts. Put the final text first, then a short checklist: word count against the limit, each thing the funder says it looks for (met or not), and any [ADD: ...] left to fill. End with: 'Your words and your facts: check everything is true before you submit.'"
+   }
+  ],
+  "skills": [
+   "interview-me",
+   "doc-coauthoring",
+   "humanizer",
+   "copy-editing"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/scholarship-or-grant-application.zip",
+  "bytes": 315506,
+  "sha256": "b2a86a8aa1bed7a331e6c20f8f01b1da36934bf7ea5b603ee8be727f39dfb319",
+  "conductor_zip": "dist/recipes/conductors/recipe-scholarship-or-grant-application.zip",
+  "conductor_sha256": "5de5cd482dd0716a3e46ea6a20913dbc43673e84632e90b01a2d91159d488d76",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/scholarship-or-grant-application.zip"
+ },
+ {
+  "slug": "seo-article-from-keyword",
+  "title": "SEO article from a keyword",
+  "one_liner": "Turn one search phrase and your own real experience into a brief, a finished article and the markup search engines read.",
+  "audience": "marketer",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "keyword",
+    "ask": "What search phrase should the article rank for? (for example: how to price handmade candles)",
+    "required": true
+   },
+   {
+    "name": "business_description",
+    "ask": "What does your business do, and who is the article for?",
+    "required": true
+   },
+   {
+    "name": "my_experience",
+    "ask": "Paste your own real facts, numbers, stories and examples to use in the article. The article will not invent any.",
+    "required": true
+   },
+   {
+    "name": "website_url",
+    "ask": "Your website address, if you have one. (optional)",
+    "required": false
+   },
+   {
+    "name": "competitor_notes",
+    "ask": "Notes or links on the pages that already rank for this phrase. (optional; if skipped, the competitor part of the brief is marked unverified)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "article-brief.md",
+   "article-draft.md",
+   "article.md",
+   "article-schema.json"
+  ],
+  "first_prompt": "Run the seo-article-from-keyword recipe. My keyword is: <search phrase>. My business: <one sentence>.",
+  "version": "1.0.0",
+  "category": "market-and-grow",
+  "difficulty": "standard",
+  "related": [
+   "content-week",
+   "seo-site-audit",
+   "make-writing-human"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "repurpose-one-into-ten",
+    "why": "Turn the article into ten pieces.",
+    "feeds": {
+     "article.md": "source_piece"
+    }
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "brief",
+    "skill": "seo-content-brief",
+    "goal": "Plan the article: search intent, outline with section lengths, title and description, and what new value it adds.",
+    "takes": [
+     "keyword",
+     "business_description",
+     "website_url",
+     "competitor_notes"
+    ],
+    "produces": "article-brief.md",
+    "checkpoint": true,
+    "how": "Use new-page mode. If you cannot browse the web, say so at the top, base the competitor and gap parts only on competitor_notes and mark them UNVERIFIED. Never invent competitor URLs, rankings or search volumes. Write article-brief.md directly."
+   },
+   {
+    "id": "draft",
+    "skill": "copywriting",
+    "goal": "Write the full article in one pass, following the brief and using only the person's own facts.",
+    "takes": [
+     "article-brief.md",
+     "my_experience"
+    ],
+    "produces": "article-draft.md",
+    "checkpoint": false,
+    "how": "Write the whole article from the outline in one pass. Use only facts from my_experience. Where a fact is missing, write [ADD: what is needed] instead of inventing it. No made-up statistics, quotes or customers. Ask at most 2 questions."
+   },
+   {
+    "id": "edit",
+    "skill": "copy-editing",
+    "goal": "Tighten the article, fix clarity and remove machine-sounding phrases.",
+    "takes": [
+     "article-draft.md",
+     "article-brief.md"
+    ],
+    "produces": "article.md",
+    "checkpoint": true,
+    "how": "Work on the whole article and save the full edited version as article.md. Add a short 'Edit notes' list at the end. Do not add new facts."
+   },
+   {
+    "id": "schema",
+    "skill": "seo-schema",
+    "goal": "Generate the Article markup for the page.",
+    "takes": [
+     "article.md",
+     "article-brief.md"
+    ],
+    "produces": "article-schema.json",
+    "checkpoint": false,
+    "how": "Generate only; do not run detection scripts or fetch pages. Write an Article JSON-LD block as article-schema.json with [ADD: ...] placeholders for author, dates and page URL."
+   }
+  ],
+  "skills": [
+   "seo-content-brief",
+   "copywriting",
+   "copy-editing",
+   "seo-schema"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/seo-article-from-keyword.zip",
+  "bytes": 83694,
+  "sha256": "e00d74531bb51f174d17e9ccc83b11a3f5ec05bc5ea83d47353f910d0515bd77",
+  "conductor_zip": "dist/recipes/conductors/recipe-seo-article-from-keyword.zip",
+  "conductor_sha256": "a1e3c8898f5d7daa731f94c096769e7d26294bf69b5f3a4f65b4f63330eb937a",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-article-from-keyword.zip"
+ },
+ {
   "slug": "seo-site-audit",
   "title": "SEO site audit",
   "one_liner": "Find why a site is not ranking and get a prioritised fix list.",
@@ -862,6 +3293,16 @@
   ],
   "first_prompt": "Run the seo-site-audit recipe for: <my website address>",
   "version": "1.0.0",
+  "category": "market-and-grow",
+  "difficulty": "standard",
+  "featured": false,
+  "next": [
+   {
+    "recipe": "seo-article-from-keyword",
+    "why": "Write the first article the audit recommends."
+   }
+  ],
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "audit",
@@ -930,10 +3371,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/seo-site-audit.zip",
-  "bytes": 86648,
-  "sha256": "c35d5b23a91232775059d716983f34681481f6749fc753e6a3eff7e05aad4ed3",
+  "bytes": 86899,
+  "sha256": "5e4bcce19f3f15fd24b7a2cfa54ac0a673f67813bb3a5a54c8313627a1938dce",
   "conductor_zip": "dist/recipes/conductors/recipe-seo-site-audit.zip",
-  "conductor_sha256": "e664cfd28fde2ad84a6512dbf98ea61d56bfa805b3bb4f91f5dda0eaed45b2c7",
+  "conductor_sha256": "4c95c62bf88ebf9cf71a4179b64117b811c2df97ebdb083fb7914c7a6322715b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
  },
  {
@@ -972,6 +3413,16 @@
   ],
   "first_prompt": "Run the ship-a-feature recipe for: <describe the feature>",
   "version": "1.0.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "featured": false,
+  "next": [
+   {
+    "recipe": "api-docs-from-code",
+    "why": "Document what you just built."
+   }
+  ],
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "spec",
@@ -1056,11 +3507,116 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/ship-a-feature.zip",
-  "bytes": 78635,
-  "sha256": "0f35488c60a9b1f6e5ffdec16bf5118728bf966ae27692dc0e0d89e65586c871",
+  "bytes": 79120,
+  "sha256": "0d5a76d103da7e6c3f35c7025bd7b5e88298067f8a62f9f798e23b5a7ba2e054",
   "conductor_zip": "dist/recipes/conductors/recipe-ship-a-feature.zip",
-  "conductor_sha256": "7237967a0edd62ec539ec8a84e3000b4f1340e5b9fe58f16673da4c62a202fa8",
+  "conductor_sha256": "d28eb058beca295bfb5a541d80a74a9b075b891ff5b140b60084a31795950a2e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-feature.zip"
+ },
+ {
+  "slug": "user-research-synthesis",
+  "title": "Make sense of your user research",
+  "one_liner": "Turn a pile of interview notes into clear themes, a ranked list of opportunities and a short readout for your team.",
+  "audience": "pm",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "interview_notes",
+    "ask": "Paste your notes or transcripts from 3 or more customer or user conversations. Rough notes are fine. Please mark which notes belong to which person.",
+    "required": true
+   },
+   {
+    "name": "research_question",
+    "ask": "What were you trying to find out? One or two sentences.",
+    "required": true
+   },
+   {
+    "name": "readout_audience",
+    "ask": "Who will read the summary (team, leadership, a client) and what do they need to decide? (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "research-themes.md",
+   "opportunities.md",
+   "research-readout.md"
+  ],
+  "first_prompt": "Run the user-research-synthesis recipe. I was trying to find out: <your research question>. My notes are: <paste notes>",
+  "version": "1.0.0",
+  "category": "work-with-data",
+  "difficulty": "starter",
+  "related": [
+   "customer-interview-kit",
+   "prd-from-rough-idea",
+   "validate-an-idea"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "recipe": "prd-from-rough-idea",
+    "why": "Turn what you learned into a plan.",
+    "feeds": {
+     "opportunities.md": "rough_idea"
+    }
+   }
+  ],
+  "added": "2026-12-20",
+  "steps": [
+   {
+    "id": "themes",
+    "skill": "customer-research",
+    "goal": "Find the recurring pains, goals and surprises across the notes and say how sure you can be of each.",
+    "takes": [
+     "interview_notes",
+     "research_question"
+    ],
+    "produces": "research-themes.md",
+    "checkpoint": true,
+    "how": "Use only the 'analyze existing research' approach. Quote people exactly as written in the notes and never invent a quote. Give each theme a confidence label (high, medium or low) and how many of the people raised it. If there are fewer than 5 people, say plainly that these are early signals. Do not build personas. Write research-themes.md in the output folder."
+   },
+   {
+    "id": "opportunities",
+    "skill": "product-manager-toolkit",
+    "goal": "Turn the themes into opportunities (problems worth solving) and rank them.",
+    "takes": [
+     "research-themes.md",
+     "research_question"
+    ],
+    "produces": "opportunities.md",
+    "checkpoint": false,
+    "how": "Use the opportunity and jobs-to-be-done thinking and a simple value-versus-effort or RICE ranking. Write opportunities.md directly. Do not run the interview analyzer script on already-summarised themes. Label every score a guess. For each opportunity add 'what would prove this wrong'. Do not propose solutions for more than the top 3."
+   },
+   {
+    "id": "readout",
+    "skill": "doc-coauthoring",
+    "goal": "Write a short readout that tells the team what you learned and what to do next.",
+    "takes": [
+     "research-themes.md",
+     "opportunities.md",
+     "readout_audience"
+    ],
+    "produces": "research-readout.md",
+    "checkpoint": true,
+    "how": "Write the readout in one pass from the two files. Do not run the skill's interactive stages or reader testing; ask only for missing facts. Maximum 2 pages: what we asked, who we talked to (count only), 3 to 5 findings with evidence, what we are not sure about, recommended next steps. End with a line: 'Draft for the researcher to review before sharing.'"
+   }
+  ],
+  "skills": [
+   "customer-research",
+   "product-manager-toolkit",
+   "doc-coauthoring"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/user-research-synthesis.zip",
+  "bytes": 53650,
+  "sha256": "ed1df92f768b710f52e37bf323f2df67eca9a2a8fc4f3dcf2841a5382e12f695",
+  "conductor_zip": "dist/recipes/conductors/recipe-user-research-synthesis.zip",
+  "conductor_sha256": "85aa17b04db4f985603423dbb93acdeee6017dcc4ecedb9cd720f6572909c645",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/user-research-synthesis.zip"
  },
  {
   "slug": "validate-an-idea",
@@ -1092,6 +3648,30 @@
   ],
   "first_prompt": "Run the validate-an-idea recipe for: <my idea>",
   "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "standard",
+  "featured": true,
+  "next": [
+   {
+    "recipe": "competitor-teardown",
+    "why": "Look closer at the rivals you found.",
+    "feeds": {
+     "competitors.md": "competitors"
+    }
+   },
+   {
+    "recipe": "brand-kit",
+    "why": "Give the idea a look and a voice."
+   },
+   {
+    "recipe": "launch-a-product",
+    "why": "Turn the validated idea into launch material.",
+    "feeds": {
+     "clarified-idea.md": "product_brief"
+    }
+   }
+  ],
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "clarify",
@@ -1163,10 +3743,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/validate-an-idea.zip",
-  "bytes": 53663,
-  "sha256": "9ceaa675f7c662e69c61a433c86a5426b4e305691862932754b3e0eeab75271b",
+  "bytes": 53980,
+  "sha256": "cb26bf475a650daf14785fb94ca1c6f0ac11ecd4e641883f76a74c80998be0b6",
   "conductor_zip": "dist/recipes/conductors/recipe-validate-an-idea.zip",
-  "conductor_sha256": "b1eff50d924a748a2162d616e6f9f48cb9a6004d3feb474c1c75c21390821427",
+  "conductor_sha256": "16f3b97def14f2670dc86e6464e99d776021ba957d0e076474147992e073c187",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/validate-an-idea.zip"
  },
  {
@@ -1205,6 +3785,10 @@
   ],
   "first_prompt": "Run the win-a-client recipe. The client is: <describe the client>",
   "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "featured": false,
+  "added": "2026-12-01",
   "steps": [
    {
     "id": "insights",

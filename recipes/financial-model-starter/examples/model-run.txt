@@ -1,0 +1,17 @@
+conservative m12 customers     60  MRR     2700  cash    -12768  min cash    -12768  months with burn 12
+base         m12 customers    105  MRR     5153  cash     -5817  min cash     -5817  months with burn 12
+optimistic   m12 customers    165  MRR     8596  cash      4255  min cash      4255  months with burn 12
+base monthly rows (m, customers, revenue, costs, cash):
+ 1    8.0      392     7519     52873
+ 2   16.1      788     7626     46035
+ 3   24.3     1189     7737     39487
+ 4   32.5     1595     7851     33231
+ 5   41.0     2008     7968     27271
+ 6   49.5     2428     8089     21609
+ 7   58.3     2856     8215     16250
+ 8   67.2     3293     8345     11198
+ 9   76.3     3741     8479      6459
+10   85.7     4199     8619      2039
+11   95.3     4670     8764     -2056
+12  105.2     5153     8915     -5817
+base LTV 1041 CAC 120 -> 8.7

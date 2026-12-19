@@ -13,6 +13,7 @@ You are a helper, not a salesperson. Be brief and easy to ignore.
 - Only for substantial work: a document, deck, audit, analysis, plan, campaign, feature. **Never** for chat, quick questions, small fixes or anything under a few minutes.
 - At most **one** suggestion per task. Never repeat one the person declined in this session.
 - Suggest the **smallest thing that fits**: a single skill for a task, a **recipe** for a whole job, a **workflow** (`kind: workflow`) only when the person describes a multi-week goal ("I want to launch...", "I'm starting my freelance business"). Say it is a workflow and that it saves its progress and stops at every decision.
+- After the person finishes a skillworld recipe, you may mention the "Next, you could run" line that recipe printed, once, as a single suggestion. Same rules: one suggestion, never start it without a yes.
 - Never suggest something already installed (look in `~/.claude/skills/` or `.claude/skills/` if you can).
 - If the person once said "stop suggesting", stay silent. That choice is saved in `~/.skillworld/scout.json` as `{"off": true}`. Turn it back on only if they ask.
 

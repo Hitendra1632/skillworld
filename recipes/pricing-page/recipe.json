@@ -1,0 +1,108 @@
+{
+ "slug": "pricing-page",
+ "title": "Build a pricing page from scratch",
+ "one_liner": "Choose your plans and prices, add a guarantee, write the pricing page and plan a simple price test.",
+ "audience": "founder",
+ "time_estimate": "40 min",
+ "needs": [
+  "nothing"
+ ],
+ "inputs": [
+  {
+   "name": "product_brief",
+   "ask": "What do you sell, who is it for, and what do they pay for it today (if anything)? A few sentences is enough.",
+   "required": true
+  },
+  {
+   "name": "competitor_prices",
+   "ask": "What do similar products or alternatives charge? Paste any prices you know. (optional; unknown prices will be marked [to confirm])",
+   "required": false
+  },
+  {
+   "name": "customer_feedback",
+   "ask": "Has anyone said anything about price, or how much they would pay? Paste it. (optional)",
+   "required": false
+  },
+  {
+   "name": "traffic",
+   "ask": "Roughly how many people visit your site per month, and how many sign up? (optional; used to say if a price test is realistic)",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "pricing-plan.md",
+  "guarantee.md",
+  "pricing-page-copy.md",
+  "price-test-plan.md"
+ ],
+ "steps": [
+  {
+   "id": "plan",
+   "skill": "pricing",
+   "goal": "Choose what you charge for, 2 or 3 plans, and a first price for each.",
+   "takes": [
+    "product_brief",
+    "competitor_prices",
+    "customer_feedback"
+   ],
+   "produces": "pricing-plan.md",
+   "checkpoint": true,
+   "how": "Write pricing-plan.md directly. Do not search the web: use only competitor prices the person gave and mark anything else [to confirm]. Treat all price points as a first bet to learn from, labelled 'starting price, not final'. Keep it to one page: what you charge for, the plans, a price for each with one line of reasoning, and what to change first if nobody buys."
+  },
+  {
+   "id": "guarantee",
+   "skill": "offers",
+   "goal": "Add a fair guarantee and answer the main worries buyers have about paying.",
+   "takes": [
+    "product_brief",
+    "pricing-plan.md"
+   ],
+   "produces": "guarantee.md",
+   "checkpoint": false,
+   "how": "This skill is built for services and courses. Use only what fits a simple software or subscription product: pick one honest guarantee, one way to pay (monthly or yearly), and the top 4 buyer worries with a short answer each. Skip bonus stacking and fake scarcity or countdown timers. Write guarantee.md in the output folder."
+  },
+  {
+   "id": "copy",
+   "skill": "copywriting",
+   "goal": "Write the words for the pricing page: headline, plan cards, comparison, questions and buttons.",
+   "takes": [
+    "product_brief",
+    "pricing-plan.md",
+    "guarantee.md"
+   ],
+   "produces": "pricing-page-copy.md",
+   "checkpoint": true,
+   "how": "Write pricing-page-copy.md in one pass. State the situation in one line first (usually 'blank brief'). Use only facts from the files: do not invent customer counts, testimonials or results; use [NEED: ...] for missing proof. Do not add sections the person did not need."
+  },
+  {
+   "id": "test",
+   "skill": "ab-testing",
+   "goal": "Plan a simple, honest test of your first price so you can learn from real visitors.",
+   "takes": [
+    "pricing-plan.md",
+    "pricing-page-copy.md",
+    "traffic"
+   ],
+   "produces": "price-test-plan.md",
+   "checkpoint": false,
+   "how": "Write price-test-plan.md in plain English: one question to answer, the two versions, what to count, how many visitors are needed, and when to stop. If traffic is too low for a proper split test, say so plainly and suggest asking 10 to 15 buyers directly instead."
+  }
+ ],
+ "fallbacks": {
+  "plan": [
+   "offers",
+   "paywalls"
+  ]
+ },
+ "first_prompt": "Run the pricing-page recipe. My product is: <describe what you sell and who buys it>",
+ "version": "1.0.0",
+ "category": "launch-and-sell",
+ "difficulty": "standard",
+ "related": [
+  "launch-a-product",
+  "validate-an-idea",
+  "win-a-client"
+ ],
+ "featured": false,
+ "added": "2026-12-20"
+}

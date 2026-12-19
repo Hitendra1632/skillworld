@@ -1,88 +1,98 @@
 {
-  "slug": "seo-site-audit",
-  "title": "SEO site audit",
-  "one_liner": "Find why a site is not ranking and get a prioritised fix list.",
-  "audience": "marketer",
-  "time_estimate": "40 min",
-  "needs": [
-    "code execution"
-  ],
-  "inputs": [
-    {
-      "name": "website_url",
-      "ask": "Which website should we audit?",
-      "required": true
-    }
-  ],
-  "outputs": [
-    "audit.md",
-    "technical.md",
-    "content-briefs.md",
-    "schema-fixes.md",
-    "sitemap-notes.md"
-  ],
-  "steps": [
-    {
-      "id": "audit",
-      "skill": "seo-audit",
-      "goal": "Find out why the site is not ranking or lost traffic.",
-      "takes": [
-        "website_url"
-      ],
-      "produces": "audit.md",
-      "checkpoint": true,
-      "how": "Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes."
-    },
-    {
-      "id": "technical",
-      "skill": "seo-technical",
-      "goal": "Check speed, rendering and security headers (the audit already covers crawling and indexing).",
-      "takes": [
-        "website_url",
-        "audit.md"
-      ],
-      "produces": "technical.md",
-      "checkpoint": false,
-      "how": "If the skill's helper scripts are not available, fetch the pages directly where you can; otherwise say what you could not check."
-    },
-    {
-      "id": "briefs",
-      "skill": "seo-content-brief",
-      "goal": "Write briefs for the three highest-value pages to fix or create.",
-      "takes": [
-        "audit.md"
-      ],
-      "produces": "content-briefs.md",
-      "checkpoint": false
-    },
-    {
-      "id": "schema",
-      "skill": "schema",
-      "goal": "Check and suggest structured data for the key pages.",
-      "takes": [
-        "website_url",
-        "audit.md"
-      ],
-      "produces": "schema-fixes.md",
-      "checkpoint": false
-    },
-    {
-      "id": "sitemap",
-      "skill": "seo-sitemap",
-      "goal": "Check the sitemap and note what to change.",
-      "takes": [
-        "website_url"
-      ],
-      "produces": "sitemap-notes.md",
-      "checkpoint": false,
-      "how": "If helper scripts are not available, fetch /robots.txt and /sitemap.xml directly."
-    }
-  ],
-  "fallbacks": {
-    "schema": [
-      "seo-schema"
-    ]
+ "slug": "seo-site-audit",
+ "title": "SEO site audit",
+ "one_liner": "Find why a site is not ranking and get a prioritised fix list.",
+ "audience": "marketer",
+ "time_estimate": "40 min",
+ "needs": [
+  "code execution"
+ ],
+ "inputs": [
+  {
+   "name": "website_url",
+   "ask": "Which website should we audit?",
+   "required": true
+  }
+ ],
+ "outputs": [
+  "audit.md",
+  "technical.md",
+  "content-briefs.md",
+  "schema-fixes.md",
+  "sitemap-notes.md"
+ ],
+ "steps": [
+  {
+   "id": "audit",
+   "skill": "seo-audit",
+   "goal": "Find out why the site is not ranking or lost traffic.",
+   "takes": [
+    "website_url"
+   ],
+   "produces": "audit.md",
+   "checkpoint": true,
+   "how": "Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes."
   },
-  "first_prompt": "Run the seo-site-audit recipe for: <my website address>",
-  "version": "1.0.0"
+  {
+   "id": "technical",
+   "skill": "seo-technical",
+   "goal": "Check speed, rendering and security headers (the audit already covers crawling and indexing).",
+   "takes": [
+    "website_url",
+    "audit.md"
+   ],
+   "produces": "technical.md",
+   "checkpoint": false,
+   "how": "If the skill's helper scripts are not available, fetch the pages directly where you can; otherwise say what you could not check."
+  },
+  {
+   "id": "briefs",
+   "skill": "seo-content-brief",
+   "goal": "Write briefs for the three highest-value pages to fix or create.",
+   "takes": [
+    "audit.md"
+   ],
+   "produces": "content-briefs.md",
+   "checkpoint": false
+  },
+  {
+   "id": "schema",
+   "skill": "schema",
+   "goal": "Check and suggest structured data for the key pages.",
+   "takes": [
+    "website_url",
+    "audit.md"
+   ],
+   "produces": "schema-fixes.md",
+   "checkpoint": false
+  },
+  {
+   "id": "sitemap",
+   "skill": "seo-sitemap",
+   "goal": "Check the sitemap and note what to change.",
+   "takes": [
+    "website_url"
+   ],
+   "produces": "sitemap-notes.md",
+   "checkpoint": false,
+   "how": "If helper scripts are not available, fetch /robots.txt and /sitemap.xml directly."
+  }
+ ],
+ "fallbacks": {
+  "schema": [
+   "seo-schema"
+  ]
+ },
+ "first_prompt": "Run the seo-site-audit recipe for: <my website address>",
+ "version": "1.0.0",
+ "category": "market-and-grow",
+ "difficulty": "standard",
+ "added": "2026-12-01",
+ "featured": false,
+ "next": [
+  {
+   "recipe": "seo-article-from-keyword",
+   "why": "Write the first article the audit recommends."
+  }
+ ]
 }

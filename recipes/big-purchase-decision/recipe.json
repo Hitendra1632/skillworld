@@ -1,0 +1,87 @@
+{
+ "slug": "big-purchase-decision",
+ "title": "Decide on a big purchase",
+ "one_liner": "Work out what you need, score your options in a spreadsheet and get a tough second opinion before you spend.",
+ "audience": "everyday",
+ "time_estimate": "30 min",
+ "needs": [
+  "code execution"
+ ],
+ "inputs": [
+  {
+   "name": "what_to_buy",
+   "ask": "What are you thinking of buying, and why now (for example a washing machine, a laptop, a used car, a sofa)?",
+   "required": true
+  },
+  {
+   "name": "options",
+   "ask": "List the options you are looking at, with price and anything you know about each (size, features, warranty, running costs). Paste from shop pages if you like.",
+   "required": true
+  },
+  {
+   "name": "budget_and_limits",
+   "ask": "Your budget, and any must-haves (size, brand you avoid, delivery date, space at home).",
+   "required": true
+  }
+ ],
+ "outputs": [
+  "needs.md",
+  "options-matrix.xlsx",
+  "council-verdict.md"
+ ],
+ "steps": [
+  {
+   "id": "needs",
+   "skill": "interview-me",
+   "goal": "Pin down what you actually need versus what shops make you think you need.",
+   "takes": [
+    "what_to_buy",
+    "budget_and_limits"
+   ],
+   "produces": "needs.md",
+   "checkpoint": true,
+   "how": "This skill is interactive: ask at most 3 questions, one at a time, each with your best guess attached. Read the inputs first and do not ask what they answer. Write the restated needs (must-haves, nice-to-haves, deal-breakers, the budget ceiling, and weights adding to 100%) directly into needs.md in the output folder. Do not save anywhere else and do not hand off."
+  },
+  {
+   "id": "matrix",
+   "skill": "xlsx",
+   "goal": "Build a spreadsheet that scores each option against your weights and shows the full cost over the years you will use it.",
+   "takes": [
+    "options",
+    "needs.md"
+   ],
+   "produces": "options-matrix.xlsx",
+   "checkpoint": false,
+   "how": "Keep the workbook small. First apply the deal-breakers in needs.md: an option that fails one (for example delivery too late or over budget) is marked out and not scored. Sheet 1: cost over the years of use (price plus running costs; repairs if known), counted once. Sheet 2: the weights from needs.md, one row per option, scores 1-10 and the weighted total by formula. Use only prices and facts from the options input; leave unknown cells empty and highlighted rather than guessing. Add a short legend saying which cells to edit. Recalculate and make sure there are no formula errors."
+  },
+  {
+   "id": "second-opinion",
+   "skill": "council",
+   "goal": "Get four opposing views on the top options, including whether to wait or not buy at all.",
+   "takes": [
+    "needs.md",
+    "options-matrix.xlsx"
+   ],
+   "produces": "council-verdict.md",
+   "checkpoint": true,
+   "how": "The decision is which option to buy, or whether to wait; the council is advisory. If you cannot start helper agents, write all four voices yourself in one pass, with the Skeptic asking whether the purchase is needed. Do not save notes outside the output folder. End with the compact verdict and one line: 'Check prices and reviews yourself before you pay; this does not look them up.'"
+  }
+ ],
+ "fallbacks": {
+  "needs": [
+   "brainstorming"
+  ],
+  "second-opinion": [
+   "andreessen"
+  ]
+ },
+ "first_prompt": "Run the big-purchase-decision recipe. I am thinking of buying: <item> and my options are: <list>",
+ "version": "1.0.0",
+ "category": "everyday-life",
+ "difficulty": "starter",
+ "related": [
+  "choose-between-job-offers"
+ ],
+ "featured": false,
+ "added": "2026-12-20"
+}

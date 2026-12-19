@@ -1,0 +1,99 @@
+{
+ "slug": "portfolio-case-study",
+ "title": "Turn a resume bullet into a portfolio case study",
+ "one_liner": "Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page.",
+ "audience": "jobseeker",
+ "time_estimate": "35 min",
+ "needs": [
+  "code execution"
+ ],
+ "inputs": [
+  {
+   "name": "resume_bullet",
+   "ask": "Paste the resume bullet (or a few lines) about the project you want to showcase.",
+   "required": true
+  },
+  {
+   "name": "project_facts",
+   "ask": "What else can you tell us: the problem, who you worked with, what you did yourself, what you tried, and what changed afterwards (numbers if you have them; say 'not sure' if you do not).",
+   "required": true
+  },
+  {
+   "name": "target_role",
+   "ask": "What kind of job are you showing this for (for example product manager, designer, marketer)?",
+   "required": true
+  },
+  {
+   "name": "writing_sample",
+   "ask": "A paragraph you wrote that sounds like you (optional; used to match your voice).",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "case-study.md",
+  "case-study-final.md",
+  "portfolio-page-plan.md"
+ ],
+ "steps": [
+  {
+   "id": "draft",
+   "skill": "portfolio-case-study-writer",
+   "goal": "Expand the bullet into a full case study: problem, process, solution, results, learnings.",
+   "takes": [
+    "resume_bullet",
+    "project_facts",
+    "target_role"
+   ],
+   "produces": "case-study.md",
+   "checkpoint": true,
+   "how": "Use only facts the person gave. Where a number or detail is missing, write [ADD: what is needed] instead of inventing one; the skill's example figures are samples only and must not appear. Leave image spots as [IMAGE: what to show]. Aim for a 3-5 minute read."
+  },
+  {
+   "id": "voice",
+   "skill": "humanizer",
+   "goal": "Make the draft sound like you, not like a template, without changing any fact.",
+   "takes": [
+    "case-study.md",
+    "writing_sample"
+   ],
+   "produces": "case-study-final.md",
+   "checkpoint": false,
+   "how": "Edit prose only. Keep every number, name, date, [ADD: ...] and [IMAGE: ...] marker exactly. If a writing sample is given use it for style; if not, keep a plain first-person voice. Write the result to the output folder, not over case-study.md. Return the finished text only, then a three-line list of what changed."
+  },
+  {
+   "id": "page-plan",
+   "skill": "interactive-portfolio",
+   "goal": "Plan how this case study appears on your portfolio page so a hiring manager gets it in 30 seconds.",
+   "takes": [
+    "case-study-final.md",
+    "target_role"
+   ],
+   "produces": "portfolio-page-plan.md",
+   "checkpoint": false,
+   "how": "Write a plan only, no code and no website build: a project card (title, one-liner, result), the order of sections on the case study page, which visuals to prepare, and the 30-second test answered for this project. Keep it to one page and to what suits the target role."
+  }
+ ],
+ "fallbacks": {
+  "voice": [
+   "avoid-ai-writing",
+   "content-humanizer",
+   "copy-editing"
+  ]
+ },
+ "first_prompt": "Run the portfolio-case-study recipe. My resume bullet is: <paste bullet>. I am applying for: <role>",
+ "version": "1.0.0",
+ "category": "get-hired",
+ "difficulty": "starter",
+ "related": [
+  "choose-between-job-offers",
+  "make-writing-human"
+ ],
+ "featured": false,
+ "added": "2026-12-20",
+ "next": [
+  {
+   "recipe": "choose-between-job-offers",
+   "why": "When offers come in, compare them clearly."
+  }
+ ]
+}

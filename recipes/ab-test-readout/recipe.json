@@ -1,0 +1,86 @@
+{
+ "slug": "ab-test-readout",
+ "title": "Read the results of an A/B test",
+ "one_liner": "Turn the numbers from a finished A/B test into a fair verdict, the caveats, and a one-page readout your team can act on.",
+ "audience": "analyst",
+ "time_estimate": "20 min",
+ "needs": [
+  "code execution"
+ ],
+ "inputs": [
+  {
+   "name": "results",
+   "ask": "Paste the results: for each variant, the number of visitors and the number who did the thing you wanted (or give a CSV file path).",
+   "required": true
+  },
+  {
+   "name": "hypothesis",
+   "ask": "What did you change and what did you hope would happen?",
+   "required": true
+  },
+  {
+   "name": "test_plan",
+   "ask": "What was the plan: planned visitors per variant, how long it ran, the main measure, anything that must not get worse, and whether anyone checked results early?",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "test-numbers.md",
+  "interpretation.md",
+  "readout.md"
+ ],
+ "steps": [
+  {
+   "id": "numbers",
+   "skill": "pandas-pro",
+   "goal": "Work out the rates, the difference, the uncertainty and the p-value.",
+   "takes": [
+    "results",
+    "hypothesis"
+   ],
+   "produces": "test-numbers.md",
+   "checkpoint": false,
+   "how": "With a small summary table, calculate directly (plain Python is fine); use pandas only for a raw file. Show the formulas and results in test-numbers.md: rates, difference, 95% interval, p-value. Never invent or round away numbers; mark made-up examples EXAMPLE."
+  },
+  {
+   "id": "interpret",
+   "skill": "ab-testing",
+   "goal": "Judge what the numbers do and do not show.",
+   "takes": [
+    "test-numbers.md",
+    "hypothesis",
+    "test_plan"
+   ],
+   "produces": "interpretation.md",
+   "checkpoint": true,
+   "how": "Only use the skill's analysis part: go through its checklist (sample size reached, significance, effect size, guardrails, early peeking, segments). Do not design a new test and do not ask setup questions. Write interpretation.md ending with what the result supports, what it does not, and a suggested decision. Ask the person to confirm before the readout."
+  },
+  {
+   "id": "readout",
+   "skill": "doc-coauthoring",
+   "goal": "Write a one-page readout for the team.",
+   "takes": [
+    "interpretation.md",
+    "test-numbers.md",
+    "hypothesis"
+   ],
+   "produces": "readout.md",
+   "checkpoint": false,
+   "how": "Write readout.md in one pass from the files named; do not run the skill's interactive stages. Keep it to one page: question, result, how sure, recommendation, what is not known. End with: 'Draft for the analyst to review before sharing.'"
+  }
+ ],
+ "fallbacks": {
+  "readout": [
+   "docx"
+  ]
+ },
+ "first_prompt": "Run the ab-test-readout recipe. We changed <what you changed>. Results: <visitors and conversions for each variant>.",
+ "version": "1.0.0",
+ "category": "work-with-data",
+ "difficulty": "starter",
+ "related": [
+  "messy-spreadsheet-to-report"
+ ],
+ "featured": false,
+ "added": "2026-12-20"
+}

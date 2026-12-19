@@ -96,3 +96,9 @@ Tests: `python3 tests/test_orchestrations.py`. Worked examples with the state fi
 The installer reads `downloads/flows.tsv`. Scout indexes workflows (`kind: workflow`) and suggests one only for a multi-week goal.
 Platform notes (subagents, scheduling, project memory): `docs/PLATFORMS.md` section 5.
 Claude Code has no separate plugin for workflows: the conductor is a skill, so `/flow-<slug>` works as a command.
+
+## Sections and paths
+
+- Recipe sections come from each recipe's `category` in `recipe.json`. A section with fewer than 3 recipes merges into a neighbour (see `plan_sections` in `scripts/build_site.py`). Section pages are `recipes/<section>/`.
+- `paths.json` (repo root) lists paths: slug, title, for, goal, recipes (3+ that exist), optional `workflow`. `recipes.py` validates it and writes `data/paths.json`; the site shows them on the home page and on each recipe page. Progress ticks are stored only in the visitor's own browser.
+- `next`, `before`, `feeds`, `also_in` in `recipe.json` build the "Do this next" links and the "Next, you could run" lines in each conductor. They are checked for missing slugs and loops.

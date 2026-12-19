@@ -1,0 +1,11 @@
+--- a/stock.py
++++ b/stock.py
+@@ (new file) @@
++def restock_alerts(items, threshold):
++    alerts = []
++    for item in items:
++        if item["qty"] is not None:
++            if item["qty"] < threshold:
++                if item["name"] not in alerts:
++                    alerts.append(item["name"])
++    return alerts

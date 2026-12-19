@@ -13,6 +13,11 @@ Check that these skills are installed: `content-strategy`, `seo-content-brief`, 
 give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently.
 
+
+## Reuse earlier work
+
+Before asking for inputs, check whether these files from an earlier recipe already exist. If so, offer to use them instead of asking again (the person decides):
+- `./launch-a-product-output/positioning.md` can serve as `topic_and_audience`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

@@ -12,12 +12,13 @@ A recipe whose step has left the final set switches to the first valid fallback.
 dropped from this build with a warning; the run does not fail (same approach as packs.py).
 Usage: python3 scripts/recipes.py
 """
-import hashlib, json, os, sys, zipfile
+import hashlib, json, os, re, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/"
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 FIXED = (2020, 1, 1, 0, 0, 0)
+STEP_LIB = {}
 SENSITIVE = {"win-a-client": "legal (the NDA draft)", "investor-update": "financial"}
 HEALTH_LEGAL_FIN = {"win-a-client", "investor-update"}
 
@@ -46,6 +47,16 @@ def validate(obj, schema, path="recipe"):
     return errs
 
 
+def expand(r, lib):
+    """Steps may say {"use": "<library id>", ...overrides}: the shared definition in recipes/step_library.json is the base."""
+    out = []
+    for st in r.get("steps", []):
+        if isinstance(st, dict) and "use" in st:
+            base = dict(lib.get(st["use"], {"__missing__": st["use"]})); base.update({k: v for k, v in st.items() if k != "use"}); st = base
+        out.append(st)
+    return dict(r, steps=out)
+
+
 def handoffs(r):
     have = {i["name"] for i in r["inputs"]}
     seen_ids, errs = set(), []
@@ -60,7 +71,7 @@ def handoffs(r):
     return errs
 
 
-def conductor(r, steps, names):
+def conductor(r, steps, names, incoming=(), nexts=()):
     lines = [f"- **Step {i}. {s['id']}**: use the `{s['skill']}` skill. {s['goal']} Reads: {', '.join(s['takes'])}. Saves: `{s['produces']}`."
              + (f" How: {s['how']}" if s.get('how') else "")
              + (" **Checkpoint: stop and show the person the result.**" if s["checkpoint"] else "")
@@ -70,6 +81,14 @@ def conductor(r, steps, names):
     if r["slug"] in HEALTH_LEGAL_FIN:
         note = ("\n## Important\n\nThe result includes %s material. Say clearly in the final summary that it is a draft "
                 "for a qualified professional to review, not advice.\n" % SENSITIVE[r["slug"]])
+    reuse = ""
+    if incoming:
+        reuse = "\n## Reuse earlier work\n\nBefore asking for inputs, check whether these files from an earlier recipe already exist. If so, offer to use them instead of asking again (the person decides):\n" + "\n".join(
+            f"- `./{p}-output/{f}` can serve as `{i}`" for p, f, i in incoming) + "\n"
+    nxt = ""
+    if nexts:
+        nxt = ("\n## When you finish\n\nSummarise what the person now has. Then say, in one or two lines, what they could run next (never start it without a yes):\n" +
+               "\n".join(f"- Next, you could run the `{x['recipe']}` recipe: {x['why']}" for x in nexts[:2]) + "\n")
     desc = (f"{r['one_liner']} Use when someone asks for this job ({r['title'].lower()}) or says 'run the {r['slug']} recipe'. "
             f"Runs {len(steps)} installed skills in order and saves the results.")[:900]
     return f"""---
@@ -87,7 +106,7 @@ Check that these skills are installed: {', '.join('`%s`' % n for n in names)}. I
 give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently.
 
-## How to run it
+{reuse}## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:
 {chr(10).join(asks)}
@@ -109,7 +128,7 @@ Never skip a step silently.
 ## Output
 
 {chr(10).join('- `%s`' % o for o in r['outputs'])}
-{note}
+{nxt}{note}
 Skills used keep their own licences; see the credits at https://hitendra1632.github.io/skillworld/recipes/{r['slug']}/.
 """
 
@@ -119,13 +138,49 @@ def readme(r, steps, authors):
     return f"# {r['title']}\n\n{r['one_liner']}\n\n**For:** {r['audience']} · **Time:** {r['time_estimate']} · **Needs:** {', '.join(r['needs'])}\n\n## Steps\n\n{rows}\n\n## Try it\n\n> {r['first_prompt']}\n"
 
 
+def graph_errors(defs):
+    """next/before slugs must exist, feeds must name real outputs and inputs, and the order must have no loops."""
+    errs, edges = [], {k: set() for k in defs}
+    for slug, r in defs.items():
+        for b in r.get("before", []):
+            if b not in defs: errs.append(f"{slug}: before '{b}' does not exist")
+            else: edges[b].add(slug)
+        for n in r.get("next", []):
+            t = n.get("recipe")
+            if t not in defs: errs.append(f"{slug}: next '{t}' does not exist"); continue
+            if not n.get("why"): errs.append(f"{slug}: next '{t}' needs a one-line reason")
+            edges[slug].add(t)
+            for out, inp in (n.get("feeds") or {}).items():
+                if out not in defs[slug].get("outputs", []): errs.append(f"{slug}: feeds '{out}' is not one of its outputs")
+                if inp not in [i["name"] for i in defs[t].get("inputs", [])]: errs.append(f"{slug}: feeds into '{t}' input '{inp}' which does not exist")
+        for x in r.get("related", []):
+            if x not in defs: errs.append(f"{slug}: related '{x}' does not exist")
+    state = {}
+    def visit(n, trail):
+        if state.get(n) == 1: errs.append("loop in next/before: " + " -> ".join(trail + [n])); return
+        if state.get(n) == 2: return
+        state[n] = 1
+        for m in sorted(edges[n]): visit(m, trail + [n])
+        state[n] = 2
+    for k in defs: visit(k, [])
+    return errs
+
+
 def main():
+    global STEP_LIB
+    STEP_LIB = J("recipes/step_library.json") if os.path.exists(os.path.join(ROOT, "recipes", "step_library.json")) else {}
     schema = J("recipes/schema.json")
     skills = {s["name"]: s for s in J("data/skills.json") if s["status"] == "winner"}
     cards = {c["name"]: c for c in J("data/cards.json")}
     dl = {d["name"]: d for d in J("data/downloads.json") if d.get("zip_file") and os.path.exists(os.path.join(ROOT, d["zip_file"]))}
     os.makedirs(os.path.join(ROOT, "dist", "recipes", "conductors"), exist_ok=True)
     out, review, problems = [], [], 0
+    ALL = {d: expand(J(f"recipes/{d}/recipe.json"), STEP_LIB) for d in os.listdir(os.path.join(ROOT, "recipes")) if os.path.isfile(os.path.join(ROOT, "recipes", d, "recipe.json"))}
+    for e in graph_errors(ALL): problems += 1; print("ERROR graph:", e)
+    INCOMING = {}
+    for p_, pr in ALL.items():
+        for n_ in pr.get("next", []):
+            for f_, i_ in (n_.get("feeds") or {}).items(): INCOMING.setdefault(n_["recipe"], []).append((p_, f_, i_))
 
     def usable(name, dev):
         s, c = skills.get(name), cards.get(name)
@@ -136,8 +191,8 @@ def main():
         return None
 
     for slug in sorted(d for d in os.listdir(os.path.join(ROOT, "recipes")) if os.path.isfile(os.path.join(ROOT, "recipes", d, "recipe.json"))):
-        r = J(f"recipes/{slug}/recipe.json")
-        errs = validate(r, schema) + handoffs(r)
+        r = expand(J(f"recipes/{slug}/recipe.json"), STEP_LIB)
+        errs = [f"unknown step library id '{x['__missing__']}'" for x in r["steps"] if "__missing__" in x] or (validate(r, schema) + handoffs(r))
         if r["slug"] != slug: errs.append("slug does not match folder")
         if errs:
             problems += 1; print(f"ERROR recipe {slug}: " + "; ".join(errs)); continue
@@ -158,7 +213,7 @@ def main():
         for f in used_fb: review.append({"slug": slug, "kind": "fallback", **f})
         names = list(dict.fromkeys(s["skill"] for s in steps))
         authors = {n: skills[n]["repo"].split("/")[0] for n in names}
-        cond_md, readme_md = conductor(r, steps, names), readme(r, steps, authors)
+        cond_md, readme_md = conductor(r, steps, names, INCOMING.get(slug, []), r.get("next", [])), readme(r, steps, authors)
         open(os.path.join(ROOT, "recipes", slug, "SKILL.md"), "w").write(cond_md)
         open(os.path.join(ROOT, "recipes", slug, "README.md"), "w").write(readme_md)
         credits = "\n".join(f"- {n}: {skills[n]['repo']} ({skills[n]['license']})" for n in names)
@@ -184,12 +239,24 @@ def main():
             z.writestr(zipfile.ZipInfo(f"{slug}-recipe/START-HERE.md", FIXED), "\n".join(md))
         ex = os.path.join(ROOT, "recipes", slug, "examples")
         out.append({**{k: r[k] for k in ("slug", "title", "one_liner", "audience", "time_estimate", "needs", "inputs", "outputs", "first_prompt", "version")},
+                    **{k: r.get(k) for k in ("category", "difficulty", "related", "featured", "also_in", "before", "next", "feeds", "added") if r.get(k) is not None},
                     "steps": steps, "skills": names, "fallbacks_used": used_fb,
                     "has_example": os.path.isdir(ex) and bool(os.listdir(ex)),
                     "sensitive": r["slug"] in HEALTH_LEGAL_FIN,
                     "zip_file": f"dist/recipes/{slug}.zip", "bytes": os.path.getsize(bpath), "sha256": hashlib.sha256(open(bpath, "rb").read()).hexdigest(),
                     "conductor_zip": f"dist/recipes/conductors/recipe-{slug}.zip", "conductor_sha256": hashlib.sha256(cb).hexdigest(),
                     "download_url": BASE + f"{slug}.zip"})
+    built = {r["slug"]: r for r in out}
+    paths, pp = [], os.path.join(ROOT, "paths.json")
+    for pt in (json.load(open(pp)) if os.path.exists(pp) else []):
+        miss = [x for x in pt["recipes"] if x not in built]
+        if miss or len(pt["recipes"]) < 3:
+            print(f"WARN path {pt['slug']} dropped: " + (f"recipes not built: {', '.join(miss)}" if miss else "fewer than 3 recipes")); review.append({"slug": pt["slug"], "kind": "path-dropped", "reason": ", ".join(miss)}); continue
+        mins = 0
+        for x in pt["recipes"]:
+            m = re.search(r"(\d+)", built[x]["time_estimate"]); mins += int(m.group(1)) if m else 30
+        paths.append(dict(pt, minutes=mins, total_time=f"about {mins} min"))
+    json.dump(paths, open(os.path.join(ROOT, "data", "paths.json"), "w"), indent=1)
     json.dump(out, open(os.path.join(ROOT, "data", "recipes.json"), "w"), indent=1)
     json.dump(review, open(os.path.join(ROOT, "data", "recipes_review.json"), "w"), indent=1)
     print(f"{len(out)} recipes built, {len([x for x in review if x['kind']=='dropped'])} dropped, {len([x for x in review if x['kind']=='fallback'])} fallbacks in use, {problems} invalid")

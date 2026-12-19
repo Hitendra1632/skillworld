@@ -248,6 +248,78 @@ def recipe_install(rc, root):
     return tabs + app + code
 
 
+SECTIONS = [("start-and-validate", "Start and validate", "Test an idea before you spend time building it."),
+            ("launch-and-sell", "Launch and sell", "Get a product out and win your first customers."),
+            ("market-and-grow", "Market and grow", "Be found, post steadily and keep people coming back."),
+            ("get-hired", "Get hired", "CVs, interviews and the offer."),
+            ("work-with-data", "Work with data", "Turn spreadsheets and notes into clear reports."),
+            ("write-and-publish", "Write and publish", "Draft, polish and send out writing that sounds like you."),
+            ("study-and-teach", "Study and teach", "Research, study guides and lesson plans."),
+            ("design-and-brand", "Design and brand", "Look like a real company, then critique and fix."),
+            ("build-software", "Build software", "Ship features, fix bugs and understand a codebase."),
+            ("everyday-life", "Everyday life", "Plans and comparisons for life outside work.")]
+
+
+def plan_sections(recipes):
+    """Sections with fewer than 3 recipes merge into their larger neighbour. Returns [(id, title, help, [recipes])] and a category->section map."""
+    ids = [s[0] for s in SECTIONS]; info = {s[0]: s for s in SECTIONS}
+    cnt = {i: sum(1 for r in recipes if r.get("category") == i) for i in ids}
+    target = {i: i for i in ids}
+    pref = {"get-hired": "study-and-teach", "everyday-life": "study-and-teach", "design-and-brand": "write-and-publish"}
+    keep = set(pref.values())
+    for k, sid in enumerate(ids):
+        if 0 < cnt[sid] < 3 and sid not in keep:
+            if sid in pref and cnt.get(pref[sid], 0) > 0: target[sid] = pref[sid]; continue
+            c = [ids[j] for j in (k + 1, k - 1) if 0 <= j < len(ids) and cnt[ids[j]] > 0]
+            if c: target[sid] = max(c, key=lambda x: cnt[x])
+    for _ in range(3):
+        target = {k: target[v] for k, v in target.items()}
+    groups = {}
+    for sid in ids:
+        if cnt[sid]: groups.setdefault(target[sid], []).append(sid)
+    out = []
+    for sid in ids:
+        if sid not in groups: continue
+        parts = sorted(groups[sid], key=ids.index)
+        title = info[parts[0]][1] + "".join(", " + info[p][1][0].lower() + info[p][1][1:] for p in parts[1:])
+        helptxt = " ".join(info[p][2] for p in parts)
+        out.append((sid, title, helptxt, [r for r in recipes if target.get(r.get("category")) == sid]))
+    return out, target
+
+
+def is_new(rc, today):
+    try: return (dt.date.fromisoformat(today) - dt.date.fromisoformat(rc.get("added", "2000-01-01"))).days <= 7
+    except Exception: return False
+
+
+def popular(recipes):
+    """Recipes with the most downloads in the last 7 days, from data/usage.csv. Empty until there is enough data."""
+    import csv
+    p = os.path.join(ROOT, "data", "usage.csv")
+    if not os.path.exists(p): return []
+    rows = list(csv.DictReader(open(p)))
+    dates = sorted({r["date"] for r in rows})
+    if len(dates) < 2: return []
+    last = dates[-1]; base = next((d for d in dates if (dt.date.fromisoformat(last) - dt.date.fromisoformat(d)).days <= 7), dates[0])
+    cur = {r["asset"]: int(r["downloads"]) for r in rows if r["date"] == last}; old = {r["asset"]: int(r["downloads"]) for r in rows if r["date"] == base}
+    score = {rc["slug"]: cur.get(rc["slug"] + ".zip", 0) - old.get(rc["slug"] + ".zip", 0) for rc in recipes}
+    top = sorted((s for s in recipes if score[s["slug"]] > 0), key=lambda s: -score[s["slug"]])[:4]
+    return top if sum(score[s["slug"]] for s in top) >= 5 else []
+
+
+def mini(rc, root=""):
+    return (f'<a class="mini" href="{root}recipes/{rc["slug"]}/"><span class="aud" data-aud="{E(rc["audience"])}">{E(rc["audience"])}</span>'
+            f'<b>{E(rc["title"])}</b><small>{E(rc["one_liner"])}</small></a>')
+
+
+def path_card(pt, built, flows_by_slug, root=""):
+    items = "".join(f'<li><label><input type="checkbox" data-r="{x}" aria-label="Done: {E(built[x]["title"])}"><a href="{root}recipes/{x}/">{E(built[x]["title"])}</a></label></li>' for x in pt["recipes"])
+    wf = flows_by_slug.get(pt.get("workflow", ""))
+    wf_h = f'<p class="note">Want this run for you, with saved progress? Use the <a href="{root}workflows/{wf["slug"]}/">{E(wf["title"])}</a> workflow.</p>' if wf else ""
+    return (f'<article class="pathc" data-path="{E(pt["slug"])}" data-t="{E((pt["title"] + " " + pt["goal"]).lower())}"><h3>{E(pt["title"])}</h3><p>{E(pt["goal"])}</p>'
+            f'<ol class="pline">{items}</ol><p class="rmeta"><span>{len(pt["recipes"])} recipes</span><span>{E(pt["total_time"])}</span><span class="pprog"></span></p>{wf_h}</article>')
+
+
 def flow_install(f, root):
     uid = "f-" + f["slug"]
     sh = f"curl -fsSL {BASE}/install.sh | bash -s -- "
@@ -280,11 +352,12 @@ def flow_card(f, root=""):
             f'<a class="btn" href="{root}workflows/{f["slug"]}/#get">Get this workflow</a></article>')
 
 
-def recipe_card(rc, root=""):
+def recipe_card(rc, root="", dup=False, today=""):
     chain = "".join(f'<span>{E(s["skill"])}</span>' for s in rc["steps"][:4]) + (f'<span class="more">+{len(rc["steps"]) - 4}</span>' if len(rc["steps"]) > 4 else "")
     outs = ", ".join(rc["outputs"][:4]) + ("…" if len(rc["outputs"]) > 4 else "")
     text = " ".join([rc["title"], rc["one_liner"], rc["audience"], " ".join(rc["skills"]), " ".join(rc["outputs"])]).lower()
-    return (f'<article class="rc" data-t="{E(text)}"><span class="aud" data-aud="{E(rc["audience"])}">{E(rc["audience"])}</span><h3><a href="{root}recipes/{rc["slug"]}/">{E(rc["title"])}</a></h3><p>{E(rc["one_liner"])}</p>'
+    newb = '<span class="newb">New</span>' if today and is_new(rc, today) else ""
+    return (f'<article class="rc" data-t="{E(text)}"{" data-dup=1" if dup else ""}><span class="aud" data-aud="{E(rc["audience"])}">{E(rc["audience"])}</span>{newb}<h3><a href="{root}recipes/{rc["slug"]}/">{E(rc["title"])}</a></h3><p>{E(rc["one_liner"])}</p>'
             f'<div class="chain" aria-label="Steps">{chain}</div><p class="gets"><b>You get:</b> {E(outs)}</p>'
             f'<div class="rmeta"><span>{len(rc["steps"])} steps</span><span>about {E(rc["time_estimate"])}</span><span>Free</span></div>'
             f'<a class="btn" href="{root}recipes/{rc["slug"]}/#get">Get this recipe</a></article>')
@@ -395,6 +468,8 @@ def main():
                 dst = os.path.join(SITE, "downloads", rel); shutil.copy(src, dst); sums.append((sha(dst), rel))
         tsv.append("\t".join([rc["slug"], f"{rc['title']}: {rc['one_liner']}", " ".join(rc["skills"]), rc["first_prompt"]]))
     open(os.path.join(SITE, "downloads", "recipes.tsv"), "w").write("\n".join(tsv) + "\n")
+    _paths = J("data/paths.json") if os.path.exists(os.path.join(ROOT, "data/paths.json")) else []
+    open(os.path.join(SITE, "downloads", "paths.tsv"), "w").write("\n".join("\t".join([pt["slug"], f"{pt['title']}: {pt['goal']} ({pt['total_time']})", " ".join(pt["recipes"]), "Run " + pt["recipes"][0] + " first, then " + ", then ".join(pt["recipes"][1:])]) for pt in _paths) + "\n")
     ftsv = []
     for f in flows:
         for key, rel in ((f["zip_file"], f"flows/{f['slug']}-workflow.zip"), (f["conductor_zip"], f"flows/flow-{f['slug']}.zip")):
@@ -446,7 +521,30 @@ def main():
     rbars = "".join(f'<div class="bar"><span>{n}</span><i><b style="width:{pct}%"></b></i><span>{pts}</span></div>' for n, pct, pts in
                     [("Instruction quality", 100, "30 pts"), ("Adoption", 83, "25 pts"), ("Spec compliance", 50, "15 pts"), ("Safety", 50, "15 pts"), ("Freshness", 33, "10 pts"), ("Human curation", 17, "5 pts")])
     ico = lambda p: f'<div class="ico">{svg(p)}</div>'
-    rcards = "".join(recipe_card(rc) for rc in recipes)
+    secs, sec_of = plan_sections(recipes)
+    built = {r["slug"]: r for r in recipes}
+    flows_by_slug = {f["slug"]: f for f in flows}
+    paths = J("data/paths.json") if os.path.exists(os.path.join(ROOT, "data/paths.json")) else []
+    clash = {s_[0] for s_ in SECTIONS} & set(built)
+    assert not clash, f"recipe slug equals a section id: {clash}"
+    rsections = ""
+    for sid, title, helptxt, rs in secs:
+        cards = ""
+        for rc in rs:
+            first = sec_of.get(rc.get("category")) == sid
+            cards += recipe_card(rc, "", dup=not first, today=today)
+        for rc in recipes:  # also_in: show in a second section too (hidden duplicates in search)
+            if rc not in rs and sec_of.get(rc.get("also_in", [None])[0] if rc.get("also_in") else None) == sid:
+                cards += recipe_card(rc, "", dup=True, today=today)
+        rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="recipes/{sid}/">{E(title)}</a></h3><p class="sechelp">{E(helptxt)}</p><div class="rgrid">{cards}</div></section>'
+    secnav = "".join(f'<a href="#s-{sid}">{E(t.split(",")[0])}</a>' for sid, t, _, _ in secs) + ('<a href="#paths">Paths</a>' if paths else "")
+    feat = [r for r in recipes if r.get("featured")][:4]
+    start_h = (f'<div class="strip" data-hide-search><h3>Start here</h3><p class="note">New to this? These four are the easiest first run.</p><div class="minis">{"".join(mini(r) for r in feat)}</div></div>' if feat else "")
+    pop = popular(recipes)
+    pop_h = (f'<div class="strip" data-hide-search><h3>Popular this week</h3><div class="minis">{"".join(mini(r) for r in pop)}</div></div>' if pop else "")
+    paths_h = (f'<div class="strip" id="paths" data-hide-search><h3>Paths: recipes in order</h3><p class="note">A path is a few recipes to run one after another toward a bigger goal. Tick them off as you go (saved in this browser only).</p>'
+               f'<div class="paths">{"".join(path_card(pt, built, flows_by_slug) for pt in paths)}</div></div>' if paths else "")
+    rcards = ""
     fcards = "".join(flow_card(f) for f in flows)
     drift = "".join(f'<span><i></i>{E(o)}</span>' for o in ["pitch-deck.pptx", "launch-plan.md", "board-deck.pptx", "investor-update.pdf", "audit.md", "proposal.docx"][:6])
     chips = "".join(f'<button class="chip" type="button" aria-pressed="false">{E(t)}</button>' for t in ["Launch a product", "Investor update", "Win a client", "SEO audit", "Research paper"])
@@ -459,8 +557,11 @@ def main():
 <div class="stats"><div><b>{len(recipes)}</b>job recipes</div><div><b>{len(recs)}</b>skills inside</div><div><b>100%</b>free and open</div></div></div></section>
 <section id="recipes" class="tight"><div class="wrap"><p class="eyebrow">Recipes</p><h2>Pick a job. Get the files.</h2>
 <p class="lead">Each recipe is one pack that takes you from “I need this done” to finished results, with every handoff worked out and a real example to look at first.</p>
-<div class="rgrid" id="rgrid">{rcards}</div>
-<div class="empty" id="rempty" hidden>No recipe for that yet. <a href="{REPO}/issues/new?template=request-a-recipe.yml">Request one</a>, or look at the single skills <a href="#list">further down</a>.</div></div></section>
+{start_h}{pop_h}{paths_h}
+<nav class="secnav" id="secnav" aria-label="Recipe sections">{secnav}</nav>
+<div id="rgrid">{rsections}</div>
+<div class="empty" id="rempty" hidden>No recipe for that yet. <a href="{REPO}/issues/new?template=request-a-recipe.yml">Request a recipe</a>, or look at the single skills <a href="#list">further down</a>.</div>
+<p class="note" style="margin-top:22px">Missing a job? <a href="{REPO}/issues/new?template=request-a-recipe.yml">Request a recipe</a>.</p></div></section>
 <section id="workflows"><div class="wrap"><p class="eyebrow">Workflows</p><h2>Running something bigger? Take a whole workflow.</h2>
 <p class="lead">A recipe does one job. A workflow runs the whole system: recipes and skills in stages, with decisions you make, progress it saves, and a weekly or monthly rhythm where it fits.</p>
 <div class="levels" aria-label="Skill, Recipe, Workflow"><div><b>Skill</b><span>One ability</span></div><i>→</i><div><b>Recipe</b><span>One job</span></div><i>→</i><div class="on"><b>Workflow</b><span>The whole system</span></div></div>
@@ -549,6 +650,14 @@ def main():
                     f'<div class="ba"><div class="panel-box"><h3 style="font-size:1.1rem">Before: what you give it</h3><div class="md">{before}</div></div>'
                     f'<div class="panel-box"><h3 style="font-size:1.1rem">After: {E(first or "the result")}</h3><div class="md">{after}</div></div></div>'
                     f'<details class="more"><summary>All {len(files)} example files</summary><ul class="news">{fl}</ul></details>') if before or after else ""
+        first_h = next_h = paths_h2 = ""
+        firsts = [x for x in rc.get("before", []) if x in built] + [a_ for a_ in built if any(n_["recipe"] == rc["slug"] for n_ in built[a_].get("next", []))]
+        firsts = list(dict.fromkeys(firsts))
+        if firsts: first_h = '<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Do this first</h3><ul class="news">' + "".join(f'<li><a href="{root}recipes/{x}/">{E(built[x]["title"])}</a></li>' for x in firsts) + '</ul><p class="note">Optional. If you have run it, this recipe offers to reuse its files.</p></div>'
+        nexts = [n_ for n_ in rc.get("next", []) if n_["recipe"] in built]
+        if nexts: next_h = '<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Do this next</h3><ul class="news">' + "".join(f'<li><a href="{root}recipes/{n_["recipe"]}/">{E(built[n_["recipe"]]["title"])}</a><small>{E(n_["why"])}</small></li>' for n_ in nexts) + '</ul></div>'
+        mine = [pt for pt in paths if rc["slug"] in pt["recipes"]]
+        if mine: paths_h2 = '<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Part of these paths</h3>' + "".join(path_card(pt, built, flows_by_slug, root) for pt in mine) + '</div>'
         warn = ('<p class="note"><b>Please note:</b> this recipe produces legal or financial material. Treat the result as a draft for a qualified professional to review.</p>' if rc.get("sensitive") else "")
         gets = "".join(f"<li>{E(o)}</li>" for o in rc["outputs"])
         body = f"""<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}#recipes">Recipes</a> / {E(rc["title"])}</p>
@@ -557,12 +666,22 @@ def main():
 <div class="sp-grid"><div><h2 style="font-size:1.7rem">What you get</h2><ul class="good">{gets}</ul>{warn}
 <h2 style="font-size:1.7rem;margin-top:36px">What happens, step by step</h2><ol class="rsteps">{steps_h}</ol>
 <p><b>Try this in Claude:</b></p><pre class="try">{E(rc["first_prompt"])}</pre></div>
-<aside><div class="panel-box"><h3 style="font-size:1.2rem">What you need</h3><p class="note">{E(", ".join(rc["needs"]))}. Claude asks for the rest when you start.</p></div>
+<aside><div class="panel-box"><h3 style="font-size:1.2rem">What you need</h3><p class="note">{E(", ".join(rc["needs"]))}. Claude asks for the rest when you start.</p></div>{first_h}{next_h}{paths_h2}
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">How did it go?</h3><p class="note"><a href="{REPO}/issues/new?template=recipe-feedback.yml">Tell us how it went</a> · <a href="{REPO}/issues/new?template=request-a-recipe.yml">Request a recipe</a></p></div></aside></div>
 {ex_h}<p class="note" style="margin:30px 0 60px">Want suggestions like this automatically? <a href="{root}#scout">Get Skill Scout</a>.</p></div>"""
         d = os.path.join(SITE, "recipes", rc["slug"]); os.makedirs(d)
         open(os.path.join(d, "index.html"), "w").write(page(f'{rc["title"]} recipe · skillworld', rc["one_liner"], body, root, f'recipes/{rc["slug"]}/'))
+
+    # --- section pages ---
+    for sid, title, helptxt, rs in secs:
+        root = "../../"
+        cards = "".join(recipe_card(rc, root, today=today) for rc in rs)
+        body = (f'<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}#recipes">Recipes</a> / {E(title)}</p>'
+                f'<div class="sp-head"><h1>{E(title)}</h1><p class="lead">{E(helptxt)}</p></div><div class="rgrid">{cards}</div>'
+                f'<p class="note" style="margin:30px 0 60px"><a href="{root}#recipes">See every section</a> · <a href="{REPO}/issues/new?template=request-a-recipe.yml">Request a recipe</a></p></div>')
+        d = os.path.join(SITE, "recipes", sid); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w").write(page(f"{title} recipes · skillworld", helptxt, body, root, f"recipes/{sid}/"))
 
     # --- workflow pages ---
     for f in flows:
@@ -602,7 +721,7 @@ def main():
         open(os.path.join(d, "index.html"), "w").write(page(f'{f["title"]} workflow · skillworld', f["one_liner"], body, root, f'workflows/{f["slug"]}/'))
 
     # --- sitemap / robots ---
-    urls = [f"{BASE}/"] + [f'{BASE}/recipes/{x["slug"]}/' for x in recipes] + [f'{BASE}/workflows/{x["slug"]}/' for x in flows] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
+    urls = [f"{BASE}/"] + [f'{BASE}/recipes/{x["slug"]}/' for x in recipes] + [f'{BASE}/recipes/{x[0]}/' for x in secs] + [f'{BASE}/workflows/{x["slug"]}/' for x in flows] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
     open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     print(f"site built: {len(flows)} workflows, {len(recipes)} recipes, {len(recs)} skill pages, {nz} zips, {len(bundle_info) + 1} bundles, {len(packs)} packs")

@@ -45,4 +45,10 @@ Never skip a step silently.
 - `pricing.md`
 - `validation-report.md`
 
+## When you finish
+
+Summarise what the person now has. Then say, in one or two lines, what they could run next (never start it without a yes):
+- Next, you could run the `competitor-teardown` recipe: Look closer at the rivals you found.
+- Next, you could run the `brand-kit` recipe: Give the idea a look and a voice.
+
 Skills used keep their own licences; see the credits at https://hitendra1632.github.io/skillworld/recipes/validate-an-idea/.

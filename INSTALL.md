@@ -65,3 +65,14 @@ A **workflow** runs a whole system in stages (for example idea to launch) and sa
 - **Claude Code:** `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --flow zero-to-launch` (see all with `--list-flows`). Windows: `.\install.ps1 -Flow zero-to-launch`.
 
 It stops at every decision and never publishes, sends or spends anything for you.
+
+## Install a whole path
+
+A path is a short list of recipes in order, toward a bigger goal (for example "Idea to first customer").
+
+```bash
+curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --list-paths
+curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --path idea-to-first-customer
+```
+
+On Windows PowerShell use `-ListPaths` and `-Path <name>` with install.ps1 (not yet tested on Windows).

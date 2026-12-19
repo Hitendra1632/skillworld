@@ -13,6 +13,11 @@ Check that these skills are installed: `idea-refine`, `competitive-landscape`, `
 give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently.
 
+
+## Reuse earlier work
+
+Before asking for inputs, check whether these files from an earlier recipe already exist. If so, offer to use them instead of asking again (the person decides):
+- `./validate-an-idea-output/clarified-idea.md` can serve as `product_brief`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:
@@ -47,5 +52,10 @@ Never skip a step silently.
 - `launch-posts.md`
 - `launch-plan.md`
 - `pitch-deck.pptx`
+
+## When you finish
+
+Summarise what the person now has. Then say, in one or two lines, what they could run next (never start it without a yes):
+- Next, you could run the `content-week` recipe: Keep the momentum with a week of content.
 
 Skills used keep their own licences; see the credits at https://hitendra1632.github.io/skillworld/recipes/launch-a-product/.

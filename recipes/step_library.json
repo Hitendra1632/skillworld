@@ -1,0 +1,17 @@
+{
+ "ai-writing-polish": {
+  "skill": "humanizer",
+  "goal": "Remove the signs of machine-written text and restore a natural voice.",
+  "takes": [],
+  "produces": "polished.md",
+  "checkpoint": false,
+  "how": "Edit the draft in place; keep the facts unchanged."
+ },
+ "final-copy-edit": {
+  "skill": "copy-editing",
+  "goal": "Fix clarity, grammar and tone without changing the meaning.",
+  "takes": [],
+  "produces": "edited.md",
+  "checkpoint": true
+ }
+}

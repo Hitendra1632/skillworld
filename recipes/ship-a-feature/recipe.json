@@ -1,114 +1,124 @@
 {
-  "slug": "ship-a-feature",
-  "title": "Ship a feature",
-  "one_liner": "From a feature request to a spec, plan, tested code, review, PR text and launch checklist.",
-  "audience": "developer",
-  "time_estimate": "60 min",
-  "needs": [
-    "a terminal"
-  ],
-  "inputs": [
-    {
-      "name": "feature_request",
-      "ask": "Describe the feature you want to build.",
-      "required": true
-    },
-    {
-      "name": "project_path",
-      "ask": "Where is the project (folder path)?",
-      "required": true
-    },
-    {
-      "name": "test_command",
-      "ask": "How do you run the tests (for example: pytest)? (optional)",
-      "required": false
-    }
-  ],
-  "outputs": [
-    "spec.md",
-    "plan.md",
-    "code-and-tests.md",
-    "review.md",
-    "pr-description.md",
-    "launch-checklist.md"
-  ],
-  "steps": [
-    {
-      "id": "spec",
-      "skill": "to-spec",
-      "goal": "Turn the request into a spec.",
-      "takes": [
-        "feature_request",
-        "project_path"
-      ],
-      "produces": "spec.md",
-      "checkpoint": true,
-      "how": "Write the spec into the output folder. Do not post it to an issue tracker unless the person asks."
-    },
-    {
-      "id": "plan",
-      "skill": "writing-plans",
-      "goal": "Turn the spec into a multi-step plan.",
-      "takes": [
-        "spec.md"
-      ],
-      "produces": "plan.md",
-      "checkpoint": true,
-      "how": "Save plan.md in the output folder; ignore any docs/ path or helper sub-skills the skill mentions."
-    },
-    {
-      "id": "build",
-      "skill": "test-driven-development",
-      "goal": "Write tests first, then the code, step by step.",
-      "takes": [
-        "plan.md",
-        "project_path",
-        "test_command"
-      ],
-      "produces": "code-and-tests.md",
-      "checkpoint": false,
-      "how": "Write the failing tests first and run them, then write the code until they pass. Summarise what changed, with the test results, in code-and-tests.md."
-    },
-    {
-      "id": "review",
-      "skill": "code-review-and-quality",
-      "goal": "Review the change from several angles.",
-      "takes": [
-        "code-and-tests.md",
-        "spec.md"
-      ],
-      "produces": "review.md",
-      "checkpoint": false
-    },
-    {
-      "id": "pr",
-      "skill": "pr",
-      "goal": "Write a clear pull request description.",
-      "takes": [
-        "spec.md",
-        "review.md"
-      ],
-      "produces": "pr-description.md",
-      "checkpoint": false
-    },
-    {
-      "id": "launch",
-      "skill": "shipping-and-launch",
-      "goal": "Prepare the launch checklist and rollback plan.",
-      "takes": [
-        "spec.md",
-        "review.md"
-      ],
-      "produces": "launch-checklist.md",
-      "checkpoint": false,
-      "how": "Mark items that do not apply as N/A; the skill is web-oriented."
-    }
-  ],
-  "fallbacks": {
-    "build": [
-      "tdd"
-    ]
+ "slug": "ship-a-feature",
+ "title": "Ship a feature",
+ "one_liner": "From a feature request to a spec, plan, tested code, review, PR text and launch checklist.",
+ "audience": "developer",
+ "time_estimate": "60 min",
+ "needs": [
+  "a terminal"
+ ],
+ "inputs": [
+  {
+   "name": "feature_request",
+   "ask": "Describe the feature you want to build.",
+   "required": true
   },
-  "first_prompt": "Run the ship-a-feature recipe for: <describe the feature>",
-  "version": "1.0.0"
+  {
+   "name": "project_path",
+   "ask": "Where is the project (folder path)?",
+   "required": true
+  },
+  {
+   "name": "test_command",
+   "ask": "How do you run the tests (for example: pytest)? (optional)",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "spec.md",
+  "plan.md",
+  "code-and-tests.md",
+  "review.md",
+  "pr-description.md",
+  "launch-checklist.md"
+ ],
+ "steps": [
+  {
+   "id": "spec",
+   "skill": "to-spec",
+   "goal": "Turn the request into a spec.",
+   "takes": [
+    "feature_request",
+    "project_path"
+   ],
+   "produces": "spec.md",
+   "checkpoint": true,
+   "how": "Write the spec into the output folder. Do not post it to an issue tracker unless the person asks."
+  },
+  {
+   "id": "plan",
+   "skill": "writing-plans",
+   "goal": "Turn the spec into a multi-step plan.",
+   "takes": [
+    "spec.md"
+   ],
+   "produces": "plan.md",
+   "checkpoint": true,
+   "how": "Save plan.md in the output folder; ignore any docs/ path or helper sub-skills the skill mentions."
+  },
+  {
+   "id": "build",
+   "skill": "test-driven-development",
+   "goal": "Write tests first, then the code, step by step.",
+   "takes": [
+    "plan.md",
+    "project_path",
+    "test_command"
+   ],
+   "produces": "code-and-tests.md",
+   "checkpoint": false,
+   "how": "Write the failing tests first and run them, then write the code until they pass. Summarise what changed, with the test results, in code-and-tests.md."
+  },
+  {
+   "id": "review",
+   "skill": "code-review-and-quality",
+   "goal": "Review the change from several angles.",
+   "takes": [
+    "code-and-tests.md",
+    "spec.md"
+   ],
+   "produces": "review.md",
+   "checkpoint": false
+  },
+  {
+   "id": "pr",
+   "skill": "pr",
+   "goal": "Write a clear pull request description.",
+   "takes": [
+    "spec.md",
+    "review.md"
+   ],
+   "produces": "pr-description.md",
+   "checkpoint": false
+  },
+  {
+   "id": "launch",
+   "skill": "shipping-and-launch",
+   "goal": "Prepare the launch checklist and rollback plan.",
+   "takes": [
+    "spec.md",
+    "review.md"
+   ],
+   "produces": "launch-checklist.md",
+   "checkpoint": false,
+   "how": "Mark items that do not apply as N/A; the skill is web-oriented."
+  }
+ ],
+ "fallbacks": {
+  "build": [
+   "tdd"
+  ]
+ },
+ "first_prompt": "Run the ship-a-feature recipe for: <describe the feature>",
+ "version": "1.0.0",
+ "category": "build-software",
+ "difficulty": "standard",
+ "added": "2026-12-01",
+ "featured": false,
+ "next": [
+  {
+   "recipe": "api-docs-from-code",
+   "why": "Document what you just built."
+  }
+ ]
 }

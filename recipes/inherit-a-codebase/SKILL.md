@@ -43,4 +43,10 @@ Never skip a step silently.
 - `improvement-ideas.md`
 - `onboarding-guide.md`
 
+## When you finish
+
+Summarise what the person now has. Then say, in one or two lines, what they could run next (never start it without a yes):
+- Next, you could run the `bug-to-fix-with-tests` recipe: Fix the most urgent problem the risk list found.
+- Next, you could run the `ship-a-feature` recipe: Add something new once you know the ground.
+
 Skills used keep their own licences; see the credits at https://hitendra1632.github.io/skillworld/recipes/inherit-a-codebase/.

@@ -1,0 +1,103 @@
+{
+ "slug": "scholarship-or-grant-application",
+ "title": "Write a scholarship or grant application",
+ "one_liner": "Find your real story, draft the essay or statement to the funder's rules, make it sound like you and trim it to the word limit.",
+ "audience": "student",
+ "time_estimate": "45 min",
+ "needs": [
+  "code execution"
+ ],
+ "inputs": [
+  {
+   "name": "prompt_and_rules",
+   "ask": "Paste the funder's question or prompt and the rules: word limit, what they say they look for, and the deadline.",
+   "required": true
+  },
+  {
+   "name": "about_me",
+   "ask": "Tell us about yourself: what you study or do, what you have done so far, what the money would let you do. Rough notes are fine.",
+   "required": true
+  },
+  {
+   "name": "writing_sample",
+   "ask": "A paragraph you wrote that sounds like you (optional; used to match your voice).",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "my-story.md",
+  "application-draft.md",
+  "application-voice.md",
+  "application-final.md"
+ ],
+ "steps": [
+  {
+   "id": "story",
+   "skill": "interview-me",
+   "goal": "Find the true story behind your application and what the funder should remember.",
+   "takes": [
+    "prompt_and_rules",
+    "about_me"
+   ],
+   "produces": "my-story.md",
+   "checkpoint": true,
+   "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached, and focus on why this matters to the person, one specific moment, and what they will do with the money. Read the prompt and about_me first so you do not ask what they answer. Write the restated story (the one moment, the point, the plan for the funds, what is not to be mentioned) directly into my-story.md in the output folder. Do not save anywhere else and do not hand off."
+  },
+  {
+   "id": "draft",
+   "skill": "doc-coauthoring",
+   "goal": "Write a first full draft that answers the prompt and fits the funder's rules.",
+   "takes": [
+    "my-story.md",
+    "prompt_and_rules",
+    "about_me"
+   ],
+   "produces": "application-draft.md",
+   "checkpoint": false,
+   "how": "Do not run the skill's three interactive stages or reader testing. Write the draft in one pass from the files named, in the first person, answering the prompt directly and staying near the word limit. Use only facts the person gave; mark any missing fact as [ADD: ...] instead of inventing it. Offer the co-authoring review as optional afterwards."
+  },
+  {
+   "id": "voice",
+   "skill": "humanizer",
+   "goal": "Remove the stiff, generic feel so it sounds like you.",
+   "takes": [
+    "application-draft.md",
+    "writing_sample"
+   ],
+   "produces": "application-voice.md",
+   "checkpoint": false,
+   "how": "Edit prose only. Keep every fact, number, name and [ADD: ...] marker. Use the writing sample for style if given. Write to a new file; do not overwrite application-draft.md."
+  },
+  {
+   "id": "finish",
+   "skill": "copy-editing",
+   "goal": "Fix errors, trim to the word limit and check the essay against the funder's rules.",
+   "takes": [
+    "application-voice.md",
+    "prompt_and_rules"
+   ],
+   "produces": "application-final.md",
+   "checkpoint": true,
+   "how": "Run the clarity and proofreading passes; do not add facts. Put the final text first, then a short checklist: word count against the limit, each thing the funder says it looks for (met or not), and any [ADD: ...] left to fill. End with: 'Your words and your facts: check everything is true before you submit.'"
+  }
+ ],
+ "fallbacks": {
+  "voice": [
+   "avoid-ai-writing",
+   "content-humanizer"
+  ],
+  "story": [
+   "brainstorming"
+  ]
+ },
+ "first_prompt": "Run the scholarship-or-grant-application recipe. The prompt and rules are: <paste them>",
+ "version": "1.0.0",
+ "category": "study-and-teach",
+ "difficulty": "standard",
+ "related": [
+  "portfolio-case-study",
+  "make-writing-human"
+ ],
+ "featured": false,
+ "added": "2026-12-20"
+}

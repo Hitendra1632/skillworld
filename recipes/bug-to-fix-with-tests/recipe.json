@@ -1,0 +1,95 @@
+{
+ "slug": "bug-to-fix-with-tests",
+ "title": "Fix a bug and prove it",
+ "one_liner": "Find the real cause of a bug, write a test that fails because of it, fix it, and show the tests now pass.",
+ "audience": "developer",
+ "time_estimate": "30 min",
+ "needs": [
+  "code execution",
+  "access to your project folder"
+ ],
+ "inputs": [
+  {
+   "name": "bug_report",
+   "ask": "What goes wrong? Paste the error message or describe what you expected and what happened instead.",
+   "required": true
+  },
+  {
+   "name": "project_location",
+   "ask": "Which folder holds the code, and what command runs its tests (for example: python3 -m unittest or npm test)?",
+   "required": true
+  }
+ ],
+ "outputs": [
+  "root-cause.md",
+  "fix-notes.md",
+  "verification.md"
+ ],
+ "steps": [
+  {
+   "id": "diagnose",
+   "skill": "systematic-debugging",
+   "goal": "Reproduce the bug and find its real cause before touching any code.",
+   "takes": [
+    "bug_report",
+    "project_location"
+   ],
+   "produces": "root-cause.md",
+   "checkpoint": true,
+   "how": "Do not edit any code in this step. Reproduce the bug by running the code, trace it back to its source, and write root-cause.md: symptom, how you reproduced it, root cause, and the fix you propose. Stop and ask the person to approve the cause before the next step."
+  },
+  {
+   "id": "fix",
+   "skill": "test-driven-development",
+   "goal": "Write a test that fails because of the bug, make the smallest fix, and watch it pass.",
+   "takes": [
+    "root-cause.md",
+    "project_location"
+   ],
+   "produces": "fix-notes.md",
+   "checkpoint": false,
+   "how": "Edit the project files, but write fix-notes.md in the output folder. Run the tests once with only the new test added and save what failed (red). Then make the smallest change and run again (green). Record both runs in fix-notes.md. Do not tidy unrelated code."
+  },
+  {
+   "id": "verify",
+   "skill": "verification-before-completion",
+   "goal": "Re-run everything and confirm the original problem is really gone.",
+   "takes": [
+    "root-cause.md",
+    "fix-notes.md",
+    "project_location"
+   ],
+   "produces": "verification.md",
+   "checkpoint": false,
+   "how": "Run the full test command again now and read the result. Write verification.md as a short table: claim, command, result. List anything you did not check. Do not say it is done without a fresh run."
+  }
+ ],
+ "fallbacks": {
+  "diagnose": [
+   "debugging-and-error-recovery",
+   "diagnosing-bugs"
+  ],
+  "fix": [
+   "tdd"
+  ]
+ },
+ "first_prompt": "Run the bug-to-fix-with-tests recipe. The bug is: <what goes wrong>. The code is in <folder> and the tests run with <command>.",
+ "version": "1.0.0",
+ "category": "build-software",
+ "difficulty": "standard",
+ "related": [
+  "ship-a-feature",
+  "inherit-a-codebase"
+ ],
+ "featured": false,
+ "added": "2026-12-20",
+ "next": [
+  {
+   "recipe": "pr-review-and-cleanup",
+   "why": "Review and tidy the fix before it goes out.",
+   "feeds": {
+    "fix-notes.md": "change"
+   }
+  }
+ ]
+}

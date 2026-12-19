@@ -73,8 +73,8 @@ def find(query, docs, k1=1.4, b=0.75):
         for t in set(known):
             if t in nm or t in body: got_w += idf(t); hit += 1
         cover = got_w / total_w
-        exact = len(known) == 1 and known[0] in nm
-        if cover < 0.5 or (hit < 2 and not exact): continue
+        exact = len(base) == 1 and known[0] in nm
+        if cover < 0.5 or (hit < 2 and not exact) or len(known) * 2 <= len(base) and len(base) > 2: continue
         score *= (0.5 + cover) * (1.12 if e["kind"] == "recipe" else 1.0)
         if best is None or score > best[0]: second = best[0] if best else 0.0; best = (score, e, cover)
         elif score > second: second = score

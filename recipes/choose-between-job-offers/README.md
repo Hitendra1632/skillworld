@@ -1,0 +1,16 @@
+# Choose between two job offers
+
+Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision.
+
+**For:** jobseeker · **Time:** 30 min · **Needs:** code execution
+
+## Steps
+
+1. **interview-me** (addyosmani): Find out what you really want from the next job, and how much each thing weighs.
+2. **offer-comparison-analyzer** (davila7): Compare the offers side by side: total yearly pay, perks, growth, risk and a weighted score.
+3. **council** (affaan-m): Get four opposing views on the choice, including the strongest case against the favourite.
+4. **docx** (anthropics): Turn the result into a one-page decision memo you can keep or share with family or a mentor.
+
+## Try it
+
+> Run the choose-between-job-offers recipe. My offers are: <paste each offer>

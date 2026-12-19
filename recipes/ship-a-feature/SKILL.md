@@ -13,6 +13,11 @@ Check that these skills are installed: `to-spec`, `writing-plans`, `test-driven-
 give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently.
 
+
+## Reuse earlier work
+
+Before asking for inputs, check whether these files from an earlier recipe already exist. If so, offer to use them instead of asking again (the person decides):
+- `./prd-from-rough-idea-output/prd.md` can serve as `feature_request`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:
@@ -47,5 +52,10 @@ Never skip a step silently.
 - `review.md`
 - `pr-description.md`
 - `launch-checklist.md`
+
+## When you finish
+
+Summarise what the person now has. Then say, in one or two lines, what they could run next (never start it without a yes):
+- Next, you could run the `api-docs-from-code` recipe: Document what you just built.
 
 Skills used keep their own licences; see the credits at https://hitendra1632.github.io/skillworld/recipes/ship-a-feature/.

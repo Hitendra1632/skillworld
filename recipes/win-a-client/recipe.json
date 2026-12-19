@@ -1,110 +1,114 @@
 {
-  "slug": "win-a-client",
-  "title": "Win a client",
-  "one_liner": "Understand the client, set a price, shape the offer and write a proposal and NDA draft.",
-  "audience": "freelancer",
-  "time_estimate": "45 min",
-  "needs": [
-    "code execution"
-  ],
-  "inputs": [
-    {
-      "name": "client_info",
-      "ask": "Who is the client and what do they need? Paste any notes or their brief.",
-      "required": true
-    },
-    {
-      "name": "my_services",
-      "ask": "What do you offer and what is your experience?",
-      "required": true
-    },
-    {
-      "name": "nda_details",
-      "ask": "For the NDA: both parties' legal names and addresses, and the governing law. (optional; placeholders are used if skipped)",
-      "required": false
-    }
-  ],
-  "outputs": [
+ "slug": "win-a-client",
+ "title": "Win a client",
+ "one_liner": "Understand the client, set a price, shape the offer and write a proposal and NDA draft.",
+ "audience": "freelancer",
+ "time_estimate": "45 min",
+ "needs": [
+  "code execution"
+ ],
+ "inputs": [
+  {
+   "name": "client_info",
+   "ask": "Who is the client and what do they need? Paste any notes or their brief.",
+   "required": true
+  },
+  {
+   "name": "my_services",
+   "ask": "What do you offer and what is your experience?",
+   "required": true
+  },
+  {
+   "name": "nda_details",
+   "ask": "For the NDA: both parties' legal names and addresses, and the governing law. (optional; placeholders are used if skipped)",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "client-insights.md",
+  "pricing.md",
+  "offer.md",
+  "proposal.md",
+  "proposal.docx",
+  "nda-draft.md"
+ ],
+ "steps": [
+  {
+   "id": "insights",
+   "skill": "customer-research",
+   "goal": "Turn the client's notes into clear conclusions about what they need.",
+   "takes": [
+    "client_info"
+   ],
+   "produces": "client-insights.md",
+   "checkpoint": false
+  },
+  {
+   "id": "offer",
+   "skill": "offers",
+   "goal": "Shape a stronger offer: scope, bonuses, guarantee.",
+   "takes": [
     "client-insights.md",
-    "pricing.md",
+    "my_services"
+   ],
+   "produces": "offer.md",
+   "checkpoint": false
+  },
+  {
+   "id": "pricing",
+   "skill": "pricing",
+   "goal": "Set a price and options for the work.",
+   "takes": [
+    "client-insights.md",
     "offer.md",
-    "proposal.md",
-    "proposal.docx",
-    "nda-draft.md"
-  ],
-  "steps": [
-    {
-      "id": "insights",
-      "skill": "customer-research",
-      "goal": "Turn the client's notes into clear conclusions about what they need.",
-      "takes": [
-        "client_info"
-      ],
-      "produces": "client-insights.md",
-      "checkpoint": false
-    },
-    {
-      "id": "offer",
-      "skill": "offers",
-      "goal": "Shape a stronger offer: scope, bonuses, guarantee.",
-      "takes": [
-        "client-insights.md",
-        "my_services"
-      ],
-      "produces": "offer.md",
-      "checkpoint": false
-    },
-    {
-      "id": "pricing",
-      "skill": "pricing",
-      "goal": "Set a price and options for the work.",
-      "takes": [
-        "client-insights.md",
-        "offer.md",
-        "my_services"
-      ],
-      "produces": "pricing.md",
-      "checkpoint": false,
-      "how": "This skill is built for software pricing. Adapt it to a fixed-price or day-rate service and give two or three package options."
-    },
-    {
-      "id": "proposal",
-      "skill": "doc-coauthoring",
-      "goal": "Write the proposal.",
-      "takes": [
-        "client-insights.md",
-        "offer.md",
-        "pricing.md"
-      ],
-      "produces": "proposal.md",
-      "checkpoint": true,
-      "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. End with a line: 'Draft for the freelancer to review before sending.'"
-    },
-    {
-      "id": "word",
-      "skill": "docx",
-      "goal": "Produce the proposal as a Word document.",
-      "takes": [
-        "proposal.md"
-      ],
-      "produces": "proposal.docx",
-      "checkpoint": false
-    },
-    {
-      "id": "nda",
-      "skill": "draft-nda",
-      "goal": "Draft a mutual NDA for a lawyer to review.",
-      "takes": [
-        "client_info",
-        "my_services",
-        "nda_details"
-      ],
-      "produces": "nda-draft.md",
-      "checkpoint": false,
-      "how": "Fill what you know and use clear [PLACEHOLDERS] for the rest. Add at the top: 'Draft for a qualified lawyer to review. This is not legal advice.'"
-    }
-  ],
-  "fallbacks": {},
-  "first_prompt": "Run the win-a-client recipe. The client is: <describe the client>",
-  "version": "1.0.0"
+    "my_services"
+   ],
+   "produces": "pricing.md",
+   "checkpoint": false,
+   "how": "This skill is built for software pricing. Adapt it to a fixed-price or day-rate service and give two or three package options."
+  },
+  {
+   "id": "proposal",
+   "skill": "doc-coauthoring",
+   "goal": "Write the proposal.",
+   "takes": [
+    "client-insights.md",
+    "offer.md",
+    "pricing.md"
+   ],
+   "produces": "proposal.md",
+   "checkpoint": true,
+   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. End with a line: 'Draft for the freelancer to review before sending.'"
+  },
+  {
+   "id": "word",
+   "skill": "docx",
+   "goal": "Produce the proposal as a Word document.",
+   "takes": [
+    "proposal.md"
+   ],
+   "produces": "proposal.docx",
+   "checkpoint": false
+  },
+  {
+   "id": "nda",
+   "skill": "draft-nda",
+   "goal": "Draft a mutual NDA for a lawyer to review.",
+   "takes": [
+    "client_info",
+    "my_services",
+    "nda_details"
+   ],
+   "produces": "nda-draft.md",
+   "checkpoint": false,
+   "how": "Fill what you know and use clear [PLACEHOLDERS] for the rest. Add at the top: 'Draft for a qualified lawyer to review. This is not legal advice.'"
+  }
+ ],
+ "fallbacks": {},
+ "first_prompt": "Run the win-a-client recipe. The client is: <describe the client>",
+ "version": "1.0.0",
+ "category": "launch-and-sell",
+ "difficulty": "standard",
+ "added": "2026-12-01",
+ "featured": false
 }

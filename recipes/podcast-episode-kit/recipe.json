@@ -1,0 +1,110 @@
+{
+ "slug": "podcast-episode-kit",
+ "title": "Podcast episode kit",
+ "one_liner": "From an episode transcript, get title options, show notes with chapters, clip picks with captions, and a cover-art brief.",
+ "audience": "creator",
+ "time_estimate": "35 min",
+ "needs": [
+  "nothing"
+ ],
+ "inputs": [
+  {
+   "name": "transcript",
+   "ask": "Paste the episode transcript with timestamps. If you only have the audio, get it typed out first with your podcast host or a transcription tool.",
+   "required": true
+  },
+  {
+   "name": "show_info",
+   "ask": "Show name, who it is for, and the guest's name and role if there is one.",
+   "required": true
+  },
+  {
+   "name": "links",
+   "ask": "Links to mention (guest site, resources, sponsors). Only these will appear. (optional)",
+   "required": false
+  },
+  {
+   "name": "platforms",
+   "ask": "Where do you post clips (Instagram, TikTok, YouTube Shorts, LinkedIn, X)? (optional)",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "show-notes.md",
+  "clips-and-posts.md",
+  "cover-art-brief.md",
+  "show-notes-final.md"
+ ],
+ "steps": [
+  {
+   "id": "notes",
+   "skill": "copywriting",
+   "goal": "Write five title options, a short episode description, chapters with timestamps and key takeaways.",
+   "takes": [
+    "transcript",
+    "show_info",
+    "links"
+   ],
+   "produces": "show-notes.md",
+   "checkpoint": true,
+   "how": "Write show-notes.md directly from the transcript only. Chapter times must be timestamps that appear in the transcript. Do not invent quotes, guest credentials, links or claims. Use [ADD: ...] for anything missing. Ask at most 2 questions."
+  },
+  {
+   "id": "clips",
+   "skill": "social",
+   "goal": "Pick the best five moments to clip, with timestamps and a caption for each, plus one text post.",
+   "takes": [
+    "transcript",
+    "show-notes.md",
+    "platforms"
+   ],
+   "produces": "clips-and-posts.md",
+   "checkpoint": false,
+   "how": "Use the 'podcast to social' ideas only: list five clips (15 to 60 seconds) with start and end timestamps from the transcript, why each works, and a caption that makes sense without the episode. Add one LinkedIn or X post. No calendars or strategy."
+  },
+  {
+   "id": "cover",
+   "skill": "image",
+   "goal": "Write a brief for the episode cover picture.",
+   "takes": [
+    "show-notes.md",
+    "show_info"
+   ],
+   "produces": "cover-art-brief.md",
+   "checkpoint": false,
+   "how": "Write the brief only (square size, text on image, mood, colours, what to avoid). Do not generate images or ask for API keys."
+  },
+  {
+   "id": "final",
+   "skill": "copy-editing",
+   "goal": "Tighten the show notes and check every timestamp and quote against the transcript.",
+   "takes": [
+    "show-notes.md",
+    "clips-and-posts.md",
+    "transcript"
+   ],
+   "produces": "show-notes-final.md",
+   "checkpoint": true,
+   "how": "Save the complete edited show notes. Compare each quote and timestamp with the transcript and fix mismatches. Add no new facts."
+  }
+ ],
+ "fallbacks": {
+  "final": [
+   "content-humanizer"
+  ],
+  "cover": [
+   "banner-design"
+  ]
+ },
+ "first_prompt": "Run the podcast-episode-kit recipe. My show: <name and who it is for>. I will paste the episode transcript when asked.",
+ "version": "1.0.0",
+ "category": "write-and-publish",
+ "difficulty": "starter",
+ "related": [
+  "repurpose-one-into-ten",
+  "content-week",
+  "brand-kit"
+ ],
+ "featured": false,
+ "added": "2026-12-20"
+}

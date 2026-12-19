@@ -44,4 +44,9 @@ Never skip a step silently.
 - `schema-fixes.md`
 - `sitemap-notes.md`
 
+## When you finish
+
+Summarise what the person now has. Then say, in one or two lines, what they could run next (never start it without a yes):
+- Next, you could run the `seo-article-from-keyword` recipe: Write the first article the audit recommends.
+
 Skills used keep their own licences; see the credits at https://hitendra1632.github.io/skillworld/recipes/seo-site-audit/.

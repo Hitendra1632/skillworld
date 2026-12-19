@@ -1,0 +1,121 @@
+{
+ "slug": "prd-from-rough-idea",
+ "title": "Turn a rough idea into a product requirements doc",
+ "one_liner": "Start from a half-formed idea and end with a clear one-page brief, a short requirements doc, user stories and a ranked feature list.",
+ "audience": "pm",
+ "time_estimate": "45 min",
+ "needs": [
+  "code execution"
+ ],
+ "inputs": [
+  {
+   "name": "rough_idea",
+   "ask": "Describe the idea in your own words, however rough. What should the product or feature do?",
+   "required": true
+  },
+  {
+   "name": "who_its_for",
+   "ask": "Who is it for, and what problem do they have today?",
+   "required": true
+  },
+  {
+   "name": "constraints",
+   "ask": "Any deadline, team size, tools or things that must not change? (optional)",
+   "required": false
+  },
+  {
+   "name": "known_numbers",
+   "ask": "Any numbers you already have: how many users, how often the problem happens, support tickets, revenue? (optional; guesses will be labelled as guesses)",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "idea-brief.md",
+  "prd.md",
+  "user-stories.md",
+  "rice-priorities.md"
+ ],
+ "steps": [
+  {
+   "id": "brief",
+   "skill": "interview-me",
+   "goal": "Sharpen the idea into a short statement of what you really want, for whom, what success looks like and what is out of scope.",
+   "takes": [
+    "rough_idea",
+    "who_its_for",
+    "constraints"
+   ],
+   "produces": "idea-brief.md",
+   "checkpoint": true,
+   "how": "This skill is an interview. Ask at most 4 questions, one at a time, each with your best guess attached; skip any question the inputs already answer. Then show the 'Here's what I now think you want' summary (outcome, user, why now, success, constraint, out of scope) and wait for a clear yes. Write it as idea-brief.md in the output folder, not in docs/intent. Do not start the PRD in the same turn as the question round."
+  },
+  {
+   "id": "prd",
+   "skill": "product-manager-toolkit",
+   "goal": "Write a one-page requirements doc: problem, solution, why now, success measures, scope and open questions.",
+   "takes": [
+    "idea-brief.md",
+    "known_numbers"
+   ],
+   "produces": "prd.md",
+   "checkpoint": true,
+   "how": "Use the One-Page PRD template from the skill's PRD references and fill every section. Write prd.md directly; do not run the scripts and do not invent current values. Where a number is not in known_numbers write '[unknown: measure first]' in the Current column. Always include an explicit out-of-scope list and 3 to 5 open questions."
+  },
+  {
+   "id": "stories",
+   "skill": "to-spec",
+   "goal": "List the user stories (who wants what, so that what) and what is out of scope.",
+   "takes": [
+    "idea-brief.md",
+    "prd.md"
+   ],
+   "produces": "user-stories.md",
+   "checkpoint": false,
+   "how": "Do not publish anything to an issue tracker, do not explore any code, do not add labels. Use only the 'User Stories' and 'Out of Scope' parts of the spec template, plus a short 'Problem' and 'Solution' line at the top. Write user-stories.md in the output folder. 10 to 20 stories, one line each, in the form 'As a ..., I want ..., so that ...'."
+  },
+  {
+   "id": "rank",
+   "skill": "product-manager-toolkit",
+   "goal": "Rank the features so you know what to build first, using simple scores for reach, impact, confidence and effort.",
+   "takes": [
+    "prd.md",
+    "user-stories.md",
+    "known_numbers"
+   ],
+   "produces": "rice-priorities.md",
+   "checkpoint": false,
+   "how": "Group the stories into 5 to 8 features, score each with RICE (reach, impact, confidence, effort) and rank. You may run the skill's rice_prioritizer.py script on a small CSV if code can run; otherwise do the arithmetic by hand. Label every score a guess unless it comes from known_numbers. End with a plain-English 'build first / later / not now' list and the one assumption most likely to change the order."
+  }
+ ],
+ "fallbacks": {
+  "brief": [
+   "idea-refine"
+  ],
+  "prd": [
+   "doc-coauthoring"
+  ],
+  "stories": [
+   "spec-driven-development"
+  ]
+ },
+ "first_prompt": "Run the prd-from-rough-idea recipe. My idea is: <describe it, however rough>",
+ "version": "1.0.0",
+ "category": "start-and-validate",
+ "difficulty": "standard",
+ "related": [
+  "validate-an-idea",
+  "user-research-synthesis",
+  "ship-a-feature"
+ ],
+ "featured": false,
+ "added": "2026-12-20",
+ "next": [
+  {
+   "recipe": "ship-a-feature",
+   "why": "Build the first thing in the plan.",
+   "feeds": {
+    "prd.md": "feature_request"
+   }
+  }
+ ]
+}

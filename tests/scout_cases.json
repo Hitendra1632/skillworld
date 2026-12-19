@@ -157,14 +157,16 @@
   {
    "task": "compare two job offers",
    "expect": [
-    "offer-comparison-analyzer"
+    "offer-comparison-analyzer",
+    "choose-between-job-offers"
    ]
   },
   {
    "task": "build a portfolio case study from my resume",
    "expect": [
     "portfolio-case-study-writer",
-    "interactive-portfolio"
+    "interactive-portfolio",
+    "portfolio-case-study"
    ]
   },
   {
@@ -228,7 +230,8 @@
    "expect": [
     "systematic-debugging",
     "debugging-and-error-recovery",
-    "diagnosing-bugs"
+    "diagnosing-bugs",
+    "bug-to-fix-with-tests"
    ]
   },
   {
@@ -251,7 +254,8 @@
    "expect": [
     "marketing-plan",
     "launch-a-product",
-    "content-week"
+    "content-week",
+    "product-marketing"
    ]
   },
   {
@@ -278,7 +282,8 @@
   {
    "task": "plan an A/B test",
    "expect": [
-    "ab-testing"
+    "ab-testing",
+    "ab-test-readout"
    ]
   },
   {
@@ -416,6 +421,149 @@
    "task": "we are about to raise our seed round and need to prepare",
    "expect": [
     "raise-a-seed-round"
+   ]
+  },
+  {
+   "task": "compare the results of my A/B test and tell me what to do",
+   "expect": [
+    "ab-test-readout",
+    "ab-testing"
+   ]
+  },
+  {
+   "task": "create ad copy and image ideas for my product",
+   "expect": [
+    "ad-creative-set",
+    "ad-creative"
+   ]
+  },
+  {
+   "task": "write documentation for my API from the code",
+   "expect": [
+    "api-docs-from-code"
+   ]
+  },
+  {
+   "task": "help me decide which laptop to buy",
+   "expect": [
+    "big-purchase-decision"
+   ]
+  },
+  {
+   "task": "I have a bug and I want to fix it with tests",
+   "expect": [
+    "bug-to-fix-with-tests",
+    "systematic-debugging",
+    "diagnosing-bugs"
+   ]
+  },
+  {
+   "task": "turn this customer call transcript into a case study",
+   "expect": [
+    "case-study-from-transcript"
+   ]
+  },
+  {
+   "task": "I have two job offers and need to choose one",
+   "expect": [
+    "choose-between-job-offers",
+    "offer-comparison-analyzer"
+   ]
+  },
+  {
+   "task": "write cold emails and a call script for my sales outreach",
+   "expect": [
+    "cold-outreach-kit"
+   ]
+  },
+  {
+   "task": "study my competitors and find the gaps",
+   "expect": [
+    "competitor-teardown",
+    "competitive-landscape",
+    "competitor-profiling"
+   ]
+  },
+  {
+   "task": "I need to talk to customers and want an interview script",
+   "expect": [
+    "customer-interview-kit"
+   ]
+  },
+  {
+   "task": "review my website design and give me a list of fixes",
+   "expect": [
+    "design-critique-fix-list"
+   ]
+  },
+  {
+   "task": "build a simple financial model for my new business",
+   "expect": [
+    "financial-model-starter",
+    "startup-financial-modeling"
+   ]
+  },
+  {
+   "task": "clean up my messy spreadsheet and write a report from it",
+   "expect": [
+    "messy-spreadsheet-to-report"
+   ]
+  },
+  {
+   "task": "make show notes and clips from my podcast transcript",
+   "expect": [
+    "podcast-episode-kit"
+   ]
+  },
+  {
+   "task": "turn my project into a portfolio case study",
+   "expect": [
+    "portfolio-case-study",
+    "portfolio-case-study-writer"
+   ]
+  },
+  {
+   "task": "review my pull request and clean it up",
+   "expect": [
+    "pr-review-and-cleanup",
+    "code-review-and-quality"
+   ]
+  },
+  {
+   "task": "write a PRD from my rough product idea",
+   "expect": [
+    "prd-from-rough-idea"
+   ]
+  },
+  {
+   "task": "work out the pricing page for my SaaS",
+   "expect": [
+    "pricing-page",
+    "pricing"
+   ]
+  },
+  {
+   "task": "take one blog post and make ten social posts out of it",
+   "expect": [
+    "repurpose-one-into-ten"
+   ]
+  },
+  {
+   "task": "help me write my scholarship application essay",
+   "expect": [
+    "scholarship-or-grant-application"
+   ]
+  },
+  {
+   "task": "write an SEO article for a keyword",
+   "expect": [
+    "seo-article-from-keyword"
+   ]
+  },
+  {
+   "task": "synthesise my user interviews into themes and opportunities",
+   "expect": [
+    "user-research-synthesis"
    ]
   }
  ]

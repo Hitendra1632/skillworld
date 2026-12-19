@@ -1,0 +1,105 @@
+{
+ "slug": "messy-spreadsheet-to-report",
+ "title": "Turn a messy spreadsheet into a clear report",
+ "one_liner": "Find what is wrong in a messy spreadsheet, clean it with your approval, and get a summary workbook and a short report that answers your question.",
+ "audience": "analyst",
+ "time_estimate": "30 min",
+ "needs": [
+  "code execution",
+  "a spreadsheet or CSV file"
+ ],
+ "inputs": [
+  {
+   "name": "spreadsheet",
+   "ask": "Which spreadsheet or CSV file should we use? Give the file path.",
+   "required": true
+  },
+  {
+   "name": "question",
+   "ask": "What do you want to find out from the data?",
+   "required": true
+  }
+ ],
+ "outputs": [
+  "data-issues.md",
+  "cleaned-data.csv",
+  "summary.xlsx",
+  "report.md"
+ ],
+ "steps": [
+  {
+   "id": "audit",
+   "skill": "pandas-pro",
+   "goal": "Look through the data and list every problem, with a proposed fix for each.",
+   "takes": [
+    "spreadsheet",
+    "question"
+   ],
+   "produces": "data-issues.md",
+   "checkpoint": true,
+   "how": "Do not change the data in this step. Use pandas if it is installed, otherwise plain Python. Write data-issues.md as a table: issue, how many rows, proposed fix. Flag anything ambiguous (dates, missing values, negatives) and ask the person to approve the choices. Do not save code files in the output folder."
+  },
+  {
+   "id": "clean",
+   "skill": "pandas-pro",
+   "goal": "Apply the approved fixes and save a clean copy; the original file stays untouched.",
+   "takes": [
+    "spreadsheet",
+    "data-issues.md"
+   ],
+   "produces": "cleaned-data.csv",
+   "checkpoint": false,
+   "how": "Apply only the fixes approved in data-issues.md. Never delete the original. Keep a list of every row you leave out and why; it goes into the report."
+  },
+  {
+   "id": "workbook",
+   "skill": "xlsx",
+   "goal": "Build a summary workbook with totals that update by formula.",
+   "takes": [
+    "cleaned-data.csv",
+    "question"
+   ],
+   "produces": "summary.xlsx",
+   "checkpoint": false,
+   "how": "Put the cleaned data on one sheet and the totals that answer the question on others, using formulas not typed numbers. Add a sheet listing the rows left out. If you cannot build an .xlsx file, write a short outline named summary.xlsx.md that starts with 'SIMULATED:' and say so."
+  },
+  {
+   "id": "report",
+   "skill": "doc-coauthoring",
+   "goal": "Write a one-page report that answers the question and lists what to fix at the source.",
+   "takes": [
+    "question",
+    "data-issues.md",
+    "cleaned-data.csv",
+    "summary.xlsx"
+   ],
+   "produces": "report.md",
+   "checkpoint": false,
+   "how": "Write the report in one pass from the files named. Do not run the skill's interactive stages. Start with the answer, then what to fix at the source, then the rows left out. End with: 'Draft for you to check before using for decisions.'"
+  }
+ ],
+ "fallbacks": {
+  "report": [
+   "docx"
+  ]
+ },
+ "first_prompt": "Run the messy-spreadsheet-to-report recipe. My file is <path>. I want to know: <your question>.",
+ "version": "1.0.0",
+ "category": "work-with-data",
+ "difficulty": "starter",
+ "related": [
+  "data-to-board-deck",
+  "ab-test-readout"
+ ],
+ "featured": false,
+ "added": "2026-12-20",
+ "next": [
+  {
+   "recipe": "data-to-board-deck",
+   "why": "Turn the clean data into a deck.",
+   "feeds": {
+    "cleaned-data.csv": "data_file"
+   }
+  }
+ ]
+}

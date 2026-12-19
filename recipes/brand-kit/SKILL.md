@@ -45,4 +45,9 @@ Never skip a step silently.
 - `banner-brief.md`
 - `poster.pdf`
 
+## When you finish
+
+Summarise what the person now has. Then say, in one or two lines, what they could run next (never start it without a yes):
+- Next, you could run the `launch-a-product` recipe: Use your new look in the launch.
+
 Skills used keep their own licences; see the credits at https://hitendra1632.github.io/skillworld/recipes/brand-kit/.

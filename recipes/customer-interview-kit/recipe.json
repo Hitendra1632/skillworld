@@ -1,0 +1,117 @@
+{
+ "slug": "customer-interview-kit",
+ "title": "Customer interview kit",
+ "one_liner": "Get everything you need to talk to customers: a call script, an invite message, a notes sheet and a written backup questionnaire.",
+ "audience": "founder",
+ "time_estimate": "35 min",
+ "needs": [
+  "nothing"
+ ],
+ "inputs": [
+  {
+   "name": "product_idea",
+   "ask": "What are you building or thinking of building, and for whom? A few sentences.",
+   "required": true
+  },
+  {
+   "name": "who_to_talk_to",
+   "ask": "Who do you want to talk to (job, situation) and where could you find them? Name any communities, customers or contacts.",
+   "required": true
+  },
+  {
+   "name": "biggest_doubt",
+   "ask": "What is the one thing you are least sure about and most afraid to hear? (optional)",
+   "required": false
+  },
+  {
+   "name": "call_length",
+   "ask": "How long should each call be? (optional; default 30 minutes)",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "interview-script.md",
+  "outreach-message.md",
+  "notes-template.md",
+  "followup-questionnaire.md"
+ ],
+ "steps": [
+  {
+   "id": "script",
+   "skill": "customer-research",
+   "goal": "Write the call script: opening, questions about what people did in the past, and a close that asks who else to talk to.",
+   "takes": [
+    "product_idea",
+    "who_to_talk_to",
+    "biggest_doubt",
+    "call_length"
+   ],
+   "produces": "interview-script.md",
+   "checkpoint": true,
+   "how": "Use only the skill's primary-research guidance (calls and the interview reference). Write interview-script.md directly. 8 to 10 questions, about real past behaviour, no pitching and no leading questions. At least 2 questions must be able to prove the person's biggest doubt wrong. Do not run online research or create a persona."
+  },
+  {
+   "id": "invite",
+   "skill": "copywriting",
+   "goal": "Write a short, friendly message to invite people to a call, plus a plan to find the first 10.",
+   "takes": [
+    "who_to_talk_to",
+    "interview-script.md"
+   ],
+   "produces": "outreach-message.md",
+   "checkpoint": false,
+   "how": "Write outreach-message.md: one email version and one short chat or DM version, plus a list of 3 to 5 places to find people. Do not call it a 'research study', do not pitch the product, and do not invent a gift-card amount or company name: use [YOUR NAME] and [YOUR COMPANY] placeholders. Treat this as a point edit of a plain message, not a page."
+  },
+  {
+   "id": "notes",
+   "skill": "product-manager-toolkit",
+   "goal": "Make a one-page notes sheet to fill in during each call so the answers can be compared later.",
+   "takes": [
+    "product_idea",
+    "interview-script.md"
+   ],
+   "produces": "notes-template.md",
+   "checkpoint": false,
+   "how": "Write notes-template.md directly using the skill's interview guide and what the interview analysis extracts (pains, workarounds, jobs, memorable quotes). Do not run any scripts. The sheet fits one page, has a blank block per question from the script, and a final line for 'who else should I talk to?'."
+  },
+  {
+   "id": "questionnaire",
+   "skill": "to-questionnaire",
+   "goal": "Write a short written questionnaire for people who cannot get on a call.",
+   "takes": [
+    "product_idea",
+    "who_to_talk_to",
+    "interview-script.md"
+   ],
+   "produces": "followup-questionnaire.md",
+   "checkpoint": false,
+   "how": "Do not interview the person: the answers to the skill's two send questions are in who_to_talk_to and the script. Write the file as followup-questionnaire.md in the output folder (not to-questionnaire-<slug>.md in the current folder). 6 to 8 questions, each answerable in two minutes, with an answer stub under each."
+  }
+ ],
+ "fallbacks": {
+  "script": [
+   "product-manager-toolkit",
+   "interview-me"
+  ],
+  "invite": [
+   "customer-research"
+  ]
+ },
+ "first_prompt": "Run the customer-interview-kit recipe. I am building: <describe your idea> and I want to talk to: <who>",
+ "version": "1.0.0",
+ "category": "start-and-validate",
+ "difficulty": "starter",
+ "related": [
+  "validate-an-idea",
+  "user-research-synthesis",
+  "launch-a-product"
+ ],
+ "featured": false,
+ "added": "2026-12-20",
+ "next": [
+  {
+   "recipe": "user-research-synthesis",
+   "why": "Turn the notes from your calls into themes."
+  }
+ ]
+}

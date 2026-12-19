@@ -1,0 +1,125 @@
+{
+ "slug": "ad-creative-set",
+ "title": "Ad creative set",
+ "one_liner": "Get five tested-ready ad angles with headlines, text that fits each platform, and a brief for each picture, built from what your customers really say.",
+ "audience": "marketer",
+ "time_estimate": "45 min",
+ "needs": [
+  "nothing"
+ ],
+ "inputs": [
+  {
+   "name": "product_and_offer",
+   "ask": "What are you advertising, what does it cost, and what is the offer (for example free delivery, a trial)?",
+   "required": true
+  },
+  {
+   "name": "audience_and_platforms",
+   "ask": "Who should see the ads, and where will they run (Meta, Google search, LinkedIn, TikTok)?",
+   "required": true
+  },
+  {
+   "name": "customer_words",
+   "ask": "Paste 5 to 50 real customer reviews, comments or messages. The ads quote these; nothing is invented. If you have none, say so and the ads are marked as untested ideas.",
+   "required": true
+  },
+  {
+   "name": "brand_notes",
+   "ask": "Brand colours, tone, words to avoid, and anything legally required (disclaimers). (optional)",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "product-context.md",
+  "customer-language.md",
+  "ad-angles-and-copy.md",
+  "image-briefs.md",
+  "ad-set-final.md"
+ ],
+ "steps": [
+  {
+   "id": "context",
+   "skill": "product-marketing",
+   "goal": "Write down who the product is for, what it promises, and what makes it different, so every ad starts from the same facts.",
+   "takes": [
+    "product_and_offer",
+    "audience_and_platforms",
+    "brand_notes"
+   ],
+   "produces": "product-context.md",
+   "checkpoint": true,
+   "how": "Write product-context.md directly in the output folder, not in .agents/. Draft from the inputs only; do not read a codebase. Mark anything unknown as ASK instead of guessing. Ask at most 3 questions."
+  },
+  {
+   "id": "language",
+   "skill": "customer-research",
+   "goal": "Pull the exact phrases, pains, wishes and objections out of the customer words.",
+   "takes": [
+    "customer_words",
+    "product-context.md"
+   ],
+   "produces": "customer-language.md",
+   "checkpoint": false,
+   "how": "Analyse only the pasted material (analyse-existing-assets mode). Quote verbatim and number each quote so ads can cite it. Do not search the web or invent quotes. If there are fewer than 5 quotes, say the conclusions are thin."
+  },
+  {
+   "id": "ads",
+   "skill": "ad-creative",
+   "goal": "Write five ad angles, each with headlines and text that fit the platform limits, and say which customer quote each one comes from.",
+   "takes": [
+    "product-context.md",
+    "customer-language.md",
+    "audience_and_platforms"
+   ],
+   "produces": "ad-angles-and-copy.md",
+   "checkpoint": true,
+   "how": "Generate from scratch (mode 1) and write the file directly. Treat customer-language.md as the grounded inputs, so do not stop to ask for folders. Every angle cites a numbered quote or is labelled 'untested idea'. Show the character count next to each line and keep within the platform limits; count every character exactly (use a script if you can, hand counts are often wrong). Give each angle a one-line test idea naming the number to watch. No invented statistics, testimonials or guarantees."
+  },
+  {
+   "id": "pictures",
+   "skill": "image",
+   "goal": "Write a clear brief for the picture that goes with each angle.",
+   "takes": [
+    "ad-angles-and-copy.md",
+    "brand_notes"
+   ],
+   "produces": "image-briefs.md",
+   "checkpoint": false,
+   "how": "Write briefs only (subject, setting, text on image, size, what to avoid). Do not generate images, call any service or ask for API keys. Show only what the product facts say it has."
+  },
+  {
+   "id": "polish",
+   "skill": "copy-editing",
+   "goal": "Tighten the ad copy and check every line still fits its limit.",
+   "takes": [
+    "ad-angles-and-copy.md",
+    "image-briefs.md"
+   ],
+   "produces": "ad-set-final.md",
+   "checkpoint": true,
+   "how": "Edit the copy lines only; keep each angle's source quote and character counts, and recount after editing. Save the complete set with its image briefs as ad-set-final.md."
+  }
+ ],
+ "fallbacks": {
+  "pictures": [
+   "banner-design"
+  ],
+  "polish": [
+   "content-humanizer"
+  ],
+  "language": [
+   "interview-me"
+  ]
+ },
+ "first_prompt": "Run the ad-creative-set recipe. I am advertising: <product and offer>. I will paste my customer reviews when asked.",
+ "version": "1.0.0",
+ "category": "market-and-grow",
+ "difficulty": "standard",
+ "related": [
+  "launch-a-product",
+  "content-week",
+  "pricing-page"
+ ],
+ "featured": false,
+ "added": "2026-12-20"
+}
