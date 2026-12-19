@@ -4,9 +4,9 @@ Vendored by skillworld from **[OthmanAdi/planning-with-files](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **88.7** | 17.3/25 | 10.0/10 | 15/15 | 24.4/30 | 15/15 | 4/5 |
+| **86.3** | 17.3/25 | 10.0/10 | 15/15 | 22.0/30 | 15/15 | 4/5 |
 
-Rank 62 in Engineering Workflow. Beat 1 similar skill(s).
+Rank 98 in Engineering Workflow. Beat 1 similar skill(s).
 
 Also considered:
 

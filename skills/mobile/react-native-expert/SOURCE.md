@@ -10,4 +10,4 @@ Rank 4 in Mobile Development. Beat 1 similar skill(s).
 
 Also considered:
 
-- react-native-best-practices (callstackincubator/agent-skills) — 73.6
+- react-native-best-practices (callstackincubator/agent-skills) — 73.5

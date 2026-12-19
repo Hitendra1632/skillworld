@@ -705,7 +705,8 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "a1452a9787ee4e0eb90ab4969a4a71bfc5c2f9076432f4537e0ff4e5f4aeeab1"
+  "source_hash": "a1452a9787ee4e0eb90ab4969a4a71bfc5c2f9076432f4537e0ff4e5f4aeeab1",
+  "stale": true
  },
  {
   "name": "design-taste-frontend",
@@ -1260,7 +1261,8 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "38ce2bc232b61fdfb25109a21d3033738682f6f80d35c685c64e15f993dd4142"
+  "source_hash": "38ce2bc232b61fdfb25109a21d3033738682f6f80d35c685c64e15f993dd4142",
+  "stale": true
  },
  {
   "name": "pptx-reference-deck-analysis",
@@ -1835,18 +1837,6 @@
   "source_hash": "1688dcf1e2a16ed362a430415236085786a650b342f985d17caadadb6d2487d3"
  },
  {
-  "name": "planning-with-files",
-  "one_liner": "Keep a task plan, findings and progress notes on disk for long jobs.",
-  "who_its_for": "Developers on multi-step work",
-  "try_this": "Plan this task using files: <task>.",
-  "you_get": "Plan, findings and progress files that survive across sessions.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "0e0d0457f8c952e8002ba8326c3e90a97b4e8d6b5bdbdeeb5ece86ec6dbe2ed3"
- },
- {
   "name": "ponytail",
   "one_liner": "Make the smallest change that solves the task, and explain it briefly.",
   "who_its_for": "Developers wanting minimal changes",
@@ -1869,6 +1859,19 @@
   ],
   "level": "intermediate",
   "source_hash": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088"
+ },
+ {
+  "name": "planning-with-files",
+  "one_liner": "Keep a task plan, findings and progress notes on disk for long jobs.",
+  "who_its_for": "Developers on multi-step work",
+  "try_this": "Plan this task using files: <task>.",
+  "you_get": "Plan, findings and progress files that survive across sessions.",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "0e0d0457f8c952e8002ba8326c3e90a97b4e8d6b5bdbdeeb5ece86ec6dbe2ed3",
+  "stale": true
  },
  {
   "name": "ponytail-review",
@@ -3018,7 +3021,8 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "0ef186e637d2d43571f7098bb646f364314cf03c442fa5b1d9a893d7ba1033b3"
+  "source_hash": "0ef186e637d2d43571f7098bb646f364314cf03c442fa5b1d9a893d7ba1033b3",
+  "stale": true
  },
  {
   "name": "competitive-intel",

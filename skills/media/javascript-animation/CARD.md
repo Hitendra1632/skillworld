@@ -6,7 +6,7 @@
 - **You get:** An animation built entirely in code.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 80.7/100
+- **Score:** 80.8/100
 
 **Try this in Claude:**
 

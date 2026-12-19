@@ -91,8 +91,6 @@ _LANGUAGE_OR_OS_CLASSES = frozenset({
     "Q9143",  # programming language
     "Q9135",  # operating system
 })
-# A person recorded as chief executive of more organizations than this is not
-# checked further; the answer would be "more than one" or a very large fetch.
 _MAX_LED_ORGANIZATIONS = 5
 
 _GENERIC_TOPIC_WORDS = frozenset({
@@ -110,8 +108,6 @@ _COMMON_TECH_TERMS = frozenset({
     "postgres", "mysql", "redis", "kubernetes", "docker",
 })
 
-# Directories, news, and social profiles that Exa often ranks near a named
-# company's own site. A hit on one of these is not an official homepage.
 _EXA_DIRECTORY_HOSTS = frozenset({
     "wikipedia.org", "crunchbase.com", "linkedin.com", "bloomberg.com",
     "pitchbook.com", "facebook.com", "twitter.com", "x.com", "youtube.com",
@@ -121,9 +117,6 @@ _EXA_DIRECTORY_HOSTS = frozenset({
 })
 _EXA_HOMEPAGE_PATHS = frozenset({"", "/en", "/en-us", "/home"})
 EXA_COMPANY_SOURCE = "exa"
-# Trailing generic words dropped once when the compact topic is not the
-# registrable label ("Modal Labs" → modal.com). Not prefixes, and not "co"
-# (that would let StripeCo claim stripe.com).
 _TRAILING_LABEL_WORDS = frozenset({
     "labs", "lab", "ai", "hq", "inc", "technologies", "systems",
     "studio", "studios",
@@ -298,19 +291,6 @@ def _exa_hit_site(url: str) -> tuple[str, str, str] | None:
     if not label:
         return None
     return label, _exa_homepage(url), f"https://{host}/"
-
-
-def _exa_site_matches_topic(topic: str, url: str) -> bool:
-    """True when the URL's registrable label is this company, not a look-alike.
-
-    The compact topic (legal designators stripped via ``name_key``) must
-    equal the registrable label. If that misses, one trailing generic word
-    may be dropped from the topic (``Modal Labs`` → ``modal.com``). Shared
-    prefixes (``StripeCo`` / ``stripe.com``) and a matching first label on
-    someone else's domain (``stripeco.example.org``) do not count.
-    """
-    hit = _exa_hit_site(url)
-    return bool(hit) and hit[0] in _compact_topic_keys(topic)
 
 
 def _exa_homepage(url: str) -> str:

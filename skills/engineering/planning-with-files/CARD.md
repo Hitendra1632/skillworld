@@ -6,7 +6,7 @@
 - **You get:** Plan, findings and progress files that survive across sessions.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 88.7/100
+- **Score:** 86.3/100
 
 **Try this in Claude:**
 
