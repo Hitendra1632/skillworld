@@ -6,7 +6,7 @@
 - **You get:** A clear statement of what you want after a short interview.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 90.8/100
+- **Score:** 90.9/100
 
 **Try this in Claude:**
 

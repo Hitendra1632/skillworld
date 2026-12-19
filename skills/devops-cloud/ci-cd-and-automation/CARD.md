@@ -6,7 +6,7 @@
 - **You get:** Pipeline configuration with quality checks.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 90.8/100
+- **Score:** 90.9/100
 
 **Try this in Claude:**
 

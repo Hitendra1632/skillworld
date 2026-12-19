@@ -6,7 +6,7 @@
 - **You get:** A list of violations and fixes.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 91.8/100
+- **Score:** 91.9/100
 
 **Try this in Claude:**
 

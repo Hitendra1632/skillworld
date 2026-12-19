@@ -6,7 +6,7 @@
 - **You get:** A cleaner version of the code that behaves the same.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 90.8/100
+- **Score:** 90.9/100
 
 **Try this in Claude:**
 

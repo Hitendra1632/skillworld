@@ -6,7 +6,7 @@
 - **You get:** A decision record and a check for stale docs.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 90.8/100
+- **Score:** 90.9/100
 
 **Try this in Claude:**
 

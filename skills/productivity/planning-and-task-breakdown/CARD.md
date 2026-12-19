@@ -6,7 +6,7 @@
 - **You get:** An ordered list of tasks.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 95.8/100
+- **Score:** 95.9/100
 
 **Try this in Claude:**
 

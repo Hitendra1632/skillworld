@@ -6,7 +6,7 @@
 - **You get:** The skill or workflow that fits your task.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 94.8/100
+- **Score:** 94.9/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** A CONSTRAINTS.md file recording the quality thresholds you agree on.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 94.8/100
+- **Score:** 94.9/100
 
 **Try this in Claude:**
 

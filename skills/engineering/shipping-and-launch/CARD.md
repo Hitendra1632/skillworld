@@ -6,7 +6,7 @@
 - **You get:** A launch checklist with monitoring, rollout and rollback plans.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 95.8/100
+- **Score:** 95.9/100
 
 **Try this in Claude:**
 

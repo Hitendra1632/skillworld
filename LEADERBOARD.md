@@ -1,6 +1,6 @@
 # Leaderboard
 
-Updated 2026-12-19 18:13 UTC · 8249 unique skills scored from 83 repos · 329 made the final set.
+Updated 2026-12-19 19:19 UTC · 8249 unique skills scored from 83 repos · 329 made the final set.
 
 Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final set (`skills/`).
 
@@ -190,7 +190,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
-| 1 | ✅ | [security-and-hardening](https://github.com/addyosmani/agent-skills/tree/main/skills/security-and-hardening) | addyosmani/agent-skills | **90.8** | 25.0 | 15 | Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling us |
+| 1 | ✅ | [security-and-hardening](https://github.com/addyosmani/agent-skills/tree/main/skills/security-and-hardening) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Hardens code against vulnerabilities. Use when auditing an input handler for vulnerabilities, when handling us |
 | 2 | ✅ | [pci-compliance](https://github.com/wshobson/agents/tree/main/plugins/payment-processing/skills/pci-compliance) | wshobson/agents | **90.1** | 30 | 15 | Implement PCI DSS compliance requirements for secure handling of payment card data and payment systems. Use wh |
 | 3 | ✅ | [security-audit](https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit) | cloudflare/security-audit-skill | **90.0** | 20.2 | 15 | Security guidance and vulnerability review for codebases, APIs, services, CLI tools, libraries, and daemons. U |
 | 4 | ✅ | [claude-security](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security/skills/claude-security) | anthropics/claude-plugins-official | **86.7** | 25.0 | 15 | Claude Security: scan the codebase (the whole repository or a scoped part of it), scan changes (this branch's  |
@@ -371,13 +371,13 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
 | 1 | ✅ | [design-system](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/design-system) | nextlevelbuilder/ui-ux-pro-max-skill | **97.7** | 30 | 15 | Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→com |
-| 2 | ✅ | [frontend-ui-engineering](https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering) | addyosmani/agent-skills | **95.8** | 30 | 15 | Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces a |
+| 2 | ✅ | [frontend-ui-engineering](https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering) | addyosmani/agent-skills | **95.9** | 30 | 15 | Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces a |
 | 3 | ✅ | [algorithmic-art](https://github.com/anthropics/skills/tree/main/skills/algorithmic-art) | anthropics/skills | **94.4** | 26.0 | 15 | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this wh |
 | 4 | ✅ | [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max) | nextlevelbuilder/ui-ux-pro-max-skill | **93.7** | 30 | 15 | UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, re |
 | 5 | ✅ | [ui-styling](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-styling) | nextlevelbuilder/ui-ux-pro-max-skill | **93.7** | 26.0 | 15 | Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwin |
 | 6 | ✅ | [design](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/design) | nextlevelbuilder/ui-ux-pro-max-skill | **93.7** | 30 | 15 | Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atl |
 | 7 | ✅ | [web-artifacts-builder](https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder) | anthropics/skills | **93.6** | 25.2 | 15 | Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web tech |
-| 8 | ✅ | [accessibility-engineering](https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering) | addyosmani/agent-skills | **91.8** | 26.0 | 15 | Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing  |
+| 8 | ✅ | [accessibility-engineering](https://github.com/addyosmani/agent-skills/tree/main/skills/accessibility-engineering) | addyosmani/agent-skills | **91.9** | 26.0 | 15 | Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing  |
 | 9 | ✅ | [brand-landingpage](https://github.com/wshobson/agents/tree/main/plugins/brand-landingpage/skills/brand-landingpage) | wshobson/agents | **90.1** | 30 | 15 | Brand-first landing page designer — runs a brand-identity interview (colors, typography, shape language), then |
 | 10 | ✅ | [visual-design-foundations](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/visual-design-foundations) | wshobson/agents | **90.1** | 30 | 15 | Apply typography, color theory, spacing systems, and iconography principles to create cohesive visual designs. |
 | 11 | ✅ | [banner-design](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/banner-design) | nextlevelbuilder/ui-ux-pro-max-skill | **89.7** | 26.0 | 15 | Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction optio |
@@ -466,7 +466,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 |--:|---|---|---|--:|--:|--:|---|
 | 1 | ✅ | [customer-research](https://github.com/coreyhaines31/marketingskills/tree/main/skills/customer-research) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback |
 | 2 | ✅ | [product-marketing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/product-marketing) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or a |
-| 3 | ✅ | [interview-me](https://github.com/addyosmani/agent-skills/tree/main/skills/interview-me) | addyosmani/agent-skills | **90.8** | 25.0 | 15 | Extracts what the user actually wants instead of what they think they should want. Achieves this through one-q |
+| 3 | ✅ | [interview-me](https://github.com/addyosmani/agent-skills/tree/main/skills/interview-me) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Extracts what the user actually wants instead of what they think they should want. Achieves this through one-q |
 | 4 | ✅ | [team-composition-analysis](https://github.com/wshobson/agents/tree/main/plugins/startup-business-analyst/skills/team-composition-analysis) | wshobson/agents | **90.1** | 30 | 15 | Design optimal team structures, hiring plans, compensation strategies, and equity allocation for early-stage s |
 | 5 | ✅ | [startup-financial-modeling](https://github.com/wshobson/agents/tree/main/plugins/startup-business-analyst/skills/startup-financial-modeling) | wshobson/agents | **90.1** | 30 | 15 | Build comprehensive 3-5 year financial models with revenue projections, cost structures, cash flow analysis, a |
 | 6 | ✅ | [startup-metrics-framework](https://github.com/wshobson/agents/tree/main/plugins/startup-business-analyst/skills/startup-metrics-framework) | wshobson/agents | **90.1** | 30 | 15 | Track, calculate, and optimize key performance metrics for SaaS, marketplace, consumer, and B2B startups from  |
@@ -605,8 +605,8 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
-| 1 | ✅ | [observability-and-instrumentation](https://github.com/addyosmani/agent-skills/tree/main/skills/observability-and-instrumentation) | addyosmani/agent-skills | **95.8** | 30 | 15 | Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, |
-| 2 | ✅ | [ci-cd-and-automation](https://github.com/addyosmani/agent-skills/tree/main/skills/ci-cd-and-automation) | addyosmani/agent-skills | **90.8** | 25.0 | 15 | Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you  |
+| 1 | ✅ | [observability-and-instrumentation](https://github.com/addyosmani/agent-skills/tree/main/skills/observability-and-instrumentation) | addyosmani/agent-skills | **95.9** | 30 | 15 | Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, |
+| 2 | ✅ | [ci-cd-and-automation](https://github.com/addyosmani/agent-skills/tree/main/skills/ci-cd-and-automation) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Automates CI/CD pipeline setup. Use when setting up or modifying build and deployment pipelines. Use when you  |
 | 3 | ✅ | [incident-runbook-templates](https://github.com/wshobson/agents/tree/main/plugins/incident-response/skills/incident-runbook-templates) | wshobson/agents | **90.1** | 30 | 15 | Create structured incident response runbooks with step-by-step procedures, escalation paths, and recovery acti |
 | 4 | ✅ | [python-observability](https://github.com/wshobson/agents/tree/main/plugins/python-development/skills/python-observability) | wshobson/agents | **90.1** | 30 | 15 | Python observability patterns including structured logging, metrics, and distributed tracing. Use when adding  |
 | 5 | ✅ | [cost-optimization](https://github.com/wshobson/agents/tree/main/plugins/cloud-infrastructure/skills/cost-optimization) | wshobson/agents | **90.1** | 30 | 15 | Optimize cloud costs across AWS, Azure, GCP, and OCI through resource rightsizing, tagging strategies, reserve |
@@ -702,19 +702,19 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 1 | ✅ | [systematic-debugging](https://github.com/obra/superpowers/tree/main/skills/systematic-debugging) | obra/superpowers | **99.9** | 30 | 15 | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes |
 | 2 | ✅ | [test-driven-development](https://github.com/obra/superpowers/tree/main/skills/test-driven-development) | obra/superpowers | **97.9** | 25.0 | 15 | Use when implementing any feature or bugfix, before writing implementation code |
 | 3 | ✅ | [brainstorming](https://github.com/obra/superpowers/tree/main/skills/brainstorming) | obra/superpowers | **96.3** | 23.4 | 15 | You MUST use this before any creative work - creating features, building components, adding functionality, mod |
-| 4 | ✅ | [shipping-and-launch](https://github.com/addyosmani/agent-skills/tree/main/skills/shipping-and-launch) | addyosmani/agent-skills | **95.8** | 30 | 15 | Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in p |
-| 5 | ✅ | [performance-optimization](https://github.com/addyosmani/agent-skills/tree/main/skills/performance-optimization) | addyosmani/agent-skills | **95.8** | 30 | 15 | Optimizes application performance across frontend, backend, queries, and databases. Use when performance requi |
-| 6 | ↳ | [test-driven-development](https://github.com/addyosmani/agent-skills/tree/main/skills/test-driven-development) | addyosmani/agent-skills | **95.8** | 30 | 15 | Drives development with tests using the red-green-refactor loop. Use when implementing any logic, fixing any b |
-| 7 | ✅ | [code-review-and-quality](https://github.com/addyosmani/agent-skills/tree/main/skills/code-review-and-quality) | addyosmani/agent-skills | **95.8** | 30 | 15 | Conducts multi-axis code review. Use before merging any change. Use when reviewing code written by yourself, a |
-| 8 | ✅ | [debugging-and-error-recovery](https://github.com/addyosmani/agent-skills/tree/main/skills/debugging-and-error-recovery) | addyosmani/agent-skills | **95.8** | 30 | 15 | Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday bro |
-| 9 | ✅ | [doubt-driven-development](https://github.com/addyosmani/agent-skills/tree/main/skills/doubt-driven-development) | addyosmani/agent-skills | **95.8** | 30 | 15 | Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when you want  |
-| 10 | ✅ | [git-workflow-and-versioning](https://github.com/addyosmani/agent-skills/tree/main/skills/git-workflow-and-versioning) | addyosmani/agent-skills | **95.8** | 30 | 15 | Structures git workflow practices. Use when making any code change. Use when committing, branching, resolving  |
-| 11 | ✅ | [incremental-implementation](https://github.com/addyosmani/agent-skills/tree/main/skills/incremental-implementation) | addyosmani/agent-skills | **95.8** | 30 | 15 | Delivers changes incrementally in thin, verifiable slices. Use when implementing any feature or change that to |
+| 4 | ✅ | [shipping-and-launch](https://github.com/addyosmani/agent-skills/tree/main/skills/shipping-and-launch) | addyosmani/agent-skills | **95.9** | 30 | 15 | Prepares production launches. Use when preparing to deploy to production, or when asking what needs to be in p |
+| 5 | ✅ | [performance-optimization](https://github.com/addyosmani/agent-skills/tree/main/skills/performance-optimization) | addyosmani/agent-skills | **95.9** | 30 | 15 | Optimizes application performance across frontend, backend, queries, and databases. Use when performance requi |
+| 6 | ↳ | [test-driven-development](https://github.com/addyosmani/agent-skills/tree/main/skills/test-driven-development) | addyosmani/agent-skills | **95.9** | 30 | 15 | Drives development with tests using the red-green-refactor loop. Use when implementing any logic, fixing any b |
+| 7 | ✅ | [code-review-and-quality](https://github.com/addyosmani/agent-skills/tree/main/skills/code-review-and-quality) | addyosmani/agent-skills | **95.9** | 30 | 15 | Conducts multi-axis code review. Use before merging any change. Use when reviewing code written by yourself, a |
+| 8 | ✅ | [debugging-and-error-recovery](https://github.com/addyosmani/agent-skills/tree/main/skills/debugging-and-error-recovery) | addyosmani/agent-skills | **95.9** | 30 | 15 | Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday bro |
+| 9 | ✅ | [doubt-driven-development](https://github.com/addyosmani/agent-skills/tree/main/skills/doubt-driven-development) | addyosmani/agent-skills | **95.9** | 30 | 15 | Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when you want  |
+| 10 | ✅ | [git-workflow-and-versioning](https://github.com/addyosmani/agent-skills/tree/main/skills/git-workflow-and-versioning) | addyosmani/agent-skills | **95.9** | 30 | 15 | Structures git workflow practices. Use when making any code change. Use when committing, branching, resolving  |
+| 11 | ✅ | [incremental-implementation](https://github.com/addyosmani/agent-skills/tree/main/skills/incremental-implementation) | addyosmani/agent-skills | **95.9** | 30 | 15 | Delivers changes incrementally in thin, verifiable slices. Use when implementing any feature or change that to |
 | 12 | ✅ | [codebase-design](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design) | mattpocock/skills | **95.6** | 25.6 | 15 | Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interfac |
 | 13 | ✅ | [diagnosing-bugs](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) | mattpocock/skills | **95.0** | 25.0 | 15 | Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or r |
 | 14 | ✅ | [receiving-code-review](https://github.com/obra/superpowers/tree/main/skills/receiving-code-review) | obra/superpowers | **94.9** | 25.0 | 15 | Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear |
-| 15 | ✅ | [idea-refine](https://github.com/addyosmani/agent-skills/tree/main/skills/idea-refine) | addyosmani/agent-skills | **94.8** | 29.0 | 15 | Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use wh |
-| 16 | ✅ | [constraint-driven-development](https://github.com/addyosmani/agent-skills/tree/main/skills/constraint-driven-development) | addyosmani/agent-skills | **94.8** | 30 | 14 | Establishes a project's quality bar as a written contract and stops agents quietly lowering it. Interviews the |
+| 15 | ✅ | [idea-refine](https://github.com/addyosmani/agent-skills/tree/main/skills/idea-refine) | addyosmani/agent-skills | **94.9** | 29.0 | 15 | Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use wh |
+| 16 | ✅ | [constraint-driven-development](https://github.com/addyosmani/agent-skills/tree/main/skills/constraint-driven-development) | addyosmani/agent-skills | **94.9** | 30 | 14 | Establishes a project's quality bar as a written contract and stops agents quietly lowering it. Interviews the |
 | 17 | ✅ | [webapp-testing](https://github.com/anthropics/skills/tree/main/skills/webapp-testing) | anthropics/skills | **94.4** | 30 | 15 | Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend  |
 | 18 | ✅ | [verification-before-completion](https://github.com/obra/superpowers/tree/main/skills/verification-before-completion) | obra/superpowers | **94.1** | 24.2 | 15 | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires runn |
 | 19 | ✅ | [triage](https://github.com/mattpocock/skills/tree/main/skills/engineering/triage) | mattpocock/skills | **93.0** | 27.0 | 15 | Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and |
@@ -729,13 +729,13 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 28 | ✅ | [hook-development](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/plugin-dev/skills/hook-development) | anthropics/claude-plugins-official | **91.7** | 30 | 15 | This skill should be used when the user asks to "create a hook", "add a PreToolUse/PostToolUse/Stop hook", "va |
 | 29 | ✅ | [writing-plans](https://github.com/obra/superpowers/tree/main/skills/writing-plans) | obra/superpowers | **91.1** | 18.2 | 15 | Use when you have a spec or requirements for a multi-step task, before touching code |
 | 30 | ✅ | [executing-plans](https://github.com/obra/superpowers/tree/main/skills/executing-plans) | obra/superpowers | **90.9** | 18.0 | 15 | Use when executing an implementation plan in the current session as the implementer yourself — your human part |
-| 31 | ✅ | [source-driven-development](https://github.com/addyosmani/agent-skills/tree/main/skills/source-driven-development) | addyosmani/agent-skills | **90.8** | 25.0 | 15 | Grounds every implementation decision in official documentation. Use when you want to verify an approach again |
-| 32 | ✅ | [documentation-and-adrs](https://github.com/addyosmani/agent-skills/tree/main/skills/documentation-and-adrs) | addyosmani/agent-skills | **90.8** | 25.0 | 15 | Records decisions and documentation, and detects when documentation has drifted from the code it describes. Us |
-| 33 | ✅ | [api-and-interface-design](https://github.com/addyosmani/agent-skills/tree/main/skills/api-and-interface-design) | addyosmani/agent-skills | **90.8** | 25.0 | 15 | Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. U |
-| 34 | ✅ | [deprecation-and-migration](https://github.com/addyosmani/agent-skills/tree/main/skills/deprecation-and-migration) | addyosmani/agent-skills | **90.8** | 25.0 | 15 | Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users  |
-| 35 | ✅ | [code-simplification](https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification) | addyosmani/agent-skills | **90.8** | 25.0 | 15 | Simplifies code for clarity. Use when refactoring code for clarity without changing behavior. Use when code wo |
-| 36 | ✅ | [browser-testing-with-devtools](https://github.com/addyosmani/agent-skills/tree/main/skills/browser-testing-with-devtools) | addyosmani/agent-skills | **90.8** | 25.0 | 15 | Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a browser |
-| 37 |  | [spec-driven-development](https://github.com/addyosmani/agent-skills/tree/main/skills/spec-driven-development) | addyosmani/agent-skills | **90.8** | 25.0 | 15 | Creates specs before coding. Use when starting a new project, feature, or significant change and no specificat |
+| 31 | ✅ | [source-driven-development](https://github.com/addyosmani/agent-skills/tree/main/skills/source-driven-development) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Grounds every implementation decision in official documentation. Use when you want to verify an approach again |
+| 32 | ✅ | [documentation-and-adrs](https://github.com/addyosmani/agent-skills/tree/main/skills/documentation-and-adrs) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Records decisions and documentation, and detects when documentation has drifted from the code it describes. Us |
+| 33 | ✅ | [api-and-interface-design](https://github.com/addyosmani/agent-skills/tree/main/skills/api-and-interface-design) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. U |
+| 34 | ✅ | [deprecation-and-migration](https://github.com/addyosmani/agent-skills/tree/main/skills/deprecation-and-migration) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users  |
+| 35 | ✅ | [code-simplification](https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Simplifies code for clarity. Use when refactoring code for clarity without changing behavior. Use when code wo |
+| 36 | ✅ | [browser-testing-with-devtools](https://github.com/addyosmani/agent-skills/tree/main/skills/browser-testing-with-devtools) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a browser |
+| 37 |  | [spec-driven-development](https://github.com/addyosmani/agent-skills/tree/main/skills/spec-driven-development) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Creates specs before coding. Use when starting a new project, feature, or significant change and no specificat |
 | 38 |  | [finishing-a-development-branch](https://github.com/obra/superpowers/tree/main/skills/finishing-a-development-branch) | obra/superpowers | **90.1** | 20.2 | 15 | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work |
 | 39 |  | [dotnet-backend-patterns](https://github.com/wshobson/agents/tree/main/plugins/dotnet-contribution/skills/dotnet-backend-patterns) | wshobson/agents | **90.1** | 30 | 15 | Master C#/.NET backend development patterns for building robust APIs, MCP servers, and enterprise applications |
 | 40 |  | [python-type-safety](https://github.com/wshobson/agents/tree/main/plugins/python-development/skills/python-type-safety) | wshobson/agents | **90.1** | 30 | 15 | Python type safety with type hints, generics, protocols, and strict type checking. Use when adding type annota |
@@ -878,10 +878,10 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
-| 1 | ✅ | [planning-and-task-breakdown](https://github.com/addyosmani/agent-skills/tree/main/skills/planning-and-task-breakdown) | addyosmani/agent-skills | **95.8** | 30 | 15 | Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into imp |
-| 2 | ✅ | [context-engineering](https://github.com/addyosmani/agent-skills/tree/main/skills/context-engineering) | addyosmani/agent-skills | **95.8** | 30 | 15 | Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switc |
+| 1 | ✅ | [planning-and-task-breakdown](https://github.com/addyosmani/agent-skills/tree/main/skills/planning-and-task-breakdown) | addyosmani/agent-skills | **95.9** | 30 | 15 | Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into imp |
+| 2 | ✅ | [context-engineering](https://github.com/addyosmani/agent-skills/tree/main/skills/context-engineering) | addyosmani/agent-skills | **95.9** | 30 | 15 | Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switc |
 | 3 | ✅ | [dispatching-parallel-agents](https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents) | obra/superpowers | **94.9** | 25.0 | 15 | Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies |
-| 4 | ✅ | [using-agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/using-agent-skills) | addyosmani/agent-skills | **94.8** | 29.0 | 15 | Discovers and invokes agent skills. Use when starting a session, or when you need to decide which skill or wor |
+| 4 | ✅ | [using-agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/using-agent-skills) | addyosmani/agent-skills | **94.9** | 29.0 | 15 | Discovers and invokes agent skills. Use when starting a session, or when you need to decide which skill or wor |
 | 5 | ✅ | [json-canvas](https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/json-canvas) | obsidianmd/obsidian-skills | **91.6** | 30 | 15 | Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and connections. Use when working with  |
 | 6 | ✅ | [using-superpowers](https://github.com/obra/superpowers/tree/main/skills/using-superpowers) | obra/superpowers | **90.9** | 21.0 | 15 | Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before |
 | 7 | ✅ | [i-have-adhd](https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd) | ayghri/i-have-adhd | **89.9** | 30 | 15 | Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across t |
@@ -923,80 +923,80 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | Repo | Found via | Skills | In final | Avg top-10 | Stars | License |
 |---|---|--:|--:|--:|--:|---|
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.8 | 125754 | MIT |
-| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.7 | 340808 | MIT |
-| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.1 | 209805 | Apache-2.0 |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 34 | 94.0 | 67212 | MIT |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 352859 | MIT |
-| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 14 | 91.1 | 50229 | Apache-2.0 |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.7 | 165636 | MIT |
-| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.3 | 36296 | MIT |
-| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 173 | 38 | 90.1 | 43949 | MIT |
-| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.0 | 88963 | MIT |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.9 | 125763 | MIT |
+| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.7 | 340826 | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.1 | 209824 | Apache-2.0 |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 34 | 94.0 | 67223 | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 352888 | MIT |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 14 | 91.1 | 50230 | Apache-2.0 |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.7 | 165653 | MIT |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.3 | 36303 | MIT |
+| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 173 | 38 | 90.1 | 43952 | MIT |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.0 | 88972 | MIT |
 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.9 | 67116 | MIT |
 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 61016 | MIT |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.2 | 31867 | CC-BY-4.0 |
-| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 88.2 | 82983 | MIT |
-| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.0 | 82462 | MIT |
-| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 17 | 0 | 87.7 | 123442 | Apache-2.0 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.5 | 128456 | Apache-2.0 |
-| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 71 | 10 | 87.2 | 144981 | MIT |
-| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.4 | 71441 | MIT |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 14 | 86.4 | 325026 | MIT |
-| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 85.9 | 16571 | Apache-2.0 |
-| [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 85.9 | 112803 | Apache-2.0 |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.2 | 31883 | CC-BY-4.0 |
+| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 88.2 | 82995 | MIT |
+| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.0 | 82477 | MIT |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 17 | 0 | 87.7 | 123448 | Apache-2.0 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.5 | 128474 | Apache-2.0 |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 71 | 10 | 87.2 | 144986 | MIT |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.4 | 71450 | MIT |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 14 | 86.4 | 325051 | MIT |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 85.9 | 16578 | Apache-2.0 |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 85.9 | 112808 | Apache-2.0 |
 | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 13 | 85.5 | 12751 | MIT |
 | [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | github-search | 23 | 8 | 85.5 | 28528 | MIT |
 | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | editorial-list | 7 | 1 | 85.1 | 28681 | MIT |
-| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 1 | 84.6 | 66673 | MIT |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 23 | 4 | 84.5 | 66793 | MIT |
-| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 84.1 | 112335 | Apache-2.0 |
-| [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 801 | 21 | 84.0 | 35128 | MIT |
-| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.4 | 127626 | Apache-2.0 |
-| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 27634 | Apache-2.0 |
+| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 1 | 84.6 | 66675 | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 23 | 4 | 84.5 | 66797 | MIT |
+| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 84.1 | 112352 | Apache-2.0 |
+| [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 801 | 21 | 84.0 | 35130 | MIT |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.4 | 127634 | Apache-2.0 |
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 27641 | Apache-2.0 |
 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 83.2 | 15322 | MIT |
-| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 10 | 82.8 | 31436 | MIT |
-| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.3 | 85849 | MIT |
-| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 9659 | MIT |
+| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 10 | 82.8 | 31438 | MIT |
+| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.3 | 85858 | MIT |
+| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 9661 | MIT |
 | [expo/skills](https://github.com/expo/skills) | github-search | 25 | 6 | 81.6 | 4429 | MIT |
 | [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | github-search | 1 | 1 | 81.5 | 8332 | MIT |
-| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.2 | 17214 | MIT |
-| [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.0 | 1898 | MIT |
-| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 59320 | MIT |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.2 | 216489 | MIT |
+| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.2 | 17221 | MIT |
+| [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.0 | 1900 | MIT |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 59324 | MIT |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.2 | 216514 | MIT |
 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 80.1 | 28851 | MIT |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 18 | 0 | 80.0 | 110501 | Apache-2.0 |
-| [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 79.5 | 11339 | MIT |
-| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 79.1 | 34770 | MIT |
-| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 78.9 | 18484 | Apache-2.0 |
-| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 0 | 78.3 | 27960 | Apache-2.0 |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 18 | 0 | 80.0 | 110522 | Apache-2.0 |
+| [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 79.5 | 11340 | MIT |
+| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 79.1 | 34772 | MIT |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 78.9 | 18486 | Apache-2.0 |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 0 | 78.3 | 27963 | Apache-2.0 |
 | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | github-search | 1 | 1 | 78.1 | 9123 | MIT |
 | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | github-search | 16 | 0 | 78.0 | 12392 | MIT |
 | [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 77.9 | 3739 | Apache-2.0 |
-| [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills) | github-search | 182 | 2 | 77.6 | 954 | MIT |
-| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 97040 | MIT |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.7 | 131296 | MIT |
-| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.7 | 3375 | MIT |
+| [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills) | github-search | 182 | 2 | 77.6 | 955 | MIT |
+| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 97047 | MIT |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.7 | 131316 | MIT |
+| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.7 | 3376 | MIT |
 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 1 | 75.5 | 6822 | MIT |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3256 | MIT |
-| [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.2 | 9783 | MIT |
+| [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.2 | 9784 | MIT |
 | [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) | github-search | 173 | 0 | 75.0 | 1169 | NOASSERTION |
 | [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | github-search | 1 | 0 | 74.9 | 32556 | MIT |
 | [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | github-search | 2 | 0 | 74.8 | 1756 | MIT |
-| [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 74.7 | 4630 | MIT |
+| [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 74.8 | 4632 | MIT |
 | [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4166 | 0 | 74.6 | 1591 | MIT |
 | [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 7 | 74.2 | 470 | Apache-2.0 |
-| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 74.2 | 3875 | MIT |
-| [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 0 | 72.5 | 24530 | MIT |
+| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 74.2 | 3889 | MIT |
+| [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 0 | 72.5 | 24529 | MIT |
 | [evanca/flutter-ai-rules](https://github.com/evanca/flutter-ai-rules) | github-search | 35 | 1 | 71.8 | 684 | MIT |
-| [AlphaGBM/skills](https://github.com/AlphaGBM/skills) | github-search | 28 | 0 | 70.3 | 3456 | MIT |
-| [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) | github-search | 10 | 0 | 70.1 | 1745 | MIT |
+| [AlphaGBM/skills](https://github.com/AlphaGBM/skills) | github-search | 28 | 0 | 70.3 | 3458 | MIT |
+| [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) | github-search | 10 | 0 | 70.1 | 1746 | MIT |
 | [BagelHole/DevOps-Security-Agent-Skills](https://github.com/BagelHole/DevOps-Security-Agent-Skills) | github-search | 163 | 0 | 69.2 | 1261 | MIT |
-| [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) | github-search | 22 | 0 | 69.2 | 3690 | MIT |
+| [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) | github-search | 22 | 0 | 69.2 | 3691 | MIT |
 | [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | github-search | 15 | 0 | 69.2 | 2084 | MIT |
 | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | github-search | 34 | 0 | 69.0 | 11902 | MIT |
-| [anthropics/launch-your-agent](https://github.com/anthropics/launch-your-agent) | github-search | 2 | 0 | 69.0 | 1752 | Apache-2.0 |
-| [googleworkspace/cli](https://github.com/googleworkspace/cli) | github-search | 95 | 0 | 68.4 | 32830 | Apache-2.0 |
+| [anthropics/launch-your-agent](https://github.com/anthropics/launch-your-agent) | github-search | 2 | 0 | 69.0 | 1754 | Apache-2.0 |
+| [googleworkspace/cli](https://github.com/googleworkspace/cli) | github-search | 95 | 0 | 68.4 | 32832 | Apache-2.0 |
 | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | github-search | 31 | 0 | 68.1 | 354 | Apache-2.0 |
 | [LukasNiessen/terrashark](https://github.com/LukasNiessen/terrashark) | github-search | 1 | 0 | 68.1 | 534 | MIT |
 | [skydoves/compose-performance-skills](https://github.com/skydoves/compose-performance-skills) | github-search | 26 | 0 | 66.8 | 542 | Apache-2.0 |
@@ -1005,8 +1005,8 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [sergiobanhos/generate-icons](https://github.com/sergiobanhos/generate-icons) | github-search | 1 | 0 | 65.6 | 349 | MIT |
 | [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) | github-search | 15 | 0 | 64.3 | 330 | MIT |
 | [shawnpang/startup-founder-skills](https://github.com/shawnpang/startup-founder-skills) | github-search | 50 | 0 | 63.0 | 411 | MIT |
-| [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.3 | 4117 | MIT |
-| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 39652 | MIT |
+| [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.3 | 4118 | MIT |
+| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 39665 | MIT |
 | [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28641 | NOASSERTION |
-| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60346 | NOASSERTION |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60349 | NOASSERTION |
 | [new-silvermoon/awesome-android-agent-skills](https://github.com/new-silvermoon/awesome-android-agent-skills) | github-search | 0 | 0 | — | 1029 | Apache-2.0 |

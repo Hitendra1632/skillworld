@@ -6,7 +6,7 @@
 - **You get:** A feature built as thin slices, each checked.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 95.8/100
+- **Score:** 95.9/100
 
 **Try this in Claude:**
 
