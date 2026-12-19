@@ -1,10 +1,37 @@
 # 🌍 skillworld
 
-**World's best skills. Updated every day.**
+**Ready-made recipes for the whole job, built from the world's best skills. Updated every day.**
 
-### 👉 [**Browse and install skills on the website**](https://hitendra1632.github.io/skillworld/)
+### 👉 [**Pick a job and get it done: the recipes**](https://hitendra1632.github.io/skillworld/#recipes)
 
 [![The skillworld website](docs/site-preview.png)](https://hitendra1632.github.io/skillworld/)
+
+**Don't collect skills. Get the job done.** A recipe is one free pack that runs a whole job in Claude, from rough idea to finished files, using the right skills in the right order. Every recipe has a worked example you can read first.
+
+## Recipes
+
+| Recipe | For | What you get | Claude Code |
+|---|---|---|---|
+| [Brand kit](https://hitendra1632.github.io/skillworld/recipes/brand-kit/) | founder | A voice guide, visual rules, a colour and font theme, a banner and a poster. | `brand-kit` |
+| [Content week](https://hitendra1632.github.io/skillworld/recipes/content-week/) | marketer | A week of content from one topic: plan, article, social posts, newsletter and image ideas. | `content-week` |
+| [Data to board deck](https://hitendra1632.github.io/skillworld/recipes/data-to-board-deck/) | analyst | Clean a spreadsheet, find what it says and turn it into a themed slide deck. | `data-to-board-deck` |
+| [Inherit a codebase](https://hitendra1632.github.io/skillworld/recipes/inherit-a-codebase/) | developer | Map an unfamiliar codebase, list its risks and write an onboarding guide. | `inherit-a-codebase` |
+| [Investor update](https://hitendra1632.github.io/skillworld/recipes/investor-update/) | founder | Turn your monthly numbers into a clear update with a metrics sheet and a PDF. | `investor-update` |
+| [Launch a product](https://hitendra1632.github.io/skillworld/recipes/launch-a-product/) | founder | From a rough idea to positioning, landing-page copy, launch posts and a pitch deck. | `launch-a-product` |
+| [Make writing sound human](https://hitendra1632.github.io/skillworld/recipes/make-writing-human/) | writer | Scan a draft for machine-sounding patterns, rewrite it, and give it a final edit. | `make-writing-human` |
+| [Research paper](https://hitendra1632.github.io/skillworld/recipes/research-paper/) | student | Find sources, review the literature, polish your draft, critique it and make talk slides. | `research-paper` |
+| [SEO site audit](https://hitendra1632.github.io/skillworld/recipes/seo-site-audit/) | marketer | Find why a site is not ranking and get a prioritised fix list. | `seo-site-audit` |
+| [Ship a feature](https://hitendra1632.github.io/skillworld/recipes/ship-a-feature/) | developer | From a feature request to a spec, plan, tested code, review, PR text and launch checklist. | `ship-a-feature` |
+| [Validate an idea](https://hitendra1632.github.io/skillworld/recipes/validate-an-idea/) | founder | Find out whether an idea is worth building: demand, competitors, pricing and risks. | `validate-an-idea` |
+| [Win a client](https://hitendra1632.github.io/skillworld/recipes/win-a-client/) | freelancer | Understand the client, set a price, shape the offer and write a proposal and NDA draft. | `win-a-client` |
+
+Install one in Claude Code with `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --recipe <name>` (e.g. `--recipe launch-a-product`). In the Claude app, download it from its page on the website. The live list is on the [website](https://hitendra1632.github.io/skillworld/#recipes).
+
+## Skill Scout
+
+A tiny free skill that notices when you start a big job a recipe already covers and offers it once. It never pushes and installs only after your yes. Get it on the [website](https://hitendra1632.github.io/skillworld/#scout) or run `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- skill-scout`. See [`scout/README.md`](scout/README.md) for ChatGPT and Gemini setups.
+
+## Under the hood: the skills
 
 Every Agent Skill on GitHub, scored and cut down to one winner per job.
 

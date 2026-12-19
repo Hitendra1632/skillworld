@@ -1,0 +1,1298 @@
+[
+ {
+  "slug": "brand-kit",
+  "title": "Brand kit",
+  "one_liner": "A voice guide, visual rules, a colour and font theme, a banner and a poster.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "business_description",
+    "ask": "What is the business, who is it for, and what should it feel like?",
+    "required": true
+   },
+   {
+    "name": "banner_platforms",
+    "ask": "Which banners do you need (for example LinkedIn, website header, Instagram)? (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "brand-guide.md",
+   "theme-choice.md",
+   "visual-rules.md",
+   "banner-brief.md",
+   "poster.pdf"
+  ],
+  "first_prompt": "Run the brand-kit recipe for: <my business>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "brand",
+    "skill": "brand",
+    "goal": "Define the brand voice, messaging and visual identity.",
+    "takes": [
+     "business_description"
+    ],
+    "produces": "brand-guide.md",
+    "checkpoint": true,
+    "how": "Write brand-guide.md directly; do not run scripts or create other files."
+   },
+   {
+    "id": "theme",
+    "skill": "theme-factory",
+    "goal": "Pick one ready-made colour and font theme that fits the brand, and say why.",
+    "takes": [
+     "brand-guide.md"
+    ],
+    "produces": "theme-choice.md",
+    "checkpoint": false,
+    "how": "Choose a preset yourself and explain the choice in two sentences; do not ask the person to look through a showcase."
+   },
+   {
+    "id": "visual",
+    "skill": "visual-design-foundations",
+    "goal": "Set typography, colour, spacing and icon rules.",
+    "takes": [
+     "brand-guide.md",
+     "theme-choice.md"
+    ],
+    "produces": "visual-rules.md",
+    "checkpoint": false
+   },
+   {
+    "id": "banner",
+    "skill": "banner-design",
+    "goal": "Design a banner for social media and the website.",
+    "takes": [
+     "brand-guide.md",
+     "theme-choice.md",
+     "banner_platforms"
+    ],
+    "produces": "banner-brief.md",
+    "checkpoint": false
+   },
+   {
+    "id": "poster",
+    "skill": "canvas-design",
+    "goal": "Create a poster as a PDF using the theme.",
+    "takes": [
+     "brand-guide.md",
+     "theme-choice.md"
+    ],
+    "produces": "poster.pdf",
+    "checkpoint": true,
+    "how": "If you cannot create a PDF or image, write poster.md as a layout outline (headline, sub-line, blocks, colours, fonts) and say so."
+   }
+  ],
+  "skills": [
+   "brand",
+   "theme-factory",
+   "visual-design-foundations",
+   "banner-design",
+   "canvas-design"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/brand-kit.zip",
+  "bytes": 2847452,
+  "sha256": "ea1d03c0f41cf180cc7d474167eebf7324d7df35a60595e9dedb1a32c7f968f7",
+  "conductor_zip": "dist/recipes/conductors/recipe-brand-kit.zip",
+  "conductor_sha256": "c86bbe60bff1ea9e37c0ef58727c60b6617a0be6a5ee686e28ebd62f8c5bfeee",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/brand-kit.zip"
+ },
+ {
+  "slug": "content-week",
+  "title": "Content week",
+  "one_liner": "A week of content from one topic: plan, article, social posts, newsletter and image ideas.",
+  "audience": "marketer",
+  "time_estimate": "40 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "topic_and_audience",
+    "ask": "What topic, and who is the audience?",
+    "required": true
+   },
+   {
+    "name": "goal",
+    "ask": "What should this week of content achieve (sign-ups, awareness, sales)? (optional)",
+    "required": false
+   },
+   {
+    "name": "website_url",
+    "ask": "Your website address, if any. (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "content-plan.md",
+   "article-brief.md",
+   "article.md",
+   "social-posts.md",
+   "newsletter.md",
+   "image-briefs.md"
+  ],
+  "first_prompt": "Run the content-week recipe for: <topic and audience>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "plan",
+    "skill": "content-strategy",
+    "goal": "Plan the week's content and the order to publish it.",
+    "takes": [
+     "topic_and_audience",
+     "goal"
+    ],
+    "produces": "content-plan.md",
+    "checkpoint": true,
+    "how": "Use the goal if given. Plan seven days: what to publish, where, and in what order."
+   },
+   {
+    "id": "brief",
+    "skill": "seo-content-brief",
+    "goal": "Write a detailed brief for the main article.",
+    "takes": [
+     "topic_and_audience",
+     "content-plan.md"
+    ],
+    "produces": "article-brief.md",
+    "checkpoint": false
+   },
+   {
+    "id": "draft",
+    "skill": "doc-coauthoring",
+    "goal": "Co-write the main article from the brief.",
+    "takes": [
+     "article-brief.md"
+    ],
+    "produces": "article-draft.md",
+    "checkpoint": true,
+    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts."
+   },
+   {
+    "id": "human",
+    "skill": "humanizer",
+    "goal": "Make the article sound like a person wrote it.",
+    "takes": [
+     "article-draft.md"
+    ],
+    "produces": "article.md",
+    "checkpoint": false
+   },
+   {
+    "id": "social",
+    "skill": "social",
+    "goal": "Turn the article into five social posts.",
+    "takes": [
+     "article.md"
+    ],
+    "produces": "social-posts.md",
+    "checkpoint": false
+   },
+   {
+    "id": "news",
+    "skill": "copywriting",
+    "goal": "Write a short newsletter that points to the article.",
+    "takes": [
+     "article.md"
+    ],
+    "produces": "newsletter.md",
+    "checkpoint": false
+   },
+   {
+    "id": "images",
+    "skill": "image",
+    "goal": "Write image briefs for the article header and social graphics.",
+    "takes": [
+     "article.md",
+     "social-posts.md"
+    ],
+    "produces": "image-briefs.md",
+    "checkpoint": false,
+    "how": "Describe each image in words (subject, style, size). Only generate images if an image tool is available."
+   }
+  ],
+  "skills": [
+   "content-strategy",
+   "seo-content-brief",
+   "doc-coauthoring",
+   "humanizer",
+   "social",
+   "copywriting",
+   "image"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/content-week.zip",
+  "bytes": 424383,
+  "sha256": "bd3a318911e109fa0166f250fe7ce4a356229539e64c0ce7afb46c1cbeca1fac",
+  "conductor_zip": "dist/recipes/conductors/recipe-content-week.zip",
+  "conductor_sha256": "be2662a829be9ef4eb91b64a4fb354b1e8e06f0e31a8a1df1886012271d30a4d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
+ },
+ {
+  "slug": "data-to-board-deck",
+  "title": "Data to board deck",
+  "one_liner": "Clean a spreadsheet, find what it says and turn it into a themed slide deck.",
+  "audience": "analyst",
+  "time_estimate": "45 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "data_file",
+    "ask": "Attach the spreadsheet or CSV.",
+    "required": true
+   },
+   {
+    "name": "question",
+    "ask": "What decision or question should the deck answer?",
+    "required": true
+   }
+  ],
+  "outputs": [
+   "clean-data.xlsx",
+   "analysis.md",
+   "theme-choice.md",
+   "board-deck.pptx"
+  ],
+  "first_prompt": "Run the data-to-board-deck recipe. The question is: <my question>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "clean",
+    "skill": "xlsx",
+    "goal": "Clean the data and save a tidy copy.",
+    "takes": [
+     "data_file"
+    ],
+    "produces": "clean-data.xlsx",
+    "checkpoint": false,
+    "how": "If you cannot create a .xlsx, save clean-data.csv and say so."
+   },
+   {
+    "id": "analyse",
+    "skill": "pandas-pro",
+    "goal": "Group, summarise and chart the data to answer the question.",
+    "takes": [
+     "clean-data.xlsx",
+     "question"
+    ],
+    "produces": "analysis.md",
+    "checkpoint": true,
+    "how": "Write analysis.md with the key numbers in tables. Flag any incomplete period. Suggest a chart type for each finding. Use only numbers that are in the data."
+   },
+   {
+    "id": "theme",
+    "skill": "theme-factory",
+    "goal": "Pick one clean theme for the deck and say why.",
+    "takes": [
+     "question"
+    ],
+    "produces": "theme-choice.md",
+    "checkpoint": false
+   },
+   {
+    "id": "deck",
+    "skill": "pptx",
+    "goal": "Turn the analysis into a short themed slide deck with speaker notes.",
+    "takes": [
+     "analysis.md",
+     "question",
+     "theme-choice.md"
+    ],
+    "produces": "board-deck.pptx",
+    "checkpoint": true,
+    "how": "If you cannot create a .pptx, write board-deck.md as a slide-by-slide outline with speaker notes and say so."
+   }
+  ],
+  "skills": [
+   "xlsx",
+   "pandas-pro",
+   "theme-factory",
+   "pptx"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/data-to-board-deck.zip",
+  "bytes": 516133,
+  "sha256": "d075f83835427f3ea61095c7b1608d502f306acf6342c08d61803968788d5855",
+  "conductor_zip": "dist/recipes/conductors/recipe-data-to-board-deck.zip",
+  "conductor_sha256": "80d3c40d07eafe7afdca561d1903893e7cb86d62ffc1eb64c007a72ec2111e54",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-to-board-deck.zip"
+ },
+ {
+  "slug": "inherit-a-codebase",
+  "title": "Inherit a codebase",
+  "one_liner": "Map an unfamiliar codebase, list its risks and write an onboarding guide.",
+  "audience": "developer",
+  "time_estimate": "45 min",
+  "needs": [
+   "a terminal"
+  ],
+  "inputs": [
+   {
+    "name": "project_path",
+    "ask": "Where is the codebase (folder path)?",
+    "required": true
+   }
+  ],
+  "outputs": [
+   "architecture.md",
+   "risk-list.md",
+   "improvement-ideas.md",
+   "onboarding-guide.md"
+  ],
+  "first_prompt": "Run the inherit-a-codebase recipe for the project at: <path>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "map",
+    "skill": "documentation-and-adrs",
+    "goal": "Map the code and write the architecture notes.",
+    "takes": [
+     "project_path"
+    ],
+    "produces": "architecture.md",
+    "checkpoint": true,
+    "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it."
+   },
+   {
+    "id": "risks",
+    "skill": "security-audit",
+    "goal": "List security and reliability risks.",
+    "takes": [
+     "project_path",
+     "architecture.md"
+    ],
+    "produces": "risk-list.md",
+    "checkpoint": false,
+    "how": "Do a focused read-only review; do not run scripts or change files."
+   },
+   {
+    "id": "ideas",
+    "skill": "codebase-design",
+    "goal": "Suggest simplifications and design improvements.",
+    "takes": [
+     "project_path",
+     "architecture.md",
+     "risk-list.md"
+    ],
+    "produces": "improvement-ideas.md",
+    "checkpoint": false
+   },
+   {
+    "id": "guide",
+    "skill": "doc-coauthoring",
+    "goal": "Write an onboarding guide for the next person: what it is, how to run it, where things live, risks, first tasks.",
+    "takes": [
+     "architecture.md",
+     "risk-list.md",
+     "improvement-ideas.md"
+    ],
+    "produces": "onboarding-guide.md",
+    "checkpoint": false,
+    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages."
+   }
+  ],
+  "skills": [
+   "documentation-and-adrs",
+   "security-audit",
+   "codebase-design",
+   "doc-coauthoring"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/inherit-a-codebase.zip",
+  "bytes": 653636,
+  "sha256": "24d75ca6785da2c91e176867ba3eccd2fcc100e4f7d67cb7f98611247c353ce7",
+  "conductor_zip": "dist/recipes/conductors/recipe-inherit-a-codebase.zip",
+  "conductor_sha256": "0c5d89ab2b56eb0387952354076e3393890ec98a83ab21553e0c17d1bff5a500",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
+ },
+ {
+  "slug": "investor-update",
+  "title": "Investor update",
+  "one_liner": "Turn your monthly numbers into a clear update with a metrics sheet and a PDF.",
+  "audience": "founder",
+  "time_estimate": "30 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "figures",
+    "ask": "Paste this period's numbers: revenue (new, expansion, churned), customer counts, cash and burn, sales and marketing spend, gross margin. Say which you do not have.",
+    "required": true
+   },
+   {
+    "name": "highlights",
+    "ask": "Anything notable this period: wins, hires, problems, asks.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "metrics.md",
+   "metrics.xlsx",
+   "investor-update.md",
+   "investor-update.pdf"
+  ],
+  "first_prompt": "Run the investor-update recipe. Here are my numbers: <paste figures>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "metrics",
+    "skill": "startup-metrics-framework",
+    "goal": "Calculate the key startup metrics and what they mean.",
+    "takes": [
+     "figures"
+    ],
+    "produces": "metrics.md",
+    "checkpoint": false,
+    "how": "This skill is a reference sheet, not a calculator. Work out each metric yourself from the figures, show the arithmetic, and say which metrics cannot be worked out from what was given."
+   },
+   {
+    "id": "sheet",
+    "skill": "xlsx",
+    "goal": "Put the numbers and metrics into a tidy spreadsheet.",
+    "takes": [
+     "figures",
+     "metrics.md"
+    ],
+    "produces": "metrics.xlsx",
+    "checkpoint": false,
+    "how": "If you cannot create a .xlsx, write metrics.csv and say so."
+   },
+   {
+    "id": "update",
+    "skill": "doc-coauthoring",
+    "goal": "Write the investor update: headline, numbers, wins, problems, asks.",
+    "takes": [
+     "metrics.md",
+     "highlights"
+    ],
+    "produces": "investor-update.md",
+    "checkpoint": true,
+    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep the update to one or two pages."
+   },
+   {
+    "id": "pdf",
+    "skill": "pdf",
+    "goal": "Produce a one-to-two page PDF of the update.",
+    "takes": [
+     "investor-update.md"
+    ],
+    "produces": "investor-update.pdf",
+    "checkpoint": false,
+    "how": "Add a visible line at the bottom: 'Draft for review. Figures have not been audited.' If you cannot create a PDF, write investor-update.md only and say so."
+   }
+  ],
+  "skills": [
+   "startup-metrics-framework",
+   "xlsx",
+   "doc-coauthoring",
+   "pdf"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": true,
+  "zip_file": "dist/recipes/investor-update.zip",
+  "bytes": 218088,
+  "sha256": "1e48a4ddf53234b91b3b98e5f285dfe945448a2e2b5a48af0ce44d4232640be7",
+  "conductor_zip": "dist/recipes/conductors/recipe-investor-update.zip",
+  "conductor_sha256": "99fbbdcf9ac863b108ace44dd7eb896434047daadc88c0b5036c06317d67519f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/investor-update.zip"
+ },
+ {
+  "slug": "launch-a-product",
+  "title": "Launch a product",
+  "one_liner": "From a rough idea to positioning, landing-page copy, launch posts and a pitch deck.",
+  "audience": "founder",
+  "time_estimate": "45 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "product_brief",
+    "ask": "Describe your product and who it is for, in a few sentences.",
+    "required": true
+   }
+  ],
+  "outputs": [
+   "concept.md",
+   "competitors.md",
+   "positioning.md",
+   "landing-page-copy.md",
+   "launch-posts.md",
+   "launch-plan.md",
+   "pitch-deck.pptx"
+  ],
+  "first_prompt": "Run the launch-a-product recipe for: <describe my product>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "concept",
+    "skill": "idea-refine",
+    "goal": "Turn the brief into a sharp one-page concept.",
+    "takes": [
+     "product_brief"
+    ],
+    "produces": "concept.md",
+    "checkpoint": false,
+    "how": "This skill is interactive: ask at most 3 questions, then write concept.md directly into the output folder (not into docs/)."
+   },
+   {
+    "id": "competitors",
+    "skill": "competitive-landscape",
+    "goal": "List the main alternatives and how this product can stand out.",
+    "takes": [
+     "product_brief",
+     "concept.md"
+    ],
+    "produces": "competitors.md",
+    "checkpoint": false,
+    "how": "If you cannot search the web, do not invent company names, prices or numbers. Describe the types of alternatives, mark names as [to confirm], and ask the person for names they know."
+   },
+   {
+    "id": "positioning",
+    "skill": "product-marketing",
+    "goal": "Write the positioning: audience, problem, promise, proof.",
+    "takes": [
+     "concept.md",
+     "competitors.md"
+    ],
+    "produces": "positioning.md",
+    "checkpoint": true,
+    "how": "Write positioning.md in the output folder as a plain document (audience, problem, promise, proof). Do not create other files."
+   },
+   {
+    "id": "landing",
+    "skill": "copywriting",
+    "goal": "Write the landing page copy from the positioning.",
+    "takes": [
+     "positioning.md"
+    ],
+    "produces": "landing-page-copy.md",
+    "checkpoint": false
+   },
+   {
+    "id": "posts",
+    "skill": "social",
+    "goal": "Write launch posts for the main social networks.",
+    "takes": [
+     "positioning.md"
+    ],
+    "produces": "launch-posts.md",
+    "checkpoint": false
+   },
+   {
+    "id": "plan",
+    "skill": "launch",
+    "goal": "Plan the launch from early access to announcement day.",
+    "takes": [
+     "positioning.md",
+     "landing-page-copy.md"
+    ],
+    "produces": "launch-plan.md",
+    "checkpoint": false
+   },
+   {
+    "id": "deck",
+    "skill": "pptx",
+    "goal": "Build a short pitch deck from the positioning and competitor notes.",
+    "takes": [
+     "positioning.md",
+     "competitors.md"
+    ],
+    "produces": "pitch-deck.pptx",
+    "checkpoint": true,
+    "how": "Keep it to 8 slides or fewer. If you cannot create a .pptx, write pitch-deck.md as a slide-by-slide outline and say so."
+   }
+  ],
+  "skills": [
+   "idea-refine",
+   "competitive-landscape",
+   "product-marketing",
+   "copywriting",
+   "social",
+   "launch",
+   "pptx"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/launch-a-product.zip",
+  "bytes": 345040,
+  "sha256": "17586d16fda921c734abcaf007a8cf173b8c08b8431762aabb2ff05ea747a73d",
+  "conductor_zip": "dist/recipes/conductors/recipe-launch-a-product.zip",
+  "conductor_sha256": "7dc19d4ce74bd505ae344f1d2e05eeb9275e2b786719f0403db0529fa434c7e8",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
+ },
+ {
+  "slug": "make-writing-human",
+  "title": "Make writing sound human",
+  "one_liner": "Scan a draft for machine-sounding patterns, rewrite it, and give it a final edit.",
+  "audience": "writer",
+  "time_estimate": "15 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "draft",
+    "ask": "Paste the text you want to improve.",
+    "required": true
+   },
+   {
+    "name": "voice_sample",
+    "ask": "Paste a paragraph or two in your own voice, if you have one. (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "scan.md",
+   "rewritten.md",
+   "humanized.md",
+   "final.md"
+  ],
+  "first_prompt": "Run the make-writing-human recipe on this text: <paste text>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "scan",
+    "skill": "ai-writing-detector",
+    "goal": "Scan for AI-writing patterns without changing the text.",
+    "takes": [
+     "draft"
+    ],
+    "produces": "scan.md",
+    "checkpoint": false,
+    "how": "This works without Node or helper scripts; judge the patterns yourself and note the kind of text it is (email, post, report)."
+   },
+   {
+    "id": "rewrite",
+    "skill": "avoid-ai-writing",
+    "goal": "Rewrite the flagged parts.",
+    "takes": [
+     "draft",
+     "scan.md",
+     "voice_sample"
+    ],
+    "produces": "rewritten.md",
+    "checkpoint": false,
+    "how": "Do not invent facts the person did not give you; mark gaps as [NEED]. Tell the person if the text got noticeably shorter."
+   },
+   {
+    "id": "human",
+    "skill": "humanizer",
+    "goal": "Make the rhythm and voice sound like a person.",
+    "takes": [
+     "rewritten.md"
+    ],
+    "produces": "humanized.md",
+    "checkpoint": true
+   },
+   {
+    "id": "edit",
+    "skill": "copy-editing",
+    "goal": "Tighten and proofread the final text.",
+    "takes": [
+     "humanized.md"
+    ],
+    "produces": "final.md",
+    "checkpoint": false,
+    "how": "Do not invent facts the person did not give you; mark gaps as [NEED]. Do not add claims or numbers."
+   }
+  ],
+  "skills": [
+   "ai-writing-detector",
+   "avoid-ai-writing",
+   "humanizer",
+   "copy-editing"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/make-writing-human.zip",
+  "bytes": 410224,
+  "sha256": "972b5c8b2ce278a60148c6de734f8c7c8ef1f890fbf140728ed4150c80a62297",
+  "conductor_zip": "dist/recipes/conductors/recipe-make-writing-human.zip",
+  "conductor_sha256": "97a6331e7a96e1d776af43243faf718cb62fa3bf86ff9ce42f7a81b238e195b8",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-writing-human.zip"
+ },
+ {
+  "slug": "research-paper",
+  "title": "Research paper",
+  "one_liner": "Find sources, review the literature, polish your draft, critique it and make talk slides.",
+  "audience": "student",
+  "time_estimate": "60 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "topic",
+    "ask": "What is the research topic or question?",
+    "required": true
+   },
+   {
+    "name": "draft",
+    "ask": "Paste your current draft or notes.",
+    "required": true
+   }
+  ],
+  "outputs": [
+   "sources.md",
+   "literature-review.md",
+   "polished-draft.md",
+   "critique.md",
+   "talk-slides.pptx"
+  ],
+  "first_prompt": "Run the research-paper recipe for the topic: <my topic>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "sources",
+    "skill": "paper-lookup",
+    "goal": "Find relevant papers, citations and free full texts.",
+    "takes": [
+     "topic"
+    ],
+    "produces": "sources.md",
+    "checkpoint": false,
+    "how": "This step needs internet access. If you cannot search, say so and ask the person to paste their sources. Never invent a citation."
+   },
+   {
+    "id": "review",
+    "skill": "literature-review",
+    "goal": "Review the literature on the topic.",
+    "takes": [
+     "topic",
+     "sources.md"
+    ],
+    "produces": "literature-review.md",
+    "checkpoint": true,
+    "how": "Use only sources actually found or pasted. Use [TO FILL] where a fact or number is missing; never invent one."
+   },
+   {
+    "id": "polish",
+    "skill": "research-paper-writing",
+    "goal": "Improve the writing of the draft using the review.",
+    "takes": [
+     "draft",
+     "literature-review.md"
+    ],
+    "produces": "polished-draft.md",
+    "checkpoint": false,
+    "how": "This skill targets machine-learning papers; adapt its advice to the person's field and say where you did. Accept a draft pasted as markdown."
+   },
+   {
+    "id": "critique",
+    "skill": "scholar-evaluation",
+    "goal": "Give evidence-based, constructive feedback.",
+    "takes": [
+     "polished-draft.md"
+    ],
+    "produces": "critique.md",
+    "checkpoint": true
+   },
+   {
+    "id": "talk",
+    "skill": "presenting-conference-talks",
+    "goal": "Make talk slides and speaker notes from the paper.",
+    "takes": [
+     "polished-draft.md"
+    ],
+    "produces": "talk-slides.pptx",
+    "checkpoint": false,
+    "how": "If you cannot create a .pptx, write talk-slides.md as an outline with speaker notes and say so."
+   }
+  ],
+  "skills": [
+   "paper-lookup",
+   "literature-review",
+   "research-paper-writing",
+   "scholar-evaluation",
+   "presenting-conference-talks"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/research-paper.zip",
+  "bytes": 259977,
+  "sha256": "828f2e288a75f9e0ee7527bf9d49a56b2499f8458f286e8b48a95d1a61aeffcb",
+  "conductor_zip": "dist/recipes/conductors/recipe-research-paper.zip",
+  "conductor_sha256": "1087b33482f57859a75f65a1ec4ea77c616f8121218162756adb616523b604c2",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
+ },
+ {
+  "slug": "seo-site-audit",
+  "title": "SEO site audit",
+  "one_liner": "Find why a site is not ranking and get a prioritised fix list.",
+  "audience": "marketer",
+  "time_estimate": "40 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "website_url",
+    "ask": "Which website should we audit?",
+    "required": true
+   }
+  ],
+  "outputs": [
+   "audit.md",
+   "technical.md",
+   "content-briefs.md",
+   "schema-fixes.md",
+   "sitemap-notes.md"
+  ],
+  "first_prompt": "Run the seo-site-audit recipe for: <my website address>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "audit",
+    "skill": "seo-audit",
+    "goal": "Find out why the site is not ranking or lost traffic.",
+    "takes": [
+     "website_url"
+    ],
+    "produces": "audit.md",
+    "checkpoint": true,
+    "how": "Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes."
+   },
+   {
+    "id": "technical",
+    "skill": "seo-technical",
+    "goal": "Check speed, rendering and security headers (the audit already covers crawling and indexing).",
+    "takes": [
+     "website_url",
+     "audit.md"
+    ],
+    "produces": "technical.md",
+    "checkpoint": false,
+    "how": "If the skill's helper scripts are not available, fetch the pages directly where you can; otherwise say what you could not check."
+   },
+   {
+    "id": "briefs",
+    "skill": "seo-content-brief",
+    "goal": "Write briefs for the three highest-value pages to fix or create.",
+    "takes": [
+     "audit.md"
+    ],
+    "produces": "content-briefs.md",
+    "checkpoint": false
+   },
+   {
+    "id": "schema",
+    "skill": "schema",
+    "goal": "Check and suggest structured data for the key pages.",
+    "takes": [
+     "website_url",
+     "audit.md"
+    ],
+    "produces": "schema-fixes.md",
+    "checkpoint": false
+   },
+   {
+    "id": "sitemap",
+    "skill": "seo-sitemap",
+    "goal": "Check the sitemap and note what to change.",
+    "takes": [
+     "website_url"
+    ],
+    "produces": "sitemap-notes.md",
+    "checkpoint": false,
+    "how": "If helper scripts are not available, fetch /robots.txt and /sitemap.xml directly."
+   }
+  ],
+  "skills": [
+   "seo-audit",
+   "seo-technical",
+   "seo-content-brief",
+   "schema",
+   "seo-sitemap"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/seo-site-audit.zip",
+  "bytes": 86649,
+  "sha256": "5aa04ad7f797e09eb3385d1ee53e10063de64c56429b47739f4deca7f261de83",
+  "conductor_zip": "dist/recipes/conductors/recipe-seo-site-audit.zip",
+  "conductor_sha256": "e664cfd28fde2ad84a6512dbf98ea61d56bfa805b3bb4f91f5dda0eaed45b2c7",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
+ },
+ {
+  "slug": "ship-a-feature",
+  "title": "Ship a feature",
+  "one_liner": "From a feature request to a spec, plan, tested code, review, PR text and launch checklist.",
+  "audience": "developer",
+  "time_estimate": "60 min",
+  "needs": [
+   "a terminal"
+  ],
+  "inputs": [
+   {
+    "name": "feature_request",
+    "ask": "Describe the feature you want to build.",
+    "required": true
+   },
+   {
+    "name": "project_path",
+    "ask": "Where is the project (folder path)?",
+    "required": true
+   },
+   {
+    "name": "test_command",
+    "ask": "How do you run the tests (for example: pytest)? (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "spec.md",
+   "plan.md",
+   "code-and-tests.md",
+   "review.md",
+   "pr-description.md",
+   "launch-checklist.md"
+  ],
+  "first_prompt": "Run the ship-a-feature recipe for: <describe the feature>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "spec",
+    "skill": "to-spec",
+    "goal": "Turn the request into a spec.",
+    "takes": [
+     "feature_request",
+     "project_path"
+    ],
+    "produces": "spec.md",
+    "checkpoint": true,
+    "how": "Write the spec into the output folder. Do not post it to an issue tracker unless the person asks."
+   },
+   {
+    "id": "plan",
+    "skill": "writing-plans",
+    "goal": "Turn the spec into a multi-step plan.",
+    "takes": [
+     "spec.md"
+    ],
+    "produces": "plan.md",
+    "checkpoint": true,
+    "how": "Save plan.md in the output folder; ignore any docs/ path or helper sub-skills the skill mentions."
+   },
+   {
+    "id": "build",
+    "skill": "test-driven-development",
+    "goal": "Write tests first, then the code, step by step.",
+    "takes": [
+     "plan.md",
+     "project_path",
+     "test_command"
+    ],
+    "produces": "code-and-tests.md",
+    "checkpoint": false,
+    "how": "Write the failing tests first and run them, then write the code until they pass. Summarise what changed, with the test results, in code-and-tests.md."
+   },
+   {
+    "id": "review",
+    "skill": "code-review-and-quality",
+    "goal": "Review the change from several angles.",
+    "takes": [
+     "code-and-tests.md",
+     "spec.md"
+    ],
+    "produces": "review.md",
+    "checkpoint": false
+   },
+   {
+    "id": "pr",
+    "skill": "pr",
+    "goal": "Write a clear pull request description.",
+    "takes": [
+     "spec.md",
+     "review.md"
+    ],
+    "produces": "pr-description.md",
+    "checkpoint": false
+   },
+   {
+    "id": "launch",
+    "skill": "shipping-and-launch",
+    "goal": "Prepare the launch checklist and rollback plan.",
+    "takes": [
+     "spec.md",
+     "review.md"
+    ],
+    "produces": "launch-checklist.md",
+    "checkpoint": false,
+    "how": "Mark items that do not apply as N/A; the skill is web-oriented."
+   }
+  ],
+  "skills": [
+   "to-spec",
+   "writing-plans",
+   "test-driven-development",
+   "code-review-and-quality",
+   "pr",
+   "shipping-and-launch"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/ship-a-feature.zip",
+  "bytes": 78636,
+  "sha256": "98b277f354e42726e50cafffc625355c97cc6a925608079298b20ec9eab19a52",
+  "conductor_zip": "dist/recipes/conductors/recipe-ship-a-feature.zip",
+  "conductor_sha256": "7237967a0edd62ec539ec8a84e3000b4f1340e5b9fe58f16673da4c62a202fa8",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-feature.zip"
+ },
+ {
+  "slug": "validate-an-idea",
+  "title": "Validate an idea",
+  "one_liner": "Find out whether an idea is worth building: demand, competitors, pricing and risks.",
+  "audience": "founder",
+  "time_estimate": "30 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "idea",
+    "ask": "What is the idea, in a few sentences?",
+    "required": true
+   },
+   {
+    "name": "customer_notes",
+    "ask": "Paste any customer quotes, reviews or survey answers (optional).",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "clarified-idea.md",
+   "demand-check.md",
+   "competitors.md",
+   "pricing.md",
+   "validation-report.md"
+  ],
+  "first_prompt": "Run the validate-an-idea recipe for: <my idea>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "clarify",
+    "skill": "interview-me",
+    "goal": "Ask questions one at a time until the idea is clear.",
+    "takes": [
+     "idea"
+    ],
+    "produces": "clarified-idea.md",
+    "checkpoint": true,
+    "how": "Ask at most 5 questions, one at a time, then write clarified-idea.md. Stop for the person to confirm."
+   },
+   {
+    "id": "demand",
+    "skill": "before-you-build",
+    "goal": "Check demand, pricing and risks before any building.",
+    "takes": [
+     "clarified-idea.md",
+     "customer_notes"
+    ],
+    "produces": "demand-check.md",
+    "checkpoint": false
+   },
+   {
+    "id": "competitors",
+    "skill": "competitive-landscape",
+    "goal": "Map the alternatives and the gaps.",
+    "takes": [
+     "clarified-idea.md"
+    ],
+    "produces": "competitors.md",
+    "checkpoint": false,
+    "how": "If you cannot search the web, do not invent company names, prices or numbers. Describe the types of alternatives, mark names as [to confirm], and ask the person for names they know."
+   },
+   {
+    "id": "pricing",
+    "skill": "pricing",
+    "goal": "Suggest a price and tiers with reasons.",
+    "takes": [
+     "clarified-idea.md",
+     "competitors.md"
+    ],
+    "produces": "pricing.md",
+    "checkpoint": false,
+    "how": "This is pre-launch: suggest a price range to test and how to test it, not a final price list."
+   },
+   {
+    "id": "report",
+    "skill": "doc-coauthoring",
+    "goal": "Write a short go / no-go report with the evidence.",
+    "takes": [
+     "demand-check.md",
+     "competitors.md",
+     "pricing.md"
+    ],
+    "produces": "validation-report.md",
+    "checkpoint": true,
+    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep it to one page: go / no-go, the evidence, the three biggest risks, and the next test to run."
+   }
+  ],
+  "skills": [
+   "interview-me",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/recipes/validate-an-idea.zip",
+  "bytes": 53664,
+  "sha256": "57deace583a797f173bc8f52da01fd9c55349046c41acfac2447d3dd67485d12",
+  "conductor_zip": "dist/recipes/conductors/recipe-validate-an-idea.zip",
+  "conductor_sha256": "b1eff50d924a748a2162d616e6f9f48cb9a6004d3feb474c1c75c21390821427",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/validate-an-idea.zip"
+ },
+ {
+  "slug": "win-a-client",
+  "title": "Win a client",
+  "one_liner": "Understand the client, set a price, shape the offer and write a proposal and NDA draft.",
+  "audience": "freelancer",
+  "time_estimate": "45 min",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "client_info",
+    "ask": "Who is the client and what do they need? Paste any notes or their brief.",
+    "required": true
+   },
+   {
+    "name": "my_services",
+    "ask": "What do you offer and what is your experience?",
+    "required": true
+   },
+   {
+    "name": "nda_details",
+    "ask": "For the NDA: both parties' legal names and addresses, and the governing law. (optional; placeholders are used if skipped)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "client-insights.md",
+   "pricing.md",
+   "offer.md",
+   "proposal.md",
+   "proposal.docx",
+   "nda-draft.md"
+  ],
+  "first_prompt": "Run the win-a-client recipe. The client is: <describe the client>",
+  "version": "1.0.0",
+  "steps": [
+   {
+    "id": "insights",
+    "skill": "customer-research",
+    "goal": "Turn the client's notes into clear conclusions about what they need.",
+    "takes": [
+     "client_info"
+    ],
+    "produces": "client-insights.md",
+    "checkpoint": false
+   },
+   {
+    "id": "offer",
+    "skill": "offers",
+    "goal": "Shape a stronger offer: scope, bonuses, guarantee.",
+    "takes": [
+     "client-insights.md",
+     "my_services"
+    ],
+    "produces": "offer.md",
+    "checkpoint": false
+   },
+   {
+    "id": "pricing",
+    "skill": "pricing",
+    "goal": "Set a price and options for the work.",
+    "takes": [
+     "client-insights.md",
+     "offer.md",
+     "my_services"
+    ],
+    "produces": "pricing.md",
+    "checkpoint": false,
+    "how": "This skill is built for software pricing. Adapt it to a fixed-price or day-rate service and give two or three package options."
+   },
+   {
+    "id": "proposal",
+    "skill": "doc-coauthoring",
+    "goal": "Write the proposal.",
+    "takes": [
+     "client-insights.md",
+     "offer.md",
+     "pricing.md"
+    ],
+    "produces": "proposal.md",
+    "checkpoint": true,
+    "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. End with a line: 'Draft for the freelancer to review before sending.'"
+   },
+   {
+    "id": "word",
+    "skill": "docx",
+    "goal": "Produce the proposal as a Word document.",
+    "takes": [
+     "proposal.md"
+    ],
+    "produces": "proposal.docx",
+    "checkpoint": false
+   },
+   {
+    "id": "nda",
+    "skill": "draft-nda",
+    "goal": "Draft a mutual NDA for a lawyer to review.",
+    "takes": [
+     "client_info",
+     "my_services",
+     "nda_details"
+    ],
+    "produces": "nda-draft.md",
+    "checkpoint": false,
+    "how": "Fill what you know and use clear [PLACEHOLDERS] for the rest. Add at the top: 'Draft for a qualified lawyer to review. This is not legal advice.'"
+   }
+  ],
+  "skills": [
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": true,
+  "zip_file": "dist/recipes/win-a-client.zip",
+  "bytes": 274595,
+  "sha256": "551d283b590f186ad36c637b96f35e6af602423170189caa1b721caaeaeebb65",
+  "conductor_zip": "dist/recipes/conductors/recipe-win-a-client.zip",
+  "conductor_sha256": "636dbf8a959c6259398b273b4de60728d3615042dc4a5307de3cb64d93b7bb86",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-a-client.zip"
+ }
+]

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # skillworld installer for Claude Code (macOS / Linux)
 #   curl -fsSL __BASE__/install.sh | bash -s -- <skill> [<skill> ...]
-# Options: --list  --bundle <name>  --all  --project  --force  --help
+# Options: --list  --bundle <name>  --recipe <slug>  --list-recipes  --all  --project  --force  --help
 # Installs into ~/.claude/skills (or ./.claude/skills with --project). Never uses sudo.
 set -euo pipefail
 
 BASE="${SKILLWORLD_BASE:-__BASE__}"
 DEST="$HOME/.claude/skills"
-FORCE=0; MODE=skills; BUNDLE=""; SLUGS=()
+FORCE=0; MODE=skills; BUNDLE=""; RECIPE=""; SLUGS=()
 
 say()  { printf '%s\n' "$*"; }
 fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
@@ -17,6 +17,8 @@ usage() {
   say "  install.sh <skill> [<skill> ...]   install one or more skills"
   say "  install.sh --list                  show every skill name"
   say "  install.sh --bundle top-25         install a starter bundle (or a category bundle)"
+  say "  install.sh --recipe <slug>         install a whole recipe: its conductor and every skill it needs"
+  say "  install.sh --list-recipes          show the recipes"
   say "  install.sh --all                   install the whole catalogue"
   say "  install.sh --project <skill>       install into ./.claude/skills (this project only)"
   say "  install.sh --force <skill>         replace a skill that is already installed"
@@ -28,6 +30,8 @@ while [ $# -gt 0 ]; do
     --project) DEST="$PWD/.claude/skills" ;;
     --list) MODE=list ;;
     --all) MODE=all ;;
+    --list-recipes) MODE=listrecipes ;;
+    --recipe) shift; [ $# -gt 0 ] || fail "--recipe needs a name, for example launch-a-product"; MODE=recipe; RECIPE="$1" ;;
     --bundle) shift; [ $# -gt 0 ] || fail "--bundle needs a name, for example top-25"; MODE=bundle; BUNDLE="$1" ;;
     -h|--help) usage; exit 0 ;;
     -*) fail "unknown option $1 (try --help)" ;;
@@ -51,7 +55,14 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 curl -fsSL "$BASE/downloads/checksums.txt" -o "$TMP/checksums.txt" || fail "could not reach $BASE"
 
 if [ "$MODE" = list ]; then
-  awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | sed 's/\.zip$//' | sort
+  awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | grep -v '^recipes/' | sed 's/\.zip$//' | sort
+  exit 0
+fi
+if [ "$MODE" = listrecipes ] || [ "$MODE" = recipe ]; then
+  curl -fsSL "$BASE/downloads/recipes.tsv" -o "$TMP/recipes.tsv" || fail "could not read the recipe list from $BASE"
+fi
+if [ "$MODE" = listrecipes ]; then
+  awk -F'\t' '{printf "%-22s %s\n", $1, $2}' "$TMP/recipes.tsv"
   exit 0
 fi
 
@@ -92,7 +103,18 @@ case "$MODE" in
           while read -r name; do
             [ "$name" = "bundles" ] && continue
             fetch "$name.zip" || true
-          done < <(awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | sed 's/\.zip$//') ;;
+          done < <(awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | grep -v '^recipes/' | sed 's/\.zip$//') ;;
+  recipe) [[ "$RECIPE" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "'$RECIPE' is not a valid recipe name (try --list-recipes)"
+          line="$(awk -F'\t' -v r="$RECIPE" '$1==r' "$TMP/recipes.tsv")"
+          [ -n "$line" ] || fail "no recipe called $RECIPE (try --list-recipes)"
+          needs="$(printf '%s' "$line" | awk -F'\t' '{print $3}')"
+          say "Installing recipe $RECIPE into $DEST: the conductor plus its skills"
+          fetch "recipes/recipe-$RECIPE.zip" || exit 1
+          for s in $needs; do
+            [[ "$s" =~ ^[a-z0-9][a-z0-9._-]*$ ]] || { say "  skipped '$s' (not a valid skill name)"; continue; }
+            fetch "$s.zip" || say "  could not install $s; the recipe will tell you if it needs it"
+          done
+          say ""; say "Then start Claude Code and say: $(printf '%s' "$line" | awk -F'\t' '{print $4}')" ;;
   *)      [ ${#SLUGS[@]} -gt 0 ] || { usage; exit 1; }
           say "Installing into $DEST"
           for s in "${SLUGS[@]}"; do

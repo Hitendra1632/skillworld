@@ -1,0 +1,21 @@
+name: Request a recipe
+description: Ask for a new job recipe
+labels: ["recipe-request"]
+body:
+  - type: input
+    id: job
+    attributes:
+      label: What job do you want done?
+      placeholder: Plan a product demo day
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What should you end up with?
+      description: The files or results you would want at the end.
+  - type: input
+    id: who
+    attributes:
+      label: Who are you? (optional)
+      placeholder: founder, teacher, analyst

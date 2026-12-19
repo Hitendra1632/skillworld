@@ -18,5 +18,25 @@ for r in rows:
     if r["bytes"] > 10 * 1024 * 1024: errs.append("over 10 MB")
     if errs:
         bad += 1; print("FAIL", r["zip_name"], "; ".join(errs))
+
+# recipe ZIPs: the conductor is a single skill folder `recipe-<slug>`; the app bundle holds the conductor plus one valid ZIP per skill
+rp = os.path.join(ROOT, "data", "recipes.json")
+nrec = 0
+if os.path.exists(rp):
+    for rc in json.load(open(rp)):
+        nrec += 1; errs = []
+        c = zipfile.ZipFile(os.path.join(ROOT, rc["conductor_zip"])); cn = c.namelist(); want = f"recipe-{rc['slug']}"
+        if {n.split("/")[0] for n in cn} != {want}: errs.append("conductor top-level folder")
+        if f"{want}/SKILL.md" not in cn: errs.append("conductor SKILL.md missing")
+        else:
+            m = re.search(r"^name:\s*(\S+)", c.read(f"{want}/SKILL.md").decode("utf-8", "replace"), re.M)
+            if not m or m.group(1) != want: errs.append("conductor frontmatter name")
+        if f"{want}/SOURCE.md" not in cn: errs.append("conductor SOURCE.md missing")
+        b = zipfile.ZipFile(os.path.join(ROOT, rc["zip_file"])); bn = b.namelist(); top = f"{rc['slug']}-recipe"
+        for need in [f"{top}/START-HERE.md", f"{top}/{want}.zip"] + [f"{top}/{n}.zip" for n in rc["skills"]]:
+            if need not in bn: errs.append(f"bundle missing {need.split('/')[-1]}")
+        if rc["bytes"] > 60 * 1024 * 1024: errs.append("bundle very large")
+        if errs: bad += 1; print("FAIL recipe", rc["slug"], "; ".join(errs))
+    print(f"checked {nrec} recipe ZIPs")
 print(f"checked {len(rows)} ZIPs, {bad} problems")
 sys.exit(1 if bad else 0)

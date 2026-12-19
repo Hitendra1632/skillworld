@@ -140,11 +140,11 @@ PRERENDER = 24   # cards in the HTML; the rest are added from skills.json by app
 def page(title, desc, body, root, path):
     canon = f"{BASE}/{path}"
     nav = (f'<header class="top"><div class="wrap"><a class="logo" href="{root or "./"}">{LOGO} skillworld</a><nav class="nav" aria-label="Main">'
-           f'<a class="hide-s" href="{root}#browse">Browse</a><a class="hide-s" href="{root}#install">Install</a><a class="hide-s" href="{root}#how-we-rank">How we rank</a>'
+           f'<a class="hide-s" href="{root}#recipes">Recipes</a><a class="hide-s" href="{root}#browse">Skills</a><a class="hide-s" href="{root}#install">Install</a><a class="hide-s" href="{root}#how-we-rank">How we rank</a>'
            f'<a href="{REPO}">GitHub</a><button id="theme" class="iconbtn" aria-label="Toggle dark mode" type="button">'
            f'<span class="moon">{I_MOON}</span><span class="sun">{I_SUN}</span></button></nav></div></header>')
     foot = (f'<footer><div class="wrap"><div class="cols"><div><a class="logo" href="{root or "./"}">{LOGO} skillworld</a>'
-            f'<p>The best Agent Skills on GitHub, tested, ranked and refreshed every day.</p>'
+            f'<p>Free recipes that get a whole job done in Claude, built from the best open-source Agent Skills.</p>'
             f'<p>Each skill keeps its original licence, and the credit goes to its authors. We curate; we do not claim ownership.</p></div>'
             f'<div><p><a href="{REPO}">GitHub</a> · <a href="{REPO}/issues/new?template=suggest-a-repo.md">Suggest a repo</a> · <a href="{REPO}/blob/main/METHODOLOGY.md">Methodology</a></p>'
             f'<p id="foot">{E(FOOT)}</p></div></div></div></footer>')
@@ -181,7 +181,7 @@ def install_block(s=None, packs=(), bundle_info=(), root=""):
         win = cmd(f"irm {BASE}/install.ps1 -OutFile install.ps1; .\\install.ps1 {s['slug']}") if s["zip"] else ""
     else:
         app_first = '<p>Find a skill above, open it, and press <b>Download .zip</b>. Do not unzip the file; Claude wants it as it is.</p>'
-        code1 = cmd(sh + "<skill-name>")
+        code1 = cmd(sh + "--recipe launch-a-product") + '<p class="note">Or install a single skill:</p>' + cmd(sh + "<skill-name>")
         manual = ('<details class="more"><summary>Prefer to do it by hand?</summary><p>Unzip a skill into <code>~/.claude/skills/</code> (every project) or '
                   '<code>.claude/skills/</code> inside one project. Restart Claude Code and it is ready.</p></details>')
         win = cmd(f"irm {BASE}/install.ps1 -OutFile install.ps1; .\\install.ps1 <skill-name>")
@@ -192,7 +192,7 @@ def install_block(s=None, packs=(), bundle_info=(), root=""):
            f'<p class="note">First time? Turn on <b>Code execution and file creation</b> in Settings → Capabilities. On Team and Enterprise plans an owner may need to allow skills first. '
            f'<a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Official guide</a>.</p></div>')
     code = (f'<div id="p2-{uid}" role="tabpanel" aria-labelledby="t2-{uid}" class="panel" hidden><h3>Install in Claude Code</h3>'
-            f'<p>Paste this in your terminal (macOS or Linux). It checks the download, then puts the skill in <code>~/.claude/skills/</code>.</p>{code1}'
+            f'<p>Paste this in your terminal (macOS or Linux). It checks the download, then puts the recipe or skill in <code>~/.claude/skills/</code>.</p>{code1}'
             f'<p class="note">On Windows, use PowerShell:</p>{win}{manual}</div>')
     if s:
         allp = (f'<div id="p3-{uid}" role="tabpanel" aria-labelledby="t3-{uid}" class="panel" hidden><h3>Want a whole set?</h3>'
@@ -220,6 +220,44 @@ def load_changelog():
         out.append((head.strip(), [l[2:].strip() for l in rest.splitlines() if l.startswith("- ")]))
     return out
 
+def used_in(r, in_recipes, root):
+    rs = in_recipes.get(r["name"], [])
+    if not rs: return ""
+    li = "".join(f'<li><a href="{root}recipes/{x["slug"]}/">{E(x["title"])}</a></li>' for x in rs)
+    return f'<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Used in these recipes</h3><ul class="news">{li}</ul></div>'
+
+
+def recipe_install(rc, root):
+    uid = "r-" + rc["slug"]
+    winps = cmd("irm " + BASE + "/install.ps1 -OutFile install.ps1; .\\install.ps1 -Recipe " + rc["slug"])
+    sh = f"curl -fsSL {BASE}/install.sh | bash -s -- "
+    app = (f'<div id="p1-{uid}" role="tabpanel" aria-labelledby="t1-{uid}" class="panel"><h3>Add it to the Claude app</h3>'
+           f'<div style="margin:16px 0"><a class="btn" data-dl href="{rc["download_url"]}" download>{I_DL}<span>Download the recipe (free)</span></a></div>'
+           f'<div class="ol"><div>{mock(1, rc["slug"])}<b>1. Download and unzip</b><small>You will see the recipe ZIP plus one ZIP per skill it uses. Do not unzip those.</small></div>'
+           f'<div>{mock(2)}<b>2. Upload each ZIP</b><small>In Claude: Plugins, Add, Upload plugin. Start with the one named recipe-{E(rc["slug"])}.zip, then the rest.</small></div>'
+           f'<div>{mock(3, "recipe-" + rc["slug"])}<b>3. Tell Claude the job</b><small>Paste the line below. Claude asks what it needs, runs each step and saves the files.</small></div></div>'
+           f'{cmd(rc["first_prompt"])}'
+           f'<p class="note">First time? Turn on <b>Code execution and file creation</b> in Settings, Capabilities. '
+           f'<a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Official guide</a>.</p></div>')
+    code = (f'<div id="p2-{uid}" role="tabpanel" aria-labelledby="t2-{uid}" class="panel" hidden><h3>Install it in Claude Code</h3>'
+            f'<p>One command installs the recipe and every skill it needs into <code>~/.claude/skills/</code>, after checking each download.</p>{cmd(sh + "--recipe " + rc["slug"])}'
+            f'<p class="note">On Windows, use PowerShell:</p>{winps}'
+            f'<p>Then start Claude Code and say:</p>{cmd(rc["first_prompt"])}</div>')
+    tabs = (f'<div class="tabs" role="tablist" aria-label="Install method"><button class="tab" role="tab" id="t1-{uid}" aria-selected="true" aria-controls="p1-{uid}" type="button">Claude app</button>'
+            f'<button class="tab" role="tab" id="t2-{uid}" aria-selected="false" tabindex="-1" aria-controls="p2-{uid}" type="button">Claude Code</button></div>')
+    return tabs + app + code
+
+
+def recipe_card(rc, root=""):
+    chain = "".join(f'<span>{E(s["skill"])}</span>' for s in rc["steps"][:4]) + (f'<span class="more">+{len(rc["steps"]) - 4}</span>' if len(rc["steps"]) > 4 else "")
+    outs = ", ".join(rc["outputs"][:4]) + ("…" if len(rc["outputs"]) > 4 else "")
+    text = " ".join([rc["title"], rc["one_liner"], rc["audience"], " ".join(rc["skills"]), " ".join(rc["outputs"])]).lower()
+    return (f'<article class="rc" data-t="{E(text)}"><span class="aud">{E(rc["audience"])}</span><h3><a href="{root}recipes/{rc["slug"]}/">{E(rc["title"])}</a></h3><p>{E(rc["one_liner"])}</p>'
+            f'<div class="chain" aria-label="Steps">{chain}</div><p class="gets"><b>You get:</b> {E(outs)}</p>'
+            f'<div class="rmeta"><span>{len(rc["steps"])} steps</span><span>about {E(rc["time_estimate"])}</span><span>Free</span></div>'
+            f'<a class="btn" href="{root}recipes/{rc["slug"]}/#get">Get this recipe</a></article>')
+
+
 def main():
     global FOOT
     titles = vertical_titles()
@@ -230,6 +268,7 @@ def main():
     curation = J("curation.json")
     meta = {m["repo"]: m for m in J("data/repo-meta.json")}
     packs = J("data/packs.json") if os.path.exists(os.path.join(ROOT, "data/packs.json")) else []
+    recipes = J("data/recipes.json") if os.path.exists(os.path.join(ROOT, "data/recipes.json")) else []
     today = summary["updated"][:10]
     FOOT = f"Updated {today} · {summary['skills']:,} skills scored from {summary['repos']} repos"
     changelog = load_changelog()
@@ -281,7 +320,7 @@ def main():
 
     # --- output dirs and static files ---
     shutil.rmtree(SITE, ignore_errors=True)
-    for sub in ("downloads/bundles", "downloads/packs", "skills"): os.makedirs(os.path.join(SITE, sub))
+    for sub in ("downloads/bundles", "downloads/packs", "downloads/recipes", "skills", "recipes"): os.makedirs(os.path.join(SITE, sub))
     shutil.copy(os.path.join(SRC, "app.js"), os.path.join(SITE, "app.js"))
     open(os.path.join(SITE, "style.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + open(os.path.join(SRC, "style.css")).read())
     shutil.copytree(os.path.join(SRC, "fonts"), os.path.join(SITE, "fonts"))
@@ -315,6 +354,23 @@ def main():
     for pk in packs:
         if pk.get("zip_file") and os.path.exists(os.path.join(ROOT, pk["zip_file"])):
             shutil.copy(os.path.join(ROOT, pk["zip_file"]), os.path.join(SITE, "downloads", "packs", pk["slug"] + ".zip"))
+    tsv = []
+    for rc in recipes:
+        for key, rel in ((rc["zip_file"], f"recipes/{rc['slug']}.zip"), (rc["conductor_zip"], f"recipes/recipe-{rc['slug']}.zip")):
+            src = os.path.join(ROOT, key)
+            if os.path.exists(src):
+                dst = os.path.join(SITE, "downloads", rel); shutil.copy(src, dst); sums.append((sha(dst), rel))
+        tsv.append("\t".join([rc["slug"], f"{rc['title']}: {rc['one_liner']}", " ".join(rc["skills"]), rc["first_prompt"]]))
+    open(os.path.join(SITE, "downloads", "recipes.tsv"), "w").write("\n".join(tsv) + "\n")
+    scz = os.path.join(ROOT, "dist", "scout", "skill-scout.zip")
+    if os.path.exists(scz):
+        dst = os.path.join(SITE, "downloads", "skill-scout.zip"); shutil.copy(scz, dst); sums.append((sha(dst), "skill-scout.zip"))
+    sci = os.path.join(ROOT, "scout", "index", "scout-index.json")
+    if os.path.exists(sci): shutil.copy(sci, os.path.join(SITE, "scout-index.json"))
+    for ad in ("chatgpt", "gemini"):
+        src = os.path.join(ROOT, "scout", "adapters", ad, "instructions.md")
+        if os.path.exists(src):
+            os.makedirs(os.path.join(SITE, "scout", ad), exist_ok=True); shutil.copy(src, os.path.join(SITE, "scout", ad, "instructions.md"))
     open(os.path.join(SITE, "downloads", "checksums.txt"), "w").write("".join(f"{h}  {n}\n" for h, n in sorted(sums, key=lambda x: x[1])))
 
     # --- skills.json for client-side search ---
@@ -338,8 +394,6 @@ def main():
                   f'<b>{E(gt)}</b><small>{E(gb)}</small></button>')
     pills = '<button class="pill" type="button" data-g="" aria-pressed="true">All</button>' + "".join(
         f'<button class="pill" type="button" data-g="{g[0]}" aria-pressed="false">{E(g[1])}</button>' for g in GROUPS)
-    drift = "".join(f'<span><i></i>{E(r["name"])}</span>' for r in [x for x in recs if x["level"] != "engineer"][:6])
-    chips = "".join(f'<button class="chip" type="button" aria-pressed="false">{E(t)}</button>' for t in ["Write a cover letter", "Make slides", "Analyse a spreadsheet", "Plan a trip", "Review a contract"])
     nz = sum(1 for r in recs if r["zip"])
     news_h, news_items = changelog[0] if changelog else (today, [])
     grab = lambda it: re.search(r"`([^`]+)`", it).group(1).split("::")[-1]
@@ -351,32 +405,53 @@ def main():
     rbars = "".join(f'<div class="bar"><span>{n}</span><i><b style="width:{pct}%"></b></i><span>{pts}</span></div>' for n, pct, pts in
                     [("Instruction quality", 100, "30 pts"), ("Adoption", 83, "25 pts"), ("Spec compliance", 50, "15 pts"), ("Safety", 50, "15 pts"), ("Freshness", 33, "10 pts"), ("Human curation", 17, "5 pts")])
     ico = lambda p: f'<div class="ico">{svg(p)}</div>'
+    rcards = "".join(recipe_card(rc) for rc in recipes)
+    drift = "".join(f'<span><i></i>{E(o)}</span>' for o in ["pitch-deck.pptx", "launch-plan.md", "board-deck.pptx", "investor-update.pdf", "audit.md", "proposal.docx"][:6])
+    chips = "".join(f'<button class="chip" type="button" aria-pressed="false">{E(t)}</button>' for t in ["Launch a product", "Investor update", "Win a client", "SEO audit", "Research paper"])
     home = f'''<section class="hero" id="home"><div class="drift" aria-hidden="true">{drift}</div>
-<div class="wrap"><p class="eyebrow">Agent Skills for Claude</p><h1>Teach Claude <em>new skills</em> in one click.</h1>
-<p class="sub">The best Agent Skills on GitHub, tested, ranked and refreshed every day.</p>
-<div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What do you want Claude to get better at?" aria-label="Search skills" autocomplete="off"></div>
+<div class="wrap"><p class="eyebrow">Ready-made recipes for Claude</p><h1>Don’t collect skills. <em>Get the job done.</em></h1>
+<p class="sub">One free download runs a whole job in Claude, from rough idea to finished files. The right skills, in the right order, already worked out.</p>
+<div class="cta"><a class="btn" href="#recipes">See the {len(recipes)} recipes</a><a class="btn ghost" href="#why">Why recipes beat skills</a></div>
+<div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What job do you want done?" aria-label="Search recipes and skills" autocomplete="off"></div>
 <div class="chips" aria-label="Example searches">{chips}</div>
-<div class="stats"><div><b>{len(recs)}</b>skills</div><div><b>{summary["repos"]}</b>source repos</div><div><b>{E(today)}</b>last updated</div></div></div></section>
-<section class="tight"><div class="wrap"><p class="eyebrow">What is a skill?</p><h2>A small pack of know-how.</h2>
-<div class="three"><div class="card3">{ico('<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/>')}<p>A skill is a small instruction pack that teaches Claude how to do one job really well.</p></div>
-<div class="card3">{ico('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>')}<p>You add it once, and Claude uses it automatically whenever that job comes up.</p></div>
-<div class="card3">{ico('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}<p>Every skill here is open-source, permissively licensed and checked by our ranking.</p></div></div></div></section>
-<section><div class="wrap"><p class="eyebrow">How it works</p><h2>Find it. Download it. Add it to Claude.</h2>
-<div class="steps"><div class="step"><div class="art" aria-hidden="true"><div class="mock-search">{svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 16)} make slides<b></b></div></div><h3>Find a skill</h3><p>Search for the job, or browse by category.</p></div>
-<div class="step"><div class="art" aria-hidden="true"><div class="mock-dl">{I_DL}</div></div><h3>Download it</h3><p>One button gives you a small ZIP file. No need to unzip it.</p></div>
-<div class="step"><div class="art" aria-hidden="true"><div class="mock-tog">pptx <i></i></div></div><h3>Add it to Claude</h3><p>Upload the ZIP in Claude and switch it on. That is it.</p></div></div></div></section>
-<section id="browse"><div class="wrap"><p class="eyebrow">Browse by category</p><h2>Six places to start.</h2><div class="tiles">{tiles}</div></div></section>
+<div class="stats"><div><b>{len(recipes)}</b>job recipes</div><div><b>{len(recs)}</b>skills inside</div><div><b>100%</b>free and open</div></div></div></section>
+<section id="recipes" class="tight"><div class="wrap"><p class="eyebrow">Recipes</p><h2>Pick a job. Get the files.</h2>
+<p class="lead">Each recipe is one pack that takes you from “I need this done” to finished results, with every handoff worked out and a real example to look at first.</p>
+<div class="rgrid" id="rgrid">{rcards}</div>
+<div class="empty" id="rempty" hidden>No recipe for that yet. <a href="{REPO}/issues/new?template=request-a-recipe.yml">Request one</a>, or look at the single skills <a href="#list">further down</a>.</div></div></section>
+<section id="why"><div class="wrap"><p class="eyebrow">Why recipes</p><h2>A skill is a tool. A recipe is the finished job.</h2>
+<p class="lead">Most people do not want a skill. They want the pitch deck, the audit, the proposal. A recipe is built around that result.</p>
+<div class="vs"><div class="vs-a"><h3>Loose skills</h3><ul><li>Hundreds to choose from, and you have to know which</li><li>Each one does a small piece of the job</li><li>You work out the order and what to hand over between them</li><li>Results end up scattered across chats</li><li>You only find a missing step when something breaks</li></ul></div>
+<div class="vs-b"><h3>A recipe</h3><ul><li>You pick the job, not the tools</li><li>Skills chosen and ordered for you</li><li>Handoffs worked out, with checkpoints where you approve</li><li>Everything saved as files in one folder</li><li>A real worked example you can read before you start</li></ul></div></div></div></section>
+<section><div class="wrap"><p class="eyebrow">How it works</p><h2>Pick it. Add it. Say the job.</h2>
+<div class="steps"><div class="step"><div class="art" aria-hidden="true"><div class="mock-search">{svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 16)} launch a product<b></b></div></div><h3>Pick a job</h3><p>Choose the recipe that matches what you need done.</p></div>
+<div class="step"><div class="art" aria-hidden="true"><div class="mock-dl">{I_DL}</div></div><h3>Add it once</h3><p>One download for the Claude app, or one command for Claude Code.</p></div>
+<div class="step"><div class="art" aria-hidden="true"><div class="mock-tog">recipe <i></i></div></div><h3>Say the job</h3><p>Paste one line. Claude asks what it needs, runs each step and saves your files.</p></div></div></div></section>
+<section id="browse"><div class="wrap"><p class="eyebrow">Under the hood</p><h2>Or browse all {len(recs)} single skills.</h2><p class="lead">Every recipe is made of these. Add one on its own if you only need a single job done.</p><div class="tiles">{tiles}</div></div></section>
 <section id="list" class="tight"><div class="wrap"><h2 id="listtitle">All skills</h2>
 <div class="pills" id="pills" role="group" aria-label="Category">{pills}</div><div class="pills sub" id="subs" role="group" aria-label="Sub-category" hidden></div>
 <div class="count" id="count" aria-live="polite">{len(recs)} skills</div>
 <div class="grid" id="grid">{"".join(card(r) for r in recs[:PRERENDER])}</div><div class="empty" id="empty" hidden>No skill matches that yet. Try a simpler word, or <a href="{REPO}/issues/new?template=suggest-a-repo.md">suggest a repo</a>.</div></div></section>
-<section id="install"><div class="wrap"><div class="install"><p class="eyebrow">Install in 60 seconds</p><h2>Three ways in. Pick yours.</h2>{install_block(None, packs, bundle_info)}</div></div></section>
+<section id="scout"><div class="wrap"><div class="scoutbox"><div><p class="eyebrow">Skill Scout</p><h2>Get the right recipe, right when you need it.</h2>
+<p class="lead">A tiny free skill that notices when you start a big job a recipe already covers, and offers it once. It never pushes, and it installs only after you say yes.</p>
+<div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="btn" data-dl href="downloads/skill-scout.zip" download>{I_DL}<span>Download Skill Scout</span></a></div></div>
+<div class="demo" aria-hidden="true"><div class="d-you">Help me put together a pitch deck for my startup.</div><div class="d-tip">Tip: skillworld has a free recipe for this whole job, <b>Launch a product</b>. Want me to add it? <i>yes / not now / stop suggesting</i></div></div></div>
+<div class="tabs" role="tablist" aria-label="Scout setup"><button class="tab" role="tab" id="t1-scout" aria-selected="true" aria-controls="p1-scout" type="button">Claude</button><button class="tab" role="tab" id="t2-scout" aria-selected="false" tabindex="-1" aria-controls="p2-scout" type="button">ChatGPT</button><button class="tab" role="tab" id="t3-scout" aria-selected="false" tabindex="-1" aria-controls="p3-scout" type="button">Gemini</button><button class="tab" role="tab" id="t4-scout" aria-selected="false" tabindex="-1" aria-controls="p4-scout" type="button">Other tools</button></div>
+<div id="p1-scout" role="tabpanel" aria-labelledby="t1-scout" class="panel"><h3>Claude app and Claude Code</h3><p><b>Claude Code:</b> one command, and Scout can install what it suggests after your yes.</p>{cmd("curl -fsSL " + BASE + "/install.sh | bash -s -- skill-scout")}<p><b>Claude app:</b> download the ZIP above, then Plugins, Add, Upload plugin. The app cannot install from inside a chat, so Scout gives you the link and the three upload steps.</p></div>
+<div id="p2-scout" role="tabpanel" aria-labelledby="t2-scout" class="panel" hidden><h3>ChatGPT</h3><p>ChatGPT does not load skill files the way Claude does, so this is a guide, not a true install. Create a Custom GPT or Project and paste <a href="scout/chatgpt/instructions.md">these instructions</a>. It suggests a recipe, then either links you to it or runs the steps itself.</p></div>
+<div id="p3-scout" role="tabpanel" aria-labelledby="t3-scout" class="panel" hidden><h3>Gemini</h3><p>Also a guide, not a true install. Create a Gem and paste <a href="scout/gemini/instructions.md">these instructions</a>. Gemini CLI users can install skills directly with <code>gemini skills install</code>.</p></div>
+<div id="p4-scout" role="tabpanel" aria-labelledby="t4-scout" class="panel" hidden><h3>Codex CLI, Cursor and others</h3><p>Unzip <code>skill-scout</code> into the tool's skills folder, for example <code>~/.agents/skills/</code> or <code>.cursor/skills/</code>. The index it searches is public: <a href="scout-index.json">scout-index.json</a>.</p></div>
+</div></section>
+<section id="install"><div class="wrap"><div class="install"><p class="eyebrow">Install in 60 seconds</p><h2>Add a recipe or a single skill.</h2>{install_block(None, packs, bundle_info)}</div></div></section>
 <section id="how-we-rank"><div class="wrap"><p class="eyebrow">How we rank</p><h2>Scored the same way, every day.</h2>
 <p class="lead">Every skill gets a score out of 100. We compare skills that do the same job and keep only the best one, so you are not wading through copies.</p>
 <div class="two"><div class="panel-box"><h3>What counts</h3><div class="bars">{rbars}</div><p class="note" style="margin-top:16px"><a href="{REPO}/blob/main/METHODOLOGY.md">Read the full method</a>. People review the list too, and can remove or pin skills.</p></div>
 <div class="panel-box"><h3>What’s new · {E(news_h)}</h3><ul class="news">{news or "<li>No changes today.</li>"}</ul><p class="note"><a href="{REPO}/blob/main/CHANGELOG.md">See the full changelog</a></p></div></div></div></section>'''
-    open(os.path.join(SITE, "index.html"), "w").write(page("skillworld: teach Claude new skills in one click", "The best Agent Skills on GitHub, tested, ranked and refreshed every day. Find one, download it, add it to Claude.", home, "", ""))
+    open(os.path.join(SITE, "index.html"), "w").write(page("skillworld: ready-made recipes that get the job done in Claude", "Free recipes that run a whole job in Claude, from idea to finished files, built from the best open-source Agent Skills.", home, "", ""))
 
+    in_recipes = {}
+    for rc in recipes:
+        for n in rc["skills"]: in_recipes.setdefault(n, []).append(rc)
     # --- skill pages ---
     parts = [("Adoption", "adoption", 25), ("Freshness", "freshness", 10), ("Spec compliance", "spec", 15), ("Instruction quality", "quality", 30), ("Safety", "safety", 15), ("Curation", "curation", 5)]
     for r in recs:
@@ -400,16 +475,54 @@ def main():
 <details class="skillmd"><summary>Read the full SKILL.md</summary><p class="note">This is the skill’s own instruction file, shown as plain text for you to read. It is what Claude follows.</p><div class="md">{md}</div></details></div>
 <aside><div class="panel-box"><h3 style="font-size:1.2rem">Details</h3><dl class="kv"><dt>Author</dt><dd><a href="https://github.com/{E(owner)}">{E(owner)}</a></dd><dt>Source</dt><dd><a href="{E(s["url"])}">{E(s["repo"])}</a></dd>
 <dt>Licence</dt><dd>{E(s["license"] or "See source")}</dd><dt>Stars</dt><dd>{s["stars"]:,}</dd><dt>Updated</dt><dd>{E(pushed or "see source")}</dd><dt>Level</dt><dd>{E(c["level"])}</dd><dt>Needs</dt><dd>{E(", ".join(c["needs"]))}</dd></dl></div>
-<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Score breakdown</h3><div class="bars">{bars}</div><p class="note" style="margin-top:12px"><a href="{REPO}/blob/main/METHODOLOGY.md">How we score</a></p></div></aside></div>
-<h2 style="font-size:1.7rem;margin-top:48px">Similar skills</h2><div class="sim">{simh}</div><p class="note" style="margin:30px 0 60px">Credit: <a href="{E(s["url"])}">{E(s["repo"])}</a> by {E(owner)}. Licensed {E(s["license"] or "as stated at the source")}. A copy of the licence and a SOURCE.md are inside the download.</p></div>'''
+{used_in(r, in_recipes, root)}<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Score breakdown</h3><div class="bars">{bars}</div><p class="note" style="margin-top:12px"><a href="{REPO}/blob/main/METHODOLOGY.md">How we score</a></p></div></aside></div>
+<h2 style="font-size:1.7rem;margin-top:48px">Similar skills</h2><div class="sim">{simh}</div><p class="note" style="margin:30px 0 60px">Credit: <a href="{E(s["url"])}">{E(s["repo"])}</a> by {E(owner)}. Licensed {E(s["license"] or "as stated at the source")}. A copy of the licence and a SOURCE.md are inside the download. Want suggestions like this automatically? <a href="{root}#scout">Get Skill Scout</a>.</p></div>'''
         d = os.path.join(SITE, "skills", r["slug"]); os.makedirs(d)
         open(os.path.join(d, "index.html"), "w").write(page(f'{r["name"]} · skillworld', r["summary"], body, root, f'skills/{r["slug"]}/'))
 
+    # --- recipe pages ---
+    by_name = {}
+    for r in recs: by_name.setdefault(r["name"], r)
+    skills_by_name = {s["name"]: s for s in win}
+    for rc in recipes:
+        root = "../../"
+        steps_h = "".join(
+            f'<li><b>{E(st["id"].replace("-", " ").capitalize())}</b> with <a href="{root}skills/{by_name[st["skill"]]["slug"]}/">{E(st["skill"])}</a>. {E(st["goal"])}'
+            f'<small>Saves {E(st["produces"])}{" · you approve before it continues" if st["checkpoint"] else ""}</small></li>' for st in rc["steps"] if st["skill"] in by_name)
+        credits = "".join(f'<li><a href="{E(skills_by_name[n]["url"])}">{E(n)}</a> by {E(skills_by_name[n]["repo"].split("/")[0])} ({E(skills_by_name[n]["license"] or "see source")})</li>' for n in rc["skills"] if n in skills_by_name)
+        exd = os.path.join(ROOT, "recipes", rc["slug"], "examples")
+        ex_h = ""
+        if os.path.isdir(exd):
+            ip = os.path.join(exd, "input.md")
+            files = sorted(f for f in os.listdir(exd) if f not in ("input.md", "RUN-NOTES.md") and os.path.isfile(os.path.join(exd, f)))
+            first = next((f for f in rc["outputs"] if f.endswith(".md") and os.path.exists(os.path.join(exd, f))), None)
+            before = safe_md(open(ip, encoding="utf-8", errors="replace").read(), 40) if os.path.exists(ip) else ""
+            after = safe_md(open(os.path.join(exd, first), encoding="utf-8", errors="replace").read(), 60) if first else ""
+            fl = "".join(f'<li><a href="{REPO}/blob/main/recipes/{rc["slug"]}/examples/{E(f)}">{E(f)}</a></li>' for f in files)
+            ex_h = (f'<h2 style="font-size:1.7rem;margin-top:48px">A real example, before and after</h2><p class="note">A made-up input run through this recipe. Outputs are drafts to show what you get.</p>'
+                    f'<div class="ba"><div class="panel-box"><h3 style="font-size:1.1rem">Before: what you give it</h3><div class="md">{before}</div></div>'
+                    f'<div class="panel-box"><h3 style="font-size:1.1rem">After: {E(first or "the result")}</h3><div class="md">{after}</div></div></div>'
+                    f'<details class="more"><summary>All {len(files)} example files</summary><ul class="news">{fl}</ul></details>') if before or after else ""
+        warn = ('<p class="note"><b>Please note:</b> this recipe produces legal or financial material. Treat the result as a draft for a qualified professional to review.</p>' if rc.get("sensitive") else "")
+        gets = "".join(f"<li>{E(o)}</li>" for o in rc["outputs"])
+        body = f"""<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}#recipes">Recipes</a> / {E(rc["title"])}</p>
+<div class="sp-head"><h1>{E(rc["title"])}</h1><p class="lead">{E(rc["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(rc["audience"])}</span><span>About {E(rc["time_estimate"])}</span><span>{len(rc["steps"])} steps</span><span>{len(rc["skills"])} skills</span></div></div>
+<div class="getbox" id="get"><h2>Get this recipe</h2>{recipe_install(rc, root)}</div>
+<div class="sp-grid"><div><h2 style="font-size:1.7rem">What you get</h2><ul class="good">{gets}</ul>{warn}
+<h2 style="font-size:1.7rem;margin-top:36px">What happens, step by step</h2><ol class="rsteps">{steps_h}</ol>
+<p><b>Try this in Claude:</b></p><pre class="try">{E(rc["first_prompt"])}</pre></div>
+<aside><div class="panel-box"><h3 style="font-size:1.2rem">What you need</h3><p class="note">{E(", ".join(rc["needs"]))}. Claude asks for the rest when you start.</p></div>
+<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
+<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">How did it go?</h3><p class="note"><a href="{REPO}/issues/new?template=recipe-feedback.yml">Tell us how it went</a> · <a href="{REPO}/issues/new?template=request-a-recipe.yml">Request a recipe</a></p></div></aside></div>
+{ex_h}<p class="note" style="margin:30px 0 60px">Want suggestions like this automatically? <a href="{root}#scout">Get Skill Scout</a>.</p></div>"""
+        d = os.path.join(SITE, "recipes", rc["slug"]); os.makedirs(d)
+        open(os.path.join(d, "index.html"), "w").write(page(f'{rc["title"]} recipe · skillworld', rc["one_liner"], body, root, f'recipes/{rc["slug"]}/'))
+
     # --- sitemap / robots ---
-    urls = [f"{BASE}/"] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
+    urls = [f"{BASE}/"] + [f'{BASE}/recipes/{x["slug"]}/' for x in recipes] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
     open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-    print(f"site built: {len(recs)} skill pages, {nz} zips, {len(bundle_info) + 1} bundles, {len(packs)} packs")
+    print(f"site built: {len(recipes)} recipes, {len(recs)} skill pages, {nz} zips, {len(bundle_info) + 1} bundles, {len(packs)} packs")
 
 if __name__ == "__main__":
     main()

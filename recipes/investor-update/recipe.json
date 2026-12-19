@@ -1,0 +1,83 @@
+{
+  "slug": "investor-update",
+  "title": "Investor update",
+  "one_liner": "Turn your monthly numbers into a clear update with a metrics sheet and a PDF.",
+  "audience": "founder",
+  "time_estimate": "30 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "figures",
+      "ask": "Paste this period's numbers: revenue (new, expansion, churned), customer counts, cash and burn, sales and marketing spend, gross margin. Say which you do not have.",
+      "required": true
+    },
+    {
+      "name": "highlights",
+      "ask": "Anything notable this period: wins, hires, problems, asks.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "metrics.md",
+    "metrics.xlsx",
+    "investor-update.md",
+    "investor-update.pdf"
+  ],
+  "steps": [
+    {
+      "id": "metrics",
+      "skill": "startup-metrics-framework",
+      "goal": "Calculate the key startup metrics and what they mean.",
+      "takes": [
+        "figures"
+      ],
+      "produces": "metrics.md",
+      "checkpoint": false,
+      "how": "This skill is a reference sheet, not a calculator. Work out each metric yourself from the figures, show the arithmetic, and say which metrics cannot be worked out from what was given."
+    },
+    {
+      "id": "sheet",
+      "skill": "xlsx",
+      "goal": "Put the numbers and metrics into a tidy spreadsheet.",
+      "takes": [
+        "figures",
+        "metrics.md"
+      ],
+      "produces": "metrics.xlsx",
+      "checkpoint": false,
+      "how": "If you cannot create a .xlsx, write metrics.csv and say so."
+    },
+    {
+      "id": "update",
+      "skill": "doc-coauthoring",
+      "goal": "Write the investor update: headline, numbers, wins, problems, asks.",
+      "takes": [
+        "metrics.md",
+        "highlights"
+      ],
+      "produces": "investor-update.md",
+      "checkpoint": true,
+      "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep the update to one or two pages."
+    },
+    {
+      "id": "pdf",
+      "skill": "pdf",
+      "goal": "Produce a one-to-two page PDF of the update.",
+      "takes": [
+        "investor-update.md"
+      ],
+      "produces": "investor-update.pdf",
+      "checkpoint": false,
+      "how": "Add a visible line at the bottom: 'Draft for review. Figures have not been audited.' If you cannot create a PDF, write investor-update.md only and say so."
+    }
+  ],
+  "fallbacks": {
+    "pdf": [
+      "docx"
+    ]
+  },
+  "first_prompt": "Run the investor-update recipe. Here are my numbers: <paste figures>",
+  "version": "1.0.0"
+}

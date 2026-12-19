@@ -59,4 +59,28 @@ Open `site_src/style.css`. The top two lines define every colour as variables (`
 
 - No per-skill social preview images yet.
 - Windows `install.ps1` is written to the same logic as `install.sh` but has not been run on a real Windows machine.
-- Lighthouse scores have not been measured.
+- Lighthouse was run locally (mobile simulation) on the earlier design: home 95/100/100/100, a skill page 99/100/100/100. Re-run it after big layout changes; the live URL has not been measured.
+
+
+## Recipes and Skill Scout
+
+**Recipes** (`recipes/<slug>/recipe.json`, validated by `recipes/schema.json`). `python3 scripts/recipes.py` checks every step against the
+final set (not excluded, no risk flags, has a ZIP, level fits the audience), switches to a fallback if a skill left, and drops a recipe
+(with a warning, not a failure) if no fallback works. It generates the conductor `SKILL.md` and `README.md` in each recipe folder (do not hand-edit),
+`dist/recipes/<slug>.zip` (app bundle), `dist/recipes/conductors/recipe-<slug>.zip`, `data/recipes.json` and `data/recipes_review.json`.
+`scripts/recipe_issues.py` opens a "Recipe <slug>: step <id> needs review" issue for a dropped recipe. Worked examples live in `recipes/<slug>/examples/`
+(binary outputs were written as outlines when the tools were not installed; the first line of those files says so).
+
+**Website copy.** Landing page text is in the `home` template and `recipe_card`, `recipe_install` and the recipe page block of `scripts/build_site.py`;
+colours and layout in `site_src/style.css`. Recipe search is `recipeFilter` in `site_src/app.js`.
+
+**Skill Scout** (`scout/`): `SKILL.md`, `scripts/find.py` (BM25 matcher, prints at most one match), `scripts/install.py` (checksum-verified, needs `--yes`),
+adapters for ChatGPT and Gemini, and `scripts/scout_index.py`, which builds `scout/index/scout-index.json` and `dist/scout/skill-scout.zip` daily.
+Tests: `python3 tests/test_scout.py` (cases in `tests/scout_cases.json`; targets 85% top-1 on positives, 95% silence on negatives).
+Platform notes with sources and dates: `docs/PLATFORMS.md`.
+
+**Usage.** `scripts/usage.py` runs first in the daily workflow, appends the release assets' download counts to `data/usage.csv` and rewrites `USAGE.md`.
+No cookies, no site analytics.
+
+**Known limits.** Recipes were run end to end on made-up inputs by an assistant following the skills' instructions, not by real users in the Claude app.
+`install.ps1 -Recipe` is untested on Windows. The Scout adapters for ChatGPT and Gemini are guides, not installs.

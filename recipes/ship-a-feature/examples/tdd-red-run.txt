@@ -1,0 +1,110 @@
+Fusage: taskbox [-h] --file FILE {list}
+taskbox: error: unrecognized arguments: --json
+Eusage: taskbox [-h] --file FILE {list}
+taskbox: error: unrecognized arguments: --json
+Eusage: taskbox [-h] --file FILE {list}
+taskbox: error: unrecognized arguments: --json
+Eusage: taskbox [-h] --file FILE {list}
+taskbox: error: unrecognized arguments: --json
+E..
+======================================================================
+ERROR: test_json_done_is_boolean (tests.test_cli.JsonOutputTests.test_json_done_is_boolean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/tests/test_cli.py", line 44, in test_json_done_is_boolean
+    _, text = self.run_json(TASKS)
+              ~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/tests/test_cli.py", line 34, in run_json
+    code = main(["list", "--file", path, "--json"], out=out)
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/taskbox/cli.py", line 25, in main
+    args = parser.parse_args(argv)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 1893, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 2645, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 2632, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_json_empty_list (tests.test_cli.JsonOutputTests.test_json_empty_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/tests/test_cli.py", line 48, in test_json_empty_list
+    _, text = self.run_json([])
+              ~~~~~~~~~~~~~^^^^
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/tests/test_cli.py", line 34, in run_json
+    code = main(["list", "--file", path, "--json"], out=out)
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/taskbox/cli.py", line 25, in main
+    args = parser.parse_args(argv)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 1893, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 2645, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 2632, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_json_keeps_non_ascii (tests.test_cli.JsonOutputTests.test_json_keeps_non_ascii)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/tests/test_cli.py", line 52, in test_json_keeps_non_ascii
+    _, text = self.run_json([{"id": 1, "title": "caf\u00e9", "done": False}])
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/tests/test_cli.py", line 34, in run_json
+    code = main(["list", "--file", path, "--json"], out=out)
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/taskbox/cli.py", line 25, in main
+    args = parser.parse_args(argv)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 1893, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 2645, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 2632, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+ERROR: test_json_matches_input_tasks (tests.test_cli.JsonOutputTests.test_json_matches_input_tasks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/tests/test_cli.py", line 38, in test_json_matches_input_tasks
+    code, text = self.run_json(TASKS)
+                 ~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/tests/test_cli.py", line 34, in run_json
+    code = main(["list", "--file", path, "--json"], out=out)
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/taskbox/cli.py", line 25, in main
+    args = parser.parse_args(argv)
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 1893, in parse_args
+    self.error(msg)
+    ~~~~~~~~~~^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 2645, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.3/Frameworks/Python.framework/Versions/3.13/lib/python3.13/argparse.py", line 2632, in exit
+    _sys.exit(status)
+    ~~~~~~~~~^^^^^^^^
+SystemExit: 2
+
+======================================================================
+FAIL: test_help_mentions_json (tests.test_cli.JsonOutputTests.test_help_mentions_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hitendrakumar/Documents/skillworld/recipes/ship-a-feature/examples/project/tests/test_cli.py", line 61, in test_help_mentions_json
+    self.assertIn("--json", out.getvalue())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--json' not found in 'usage: taskbox [-h] --file FILE {list}\n\npositional arguments:\n  {list}\n\noptions:\n  -h, --help   show this help message and exit\n  --file FILE\n'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.007s
+
+FAILED (failures=1, errors=4)

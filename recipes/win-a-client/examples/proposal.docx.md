@@ -1,0 +1,1 @@
+The binary proposal.docx was not generated: python-docx is not importable and node cannot load the docx package here. Intended document, per the docx skill (docx-js, US Letter, headings, table for pricing): same content as proposal.md, with a "Draft for a professional to review" banner on page 1, heading styles, a 3-row pricing table, and page numbers in the footer.

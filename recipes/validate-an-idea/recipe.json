@@ -1,0 +1,96 @@
+{
+  "slug": "validate-an-idea",
+  "title": "Validate an idea",
+  "one_liner": "Find out whether an idea is worth building: demand, competitors, pricing and risks.",
+  "audience": "founder",
+  "time_estimate": "30 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "idea",
+      "ask": "What is the idea, in a few sentences?",
+      "required": true
+    },
+    {
+      "name": "customer_notes",
+      "ask": "Paste any customer quotes, reviews or survey answers (optional).",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "clarified-idea.md",
+    "demand-check.md",
+    "competitors.md",
+    "pricing.md",
+    "validation-report.md"
+  ],
+  "steps": [
+    {
+      "id": "clarify",
+      "skill": "interview-me",
+      "goal": "Ask questions one at a time until the idea is clear.",
+      "takes": [
+        "idea"
+      ],
+      "produces": "clarified-idea.md",
+      "checkpoint": true,
+      "how": "Ask at most 5 questions, one at a time, then write clarified-idea.md. Stop for the person to confirm."
+    },
+    {
+      "id": "demand",
+      "skill": "before-you-build",
+      "goal": "Check demand, pricing and risks before any building.",
+      "takes": [
+        "clarified-idea.md",
+        "customer_notes"
+      ],
+      "produces": "demand-check.md",
+      "checkpoint": false
+    },
+    {
+      "id": "competitors",
+      "skill": "competitive-landscape",
+      "goal": "Map the alternatives and the gaps.",
+      "takes": [
+        "clarified-idea.md"
+      ],
+      "produces": "competitors.md",
+      "checkpoint": false,
+      "how": "If you cannot search the web, do not invent company names, prices or numbers. Describe the types of alternatives, mark names as [to confirm], and ask the person for names they know."
+    },
+    {
+      "id": "pricing",
+      "skill": "pricing",
+      "goal": "Suggest a price and tiers with reasons.",
+      "takes": [
+        "clarified-idea.md",
+        "competitors.md"
+      ],
+      "produces": "pricing.md",
+      "checkpoint": false,
+      "how": "This is pre-launch: suggest a price range to test and how to test it, not a final price list."
+    },
+    {
+      "id": "report",
+      "skill": "doc-coauthoring",
+      "goal": "Write a short go / no-go report with the evidence.",
+      "takes": [
+        "demand-check.md",
+        "competitors.md",
+        "pricing.md"
+      ],
+      "produces": "validation-report.md",
+      "checkpoint": true,
+      "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep it to one page: go / no-go, the evidence, the three biggest risks, and the next test to run."
+    }
+  ],
+  "fallbacks": {
+    "competitors": [
+      "competitor-profiling"
+    ]
+  },
+  "first_prompt": "Run the validate-an-idea recipe for: <my idea>",
+  "version": "1.0.0"
+}

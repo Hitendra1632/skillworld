@@ -1,0 +1,121 @@
+{
+  "slug": "content-week",
+  "title": "Content week",
+  "one_liner": "A week of content from one topic: plan, article, social posts, newsletter and image ideas.",
+  "audience": "marketer",
+  "time_estimate": "40 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "topic_and_audience",
+      "ask": "What topic, and who is the audience?",
+      "required": true
+    },
+    {
+      "name": "goal",
+      "ask": "What should this week of content achieve (sign-ups, awareness, sales)? (optional)",
+      "required": false
+    },
+    {
+      "name": "website_url",
+      "ask": "Your website address, if any. (optional)",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "content-plan.md",
+    "article-brief.md",
+    "article.md",
+    "social-posts.md",
+    "newsletter.md",
+    "image-briefs.md"
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "skill": "content-strategy",
+      "goal": "Plan the week's content and the order to publish it.",
+      "takes": [
+        "topic_and_audience",
+        "goal"
+      ],
+      "produces": "content-plan.md",
+      "checkpoint": true,
+      "how": "Use the goal if given. Plan seven days: what to publish, where, and in what order."
+    },
+    {
+      "id": "brief",
+      "skill": "seo-content-brief",
+      "goal": "Write a detailed brief for the main article.",
+      "takes": [
+        "topic_and_audience",
+        "content-plan.md"
+      ],
+      "produces": "article-brief.md",
+      "checkpoint": false
+    },
+    {
+      "id": "draft",
+      "skill": "doc-coauthoring",
+      "goal": "Co-write the main article from the brief.",
+      "takes": [
+        "article-brief.md"
+      ],
+      "produces": "article-draft.md",
+      "checkpoint": true,
+      "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts."
+    },
+    {
+      "id": "human",
+      "skill": "humanizer",
+      "goal": "Make the article sound like a person wrote it.",
+      "takes": [
+        "article-draft.md"
+      ],
+      "produces": "article.md",
+      "checkpoint": false
+    },
+    {
+      "id": "social",
+      "skill": "social",
+      "goal": "Turn the article into five social posts.",
+      "takes": [
+        "article.md"
+      ],
+      "produces": "social-posts.md",
+      "checkpoint": false
+    },
+    {
+      "id": "news",
+      "skill": "copywriting",
+      "goal": "Write a short newsletter that points to the article.",
+      "takes": [
+        "article.md"
+      ],
+      "produces": "newsletter.md",
+      "checkpoint": false
+    },
+    {
+      "id": "images",
+      "skill": "image",
+      "goal": "Write image briefs for the article header and social graphics.",
+      "takes": [
+        "article.md",
+        "social-posts.md"
+      ],
+      "produces": "image-briefs.md",
+      "checkpoint": false,
+      "how": "Describe each image in words (subject, style, size). Only generate images if an image tool is available."
+    }
+  ],
+  "fallbacks": {
+    "human": [
+      "content-humanizer",
+      "avoid-ai-writing"
+    ]
+  },
+  "first_prompt": "Run the content-week recipe for: <topic and audience>",
+  "version": "1.0.0"
+}

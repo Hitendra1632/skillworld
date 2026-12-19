@@ -1,0 +1,82 @@
+{
+  "slug": "make-writing-human",
+  "title": "Make writing sound human",
+  "one_liner": "Scan a draft for machine-sounding patterns, rewrite it, and give it a final edit.",
+  "audience": "writer",
+  "time_estimate": "15 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "draft",
+      "ask": "Paste the text you want to improve.",
+      "required": true
+    },
+    {
+      "name": "voice_sample",
+      "ask": "Paste a paragraph or two in your own voice, if you have one. (optional)",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "scan.md",
+    "rewritten.md",
+    "humanized.md",
+    "final.md"
+  ],
+  "steps": [
+    {
+      "id": "scan",
+      "skill": "ai-writing-detector",
+      "goal": "Scan for AI-writing patterns without changing the text.",
+      "takes": [
+        "draft"
+      ],
+      "produces": "scan.md",
+      "checkpoint": false,
+      "how": "This works without Node or helper scripts; judge the patterns yourself and note the kind of text it is (email, post, report)."
+    },
+    {
+      "id": "rewrite",
+      "skill": "avoid-ai-writing",
+      "goal": "Rewrite the flagged parts.",
+      "takes": [
+        "draft",
+        "scan.md",
+        "voice_sample"
+      ],
+      "produces": "rewritten.md",
+      "checkpoint": false,
+      "how": "Do not invent facts the person did not give you; mark gaps as [NEED]. Tell the person if the text got noticeably shorter."
+    },
+    {
+      "id": "human",
+      "skill": "humanizer",
+      "goal": "Make the rhythm and voice sound like a person.",
+      "takes": [
+        "rewritten.md"
+      ],
+      "produces": "humanized.md",
+      "checkpoint": true
+    },
+    {
+      "id": "edit",
+      "skill": "copy-editing",
+      "goal": "Tighten and proofread the final text.",
+      "takes": [
+        "humanized.md"
+      ],
+      "produces": "final.md",
+      "checkpoint": false,
+      "how": "Do not invent facts the person did not give you; mark gaps as [NEED]. Do not add claims or numbers."
+    }
+  ],
+  "fallbacks": {
+    "human": [
+      "content-humanizer"
+    ]
+  },
+  "first_prompt": "Run the make-writing-human recipe on this text: <paste text>",
+  "version": "1.0.0"
+}

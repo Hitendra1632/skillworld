@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-update
@@ -30,6 +31,12 @@ jobs:
           key: sources-${{ github.run_id }}
           restore-keys: sources-
 
+      - name: Record download counts (before the release is replaced)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/usage.py
+        continue-on-error: true
+
       - name: Pull every source repo
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,13 +51,25 @@ jobs:
           python3 scripts/package.py
           python3 scripts/check_zips.py
           python3 scripts/packs.py
+          python3 scripts/recipes.py
+          python3 scripts/scout_index.py
           python3 scripts/build_site.py
+
+      - name: Scout tests (informational)
+        run: python3 tests/test_scout.py
+        continue-on-error: true
+
+      - name: Open issues for recipes that need review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/recipe_issues.py
+        continue-on-error: true
 
       - name: Commit if anything changed
         run: |
           git config user.name "skillworld-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A skills data LEADERBOARD.md CHANGELOG.md README.md
+          git add -A skills data LEADERBOARD.md CHANGELOG.md README.md USAGE.md recipes scout/index
           if git diff --cached --quiet; then
             echo "No changes today."
           else
@@ -66,9 +85,9 @@ jobs:
           gh release view skills-latest >/dev/null 2>&1 || \
             gh release create skills-latest --title "Latest skills" \
               --notes "Rebuilt daily. Download any skill ZIP and upload it to Claude. See INSTALL.md."
-          gh release upload skills-latest dist/zips/*.zip dist/packs/*.zip --clobber
+          gh release upload skills-latest dist/zips/*.zip dist/packs/*.zip dist/recipes/*.zip dist/recipes/conductors/*.zip dist/scout/skill-scout.zip --clobber
           # remove ZIPs of skills that left the final set
-          keep=$(ls dist/zips dist/packs)
+          keep=$( (ls dist/zips dist/packs dist/recipes/conductors dist/scout; ls dist/recipes | grep '\.zip$') )
           for a in $(gh release view skills-latest --json assets --jq '.assets[].name'); do
             echo "$keep" | grep -qx "$a" || gh release delete-asset skills-latest "$a" -y
           done

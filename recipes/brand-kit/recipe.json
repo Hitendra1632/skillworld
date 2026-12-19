@@ -1,0 +1,91 @@
+{
+  "slug": "brand-kit",
+  "title": "Brand kit",
+  "one_liner": "A voice guide, visual rules, a colour and font theme, a banner and a poster.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "business_description",
+      "ask": "What is the business, who is it for, and what should it feel like?",
+      "required": true
+    },
+    {
+      "name": "banner_platforms",
+      "ask": "Which banners do you need (for example LinkedIn, website header, Instagram)? (optional)",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "brand-guide.md",
+    "theme-choice.md",
+    "visual-rules.md",
+    "banner-brief.md",
+    "poster.pdf"
+  ],
+  "steps": [
+    {
+      "id": "brand",
+      "skill": "brand",
+      "goal": "Define the brand voice, messaging and visual identity.",
+      "takes": [
+        "business_description"
+      ],
+      "produces": "brand-guide.md",
+      "checkpoint": true,
+      "how": "Write brand-guide.md directly; do not run scripts or create other files."
+    },
+    {
+      "id": "theme",
+      "skill": "theme-factory",
+      "goal": "Pick one ready-made colour and font theme that fits the brand, and say why.",
+      "takes": [
+        "brand-guide.md"
+      ],
+      "produces": "theme-choice.md",
+      "checkpoint": false,
+      "how": "Choose a preset yourself and explain the choice in two sentences; do not ask the person to look through a showcase."
+    },
+    {
+      "id": "visual",
+      "skill": "visual-design-foundations",
+      "goal": "Set typography, colour, spacing and icon rules.",
+      "takes": [
+        "brand-guide.md",
+        "theme-choice.md"
+      ],
+      "produces": "visual-rules.md",
+      "checkpoint": false
+    },
+    {
+      "id": "banner",
+      "skill": "banner-design",
+      "goal": "Design a banner for social media and the website.",
+      "takes": [
+        "brand-guide.md",
+        "theme-choice.md",
+        "banner_platforms"
+      ],
+      "produces": "banner-brief.md",
+      "checkpoint": false
+    },
+    {
+      "id": "poster",
+      "skill": "canvas-design",
+      "goal": "Create a poster as a PDF using the theme.",
+      "takes": [
+        "brand-guide.md",
+        "theme-choice.md"
+      ],
+      "produces": "poster.pdf",
+      "checkpoint": true,
+      "how": "If you cannot create a PDF or image, write poster.md as a layout outline (headline, sub-line, blocks, colours, fonts) and say so."
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the brand-kit recipe for: <my business>",
+  "version": "1.0.0"
+}

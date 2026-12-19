@@ -1,0 +1,114 @@
+{
+  "slug": "launch-a-product",
+  "title": "Launch a product",
+  "one_liner": "From a rough idea to positioning, landing-page copy, launch posts and a pitch deck.",
+  "audience": "founder",
+  "time_estimate": "45 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "product_brief",
+      "ask": "Describe your product and who it is for, in a few sentences.",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "concept.md",
+    "competitors.md",
+    "positioning.md",
+    "landing-page-copy.md",
+    "launch-posts.md",
+    "launch-plan.md",
+    "pitch-deck.pptx"
+  ],
+  "steps": [
+    {
+      "id": "concept",
+      "skill": "idea-refine",
+      "goal": "Turn the brief into a sharp one-page concept.",
+      "takes": [
+        "product_brief"
+      ],
+      "produces": "concept.md",
+      "checkpoint": false,
+      "how": "This skill is interactive: ask at most 3 questions, then write concept.md directly into the output folder (not into docs/)."
+    },
+    {
+      "id": "competitors",
+      "skill": "competitive-landscape",
+      "goal": "List the main alternatives and how this product can stand out.",
+      "takes": [
+        "product_brief",
+        "concept.md"
+      ],
+      "produces": "competitors.md",
+      "checkpoint": false,
+      "how": "If you cannot search the web, do not invent company names, prices or numbers. Describe the types of alternatives, mark names as [to confirm], and ask the person for names they know."
+    },
+    {
+      "id": "positioning",
+      "skill": "product-marketing",
+      "goal": "Write the positioning: audience, problem, promise, proof.",
+      "takes": [
+        "concept.md",
+        "competitors.md"
+      ],
+      "produces": "positioning.md",
+      "checkpoint": true,
+      "how": "Write positioning.md in the output folder as a plain document (audience, problem, promise, proof). Do not create other files."
+    },
+    {
+      "id": "landing",
+      "skill": "copywriting",
+      "goal": "Write the landing page copy from the positioning.",
+      "takes": [
+        "positioning.md"
+      ],
+      "produces": "landing-page-copy.md",
+      "checkpoint": false
+    },
+    {
+      "id": "posts",
+      "skill": "social",
+      "goal": "Write launch posts for the main social networks.",
+      "takes": [
+        "positioning.md"
+      ],
+      "produces": "launch-posts.md",
+      "checkpoint": false
+    },
+    {
+      "id": "plan",
+      "skill": "launch",
+      "goal": "Plan the launch from early access to announcement day.",
+      "takes": [
+        "positioning.md",
+        "landing-page-copy.md"
+      ],
+      "produces": "launch-plan.md",
+      "checkpoint": false
+    },
+    {
+      "id": "deck",
+      "skill": "pptx",
+      "goal": "Build a short pitch deck from the positioning and competitor notes.",
+      "takes": [
+        "positioning.md",
+        "competitors.md"
+      ],
+      "produces": "pitch-deck.pptx",
+      "checkpoint": true,
+      "how": "Keep it to 8 slides or fewer. If you cannot create a .pptx, write pitch-deck.md as a slide-by-slide outline and say so."
+    }
+  ],
+  "fallbacks": {
+    "competitors": [
+      "competitor-profiling",
+      "competitive-intel"
+    ]
+  },
+  "first_prompt": "Run the launch-a-product recipe for: <describe my product>",
+  "version": "1.0.0"
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "skillworld recipe",
+  "type": "object",
+  "required": ["slug", "title", "one_liner", "audience", "time_estimate", "needs", "inputs", "outputs", "steps", "fallbacks", "first_prompt", "version"],
+  "properties": {
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "title": {"type": "string", "minLength": 3},
+    "one_liner": {"type": "string", "minLength": 10},
+    "audience": {"type": "string", "enum": ["founder", "marketer", "analyst", "student", "freelancer", "writer", "creator", "developer", "teacher", "anyone"]},
+    "time_estimate": {"type": "string"},
+    "needs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "inputs": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name", "ask", "required"],
+      "properties": {"name": {"type": "string"}, "ask": {"type": "string"}, "required": {"type": "boolean"}}}},
+    "outputs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "steps": {"type": "array", "minItems": 3, "items": {"type": "object", "required": ["id", "skill", "goal", "takes", "produces", "checkpoint"],
+      "properties": {"id": {"type": "string"}, "skill": {"type": "string"}, "goal": {"type": "string"},
+                     "takes": {"type": "array", "items": {"type": "string"}}, "produces": {"type": "string"}, "checkpoint": {"type": "boolean"}}}},
+    "fallbacks": {"type": "object"},
+    "first_prompt": {"type": "string"},
+    "version": {"type": "string"}
+  }
+}

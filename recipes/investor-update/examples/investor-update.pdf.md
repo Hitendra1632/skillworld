@@ -1,0 +1,1 @@
+NOTE: The binary investor-update.pdf was NOT generated because reportlab is not installed here (python3 -I -c 'import reportlab' fails) and no PDF library was available. Build it from investor-update.md: one A4/Letter page, title, a 2-column numbers table, three short sections, asks, footer line "Draft for a professional to review; invented example data".

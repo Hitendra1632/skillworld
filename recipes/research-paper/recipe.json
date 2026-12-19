@@ -1,0 +1,90 @@
+{
+  "slug": "research-paper",
+  "title": "Research paper",
+  "one_liner": "Find sources, review the literature, polish your draft, critique it and make talk slides.",
+  "audience": "student",
+  "time_estimate": "60 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "topic",
+      "ask": "What is the research topic or question?",
+      "required": true
+    },
+    {
+      "name": "draft",
+      "ask": "Paste your current draft or notes.",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "sources.md",
+    "literature-review.md",
+    "polished-draft.md",
+    "critique.md",
+    "talk-slides.pptx"
+  ],
+  "steps": [
+    {
+      "id": "sources",
+      "skill": "paper-lookup",
+      "goal": "Find relevant papers, citations and free full texts.",
+      "takes": [
+        "topic"
+      ],
+      "produces": "sources.md",
+      "checkpoint": false,
+      "how": "This step needs internet access. If you cannot search, say so and ask the person to paste their sources. Never invent a citation."
+    },
+    {
+      "id": "review",
+      "skill": "literature-review",
+      "goal": "Review the literature on the topic.",
+      "takes": [
+        "topic",
+        "sources.md"
+      ],
+      "produces": "literature-review.md",
+      "checkpoint": true,
+      "how": "Use only sources actually found or pasted. Use [TO FILL] where a fact or number is missing; never invent one."
+    },
+    {
+      "id": "polish",
+      "skill": "research-paper-writing",
+      "goal": "Improve the writing of the draft using the review.",
+      "takes": [
+        "draft",
+        "literature-review.md"
+      ],
+      "produces": "polished-draft.md",
+      "checkpoint": false,
+      "how": "This skill targets machine-learning papers; adapt its advice to the person's field and say where you did. Accept a draft pasted as markdown."
+    },
+    {
+      "id": "critique",
+      "skill": "scholar-evaluation",
+      "goal": "Give evidence-based, constructive feedback.",
+      "takes": [
+        "polished-draft.md"
+      ],
+      "produces": "critique.md",
+      "checkpoint": true
+    },
+    {
+      "id": "talk",
+      "skill": "presenting-conference-talks",
+      "goal": "Make talk slides and speaker notes from the paper.",
+      "takes": [
+        "polished-draft.md"
+      ],
+      "produces": "talk-slides.pptx",
+      "checkpoint": false,
+      "how": "If you cannot create a .pptx, write talk-slides.md as an outline with speaker notes and say so."
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the research-paper recipe for the topic: <my topic>",
+  "version": "1.0.0"
+}

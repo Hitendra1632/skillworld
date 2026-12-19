@@ -1,0 +1,83 @@
+{
+  "slug": "inherit-a-codebase",
+  "title": "Inherit a codebase",
+  "one_liner": "Map an unfamiliar codebase, list its risks and write an onboarding guide.",
+  "audience": "developer",
+  "time_estimate": "45 min",
+  "needs": [
+    "a terminal"
+  ],
+  "inputs": [
+    {
+      "name": "project_path",
+      "ask": "Where is the codebase (folder path)?",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "architecture.md",
+    "risk-list.md",
+    "improvement-ideas.md",
+    "onboarding-guide.md"
+  ],
+  "steps": [
+    {
+      "id": "map",
+      "skill": "documentation-and-adrs",
+      "goal": "Map the code and write the architecture notes.",
+      "takes": [
+        "project_path"
+      ],
+      "produces": "architecture.md",
+      "checkpoint": true,
+      "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it."
+    },
+    {
+      "id": "risks",
+      "skill": "security-audit",
+      "goal": "List security and reliability risks.",
+      "takes": [
+        "project_path",
+        "architecture.md"
+      ],
+      "produces": "risk-list.md",
+      "checkpoint": false,
+      "how": "Do a focused read-only review; do not run scripts or change files."
+    },
+    {
+      "id": "ideas",
+      "skill": "codebase-design",
+      "goal": "Suggest simplifications and design improvements.",
+      "takes": [
+        "project_path",
+        "architecture.md",
+        "risk-list.md"
+      ],
+      "produces": "improvement-ideas.md",
+      "checkpoint": false
+    },
+    {
+      "id": "guide",
+      "skill": "doc-coauthoring",
+      "goal": "Write an onboarding guide for the next person: what it is, how to run it, where things live, risks, first tasks.",
+      "takes": [
+        "architecture.md",
+        "risk-list.md",
+        "improvement-ideas.md"
+      ],
+      "produces": "onboarding-guide.md",
+      "checkpoint": false,
+      "how": "Write it in one pass from the files named. Do not run the skill's interactive stages."
+    }
+  ],
+  "fallbacks": {
+    "risks": [
+      "security-reviewer"
+    ],
+    "guide": [
+      "documentation-and-adrs"
+    ]
+  },
+  "first_prompt": "Run the inherit-a-codebase recipe for the project at: <path>",
+  "version": "1.0.0"
+}

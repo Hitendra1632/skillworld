@@ -1,9 +1,9 @@
 # skillworld installer for Claude Code (Windows PowerShell)
 #   irm __BASE__/install.ps1 -OutFile install.ps1; .\install.ps1 <skill> [<skill> ...]
-# Options: -List  -Bundle <name>  -All  -Project  -Force
+# Options: -List  -Bundle <name>  -Recipe <slug>  -ListRecipes  -All  -Project  -Force
 # Installs into %USERPROFILE%\.claude\skills (or .\.claude\skills with -Project). No admin rights needed.
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$Skills,
-      [switch]$List, [string]$Bundle, [switch]$All, [switch]$Project, [switch]$Force)
+      [switch]$List, [switch]$ListRecipes, [string]$Recipe, [string]$Bundle, [switch]$All, [switch]$Project, [switch]$Force)
 $ErrorActionPreference = 'Stop'
 $Base = if ($env:SKILLWORLD_BASE) { $env:SKILLWORLD_BASE } else { '__BASE__' }
 $Dest = if ($Project) { Join-Path (Get-Location) '.claude\skills' } else { Join-Path $HOME '.claude\skills' }
@@ -13,7 +13,11 @@ try {
   $sums = @{}
   $text = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/checksums.txt").Content
   foreach ($line in $text -split "`n") { $p = $line.Trim() -split '\s+'; if ($p.Count -ge 2) { $sums[$p[1]] = $p[0] } }
-  if ($List) { $sums.Keys | Where-Object { $_ -notlike 'bundles/*' } | ForEach-Object { $_ -replace '\.zip$','' } | Sort-Object; return }
+  if ($List) { $sums.Keys | Where-Object { ($_ -notlike 'bundles/*') -and ($_ -notlike 'recipes/*') } | ForEach-Object { $_ -replace '\.zip$','' } | Sort-Object; return }
+  if ($ListRecipes -or $Recipe) {
+    $tsv = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/recipes.tsv").Content -split "`n" | Where-Object { $_.Trim() }
+    if ($ListRecipes) { foreach ($l in $tsv) { $f = $l -split "`t"; '{0,-22} {1}' -f $f[0], $f[1] }; return }
+  }
   $installed = 0; $skipped = 0
   function Install-Zip([string]$rel) {
     if (-not $sums.ContainsKey($rel)) { Write-Host "  not found: $rel (use -List)"; return }
@@ -31,8 +35,17 @@ try {
     }
   }
   Write-Host "Installing into $Dest"
-  if ($Bundle) { Install-Zip "bundles/$Bundle.zip" }
-  elseif ($All) { $sums.Keys | Where-Object { $_ -notlike 'bundles/*' } | Sort-Object | ForEach-Object { Install-Zip $_ } }
+  if ($Recipe) {
+    if ($Recipe -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { throw "'$Recipe' is not a valid recipe name (use -ListRecipes)" }
+    $row = $tsv | Where-Object { ($_ -split "`t")[0] -eq $Recipe } | Select-Object -First 1
+    if (-not $row) { throw "No recipe called $Recipe (use -ListRecipes)" }
+    $f = $row -split "`t"
+    Install-Zip "recipes/recipe-$Recipe.zip"
+    foreach ($s in ($f[2] -split ' ')) { if ($s -match '^[a-z0-9][a-z0-9._-]*$') { Install-Zip "$s.zip" } }
+    Write-Host "`nThen start Claude Code and say: $($f[3])"
+  }
+  elseif ($Bundle) { Install-Zip "bundles/$Bundle.zip" }
+  elseif ($All) { $sums.Keys | Where-Object { ($_ -notlike 'bundles/*') -and ($_ -notlike 'recipes/*') } | Sort-Object | ForEach-Object { Install-Zip $_ } }
   elseif ($Skills) { foreach ($s in $Skills) { if ($s -match '^[a-z0-9][a-z0-9._-]*$') { Install-Zip "$s.zip" } else { Write-Host "  skipped '$s' (not a valid skill name)" } } }
   else { Write-Host 'Usage: .\install.ps1 <skill> [<skill> ...] | -List | -Bundle top-25 | -All  [-Project] [-Force]'; return }
   Write-Host "`nDone: $installed installed, $skipped skipped."

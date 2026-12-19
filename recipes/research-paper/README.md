@@ -1,0 +1,17 @@
+# Research paper
+
+Find sources, review the literature, polish your draft, critique it and make talk slides.
+
+**For:** student · **Time:** 60 min · **Needs:** code execution
+
+## Steps
+
+1. **paper-lookup** (K-Dense-AI): Find relevant papers, citations and free full texts.
+2. **literature-review** (K-Dense-AI): Review the literature on the topic.
+3. **research-paper-writing** (Master-cai): Improve the writing of the draft using the review.
+4. **scholar-evaluation** (K-Dense-AI): Give evidence-based, constructive feedback.
+5. **presenting-conference-talks** (Orchestra-Research): Make talk slides and speaker notes from the paper.
+
+## Try it
+
+> Run the research-paper recipe for the topic: <my topic>

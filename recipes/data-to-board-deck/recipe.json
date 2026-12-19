@@ -1,0 +1,83 @@
+{
+  "slug": "data-to-board-deck",
+  "title": "Data to board deck",
+  "one_liner": "Clean a spreadsheet, find what it says and turn it into a themed slide deck.",
+  "audience": "analyst",
+  "time_estimate": "45 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "data_file",
+      "ask": "Attach the spreadsheet or CSV.",
+      "required": true
+    },
+    {
+      "name": "question",
+      "ask": "What decision or question should the deck answer?",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "clean-data.xlsx",
+    "analysis.md",
+    "theme-choice.md",
+    "board-deck.pptx"
+  ],
+  "steps": [
+    {
+      "id": "clean",
+      "skill": "xlsx",
+      "goal": "Clean the data and save a tidy copy.",
+      "takes": [
+        "data_file"
+      ],
+      "produces": "clean-data.xlsx",
+      "checkpoint": false,
+      "how": "If you cannot create a .xlsx, save clean-data.csv and say so."
+    },
+    {
+      "id": "analyse",
+      "skill": "pandas-pro",
+      "goal": "Group, summarise and chart the data to answer the question.",
+      "takes": [
+        "clean-data.xlsx",
+        "question"
+      ],
+      "produces": "analysis.md",
+      "checkpoint": true,
+      "how": "Write analysis.md with the key numbers in tables. Flag any incomplete period. Suggest a chart type for each finding. Use only numbers that are in the data."
+    },
+    {
+      "id": "theme",
+      "skill": "theme-factory",
+      "goal": "Pick one clean theme for the deck and say why.",
+      "takes": [
+        "question"
+      ],
+      "produces": "theme-choice.md",
+      "checkpoint": false
+    },
+    {
+      "id": "deck",
+      "skill": "pptx",
+      "goal": "Turn the analysis into a short themed slide deck with speaker notes.",
+      "takes": [
+        "analysis.md",
+        "question",
+        "theme-choice.md"
+      ],
+      "produces": "board-deck.pptx",
+      "checkpoint": true,
+      "how": "If you cannot create a .pptx, write board-deck.md as a slide-by-slide outline with speaker notes and say so."
+    }
+  ],
+  "fallbacks": {
+    "analyse": [
+      "sql-pro"
+    ]
+  },
+  "first_prompt": "Run the data-to-board-deck recipe. The question is: <my question>",
+  "version": "1.0.0"
+}
