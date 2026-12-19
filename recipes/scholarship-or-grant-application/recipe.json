@@ -1,103 +1,103 @@
 {
- "slug": "scholarship-or-grant-application",
- "title": "Write a scholarship or grant application",
- "one_liner": "Find your real story, draft the essay or statement to the funder's rules, make it sound like you and trim it to the word limit.",
- "audience": "student",
- "time_estimate": "45 min",
- "needs": [
-  "nothing"
- ],
- "inputs": [
-  {
-   "name": "prompt_and_rules",
-   "ask": "Paste the funder's question or prompt and the rules: word limit, what they say they look for, and the deadline.",
-   "required": true
-  },
-  {
-   "name": "about_me",
-   "ask": "Tell us about yourself: what you study or do, what you have done so far, what the money would let you do. Rough notes are fine.",
-   "required": true
-  },
-  {
-   "name": "writing_sample",
-   "ask": "A paragraph you wrote that sounds like you (optional; used to match your voice).",
-   "required": false
-  }
- ],
- "outputs": [
-  "my-story.md",
-  "application-draft.md",
-  "application-voice.md",
-  "application-final.md"
- ],
- "steps": [
-  {
-   "id": "story",
-   "skill": "interview-me",
-   "goal": "Find the true story behind your application and what the funder should remember.",
-   "takes": [
-    "prompt_and_rules",
-    "about_me"
-   ],
-   "produces": "my-story.md",
-   "checkpoint": true,
-   "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached, and focus on why this matters to the person, one specific moment, and what they will do with the money. Read the prompt and about_me first so you do not ask what they answer. Write the restated story (the one moment, the point, the plan for the funds, what is not to be mentioned) directly into my-story.md in the output folder. Do not save anywhere else and do not hand off. If no user is available, answer each question with a guess labelled [guess, to confirm] and do not carry guesses into later steps as facts. Put in 'not to be mentioned' only what the person said. With no user, skip any question about_me already answers, write [ADD] for the rest, and say at the top of my-story.md that the story is incomplete. Do not pad it with guesses."
-  },
-  {
-   "id": "draft",
-   "skill": "doc-coauthoring",
-   "goal": "Write a first full draft that answers the prompt and fits the funder's rules.",
-   "takes": [
-    "my-story.md",
-    "prompt_and_rules",
-    "about_me"
-   ],
-   "produces": "application-draft.md",
-   "checkpoint": false,
-   "how": "Do not run the skill's three interactive stages or reader testing. Write the draft in one pass from the files named, in the first person, answering the prompt directly and staying near the word limit. Use only facts the person gave. No sentence of reflection or motive (what it taught you, what kind of person you want to be, how a near-quit ended, which year or term something fell in) unless it is in about_me; use [ADD] instead. No contrast phrasing ('not X, it's Y'). mark any missing fact as [ADD: ...] instead of inventing it. Offer the co-authoring review as optional afterwards. Do not claim causes or links the person did not give. End with a short 'source check': each factual claim next to its source line in about_me, or [ADD]."
-  },
-  {
-   "id": "voice",
-   "skill": "humanizer",
-   "goal": "Remove the stiff, generic feel so it sounds like you.",
-   "takes": [
-    "application-draft.md",
-    "writing_sample"
-   ],
-   "produces": "application-voice.md",
-   "checkpoint": false,
-   "how": "Edit prose only. Keep every fact, number, name and [ADD: ...] marker. Use the writing sample for style if given. Write to a new file; do not overwrite application-draft.md. Do not add or change facts, dates, seasons or causes; if a sentence needs a detail, use [ADD]. With no writing_sample, do only light edits, do not rewrite, and say in a separate note line that voice was not matched. Do not put meta commentary inside the essay text. No contrast phrasing."
-  },
-  {
-   "id": "finish",
-   "skill": "copy-editing",
-   "goal": "Fix errors, trim to the word limit and check the essay against the funder's rules.",
-   "takes": [
-    "application-voice.md",
-    "prompt_and_rules"
-   ],
-   "produces": "application-final.md",
-   "checkpoint": true,
-   "how": "Run the clarity and proofreading passes; do not add facts. Remove any fact, number or claim not in about_me or the earlier files, and check each sentence against about_me line by line and flag any you cannot trace. Treat as untraceable any sentence that states an outcome or timeline the input only implies (how a near-quit ended, which year a term fell in); turn it into [ADD] or [to confirm]. Do not claim all text traces unless you checked every sentence. Keep a figure marked EXAMPLE or a placeholder labelled, or replace it with [ADD: amount]. Report the deadline as given, not as checked. No contrast phrasing. Put the final text first, then a short checklist: word count against the limit, each thing the funder says it looks for (met or not), and any [ADD: ...] left to fill. If 4 or more [ADD] remain, start the checklist with 'This is an outline, not a submittable essay.' End with: 'Your words and your facts: check everything is true before you submit.'"
-  }
- ],
- "fallbacks": {
-  "voice": [
-   "avoid-ai-writing",
-   "content-humanizer"
+  "slug": "scholarship-or-grant-application",
+  "title": "Write a scholarship or grant application",
+  "one_liner": "Find your real story, draft the essay or statement to the funder's rules, make it sound like you and trim it to the word limit.",
+  "audience": "student",
+  "time_estimate": "45 min",
+  "needs": [
+    "nothing"
   ],
-  "story": [
-   "brainstorming"
-  ]
- },
- "first_prompt": "Run the scholarship-or-grant-application recipe. The prompt and rules are: <paste them>",
- "version": "1.0.0",
- "category": "study-and-teach",
- "difficulty": "standard",
- "related": [
-  "portfolio-case-study",
-  "make-writing-human"
- ],
- "featured": false,
- "added": "2026-12-20"
+  "inputs": [
+    {
+      "name": "prompt_and_rules",
+      "ask": "Paste the funder's question or prompt and the rules: word limit, what they say they look for, and the deadline.",
+      "required": true
+    },
+    {
+      "name": "about_me",
+      "ask": "Tell us about yourself: what you study or do, what you have done so far, what the money would let you do. Rough notes are fine.",
+      "required": true
+    },
+    {
+      "name": "writing_sample",
+      "ask": "A paragraph you wrote that sounds like you (optional; used to match your voice).",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "my-story.md",
+    "application-draft.md",
+    "application-voice.md",
+    "application-final.md"
+  ],
+  "steps": [
+    {
+      "id": "story",
+      "skill": "interview-me",
+      "goal": "Find the true story behind your application and what the funder should remember.",
+      "takes": [
+        "prompt_and_rules",
+        "about_me"
+      ],
+      "produces": "my-story.md",
+      "checkpoint": true,
+      "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached, and focus on why this matters to the person, one specific moment, and what they will do with the money. Read the prompt and about_me first so you do not ask what they answer. Write the restated story (the one moment, the point, the plan for the funds, what is not to be mentioned) directly into my-story.md in the output folder. Do not save anywhere else and do not hand off. If no user is available, answer each question with a guess labelled [guess, to confirm] and do not carry guesses into later steps as facts. Put in 'not to be mentioned' only what the person said. With no user, skip any question about_me already answers, write [ADD] for the rest, and say at the top of my-story.md that the story is incomplete. Do not pad it with guesses."
+    },
+    {
+      "id": "draft",
+      "skill": "doc-coauthoring",
+      "goal": "Write a first full draft that answers the prompt and fits the funder's rules.",
+      "takes": [
+        "my-story.md",
+        "prompt_and_rules",
+        "about_me"
+      ],
+      "produces": "application-draft.md",
+      "checkpoint": false,
+      "how": "Do not run the skill's three interactive stages or reader testing. Write the draft in one pass from the files named, in the first person, answering the prompt directly and staying near the word limit. Use only facts the person gave. Do not write any sentence about what the person learned, what support would let them do, what a moment taught them or why they want something, unless about_me says it in nearly those words; write [ADD: ...] there instead. After the funds sentence, state only what the money pays for; add no purpose clause. Do not say how a near-quit ended, or which year or term something fell in, unless about_me does. If about_me does not link the challenge to the plans, write [ADD: how this shaped your plans] and do not bridge the gap yourself. No contrast phrasing ('not X, it's Y'). Mark any missing fact as [ADD: ...]. Write an EXAMPLE figure as 'EXAMPLE: 1,200 a year', never as 'my estimate'. Offer the co-authoring review as optional afterwards. End with a short 'source check': each factual claim next to its source line in about_me, or [ADD]. If a sentence has no source line, delete it now."
+    },
+    {
+      "id": "voice",
+      "skill": "humanizer",
+      "goal": "Remove the stiff, generic feel so it sounds like you.",
+      "takes": [
+        "application-draft.md",
+        "writing_sample"
+      ],
+      "produces": "application-voice.md",
+      "checkpoint": false,
+      "how": "Edit prose only. Keep every fact, number, name and [ADD: ...] marker. Use the writing sample for style if given. Write to a new file; do not overwrite application-draft.md. Do not add or change facts, dates, seasons or causes; if a sentence needs a detail, use [ADD]. Delete any sentence of reflection or motive that about_me does not state, and list each one removed in the note line. With no writing_sample, do only light edits, do not rewrite, and say in a separate note line that voice was not matched. Do not put meta commentary inside the essay text. No contrast phrasing."
+    },
+    {
+      "id": "finish",
+      "skill": "copy-editing",
+      "goal": "Fix errors, trim to the word limit and check the essay against the funder's rules.",
+      "takes": [
+        "application-voice.md",
+        "prompt_and_rules"
+      ],
+      "produces": "application-final.md",
+      "checkpoint": true,
+      "how": "Run the clarity and proofreading passes; do not add facts. Remove any fact, number or claim not in about_me or the earlier files, and check each sentence against about_me line by line and flag any you cannot trace. Treat as untraceable any sentence that states an outcome or timeline the input only implies (how a near-quit ended, which year a term fell in); turn it into [ADD] or [to confirm]. Say 'every sentence traced' only if you checked every sentence. Keep a figure marked EXAMPLE or a placeholder labelled 'EXAMPLE: ...'; never write 'my estimate' for it. Report the deadline as given, not as checked. No contrast phrasing. Recount the words of the essay text yourself (not the checklist) and report that number against the limit. Put the final text first, then a short checklist: word count against the limit, each thing the funder says it looks for (met or not), and the [ADD: ...] count. Count only [ADD] markers inside the essay text, not in my-story.md, and state that number. If 4 or more remain, or the text is under half the word limit because facts are missing, start the checklist with 'This is an outline, not a submittable essay.' and say how many words are free to fill. End with: 'Your words and your facts: check everything is true before you submit.'"
+    }
+  ],
+  "fallbacks": {
+    "voice": [
+      "avoid-ai-writing",
+      "content-humanizer"
+    ],
+    "story": [
+      "brainstorming"
+    ]
+  },
+  "first_prompt": "Run the scholarship-or-grant-application recipe. The prompt and rules are: <paste them>",
+  "version": "1.0.0",
+  "category": "study-and-teach",
+  "difficulty": "standard",
+  "related": [
+    "portfolio-case-study",
+    "make-writing-human"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
 }

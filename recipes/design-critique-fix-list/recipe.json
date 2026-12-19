@@ -1,107 +1,107 @@
 {
- "slug": "design-critique-fix-list",
- "title": "Design critique and fix list",
- "one_liner": "Get an honest review of one screen or page, and an ordered list of fixes with exact sizes, colours and wording that you or a developer can apply.",
- "audience": "designer",
- "time_estimate": "30 min",
- "needs": [
-  "nothing"
- ],
- "inputs": [
-  {
-   "name": "screen",
-   "ask": "Paste the page's HTML, or describe the screen in detail (every section, text, colours, fonts, sizes). A screenshot description works if you list what is on it.",
-   "required": true
-  },
-  {
-   "name": "goal_and_audience",
-   "ask": "What is this screen for, who uses it, and what should they do on it?",
-   "required": true
-  },
-  {
-   "name": "constraints",
-   "ask": "Brand colours, fonts, or parts that must not change. (optional)",
-   "required": false
-  }
- ],
- "outputs": [
-  "critique-report.md",
-  "slop-audit.md",
-  "ui-copy-fixes.md",
-  "fix-list.md"
- ],
- "steps": [
-  {
-   "id": "critique",
-   "skill": "impeccable",
-   "goal": "Review the screen like a design director: what works, the biggest problems ranked by severity, and a score against ten usability rules.",
-   "takes": [
-    "screen",
-    "goal_and_audience",
-    "constraints"
-   ],
-   "produces": "critique-report.md",
-   "checkpoint": true,
-   "how": "Do the written design review only (the 'critique' playbook, design-review half). Read the impeccable SKILL.md and follow it directly with the inputs given; no live user. Do not run any scripts or launchers, start servers, spawn helpers or open a browser. Write the report to critique-report.md, number each finding F1, F2 and so on with severity P0 to P3, and start the file with 'Review from the description only; nothing was rendered.' State only what the description says. Label anything you infer [inferred]: a missing action, an element not described, a persona, a usage scenario (for example 'phone, daylight'), a red flag or a severity claim that goes beyond the text. A heuristic with nothing described is n/a, not scored 3. No contrast phrasing ('not X, it's Y', 'rather than', 'instead of'). This recipe deliberately overrides impeccable's own playbook (no sub-agents, no closing questions)."
-  },
-  {
-   "id": "audit",
-   "skill": "unslop",
-   "goal": "Check the screen against the list of tell-tale signs of generic, machine-made design and note where each one appears.",
-   "takes": [
-    "screen",
-    "critique-report.md"
-   ],
-   "produces": "slop-audit.md",
-   "checkpoint": false,
-   "how": "Do the audit step only (go through the signs and list each one with where it lives). Do not edit or redesign anything, do not run scripts, do not generate images, and do not ask the person to choose a direction. Write slop-audit.md and say 'no signs found' plainly if the screen is clean. Add nothing the description does not state; label inferences [inferred]. No contrast phrasing."
-  },
-  {
-   "id": "words",
-   "skill": "copywriting",
-   "goal": "Fix the words on the screen: headlines, buttons and labels, changing only what is weak.",
-   "takes": [
-    "screen",
-    "critique-report.md",
-    "goal_and_audience"
-   ],
-   "produces": "ui-copy-fixes.md",
-   "checkpoint": false,
-   "how": "Treat this as a point edit: list each line of text that should change as before, after and a one-line reason. Leave good copy alone and invent no features, claims or numbers. Do not assign prices or amounts to a plan unless the input does; if it does not map them, keep both as [to confirm] and say which plan each belongs to is unknown. No contrast phrasing ('not X, it's Y') in any after text or reason."
-  },
-  {
-   "id": "fixes",
-   "skill": "visual-design-foundations",
-   "goal": "Turn all findings into one ordered fix list with exact type sizes, spacing steps and colour values.",
-   "takes": [
+  "slug": "design-critique-fix-list",
+  "title": "Design critique and fix list",
+  "one_liner": "Get an honest review of one screen or page, and an ordered list of fixes with exact sizes, colours and wording that you or a developer can apply.",
+  "audience": "designer",
+  "time_estimate": "30 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "screen",
+      "ask": "Paste the page's HTML, or describe the screen in detail (every section, text, colours, fonts, sizes). A screenshot description works if you list what is on it.",
+      "required": true
+    },
+    {
+      "name": "goal_and_audience",
+      "ask": "What is this screen for, who uses it, and what should they do on it?",
+      "required": true
+    },
+    {
+      "name": "constraints",
+      "ask": "Brand colours, fonts, or parts that must not change. (optional)",
+      "required": false
+    }
+  ],
+  "outputs": [
     "critique-report.md",
     "slop-audit.md",
     "ui-copy-fixes.md",
-    "constraints"
-   ],
-   "produces": "fix-list.md",
-   "checkpoint": true,
-   "how": "Write fix-list.md directly: fixes in the order spacing, colour, type, icons, copy. For each give the finding id, the current value, the new value and a one-line reason written as a plain statement; no contrast phrasing ('not X', 'X but Y', 'rather than'). Check text contrast against the 4.5 to 1 guide and show the ratio you assume. Do not write a full design system. Mark every colour or value you assume rather than read from the input (for example text colour on a gradient) [assumed] or [to confirm] in the Current column. Use the 4px spacing scale from the audit and weights 400 to 500; ignore visual-design-foundations' 8-point grid default. Give one decision for the hero button treatment; use [to confirm] only on a single genuinely open point, never two alternatives. Read the skill's SKILL.md and follow it directly with the inputs given; no live user."
-  }
- ],
- "fallbacks": {
-  "critique": [
-   "design-taste-frontend",
-   "ui-ux-pro-max"
+    "fix-list.md"
   ],
-  "fixes": [
-   "frontend-design"
-  ]
- },
- "first_prompt": "Run the design-critique-fix-list recipe. The screen is: <paste HTML or describe it>. It is for: <who uses it and what they should do>.",
- "version": "1.0.0",
- "category": "design-and-brand",
- "difficulty": "standard",
- "related": [
-  "brand-kit",
-  "pricing-page",
-  "make-writing-human"
- ],
- "featured": false,
- "added": "2026-12-20"
+  "steps": [
+    {
+      "id": "critique",
+      "skill": "impeccable",
+      "goal": "Review the screen like a design director: what works, the biggest problems ranked by severity, and a score against ten usability rules.",
+      "takes": [
+        "screen",
+        "goal_and_audience",
+        "constraints"
+      ],
+      "produces": "critique-report.md",
+      "checkpoint": true,
+      "how": "Do the written design review only (the 'critique' playbook, design-review half). Read the impeccable SKILL.md and follow it directly with the inputs given; no live user. Do not run any scripts or launchers, start servers, spawn helpers or open a browser. Write the report to critique-report.md, number each finding F1, F2 and so on with severity P0 to P3, and start the file with 'Review from the description only; nothing was rendered.' State only what the description says. Label anything you infer [inferred]: a missing action, an element not described, a persona, a usage scenario (for example 'phone, daylight'), a red flag or a severity claim that goes beyond the text. Score a heuristic only when the description shows evidence for it. Content that is named but not described (a Help link, a feature list) is n/a. A heuristic with nothing described is n/a, not scored 3. Label the Mode or intent line [inferred] and label any 'fail' or 'a choice is suggested' verdict that goes beyond the text. Recount the table before reporting: the total and the number of scored and n/a items must match the rows. No contrast phrasing ('not X, it's Y', 'rather than', 'instead of'). This recipe deliberately overrides impeccable's own playbook (no sub-agents, no closing questions)."
+    },
+    {
+      "id": "audit",
+      "skill": "unslop",
+      "goal": "Check the screen against the list of tell-tale signs of generic, machine-made design and note where each one appears.",
+      "takes": [
+        "screen",
+        "critique-report.md"
+      ],
+      "produces": "slop-audit.md",
+      "checkpoint": false,
+      "how": "Do the audit step only (go through the signs and list each one with where it lives). Do not edit or redesign anything, do not run scripts, do not generate images, and do not ask the person to choose a direction. Write slop-audit.md and say 'no signs found' plainly if the screen is clean. When checking sizes against the 4px scale, list every off-scale value you find (for example 18px and 26px), not only the first. Add nothing the description does not state; label inferences [inferred]. No contrast phrasing."
+    },
+    {
+      "id": "words",
+      "skill": "copywriting",
+      "goal": "Fix the words on the screen: headlines, buttons and labels, changing only what is weak.",
+      "takes": [
+        "screen",
+        "critique-report.md",
+        "goal_and_audience"
+      ],
+      "produces": "ui-copy-fixes.md",
+      "checkpoint": false,
+      "how": "Treat this as a point edit: list each line of text that should change as before, after and a one-line reason. Leave good copy alone and invent no features, claims or numbers. Do not assign prices or amounts to a plan unless the input maps them; if it does not, keep each price as [to confirm] and say which plan it belongs to is unknown. A plan named Free gets no price token; write [to confirm whether Free has a price]. No contrast phrasing ('not X, it's Y') in any after text or reason."
+    },
+    {
+      "id": "fixes",
+      "skill": "visual-design-foundations",
+      "goal": "Turn all findings into one ordered fix list with exact type sizes, spacing steps and colour values.",
+      "takes": [
+        "critique-report.md",
+        "slop-audit.md",
+        "ui-copy-fixes.md",
+        "constraints"
+      ],
+      "produces": "fix-list.md",
+      "checkpoint": true,
+      "how": "Write fix-list.md directly: fixes in the order spacing, colour, type, icons, copy. For each give the finding id, the current value, the new value and a one-line reason written as a plain statement; no contrast phrasing ('not X', 'X but Y', 'rather than'). Check text contrast against the 4.5 to 1 guide (contrast only; never cite it for font sizes). Compute each ratio on the stated or proposed background of that text and name that background. Do not write a full design system. Mark every colour or value you assume rather than read from the input (for example text colour on a gradient) [assumed] or [to confirm] in the Current column. Use the 4px spacing scale from the audit and weights 400 to 500; ignore visual-design-foundations' 8-point grid default. Give one treatment for every item (hero button, nav icons, badge and the rest); write no 'or' alternatives such as 'remove, or use a new set'. End the file with an 'Open points' list naming every item marked [to confirm] or [assumed], each with its finding id. Read the skill's SKILL.md and follow it directly with the inputs given; no live user."
+    }
+  ],
+  "fallbacks": {
+    "critique": [
+      "design-taste-frontend",
+      "ui-ux-pro-max"
+    ],
+    "fixes": [
+      "frontend-design"
+    ]
+  },
+  "first_prompt": "Run the design-critique-fix-list recipe. The screen is: <paste HTML or describe it>. It is for: <who uses it and what they should do>.",
+  "version": "1.0.0",
+  "category": "design-and-brand",
+  "difficulty": "standard",
+  "related": [
+    "brand-kit",
+    "pricing-page",
+    "make-writing-human"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
 }
