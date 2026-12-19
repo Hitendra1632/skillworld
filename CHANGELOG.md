@@ -2,6 +2,56 @@
 
 ## 2026-12-19
 
+- 2 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `Jeffallan/claude-skills::cloud-architect`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::13c-metabolic-flux`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::cantera`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::omero-integration`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pytdc`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::qiskit`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::sympy`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::uncertainty-and-units`
+- ➕ entered final set: `addyosmani/agent-skills::spec-driven-development`
+- ➕ entered final set: `affaan-m/ECC::web-perimeter-owasp-2025-audit`
+- ➕ entered final set: `alirezarezvani/claude-skills::andreessen`
+- ➕ entered final set: `arpitg1304/robotics-agent-skills::code-as-policy`
+- ➕ entered final set: `coreyhaines31/marketingskills::aso`
+- ➕ entered final set: `davila7/claude-code-templates::cocoindex`
+- ➕ entered final set: `davila7/claude-code-templates::get-available-resources`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::camera-systems`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::defold-core`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::love2d-core`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::physics-tuning`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::roblox-datastores`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::roblox-luau`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::ui-review-tahoe`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+- ➖ left final set: `Jeffallan/claude-skills::terraform-engineer`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::aeon`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::benchling-integration`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::flowkit`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::openpiv`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::pybamm`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::pyhealth`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::treatment-plans`
+- ➖ left final set: `addyosmani/agent-skills::deprecation-and-migration`
+- ➖ left final set: `affaan-m/ECC::springboot-security`
+- ➖ left final set: `alirezarezvani/claude-skills::vpe-advisor`
+- ➖ left final set: `arpitg1304/robotics-agent-skills::physical-safety-protocol`
+- ➖ left final set: `coreyhaines31/marketingskills::analytics`
+- ➖ left final set: `davila7/claude-code-templates::geopandas`
+- ➖ left final set: `davila7/claude-code-templates::pufferlib`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::godot-nodes-scenes`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::phaser-arcade-physics`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::phaser-core`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::pixijs-rendering`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::threejs-gltf-loading`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::threejs-materials-lighting`
+- ➖ left final set: `rshankras/claude-code-apple-skills::ui-review`
+
+## 2026-12-19
+
 - 4 new skills found upstream
 - ➕ entered final set: `AgriciDaniel/claude-seo::seo-image-gen`
 - ➕ entered final set: `GarethManning/education-agent-skills::cognitive-tutoring-architecture-designer`

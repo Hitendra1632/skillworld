@@ -7,6 +7,22 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
+| investor-update.zip | 1 | 1 | 1 |
+| brand-kit.zip | 0 | 0 | 0 |
+| content-week.zip | 0 | 0 | 0 |
+| data-to-board-deck.zip | 0 | 0 | 0 |
+| inherit-a-codebase.zip | 0 | 0 | 0 |
+| launch-a-product.zip | 0 | 0 | 0 |
+| make-writing-human.zip | 0 | 0 | 0 |
+| recipe-brand-kit.zip | 0 | 0 | 0 |
+| recipe-content-week.zip | 0 | 0 | 0 |
+| recipe-data-to-board-deck.zip | 0 | 0 | 0 |
+
+## Top workflows
+
+| Asset | Last 7 days | Last 30 days | All time |
+|---|---:|---:|---:|
+| ml-pipeline-workflow.zip | 0 | 0 | 0 |
 
 ## Top packs
 

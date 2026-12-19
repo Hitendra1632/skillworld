@@ -6,7 +6,7 @@
 - **You get:** Persistent plan, findings and progress files.
 - **Needs:** terminal
 - **Level:** engineer
-- **Score:** 86.3/100
+- **Score:** 90.3/100
 
 **Try this in Claude:**
 
