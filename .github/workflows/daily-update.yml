@@ -54,7 +54,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes today."
           else
-            git commit -m "Daily update $(date -u +%Y-%m-%d): $(python3 -c 'import json;s=json.load(open("data/summary.json"));print(f"{s[\"winners\"]} skills in final set, {s[\"skills\"]} scored")')"
+            MSG=$(python3 -c "import json;s=json.load(open('data/summary.json'));print('%s skills in final set, %s scored' % (s['winners'], s['skills']))")
+            git commit -m "Daily update $(date -u +%Y-%m-%d): ${MSG}"
             git push
           fi
 
