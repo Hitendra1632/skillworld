@@ -6,6 +6,6 @@ Vendored by skillworld from **[GarethManning/education-agent-skills](https://git
 |---|---|---|---|---|---|---|
 | **75.1** | 6.1/25 | 10.0/10 | 15/15 | 30.0/30 | 12/15 | 2/5 |
 
-Rank 2 in Education & Teaching. Beat 0 similar skill(s).
+Rank 10 in Education & Teaching. Beat 0 similar skill(s).
 
 **Review before use:** no clear license
