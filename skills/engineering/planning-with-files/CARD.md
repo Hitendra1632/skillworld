@@ -1,16 +1,16 @@
 # planning-with-files
 
-**Keep a task plan, findings and progress notes on disk for long jobs.**
+**Keeps plans and progress in files so long tasks survive resets.**
 
-- **Who it's for:** Developers on multi-step work
-- **You get:** Plan, findings and progress files that survive across sessions.
-- **Needs:** a terminal
+- **Who it's for:** People running multi-step AI work
+- **You get:** Persistent plan, findings and progress files.
+- **Needs:** terminal
 - **Level:** engineer
 - **Score:** 86.3/100
 
 **Try this in Claude:**
 
-> Plan this task using files: <task>.
+> Plan this project and track progress in task_plan.md.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 

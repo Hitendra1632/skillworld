@@ -3,7 +3,7 @@ import * as React from "react";
 import { Rnd } from "react-rnd";
 import { RotateCw, Trash2 } from "lucide-react";
 import type { Rect } from "@/lib/layouts";
-import { clampRect, normalizeRotation, snapRotation, snapToCentre, type Box } from "@/lib/placement";
+import { clampRect, dragAxis, type DragAxis, movedEnough, normalizeRotation, snapRotation, snapToCentre, type Box } from "@/lib/placement";
 import type { ElementTransform } from "@/lib/types";
 import { useCoarsePointer } from "@/lib/use-media-query";
 import { EDITABLE_TEXT_SELECTOR } from "./editable-text";
@@ -65,10 +65,30 @@ export function Movable({
 }: Props) {
   const coarse = useCoarsePointer();
   const [guides, setGuides] = React.useState<Guides | null>(null);
-  const rotationRef = React.useRef(rotation);
+  const dragged = React.useRef(false);
+  const [axis, setAxis] = React.useState<DragAxis>("both");
+  const [resizeShift, setResizeShift] = React.useState<boolean | null>(null);
+  const resizing = resizeShift !== null;
+  // react-rnd measures the initial ratio on pointer down, then reads the lock
+  // on each move. Only the active resize needs keyboard listeners.
   React.useEffect(() => {
-    rotationRef.current = rotation;
-  }, [rotation]);
+    if (!resizing) return;
+    const sync = (event: KeyboardEvent) => {
+      if (event.key === "Shift") setResizeShift(event.shiftKey);
+    };
+    const release = () => setResizeShift(false);
+    window.addEventListener("keydown", sync);
+    window.addEventListener("keyup", sync);
+    window.addEventListener("blur", release);
+    return () => {
+      window.removeEventListener("keydown", sync);
+      window.removeEventListener("keyup", sync);
+      window.removeEventListener("blur", release);
+    };
+  }, [resizing]);
+  const turn = React.useRef<{ pointer: number; x: number; y: number; angle: number } | null>(null);
+  const [previewRotation, setPreviewRotation] = React.useState<number | null>(null);
+  const shownRotation = previewRotation ?? rotation;
 
   // The editor shows the clamped rect, so export and thumbnails must place the
   // element there too — an out-of-bounds saved rect would otherwise export
@@ -76,43 +96,33 @@ export function Movable({
   const display = clampRect(rect, boundsW, boundsH, allowOverflow);
 
   function startRotate(e: React.PointerEvent<HTMLButtonElement>) {
+    if (e.button !== 0 || turn.current) return;
     e.preventDefault();
     e.stopPropagation();
+    const box = e.currentTarget.closest(".rnd-editable")?.getBoundingClientRect();
+    if (!box) return;
     onSelect?.();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    turn.current = { pointer: e.pointerId, x, y, angle: pointerAngle(e.clientX, e.clientY, x, y) };
+  }
 
-    const root = e.currentTarget.closest(".rnd-editable") as HTMLElement | null;
-    if (!root) return;
-    const box = root.getBoundingClientRect();
-    const centerX = box.left + box.width / 2;
-    const centerY = box.top + box.height / 2;
-    const startAngle = pointerAngle(e.clientX, e.clientY, centerX, centerY);
-    const startRotation = rotationRef.current;
+  // Preview locally. Even a slow turn is one edit, and cancellation saves nothing.
+  function previewTurn(e: React.PointerEvent<HTMLButtonElement>) {
+    const start = turn.current;
+    if (!start || e.pointerId !== start.pointer) return;
+    const angle = rotation + pointerAngle(e.clientX, e.clientY, start.x, start.y) - start.angle;
+    setPreviewRotation(e.shiftKey ? snapRotation(angle) : normalizeRotation(angle));
+  }
 
-    const handleMove = (event: PointerEvent) => {
-      event.preventDefault();
-      const turned = startRotation + pointerAngle(event.clientX, event.clientY, centerX, centerY) - startAngle;
-      // Shift turns in 15° steps, so 0°, 45° and 90° are easy to hit exactly.
-      const nextRotation = event.shiftKey ? snapRotation(turned) : normalizeRotation(turned);
-      if (nextRotation === rotationRef.current) return;
-      rotationRef.current = nextRotation;
-      onChange({
-        x: display.x,
-        y: display.y,
-        width: display.width,
-        height: display.height,
-        rotation: nextRotation,
-        zIndex,
-      });
-    };
-    const stopRotate = () => {
-      window.removeEventListener("pointermove", handleMove);
-      window.removeEventListener("pointerup", stopRotate);
-      window.removeEventListener("pointercancel", stopRotate);
-    };
-
-    window.addEventListener("pointermove", handleMove, { passive: false });
-    window.addEventListener("pointerup", stopRotate, { once: true });
-    window.addEventListener("pointercancel", stopRotate, { once: true });
+  function endTurn(e: React.PointerEvent<HTMLButtonElement>) {
+    if (turn.current?.pointer !== e.pointerId) return;
+    turn.current = null;
+    setPreviewRotation(null);
+    if (e.type === "pointerup" && shownRotation !== rotation) {
+      onChange({ ...display, rotation: shownRotation, zIndex });
+    }
   }
 
   // Rotation lives on the inner wrapper so the Rnd's axis-aligned rect remains
@@ -130,7 +140,7 @@ export function Movable({
       style={{
         width: "100%",
         height: "100%",
-        transform: rotation ? `rotate(${rotation}deg)` : undefined,
+        transform: shownRotation ? `rotate(${shownRotation}deg)` : undefined,
         transformOrigin: "center center",
       }}
     >
@@ -159,9 +169,9 @@ export function Movable({
   const handle = (coarse ? HANDLE_PX_COARSE : HANDLE_PX) / controlScale;
   const button = (coarse ? BUTTON_PX_COARSE : BUTTON_PX) / controlScale;
   const icon = button / 2;
-  // Alt drags freely, as in most design tools.
-  const snap = (box: Box, event: { altKey?: boolean }) =>
-    event.altKey ? null : snapToCentre(box, screenW, boundsW, boundsH, SNAP_PX / controlScale);
+  // Alt suppresses snapping independently of the movement axis.
+  const snap = (box: Box, event: { altKey?: boolean }, direction: DragAxis) =>
+    event.altKey ? null : snapToCentre(box, screenW, boundsW, boundsH, SNAP_PX / controlScale, direction);
   const line = 1.5 / controlScale;
 
   return (
@@ -175,15 +185,27 @@ export function Movable({
         // told otherwise, and Alt + drag is how an element is placed freely.
         allowAnyClick
         scale={previewScale}
-        lockAspectRatio={lockAspectRatio}
+        dragAxis={axis}
+        lockAspectRatio={lockAspectRatio || resizeShift === true}
         disableDragging={coarse && !selected}
         enableResizing={!coarse || selected}
         position={{ x: display.x, y: display.y }}
         size={{ width: display.width, height: display.height }}
-        onDragStart={() => onSelect?.()}
-        onResizeStart={() => onSelect?.()}
+        onDragStart={() => {
+          dragged.current = false;
+          onSelect?.();
+        }}
+        onResizeStart={(event) => {
+          if (!lockAspectRatio) setResizeShift(event.shiftKey);
+          onSelect?.();
+        }}
         onDrag={(e, d) => {
-          const snapped = snap({ x: d.x, y: d.y, width: display.width, height: display.height }, e);
+          // A deliberate drag may end close to its origin to engage a guide.
+          dragged.current ||= movedEnough(d.x - display.x, d.y - display.y, previewScale);
+          if (!dragged.current) return;
+          const direction = dragAxis(axis, e.shiftKey, d.x - display.x, d.y - display.y);
+          if (direction !== axis) setAxis(direction);
+          const snapped = snap({ x: d.x, y: d.y, width: display.width, height: display.height }, e, direction);
           const next = snapped && (snapped.guideX !== null || snapped.guideY !== null)
             ? { x: snapped.guideX, y: snapped.guideY, screenX: snapped.screenX }
             : null;
@@ -192,14 +214,17 @@ export function Movable({
           );
         }}
         onDragStop={(e, d) => {
+          setAxis("both");
           setGuides(null);
           // A click that never moved the element is a selection, not an edit.
-          if (Math.abs(d.x - display.x) < 0.5 && Math.abs(d.y - display.y) < 0.5) return;
-          const dropped = { x: d.x, y: d.y, width: display.width, height: display.height };
-          const next = clampRect(snap(dropped, e)?.box ?? dropped, boundsW, boundsH, allowOverflow);
-          onChange({ ...next, rotation, zIndex });
+          if (!dragged.current) return;
+          const dropped = { ...display, x: axis === "y" ? display.x : d.x, y: axis === "x" ? display.y : d.y };
+          const next = clampRect(snap(dropped, e, axis)?.box ?? dropped, boundsW, boundsH, allowOverflow);
+          if (next.x !== display.x || next.y !== display.y) onChange({ ...next, rotation, zIndex });
         }}
-        onResizeStop={(_e, _dir, ref, _delta, position) => {
+        onResizeStop={(_e, _dir, ref, delta, position) => {
+          setResizeShift(null);
+          if (!movedEnough(delta.width, delta.height, previewScale)) return;
           const next = clampRect(
             {
               x: position.x,
@@ -211,7 +236,7 @@ export function Movable({
             boundsH,
             allowOverflow,
           );
-          onChange({ ...next, rotation, zIndex });
+          if (next.width !== display.width || next.height !== display.height) onChange({ ...next, rotation, zIndex });
         }}
         style={{ zIndex }}
         resizeHandleStyles={resizeHandles(handle)}
@@ -233,8 +258,12 @@ export function Movable({
         <button
           type="button"
           className="rnd-rotate-handle"
-          style={{ right: -button / 2, top: -button / 2, width: button, height: button }}
+          style={{ right: -button / 2, top: -button / 2, width: button, height: button, touchAction: "none" }}
           onPointerDown={startRotate}
+          onPointerMove={previewTurn}
+          onPointerUp={endTurn}
+          onPointerCancel={endTurn}
+          onLostPointerCapture={endTurn}
           onFocus={() => onSelect?.()}
           title="Rotate (hold Shift for 15° steps)"
           aria-label="Rotate element"

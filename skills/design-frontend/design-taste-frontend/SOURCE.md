@@ -6,7 +6,7 @@ Vendored by skillworld from **[Leonxlnx/taste-skill](https://github.com/Leonxlnx
 |---|---|---|---|---|---|---|
 | **88.0** | 22.0/25 | 10.0/10 | 13/15 | 20.0/30 | 15/15 | 5/5 |
 
-Rank 17 in Design & Frontend. Beat 1 similar skill(s).
+Rank 18 in Design & Frontend. Beat 1 similar skill(s).
 
 Also considered:
 

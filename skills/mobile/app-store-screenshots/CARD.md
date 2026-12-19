@@ -1,16 +1,16 @@
 # app-store-screenshots
 
-**Build screenshot pages for the App Store and Google Play.**
+**Builds exportable App Store and Play Store marketing screenshots.**
 
 - **Who it's for:** App developers and marketers
-- **You get:** Exportable marketing screenshots.
-- **Needs:** a terminal
+- **You get:** A screenshot page exportable as images.
+- **Needs:** terminal
 - **Level:** engineer
 - **Score:** 81.5/100
 
 **Try this in Claude:**
 
-> Build App Store screenshots for my app <app>.
+> Create App Store screenshots for my iOS app.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 

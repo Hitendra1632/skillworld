@@ -6,7 +6,7 @@
 - **You get:** A new page design with a deliberate look.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 86.5/100
+- **Score:** 86.4/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** Searchable moments and clips.
 - **Needs:** code execution, a connected app: VideoDB
 - **Level:** engineer
-- **Score:** 86.4/100
+- **Score:** 78.4/100
 
 **Try this in Claude:**
 

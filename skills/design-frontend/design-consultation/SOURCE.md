@@ -6,7 +6,7 @@ Vendored by skillworld from **[garrytan/gstack](https://github.com/garrytan/gsta
 |---|---|---|---|---|---|---|
 | **86.2** | 20.2/25 | 10.0/10 | 15/15 | 22.0/30 | 15/15 | 4/5 |
 
-Rank 31 in Design & Frontend. Beat 1 similar skill(s).
+Rank 32 in Design & Frontend. Beat 1 similar skill(s).
 
 Also considered:
 

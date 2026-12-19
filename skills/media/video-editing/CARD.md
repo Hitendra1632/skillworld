@@ -1,16 +1,16 @@
 # video-editing
 
-**Edit real video footage with cutting, structure and added effects.**
+**Guides video editing from raw footage to final polish.**
 
-- **Who it's for:** Video editors
-- **You get:** An edited video workflow and output.
-- **Needs:** a terminal
+- **Who it's for:** Video creators
+- **You get:** An editing workflow using FFmpeg, Remotion and more.
+- **Needs:** terminal
 - **Level:** engineer
 - **Score:** 86.4/100
 
 **Try this in Claude:**
 
-> Help me cut my raw footage into a 2 minute video: <file>.
+> Help me cut and structure my vlog footage.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 

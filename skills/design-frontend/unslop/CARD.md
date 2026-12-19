@@ -1,16 +1,16 @@
 # unslop
 
-**Turns generic AI-looking interfaces into designed ones with their own character.**
+**Turns generic AI-looking UI into a distinctive, polished interface.**
 
-- **Who it's for:** People whose AI-built app looks generic
-- **You get:** A cleaned-up interface with fixed spacing, color, type and copy.
-- **Needs:** code execution
+- **Who it's for:** Developers and designers
+- **You get:** A reworked UI with better spacing, color and type.
+- **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 89.2/100
 
 **Try this in Claude:**
 
-> Unslop my app's interface so it looks designed and not generic.
+> Unslop this landing page so it has its own character.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/unslop.zip)
 

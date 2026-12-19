@@ -1,16 +1,16 @@
 # daily-production-report
 
-**Writes the morning factory report on output, efficiency and problems.**
+**Writes the morning factory report: output, OEE, downtime and scrap.**
 
-- **Who it's for:** Plant and production managers
-- **You get:** A production report comparing output to plan with efficiency figures.
-- **Needs:** code execution
+- **Who it's for:** Plant and operations managers
+- **You get:** A report with ranked downtime, costs and drafted fixes.
+- **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 83.2/100
 
 **Try this in Claude:**
 
-> Write this morning's production report from the data I paste: <production data>
+> Produce today's production report from these numbers.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/daily-production-report.zip)
 

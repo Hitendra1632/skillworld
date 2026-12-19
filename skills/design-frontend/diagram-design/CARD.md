@@ -1,16 +1,16 @@
 # diagram-design
 
-**Draws architecture diagrams, flowcharts and other diagrams as clean web graphics.**
+**Creates many kinds of branded diagrams and charts.**
 
-- **Who it's for:** Teams explaining systems or processes
-- **You get:** A self-contained diagram file you can open in a browser.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Anyone making diagrams
+- **You get:** A styled diagram in the type you choose.
+- **Needs:** nothing
+- **Level:** beginner
 - **Score:** 88.2/100
 
 **Try this in Claude:**
 
-> Draw a flowchart of how <my process> works.
+> Make a branded flowchart of our onboarding process.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/diagram-design.zip)
 

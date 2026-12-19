@@ -274,6 +274,137 @@ const fixture = (extra = {}) => ({
       assert.equal(latest().slidesByDevice.watchos[0].typography, undefined);
       await page.close();
     });
+    await check('canvas gestures ignore click jitter and undo one paused rotation at a time', async () => {
+      const { page, latest } = await open(fixture({ slidesByDevice: { watchos: [slide('Canvas')] } }));
+      await page.getByRole('button', { name: 'Image', exact: true }).click();
+      const selected = page.locator('main .rnd-selected');
+      const box = await selected.boundingBox();
+      const x = box.x + box.width / 2, y = box.y + box.height / 2;
+      const undo = page.getByRole('button', { name: 'Undo', exact: true });
+      const images = () => latest().slidesByDevice.watchos[0].imageElements || [];
+      await pause(750);
+      const original = images()[0].transform;
+      // A one-pixel wobble, a real drag snapped back to centre, and a handle click.
+      for (const dx of [1, 4]) {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + dx, y);
+        await page.mouse.up();
+      }
+      await selected.locator('div[style*="cursor: se-resize"]').click();
+      await pause(750);
+      assert.deepEqual(images()[0].transform, original);
+      const grip = await selected.locator('.rnd-rotate-handle').boundingBox();
+      await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(grip.x + 50, grip.y + 40, { steps: 4 });
+      await pause(800);
+      assert.deepEqual(images()[0].transform, original, 'no partial rotation saved while holding');
+      await page.mouse.move(grip.x + 60, grip.y + 95, { steps: 4 });
+      await page.mouse.up();
+      await pause(750);
+      assert.notEqual(images()[0].transform.rotation, original.rotation);
+      await undo.click();
+      await pause(750);
+      assert.deepEqual(images()[0].transform, original);
+      await undo.click();
+      await pause(750);
+      assert.equal(images().length, 0, 'no extra undo steps before the turn');
+      await page.close();
+    });
+    await check('canvas layer shortcuts step, jump, undo individually and leave text fields alone', async () => {
+      const { page, latest } = await open(fixture({ slidesByDevice: { watchos: [slide('Layers', { layout: 'hero' })] } }));
+      await page.getByRole('button', { name: 'Image', exact: true }).click();
+      const layer = () => page.locator('main .rnd-selected').evaluate((node) => Number(node.style.zIndex));
+      await page.keyboard.press('ControlOrMeta+BracketLeft');
+      assert.equal(await layer(), 2);
+      await page.keyboard.press('ControlOrMeta+Alt+BracketLeft');
+      assert.equal(await layer(), 1);
+      await page.keyboard.press('ControlOrMeta+z');
+      assert.equal(await layer(), 2);
+      await page.keyboard.press('ControlOrMeta+BracketRight');
+      assert.equal(await layer(), 3);
+      await page.keyboard.press('ControlOrMeta+Alt+BracketLeft');
+      await page.keyboard.press('ControlOrMeta+Alt+BracketRight');
+      assert.equal(await layer(), 3);
+      await page.getByRole('textbox', { name: 'Headline', exact: true }).dispatchEvent('keydown', {
+        code: 'BracketLeft', key: '[', ctrlKey: true, bubbles: true,
+      });
+      await pause(750);
+      const saved = latest().slidesByDevice.watchos[0];
+      assert.equal(saved.imageElements[0].transform.zIndex, 3);
+      assert.equal(saved.transforms, undefined);
+      await page.close();
+    });
+    await check('Shift locks a canvas drag to one axis without snapping the other', async () => {
+      // Two pixels off the middle, close enough to snap on an unconstrained drag.
+      const logo = { id: 'logo', src: '', transform: { ...rect, x: 133 } };
+      const { page, latest } = await open(fixture({ slidesByDevice: {
+        watchos: [slide('Axes', { imageElements: [logo] })],
+      } }));
+      const target = page.locator('main .rnd-editable').filter({ hasText: 'Pick an image' });
+      const box = await target.boundingBox();
+      const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+      await page.mouse.move(cx, cy);
+      await page.keyboard.down('Shift');
+      await page.mouse.down();
+      await page.mouse.move(cx + 3, cy + 42, { steps: 5 });
+      await page.mouse.move(cx + 65, cy + 48, { steps: 5 });
+      assert.ok(Math.abs((await target.boundingBox()).x - box.x) < 1, 'preview stays on the vertical axis');
+      assert.equal(await page.locator('[data-snap-guide="x"]').count(), 0);
+      await page.mouse.up();
+      await page.keyboard.up('Shift');
+      await pause(750);
+      const at = () => latest().slidesByDevice.watchos[0].imageElements[0].transform;
+      assert.equal(at().x, 133);
+      assert.ok(at().y > rect.y);
+      const moved = at();
+      await page.keyboard.down('Shift');
+      await page.mouse.move(cx, cy + 48);
+      await page.mouse.down();
+      await page.mouse.move(cx - 45, cy + 54, { steps: 5 });
+      await page.mouse.up();
+      await page.keyboard.up('Shift');
+      await pause(750);
+      assert.equal(at().y, moved.y);
+      assert.ok(at().x < moved.x);
+      await page.close();
+    });
+    await check('Shift preserves the original aspect ratio and releases during a resize', async () => {
+      const logo = { id: 'logo', src: '', transform: rect };
+      const { page, latest } = await open(fixture({ slidesByDevice: {
+        watchos: [slide('Resize', { imageElements: [logo] })],
+      } }));
+      await page.locator('main .rnd-editable').filter({ hasText: 'Pick an image' }).click();
+      const selected = page.locator('main .rnd-selected');
+      const start = async () => {
+        const handle = await selected.locator('div[style*="cursor: se-resize"]').boundingBox();
+        const x = handle.x + handle.width / 2, y = handle.y + handle.height / 2;
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        return { x, y };
+      };
+      const at = () => latest().slidesByDevice.watchos[0].imageElements[0].transform;
+      const ratioError = (box) => Math.abs(box.width / box.height / (rect.width / rect.height) - 1);
+      await page.keyboard.down('Shift');
+      const first = await start();
+      await page.mouse.move(first.x + 15, first.y + 27, { steps: 6 });
+      assert.ok(ratioError(await selected.boundingBox()) < 0.01);
+      await page.mouse.up();
+      await page.keyboard.up('Shift');
+      await pause(750);
+      assert.ok(at().width > rect.width && ratioError(at()) < 0.01);
+      const second = await start();
+      await page.keyboard.down('Shift');
+      await page.mouse.move(second.x + 44, second.y + 4, { steps: 5 });
+      assert.ok(ratioError(await selected.boundingBox()) < 0.01);
+      await page.keyboard.up('Shift');
+      await page.mouse.move(second.x + 55, second.y + 5, { steps: 5 });
+      await page.mouse.up();
+      await pause(750);
+      assert.ok(ratioError(at()) > 0.05);
+      await page.close();
+    });
     await check('canvas drag, resize, rotation, layer controls, delete, and undo persist', async () => {
       const { page, latest } = await open(fixture({ slidesByDevice: { watchos: [slide('Canvas')] } }));
       await page.getByRole('button', { name: 'Image', exact: true }).click();
@@ -304,7 +435,8 @@ const fixture = (extra = {}) => ({
       await pause(750);
       const changed = latest().slidesByDevice.watchos[0];
       assert.equal(changed.imageElements[0].transform.rotation, 45);
-      assert.ok(changed.imageElements[0].transform.zIndex < changed.transforms.caption.zIndex);
+      assert.ok(changed.imageElements[0].transform.zIndex < changed.layoutZ.caption);
+      assert.equal(changed.transforms, undefined, 'reordering leaves the caption layout-managed');
       await page.getByRole('combobox', { name: 'Image fit', exact: true }).click();
       await page.getByRole('option', { name: 'Whole image', exact: true }).click();
       await page.getByRole('combobox', { name: 'Edge fade', exact: true }).click();
@@ -1121,6 +1253,185 @@ const fixture = (extra = {}) => ({
       assert.deepEqual(state.slidesByDevice.watchos[0].headline, { de: 'Nur Deutsch' });
       assert.deepEqual(state.slidesByDevice.watchos[0].label, { en: 'LABEL', de: 'ETIKETT' });
       assert.equal(await page.getByRole('combobox', { name: 'Locale', exact: true }).count(), 1);
+      await page.close();
+    });
+    await check('import screens in file order, skip a corrupt capture and undo the batch', async () => {
+      const { page, latest } = await open();
+      const files = await Promise.all(['red', 'blue', 'green'].map(async (background, i) => {
+        const image = require('sharp')({ create: { width: 100, height: 180, channels: 3, background } });
+        return i === 1
+          ? { name: 'blue.jpg', mimeType: 'image/jpeg', buffer: await image.jpeg().toBuffer() }
+          : { name: background + '.png', mimeType: 'image/png', buffer: await image.png().toBuffer() };
+      }));
+      const corrupt = { name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('invalid') };
+      const choose = page.waitForEvent('filechooser');
+      await page.getByRole('button', { name: 'Import screenshots', exact: true }).click();
+      const picker = await choose;
+      assert.ok(picker.isMultiple());
+      await picker.setFiles([files[0], corrupt, files[1], files[2]]);
+      await page.getByText(/bad\.png/).waitFor();
+      await page.locator('[data-slide-id]').nth(3).locator('[aria-current=true]').waitFor();
+      await pause(800);
+      const deck = () => latest().slidesByDevice.watchos;
+      const imported = deck().slice(3);
+      assert.deepEqual(imported.map((s) => s.layout), Array(3).fill('device-bottom'));
+      assert.deepEqual(imported.map((s) => s.screenshot), files.map(({ buffer, name }) => {
+        const hash = require('node:crypto').createHash('sha1').update(buffer).digest('hex').slice(0, 16);
+        return '/screenshots/uploaded/' + hash + name.slice(-4);
+      }));
+      assert.equal(latest().slidesByDevice.android.length, 1);
+      await page.getByRole('button', { name: 'Undo', exact: true }).click();
+      await pause(800);
+      assert.deepEqual(deck().map((s) => s.id), ['First', 'Second', 'Third']);
+      await page.getByRole('button', { name: 'Redo', exact: true }).click();
+      await pause(800);
+      assert.deepEqual(deck().slice(3), imported);
+      await page.close();
+    });
+    await check('import screens by dropping files and cancel a delayed batch without a partial edit', async () => {
+      const { page, latest } = await open();
+      const drop = () => page.getByRole('heading', { name: 'Screens', exact: true }).evaluate(async (el) => {
+        const dataTransfer = new DataTransfer();
+        const blob = await new Promise((resolve) => document.createElement('canvas').toBlob(resolve));
+        for (const name of ['a.png', 'b.png']) dataTransfer.items.add(new File([blob], name, { type: 'image/png' }));
+        for (const type of ['dragover', 'drop']) {
+          if (el.dispatchEvent(new DragEvent(type, { dataTransfer, bubbles: true, cancelable: true }))) return false;
+        }
+        return true;
+      });
+      let release;
+      const delayed = new Promise((resolve) => { release = resolve; });
+      let uploads = 0;
+      await page.route('**/api/upload', async (route) => {
+        if (++uploads === 2) await delayed;
+        await route.continue();
+      });
+      assert.ok(await drop());
+      const cancel = page.getByRole('button', { name: 'Cancel import', exact: true });
+      await cancel.getByText('2/2').waitFor();
+      const response = page.waitForResponse('**/api/upload');
+      await cancel.click();
+      release();
+      await response;
+      await pause(800);
+      assert.equal(latest().slidesByDevice.watchos.length, 3);
+      assert.ok(await page.getByRole('button', { name: 'Undo', exact: true }).isDisabled());
+      assert.ok(await drop());
+      await page.getByText('Added 2 screens', { exact: true }).waitFor();
+      await pause(800);
+      assert.equal(latest().slidesByDevice.watchos.length, 5);
+      await page.close();
+    });
+    await check('import screens never follows a device switch or edits the previous deck late', async () => {
+      const { page, latest } = await open();
+      let release;
+      const delayed = new Promise((resolve) => { release = resolve; });
+      await page.route('**/api/upload', async (route) => {
+        await delayed;
+        await route.continue();
+      });
+      const request = page.waitForRequest('**/api/upload');
+      const image = require('sharp')({ create: { width: 90, height: 120, channels: 3, background: 'red' } });
+      await page.locator('input[type=file][multiple]').setInputFiles({
+        name: 'watch.png', mimeType: 'image/png', buffer: await image.png().toBuffer(),
+      });
+      await request;
+      await page.getByRole('tab', { name: 'Android', exact: true }).click();
+      const response = page.waitForResponse('**/api/upload');
+      release();
+      await response;
+      await pause(800);
+      assert.equal(latest().device, 'android');
+      assert.equal(latest().slidesByDevice.watchos.length, 3);
+      assert.equal(latest().slidesByDevice.android.length, 1);
+      assert.ok(await page.getByRole('button', { name: 'Import screenshots', exact: true }).isEnabled());
+      await page.close();
+    });
+    await check('file drops stay in the editor and place an image on the pointed screen', async () => {
+      const { page, latest } = await open();
+      const initialURL = page.url();
+      const canvas = page.locator('[data-editor-canvas]');
+      const drop = (target, file = true) => target.evaluate(async (el, file) => {
+        const dataTransfer = new DataTransfer();
+        if (file) {
+          const source = document.createElement('canvas');
+          source.width = 120;
+          source.height = 60;
+          const blob = await new Promise((resolve) => source.toBlob(resolve));
+          dataTransfer.items.add(new File([blob], 'drop.png', { type: 'image/png' }));
+        } else dataTransfer.setData('text/plain', 'native text drag');
+        const bounds = el.getBoundingClientRect();
+        const fire = (type) => !el.dispatchEvent(new DragEvent(type, {
+          dataTransfer, bubbles: true, cancelable: true,
+          clientX: bounds.left + bounds.width * 0.45, clientY: bounds.top + bounds.height * 0.6,
+        }));
+        return [fire('dragover'), fire('drop')];
+      }, file);
+      assert.deepEqual(await drop(page.locator('main')), [true, true]);
+      assert.deepEqual(await drop(page.locator('aside').first()), [true, true]);
+      assert.deepEqual(await drop(canvas, false), [false, false]);
+      assert.equal(page.url(), initialURL);
+      const upload = page.waitForResponse('**/api/upload');
+      assert.deepEqual(await drop(canvas), [true, true]);
+      assert.equal((await upload).status(), 200);
+      await page.locator('main .rnd-selected').waitFor();
+      await pause(800);
+      const deck = () => latest().slidesByDevice.watchos;
+      assert.equal(deck()[0].imageElements?.length ?? 0, 0);
+      assert.equal(deck()[1].imageElements.length, 1);
+      const [{ transform, src }] = deck()[1].imageElements;
+      assert.ok(src.startsWith('/screenshots/uploaded/'));
+      assert.ok(Math.abs(transform.x + transform.width / 2 - 422 * 0.35) < 3, JSON.stringify(transform));
+      assert.equal(transform.width / transform.height, 2);
+      await page.getByRole('button', { name: 'Undo', exact: true }).click();
+      await pause(800);
+      assert.equal(deck()[1].imageElements?.length ?? 0, 0);
+      await page.close();
+    });
+    await check('clipboard PNG becomes an undoable image layer only on its original screen', async () => {
+      const { page, latest } = await open();
+      const images = () => latest().slidesByDevice.watchos.flatMap((s) => s.imageElements || []);
+      const paste = () => page.evaluate(async () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 900;
+        canvas.height = 450;
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve));
+        const clipboardData = new DataTransfer();
+        clipboardData.items.add(new File([blob], 'capture.png', { type: 'image/png' }));
+        return !document.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+      });
+      let uploads = 0;
+      let release;
+      const delayed = new Promise((resolve) => { release = resolve; });
+      await page.route('**/api/upload', async (route) => {
+        uploads++;
+        if (uploads === 2) await delayed;
+        await route.fulfill({ json: { ok: true, path: '/screenshots/uploaded/0123456789abcdef.png' } });
+      });
+      await page.getByRole('textbox', { name: 'App name', exact: true }).focus();
+      assert.equal(await paste(), false);
+      await page.evaluate(() => document.activeElement.blur());
+      assert.equal(await paste(), true);
+      await page.locator('main .rnd-selected').waitFor();
+      await pause(800);
+      assert.equal(uploads, 1);
+      assert.equal(images().length, 1);
+      const [{ src, transform }] = images();
+      assert.equal(src, '/screenshots/uploaded/0123456789abcdef.png');
+      assert.equal(transform.width / transform.height, 2);
+      assert.ok(transform.x > 0 && transform.y > 0);
+      assert.equal(latest().slidesByDevice.watchos[0].screenshot, '');
+      await page.getByRole('button', { name: 'Undo', exact: true }).click();
+      await pause(800);
+      assert.equal(images().length, 0);
+      const pending = page.waitForRequest('**/api/upload');
+      await paste();
+      await pending;
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('ArrowDown');
+      release();
+      await pause(900);
+      assert.equal(images().length, 0, 'a delayed paste must not land on another screen');
       await page.close();
     });
     await check('an image or text element is duplicated in place and pasted onto another screen', async () => {

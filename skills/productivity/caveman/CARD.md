@@ -6,7 +6,7 @@
 - **You get:** A terse reply with the same technical facts.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 81.9/100
+- **Score:** 86.9/100
 
 **Try this in Claude:**
 
