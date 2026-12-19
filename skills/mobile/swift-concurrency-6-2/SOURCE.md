@@ -1,6 +1,6 @@
 # swift-concurrency-6-2
 
-Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/pi/core/skills/swift-concurrency-6-2)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/skills/swift-concurrency-6-2)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
