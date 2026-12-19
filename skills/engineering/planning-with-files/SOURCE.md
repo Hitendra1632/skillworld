@@ -10,4 +10,4 @@ Rank 98 in Engineering Workflow. Beat 1 similar skill(s).
 
 Also considered:
 
-- planning-with-files (davila7/claude-code-templates) — 84.0
+- planning-with-files (davila7/claude-code-templates) — 83.2

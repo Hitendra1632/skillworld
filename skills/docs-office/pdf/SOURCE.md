@@ -6,4 +6,8 @@ Vendored by skillworld from **[anthropics/skills](https://github.com/anthropics/
 |---|---|---|---|---|---|---|
 | **90.4** | 23.4/25 | 10.0/10 | 15/15 | 22.0/30 | 15/15 | 5/5 |
 
-Rank 4 in Documents & Office. Beat 0 similar skill(s).
+Rank 4 in Documents & Office. Beat 1 similar skill(s).
+
+Also considered:
+
+- pdf (davila7/claude-code-templates) — 72.0

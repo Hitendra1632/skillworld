@@ -6,4 +6,4 @@ Vendored by skillworld from **[davila7/claude-code-templates](https://github.com
 |---|---|---|---|---|---|---|
 | **79.0** | 9.0/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 5/5 |
 
-Rank 19 in Media, Video & Audio. Beat 0 similar skill(s).
+Rank 20 in Media, Video & Audio. Beat 0 similar skill(s).

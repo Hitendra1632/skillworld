@@ -6,4 +6,4 @@ Vendored by skillworld from **[upstash/context7](https://github.com/upstash/cont
 |---|---|---|---|---|---|---|
 | **89.9** | 19.9/25 | 10.0/10 | 15/15 | 21.0/30 | 15/15 | 5/5 |
 
-Rank 55 in Engineering Workflow. Beat 0 similar skill(s).
+Rank 54 in Engineering Workflow. Beat 0 similar skill(s).
