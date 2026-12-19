@@ -50,16 +50,15 @@
  },
  {
   "name": "agent-development",
-  "one_liner": "This skill should be used when the user asks to \"create an agent\", \"add an…",
-  "who_its_for": "See the description",
-  "try_this": "Use the agent-development skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Guides you in writing custom agents (helper AIs) for Claude Code plugins",
+  "who_its_for": "Developers building Claude Code plugins",
+  "try_this": "How do I write an agent for my plugin that <does task>? Set up its file, description and instructions.",
+  "you_get": "A properly structured agent file with triggering description and system prompt.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "6a2826571320828cc6f8f21ccd8e6eefd2bced62000c8c5e43a712c12e2d83a1",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "6a2826571320828cc6f8f21ccd8e6eefd2bced62000c8c5e43a712c12e2d83a1"
  },
  {
   "name": "plugin-structure",
@@ -171,16 +170,15 @@
  },
  {
   "name": "continuous-learning-v2",
-  "one_liner": "Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and…",
-  "who_its_for": "See the description",
-  "try_this": "Use the continuous-learning-v2 skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Learns repeated habits from your coding sessions and turns them into reusable skills",
+  "who_its_for": "Developers using Claude Code daily",
+  "try_this": "Review what I did this session and save the useful patterns as instincts for <project>.",
+  "you_get": "Small saved lessons with confidence scores that can be promoted into skills.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "c5492cc51a42d231e2843b55851104868a2221a659db108530b228eed0c03af3",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "c5492cc51a42d231e2843b55851104868a2221a659db108530b228eed0c03af3"
  },
  {
   "name": "interactive-portfolio",
@@ -436,42 +434,41 @@
  },
  {
   "name": "stable-baselines3",
-  "one_liner": "Use this skill for reinforcement learning tasks including training RL agents (PPO, SAC, DQN, TD3…",
-  "who_its_for": "See the description",
-  "try_this": "Use the stable-baselines3 skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Trains reinforcement learning agents and builds custom training environments in Python",
+  "who_its_for": "Machine learning engineers and researchers",
+  "try_this": "Train a PPO agent on <environment> and log its reward progress.",
+  "you_get": "Python training code with callbacks and monitoring for an RL agent.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "274d5aa69544c8274506ae2c10a90bd603604895ce6591d472b266a5bf248da5",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "274d5aa69544c8274506ae2c10a90bd603604895ce6591d472b266a5bf248da5"
  },
  {
   "name": "pydicom",
-  "one_liner": "Python library for working with DICOM (Digital Imaging and Communications in Medicine) files",
-  "who_its_for": "See the description",
-  "try_this": "Use the pydicom skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Reads, edits and anonymizes medical imaging files in DICOM format",
+  "who_its_for": "Medical imaging researchers and developers",
+  "try_this": "Read these DICOM files in <folder>, list their metadata and anonymize patient details.",
+  "you_get": "Python code and results for inspecting, converting or anonymizing DICOM images.",
   "needs": [
-   "code execution"
+   "terminal",
+   "files"
   ],
-  "level": "intermediate",
-  "source_hash": "5ee0e26c037b15015e4dcbe40613d890ff71a9e0d2b800002a801d8baa941d07",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "5ee0e26c037b15015e4dcbe40613d890ff71a9e0d2b800002a801d8baa941d07"
  },
  {
   "name": "geopandas",
-  "one_liner": "Python library for working with geospatial vector data including shapefiles, GeoJSON, and GeoPackage files",
-  "who_its_for": "See the description",
-  "try_this": "Use the geopandas skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Analyzes map data like shapefiles and GeoJSON, with spatial joins and maps",
+  "who_its_for": "Analysts working with geographic data",
+  "try_this": "Load <map file>, find which points fall inside each region and plot a map.",
+  "you_get": "Python analysis code and a map or table of the spatial results.",
   "needs": [
-   "code execution"
+   "terminal",
+   "files"
   ],
-  "level": "intermediate",
-  "source_hash": "d38ea575bef8ee63fea7d1c408cd64ef5b5caa28fd8da3af64fc8c84fb500344",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "d38ea575bef8ee63fea7d1c408cd64ef5b5caa28fd8da3af64fc8c84fb500344"
  },
  {
   "name": "shap",
@@ -499,16 +496,15 @@
  },
  {
   "name": "pufferlib",
-  "one_liner": "This skill should be used when working with reinforcement learning tasks including high-performance RL training…",
-  "who_its_for": "See the description",
-  "try_this": "Use the pufferlib skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Builds and trains fast reinforcement learning setups with parallel simulation",
+  "who_its_for": "Reinforcement learning developers",
+  "try_this": "Set up a PufferLib training run for my custom environment <describe environment>.",
+  "you_get": "Python code for an RL environment and a PPO training setup.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "2614a6808c5a1024ee77f5bf26aa0f788f90ddd5b7399234e59e57781e77d8dd",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "2614a6808c5a1024ee77f5bf26aa0f788f90ddd5b7399234e59e57781e77d8dd"
  },
  {
   "name": "geniml",
@@ -1107,16 +1103,15 @@
  },
  {
   "name": "terraform-engineer",
-  "one_liner": "Use when implementing infrastructure as code with Terraform across AWS, Azure, or GCP",
-  "who_its_for": "See the description",
-  "try_this": "Use the terraform-engineer skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Writes and fixes Terraform infrastructure code for AWS, Azure or Google Cloud",
+  "who_its_for": "Cloud and DevOps engineers",
+  "try_this": "Create a reusable Terraform module for <resource> on <AWS/Azure/GCP> with remote state.",
+  "you_get": "Terraform code covering modules, state setup and security practices.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "2eec11cc3ea1b1b46b3f2da1ed748bfbc4d38910cf13c7042531d7a02d2c9cca",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "2eec11cc3ea1b1b46b3f2da1ed748bfbc4d38910cf13c7042531d7a02d2c9cca"
  },
  {
   "name": "cli-developer",
@@ -1302,16 +1297,15 @@
  },
  {
   "name": "scope-and-sequence-designer",
-  "one_liner": "Design a scope and sequence showing vertical and horizontal curriculum coherence across a programme or…",
-  "who_its_for": "See the description",
-  "try_this": "Use the scope-and-sequence-designer skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Maps what a school programme teaches, and in what order, across years",
+  "who_its_for": "Curriculum designers and school leaders",
+  "try_this": "Design a scope and sequence for <subject> across <year groups> with these bands: <bands>.",
+  "you_get": "A scope and sequence document with the reasoning behind the ordering.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "199ec45723d67b0a0a35360d6fceeb3fac6fa7f4c8450253e77261e5196dcaba",
-  "auto": true
+  "source_hash": "199ec45723d67b0a0a35360d6fceeb3fac6fa7f4c8450253e77261e5196dcaba"
  },
  {
   "name": "kud-knowledge-type-mapper",
@@ -1339,29 +1333,27 @@
  },
  {
   "name": "formative-assessment-technique-selector",
-  "one_liner": "Select the right formative assessment technique for a specific learning moment, purpose, and age group",
-  "who_its_for": "See the description",
-  "try_this": "Use the formative-assessment-technique-selector skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Picks the best quick check-for-understanding method for a specific lesson moment",
+  "who_its_for": "Teachers",
+  "try_this": "Which formative assessment should I use at <moment in lesson> for <age group> learning <topic>?",
+  "you_get": "A recommended technique with steps and how to act on the results.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
-  "level": "intermediate",
-  "source_hash": "a8a824d8e4b0f067561e54af496c8b04ac4b1a386da0b2fb6775e7e8320fd41a",
-  "auto": true
+  "level": "beginner",
+  "source_hash": "a8a824d8e4b0f067561e54af496c8b04ac4b1a386da0b2fb6775e7e8320fd41a"
  },
  {
   "name": "developmental-band-system-designer",
-  "one_liner": "Design a developmental band system mapping student growth from early childhood through upper secondary",
-  "who_its_for": "See the description",
-  "try_this": "Use the developmental-band-system-designer skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Designs stages of student growth from early childhood to upper secondary",
+  "who_its_for": "Curriculum designers and school leaders",
+  "try_this": "Design a developmental band system for <school or programme> covering <age range>.",
+  "you_get": "A set of developmental bands describing growth across the programme.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "b58bc22222acc5cc5463cc8f6eb71eeefc6bd07418102c8b4fe7c31ee9c248a6",
-  "auto": true
+  "source_hash": "b58bc22222acc5cc5463cc8f6eb71eeefc6bd07418102c8b4fe7c31ee9c248a6"
  },
  {
   "name": "coherent-rubric-logic-builder",
@@ -1390,42 +1382,39 @@
  },
  {
   "name": "developmental-progression-synthesis",
-  "one_liner": "Synthesise completed KUD charts into a developmental progression matrix and per-competency narrative sections",
-  "who_its_for": "See the description",
-  "try_this": "Use the developmental-progression-synthesis skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Combines completed KUD charts into a one-page view of how learning progresses",
+  "who_its_for": "Curriculum designers",
+  "try_this": "Synthesize these KUD charts into a developmental matrix and narratives: <paste charts>.",
+  "you_get": "A competency-by-band matrix plus narrative sections for a programme guide.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "fed3325d0e6e41792092ab53ad6f978a47ce4eda3591849af4e602c93c8bd06b",
-  "auto": true
+  "source_hash": "fed3325d0e6e41792092ab53ad6f978a47ce4eda3591849af4e602c93c8bd06b"
  },
  {
   "name": "learning-target-authoring-guide",
-  "one_liner": "Author learning targets for a competency across developmental bands with precise, observable progression language",
-  "who_its_for": "See the description",
-  "try_this": "Use the learning-target-authoring-guide skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Writes clear 'I can' learning targets that show progress across stages",
+  "who_its_for": "Teachers and curriculum designers",
+  "try_this": "Write learning targets for <competency> across these bands: <bands>.",
+  "you_get": "A set of observable learning targets for each developmental band.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "5be967515deace5c633f68d2c117bff90f7fc908fa0937d7aad938516763112e",
-  "auto": true
+  "source_hash": "5be967515deace5c633f68d2c117bff90f7fc908fa0937d7aad938516763112e"
  },
  {
   "name": "cognitive-tutoring-architecture-designer",
-  "one_liner": "Map knowledge components and skill hierarchies for a cognitive tutoring system or adaptive learning platform",
-  "who_its_for": "See the description",
-  "try_this": "Use the cognitive-tutoring-architecture-designer skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Plans the skill map and logic for an adaptive tutoring system",
+  "who_its_for": "Education technology designers",
+  "try_this": "Design a cognitive tutoring architecture for teaching <subject> to <learners>.",
+  "you_get": "A design covering skills, progress tracking, problem selection and feedback.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "84616a953bed8ee536fe0c596cd1d3fa2f88337b56e0e009fd88dfe58fa7c019",
-  "auto": true
+  "source_hash": "84616a953bed8ee536fe0c596cd1d3fa2f88337b56e0e009fd88dfe58fa7c019"
  },
  {
   "name": "systematic-debugging",
@@ -1765,16 +1754,16 @@
  },
  {
   "name": "documentation-and-adrs",
-  "one_liner": "Records decisions and documentation, and detects when documentation has drifted from the code it describes",
-  "who_its_for": "See the description",
-  "try_this": "Use the documentation-and-adrs skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Records design decisions and flags documentation that no longer matches the code",
+  "who_its_for": "Software teams",
+  "try_this": "Write an ADR for our decision to <decision> and check whether the docs in <folder> are outdated.",
+  "you_get": "A decision record and a list of stale documentation.",
   "needs": [
-   "code execution"
+   "terminal",
+   "files"
   ],
-  "level": "intermediate",
-  "source_hash": "e346deb22a9aa12f1983663a8c36b463f6a3ab4281d9005f3a03f86b99e5cad9",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "e346deb22a9aa12f1983663a8c36b463f6a3ab4281d9005f3a03f86b99e5cad9"
  },
  {
   "name": "api-and-interface-design",
@@ -1947,81 +1936,75 @@
  },
  {
   "name": "context-budget",
-  "one_liner": "Routes live context checks to the native Codex or Claude Code meter without scanning files…",
-  "who_its_for": "See the description",
-  "try_this": "Use the context-budget skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Shows how much of Claude's working memory is left in a session",
+  "who_its_for": "Heavy Claude Code users",
+  "try_this": "How much context do I have left in this session?",
+  "you_get": "A pointer to the built-in context meter, or an installation audit if requested.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "793d51ac6639a466213800c228189a48b102c88d7cfb5b0651baa3480a577206",
-  "auto": true
+  "source_hash": "793d51ac6639a466213800c228189a48b102c88d7cfb5b0651baa3480a577206"
  },
  {
   "name": "pixijs-rendering",
-  "one_liner": "Builds and debugs 2D browser game rendering with PixiJS v8: async init, Assets loading, the…",
-  "who_its_for": "See the description",
-  "try_this": "Use the pixijs-rendering skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Builds and fixes 2D browser game graphics using PixiJS version 8",
+  "who_its_for": "Web game developers",
+  "try_this": "My PixiJS game shows a blank canvas. Help me fix <describe problem>.",
+  "you_get": "Working PixiJS setup code or a fix for the rendering problem.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "743a410003325b3513f3cf98566ca2695ce8cc85e0c7149faaa314da25953814",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "743a410003325b3513f3cf98566ca2695ce8cc85e0c7149faaa314da25953814"
  },
  {
   "name": "phaser-arcade-physics",
-  "one_liner": "Phaser 4 Arcade Physics movement and collision: bodies, velocity, gravity, colliders vs overlaps, groups and…",
-  "who_its_for": "See the description",
-  "try_this": "Use the phaser-arcade-physics skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Handles movement and collisions in Phaser 4 games",
+  "who_its_for": "Web game developers",
+  "try_this": "My Phaser sprite passes through walls. Fix collisions for <describe game>.",
+  "you_get": "Corrected Phaser physics code for movement and collisions.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "83af7a378de6d7c7d1ad0fb4df910172cdf4ae452ad8443865f89df8faf51d45",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "83af7a378de6d7c7d1ad0fb4df910172cdf4ae452ad8443865f89df8faf51d45"
  },
  {
   "name": "threejs-gltf-loading",
-  "one_liner": "Loads glTF/GLB models into three.js r187 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2…",
-  "who_its_for": "See the description",
-  "try_this": "Use the threejs-gltf-loading skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Loads 3D models into three.js scenes and plays their animations",
+  "who_its_for": "Web 3D developers",
+  "try_this": "My glTF model is invisible in three.js. Load <model file> and play its animation.",
+  "you_get": "Working code to load, show and animate a glTF model.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "ceb8749313037cf78605a04a0df1aa1d71d599c6e5c0cb75497b4da3e64c483c",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "ceb8749313037cf78605a04a0df1aa1d71d599c6e5c0cb75497b4da3e64c483c"
  },
  {
   "name": "threejs-materials-lighting",
-  "one_liner": "Lights and shades three.js r187 scenes: standard, physical and unlit materials, lights, shadows, HDR environment…",
-  "who_its_for": "See the description",
-  "try_this": "Use the threejs-materials-lighting skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Fixes lighting, shadows and materials in three.js scenes",
+  "who_its_for": "Web 3D developers",
+  "try_this": "My three.js mesh looks black. Set up materials and lights with shadows for <scene>.",
+  "you_get": "Code for materials, lights, shadows and environment lighting.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "c7ae4f142b9d4d53ea64b874de78a235bc0fbfe988220f94f70a9a1874f86347",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "c7ae4f142b9d4d53ea64b874de78a235bc0fbfe988220f94f70a9a1874f86347"
  },
  {
   "name": "phaser-core",
-  "one_liner": "Sets up and debugs Phaser 4 games (and pinned Phaser 3.90): Game config, Scene lifecycle…",
-  "who_its_for": "See the description",
-  "try_this": "Use the phaser-core skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Sets up and debugs the foundation of a Phaser 4 game",
+  "who_its_for": "Web game developers",
+  "try_this": "Set up a Phaser 4 game with scenes for <menu, gameplay> and load these assets: <assets>.",
+  "you_get": "A structured Phaser project with scenes and asset loading.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "321e5792f0c5cb7f77d3459212813a85dd2aae6b7248c1643467014c076d5e81",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "321e5792f0c5cb7f77d3459212813a85dd2aae6b7248c1643467014c076d5e81"
  },
  {
   "name": "godot-multiplayer",
@@ -2037,16 +2020,16 @@
  },
  {
   "name": "godot-nodes-scenes",
-  "one_liner": "Godot 4 scene-tree structure: reusable .tscn scenes, instantiate(), autoloads and a checker for broken res://…",
-  "who_its_for": "See the description",
-  "try_this": "Use the godot-nodes-scenes skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Structures Godot 4 game scenes and fixes missing-node or broken-path errors",
+  "who_its_for": "Godot game developers",
+  "try_this": "Fix the 'Node not found' error in my Godot project and set up a reusable <bullet/enemy> scene.",
+  "you_get": "Corrected scene structure and a check for broken file paths.",
   "needs": [
-   "code execution"
+   "terminal",
+   "files"
   ],
-  "level": "intermediate",
-  "source_hash": "641873274443c30f91003929c19d57d77722e04219cc42bff863399850e5ff9d",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "641873274443c30f91003929c19d57d77722e04219cc42bff863399850e5ff9d"
  },
  {
   "name": "godot-signals-groups",
@@ -2350,16 +2333,15 @@
  },
  {
   "name": "analytics",
-  "one_liner": "When the user wants to set up or audit analytics, or asks whether a metric…",
-  "who_its_for": "See the description",
-  "try_this": "Use the analytics skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Plans website and app tracking, event names and checks that metrics are calculated right",
+  "who_its_for": "Marketers and product teams",
+  "try_this": "Create a tracking plan for <product> using <GA4/Mixpanel/PostHog> with event names and UTMs.",
+  "you_get": "A tracking plan with events, naming rules and measurement checks.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "4b22b0ff4faa00f61181f4fee37fe864c796187a4b9b41af4c757ec2a9e46d24",
-  "auto": true
+  "source_hash": "4b22b0ff4faa00f61181f4fee37fe864c796187a4b9b41af4c757ec2a9e46d24"
  },
  {
   "name": "offers",
@@ -2550,16 +2532,15 @@
  },
  {
   "name": "council",
-  "one_liner": "Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls",
-  "who_its_for": "See the description",
-  "try_this": "Use the council skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Gets four differing viewpoints on a tough decision before you choose",
+  "who_its_for": "Anyone facing a close call",
+  "try_this": "Convene the council on this decision: <describe decision and options>.",
+  "you_get": "Arguments from four voices, including a skeptic, pragmatist and critic.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "2104d002d301a061a16d21ea2e00292f80b66b20c9883a33525a7de404153502",
-  "auto": true
+  "source_hash": "2104d002d301a061a16d21ea2e00292f80b66b20c9883a33525a7de404153502"
  },
  {
   "name": "video-director",
@@ -2695,29 +2676,27 @@
  },
  {
   "name": "swift-concurrency-6-2",
-  "one_liner": "Swift 6.2 Approachable Concurrency — single-threaded by default, @concurrent for explicit background offloading, isolated conformances…",
-  "who_its_for": "See the description",
-  "try_this": "Use the swift-concurrency-6-2 skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Helps adopt Swift 6.2 concurrency and fix data-race compiler errors",
+  "who_its_for": "iOS and Swift developers",
+  "try_this": "Migrate this Swift code to Swift 6.2 concurrency and fix the actor errors: <paste code>.",
+  "you_get": "Updated Swift code using main-actor defaults and @concurrent where needed.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "00aed6a804ff7dc9b37d119cdb115d0869643dd84caf3c01d7f058398ab1955a",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "00aed6a804ff7dc9b37d119cdb115d0869643dd84caf3c01d7f058398ab1955a"
  },
  {
   "name": "cisco-ios-patterns",
-  "one_liner": "Cisco IOS and IOS-XE review patterns for show commands, config hierarchy, wildcard masks, ACL placement…",
-  "who_its_for": "See the description",
-  "try_this": "Use the cisco-ios-patterns skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Reviews Cisco router and switch configs and plans safe change windows",
+  "who_its_for": "Network engineers",
+  "try_this": "Review this Cisco IOS config and plan a change-window checklist: <paste config>.",
+  "you_get": "A review of the config with safe show commands and verification steps.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
-  "level": "intermediate",
-  "source_hash": "85b6a97574cc236d4a9336b1c74b42aaf4386338417e787cbed0c88677bf1179",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "85b6a97574cc236d4a9336b1c74b42aaf4386338417e787cbed0c88677bf1179"
  },
  {
   "name": "eas-workflows",
@@ -2769,16 +2748,15 @@
  },
  {
   "name": "dart-flutter-patterns",
-  "one_liner": "Production-ready Dart and Flutter patterns covering null safety, immutable state with Freezed, async composition, widget…",
-  "who_its_for": "See the description",
-  "try_this": "Use the dart-flutter-patterns skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Gives proven patterns for writing and reviewing Dart and Flutter apps",
+  "who_its_for": "Flutter developers",
+  "try_this": "Review my Flutter feature and suggest state management and navigation using <BLoC/Riverpod>: <paste code>.",
+  "you_get": "Code guidance on state, navigation, networking and tests.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "43b6e45cc3f15d8de113ed2aa9884528a9207f83f6bb1901f72a712698705706",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "43b6e45cc3f15d8de113ed2aa9884528a9207f83f6bb1901f72a712698705706"
  },
  {
   "name": "code-review",
@@ -2807,16 +2785,16 @@
  },
  {
   "name": "ui-review",
-  "one_liner": "Review SwiftUI code for iOS/watchOS Human Interface Guidelines compliance, font usage, Dynamic Type support, and…",
-  "who_its_for": "See the description",
-  "try_this": "Use the ui-review skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Checks SwiftUI screens against Apple design guidelines and accessibility",
+  "who_its_for": "iOS and watchOS developers",
+  "try_this": "Review my SwiftUI views in <folder> for HIG, Dynamic Type and accessibility issues.",
+  "you_get": "A list of design and accessibility issues found in the code.",
   "needs": [
-   "code execution"
+   "terminal",
+   "files"
   ],
-  "level": "intermediate",
-  "source_hash": "b30deda74af3e0fa8e3c74975244e11b5477c3f9bba169929b919a03ffea37bd",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "b30deda74af3e0fa8e3c74975244e11b5477c3f9bba169929b919a03ffea37bd"
  },
  {
   "name": "customer-research",
@@ -3026,29 +3004,27 @@
  },
  {
   "name": "competitive-intel",
-  "one_liner": "Use for competitor analysis, battlecards, win/loss review or positioning against alternatives",
-  "who_its_for": "See the description",
-  "try_this": "Use the competitive-intel skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Builds a competitor tracking system with battlecards and positioning",
+  "who_its_for": "Product, sales and marketing teams",
+  "try_this": "Map our competitive landscape for <product> against <competitors> and write battlecards.",
+  "you_get": "Competitor maps, battlecards and positioning notes.",
   "needs": [
-   "code execution"
+   "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "89df3548222ba2dbce95de5a7f9929c4e23f820ca089c1a15e5f9cf3fd8d9025",
-  "auto": true
+  "source_hash": "89df3548222ba2dbce95de5a7f9929c4e23f820ca089c1a15e5f9cf3fd8d9025"
  },
  {
   "name": "vpe-advisor",
-  "one_liner": "Use when delivery is slowing, eng hiring is broken, team structure is unclear or you…",
-  "who_its_for": "See the description",
-  "try_this": "Use the vpe-advisor skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Advises on engineering delivery speed, hiring and team structure for startups",
+  "who_its_for": "Startup founders and engineering leaders",
+  "try_this": "Our delivery is slowing. Analyze our DORA metrics and suggest team structure changes: <details>.",
+  "you_get": "Advice on throughput, hiring funnel and when to add a manager.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "d6138f968002abdd3322578c4198b973d8ac8a0d5dbf89a583b5f0025c01bb6e",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "d6138f968002abdd3322578c4198b973d8ac8a0d5dbf89a583b5f0025c01bb6e"
  },
  {
   "name": "stripe-integration",
@@ -3317,16 +3293,15 @@
  },
  {
   "name": "physical-safety-protocol",
-  "one_liner": "How a coding agent behaves around real robot hardware: asking for consent before each motion…",
-  "who_its_for": "See the description",
-  "try_this": "Use the physical-safety-protocol skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Makes a coding agent ask first and go slow before moving real robot hardware",
+  "who_its_for": "Robotics developers",
+  "try_this": "Use the safety protocol before running this motion on my <robot>: <command>.",
+  "you_get": "A previewed motion with its numbers and a request for your consent.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "e518ea828bc5808827c8178ec4d7a81bd812de54bd80e1532228d511a80e88ec",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "e518ea828bc5808827c8178ec4d7a81bd812de54bd80e1532228d511a80e88ec"
  },
  {
   "name": "openpiv",
@@ -3342,16 +3317,15 @@
  },
  {
   "name": "pennylane",
-  "one_liner": "Builds and differentiates PennyLane quantum circuits, hybrid PyTorch or JAX models, molecular VQE and QAOA…",
-  "who_its_for": "See the description",
-  "try_this": "Use the pennylane skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Builds and trains quantum circuits and hybrid quantum-classical models",
+  "who_its_for": "Quantum computing researchers",
+  "try_this": "Build a PennyLane variational circuit for <problem> and optimize it on a simulator.",
+  "you_get": "Python code for a quantum circuit with optimization results.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "7908ee374ed9bef310bd7071a175d97e0428cec184cce3e36db9fe3ae8e77c52",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "7908ee374ed9bef310bd7071a175d97e0428cec184cce3e36db9fe3ae8e77c52"
  },
  {
   "name": "scholar-evaluation",
@@ -3427,16 +3401,15 @@
  },
  {
   "name": "simpy",
-  "one_liner": "Builds, inspects, tests, and analyzes bounded process-based discrete-event simulations with SimPy",
-  "who_its_for": "See the description",
-  "try_this": "Use the simpy skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Builds simulations of queues, services and logistics to test what-if scenarios",
+  "who_its_for": "Analysts and operations researchers",
+  "try_this": "Simulate <process, e.g. a call center> with <resources> and report average wait times.",
+  "you_get": "A Python simulation with repeated runs and output analysis.",
   "needs": [
-   "code execution"
+   "terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "027244a3587e70c3e2f1aed4bfb5d737cb24fdc6b2ad276302ed81c02e38a7fc",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "027244a3587e70c3e2f1aed4bfb5d737cb24fdc6b2ad276302ed81c02e38a7fc"
  },
  {
   "name": "benchling-integration",
@@ -3477,16 +3450,16 @@
  },
  {
   "name": "cellxgene-census",
-  "one_liner": "Queries the CZ CELLxGENE Census programmatically for versioned public single-cell and spatial transcriptomics data",
-  "who_its_for": "See the description",
-  "try_this": "Use the cellxgene-census skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Queries large public single-cell biology datasets from CELLxGENE Census",
+  "who_its_for": "Computational biologists",
+  "try_this": "Query the CELLxGENE Census for <cell type> in <tissue> and summarize the cell counts.",
+  "you_get": "Python code and data on the matching cells and gene expression.",
   "needs": [
-   "code execution"
+   "terminal",
+   "internet"
   ],
-  "level": "intermediate",
-  "source_hash": "123b66d6701c7c0587d0a615a2394caee52e62745b3fd31176381ea64aaa794a",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "123b66d6701c7c0587d0a615a2394caee52e62745b3fd31176381ea64aaa794a"
  },
  {
   "name": "flowkit",
@@ -3514,29 +3487,29 @@
  },
  {
   "name": "neuropixels-analysis",
-  "one_liner": "Analyzes Neuropixels extracellular recordings end-to-end with SpikeInterface",
-  "who_its_for": "See the description",
-  "try_this": "Use the neuropixels-analysis skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Analyzes Neuropixels brain recordings, from loading data to sorting neurons",
+  "who_its_for": "Neuroscience researchers",
+  "try_this": "Load my Neuropixels recording at <path>, preprocess it and run spike sorting.",
+  "you_get": "An analysis pipeline with sorted, quality-checked neuron units.",
   "needs": [
-   "code execution"
+   "terminal",
+   "files"
   ],
-  "level": "intermediate",
-  "source_hash": "65985e85e9ac2206c92291446f543505b2b568bf1d622448e162ae6255e154dc",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "65985e85e9ac2206c92291446f543505b2b568bf1d622448e162ae6255e154dc"
  },
  {
   "name": "aeon",
-  "one_liner": "This skill should be used for time series machine learning tasks including classification, regression, clustering…",
-  "who_its_for": "See the description",
-  "try_this": "Use the aeon skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Applies machine learning to time series: forecasting, classification and anomalies",
+  "who_its_for": "Data scientists",
+  "try_this": "Using aeon, forecast <series> and detect anomalies in <data file>.",
+  "you_get": "Python code and results for time series modeling.",
   "needs": [
-   "code execution"
+   "terminal",
+   "files"
   ],
-  "level": "intermediate",
-  "source_hash": "e1d25cbe0ba5f849299e9e02bd339773bb41529dcece5a6ee68bb080855b97a6",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "e1d25cbe0ba5f849299e9e02bd339773bb41529dcece5a6ee68bb080855b97a6"
  },
  {
   "name": "shap",
@@ -3745,16 +3718,16 @@
  },
  {
   "name": "springboot-security",
-  "one_liner": "Spring Security best practices for authn/authz, validation, CSRF, secrets, headers, rate limiting, and dependency security…",
-  "who_its_for": "See the description",
-  "try_this": "Use the springboot-security skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Reviews Java Spring Boot services for login, input and secrets security",
+  "who_its_for": "Java backend developers",
+  "try_this": "Review the security of my Spring Boot app in <folder>: auth, validation, CSRF and secrets.",
+  "you_get": "A security review with fixes for authentication and configuration.",
   "needs": [
-   "code execution"
+   "terminal",
+   "files"
   ],
-  "level": "intermediate",
-  "source_hash": "566ecf928bf76812d15efd62e2f00841652e1618f0a97d8dda93e1c247a162c5",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "566ecf928bf76812d15efd62e2f00841652e1618f0a97d8dda93e1c247a162c5"
  },
  {
   "name": "ai-seo",
@@ -3782,16 +3755,15 @@
  },
  {
   "name": "seo-image-gen",
-  "one_liner": "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product…",
-  "who_its_for": "See the description",
-  "try_this": "Use the seo-image-gen skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Creates social preview, blog hero and product images for SEO",
+  "who_its_for": "Marketers and site owners",
+  "try_this": "Create an OG image and blog hero image for <page title> in <style>.",
+  "you_get": "Generated images sized for SEO and social sharing.",
   "needs": [
-   "code execution"
+   "connected-app"
   ],
   "level": "intermediate",
-  "source_hash": "c7e4f7e8e6eede6d99c47d7a446815b5737137494583e1401b1a9b48aafbf3a5",
-  "auto": true
+  "source_hash": "c7e4f7e8e6eede6d99c47d7a446815b5737137494583e1401b1a9b48aafbf3a5"
  },
  {
   "name": "seo-geo",
@@ -4083,16 +4055,16 @@
  },
  {
   "name": "visa-doc-translate",
-  "one_liner": "Translate visa document images (bank deposit, employment, income, and retirement certificates; HEIC, PNG, or JPG)…",
-  "who_its_for": "See the description",
-  "try_this": "Use the visa-doc-translate skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Translates visa paperwork images into English and makes a bilingual PDF",
+  "who_its_for": "People preparing visa applications",
+  "try_this": "Translate this visa document image to English and make a bilingual PDF: <image path>.",
+  "you_get": "A bilingual PDF pairing the original image with an English translation.",
   "needs": [
-   "code execution"
+   "terminal",
+   "files"
   ],
-  "level": "intermediate",
-  "source_hash": "528a180f10389f3228980a487f004e0eaccccf00be0d88073a554001c36bcd89",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "528a180f10389f3228980a487f004e0eaccccf00be0d88073a554001c36bcd89"
  },
  {
   "name": "avoid-ai-writing-router",

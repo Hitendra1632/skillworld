@@ -1,16 +1,16 @@
 # context-budget
 
-**Routes live context checks to the native Codex or Claude Code meter without scanning files…**
+**Shows how much of Claude's working memory is left in a session**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
+- **Who it's for:** Heavy Claude Code users
+- **You get:** A pointer to the built-in context meter, or an installation audit if requested.
+- **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 76.6/100
 
 **Try this in Claude:**
 
-> Use the context-budget skill to help me with: <your task>
+> How much context do I have left in this session?
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/context-budget.zip)
 

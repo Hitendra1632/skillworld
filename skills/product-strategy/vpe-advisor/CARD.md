@@ -1,23 +1,17 @@
 # vpe-advisor
 
-**Use when delivery is slowing, eng hiring is broken, team structure is unclear or you…**
+**Advises on engineering delivery speed, hiring and team structure for startups**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Startup founders and engineering leaders
+- **You get:** Advice on throughput, hiring funnel and when to add a manager.
+- **Needs:** terminal
+- **Level:** engineer
 - **Score:** 82.8/100
 
 **Try this in Claude:**
 
-> Use the vpe-advisor skill to help me with: <your task>
+> Our delivery is slowing. Analyze our DORA metrics and suggest team structure changes: <details>.
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/vpe-advisor.zip)
-
-1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the ZIP above and don't unzip it.
-3. Click **Plugins** in the sidebar → **Add** → **Upload plugin** → choose the ZIP.
-
-Full guide: [INSTALL.md](https://github.com/Hitendra1632/skillworld/blob/main/INSTALL.md)
+For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
 Source and credit: see [SOURCE.md](SOURCE.md). Website: https://hitendra1632.github.io/skillworld/

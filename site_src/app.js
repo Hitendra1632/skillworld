@@ -1,0 +1,91 @@
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root=document.documentElement;
+
+/* theme toggle */
+var tb=$('#theme');
+if(tb)tb.addEventListener('click',function(){var d=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',d);try{localStorage.setItem('theme',d)}catch(e){}});
+
+/* hero animation pause */
+var pz=$('#pause');
+if(pz){var hero=$('.hero');
+  try{if(localStorage.getItem('paused')==='1'){hero.classList.add('paused');pz.setAttribute('aria-pressed','true');pz.textContent='Play motion'}}catch(e){}
+  pz.addEventListener('click',function(){var on=hero.classList.toggle('paused');pz.setAttribute('aria-pressed',on);pz.textContent=on?'Play motion':'Pause motion';try{localStorage.setItem('paused',on?'1':'0')}catch(e){}})}
+
+/* tabs (keyboard accessible) */
+$$('.tabs').forEach(function(list){
+  var tabs=$$('[role=tab]',list),box=list.parentNode;
+  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(n>=0){n=(n+tabs.length)%tabs.length;tabs[n].focus();pick(tabs[n]);e.preventDefault()}})});
+});
+
+/* copy + download micro-animations */
+var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function flash(b,label){var old=b.innerHTML;b.classList.add('done');b.innerHTML=CHECK+'<span>'+label+'</span>';setTimeout(function(){b.classList.remove('done');b.innerHTML=old},1800)}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-copy]');
+  if(c){var t=c.getAttribute('data-copy');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()});flash(c,'Copied');return}
+  var d=e.target.closest('[data-dl]');if(d&&!d.classList.contains('done'))flash(d,'Downloading');
+});
+
+/* home: search, filters, sort */
+var grid=$('#grid');if(!grid)return;
+var cards=$$('.sk',grid),data=null,state={q:'',v:'',top:false,sort:'rank'};
+var SYN={cover:'resume career job application',letter:'resume career job writing',resume:'cv career job portfolio',cv:'resume career portfolio',slides:'pptx presentation deck powerpoint',slide:'pptx presentation deck powerpoint',presentation:'pptx slides deck',deck:'pptx slides presentation',spreadsheet:'xlsx excel data csv',spreadsheets:'xlsx excel data csv',analyse:'analyze analysis data',analyze:'analysis data statistics',excel:'xlsx spreadsheet',word:'docx document',pdf:'document pdf forms',contract:'legal nda agreement terms',contracts:'legal nda agreement terms',lawyer:'legal contract',legal:'contract nda privacy',trip:'travel itinerary plan',travel:'trip itinerary planning',website:'landing page web frontend seo',ads:'advertising marketing creative copy',email:'newsletter copywriting marketing',blog:'writing seo content',video:'media editing film',image:'media design graphics',teacher:'education lesson course syllabus',lesson:'education teaching course',job:'career resume interview',money:'finance budget accounting',invoice:'finance accounting'};
+var STOP={make:1,using:1,use:1,a:1,an:1,the:1,to:1,my:1,for:1,of:1,and:1,in:1,on:1,with:1,i:1,me:1,want:1,get:1,better:1,at:1,how:1,do:1,is:1,it:1,claude:1};
+function words(s){return s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)}
+function lev1(a,b){if(a===b)return true;var la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;var i=0;while(i<la&&i<lb&&a[i]===b[i])i++;if(la===lb)return a.slice(i+1)===b.slice(i+1);if(la>lb)return a.slice(i+1)===b.slice(i);return a.slice(i)===b.slice(i+1)}
+function scoreSkill(s,qt){var tot=0,hit=0;
+  qt.forEach(function(t){var best=0;
+    for(var k=0;k<s._n.length;k++){var w=s._n[k];if(w===t)best=Math.max(best,6);else if(w.indexOf(t)===0&&t.length>=2)best=Math.max(best,4);else if(t.length>=4&&lev1(w,t))best=Math.max(best,3)}
+    for(var j=0;j<s._h.length;j++){var x=s._h[j];if(x===t)best=Math.max(best,3);else if(x.indexOf(t)===0&&t.length>=3)best=Math.max(best,2);else if(t.length>=5&&lev1(x,t))best=Math.max(best,1)}
+    if(best){hit++;tot+=best}});
+  return hit?tot*(1+hit/qt.length):0}
+function expand(q){var out=[];words(q).forEach(function(w){if(STOP[w])return;out.push({t:w,alts:(SYN[w]||'').split(' ').filter(Boolean)})});return out}
+var DF={};
+function prep(){data.forEach(function(s){s._n=words(s.name);s._h=words(s.summary+' '+s.vtitle+' '+s.repo+' '+s.who);var seen={};s._n.concat(s._h).forEach(function(w){if(!seen[w]){seen[w]=1;DF[w]=(DF[w]||0)+1}})})}
+function idf(t){return Math.log(1+data.length/(1+(DF[t]||0)))}
+function apply(){
+  var qs=expand(state.q),scores=new Array(data.length),max=0,i;
+  if(qs.length){for(i=0;i<data.length;i++){var s=data[i],tot=0,hb=0;
+      qs.forEach(function(o){var best=scoreSkill(s,[o.t])*idf(o.t);
+        o.alts.forEach(function(x){best+=scoreSkill(s,[x])*idf(x)*.35});
+        if(best){tot+=best;hb++}});
+      tot*=(0.4+hb/qs.length);
+      tot*=1+0.3/Math.max(1,s._n.length);
+      scores[i]=tot;if(tot>max)max=tot}}
+  var n=0,list=[];
+  for(i=0;i<data.length;i++){var s2=data[i],ok=true;
+    if(state.v&&s2.v!==state.v)ok=false;
+    if(state.top&&!s2.pin)ok=false;
+    if(qs.length&&(max===0||scores[i]<max*.45))ok=false;
+    cards[i].hidden=!ok;
+    if(ok){n++;list.push(i)}}
+  list.sort(function(a,b){
+    if(qs.length&&state.sort==='rank'&&scores[a]!==scores[b])return scores[b]-scores[a];
+    if(state.sort==='new')return (data[b].seen||'').localeCompare(data[a].seen||'')||data[b].score-data[a].score;
+    if(state.sort==='stars')return data[b].stars-data[a].stars;
+    return a-b});
+  list.forEach(function(idx,pos){cards[idx].style.order=pos});
+  $('#count').textContent=n+' skill'+(n===1?'':'s');
+  $('#empty').hidden=n!==0;
+  var t=$('#listtitle');t.textContent=state.q?'Results for “'+state.q+'”':state.v?$('[data-v="'+state.v+'"] b').textContent:'All skills';
+}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function stars(n){return n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':String(n)}
+function build(s){var a=document.createElement('article');a.className='sk';
+  a.innerHTML=(s.new?'<span class="ribbon">New this week</span>':'')+'<h3><a href="skills/'+esc(s.slug)+'/">'+esc(s.name)+'</a></h3><p>'+esc(s.summary)+'</p><div class="meta"><span class="tag">'+esc(s.vtitle)+'</span><span class="rank">#'+s.rank+' \u00b7 '+s.score+'</span><span>'+esc(s.repo)+' \u2605 '+stars(s.stars)+'</span><span>'+esc(s.lic||'see source')+'</span></div><a class="btn" href="skills/'+esc(s.slug)+'/#get">Get this skill</a>';return a}
+fetch('skills.json').then(function(r){return r.json()}).then(function(d){data=d;
+  var f=document.createDocumentFragment();for(var i=cards.length;i<data.length;i++){var el=build(data[i]);f.appendChild(el);cards.push(el)}grid.appendChild(f);
+  prep();apply()});
+var q=$('#q');q.addEventListener('input',function(){state.q=q.value.trim();$$('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});if(data)apply()});
+$$('.chip').forEach(function(c){c.addEventListener('click',function(){q.value=c.textContent;state.q=c.textContent;$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});state.v='';sync();apply();$('#list').scrollIntoView()})});
+function sync(){$$('.tile').forEach(function(t){t.setAttribute('aria-pressed',t.getAttribute('data-v')===state.v)});$('#vsel').value=state.v}
+$$('.tile').forEach(function(t){t.addEventListener('click',function(){var v=t.getAttribute('data-v');state.v=state.v===v?'':v;sync();apply();$('#list').scrollIntoView()})});
+$('#vsel').addEventListener('change',function(e){state.v=e.target.value;sync();apply()});
+$('#top').addEventListener('change',function(e){state.top=e.target.checked;apply()});
+$('#sort').addEventListener('change',function(e){state.sort=e.target.value;apply()});
+$('#reset').addEventListener('click',function(){q.value='';state={q:'',v:'',top:false,sort:'rank'};$('#top').checked=false;$('#sort').value='rank';$$('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});sync();apply()});
+})();

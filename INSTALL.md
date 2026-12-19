@@ -38,7 +38,7 @@ You can also say "use the *skill-name* skill".
 - **Upload error:** the ZIP is usually too large or the folder inside doesn't match the skill's name. Our ZIPs are built to avoid both, so re-download the file from skillworld and try again.
 - **I don't see Skills or Plugins:** make sure code execution is on (step 1), then reload the page.
 - **Claude doesn't use the skill:** say its name in your request, for example "use the humanizer skill to rewrite this".
-- **A card says "needs a terminal":** that skill is for developers and isn't offered as a download. See the engineer instructions in the [README](README.md#install).
+- **A skill says it needs a terminal:** it is built for developers (Claude Code). Use the Claude Code tab on the skill's page, or the engineer instructions in the [README](README.md#install).
 
 ## Staying safe
 

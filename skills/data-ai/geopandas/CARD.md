@@ -1,23 +1,17 @@
 # geopandas
 
-**Python library for working with geospatial vector data including shapefiles, GeoJSON, and GeoPackage files**
+**Analyzes map data like shapefiles and GeoJSON, with spatial joins and maps**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Analysts working with geographic data
+- **You get:** Python analysis code and a map or table of the spatial results.
+- **Needs:** terminal, files
+- **Level:** engineer
 - **Score:** 84.0/100
 
 **Try this in Claude:**
 
-> Use the geopandas skill to help me with: <your task>
+> Load <map file>, find which points fall inside each region and plot a map.
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/geopandas.zip)
-
-1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the ZIP above and don't unzip it.
-3. Click **Plugins** in the sidebar → **Add** → **Upload plugin** → choose the ZIP.
-
-Full guide: [INSTALL.md](https://github.com/Hitendra1632/skillworld/blob/main/INSTALL.md)
+For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
 Source and credit: see [SOURCE.md](SOURCE.md). Website: https://hitendra1632.github.io/skillworld/

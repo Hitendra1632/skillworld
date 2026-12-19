@@ -2,6 +2,10 @@
 
 **World's best skills. Updated every day.**
 
+### 👉 [**Browse and install skills on the website**](https://hitendra1632.github.io/skillworld/)
+
+[![The skillworld website](docs/site-preview.png)](https://hitendra1632.github.io/skillworld/)
+
 Every Agent Skill on GitHub, scored and cut down to one winner per job.
 
 Hundreds of repos now ship `SKILL.md` files for Claude Code, Codex, Cursor and other agents. Most are duplicates, half-finished or tied to one framework. skillworld pulls them all, scores every skill on the same rubric, keeps **one winner per job**, and publishes that final set here.

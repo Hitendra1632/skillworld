@@ -1,0 +1,40 @@
+# skillworld installer for Claude Code (Windows PowerShell)
+#   irm __BASE__/install.ps1 -OutFile install.ps1; .\install.ps1 <skill> [<skill> ...]
+# Options: -List  -Bundle <name>  -All  -Project  -Force
+# Installs into %USERPROFILE%\.claude\skills (or .\.claude\skills with -Project). No admin rights needed.
+param([Parameter(ValueFromRemainingArguments=$true)][string[]]$Skills,
+      [switch]$List, [string]$Bundle, [switch]$All, [switch]$Project, [switch]$Force)
+$ErrorActionPreference = 'Stop'
+$Base = if ($env:SKILLWORLD_BASE) { $env:SKILLWORLD_BASE } else { '__BASE__' }
+$Dest = if ($Project) { Join-Path (Get-Location) '.claude\skills' } else { Join-Path $HOME '.claude\skills' }
+$Tmp  = Join-Path ([IO.Path]::GetTempPath()) ("skillworld-" + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $Tmp | Out-Null
+try {
+  $sums = @{}
+  $text = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/checksums.txt").Content
+  foreach ($line in $text -split "`n") { $p = $line.Trim() -split '\s+'; if ($p.Count -ge 2) { $sums[$p[1]] = $p[0] } }
+  if ($List) { $sums.Keys | Where-Object { $_ -notlike 'bundles/*' } | ForEach-Object { $_ -replace '\.zip$','' } | Sort-Object; return }
+  $installed = 0; $skipped = 0
+  function Install-Zip([string]$rel) {
+    if (-not $sums.ContainsKey($rel)) { Write-Host "  not found: $rel (use -List)"; return }
+    $zip = Join-Path $Tmp 'dl.zip'
+    Invoke-WebRequest -UseBasicParsing "$Base/downloads/$rel" -OutFile $zip
+    $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+    if ($got -ne $sums[$rel]) { throw "Checksum mismatch for $rel. Nothing was installed from it." }
+    $ex = Join-Path $Tmp ([guid]::NewGuid()); Expand-Archive $zip -DestinationPath $ex
+    New-Item -ItemType Directory -Force -Path $Dest | Out-Null
+    foreach ($d in Get-ChildItem $ex -Directory) {
+      $target = Join-Path $Dest $d.Name
+      if ((Test-Path $target) -and -not $Force) { Write-Host "  skipped $($d.Name) (already installed; use -Force)"; $script:skipped++; continue }
+      if (Test-Path $target) { Remove-Item $target -Recurse -Force }
+      Move-Item $d.FullName $target; Write-Host "  installed $($d.Name)"; $script:installed++
+    }
+  }
+  Write-Host "Installing into $Dest"
+  if ($Bundle) { Install-Zip "bundles/$Bundle.zip" }
+  elseif ($All) { $sums.Keys | Where-Object { $_ -notlike 'bundles/*' } | Sort-Object | ForEach-Object { Install-Zip $_ } }
+  elseif ($Skills) { foreach ($s in $Skills) { if ($s -match '^[a-z0-9][a-z0-9._-]*$') { Install-Zip "$s.zip" } else { Write-Host "  skipped '$s' (not a valid skill name)" } } }
+  else { Write-Host 'Usage: .\install.ps1 <skill> [<skill> ...] | -List | -Bundle top-25 | -All  [-Project] [-Force]'; return }
+  Write-Host "`nDone: $installed installed, $skipped skipped."
+  if ($installed -gt 0) { Write-Host 'Start a new Claude Code session and Claude will use them when they fit.' }
+} finally { Remove-Item $Tmp -Recurse -Force -ErrorAction SilentlyContinue }

@@ -1,16 +1,16 @@
 # council
 
-**Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls**
+**Gets four differing viewpoints on a tough decision before you choose**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
+- **Who it's for:** Anyone facing a close call
+- **You get:** Arguments from four voices, including a skeptic, pragmatist and critic.
+- **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 78.8/100
 
 **Try this in Claude:**
 
-> Use the council skill to help me with: <your task>
+> Convene the council on this decision: <describe decision and options>.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/council.zip)
 

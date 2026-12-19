@@ -1,16 +1,16 @@
 # competitive-intel
 
-**Use for competitor analysis, battlecards, win/loss review or positioning against alternatives**
+**Builds a competitor tracking system with battlecards and positioning**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
+- **Who it's for:** Product, sales and marketing teams
+- **You get:** Competitor maps, battlecards and positioning notes.
+- **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 82.8/100
 
 **Try this in Claude:**
 
-> Use the competitive-intel skill to help me with: <your task>
+> Map our competitive landscape for <product> against <competitors> and write battlecards.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitive-intel.zip)
 

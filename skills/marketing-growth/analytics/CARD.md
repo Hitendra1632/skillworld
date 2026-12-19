@@ -1,16 +1,16 @@
 # analytics
 
-**When the user wants to set up or audit analytics, or asks whether a metric…**
+**Plans website and app tracking, event names and checks that metrics are calculated right**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
+- **Who it's for:** Marketers and product teams
+- **You get:** A tracking plan with events, naming rules and measurement checks.
+- **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 89.7/100
 
 **Try this in Claude:**
 
-> Use the analytics skill to help me with: <your task>
+> Create a tracking plan for <product> using <GA4/Mixpanel/PostHog> with event names and UTMs.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/analytics.zip)
 

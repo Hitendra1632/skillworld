@@ -1,16 +1,16 @@
 # developmental-band-system-designer
 
-**Design a developmental band system mapping student growth from early childhood through upper secondary**
+**Designs stages of student growth from early childhood to upper secondary**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
+- **Who it's for:** Curriculum designers and school leaders
+- **You get:** A set of developmental bands describing growth across the programme.
+- **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 75.1/100
 
 **Try this in Claude:**
 
-> Use the developmental-band-system-designer skill to help me with: <your task>
+> Design a developmental band system for <school or programme> covering <age range>.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
