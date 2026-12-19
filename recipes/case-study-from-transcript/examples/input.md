@@ -15,3 +15,5 @@ Interviewer: Any numbers?
 Priya: "I think I got back about eight hours a month, but that's a guess."
 Interviewer: Anything you would tell another baker?
 Priya: "Don't wait until you miss a deadline like I did. The first month felt like a weight lifted."
+
+Note: this sample transcript is intentionally thin, so the draft will be well under the 700-word limit.

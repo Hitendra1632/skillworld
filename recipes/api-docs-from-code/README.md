@@ -2,7 +2,7 @@
 
 Read the code, list what each public function really does, and write a reference page with examples that have been run.
 
-**For:** developer · **Time:** 30 min · **Needs:** code execution, access to your project folder
+**For:** developer · **Time:** 30 min · **Needs:** code execution, access to your project folder, output goes to ./api-docs-from-code-output/ unless you name another folder
 
 ## Steps
 

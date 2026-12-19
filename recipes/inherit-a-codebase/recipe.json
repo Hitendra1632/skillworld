@@ -30,7 +30,7 @@
    ],
    "produces": "architecture.md",
    "checkpoint": true,
-   "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it."
+   "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. End with a section listing which files were read in full and which only by grep."
   },
   {
    "id": "risks",
@@ -42,7 +42,7 @@
    ],
    "produces": "risk-list.md",
    "checkpoint": false,
-   "how": "Do a focused read-only review; do not run scripts or change files."
+   "how": "Do a focused read-only review; do not run scripts or change files, except the project's own test command (report pass or fail). Read the whole CI workflow file and every script that handles untrusted text. Mark each finding as confirmed (file and line) or [to confirm]; check .gitignore and the workflow before claiming anything about committed files."
   },
   {
    "id": "ideas",
@@ -67,7 +67,7 @@
    ],
    "produces": "onboarding-guide.md",
    "checkpoint": false,
-   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages."
+   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages. Carry over every [to confirm] marker; never turn one into a plain fact."
   }
  ],
  "fallbacks": {

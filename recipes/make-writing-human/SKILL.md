@@ -28,9 +28,9 @@ Never skip a step silently.
 ## Steps
 
 - **Step 1. scan**: use the `ai-writing-detector` skill. Scan for AI-writing patterns without changing the text. Reads: draft. Saves: `scan.md`. How: This works without Node or helper scripts; judge the patterns yourself and note the kind of text it is (email, post, report).
-- **Step 2. rewrite**: use the `avoid-ai-writing` skill. Rewrite the flagged parts. Reads: draft, scan.md, voice_sample. Saves: `rewritten.md`. How: Do not invent facts the person did not give you; mark gaps as [NEED]. Tell the person if the text got noticeably shorter.
-- **Step 3. human**: use the `humanizer` skill. Make the rhythm and voice sound like a person. Reads: rewritten.md. Saves: `humanized.md`. **Checkpoint: stop and show the person the result.**
-- **Step 4. edit**: use the `copy-editing` skill. Tighten and proofread the final text. Reads: humanized.md. Saves: `final.md`. How: Do not invent facts the person did not give you; mark gaps as [NEED]. Do not add claims or numbers.
+- **Step 2. rewrite**: use the `avoid-ai-writing` skill. Rewrite the flagged parts. Reads: draft, scan.md, voice_sample. Saves: `rewritten.md`. How: Do not invent facts, costs or claims the draft does not make; mark gaps as [NEED]. Keep business types as given. If voice_sample is absent, skip it. Put notes in the chat reply, not in rewritten.md. Tell the person if the text got noticeably shorter. Save each output as a file in the working folder.
+- **Step 3. human**: use the `humanizer` skill. Make the rhythm and voice sound like a person. Reads: rewritten.md. Saves: `humanized.md`. How: Do not add claims or facts that are not in rewritten.md, and keep the business types as given. Put notes in the chat reply, not in humanized.md. **Checkpoint: stop and show the person the result.**
+- **Step 4. edit**: use the `copy-editing` skill. Tighten and proofread the final text. Reads: humanized.md. Saves: `final.md`. How: Proofread against humanized.md and check the meaning still matches the original draft's facts (business types, claims). Do not invent facts; mark gaps as [NEED]. Do not add claims or numbers. Put notes in the chat reply, not in final.md.
 
 ## Fallbacks
 

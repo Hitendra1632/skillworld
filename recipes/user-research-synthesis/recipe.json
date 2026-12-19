@@ -40,7 +40,7 @@
    ],
    "produces": "research-themes.md",
    "checkpoint": true,
-   "how": "Use only the 'analyze existing research' approach. Quote people exactly as written in the notes and never invent a quote. Give each theme a confidence label (high, medium or low) and how many of the people raised it. If there are fewer than 5 people, say plainly that these are early signals. Do not build personas. Write research-themes.md in the output folder."
+   "how": "Use only the 'analyze existing research' approach. Quote people exactly as written; put direct quotes in quotation marks and mark the note-taker's paraphrase as 'paraphrase'. Never invent a quote. Count a person under a theme only when their own words support it, and list the person IDs next to each count (e.g. 'Raised by 3 of 5: P1, P3, P4'). Give each theme a confidence label (high, medium or low), capped at medium when fewer than 5 people were interviewed. When fewer than 5 people were interviewed, say plainly in one early-signal line at the top (not on every theme) that these are early signals. Do not build personas. Write research-themes.md in the output folder."
   },
   {
    "id": "opportunities",
@@ -52,7 +52,7 @@
    ],
    "produces": "opportunities.md",
    "checkpoint": false,
-   "how": "Use the opportunity and jobs-to-be-done thinking and a simple value-versus-effort or RICE ranking. Write opportunities.md directly. Do not run the interview analyzer script on already-summarised themes. Label every score a guess. For each opportunity add 'what would prove this wrong'. Do not propose solutions for more than the top 3."
+   "how": "Use the opportunity and jobs-to-be-done thinking and a simple value-versus-effort or RICE ranking. Sort the table by RICE score and use the same numbering and order in the table and in the sections below it; if you override the order, give the reason in one line next to the table. Write job-to-be-done statements without quotation marks, so they are not mistaken for participant quotes. Write opportunities.md directly. Do not run the interview analyzer script on already-summarised themes. Label every score a guess. For each opportunity add 'what would prove this wrong'. Do not propose solutions for more than the top 3."
   },
   {
    "id": "readout",
@@ -65,7 +65,7 @@
    ],
    "produces": "research-readout.md",
    "checkpoint": true,
-   "how": "Write the readout in one pass from the two files. Do not run the skill's interactive stages or reader testing; ask only for missing facts. Maximum 2 pages: what we asked, who we talked to (count only), 3 to 5 findings with evidence, what we are not sure about, recommended next steps. End with a line: 'Draft for the researcher to review before sharing.'"
+   "how": "Write the readout in one pass from the two files. Do not run the skill's interactive stages or reader testing; ask only for missing facts. Maximum 2 pages: what we asked, who we talked to (count and roles, no names), 3 to 5 findings with evidence, what we are not sure about, recommended next steps. Reuse the exact counts and person IDs from research-themes.md; do not recount. End with a line: 'Draft for the researcher to review before sharing.'"
   }
  ],
  "fallbacks": {

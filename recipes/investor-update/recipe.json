@@ -10,7 +10,7 @@
  "inputs": [
   {
    "name": "figures",
-   "ask": "Paste this period's numbers: revenue (new, expansion, churned), customer counts, cash and burn, sales and marketing spend, gross margin. Say which you do not have.",
+   "ask": "Paste this period's numbers: revenue (new, expansion, contraction, churned), customer counts, cash and burn, sales and marketing spend, gross margin. For a burn multiple or Rule of 40, also give quarterly or total revenue and expenses; otherwise those are not computed. Say which you do not have.",
    "required": true
   },
   {
@@ -35,7 +35,7 @@
    ],
    "produces": "metrics.md",
    "checkpoint": false,
-   "how": "This skill is a reference sheet, not a calculator. Work out each metric yourself from the figures, show the arithmetic, and say which metrics cannot be worked out from what was given."
+   "how": "This skill is a reference sheet, not a calculator. Work out each metric yourself from the figures, show the arithmetic, and say which metrics cannot be worked out from what was given. If contraction MRR is not given, assume 0 and mark it [to confirm]. If quarterly or total revenue and expenses are missing, say burn multiple and Rule of 40 are not computed. After calculating, recheck that every ratio matches its stated formula, with a second pass over NDR and GRR."
   },
   {
    "id": "sheet",
@@ -59,7 +59,7 @@
    ],
    "produces": "investor-update.md",
    "checkpoint": true,
-   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep the update to one or two pages."
+   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep the update to one or two pages. Keep the footer line exactly as specified in the pdf step, and do not state commitments or priorities that were not given."
   },
   {
    "id": "pdf",
@@ -70,7 +70,7 @@
    ],
    "produces": "investor-update.pdf",
    "checkpoint": false,
-   "how": "Add a visible line at the bottom: 'Draft for review. Figures have not been audited.' If you cannot create a PDF, write investor-update.md only and say so."
+   "how": "Add a visible line at the bottom: 'Draft for review. Figures have not been audited.' Render the markdown properly (real headings, tables and bold, no raw #, | or * syntax), then look at the PDF to check nothing wraps mid-word. If no PDF library is installed, render with pandoc or the OS print path (cupsfilter on macOS). If you still cannot create a PDF, write investor-update.md only and say so."
   }
  ],
  "fallbacks": {

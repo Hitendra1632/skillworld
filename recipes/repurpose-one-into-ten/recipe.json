@@ -48,7 +48,7 @@
    ],
    "produces": "posts-draft.md",
    "checkpoint": true,
-   "how": "Write posts-draft.md directly with a short table of the moments you picked, then eight numbered pieces (a mix of text posts, a thread, a carousel outline, and two short video scripts) that each work without the original. Use only facts from source_piece. No calendars, strategy or engagement advice. Ask at most 2 questions."
+   "how": "Write posts-draft.md directly with a short table of the moments you picked, then eight numbered pieces: three text posts, one X thread, one carousel outline, two short video scripts and one quote post (a line taken from source_piece). Each must work without the original. Use only facts from source_piece; do not invent feelings, thoughts or how a reader got in touch, and avoid the 'not X but Y' construction. No calendars, strategy or engagement advice. Ask at most 2 questions. If source_piece is under about 500 words, say so at the top: the pieces will repeat the same few moments."
   },
   {
    "id": "newsletter",
@@ -62,7 +62,7 @@
    ],
    "produces": "newsletter-section.md",
    "checkpoint": false,
-   "how": "Write about 150 to 250 words as piece 9 and the blurb plus three subject lines as piece 10. Use only facts from source_piece. Match voice_sample if given."
+   "how": "Write 150 to 250 words (title and link included) as piece 9 and the blurb plus three subject lines as piece 10. Count the words and state the real count, not an estimate. Use only facts from source_piece. Match voice_sample if given. Keep notes out of the file body."
   },
   {
    "id": "graphics",
@@ -73,7 +73,7 @@
    ],
    "produces": "graphic-briefs.md",
    "checkpoint": false,
-   "how": "Write briefs only for the carousel, the quote post and one cover image: text on image, layout, size, colours. Do not generate images or ask for API keys."
+   "how": "Write briefs only for the carousel, the quote post (the quote piece from posts-draft.md) and one cover image: text on image, layout, size, colours. Mark proposed colours, fonts and brand details [to confirm]. Do not generate images or ask for API keys. Keep skill notes out of the file."
   },
   {
    "id": "polish",
@@ -86,7 +86,7 @@
    ],
    "produces": "ten-pieces.md",
    "checkpoint": true,
-   "how": "Number the ten pieces, edit lightly, keep the person's voice, and add a suggested order over two weeks. Add no new facts. Save everything as ten-pieces.md."
+   "how": "Number the ten pieces, edit lightly, keep the person's voice, and add a suggested order over two weeks that lists all ten pieces once, with no two pieces for the same platform on consecutive days. No engagement advice or reposting. Add no new facts. Do not include Notes, Skill note or Edit notes blocks in ten-pieces.md. Save everything as ten-pieces.md."
   }
  ],
  "fallbacks": {

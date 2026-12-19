@@ -48,7 +48,7 @@
    ],
    "produces": "interview-script.md",
    "checkpoint": true,
-   "how": "Use only the skill's primary-research guidance (calls and the interview reference). Write interview-script.md directly. 8 to 10 questions, about real past behaviour, no pitching and no leading questions. At least 2 questions must be able to prove the person's biggest doubt wrong. Do not run online research or create a persona."
+   "how": "Use only the skill's primary-research guidance (calls and the interview reference). Write interview-script.md directly. 8 to 10 questions, about real past behaviour, no pitching and no leading questions. At least 2 questions must be able to prove the person's biggest doubt wrong. Do not run online research or create a persona. Do not put example answers inside questions, ask one thing per question (no compound questions), and do not presuppose the answer (no \"what annoyed you\", no \"how does X change\"). Use call_length from the input, default 30 minutes."
   },
   {
    "id": "invite",
@@ -60,7 +60,7 @@
    ],
    "produces": "outreach-message.md",
    "checkpoint": false,
-   "how": "Write outreach-message.md: one email version and one short chat or DM version, plus a list of 3 to 5 places to find people. Do not call it a 'research study', do not pitch the product, and do not invent a gift-card amount or company name: use [YOUR NAME] and [YOUR COMPANY] placeholders. Treat this as a point edit of a plain message, not a page."
+   "how": "Write outreach-message.md: one email version and one short chat or DM version, plus a list of 3 to 5 places to find people. Do not call it a 'research study', do not pitch the product, and do not invent a gift-card amount or company name: use [YOUR NAME] and [YOUR COMPANY] placeholders. Treat this as a point edit of a plain message, not a page. The places to find people must be actual venues or groups named in who_to_talk_to or clearly tied to it, not a generic habit. The audience wording in the email must match the age range or situation in the input exactly."
   },
   {
    "id": "notes",
@@ -72,7 +72,7 @@
    ],
    "produces": "notes-template.md",
    "checkpoint": false,
-   "how": "Write notes-template.md directly using the skill's interview guide and what the interview analysis extracts (pains, workarounds, jobs, memorable quotes). Do not run any scripts. The sheet fits one page, has a blank block per question from the script, and a final line for 'who else should I talk to?'."
+   "how": "Write notes-template.md directly using the skill's interview guide and what the interview analysis extracts (pains, workarounds, jobs, memorable quotes). Do not run any scripts. The sheet fits one page, has a blank block per question from the script, and a final line for 'who else should I talk to?'. Only include a 'Recorded with permission' field if the script's opening asks for recording consent; otherwise leave that field out."
   },
   {
    "id": "questionnaire",
@@ -85,7 +85,7 @@
    ],
    "produces": "followup-questionnaire.md",
    "checkpoint": false,
-   "how": "Do not interview the person: the answers to the skill's two send questions are in who_to_talk_to and the script. Write the file as followup-questionnaire.md in the output folder (not to-questionnaire-<slug>.md in the current folder). 6 to 8 questions, each answerable in two minutes, with an answer stub under each."
+   "how": "Do not interview the person: the answers to the skill's two send questions are in who_to_talk_to and the script. Write the file as followup-questionnaire.md in the output folder (not to-questionnaire-<slug>.md in the current folder). 6 to 8 questions, each answerable in two minutes, with an answer stub under each. to-questionnaire has disable-model-invocation: read its SKILL.md and follow it directly with the inputs given (no interview, no publishing). Put the From/To/Use block on separate lines, use [DATE] and [YOUR NAME] placeholders, one question per item, do not tell the respondent which answers you hope for or fear, and end with how to send the answers back."
   }
  ],
  "fallbacks": {

@@ -2,7 +2,7 @@
 
 Find sources, review the literature, polish your draft, critique it and make talk slides.
 
-**For:** student · **Time:** 60 min · **Needs:** code execution
+**For:** student · **Time:** 60 min · **Needs:** internet access, code execution (python-pptx for the slides)
 
 ## Steps
 

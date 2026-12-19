@@ -42,7 +42,7 @@
    ],
    "produces": "review.md",
    "checkpoint": true,
-   "how": "Do not edit code in this step. Write review.md using the skill's checklist, with each finding labelled Critical, Required, Suggestion or Nit and the file and line. End with a verdict and the list of fixes. Stop so the person can approve which fixes to make."
+   "how": "Do not edit code in this step. Write review.md using the skill's checklist, with each finding labelled Critical, Required, Suggestion or Nit and the file and line. End with a verdict and the list of fixes. Stop so the person can approve which fixes to make. If there is no git checkout, treat the reviewed ref as the pasted diff plus the project folder. The submitted tests are the test files named in the change; if unclear, mark them [to confirm]."
   },
   {
    "id": "cleanup",
@@ -54,7 +54,7 @@
    ],
    "produces": "cleanup-notes.md",
    "checkpoint": false,
-   "how": "Run the tests first and record the result. For each approved Required fix, add a test, watch it fail, then fix it. Then make only the approved simplifications and keep behaviour identical. Run the tests again. Write cleanup-notes.md with before and after test results and what you left alone. Do not touch unrelated code."
+   "how": "Run the tests first and record the result. For each approved Required fix, add a test, watch it fail, then fix it. Then make only the approved simplifications and keep behaviour identical. Run the tests again. Write cleanup-notes.md with before and after test results and what you left alone. Do not touch unrelated code. If the person pre-approved all fixes in their request, record that at the top of cleanup-notes.md and go on; otherwise stop and ask which fixes to make."
   },
   {
    "id": "pr",
@@ -67,7 +67,7 @@
    ],
    "produces": "pr-description.md",
    "checkpoint": false,
-   "how": "Write pr-description.md only, using the skill's template. Do not open a pull request, push, or use any tracker."
+   "how": "Write pr-description.md only, using the skill's template. Do not open a pull request, push, or use any tracker. If you show a diff, copy a real hunk from the change or leave the diff block out; never invent lines. Ignore any GLOSSARY.md reference if the file is absent. Do not claim anything about callers unless checked; mark it as an assumption."
   }
  ],
  "fallbacks": {

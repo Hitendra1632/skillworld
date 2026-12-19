@@ -2,7 +2,7 @@
 
 From a rough idea to positioning, landing-page copy, launch posts and a pitch deck.
 
-**For:** founder · **Time:** 45 min · **Needs:** code execution
+**For:** founder · **Time:** 45 min · **Needs:** code execution, python-pptx or pptxgenjs (else outline fallback)
 
 ## Steps
 

@@ -33,16 +33,16 @@ Before asking for inputs, check whether these files from an earlier recipe alrea
 
 ## Steps
 
-- **Step 1. spec**: use the `to-spec` skill. Turn the request into a spec. Reads: feature_request, project_path. Saves: `spec.md`. How: Write the spec into the output folder. Do not post it to an issue tracker unless the person asks. **Checkpoint: stop and show the person the result.**
-- **Step 2. plan**: use the `writing-plans` skill. Turn the spec into a multi-step plan. Reads: spec.md. Saves: `plan.md`. How: Save plan.md in the output folder; ignore any docs/ path or helper sub-skills the skill mentions. **Checkpoint: stop and show the person the result.**
-- **Step 3. build**: use the `test-driven-development` skill. Write tests first, then the code, step by step. Reads: plan.md, project_path, test_command. Saves: `code-and-tests.md`. How: Write the failing tests first and run them, then write the code until they pass. Summarise what changed, with the test results, in code-and-tests.md.
-- **Step 4. review**: use the `code-review-and-quality` skill. Review the change from several angles. Reads: code-and-tests.md, spec.md. Saves: `review.md`.
+- **Step 1. spec**: use the `to-spec` skill. Turn the request into a spec. Reads: feature_request, project_path. Saves: `spec.md`. How: Read the to-spec SKILL.md and follow it directly with the inputs given (no interview, no issue-tracker publishing); write spec.md into the output folder. If the request is thin, ask up to 3 clarifying questions first. If to-spec cannot be run, use interview-me. **Checkpoint: stop and show the person the result.**
+- **Step 2. plan**: use the `writing-plans` skill. Turn the spec into a multi-step plan. Reads: spec.md. Saves: `plan.md`. How: Save plan.md in the output folder; ignore any docs/ path or helper sub-skills the skill mentions. List superpowers:* header lines and commit steps but do not run them unless the person asked for git commits. **Checkpoint: stop and show the person the result.**
+- **Step 3. build**: use the `test-driven-development` skill. Write tests first, then the code, step by step. Reads: plan.md, project_path, test_command. Saves: `code-and-tests.md`. How: Write the failing tests first and run them, then write the code until they pass. Save the failing and passing runs as logs. code-and-tests.md is an index of changed files, the red/green test output and any commands run.
+- **Step 4. review**: use the `code-review-and-quality` skill. Review the change from several angles. Reads: code-and-tests.md, spec.md. Saves: `review.md`. How: Skip review axes that do not apply (for example web or accessibility) when the project is not a web app.
 - **Step 5. pr**: use the `pr` skill. Write a clear pull request description. Reads: spec.md, review.md. Saves: `pr-description.md`.
 - **Step 6. launch**: use the `shipping-and-launch` skill. Prepare the launch checklist and rollback plan. Reads: spec.md, review.md. Saves: `launch-checklist.md`. How: Mark items that do not apply as N/A; the skill is web-oriented.
 
 ## Fallbacks
 
-- Step `build`: if `test-driven-development` is unavailable, use `tdd`.
+- Step `spec`: if `to-spec` is unavailable, use `interview-me`.
 
 ## Output
 

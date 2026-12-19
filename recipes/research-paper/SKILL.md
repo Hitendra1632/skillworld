@@ -18,6 +18,7 @@ Never skip a step silently.
 1. **Collect everything up front, in plain language.** Ask for:
 - `topic`: "What is the research topic or question?"
 - `draft`: "Paste your current draft or notes."
+- `context`: "Optional: target venue or audience, review type (narrative or systematic) and talk length in minutes." (optional)
 2. **Show the plan** (the steps below and the files they will get) and wait for a yes.
 3. **Run the steps in order.** Each step uses the skill named, reads the files listed, and saves its result into `./research-paper-output/`.
 4. **Stop at every checkpoint.** Show the result, then continue only after the person approves or asks for changes.
@@ -27,11 +28,11 @@ Never skip a step silently.
 
 ## Steps
 
-- **Step 1. sources**: use the `paper-lookup` skill. Find relevant papers, citations and free full texts. Reads: topic. Saves: `sources.md`. How: This step needs internet access. If you cannot search, say so and ask the person to paste their sources. Never invent a citation.
-- **Step 2. review**: use the `literature-review` skill. Review the literature on the topic. Reads: topic, sources.md. Saves: `literature-review.md`. How: Use only sources actually found or pasted. Use [TO FILL] where a fact or number is missing; never invent one. **Checkpoint: stop and show the person the result.**
-- **Step 3. polish**: use the `research-paper-writing` skill. Improve the writing of the draft using the review. Reads: draft, literature-review.md. Saves: `polished-draft.md`. How: This skill targets machine-learning papers; adapt its advice to the person's field and say where you did. Accept a draft pasted as markdown.
-- **Step 4. critique**: use the `scholar-evaluation` skill. Give evidence-based, constructive feedback. Reads: polished-draft.md. Saves: `critique.md`. **Checkpoint: stop and show the person the result.**
-- **Step 5. talk**: use the `presenting-conference-talks` skill. Make talk slides and speaker notes from the paper. Reads: polished-draft.md. Saves: `talk-slides.pptx`. How: If you cannot create a .pptx, write talk-slides.md as an outline with speaker notes and say so.
+- **Step 1. sources**: use the `paper-lookup` skill. Find relevant papers, citations and free full texts. Reads: topic. Saves: `sources.md`. How: This step needs internet access. If you cannot search live, label every source SIMULATED, stop at the step-2 checkpoint and ask the person to paste real sources. OpenAlex or Crossref is a good default; for education topics also try ERIC (not covered by this skill's APIs). Never invent a citation.
+- **Step 2. review**: use the `literature-review` skill. Review the literature on the topic. Reads: topic, sources.md. Saves: `literature-review.md`. How: Use only sources actually found or pasted. Use [TO FILL] where a fact or number is missing; never invent one. Tag any unsourced claim [to confirm]. Use the review type from context if given. **Checkpoint: stop and show the person the result.**
+- **Step 3. polish**: use the `research-paper-writing` skill. Improve the writing of the draft using the review. Reads: draft, literature-review.md. Saves: `polished-draft.md`. How: This skill targets machine-learning papers; adapt its advice to the person's field and say where you did. Accept a draft pasted as markdown. Never add a method, design or fact the person did not give; propose it as a suggestion tagged [to confirm].
+- **Step 4. critique**: use the `scholar-evaluation` skill. Give evidence-based, constructive feedback. Reads: polished-draft.md. Saves: `critique.md`. How: This skill gives qualitative developmental feedback only, with no scores. Quote only text that is actually in the draft section you cite. **Checkpoint: stop and show the person the result.**
+- **Step 5. talk**: use the `presenting-conference-talks` skill. Make talk slides and speaker notes from the paper. Reads: polished-draft.md. Saves: `talk-slides.pptx`. How: This skill targets ML and systems conference venues; adapt it to the person's field and say where you did. Use the talk length from context if given. Check for python-pptx first; if you cannot create a .pptx, write talk-slides.md as an outline with speaker notes, and say that file counts as the output. Do not add claims missing from polished-draft.md.
 
 ## Fallbacks
 

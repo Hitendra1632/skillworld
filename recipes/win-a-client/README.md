@@ -2,7 +2,7 @@
 
 Understand the client, set a price, shape the offer and write a proposal and NDA draft.
 
-**For:** freelancer · **Time:** 45 min · **Needs:** code execution
+**For:** freelancer · **Time:** 45 min · **Needs:** code execution, python-docx or node docx (optional; .md outline if missing)
 
 ## Steps
 

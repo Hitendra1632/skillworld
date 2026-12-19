@@ -31,7 +31,7 @@
    ],
    "produces": "audit.md",
    "checkpoint": true,
-   "how": "Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes."
+   "how": "Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes. If best-selling product or page names are unknown, mark them [to confirm] and ask the person for them."
   },
   {
    "id": "technical",
@@ -43,7 +43,7 @@
    ],
    "produces": "technical.md",
    "checkpoint": false,
-   "how": "If the skill's helper scripts are not available, fetch the pages directly where you can; otherwise say what you could not check."
+   "how": "Do not repeat crawling, indexing, redirect or status-code checks; link to audit.md instead. If the skill's helper scripts are not available, fetch the pages directly where you can; otherwise say what you could not check."
   },
   {
    "id": "briefs",
@@ -53,7 +53,8 @@
     "audit.md"
    ],
    "produces": "content-briefs.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "If you cannot research live results, say so, skip competitor scoring and mark volumes and word counts [to confirm]."
   },
   {
    "id": "schema",
@@ -61,10 +62,12 @@
    "goal": "Check and suggest structured data for the key pages.",
    "takes": [
     "website_url",
-    "audit.md"
+    "audit.md",
+    "content-briefs.md"
    ],
    "produces": "schema-fixes.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "Reuse the page titles from content-briefs.md for the examples."
   },
   {
    "id": "sitemap",
@@ -83,7 +86,7 @@
    "seo-schema"
   ]
  },
- "first_prompt": "Run the seo-site-audit recipe for: <my website address>",
+ "first_prompt": "Run the seo-site-audit recipe for: <my website address>. If the site cannot be reached, still produce a plan from my description, marked as simulated.",
  "version": "1.0.0",
  "category": "market-and-grow",
  "difficulty": "standard",

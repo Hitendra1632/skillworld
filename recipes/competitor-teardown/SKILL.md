@@ -9,7 +9,7 @@ Study 2 to 4 competitors, see where you win and lose, find your open space and g
 
 ## Before you start
 
-Check that these skills are installed: `competitor-profiling`, `competitive-intel`, `competitive-landscape`, `sales-enablement`. If one is missing, tell the person plainly which one,
+Check that these skills are installed: `competitor-profiling`, `competitive-landscape`, `sales-enablement`. If one is missing, tell the person plainly which one,
 give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently.
 
@@ -34,14 +34,14 @@ Before asking for inputs, check whether these files from an earlier recipe alrea
 ## Steps
 
 - **Step 1. profiles**: use the `competitor-profiling` skill. Write one short, dated profile per competitor from the facts you have. Reads: my_product, competitors, focus. Saves: `competitor-profiles.md`. How: Write ONE combined file, competitor-profiles.md, in the output folder. Do not create the skill's competitor-profiles/raw folder tree. Use only the pages and notes the person gave (open a page only if the person gave its address and you can reach it). Keep 'observed', 'inferred' and 'what it could mean' separate, add today's date, and write 'not observed in what was provided' instead of 'they do not have'. Never invent prices, features or numbers; mark unknowns [to confirm]. Never say why a competitor did something. **Checkpoint: stop and show the person the result.**
-- **Step 2. gaps**: use the `competitive-intel` skill. Compare features and strengths side by side and see where you win and where you lose. Reads: my_product, competitor-profiles.md. Saves: `gap-analysis.md`. How: Use only the feature gap table and a short strengths and weaknesses list per competitor. Skip the tracking system, cadence, funding and hiring signals. Include one honest section: 'where a competitor is the better choice'. Mark guesses as guesses.
-- **Step 3. map**: use the `competitive-landscape` skill. Draw a simple 2-axis map of the market and find open space you could own. Reads: my_product, competitor-profiles.md, gap-analysis.md. Saves: `positioning-map.md`. How: Pick the two axes buyers care about most and draw the map as plain text. Give 2 or 3 ways to stand out, each with a plain-English reason and what would prove it wrong. Skip the long Porter's Five Forces and Blue Ocean analysis unless the person asked.
-- **Step 4. battlecard**: use the `sales-enablement` skill. Turn the findings into a one-page battlecard you can use in a conversation with a buyer. Reads: competitor-profiles.md, gap-analysis.md, positioning-map.md. Saves: `battlecard.md`. How: Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not state competitor motives.
+- **Step 2. gaps**: use the `competitor-profiling` skill. Compare features and strengths side by side and see where you win and where you lose. Reads: my_product, competitor-profiles.md. Saves: `gap-analysis.md`. How: Use only the feature gap table and a short strengths and weaknesses list per competitor. Skip the tracking system, cadence, funding and hiring signals. Include one honest section: 'where a competitor is the better choice'. Mark guesses as guesses. Do not mark a competitor capability Yes unless the person said it; otherwise write inferred or [to confirm].
+- **Step 3. map**: use the `competitive-landscape` skill. Draw a simple 2-axis map of the market and find open space you could own. Reads: my_product, competitor-profiles.md, gap-analysis.md. Saves: `positioning-map.md`. How: Pick the two axes buyers care about most and draw the map as plain text. Give 2 or 3 ways to stand out, each with a plain-English reason and what would prove it wrong. Skip the long Porter's Five Forces and Blue Ocean analysis unless the person asked. Do not describe a competitor with words the person did not use (for example solo-only, strict); mark them as a guess. If a competitor's placement is unknown, say so in the text.
+- **Step 4. battlecard**: use the `sales-enablement` skill. Turn the findings into a one-page battlecard you can use in a conversation with a buyer. Reads: competitor-profiles.md, gap-analysis.md, positioning-map.md. Saves: `battlecard.md`. How: Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not state competitor motives. Do not list a win on a point the gap table marks [to confirm] for us; carry the [to confirm] into the card.
 
 ## Fallbacks
 
 - Step `profiles`: if `competitor-profiling` is unavailable, use `competitive-intel`.
-- Step `gaps`: if `competitive-intel` is unavailable, use `competitor-profiling`.
+- Step `gaps`: if `competitor-profiling` is unavailable, use `competitor-profiling`.
 - Step `map`: if `competitive-landscape` is unavailable, use `product-marketing`.
 
 ## Output

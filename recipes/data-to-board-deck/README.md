@@ -2,7 +2,7 @@
 
 Clean a spreadsheet, find what it says and turn it into a themed slide deck.
 
-**For:** analyst · **Time:** 45 min · **Needs:** code execution
+**For:** analyst · **Time:** 45 min · **Needs:** code execution (pandas, openpyxl, python-pptx or pptxgenjs; if missing, use the step fallbacks)
 
 ## Steps
 

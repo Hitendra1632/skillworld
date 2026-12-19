@@ -13,5 +13,7 @@ figures:
 
 highlights: Signed first 3 studios with 15+ seats; shipped bank-feed import; hired a part-time support person; problem: onboarding takes too long (median 9 days to first report), driving 4 of 6 churned customers; ask: introductions to design-studio networks and a part-time finance advisor.
 
-Assumptions: interactive questions skipped; a blended CAC uses all S&M spend over new customers; ranges are labelled estimates. Checkpoint: "checkpoint reached; approved in this example".
-Binary notes: openpyxl and reportlab are not installed (python3 -I imports failed), so metrics.xlsx and investor-update.pdf are outlines (.md).
+# Notes for the example run (not part of the inputs)
+
+- Interactive questions skipped; blended CAC uses all S&M spend over new customers; ranges are labelled estimates. Contraction MRR was not given: assume 0 and mark [to confirm].
+- Checkpoint: "checkpoint reached; approved in this example".

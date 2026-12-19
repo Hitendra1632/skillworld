@@ -12,3 +12,6 @@ Codebase: `project/` (a tiny invented task-list CLI called taskbox, Python 3 std
 - Test runner: stdlib unittest via `python3 -m unittest discover -s tests -t .`.
 - Checkpoints after spec and plan: "checkpoint reached; approved in this example".
 - Stakeholder answers assumed: JSON should be a pretty-less single-line array of task objects with the same fields as the input file; empty list prints `[]`.
+
+## Note on the example project
+`project/` already contains the finished --json feature and its tests (post-feature state). The red run (tdd-red-run.txt) was made by stripping the feature from a scratch copy, so TDD was only partly met. A real run starts from a project without the feature.

@@ -54,7 +54,7 @@
    ],
    "produces": "gap-analysis.md",
    "checkpoint": false,
-   "how": "Use only the feature gap table and a short strengths and weaknesses list per competitor. Skip the tracking system, cadence, funding and hiring signals. Include one honest section: 'where a competitor is the better choice'. Mark guesses as guesses."
+   "how": "Use only the feature gap table and a short strengths and weaknesses list per competitor. Skip the tracking system, cadence, funding and hiring signals. Include one honest section: 'where a competitor is the better choice'. Mark guesses as guesses. Do not mark a competitor capability Yes unless the person said it; otherwise write inferred or [to confirm]."
   },
   {
    "id": "map",
@@ -67,7 +67,7 @@
    ],
    "produces": "positioning-map.md",
    "checkpoint": false,
-   "how": "Pick the two axes buyers care about most and draw the map as plain text. Give 2 or 3 ways to stand out, each with a plain-English reason and what would prove it wrong. Skip the long Porter's Five Forces and Blue Ocean analysis unless the person asked."
+   "how": "Pick the two axes buyers care about most and draw the map as plain text. Give 2 or 3 ways to stand out, each with a plain-English reason and what would prove it wrong. Skip the long Porter's Five Forces and Blue Ocean analysis unless the person asked. Do not describe a competitor with words the person did not use (for example solo-only, strict); mark them as a guess. If a competitor's placement is unknown, say so in the text."
   },
   {
    "id": "battlecard",
@@ -80,7 +80,7 @@
    ],
    "produces": "battlecard.md",
    "checkpoint": false,
-   "how": "Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not state competitor motives."
+   "how": "Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not state competitor motives. Do not list a win on a point the gap table marks [to confirm] for us; carry the [to confirm] into the card."
   }
  ],
  "fallbacks": {

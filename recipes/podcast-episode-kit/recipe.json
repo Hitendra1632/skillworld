@@ -47,7 +47,7 @@
    ],
    "produces": "show-notes.md",
    "checkpoint": true,
-   "how": "Write show-notes.md directly from the transcript only. Chapter times must be timestamps that appear in the transcript. Do not invent quotes, guest credentials, links or claims. Use [ADD: ...] for anything missing. Ask at most 2 questions."
+   "how": "Write show-notes.md directly from the transcript only. Chapter times must be timestamps that appear in the transcript. Do not invent quotes, guest credentials, links or claims. Use [ADD: ...] for anything missing. Ask at most 2 questions. Titles, description and takeaways may only use claims the speaker actually made: do not add words like 'online', 'what they would do differently' or benefit claims, and do not turn one anecdote into a general rule."
   },
   {
    "id": "clips",
@@ -60,7 +60,7 @@
    ],
    "produces": "clips-and-posts.md",
    "checkpoint": false,
-   "how": "Use the 'podcast to social' ideas only: list five clips (15 to 60 seconds) with start and end timestamps from the transcript, why each works, and a caption that makes sense without the episode. Add one LinkedIn or X post. No calendars or strategy."
+   "how": "Use the 'podcast to social' ideas only: list five clips (15 to 60 seconds) with a start time taken from the transcript and, for the end, the next timestamp in the transcript as an upper bound (or mark it [to confirm]); never invent an end time, why each works, and a caption that makes sense without the episode. Add one LinkedIn or X post. No calendars or strategy. Captions may only use claims the speaker actually made: no added benefits, 'only', or 'what she would do differently' unless said."
   },
   {
    "id": "cover",
@@ -85,7 +85,7 @@
    ],
    "produces": "show-notes-final.md",
    "checkpoint": true,
-   "how": "Save the complete edited show notes. Compare each quote and timestamp with the transcript and fix mismatches. Add no new facts."
+   "how": "Save the complete edited show notes as show-notes-final.md and the corrected clips as clips-and-posts-final.md, with no edit log inside either file. Put the edit log in a separate edit-notes.md. Compare each quote, timestamp and claim with the transcript and fix mismatches. Unsupported phrases in the clips or notes must be removed, not only flagged. Add no new facts."
   }
  ],
  "fallbacks": {

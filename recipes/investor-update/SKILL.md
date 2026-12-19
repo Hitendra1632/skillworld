@@ -21,7 +21,7 @@ Before asking for inputs, check whether these files from an earlier recipe alrea
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:
-- `figures`: "Paste this period's numbers: revenue (new, expansion, churned), customer counts, cash and burn, sales and marketing spend, gross margin. Say which you do not have."
+- `figures`: "Paste this period's numbers: revenue (new, expansion, contraction, churned), customer counts, cash and burn, sales and marketing spend, gross margin. For a burn multiple or Rule of 40, also give quarterly or total revenue and expenses; otherwise those are not computed. Say which you do not have."
 - `highlights`: "Anything notable this period: wins, hires, problems, asks." (optional)
 2. **Show the plan** (the steps below and the files they will get) and wait for a yes.
 3. **Run the steps in order.** Each step uses the skill named, reads the files listed, and saves its result into `./investor-update-output/`.
@@ -32,10 +32,10 @@ Before asking for inputs, check whether these files from an earlier recipe alrea
 
 ## Steps
 
-- **Step 1. metrics**: use the `startup-metrics-framework` skill. Calculate the key startup metrics and what they mean. Reads: figures. Saves: `metrics.md`. How: This skill is a reference sheet, not a calculator. Work out each metric yourself from the figures, show the arithmetic, and say which metrics cannot be worked out from what was given.
+- **Step 1. metrics**: use the `startup-metrics-framework` skill. Calculate the key startup metrics and what they mean. Reads: figures. Saves: `metrics.md`. How: This skill is a reference sheet, not a calculator. Work out each metric yourself from the figures, show the arithmetic, and say which metrics cannot be worked out from what was given. If contraction MRR is not given, assume 0 and mark it [to confirm]. If quarterly or total revenue and expenses are missing, say burn multiple and Rule of 40 are not computed. After calculating, recheck that every ratio matches its stated formula, with a second pass over NDR and GRR.
 - **Step 2. sheet**: use the `xlsx` skill. Put the numbers and metrics into a tidy spreadsheet. Reads: figures, metrics.md. Saves: `metrics.xlsx`. How: If you cannot create a .xlsx, write metrics.csv and say so.
-- **Step 3. update**: use the `doc-coauthoring` skill. Write the investor update: headline, numbers, wins, problems, asks. Reads: metrics.md, highlights. Saves: `investor-update.md`. How: Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep the update to one or two pages. **Checkpoint: stop and show the person the result.**
-- **Step 4. pdf**: use the `pdf` skill. Produce a one-to-two page PDF of the update. Reads: investor-update.md. Saves: `investor-update.pdf`. How: Add a visible line at the bottom: 'Draft for review. Figures have not been audited.' If you cannot create a PDF, write investor-update.md only and say so.
+- **Step 3. update**: use the `doc-coauthoring` skill. Write the investor update: headline, numbers, wins, problems, asks. Reads: metrics.md, highlights. Saves: `investor-update.md`. How: Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Keep the update to one or two pages. Keep the footer line exactly as specified in the pdf step, and do not state commitments or priorities that were not given. **Checkpoint: stop and show the person the result.**
+- **Step 4. pdf**: use the `pdf` skill. Produce a one-to-two page PDF of the update. Reads: investor-update.md. Saves: `investor-update.pdf`. How: Add a visible line at the bottom: 'Draft for review. Figures have not been audited.' Render the markdown properly (real headings, tables and bold, no raw #, | or * syntax), then look at the PDF to check nothing wraps mid-word. If no PDF library is installed, render with pandoc or the OS print path (cupsfilter on macOS). If you still cannot create a PDF, write investor-update.md only and say so.
 
 ## Fallbacks
 

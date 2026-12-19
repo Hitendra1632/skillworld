@@ -5,7 +5,7 @@
  "audience": "analyst",
  "time_estimate": "45 min",
  "needs": [
-  "code execution"
+  "code execution (pandas, openpyxl, python-pptx or pptxgenjs; if missing, use the step fallbacks)"
  ],
  "inputs": [
   {
@@ -17,6 +17,11 @@
    "name": "question",
    "ask": "What decision or question should the deck answer?",
    "required": true
+  },
+  {
+   "name": "target",
+   "ask": "Optional: any target or goal to compare against (for example a quarterly target).",
+   "required": false
   }
  ],
  "outputs": [
@@ -47,7 +52,7 @@
    ],
    "produces": "analysis.md",
    "checkpoint": true,
-   "how": "Write analysis.md with the key numbers in tables. Flag any incomplete period. Suggest a chart type for each finding. Use only numbers that are in the data."
+   "how": "Read clean-data.xlsx, or clean-data.csv if that is what step 1 saved. Write analysis.md with the key numbers in tables. Compute per-order values only over rows that have a value. Flag any incomplete period; if the latest period has far fewer rows than the others and no target is given, say the question cannot be answered. Suggest a chart type for each finding. Use only numbers that are in the data."
   },
   {
    "id": "theme",
@@ -57,7 +62,8 @@
     "question"
    ],
    "produces": "theme-choice.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "Pick one theme and say why. If you cannot ask the user to choose, pick the best fit and say so."
   },
   {
    "id": "deck",

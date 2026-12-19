@@ -40,7 +40,7 @@
    ],
    "produces": "test-numbers.md",
    "checkpoint": false,
-   "how": "With a small summary table, calculate directly (plain Python is fine); use pandas only for a raw file. Show the formulas and results in test-numbers.md: rates, difference, 95% interval, p-value. Never invent or round away numbers; mark made-up examples EXAMPLE."
+   "how": "With a small summary table, calculate directly (plain Python is fine); use pandas only for a raw file. Show the formulas and results in test-numbers.md: rates, difference, 95% interval, p-value. Never invent or round away numbers; mark made-up examples EXAMPLE. If there is no order-value variance, give revenue per visitor as a point estimate only and flag it [to confirm]."
   },
   {
    "id": "interpret",
@@ -53,7 +53,7 @@
    ],
    "produces": "interpretation.md",
    "checkpoint": true,
-   "how": "Only use the skill's analysis part: go through its checklist (sample size reached, significance, effect size, guardrails, early peeking, segments). Do not design a new test and do not ask setup questions. Write interpretation.md ending with what the result supports, what it does not, and a suggested decision. Ask the person to confirm before the readout."
+   "how": "Only use the skill's analysis part: go through its checklist (sample size reached, significance, effect size, guardrails, early peeking, segments). Do not design a new test and do not ask setup questions. Write interpretation.md ending with what the result supports, what it does not, and a suggested decision. If the test was checked early, state the multiple-looks correction as an approximation (about 0.02 for three looks, rule of thumb, not computed) and say the ab-testing skill has no peeking-correction guidance. Record the checkpoint as 'confirmed by the person' or 'auto-approved (no one to ask)'; ask the person to confirm before the readout."
   },
   {
    "id": "readout",
@@ -66,7 +66,7 @@
    ],
    "produces": "readout.md",
    "checkpoint": false,
-   "how": "Write readout.md in one pass from the files named; do not run the skill's interactive stages. Keep it to one page: question, result, how sure, recommendation, what is not known. End with: 'Draft for the analyst to review before sharing.'"
+   "how": "Write readout.md in one pass from the files named; do not run the skill's interactive stages. Keep it to one page: question, result, how sure, recommendation, what is not known. Avoid contrast phrasing like 'not X but Y'. End with: 'Draft for the analyst to review before sharing.'"
   }
  ],
  "fallbacks": {

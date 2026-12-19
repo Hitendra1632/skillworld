@@ -5,7 +5,7 @@
  "audience": "founder",
  "time_estimate": "40 min",
  "needs": [
-  "code execution"
+  "code execution (a PDF library, or the ability to hand-write a PDF, is helpful but optional)"
  ],
  "inputs": [
   {
@@ -36,7 +36,7 @@
    ],
    "produces": "brand-guide.md",
    "checkpoint": true,
-   "how": "Write brand-guide.md directly; do not run scripts or create other files."
+   "how": "Write brand-guide.md directly; do not run scripts or create other files. Use only facts from the input. Mark any claim not in the input (cadence, market day, web handle, sourcing practices) [to confirm] or leave it out."
   },
   {
    "id": "theme",
@@ -47,7 +47,7 @@
    ],
    "produces": "theme-choice.md",
    "checkpoint": false,
-   "how": "Choose a preset yourself and explain the choice in two sentences; do not ask the person to look through a showcase."
+   "how": "Choose a preset yourself and explain the choice in two sentences; do not ask the person to look through a showcase. Use the preset's palette and fonts only; ignore slide and showcase instructions."
   },
   {
    "id": "visual",
@@ -58,7 +58,8 @@
     "theme-choice.md"
    ],
    "produces": "visual-rules.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "Keep to at most 3 theme colours per piece, not counting the background and text colours; make the poster follow the same rule."
   },
   {
    "id": "banner",
@@ -70,7 +71,8 @@
     "banner_platforms"
    ],
    "produces": "banner-brief.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "If banner_platforms is blank, default to website header, LinkedIn cover and Instagram post. A written brief only is acceptable; do not render images. Mark sizes and any claim not in the input [to confirm]."
   },
   {
    "id": "poster",
@@ -82,7 +84,7 @@
    ],
    "produces": "poster.pdf",
    "checkpoint": true,
-   "how": "If you cannot create a PDF or image, write poster.md as a layout outline (headline, sub-line, blocks, colours, fonts) and say so."
+   "how": "Use FreeSans if installed, otherwise Helvetica/Arial. Keep the headline clear of colour bands and check the preview image. No design-philosophy .md needed; skip it. If no PDF library is installed, hand-write a simple PDF; if you cannot create a PDF or image, write poster.md as a layout outline (headline, sub-line, blocks, colours, fonts) and say so. Print only facts from the input; mark anything else [to confirm] on the poster itself or leave it out."
   }
  ],
  "fallbacks": {},

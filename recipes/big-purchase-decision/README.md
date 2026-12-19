@@ -2,7 +2,7 @@
 
 Work out what you need, score your options in a spreadsheet and get a tough second opinion before you spend.
 
-**For:** everyday · **Time:** 30 min · **Needs:** code execution
+**For:** everyday · **Time:** 30 min · **Needs:** code execution, Python library openpyxl (for the .xlsx step)
 
 ## Steps
 

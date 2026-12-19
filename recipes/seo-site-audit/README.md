@@ -14,4 +14,4 @@ Find why a site is not ranking and get a prioritised fix list.
 
 ## Try it
 
-> Run the seo-site-audit recipe for: <my website address>
+> Run the seo-site-audit recipe for: <my website address>. If the site cannot be reached, still produce a plan from my description, marked as simulated.

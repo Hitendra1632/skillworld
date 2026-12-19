@@ -26,10 +26,10 @@ Never skip a step silently.
 
 ## Steps
 
-- **Step 1. map**: use the `documentation-and-adrs` skill. Map the code and write the architecture notes. Reads: project_path. Saves: `architecture.md`. How: Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. **Checkpoint: stop and show the person the result.**
-- **Step 2. risks**: use the `security-audit` skill. List security and reliability risks. Reads: project_path, architecture.md. Saves: `risk-list.md`. How: Do a focused read-only review; do not run scripts or change files.
+- **Step 1. map**: use the `documentation-and-adrs` skill. Map the code and write the architecture notes. Reads: project_path. Saves: `architecture.md`. How: Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. End with a section listing which files were read in full and which only by grep. **Checkpoint: stop and show the person the result.**
+- **Step 2. risks**: use the `security-audit` skill. List security and reliability risks. Reads: project_path, architecture.md. Saves: `risk-list.md`. How: Do a focused read-only review; do not run scripts or change files, except the project's own test command (report pass or fail). Read the whole CI workflow file and every script that handles untrusted text. Mark each finding as confirmed (file and line) or [to confirm]; check .gitignore and the workflow before claiming anything about committed files.
 - **Step 3. ideas**: use the `codebase-design` skill. Suggest simplifications and design improvements. Reads: project_path, architecture.md, risk-list.md. Saves: `improvement-ideas.md`.
-- **Step 4. guide**: use the `doc-coauthoring` skill. Write an onboarding guide for the next person: what it is, how to run it, where things live, risks, first tasks. Reads: architecture.md, risk-list.md, improvement-ideas.md. Saves: `onboarding-guide.md`. How: Write it in one pass from the files named. Do not run the skill's interactive stages.
+- **Step 4. guide**: use the `doc-coauthoring` skill. Write an onboarding guide for the next person: what it is, how to run it, where things live, risks, first tasks. Reads: architecture.md, risk-list.md, improvement-ideas.md. Saves: `onboarding-guide.md`. How: Write it in one pass from the files named. Do not run the skill's interactive stages. Carry over every [to confirm] marker; never turn one into a plain fact.
 
 ## Fallbacks
 

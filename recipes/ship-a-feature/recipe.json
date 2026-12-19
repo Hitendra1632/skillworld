@@ -43,7 +43,7 @@
    ],
    "produces": "spec.md",
    "checkpoint": true,
-   "how": "Write the spec into the output folder. Do not post it to an issue tracker unless the person asks."
+   "how": "Read the to-spec SKILL.md and follow it directly with the inputs given (no interview, no issue-tracker publishing); write spec.md into the output folder. If the request is thin, ask up to 3 clarifying questions first. If to-spec cannot be run, use interview-me."
   },
   {
    "id": "plan",
@@ -54,7 +54,7 @@
    ],
    "produces": "plan.md",
    "checkpoint": true,
-   "how": "Save plan.md in the output folder; ignore any docs/ path or helper sub-skills the skill mentions."
+   "how": "Save plan.md in the output folder; ignore any docs/ path or helper sub-skills the skill mentions. List superpowers:* header lines and commit steps but do not run them unless the person asked for git commits."
   },
   {
    "id": "build",
@@ -67,7 +67,7 @@
    ],
    "produces": "code-and-tests.md",
    "checkpoint": false,
-   "how": "Write the failing tests first and run them, then write the code until they pass. Summarise what changed, with the test results, in code-and-tests.md."
+   "how": "Write the failing tests first and run them, then write the code until they pass. Save the failing and passing runs as logs. code-and-tests.md is an index of changed files, the red/green test output and any commands run."
   },
   {
    "id": "review",
@@ -78,7 +78,8 @@
     "spec.md"
    ],
    "produces": "review.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "Skip review axes that do not apply (for example web or accessibility) when the project is not a web app."
   },
   {
    "id": "pr",
@@ -105,8 +106,8 @@
   }
  ],
  "fallbacks": {
-  "build": [
-   "tdd"
+  "spec": [
+   "interview-me"
   ]
  },
  "first_prompt": "Run the ship-a-feature recipe for: <describe the feature>",

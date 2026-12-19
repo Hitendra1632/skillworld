@@ -5,4 +5,4 @@
 
 Assumptions (interactive questioning skipped): audience = solo freelancers (designers, developers, writers) with 3-10 active clients; success = 200 waitlist sign-ups and 30 paying beta users in 8 weeks; budget near zero, founder-led; launch in about 8 weeks; no real competitor facts were looked up (no web access), so competitor names are categories only.
 Checkpoints: "checkpoint reached; approved in this example".
-Binary note: python-pptx is not installed, so the deck is an outline (pitch-deck.pptx.md).
+Binary note: python-pptx is not installed, so the deck is an outline (pitch-deck.md).

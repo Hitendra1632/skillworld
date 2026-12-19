@@ -17,6 +17,7 @@ Never skip a step silently.
 
 1. **Collect everything up front, in plain language.** Ask for:
 - `client_info`: "Who is the client and what do they need? Paste any notes or their brief."
+- `discovery_notes`: "Optional: call notes or a transcript with the client." (optional)
 - `my_services`: "What do you offer and what is your experience?"
 - `nda_details`: "For the NDA: both parties' legal names and addresses, and the governing law. (optional; placeholders are used if skipped)" (optional)
 2. **Show the plan** (the steps below and the files they will get) and wait for a yes.
@@ -28,11 +29,11 @@ Never skip a step silently.
 
 ## Steps
 
-- **Step 1. insights**: use the `customer-research` skill. Turn the client's notes into clear conclusions about what they need. Reads: client_info. Saves: `client-insights.md`.
-- **Step 2. offer**: use the `offers` skill. Shape a stronger offer: scope, bonuses, guarantee. Reads: client-insights.md, my_services. Saves: `offer.md`.
-- **Step 3. pricing**: use the `pricing` skill. Set a price and options for the work. Reads: client-insights.md, offer.md, my_services. Saves: `pricing.md`. How: This skill is built for software pricing. Adapt it to a fixed-price or day-rate service and give two or three package options.
-- **Step 4. proposal**: use the `doc-coauthoring` skill. Write the proposal. Reads: client-insights.md, offer.md, pricing.md. Saves: `proposal.md`. How: Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. End with a line: 'Draft for the freelancer to review before sending.' **Checkpoint: stop and show the person the result.**
-- **Step 5. word**: use the `docx` skill. Produce the proposal as a Word document. Reads: proposal.md. Saves: `proposal.docx`.
+- **Step 1. insights**: use the `customer-research` skill. Turn the client's notes into clear conclusions about what they need. Reads: client_info, discovery_notes. Saves: `client-insights.md`. How: With only a brief and no discovery_notes, output hypotheses with confidence levels plus discovery questions to ask the client; invent no quotes.
+- **Step 2. offer**: use the `offers` skill. Shape a stronger offer: scope, bonuses, guarantee. Reads: client-insights.md, my_services. Saves: `offer.md`. How: Keep scope and support length modest; pricing may adjust tiers, so mark the offer as tier-dependent.
+- **Step 3. pricing**: use the `pricing` skill. Set a price and options for the work. Reads: client-insights.md, offer.md, my_services. Saves: `pricing.md`. How: This skill is built for software pricing. Adapt it to a fixed-price or day-rate service and give two or three package options. Mark every price, payment term and support length [to confirm] unless the freelancer gave it. Afterward reconcile with offer.md: update offer.md or note which tier each scope item, bonus and support period belongs to.
+- **Step 4. proposal**: use the `doc-coauthoring` skill. Write the proposal. Reads: client-insights.md, offer.md, pricing.md. Saves: `proposal.md`. How: Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. End with a line: 'Draft for the freelancer to review before sending.' If packages differ, list features per tier (or copy the tier table from pricing.md); do not present the top-tier feature set as the base deliverable. Mark every price and payment term [to confirm] if the freelancer has not given them. **Checkpoint: stop and show the person the result.**
+- **Step 5. word**: use the `docx` skill. Produce the proposal as a Word document. Reads: proposal.md. Saves: `proposal.docx`. How: If python-docx or node docx is missing, write proposal-outline.md (headings and tables as markdown) and say it is an outline. Save all files in ./win-a-client-output/.
 - **Step 6. nda**: use the `draft-nda` skill. Draft a mutual NDA for a lawyer to review. Reads: client_info, my_services, nda_details. Saves: `nda-draft.md`. How: Fill what you know and use clear [PLACEHOLDERS] for the rest. Add at the top: 'Draft for a qualified lawyer to review. This is not legal advice.'
 
 ## Fallbacks

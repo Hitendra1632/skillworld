@@ -2,7 +2,7 @@
 
 Find your real story, draft the essay or statement to the funder's rules, make it sound like you and trim it to the word limit.
 
-**For:** student · **Time:** 45 min · **Needs:** code execution
+**For:** student · **Time:** 45 min · **Needs:** nothing
 
 ## Steps
 

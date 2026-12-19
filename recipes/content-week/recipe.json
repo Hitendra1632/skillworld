@@ -5,13 +5,18 @@
  "audience": "marketer",
  "time_estimate": "40 min",
  "needs": [
-  "code execution"
+  "nothing"
  ],
  "inputs": [
   {
    "name": "topic_and_audience",
    "ask": "What topic, and who is the audience?",
    "required": true
+  },
+  {
+   "name": "product_name",
+   "ask": "Product or company name, plus any facts about it you want stated. (optional)",
+   "required": false
   },
   {
    "name": "goal",
@@ -30,7 +35,8 @@
   "article.md",
   "social-posts.md",
   "newsletter.md",
-  "image-briefs.md"
+  "image-briefs.md",
+  "article-draft.md"
  ],
  "steps": [
   {
@@ -39,11 +45,12 @@
    "goal": "Plan the week's content and the order to publish it.",
    "takes": [
     "topic_and_audience",
-    "goal"
+    "goal",
+    "product_name"
    ],
    "produces": "content-plan.md",
    "checkpoint": true,
-   "how": "Use the goal if given. Plan seven days: what to publish, where, and in what order."
+   "how": "Use the goal if given. Plan seven days: what to publish, where, and in what order. Save files to the folder the person names, otherwise ./content-week-output/. Do not state product features or customer facts the person did not give; mark them [to confirm]."
   },
   {
    "id": "brief",
@@ -51,10 +58,12 @@
    "goal": "Write a detailed brief for the main article.",
    "takes": [
     "topic_and_audience",
-    "content-plan.md"
+    "content-plan.md",
+    "website_url"
    ],
    "produces": "article-brief.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "No site or web access: skip competitor scoring and website relevance, mark gaps [to confirm], but still output meta title and description, internal-link placeholders, a target word count and FAQ answers."
   },
   {
    "id": "draft",
@@ -65,7 +74,7 @@
    ],
    "produces": "article-draft.md",
    "checkpoint": true,
-   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts."
+   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages or reader testing; ask the person only for missing facts. Match the brief's target word count (within about 10%). Write each section to its planned word count."
   },
   {
    "id": "human",
@@ -75,27 +84,32 @@
     "article-draft.md"
    ],
    "produces": "article.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "Check for and remove not-X-but-Y constructions and stock phrases. Keep placeholders and [to confirm] markers. If the skill's scripts cannot run, do the pass by hand and say so."
   },
   {
    "id": "social",
    "skill": "social",
    "goal": "Turn the article into five social posts.",
    "takes": [
-    "article.md"
+    "article.md",
+    "product_name"
    ],
    "produces": "social-posts.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Do not state product features or customer facts the person did not give; mark them [to confirm]."
   },
   {
    "id": "news",
    "skill": "copywriting",
    "goal": "Write a short newsletter that points to the article.",
    "takes": [
-    "article.md"
+    "article.md",
+    "product_name"
    ],
    "produces": "newsletter.md",
-   "checkpoint": false
+   "checkpoint": false,
+   "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Do not state product features or customer facts the person did not give; mark them [to confirm]."
   },
   {
    "id": "images",

@@ -1,80 +1,81 @@
 {
- "slug": "api-docs-from-code",
- "title": "Write the docs for your code's public functions",
- "one_liner": "Read the code, list what each public function really does, and write a reference page with examples that have been run.",
- "audience": "developer",
- "time_estimate": "30 min",
- "needs": [
-  "code execution",
-  "access to your project folder"
- ],
- "inputs": [
-  {
-   "name": "code_location",
-   "ask": "Which folder or files hold the code to document? Say which functions or endpoints are public.",
-   "required": true
-  },
-  {
-   "name": "audience_for_docs",
-   "ask": "Who will read the docs, and what do they already know?",
-   "required": false
-  }
- ],
- "outputs": [
-  "api-notes.md",
-  "api-reference.md",
-  "api-reference-hads.md"
- ],
- "steps": [
-  {
-   "id": "inventory",
-   "skill": "api-and-interface-design",
-   "goal": "List every public function, what it returns, how it fails, and where it behaves inconsistently.",
-   "takes": [
-    "code_location"
-   ],
-   "produces": "api-notes.md",
-   "checkpoint": true,
-   "how": "Do not change or redesign the code. Read it and write api-notes.md: a table of functions, returns and errors, then a short list of inconsistencies a caller could trip over. Ask the person to confirm the list before the next step."
-  },
-  {
-   "id": "reference",
-   "skill": "documentation-and-adrs",
-   "goal": "Write a one-page reference with a short example for each function.",
-   "takes": [
+  "slug": "api-docs-from-code",
+  "title": "Write the docs for your code's public functions",
+  "one_liner": "Read the code, list what each public function really does, and write a reference page with examples that have been run.",
+  "audience": "developer",
+  "time_estimate": "30 min",
+  "needs": [
+    "code execution",
+    "access to your project folder",
+    "output goes to ./api-docs-from-code-output/ unless you name another folder"
+  ],
+  "inputs": [
+    {
+      "name": "code_location",
+      "ask": "Which folder or files hold the code to document? Give an absolute path (or confirm the working directory if you give a relative one). Say which functions or endpoints are public.",
+      "required": true
+    },
+    {
+      "name": "audience_for_docs",
+      "ask": "Who will read the docs, and what do they already know?",
+      "required": false
+    }
+  ],
+  "outputs": [
     "api-notes.md",
-    "code_location",
-    "audience_for_docs"
-   ],
-   "produces": "api-reference.md",
-   "checkpoint": false,
-   "how": "Write only api-reference.md in the output folder. Do not write decision records or edit comments in the source. Run every example against the real code and fix the page if one is wrong. Put the inconsistencies under 'Known quirks'."
+    "api-reference.md",
+    "api-reference-hads.md"
+  ],
+  "steps": [
+    {
+      "id": "inventory",
+      "skill": "api-and-interface-design",
+      "goal": "List every public function, what it returns, how it fails, and where it behaves inconsistently.",
+      "takes": [
+        "code_location"
+      ],
+      "produces": "api-notes.md",
+      "checkpoint": true,
+      "how": "Do not change or redesign the code. Read it and write api-notes.md: a table of functions, returns and errors, then a short list of inconsistencies a caller could trip over. Ask the person to confirm the list before the next step. Do not write test or approval remarks (such as 'pre-approved') into api-notes.md; record the checkpoint outcome in chat."
+    },
+    {
+      "id": "reference",
+      "skill": "documentation-and-adrs",
+      "goal": "Write a one-page reference with a short example for each function.",
+      "takes": [
+        "api-notes.md",
+        "code_location",
+        "audience_for_docs"
+      ],
+      "produces": "api-reference.md",
+      "checkpoint": false,
+      "how": "Write only api-reference.md in the output folder. Do not write decision records or edit comments in the source. Run every example against the real code and fix the page if one is wrong. Put the inconsistencies under 'Known quirks'. Replay the examples in the order shown on the page, in one fresh process, and make sure the shown outputs match; do not reference helper scripts. If examples are not run together, say a few are illustrative."
+    },
+    {
+      "id": "ai-version",
+      "skill": "hads",
+      "goal": "Make a compact version that both people and AI tools can read quickly.",
+      "takes": [
+        "api-reference.md"
+      ],
+      "produces": "api-reference-hads.md",
+      "checkpoint": false,
+      "how": "Convert the facts in api-reference.md only; do not add new claims. Mark anything unverified with the [?] block. If the person does not want this format, skip the step."
+    }
+  ],
+  "fallbacks": {
+    "reference": [
+      "doc-coauthoring"
+    ]
   },
-  {
-   "id": "ai-version",
-   "skill": "hads",
-   "goal": "Make a compact version that both people and AI tools can read quickly.",
-   "takes": [
-    "api-reference.md"
-   ],
-   "produces": "api-reference-hads.md",
-   "checkpoint": false,
-   "how": "Convert the facts in api-reference.md only; do not add new claims. Mark anything unverified with the [?] block. If the person does not want this format, skip the step."
-  }
- ],
- "fallbacks": {
-  "reference": [
-   "doc-coauthoring"
-  ]
- },
- "first_prompt": "Run the api-docs-from-code recipe. The code is in <folder>. The people who will use it are <describe them>.",
- "version": "1.0.0",
- "category": "build-software",
- "difficulty": "standard",
- "related": [
-  "inherit-a-codebase",
-  "bug-to-fix-with-tests"
- ],
- "featured": false,
- "added": "2026-12-20"
+  "first_prompt": "Run the api-docs-from-code recipe. The code is in <folder>. The people who will use it are <describe them>.",
+  "version": "1.0.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "related": [
+    "inherit-a-codebase",
+    "bug-to-fix-with-tests"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
 }

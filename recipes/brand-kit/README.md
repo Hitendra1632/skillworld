@@ -2,7 +2,7 @@
 
 A voice guide, visual rules, a colour and font theme, a banner and a poster.
 
-**For:** founder · **Time:** 40 min · **Needs:** code execution
+**For:** founder · **Time:** 40 min · **Needs:** code execution (a PDF library, or the ability to hand-write a PDF, is helpful but optional)
 
 ## Steps
 

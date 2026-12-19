@@ -26,10 +26,10 @@ Never skip a step silently.
 
 ## Steps
 
-- **Step 1. audit**: use the `seo-audit` skill. Find out why the site is not ranking or lost traffic. Reads: website_url. Saves: `audit.md`. How: Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes. **Checkpoint: stop and show the person the result.**
-- **Step 2. technical**: use the `seo-technical` skill. Check speed, rendering and security headers (the audit already covers crawling and indexing). Reads: website_url, audit.md. Saves: `technical.md`. How: If the skill's helper scripts are not available, fetch the pages directly where you can; otherwise say what you could not check.
-- **Step 3. briefs**: use the `seo-content-brief` skill. Write briefs for the three highest-value pages to fix or create. Reads: audit.md. Saves: `content-briefs.md`.
-- **Step 4. schema**: use the `schema` skill. Check and suggest structured data for the key pages. Reads: website_url, audit.md. Saves: `schema-fixes.md`.
+- **Step 1. audit**: use the `seo-audit` skill. Find out why the site is not ranking or lost traffic. Reads: website_url. Saves: `audit.md`. How: Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes. If best-selling product or page names are unknown, mark them [to confirm] and ask the person for them. **Checkpoint: stop and show the person the result.**
+- **Step 2. technical**: use the `seo-technical` skill. Check speed, rendering and security headers (the audit already covers crawling and indexing). Reads: website_url, audit.md. Saves: `technical.md`. How: Do not repeat crawling, indexing, redirect or status-code checks; link to audit.md instead. If the skill's helper scripts are not available, fetch the pages directly where you can; otherwise say what you could not check.
+- **Step 3. briefs**: use the `seo-content-brief` skill. Write briefs for the three highest-value pages to fix or create. Reads: audit.md. Saves: `content-briefs.md`. How: If you cannot research live results, say so, skip competitor scoring and mark volumes and word counts [to confirm].
+- **Step 4. schema**: use the `schema` skill. Check and suggest structured data for the key pages. Reads: website_url, audit.md, content-briefs.md. Saves: `schema-fixes.md`. How: Reuse the page titles from content-briefs.md for the examples.
 - **Step 5. sitemap**: use the `seo-sitemap` skill. Check the sitemap and note what to change. Reads: website_url. Saves: `sitemap-notes.md`. How: If helper scripts are not available, fetch /robots.txt and /sitemap.xml directly.
 
 ## Fallbacks

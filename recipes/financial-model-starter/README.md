@@ -2,7 +2,7 @@
 
 Turn what you know about your business into assumptions, three 12-month cases, key numbers and a workbook, as a draft for your accountant to review.
 
-**For:** legal-finance · **Time:** 40 min · **Needs:** code execution
+**For:** legal-finance · **Time:** 40 min · **Needs:** code execution, a spreadsheet library (openpyxl or similar) or LibreOffice, for the .xlsx
 
 ## Steps
 

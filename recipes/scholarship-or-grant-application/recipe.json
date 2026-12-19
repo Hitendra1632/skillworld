@@ -5,7 +5,7 @@
  "audience": "student",
  "time_estimate": "45 min",
  "needs": [
-  "code execution"
+  "nothing"
  ],
  "inputs": [
   {
@@ -41,7 +41,7 @@
    ],
    "produces": "my-story.md",
    "checkpoint": true,
-   "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached, and focus on why this matters to the person, one specific moment, and what they will do with the money. Read the prompt and about_me first so you do not ask what they answer. Write the restated story (the one moment, the point, the plan for the funds, what is not to be mentioned) directly into my-story.md in the output folder. Do not save anywhere else and do not hand off."
+   "how": "This skill is interactive: ask at most 4 questions, one at a time, each with your best guess attached, and focus on why this matters to the person, one specific moment, and what they will do with the money. Read the prompt and about_me first so you do not ask what they answer. Write the restated story (the one moment, the point, the plan for the funds, what is not to be mentioned) directly into my-story.md in the output folder. Do not save anywhere else and do not hand off. If no user is available, answer each question with a guess labelled [guess, to confirm] and do not carry guesses into later steps as facts. Put in 'not to be mentioned' only what the person said."
   },
   {
    "id": "draft",
@@ -54,7 +54,7 @@
    ],
    "produces": "application-draft.md",
    "checkpoint": false,
-   "how": "Do not run the skill's three interactive stages or reader testing. Write the draft in one pass from the files named, in the first person, answering the prompt directly and staying near the word limit. Use only facts the person gave; mark any missing fact as [ADD: ...] instead of inventing it. Offer the co-authoring review as optional afterwards."
+   "how": "Do not run the skill's three interactive stages or reader testing. Write the draft in one pass from the files named, in the first person, answering the prompt directly and staying near the word limit. Use only facts the person gave; mark any missing fact as [ADD: ...] instead of inventing it. Offer the co-authoring review as optional afterwards. Do not claim causes or links the person did not give. End with a short 'source check': each factual claim next to its source line in about_me, or [ADD]."
   },
   {
    "id": "voice",
@@ -66,7 +66,7 @@
    ],
    "produces": "application-voice.md",
    "checkpoint": false,
-   "how": "Edit prose only. Keep every fact, number, name and [ADD: ...] marker. Use the writing sample for style if given. Write to a new file; do not overwrite application-draft.md."
+   "how": "Edit prose only. Keep every fact, number, name and [ADD: ...] marker. Use the writing sample for style if given. Write to a new file; do not overwrite application-draft.md. Do not add or change facts, dates, seasons or causes; if a sentence needs a detail, use [ADD]."
   },
   {
    "id": "finish",
@@ -78,7 +78,7 @@
    ],
    "produces": "application-final.md",
    "checkpoint": true,
-   "how": "Run the clarity and proofreading passes; do not add facts. Put the final text first, then a short checklist: word count against the limit, each thing the funder says it looks for (met or not), and any [ADD: ...] left to fill. End with: 'Your words and your facts: check everything is true before you submit.'"
+   "how": "Run the clarity and proofreading passes; do not add facts. Remove any fact, number or claim not in about_me or the earlier files, and flag any sentence you cannot trace to the inputs. Put the final text first, then a short checklist: word count against the limit, each thing the funder says it looks for (met or not), and any [ADD: ...] left to fill. End with: 'Your words and your facts: check everything is true before you submit.'"
   }
  ],
  "fallbacks": {

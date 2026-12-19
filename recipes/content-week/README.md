@@ -2,7 +2,7 @@
 
 A week of content from one topic: plan, article, social posts, newsletter and image ideas.
 
-**For:** marketer · **Time:** 40 min · **Needs:** code execution
+**For:** marketer · **Time:** 40 min · **Needs:** nothing
 
 ## Steps
 

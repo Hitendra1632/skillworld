@@ -16,7 +16,7 @@ Never skip a step silently.
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:
-- `code_location`: "Which folder or files hold the code to document? Say which functions or endpoints are public."
+- `code_location`: "Which folder or files hold the code to document? Give an absolute path (or confirm the working directory if you give a relative one). Say which functions or endpoints are public."
 - `audience_for_docs`: "Who will read the docs, and what do they already know?" (optional)
 2. **Show the plan** (the steps below and the files they will get) and wait for a yes.
 3. **Run the steps in order.** Each step uses the skill named, reads the files listed, and saves its result into `./api-docs-from-code-output/`.
@@ -27,8 +27,8 @@ Never skip a step silently.
 
 ## Steps
 
-- **Step 1. inventory**: use the `api-and-interface-design` skill. List every public function, what it returns, how it fails, and where it behaves inconsistently. Reads: code_location. Saves: `api-notes.md`. How: Do not change or redesign the code. Read it and write api-notes.md: a table of functions, returns and errors, then a short list of inconsistencies a caller could trip over. Ask the person to confirm the list before the next step. **Checkpoint: stop and show the person the result.**
-- **Step 2. reference**: use the `documentation-and-adrs` skill. Write a one-page reference with a short example for each function. Reads: api-notes.md, code_location, audience_for_docs. Saves: `api-reference.md`. How: Write only api-reference.md in the output folder. Do not write decision records or edit comments in the source. Run every example against the real code and fix the page if one is wrong. Put the inconsistencies under 'Known quirks'.
+- **Step 1. inventory**: use the `api-and-interface-design` skill. List every public function, what it returns, how it fails, and where it behaves inconsistently. Reads: code_location. Saves: `api-notes.md`. How: Do not change or redesign the code. Read it and write api-notes.md: a table of functions, returns and errors, then a short list of inconsistencies a caller could trip over. Ask the person to confirm the list before the next step. Do not write test or approval remarks (such as 'pre-approved') into api-notes.md; record the checkpoint outcome in chat. **Checkpoint: stop and show the person the result.**
+- **Step 2. reference**: use the `documentation-and-adrs` skill. Write a one-page reference with a short example for each function. Reads: api-notes.md, code_location, audience_for_docs. Saves: `api-reference.md`. How: Write only api-reference.md in the output folder. Do not write decision records or edit comments in the source. Run every example against the real code and fix the page if one is wrong. Put the inconsistencies under 'Known quirks'. Replay the examples in the order shown on the page, in one fresh process, and make sure the shown outputs match; do not reference helper scripts. If examples are not run together, say a few are illustrative.
 - **Step 3. ai-version**: use the `hads` skill. Make a compact version that both people and AI tools can read quickly. Reads: api-reference.md. Saves: `api-reference-hads.md`. How: Convert the facts in api-reference.md only; do not add new claims. Mark anything unverified with the [?] block. If the person does not want this format, skip the step.
 
 ## Fallbacks
