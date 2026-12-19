@@ -1,0 +1,1 @@
+Options for Ledgerly (EXAMPLE amounts, adapted from fixed-price service, not SaaS tiers): A Audit [EXAMPLE 900]; B Clear Flow, 6 screens [EXAMPLE 2,100]; C Clear Flow + 1 month retainer [EXAMPLE 3,400]. Recommend B. Payment 50/50.

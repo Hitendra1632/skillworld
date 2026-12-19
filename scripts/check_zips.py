@@ -38,5 +38,23 @@ if os.path.exists(rp):
         if rc["bytes"] > 60 * 1024 * 1024: errs.append("bundle very large")
         if errs: bad += 1; print("FAIL recipe", rc["slug"], "; ".join(errs))
     print(f"checked {nrec} recipe ZIPs")
+fp = os.path.join(ROOT, "data", "orchestrations.json")
+nflow = 0
+if os.path.exists(fp):
+    for f in json.load(open(fp)):
+        nflow += 1; errs = []; want = f"flow-{f['slug']}"
+        c = zipfile.ZipFile(os.path.join(ROOT, f["conductor_zip"])); cn = c.namelist()
+        if {n.split("/")[0] for n in cn} != {want}: errs.append("conductor top-level folder")
+        if f"{want}/SKILL.md" not in cn: errs.append("conductor SKILL.md missing")
+        else:
+            m = re.search(r"^name:\s*(\S+)", c.read(f"{want}/SKILL.md").decode("utf-8", "replace"), re.M)
+            if not m or m.group(1) != want: errs.append("conductor frontmatter name")
+        for need in (f"{want}/templates/STATE.md", f"{want}/SOURCE.md"):
+            if need not in cn: errs.append(f"conductor missing {need.split('/')[-1]}")
+        b = zipfile.ZipFile(os.path.join(ROOT, f["zip_file"])); bn = b.namelist(); top = f"{f['slug']}-workflow"
+        for need in [f"{top}/START-HERE.md", f"{top}/{want}.zip"] + [f"{top}/recipe-{r}.zip" for r in f["recipes"]] + [f"{top}/{n}.zip" for n in f["skills"]]:
+            if need not in bn: errs.append(f"bundle missing {need.split('/')[-1]}")
+        if errs: bad += 1; print("FAIL workflow", f["slug"], "; ".join(errs))
+    print(f"checked {nflow} workflow ZIPs")
 print(f"checked {len(rows)} ZIPs, {bad} problems")
 sys.exit(1 if bad else 0)

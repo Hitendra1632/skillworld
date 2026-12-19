@@ -140,7 +140,7 @@ PRERENDER = 24   # cards in the HTML; the rest are added from skills.json by app
 def page(title, desc, body, root, path):
     canon = f"{BASE}/{path}"
     nav = (f'<header class="top"><div class="wrap"><a class="logo" href="{root or "./"}">{LOGO} skillworld</a><nav class="nav" aria-label="Main">'
-           f'<a class="hide-s" href="{root}#recipes">Recipes</a><a class="hide-s" href="{root}#browse">Skills</a><a class="hide-s" href="{root}#install">Install</a><a class="hide-s" href="{root}#how-we-rank">How we rank</a>'
+           f'<a class="hide-s" href="{root}#recipes">Recipes</a><a class="hide-s" href="{root}#workflows">Workflows</a><a class="hide-s" href="{root}#browse">Skills</a><a class="hide-s" href="{root}#install">Install</a><a class="hide-s" href="{root}#how-we-rank">How we rank</a>'
            f'<a href="{REPO}">GitHub</a><button id="theme" class="iconbtn" aria-label="Toggle dark mode" type="button">'
            f'<span class="moon">{I_MOON}</span><span class="sun">{I_SUN}</span></button></nav></div></header>')
     foot = (f'<footer><div class="wrap"><div class="cols"><div><a class="logo" href="{root or "./"}">{LOGO} skillworld</a>'
@@ -248,6 +248,38 @@ def recipe_install(rc, root):
     return tabs + app + code
 
 
+def flow_install(f, root):
+    uid = "f-" + f["slug"]
+    sh = f"curl -fsSL {BASE}/install.sh | bash -s -- "
+    winps = cmd("irm " + BASE + "/install.ps1 -OutFile install.ps1; .\\install.ps1 -Flow " + f["slug"])
+    app = (f'<div id="p1-{uid}" role="tabpanel" aria-labelledby="t1-{uid}" class="panel"><h3>Add it to the Claude app</h3>'
+           f'<div style="margin:16px 0"><a class="btn" data-dl href="{f["download_url"]}" download>{I_DL}<span>Download the workflow (free)</span></a></div>'
+           f'<div class="ol"><div>{mock(1, f["slug"] + "-workflow")}<b>1. Download and unzip</b><small>You will see the workflow ZIP, one ZIP per recipe and one per skill. Do not unzip those.</small></div>'
+           f'<div>{mock(2)}<b>2. Upload each ZIP</b><small>In Claude: Plugins, Add, Upload plugin. Start with flow-{E(f["slug"])}.zip, then the recipe-... ones, then the rest.</small></div>'
+           f'<div>{mock(3, "flow-" + f["slug"])}<b>3. Tell Claude the goal</b><small>Paste the line below. Claude shows the map, asks what it needs and saves progress in a STATE.md file.</small></div></div>'
+           f'{cmd(f["first_prompt"])}<p class="note">First time? Turn on <b>Code execution and file creation</b> in Settings, Capabilities. '
+           f'<a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Official guide</a>.</p></div>')
+    code = (f'<div id="p2-{uid}" role="tabpanel" aria-labelledby="t2-{uid}" class="panel" hidden><h3>Install it in Claude Code</h3>'
+            f'<p>One command installs the workflow, its recipes and every skill into <code>~/.claude/skills/</code>, after checking each download.</p>{cmd(sh + "--flow " + f["slug"])}'
+            f'<p class="note">On Windows, use PowerShell:</p>{winps}<p>Then start Claude Code and say:</p>{cmd(f["first_prompt"])}'
+            f'<p class="note">Come back any day and say it again: it reads its STATE.md and picks up where you stopped.</p></div>')
+    tabs = (f'<div class="tabs" role="tablist" aria-label="Install method"><button class="tab" role="tab" id="t1-{uid}" aria-selected="true" aria-controls="p1-{uid}" type="button">Claude app</button>'
+            f'<button class="tab" role="tab" id="t2-{uid}" aria-selected="false" tabindex="-1" aria-controls="p2-{uid}" type="button">Claude Code</button></div>')
+    return tabs + app + code
+
+
+def timeline(f):
+    dots = "".join(f'<li class="{"rep" if s.get("repeat") else ""}{" gt" if s.get("gate") else ""}"><i></i><span>{E(s["title"])}</span></li>' for s in f["stages"])
+    return f'<ol class="tl" aria-label="Stages">{dots}</ol>'
+
+
+def flow_card(f, root=""):
+    text = " ".join([f["title"], f["one_liner"], f["audience"], " ".join(f["recipes"]), " ".join(s["title"] for s in f["stages"])]).lower()
+    return (f'<article class="rc fc" data-t="{E(text)}"><span class="aud" data-aud="{E(f["audience"])}">{E(f["audience"])}</span><h3><a href="{root}workflows/{f["slug"]}/">{E(f["title"])}</a></h3><p>{E(f["one_liner"])}</p>'
+            f'{timeline(f)}<div class="rmeta"><span>{len(f["stages"])} stages</span><span>{len(f["recipes"])} recipes</span><span>{E(f["duration"])}</span><span>Free</span></div>'
+            f'<a class="btn" href="{root}workflows/{f["slug"]}/#get">Get this workflow</a></article>')
+
+
 def recipe_card(rc, root=""):
     chain = "".join(f'<span>{E(s["skill"])}</span>' for s in rc["steps"][:4]) + (f'<span class="more">+{len(rc["steps"]) - 4}</span>' if len(rc["steps"]) > 4 else "")
     outs = ", ".join(rc["outputs"][:4]) + ("…" if len(rc["outputs"]) > 4 else "")
@@ -269,6 +301,7 @@ def main():
     meta = {m["repo"]: m for m in J("data/repo-meta.json")}
     packs = J("data/packs.json") if os.path.exists(os.path.join(ROOT, "data/packs.json")) else []
     recipes = J("data/recipes.json") if os.path.exists(os.path.join(ROOT, "data/recipes.json")) else []
+    flows = J("data/orchestrations.json") if os.path.exists(os.path.join(ROOT, "data/orchestrations.json")) else []
     today = summary["updated"][:10]
     FOOT = f"Updated {today} · {summary['skills']:,} skills scored from {summary['repos']} repos"
     changelog = load_changelog()
@@ -320,7 +353,7 @@ def main():
 
     # --- output dirs and static files ---
     shutil.rmtree(SITE, ignore_errors=True)
-    for sub in ("downloads/bundles", "downloads/packs", "downloads/recipes", "skills", "recipes"): os.makedirs(os.path.join(SITE, sub))
+    for sub in ("downloads/bundles", "downloads/packs", "downloads/recipes", "downloads/flows", "skills", "recipes", "workflows"): os.makedirs(os.path.join(SITE, sub))
     shutil.copy(os.path.join(SRC, "app.js"), os.path.join(SITE, "app.js"))
     open(os.path.join(SITE, "style.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + open(os.path.join(SRC, "style.css")).read())
     shutil.copytree(os.path.join(SRC, "fonts"), os.path.join(SITE, "fonts"))
@@ -362,6 +395,14 @@ def main():
                 dst = os.path.join(SITE, "downloads", rel); shutil.copy(src, dst); sums.append((sha(dst), rel))
         tsv.append("\t".join([rc["slug"], f"{rc['title']}: {rc['one_liner']}", " ".join(rc["skills"]), rc["first_prompt"]]))
     open(os.path.join(SITE, "downloads", "recipes.tsv"), "w").write("\n".join(tsv) + "\n")
+    ftsv = []
+    for f in flows:
+        for key, rel in ((f["zip_file"], f"flows/{f['slug']}-workflow.zip"), (f["conductor_zip"], f"flows/flow-{f['slug']}.zip")):
+            src = os.path.join(ROOT, key)
+            if os.path.exists(src):
+                dst = os.path.join(SITE, "downloads", rel); shutil.copy(src, dst); sums.append((sha(dst), rel))
+        ftsv.append("\t".join([f["slug"], f"{f['title']}: {f['one_liner']}", " ".join(f["install_items"]), f["first_prompt"]]))
+    open(os.path.join(SITE, "downloads", "flows.tsv"), "w").write("\n".join(ftsv) + "\n")
     scz = os.path.join(ROOT, "dist", "scout", "skill-scout.zip")
     if os.path.exists(scz):
         dst = os.path.join(SITE, "downloads", "skill-scout.zip"); shutil.copy(scz, dst); sums.append((sha(dst), "skill-scout.zip"))
@@ -406,6 +447,7 @@ def main():
                     [("Instruction quality", 100, "30 pts"), ("Adoption", 83, "25 pts"), ("Spec compliance", 50, "15 pts"), ("Safety", 50, "15 pts"), ("Freshness", 33, "10 pts"), ("Human curation", 17, "5 pts")])
     ico = lambda p: f'<div class="ico">{svg(p)}</div>'
     rcards = "".join(recipe_card(rc) for rc in recipes)
+    fcards = "".join(flow_card(f) for f in flows)
     drift = "".join(f'<span><i></i>{E(o)}</span>' for o in ["pitch-deck.pptx", "launch-plan.md", "board-deck.pptx", "investor-update.pdf", "audit.md", "proposal.docx"][:6])
     chips = "".join(f'<button class="chip" type="button" aria-pressed="false">{E(t)}</button>' for t in ["Launch a product", "Investor update", "Win a client", "SEO audit", "Research paper"])
     home = f'''<section class="hero" id="home"><div class="drift" aria-hidden="true">{drift}</div>
@@ -419,6 +461,10 @@ def main():
 <p class="lead">Each recipe is one pack that takes you from “I need this done” to finished results, with every handoff worked out and a real example to look at first.</p>
 <div class="rgrid" id="rgrid">{rcards}</div>
 <div class="empty" id="rempty" hidden>No recipe for that yet. <a href="{REPO}/issues/new?template=request-a-recipe.yml">Request one</a>, or look at the single skills <a href="#list">further down</a>.</div></div></section>
+<section id="workflows"><div class="wrap"><p class="eyebrow">Workflows</p><h2>Running something bigger? Take a whole workflow.</h2>
+<p class="lead">A recipe does one job. A workflow runs the whole system: recipes and skills in stages, with decisions you make, progress it saves, and a weekly or monthly rhythm where it fits.</p>
+<div class="levels" aria-label="Skill, Recipe, Workflow"><div><b>Skill</b><span>One ability</span></div><i>→</i><div><b>Recipe</b><span>One job</span></div><i>→</i><div class="on"><b>Workflow</b><span>The whole system</span></div></div>
+<div class="rgrid">{fcards}</div></div></section>
 <section id="why"><div class="wrap"><p class="eyebrow">Why recipes</p><h2>A skill is a tool. A recipe is the finished job.</h2>
 <p class="lead">Most people do not want a skill. They want the pitch deck, the audit, the proposal. A recipe is built around that result.</p>
 <div class="vs"><div class="vs-a"><h3>Loose skills</h3><ul><li>Hundreds to choose from, and you have to know which</li><li>Each one does a small piece of the job</li><li>You work out the order and what to hand over between them</li><li>Results end up scattered across chats</li><li>You only find a missing step when something breaks</li></ul></div>
@@ -518,11 +564,48 @@ def main():
         d = os.path.join(SITE, "recipes", rc["slug"]); os.makedirs(d)
         open(os.path.join(d, "index.html"), "w").write(page(f'{rc["title"]} recipe · skillworld', rc["one_liner"], body, root, f'recipes/{rc["slug"]}/'))
 
+    # --- workflow pages ---
+    for f in flows:
+        root = "../../"
+        def it_h(it):
+            if "recipe" in it:
+                rr = next((x for x in recipes if x["slug"] == it["recipe"]), None)
+                return f'<li>Recipe: <a href="{root}recipes/{it["recipe"]}/">{E(rr["title"] if rr else it["recipe"])}</a></li>'
+            sk_ = by_name.get(it["skill"])
+            return f'<li>Skill: <a href="{root}skills/{sk_["slug"]}/">{E(it["skill"])}</a></li>' if sk_ else f'<li>Skill: {E(it["skill"])}</li>'
+        stg = ""
+        for n, s_ in enumerate(f["stages"], 1):
+            tags = (f'<em class="tg">repeats {E(s_["repeat"])}</em>' if s_.get("repeat") else "") + ('<em class="tg">side by side</em>' if s_.get("parallel") and len(s_["run"]) > 1 else "")
+            gt = f'<p class="gate"><b>You decide:</b> {E(s_["gate"]["ask"])}</p>' if s_.get("gate") else ""
+            stg += f'<li><b>{E(s_["title"])}</b>{tags}<ul class="news">{"".join(it_h(i) for i in s_["run"])}</ul>{gt}</li>'
+        credits = "".join(f'<li><a href="{E(skills_by_name[n]["url"])}">{E(n)}</a> by {E(skills_by_name[n]["repo"].split("/")[0])} ({E(skills_by_name[n]["license"] or "see source")})</li>' for n in f["skills"] if n in skills_by_name)
+        warn = ('<p class="note"><b>Please note:</b> parts of this workflow produce legal or financial drafts. Treat them as drafts for a qualified professional to review.</p>' if f.get("sensitive") else "")
+        exd = os.path.join(ROOT, "orchestrations", f["slug"], "examples")
+        ex_h = ""
+        if os.path.isdir(exd) and os.listdir(exd):
+            fl = "".join(f'<li><a href="{REPO}/blob/main/orchestrations/{f["slug"]}/examples/{E(x)}">{E(x)}</a></li>' for x in sorted(os.listdir(exd)) if os.path.isfile(os.path.join(exd, x)))
+            sp = os.path.join(exd, "STATE-final.md")
+            st_h = safe_md(open(sp, encoding="utf-8", errors="replace").read(), 60) if os.path.exists(sp) else ""
+            ex_h = (f'<h2 style="font-size:1.7rem;margin-top:48px">A real run, with its saved progress</h2><p class="note">A made-up goal run through this workflow. This is the STATE.md it kept, so you can see how it resumes.</p>'
+                    f'<div class="panel-box"><div class="md">{st_h}</div></div><details class="more"><summary>All example files</summary><ul class="news">{fl}</ul></details>')
+        body = f"""<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}#workflows">Workflows</a> / {E(f["title"])}</p>
+<div class="sp-head"><h1>{E(f["title"])}</h1><p class="lead">{E(f["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(f["audience"])}</span><span>{E(f["duration"])}</span><span>{len(f["stages"])} stages</span><span>{len(f["recipes"])} recipes</span></div></div>
+<div class="tlbig">{timeline(f)}</div>
+<div class="getbox" id="get"><h2>Get this workflow</h2>{flow_install(f, root)}</div>
+<div class="sp-grid"><div><h2 style="font-size:1.7rem">The stages</h2><ol class="rsteps">{stg}</ol>{warn}
+<p><b>Try this in Claude:</b></p><pre class="try">{E(f["first_prompt"])}</pre></div>
+<aside><div class="panel-box"><h3 style="font-size:1.2rem">How it behaves</h3><ul class="news"><li>Shows you the map first and waits for a yes</li><li>Saves progress to STATE.md after every stage</li><li>Stops at every decision</li><li>Never publishes, sends or spends for you</li></ul></div>
+<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
+<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">How far did you get?</h3><p class="note"><a href="{REPO}/issues/new?template=workflow-feedback.yml">Tell us where it worked or broke</a></p></div></aside></div>
+{ex_h}<p class="note" style="margin:30px 0 60px">Want suggestions like this automatically? <a href="{root}#scout">Get Skill Scout</a>.</p></div>"""
+        d = os.path.join(SITE, "workflows", f["slug"]); os.makedirs(d)
+        open(os.path.join(d, "index.html"), "w").write(page(f'{f["title"]} workflow · skillworld', f["one_liner"], body, root, f'workflows/{f["slug"]}/'))
+
     # --- sitemap / robots ---
-    urls = [f"{BASE}/"] + [f'{BASE}/recipes/{x["slug"]}/' for x in recipes] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
+    urls = [f"{BASE}/"] + [f'{BASE}/recipes/{x["slug"]}/' for x in recipes] + [f'{BASE}/workflows/{x["slug"]}/' for x in flows] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
     open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-    print(f"site built: {len(recipes)} recipes, {len(recs)} skill pages, {nz} zips, {len(bundle_info) + 1} bundles, {len(packs)} packs")
+    print(f"site built: {len(flows)} workflows, {len(recipes)} recipes, {len(recs)} skill pages, {nz} zips, {len(bundle_info) + 1} bundles, {len(packs)} packs")
 
 if __name__ == "__main__":
     main()

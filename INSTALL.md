@@ -56,3 +56,12 @@ A **recipe** is one free pack that runs a whole job (a pitch deck, an SEO audit,
 - **Claude Code:** `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --recipe launch-a-product` (see all with `--list-recipes`). Windows: `.\install.ps1 -Recipe launch-a-product`.
 
 **Skill Scout** suggests a recipe or skill when you start a big job, and installs only after your yes: `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- skill-scout`. Setup for the Claude app, ChatGPT and Gemini is in [`scout/README.md`](scout/README.md).
+
+## Workflows
+
+A **workflow** runs a whole system in stages (for example idea to launch) and saves its progress in a `STATE.md` file so you can stop and come back.
+
+- **Claude app:** open the workflow page on the website, download the ZIP, unzip it, then upload each ZIP inside (Plugins, Add, Upload plugin), starting with the one named `flow-...`.
+- **Claude Code:** `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --flow zero-to-launch` (see all with `--list-flows`). Windows: `.\install.ps1 -Flow zero-to-launch`.
+
+It stops at every decision and never publishes, sends or spends anything for you.

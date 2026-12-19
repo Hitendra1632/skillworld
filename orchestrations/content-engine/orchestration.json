@@ -1,0 +1,97 @@
+{
+ "slug": "content-engine",
+ "title": "Content engine",
+ "audience": "marketer",
+ "duration": "1 week to set up, then weekly and monthly",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Set up a content machine: strategy and pillars, a search foundation, weekly production with an article, social posts and a newsletter, and a monthly review.",
+ "inputs": [
+  {
+   "name": "business",
+   "ask": "What does the business do, and who reads your content?",
+   "required": true
+  },
+  {
+   "name": "website",
+   "ask": "Your website address (for the search audit).",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the content-engine workflow for: <describe my business>",
+ "stages": [
+  {
+   "id": "strategy",
+   "title": "Strategy and pillars",
+   "parallel": false,
+   "run": [
+    {
+     "skill": "content-strategy"
+    },
+    {
+     "skill": "seo-content-brief",
+     "goal": "Turn the top pillar into a content brief."
+    }
+   ],
+   "saves": [
+    "content-strategy.md",
+    "pillar-brief.md"
+   ],
+   "gate": {
+    "ask": "Does this strategy fit, or should we change it?",
+    "options": {
+     "fits": "search-foundation",
+     "change": "strategy"
+    }
+   }
+  },
+  {
+   "id": "search-foundation",
+   "title": "Search foundation",
+   "goal": "Only if there is a website to audit.",
+   "run": [
+    {
+     "recipe": "seo-site-audit"
+    }
+   ],
+   "saves": [
+    "seo-audit.md"
+   ]
+  },
+  {
+   "id": "weekly-production",
+   "title": "Every week: produce the content",
+   "repeat": "weekly",
+   "run": [
+    {
+     "recipe": "content-week",
+     "how": "Reuse the strategy and pillar brief from earlier stages as the topic. Copy the recipe's output into the stage folder."
+    }
+   ],
+   "saves": [
+    "weekly-content.md"
+   ]
+  },
+  {
+   "id": "monthly-review",
+   "title": "Every month: what worked",
+   "repeat": "monthly",
+   "parallel": true,
+   "run": [
+    {
+     "skill": "seo-google",
+     "goal": "Read the month's search and traffic numbers the person provides."
+    },
+    {
+     "skill": "ab-testing",
+     "goal": "Pick one test to run next month."
+    }
+   ],
+   "saves": [
+    "monthly-review.md"
+   ]
+  }
+ ],
+ "version": "1.0.0"
+}

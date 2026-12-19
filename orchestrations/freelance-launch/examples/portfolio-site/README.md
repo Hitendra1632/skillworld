@@ -1,0 +1,1 @@
+Draft only. interactive-portfolio is an advice/pattern skill (30-second test: who, what, best work, contact), not a builder, so this single HTML page was written by the conductor following its architecture rules. Not deployed; deployment is the person's step.

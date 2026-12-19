@@ -1,0 +1,1387 @@
+[
+ {
+  "slug": "codebase-health",
+  "title": "Codebase health programme",
+  "one_liner": "Map and audit a codebase, rank the risks, fix them in test-first batches, tighten CI and docs, and report health every month.",
+  "audience": "developer",
+  "duration": "1 month, then monthly",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "project_path",
+    "ask": "Path to the codebase.",
+    "required": true
+   },
+   {
+    "name": "pain",
+    "ask": "What hurts most today?",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the codebase-health workflow on: <path to my project>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "map",
+    "title": "Map and audit",
+    "run": [
+     {
+      "recipe": "inherit-a-codebase"
+     }
+    ],
+    "saves": [
+     "map-and-risks.md"
+    ],
+    "goal": "Copy the recipe's output files into the workflow folder."
+   },
+   {
+    "id": "backlog",
+    "title": "Risk-ranked backlog",
+    "goal": "Combine the risks into one ordered list.",
+    "run": [
+     {
+      "skill": "triage",
+      "goal": "Rank the risks into one ordered list. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+     },
+     {
+      "skill": "security-audit",
+      "goal": "Read-only review; save findings to a file."
+     }
+    ],
+    "saves": [
+     "backlog.md"
+    ],
+    "gate": {
+     "ask": "Approve the order of work?",
+     "options": {
+      "approve": "fix-batch",
+      "revise": "backlog"
+     }
+    }
+   },
+   {
+    "id": "fix-batch",
+    "title": "Fix one batch",
+    "goal": "Tests first, one small batch at a time.",
+    "run": [
+     {
+      "skill": "test-driven-development",
+      "goal": "Write failing tests for this batch, then the fix, then show the tests pass. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+     },
+     {
+      "skill": "code-simplification",
+      "goal": "Only where the tests already pass."
+     }
+    ],
+    "saves": [
+     "code-and-tests.md"
+    ],
+    "gate": {
+     "ask": "Another batch, or on to CI and docs?",
+     "options": {
+      "another": "fix-batch",
+      "done": "ci-and-docs"
+     }
+    }
+   },
+   {
+    "id": "ci-and-docs",
+    "title": "CI and docs",
+    "parallel": true,
+    "run": [
+     {
+      "skill": "ci-cd-and-automation"
+     },
+     {
+      "skill": "documentation-and-adrs"
+     }
+    ],
+    "saves": [
+     "ci-notes.md",
+     "docs.md"
+    ],
+    "goal": "One pass, no interactive stages. Draft CI and docs as files only. Never create workflows or push."
+   },
+   {
+    "id": "monthly-report",
+    "title": "Every month: health report",
+    "repeat": "monthly",
+    "run": [
+     {
+      "skill": "doc-coauthoring",
+      "goal": "One pass: a one-page report of what was fixed, what is still risky and what is next."
+     }
+    ],
+    "saves": [
+     "health-report.md"
+    ]
+   }
+  ],
+  "recipes": [
+   "inherit-a-codebase"
+  ],
+  "skills": [
+   "documentation-and-adrs",
+   "security-audit",
+   "codebase-design",
+   "doc-coauthoring",
+   "triage",
+   "test-driven-development",
+   "code-simplification",
+   "ci-cd-and-automation"
+  ],
+  "install_items": [
+   "recipes/recipe-inherit-a-codebase",
+   "documentation-and-adrs",
+   "security-audit",
+   "codebase-design",
+   "doc-coauthoring",
+   "triage",
+   "test-driven-development",
+   "code-simplification",
+   "ci-cd-and-automation"
+  ],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/flows/codebase-health-workflow.zip",
+  "bytes": 696022,
+  "sha256": "b342d5821d4ec2adab940abe0328574412db4df8c1240448f598403ddf59ec04",
+  "conductor_zip": "dist/flows/conductors/flow-codebase-health.zip",
+  "conductor_sha256": "199feae8da18ba59e0a98171676e0045d731f00e0943f2736a2f892d813c61fe",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/codebase-health-workflow.zip"
+ },
+ {
+  "slug": "content-engine",
+  "title": "Content engine",
+  "one_liner": "Set up a content machine: strategy and pillars, a search foundation, weekly production with an article, social posts and a newsletter, and a monthly review.",
+  "audience": "marketer",
+  "duration": "1 week to set up, then weekly and monthly",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "business",
+    "ask": "What does the business do, and who reads your content?",
+    "required": true
+   },
+   {
+    "name": "website",
+    "ask": "Your website address (for the search audit).",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the content-engine workflow for: <describe my business>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "strategy",
+    "title": "Strategy and pillars",
+    "parallel": false,
+    "run": [
+     {
+      "skill": "content-strategy"
+     },
+     {
+      "skill": "seo-content-brief",
+      "goal": "Turn the top pillar into a content brief."
+     }
+    ],
+    "saves": [
+     "content-strategy.md",
+     "pillar-brief.md"
+    ],
+    "gate": {
+     "ask": "Does this strategy fit, or should we change it?",
+     "options": {
+      "fits": "search-foundation",
+      "change": "strategy"
+     }
+    }
+   },
+   {
+    "id": "search-foundation",
+    "title": "Search foundation",
+    "goal": "Only if there is a website to audit.",
+    "run": [
+     {
+      "recipe": "seo-site-audit"
+     }
+    ],
+    "saves": [
+     "seo-audit.md"
+    ]
+   },
+   {
+    "id": "weekly-production",
+    "title": "Every week: produce the content",
+    "repeat": "weekly",
+    "run": [
+     {
+      "recipe": "content-week",
+      "how": "Reuse the strategy and pillar brief from earlier stages as the topic. Copy the recipe's output into the stage folder."
+     }
+    ],
+    "saves": [
+     "weekly-content.md"
+    ]
+   },
+   {
+    "id": "monthly-review",
+    "title": "Every month: what worked",
+    "repeat": "monthly",
+    "parallel": true,
+    "run": [
+     {
+      "skill": "seo-google",
+      "goal": "Read the month's search and traffic numbers the person provides."
+     },
+     {
+      "skill": "ab-testing",
+      "goal": "Pick one test to run next month."
+     }
+    ],
+    "saves": [
+     "monthly-review.md"
+    ]
+   }
+  ],
+  "recipes": [
+   "seo-site-audit",
+   "content-week"
+  ],
+  "skills": [
+   "seo-audit",
+   "seo-technical",
+   "seo-content-brief",
+   "schema",
+   "seo-sitemap",
+   "content-strategy",
+   "doc-coauthoring",
+   "humanizer",
+   "social",
+   "copywriting",
+   "image",
+   "seo-google",
+   "ab-testing"
+  ],
+  "install_items": [
+   "recipes/recipe-seo-site-audit",
+   "recipes/recipe-content-week",
+   "seo-audit",
+   "seo-technical",
+   "seo-content-brief",
+   "schema",
+   "seo-sitemap",
+   "content-strategy",
+   "doc-coauthoring",
+   "humanizer",
+   "social",
+   "copywriting",
+   "image",
+   "seo-google",
+   "ab-testing"
+  ],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/flows/content-engine-workflow.zip",
+  "bytes": 558236,
+  "sha256": "0d0a8bc3bd700b994719a2ec733514c21e1bb6f5fa9152f317e8871ec4eee45e",
+  "conductor_zip": "dist/flows/conductors/flow-content-engine.zip",
+  "conductor_sha256": "48be09c98de14cd53437bfcbf8cae04424cb46fc506aa8828f515e85113fc20d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-engine-workflow.zip"
+ },
+ {
+  "slug": "first-ten-customers",
+  "title": "First ten customers",
+  "one_liner": "Find your first ten paying customers: who to target, what to offer, outreach messages, call questions, proposals and a weekly pipeline review.",
+  "audience": "founder",
+  "duration": "3 weeks, about 30 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "product",
+    "ask": "What do you sell, and what problem does it solve?",
+    "required": true
+   },
+   {
+    "name": "price_idea",
+    "ask": "Roughly what do you plan to charge?",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the first-ten-customers workflow for: <describe what I sell>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "buyer",
+    "title": "Pick who to go after",
+    "goal": "Describe the ideal first customer in plain terms.",
+    "run": [
+     {
+      "skill": "product-marketing",
+      "goal": "Describe the product and positioning in a page."
+     },
+     {
+      "skill": "customer-research",
+      "goal": "Describe the ideal first customer."
+     },
+     {
+      "skill": "interview-me",
+      "goal": "Sharpen the buyer description with the person."
+     }
+    ],
+    "saves": [
+     "buyer.md"
+    ]
+   },
+   {
+    "id": "offer",
+    "title": "Make the offer",
+    "parallel": true,
+    "run": [
+     {
+      "skill": "offers"
+     },
+     {
+      "skill": "pricing",
+      "goal": "Pricing for a product or service that has no customers yet."
+     }
+    ],
+    "saves": [
+     "offer.md",
+     "pricing.md"
+    ],
+    "gate": {
+     "ask": "Happy with this offer, or rework it?",
+     "options": {
+      "happy": "outreach-kit",
+      "rework": "offer"
+     }
+    }
+   },
+   {
+    "id": "outreach-kit",
+    "title": "Outreach kit",
+    "goal": "Messages the person sends themselves.",
+    "parallel": true,
+    "run": [
+     {
+      "skill": "copywriting",
+      "goal": "Write cold and warm outreach messages and follow-ups."
+     },
+     {
+      "skill": "sales-enablement",
+      "goal": "One-page sales sheet and call script."
+     },
+     {
+      "skill": "lead-magnets",
+      "goal": "One simple lead magnet idea."
+     }
+    ],
+    "saves": [
+     "outreach.md",
+     "sales-sheet.md",
+     "lead-magnet.md"
+    ]
+   },
+   {
+    "id": "discovery",
+    "title": "Prepare discovery calls",
+    "run": [
+     {
+      "skill": "customer-research",
+      "goal": "Write the discovery call questions for the buyer in buyer.md. Output is a file of questions, not an interview."
+     }
+    ],
+    "saves": [
+     "call-questions.md"
+    ]
+   },
+   {
+    "id": "proposal",
+    "title": "Proposal when a lead is ready",
+    "run": [
+     {
+      "recipe": "win-a-client"
+     }
+    ],
+    "saves": [
+     "proposal.md"
+    ],
+    "gate": {
+     "ask": "Another lead to write for, or move on to the weekly review?",
+     "options": {
+      "another": "proposal",
+      "review": "pipeline-review"
+     }
+    }
+   },
+   {
+    "id": "pipeline-review",
+    "title": "Every week: pipeline review",
+    "repeat": "weekly",
+    "run": [
+     {
+      "skill": "revops",
+      "goal": "Review the list of leads, stages and next actions."
+     }
+    ],
+    "saves": [
+     "pipeline-review.md"
+    ]
+   }
+  ],
+  "recipes": [
+   "win-a-client"
+  ],
+  "skills": [
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "product-marketing",
+   "interview-me",
+   "copywriting",
+   "sales-enablement",
+   "lead-magnets",
+   "revops"
+  ],
+  "install_items": [
+   "recipes/recipe-win-a-client",
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "product-marketing",
+   "interview-me",
+   "copywriting",
+   "sales-enablement",
+   "lead-magnets",
+   "revops"
+  ],
+  "has_example": true,
+  "sensitive": true,
+  "zip_file": "dist/flows/first-ten-customers-workflow.zip",
+  "bytes": 433367,
+  "sha256": "a303503f1a12f10f6e7894aecb4f1964fc352e120986e4b53e4ede61ff907207",
+  "conductor_zip": "dist/flows/conductors/flow-first-ten-customers.zip",
+  "conductor_sha256": "d63dd8a2bbdadcda14b16573db1ce8f3820fdd84f165f80961511bc398b7be62",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/first-ten-customers-workflow.zip"
+ },
+ {
+  "slug": "freelance-launch",
+  "title": "Freelance launch",
+  "one_liner": "Set up a freelance business: a clear profile and portfolio, a brand, your prices and contract basics, and a weekly routine to win clients.",
+  "audience": "freelancer",
+  "duration": "2 weeks, then a weekly loop",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "craft",
+    "ask": "What work do you do, and for whom?",
+    "required": true
+   },
+   {
+    "name": "past_work",
+    "ask": "Paste a few past projects or links.",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the freelance-launch workflow for: <describe my work>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "profile",
+    "title": "Profile and case studies",
+    "run": [
+     {
+      "skill": "copywriting",
+      "goal": "Write the profile from the past work."
+     },
+     {
+      "skill": "portfolio-case-study-writer"
+     },
+     {
+      "skill": "copy-editing",
+      "goal": "Tighten the writing."
+     }
+    ],
+    "saves": [
+     "profile.md",
+     "case-studies.md"
+    ]
+   },
+   {
+    "id": "brand",
+    "title": "Brand basics",
+    "run": [
+     {
+      "recipe": "brand-kit"
+     }
+    ],
+    "saves": [
+     "brand-kit.md"
+    ]
+   },
+   {
+    "id": "portfolio-site",
+    "title": "Portfolio site",
+    "run": [
+     {
+      "skill": "interactive-portfolio",
+      "goal": "This skill advises. Use it to write one simple HTML page as a file; do not deploy it."
+     }
+    ],
+    "saves": [
+     "portfolio-site-files.md"
+    ],
+    "gate": {
+     "ask": "Happy with the site draft?",
+     "options": {
+      "happy": "prices-and-terms",
+      "change": "portfolio-site"
+     }
+    }
+   },
+   {
+    "id": "prices-and-terms",
+    "title": "Prices and contract basics",
+    "parallel": false,
+    "run": [
+     {
+      "skill": "offers"
+     },
+     {
+      "skill": "pricing"
+     },
+     {
+      "skill": "draft-nda",
+      "goal": "Draft a simple NDA to review with a lawyer."
+     }
+    ],
+    "saves": [
+     "offers.md",
+     "pricing.md",
+     "nda-draft.md"
+    ]
+   },
+   {
+    "id": "win-clients",
+    "title": "Every week: win a client",
+    "repeat": "weekly",
+    "run": [
+     {
+      "recipe": "win-a-client",
+      "how": "Reuse the offers, pricing and profile from earlier stages as inputs."
+     }
+    ],
+    "saves": [
+     "proposals.md"
+    ]
+   }
+  ],
+  "recipes": [
+   "brand-kit",
+   "win-a-client"
+  ],
+  "skills": [
+   "brand",
+   "theme-factory",
+   "visual-design-foundations",
+   "banner-design",
+   "canvas-design",
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "copywriting",
+   "portfolio-case-study-writer",
+   "copy-editing",
+   "interactive-portfolio"
+  ],
+  "install_items": [
+   "recipes/recipe-brand-kit",
+   "recipes/recipe-win-a-client",
+   "brand",
+   "theme-factory",
+   "visual-design-foundations",
+   "banner-design",
+   "canvas-design",
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "copywriting",
+   "portfolio-case-study-writer",
+   "copy-editing",
+   "interactive-portfolio"
+  ],
+  "has_example": true,
+  "sensitive": true,
+  "zip_file": "dist/flows/freelance-launch-workflow.zip",
+  "bytes": 3195586,
+  "sha256": "7e134998877aa97f43192673ceb6bb20c7dfff8cb9bb67b15b1c8d2f3e390890",
+  "conductor_zip": "dist/flows/conductors/flow-freelance-launch.zip",
+  "conductor_sha256": "8785a2d279ed88d81a9bb1d20dad84ef7519231d60c16ab4fb7fd93886e0e6ab",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/freelance-launch-workflow.zip"
+ },
+ {
+  "slug": "idea-to-shipped-app",
+  "title": "Idea to shipped app",
+  "one_liner": "Take an app idea through spec, architecture, building in tested slices, docs and a release, with a post-release fix pass.",
+  "audience": "developer",
+  "duration": "2 to 4 weeks, across many sessions",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "idea",
+    "ask": "What should the app do, for whom?",
+    "required": true
+   },
+   {
+    "name": "stack",
+    "ask": "Preferred language and framework, if any.",
+    "required": false
+   },
+   {
+    "name": "project_path",
+    "ask": "Where should the code live?",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the idea-to-shipped-app workflow for: <describe the app>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "spec",
+    "title": "Spec",
+    "run": [
+     {
+      "skill": "idea-refine",
+      "goal": "Ask at most 3 questions, then write the concept to a file."
+     },
+     {
+      "skill": "to-spec",
+      "goal": "Write spec.md in the workflow folder. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+     }
+    ],
+    "saves": [
+     "spec.md"
+    ],
+    "gate": {
+     "ask": "Approve the spec?",
+     "options": {
+      "approve": "architecture",
+      "revise": "spec"
+     }
+    }
+   },
+   {
+    "id": "architecture",
+    "title": "Architecture",
+    "run": [
+     {
+      "skill": "codebase-design"
+     },
+     {
+      "skill": "api-and-interface-design"
+     },
+     {
+      "skill": "documentation-and-adrs",
+      "goal": "Record the key decisions."
+     }
+    ],
+    "saves": [
+     "architecture.md",
+     "adr/"
+    ],
+    "gate": {
+     "ask": "Approve the architecture?",
+     "options": {
+      "approve": "slice",
+      "revise": "architecture"
+     }
+    }
+   },
+   {
+    "id": "slice",
+    "title": "Build one slice",
+    "goal": "Plan, test first, implement, review. Repeat per slice.",
+    "run": [
+     {
+      "recipe": "ship-a-feature",
+      "how": "The spec already exists: skip the recipe's spec step and its pull request and launch steps. Plan one slice, write tests first, implement, review. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+     }
+    ],
+    "saves": [
+     "code-and-tests-for-this-slice.md"
+    ],
+    "gate": {
+     "ask": "Another slice, or ready for docs and release?",
+     "options": {
+      "another": "slice",
+      "done": "docs"
+     }
+    }
+   },
+   {
+    "id": "docs",
+    "title": "Docs",
+    "run": [
+     {
+      "skill": "doc-coauthoring",
+      "goal": "README and usage docs."
+     }
+    ],
+    "saves": [
+     "README.md"
+    ],
+    "goal": "One pass, no interactive stages. Draft the README as a file."
+   },
+   {
+    "id": "release",
+    "title": "Release plan",
+    "goal": "Draft the CI configuration and the release checklist as files only. Never create workflows, push or deploy; the person does that.",
+    "run": [
+     {
+      "skill": "ci-cd-and-automation"
+     },
+     {
+      "skill": "shipping-and-launch"
+     }
+    ],
+    "saves": [
+     "release-checklist.md"
+    ],
+    "gate": {
+     "ask": "Released, and ready for the post-release pass?",
+     "options": {
+      "released": "post-release",
+      "wait": "release"
+     }
+    }
+   },
+   {
+    "id": "post-release",
+    "title": "Post-release fixes",
+    "run": [
+     {
+      "skill": "triage",
+      "goal": "Rank the fixes in a file. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+     },
+     {
+      "skill": "observability-and-instrumentation",
+      "goal": "Add the basics to see problems early."
+     }
+    ],
+    "saves": [
+     "fix-list.md"
+    ]
+   }
+  ],
+  "recipes": [
+   "ship-a-feature"
+  ],
+  "skills": [
+   "to-spec",
+   "writing-plans",
+   "test-driven-development",
+   "code-review-and-quality",
+   "pr",
+   "shipping-and-launch",
+   "idea-refine",
+   "codebase-design",
+   "api-and-interface-design",
+   "documentation-and-adrs",
+   "doc-coauthoring",
+   "ci-cd-and-automation",
+   "triage",
+   "observability-and-instrumentation"
+  ],
+  "install_items": [
+   "recipes/recipe-ship-a-feature",
+   "to-spec",
+   "writing-plans",
+   "test-driven-development",
+   "code-review-and-quality",
+   "pr",
+   "shipping-and-launch",
+   "idea-refine",
+   "codebase-design",
+   "api-and-interface-design",
+   "documentation-and-adrs",
+   "doc-coauthoring",
+   "ci-cd-and-automation",
+   "triage",
+   "observability-and-instrumentation"
+  ],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/flows/idea-to-shipped-app-workflow.zip",
+  "bytes": 164547,
+  "sha256": "660f6c9e430fd79bec3c257d057749dcf5a18332d91db0f5eebf0d89d94b66ec",
+  "conductor_zip": "dist/flows/conductors/flow-idea-to-shipped-app.zip",
+  "conductor_sha256": "f2d1a4262d53540cac6522ce3e4eb2e1d6ab42e8fcd037260419cde32af92918",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-shipped-app-workflow.zip"
+ },
+ {
+  "slug": "raise-a-seed-round",
+  "title": "Raise a seed round",
+  "one_liner": "Prepare to raise: model and metrics, a story, an investor deck, a data room, and monthly investor updates.",
+  "audience": "founder",
+  "duration": "4 to 6 weeks",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "company",
+    "ask": "What does the company do, and where is it today?",
+    "required": true
+   },
+   {
+    "name": "numbers",
+    "ask": "Your numbers: revenue, costs, users. A spreadsheet is fine.",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the raise-a-seed-round workflow for: <describe my company>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "numbers",
+    "title": "Model and metrics",
+    "run": [
+     {
+      "skill": "startup-financial-modeling",
+      "goal": "This is a guide. Produce the model as a spreadsheet, or as CSV files if a spreadsheet cannot be built."
+     },
+     {
+      "skill": "startup-metrics-framework",
+      "goal": "Write metrics.md."
+     }
+    ],
+    "saves": [
+     "model.xlsx",
+     "metrics.md"
+    ],
+    "gate": {
+     "ask": "Do the numbers hold up?",
+     "options": {
+      "yes": "story",
+      "fix": "numbers"
+     }
+    }
+   },
+   {
+    "id": "story",
+    "title": "The story",
+    "run": [
+     {
+      "skill": "product-marketing",
+      "goal": "This is a guide: apply it to write the positioning in story.md."
+     },
+     {
+      "skill": "copywriting",
+      "goal": "Write the investor narrative."
+     }
+    ],
+    "saves": [
+     "story.md"
+    ]
+   },
+   {
+    "id": "deck",
+    "title": "Investor deck",
+    "run": [
+     {
+      "recipe": "data-to-board-deck",
+      "how": "Hand the recipe the model, metrics.md and story.md, and ask for an investor deck with Problem, Market, Team and Ask slides. Copy its output into the workflow folder."
+     }
+    ],
+    "saves": [
+     "deck.md"
+    ],
+    "gate": {
+     "ask": "Happy with the deck?",
+     "options": {
+      "happy": "data-room",
+      "change": "deck"
+     }
+    }
+   },
+   {
+    "id": "data-room",
+    "title": "Data room checklist",
+    "goal": "Draft only. The person and a lawyer review before anything is shared.",
+    "run": [
+     {
+      "skill": "draft-nda",
+      "goal": "Draft only."
+     },
+     {
+      "skill": "doc-coauthoring",
+      "goal": "One pass, no interactive stages: data room index and FAQ."
+     }
+    ],
+    "saves": [
+     "data-room-index.md",
+     "nda-draft.md"
+    ],
+    "gate": {
+     "ask": "Has a lawyer reviewed these drafts, or do you want to stop here for now?",
+     "options": {
+      "reviewed": "investor-updates",
+      "later": "investor-updates"
+     }
+    }
+   },
+   {
+    "id": "investor-updates",
+    "title": "Every month: investor update",
+    "repeat": "monthly",
+    "run": [
+     {
+      "recipe": "investor-update"
+     }
+    ],
+    "saves": [
+     "monthly-updates.md"
+    ]
+   }
+  ],
+  "recipes": [
+   "data-to-board-deck",
+   "investor-update"
+  ],
+  "skills": [
+   "xlsx",
+   "pandas-pro",
+   "theme-factory",
+   "pptx",
+   "startup-metrics-framework",
+   "doc-coauthoring",
+   "pdf",
+   "startup-financial-modeling",
+   "product-marketing",
+   "copywriting",
+   "draft-nda"
+  ],
+  "install_items": [
+   "recipes/recipe-data-to-board-deck",
+   "recipes/recipe-investor-update",
+   "xlsx",
+   "pandas-pro",
+   "theme-factory",
+   "pptx",
+   "startup-metrics-framework",
+   "doc-coauthoring",
+   "pdf",
+   "startup-financial-modeling",
+   "product-marketing",
+   "copywriting",
+   "draft-nda"
+  ],
+  "has_example": true,
+  "sensitive": true,
+  "zip_file": "dist/flows/raise-a-seed-round-workflow.zip",
+  "bytes": 628368,
+  "sha256": "be3a0a1cbc777ce94b06ad5e641266ab04b2a45e933bc94e296d514e8200716c",
+  "conductor_zip": "dist/flows/conductors/flow-raise-a-seed-round.zip",
+  "conductor_sha256": "90d86a84a9224d70a1a8dd0ef32c902c7d687e43bc8df6e7fdcafc3e2c436e84",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/raise-a-seed-round-workflow.zip"
+ },
+ {
+  "slug": "thesis-or-long-paper",
+  "title": "Thesis or long paper",
+  "one_liner": "Take a long paper from question to defence: scope, sources, outline, chapter by chapter writing, polish and a presentation.",
+  "audience": "student",
+  "duration": "Several weeks, many sessions",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "topic",
+    "ask": "What is your topic or question?",
+    "required": true
+   },
+   {
+    "name": "level",
+    "ask": "What kind of paper is it, and how long?",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the thesis-or-long-paper workflow for: <my topic>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "question",
+    "title": "Question and scope",
+    "run": [
+     {
+      "skill": "interview-me",
+      "goal": "Sharpen the question and what is out of scope."
+     }
+    ],
+    "saves": [
+     "scope.md"
+    ],
+    "gate": {
+     "ask": "Is the scope right?",
+     "options": {
+      "yes": "sources",
+      "no": "question"
+     }
+    }
+   },
+   {
+    "id": "sources",
+    "title": "Sources",
+    "parallel": false,
+    "run": [
+     {
+      "skill": "paper-lookup"
+     },
+     {
+      "skill": "literature-review"
+     }
+    ],
+    "saves": [
+     "sources.md",
+     "literature-review.md"
+    ],
+    "goal": "Look sources up, then review them. The person must confirm the sources are real before anything is evaluated or cited.",
+    "gate": {
+     "ask": "Have you checked that these sources are real and relevant?",
+     "options": {
+      "yes": "outline",
+      "more": "sources"
+     }
+    }
+   },
+   {
+    "id": "outline",
+    "title": "Outline",
+    "run": [
+     {
+      "skill": "research-paper-writing",
+      "goal": "Outline only, no chapters yet. Keep only the general writing rules; ignore machine-learning-specific parts."
+     }
+    ],
+    "saves": [
+     "outline.md"
+    ],
+    "gate": {
+     "ask": "Approve the outline?",
+     "options": {
+      "approve": "chapter",
+      "revise": "outline"
+     }
+    }
+   },
+   {
+    "id": "chapter",
+    "title": "Write one chapter",
+    "run": [
+     {
+      "skill": "research-paper-writing",
+      "goal": "One chapter at a time. Keep only the general writing rules; ignore machine-learning-specific parts."
+     }
+    ],
+    "saves": [
+     "chapter-files.md"
+    ],
+    "gate": {
+     "ask": "Another chapter, or ready to polish?",
+     "options": {
+      "another": "chapter",
+      "done": "polish"
+     }
+    }
+   },
+   {
+    "id": "polish",
+    "title": "Polish and citations",
+    "run": [
+     {
+      "recipe": "make-writing-human",
+      "how": "Copy the recipe's output back into the workflow folder."
+     },
+     {
+      "skill": "literature-review",
+      "goal": "Check that every claim has a source in sources.md."
+     }
+    ],
+    "saves": [
+     "final-draft.md"
+    ]
+   },
+   {
+    "id": "defence",
+    "title": "Slides and defence prep",
+    "run": [
+     {
+      "skill": "presenting-conference-talks",
+      "goal": "Keep the general talk-structure rules; ignore Beamer-specific parts."
+     },
+     {
+      "skill": "pptx",
+      "goal": "If a .pptx cannot be built, write a slide-by-slide outline instead."
+     }
+    ],
+    "saves": [
+     "slides.md",
+     "likely-questions.md"
+    ]
+   }
+  ],
+  "recipes": [
+   "make-writing-human"
+  ],
+  "skills": [
+   "ai-writing-detector",
+   "avoid-ai-writing",
+   "humanizer",
+   "copy-editing",
+   "interview-me",
+   "paper-lookup",
+   "literature-review",
+   "research-paper-writing",
+   "presenting-conference-talks",
+   "pptx"
+  ],
+  "install_items": [
+   "recipes/recipe-make-writing-human",
+   "ai-writing-detector",
+   "avoid-ai-writing",
+   "humanizer",
+   "copy-editing",
+   "interview-me",
+   "paper-lookup",
+   "literature-review",
+   "research-paper-writing",
+   "presenting-conference-talks",
+   "pptx"
+  ],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/flows/thesis-or-long-paper-workflow.zip",
+  "bytes": 810490,
+  "sha256": "248a1128e64695ff6db6a3114c8ccb79610d5a74abcc7bc3784035410dc7639a",
+  "conductor_zip": "dist/flows/conductors/flow-thesis-or-long-paper.zip",
+  "conductor_sha256": "de32b68dd443c7a64ea5bad519f4c5700529b139231ea9d1b50e6805032656da",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/thesis-or-long-paper-workflow.zip"
+ },
+ {
+  "slug": "zero-to-launch",
+  "title": "Zero to launch",
+  "one_liner": "Take an idea to a launched product with a sharp position, a brand, launch content and a weekly growth loop.",
+  "audience": "founder",
+  "duration": "2 weeks, about 30 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "idea",
+    "ask": "What do you want to build, and who is it for?",
+    "required": true
+   },
+   {
+    "name": "website",
+    "ask": "Do you already have a website or landing page? Paste the link.",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the zero-to-launch workflow for: <describe my idea>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "validate",
+    "title": "Is it worth building?",
+    "goal": "Test the idea before spending time on it.",
+    "run": [
+     {
+      "recipe": "validate-an-idea"
+     }
+    ],
+    "saves": [
+     "validation-notes.md"
+    ],
+    "gate": {
+     "ask": "Go, change direction, or stop?",
+     "options": {
+      "go": "position",
+      "pivot": "validate",
+      "stop": "END"
+     }
+    }
+   },
+   {
+    "id": "position",
+    "title": "Say what it is",
+    "goal": "One clear sentence, a price and the main message.",
+    "parallel": true,
+    "run": [
+     {
+      "skill": "product-marketing",
+      "goal": "Save the result in the workflow folder, not in a hidden folder."
+     },
+     {
+      "skill": "pricing",
+      "goal": "Pre-launch pricing for a new product."
+     }
+    ],
+    "saves": [
+     "positioning.md",
+     "pricing.md"
+    ]
+   },
+   {
+    "id": "brand",
+    "title": "Look like a real company",
+    "run": [
+     {
+      "recipe": "brand-kit"
+     }
+    ],
+    "saves": [
+     "brand-kit.md"
+    ]
+   },
+   {
+    "id": "page-and-content",
+    "title": "Landing page and launch content",
+    "parallel": true,
+    "run": [
+     {
+      "skill": "copywriting",
+      "goal": "Write the landing page copy."
+     },
+     {
+      "skill": "social",
+      "goal": "Draft the launch posts."
+     }
+    ],
+    "saves": [
+     "landing-page-copy.md",
+     "launch-posts.md"
+    ]
+   },
+   {
+    "id": "launch-day",
+    "title": "Launch day checklist",
+    "goal": "Prepare everything. The person publishes and posts; the workflow never does.",
+    "run": [
+     {
+      "skill": "launch"
+     }
+    ],
+    "saves": [
+     "launch-checklist.md"
+    ],
+    "gate": {
+     "ask": "Are you ready to launch, or do you want to adjust something first?",
+     "options": {
+      "ready": "growth-loop",
+      "adjust": "page-and-content"
+     }
+    }
+   },
+   {
+    "id": "growth-loop",
+    "title": "Every week: content and numbers",
+    "repeat": "weekly",
+    "run": [
+     {
+      "recipe": "content-week"
+     },
+     {
+      "skill": "startup-metrics-framework",
+      "goal": "Review the week's numbers."
+     }
+    ],
+    "saves": [
+     "weekly-content.md",
+     "metrics-notes.md"
+    ]
+   }
+  ],
+  "recipes": [
+   "validate-an-idea",
+   "brand-kit",
+   "content-week"
+  ],
+  "skills": [
+   "interview-me",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring",
+   "brand",
+   "theme-factory",
+   "visual-design-foundations",
+   "banner-design",
+   "canvas-design",
+   "content-strategy",
+   "seo-content-brief",
+   "humanizer",
+   "social",
+   "copywriting",
+   "image",
+   "product-marketing",
+   "launch",
+   "startup-metrics-framework"
+  ],
+  "install_items": [
+   "recipes/recipe-validate-an-idea",
+   "recipes/recipe-brand-kit",
+   "recipes/recipe-content-week",
+   "interview-me",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring",
+   "brand",
+   "theme-factory",
+   "visual-design-foundations",
+   "banner-design",
+   "canvas-design",
+   "content-strategy",
+   "seo-content-brief",
+   "humanizer",
+   "social",
+   "copywriting",
+   "image",
+   "product-marketing",
+   "launch",
+   "startup-metrics-framework"
+  ],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/flows/zero-to-launch-workflow.zip",
+  "bytes": 3368223,
+  "sha256": "9d910510561f9fb355574923bad4bd5dd17ec6ce236e5bffb504e3f163f0ba71",
+  "conductor_zip": "dist/flows/conductors/flow-zero-to-launch.zip",
+  "conductor_sha256": "55bc1e266fe4cbef64c0df5df9f892d0f1ec371cddb1cd9b8b07a518c857bddf",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/zero-to-launch-workflow.zip"
+ }
+]

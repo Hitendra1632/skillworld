@@ -1,0 +1,2 @@
+# Likely defence questions (prepared by the conductor; answers drafted by the person)
+1. Why interviews and not sales data? 2. How did you avoid only hearing the loudest owners? 3. How do you know perceptions match real takings? 4. Why these two cities? 5. What would change your conclusion? 6. What would you do with 6 more months? 7. How did you handle ethics and anonymity? 8. Which source most challenges your argument? [NEED: depends on real literature]

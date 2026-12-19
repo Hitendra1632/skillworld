@@ -367,6 +367,56 @@
   {
    "task": "make it shorter",
    "expect": null
+  },
+  {
+   "task": "I want to take my idea all the way to a launched product over the next two weeks",
+   "expect": [
+    "zero-to-launch"
+   ]
+  },
+  {
+   "task": "I need to find my first ten customers for my new SaaS",
+   "expect": [
+    "first-ten-customers"
+   ]
+  },
+  {
+   "task": "help me set up a content engine for my company blog",
+   "expect": [
+    "content-engine",
+    "content-strategy"
+   ]
+  },
+  {
+   "task": "I am starting out as a freelancer and need to set up my business",
+   "expect": [
+    "freelance-launch"
+   ]
+  },
+  {
+   "task": "I want to go from an app idea to a shipped product",
+   "expect": [
+    "idea-to-shipped-app"
+   ]
+  },
+  {
+   "task": "our codebase is a mess and I want a plan to clean it up over a month",
+   "expect": [
+    "codebase-health",
+    "inherit-a-codebase"
+   ]
+  },
+  {
+   "task": "I am writing my master's thesis and need a plan from question to defence",
+   "expect": [
+    "thesis-or-long-paper"
+   ]
+  },
+  {
+   "task": "we are about to raise our seed round and need to prepare",
+   "expect": [
+    "raise-a-seed-round"
+   ]
   }
  ]
 }

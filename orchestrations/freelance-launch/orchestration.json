@@ -1,0 +1,115 @@
+{
+ "slug": "freelance-launch",
+ "title": "Freelance launch",
+ "audience": "freelancer",
+ "duration": "2 weeks, then a weekly loop",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Set up a freelance business: a clear profile and portfolio, a brand, your prices and contract basics, and a weekly routine to win clients.",
+ "inputs": [
+  {
+   "name": "craft",
+   "ask": "What work do you do, and for whom?",
+   "required": true
+  },
+  {
+   "name": "past_work",
+   "ask": "Paste a few past projects or links.",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the freelance-launch workflow for: <describe my work>",
+ "stages": [
+  {
+   "id": "profile",
+   "title": "Profile and case studies",
+   "run": [
+    {
+     "skill": "copywriting",
+     "goal": "Write the profile from the past work."
+    },
+    {
+     "skill": "portfolio-case-study-writer"
+    },
+    {
+     "skill": "copy-editing",
+     "goal": "Tighten the writing."
+    }
+   ],
+   "saves": [
+    "profile.md",
+    "case-studies.md"
+   ]
+  },
+  {
+   "id": "brand",
+   "title": "Brand basics",
+   "run": [
+    {
+     "recipe": "brand-kit"
+    }
+   ],
+   "saves": [
+    "brand-kit.md"
+   ]
+  },
+  {
+   "id": "portfolio-site",
+   "title": "Portfolio site",
+   "run": [
+    {
+     "skill": "interactive-portfolio",
+     "goal": "This skill advises. Use it to write one simple HTML page as a file; do not deploy it."
+    }
+   ],
+   "saves": [
+    "portfolio-site-files.md"
+   ],
+   "gate": {
+    "ask": "Happy with the site draft?",
+    "options": {
+     "happy": "prices-and-terms",
+     "change": "portfolio-site"
+    }
+   }
+  },
+  {
+   "id": "prices-and-terms",
+   "title": "Prices and contract basics",
+   "parallel": false,
+   "run": [
+    {
+     "skill": "offers"
+    },
+    {
+     "skill": "pricing"
+    },
+    {
+     "skill": "draft-nda",
+     "goal": "Draft a simple NDA to review with a lawyer."
+    }
+   ],
+   "saves": [
+    "offers.md",
+    "pricing.md",
+    "nda-draft.md"
+   ]
+  },
+  {
+   "id": "win-clients",
+   "title": "Every week: win a client",
+   "repeat": "weekly",
+   "run": [
+    {
+     "recipe": "win-a-client",
+     "how": "Reuse the offers, pricing and profile from earlier stages as inputs."
+    }
+   ],
+   "saves": [
+    "proposals.md"
+   ]
+  }
+ ],
+ "version": "1.0.0"
+}

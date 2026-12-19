@@ -155,3 +155,73 @@ VS Code/Copilot, route for a recipe: create via Agent Customizations editor (Wor
 - Never depend on another skill being installed: bundle recipe steps inside one skill or one plugin.
 - Skills do not sync between surfaces; Scout must give per-surface instructions.
 - Scout automation is realistic only for filesystem agents (Claude Code, Codex, Gemini CLI, Cursor); chat apps are manual upload.
+
+## 5. Workflows (orchestrations): subagents, commands, scheduling
+Checked 2026-12-19 against official docs; fetched text treated as data. "Not found in official docs" = not on the pages I opened.
+A workflow here = several stages run over several sessions, with progress saved in a `STATE.md` (stage done, outputs, next step) that every session reads first and updates last.
+
+Sources (all checked 2026-12-19):
+- Claude Code subagents: https://code.claude.com/docs/en/sub-agents
+- Claude Code scheduling (/loop, cron): https://code.claude.com/docs/en/scheduled-tasks
+- Claude Code cloud scheduled tasks: https://code.claude.com/docs/en/routines
+- Claude Code hooks: https://code.claude.com/docs/en/hooks
+- Claude Code skills / plugins: https://code.claude.com/docs/en/skills , https://code.claude.com/docs/en/plugins
+- Claude app scheduled tasks: https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork
+- Claude Projects: https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects
+- Codex subagents: https://learn.chatgpt.com/docs/agent-configuration/subagents
+- Codex scheduled tasks: https://learn.chatgpt.com/docs/automations
+- Codex non-interactive / resume (via search results; page not opened): https://learn.chatgpt.com/docs/non-interactive-mode
+- Gemini CLI subagents: https://geminicli.com/docs/core/subagents/
+- Gemini CLI custom commands: https://geminicli.com/docs/cli/custom-commands/
+- ChatGPT tasks: https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt
+- ChatGPT Projects: https://help.openai.com/en/articles/10169521-projects-in-chatgpt
+- Gemini scheduled actions (via search results; page not opened): https://support.google.com/gemini/answer/16316416
+
+### Claude Code
+- Subagents: Markdown + YAML in `.claude/agents/` (project), `~/.claude/agents/`, plugin `agents/`, or `--agents` flag. Required: `name`, `description`. Optional: `tools`, `model`, `skills`, `hooks`, `memory`, `isolation: worktree`, `maxTurns`. Nesting allowed, 3 layers by default.
+- Commands: skills are invoked as `/name`; plugin skills as `/plugin:skill`. Plugins bundle skills, agents, hooks, MCP; marketplaces via `.claude-plugin/marketplace.json`.
+- Hooks: `SessionStart`, `Stop`, `SubagentStop`, `TaskCompleted`, `PreCompact` and more; `Stop` can block stopping. Hooks keep no state themselves (they can write files).
+- Scheduling: `/loop` (session-scoped, needs open session, expires after 30 days, up to 50 tasks); Desktop scheduled tasks (local machine, survive restarts); cloud scheduled tasks (research preview, fresh clone, minimum interval 1 hour, no local files).
+- Best route for a workflow: one orchestrator skill plus stage subagents in a plugin; each stage reads then updates `STATE.md` in the repo. For unattended runs use a cloud scheduled task that commits `STATE.md`, or `/loop` for in-session polling.
+- Fallback: run one stage per session via `/name stage-2`, then tell the person what to run next.
+
+### Claude app (claude.ai, desktop, mobile)
+- Projects: knowledge files and instructions apply to every chat in the project; each project has its own memory. Context does not carry across chats unless it is in project knowledge.
+- Scheduled tasks: all paid plans; describe task + schedule in a chat, or Cowork > Scheduled > New task. Usually runs remotely; choosing a local folder makes it require the computer awake with Desktop open. Each run is its own session. Numeric cap: not found in official docs.
+- Connectors: remote MCP via plugins (see section 1). Subagents in plain chat: not found in official docs (plugin agents are ignored in chat per section 1).
+- Best route for a workflow: a Project holding the recipe skill and a `STATE.md` as a knowledge file; the person re-uploads the updated STATE.md (or pastes it) at each session. Whether Claude can edit project knowledge itself: not found in official docs.
+- Fallback: one stage per chat; Claude ends with an updated STATE.md block to save, plus "come back and paste this".
+
+### Codex CLI
+- Subagents: TOML files in `.codex/agents/` or `~/.codex/agents/` (`name`, `description`, `developer_instructions`); built-in `default`, `worker`, `explorer`; invoked by asking, or when `AGENTS.md`/skills say so; `/subagents` switches threads. They inherit sandbox/approval and cannot change them; approvals needed in non-interactive runs fail.
+- Commands: skills called as `$skill-name` (also inside scheduled-task prompts). Custom slash commands/prompts: not found in official docs; documented slash commands (`/resume`, `/goal`) are interactive only.
+- Scheduling: scheduled tasks (automations) are documented for the ChatGPT desktop app, with RRULE cadences, worktree option, unattended. A scheduler inside the CLI: not found in official docs. `codex exec` runs non-interactively and `codex exec resume --last` continues a session, so an OS cron can drive it (the cron itself is your tooling, not a Codex feature).
+- Best route for a workflow: orchestrator skill in `.agents/skills/` + `STATE.md` in the repo; run `codex exec "$workflow continue from STATE.md"` per stage.
+- Fallback: run one stage per session; the skill ends by printing the next command.
+
+### Gemini CLI
+- Subagents: Markdown in `.gemini/agents/` or `~/.gemini/agents/`, extensions can bundle them; `@name` or auto-delegation; subagents cannot call subagents; defaults 30 turns / 10 min.
+- Commands: TOML in `.gemini/commands/` (`prompt`, `description`; `{{args}}`, `!{shell}`, `@{file}`); folders become `/git:commit`. Extensions bundle commands, skills, MCP, hooks, sub-agents (section 3).
+- Scheduling: not found in official docs. Note: the docs say Gemini CLI was replaced by Antigravity CLI for unpaid/Google One users on 2026-06-18 (not checked).
+- Best route for a workflow: extension with a `/workflow:next` command whose prompt does `@{STATE.md}` and runs the next stage (shell injection could also append results to it).
+- Fallback: no scheduling and flat subagents: run one stage per session, and tell the person to run `/workflow:next` again.
+
+### ChatGPT
+- Projects: instructions (override global ones), files (5 Free, 25 Go/Plus, 40 higher plans), project-only memory option, sharing.
+- Tasks: Scheduled > New task or ask in chat; caps 3 Free/Go, 5 Plus, 10 Business/Edu, 15 Pro/Enterprise; hourly at best; event-triggered tasks (Gmail, Slack, GitHub) on eligible plans; notifications by push/email.
+- Subagents / custom commands in chat: not found in official docs.
+- Best route for a workflow: a Project with the recipe in instructions and STATE.md as a project file or saved response; a Task re-runs the next stage on a schedule (whether a task can update project files: not found in official docs).
+- Fallback: one stage per chat inside the Project; ChatGPT ends with the new STATE.md text to paste back.
+
+### Gemini app
+- Gems (and the move to skills, section 3): custom instructions plus knowledge files. Subagents, commands: not found in official docs.
+- Scheduled actions: per search-result summary of Google's help page, up to 10 active, may need Google AI Pro/Ultra or Keep Activity on; results prepared ahead; auto-pause on inactivity. Page not opened; verify.
+- Best route for a workflow: one Gem/skill with the stages in its instructions and STATE.md attached as knowledge; a scheduled action only for simple recurring prompts.
+- Fallback: one stage per chat; person pastes the updated STATE.md back each time.
+
+### Design takeaways for workflows
+- Make `STATE.md` the single source of truth (stage, outputs, next step, date); every stage reads it first and rewrites it last.
+- Write each stage as plain steps in one orchestrator skill, so it works without subagents; add subagents only as a Claude Code/Codex/Gemini CLI speed-up.
+- Use only features each platform documents: cron/cloud tasks for Claude Code, scheduled tasks for Claude app and ChatGPT; everything else is manual.
+- Always end a stage with a "next step" line telling the person exactly what to say or run, and when to come back.
+- Ship per-platform install notes (plugin, `.agents/skills/`, extension, Project) rather than one universal package.

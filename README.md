@@ -27,6 +27,23 @@
 
 Install one in Claude Code with `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --recipe <name>` (e.g. `--recipe launch-a-product`). In the Claude app, download it from its page on the website. The live list is on the [website](https://hitendra1632.github.io/skillworld/#recipes).
 
+## Workflows
+
+Skill (one ability) → Recipe (one job) → **Workflow (the whole system).** A workflow runs several recipes and skills in stages, stops at every decision, saves its progress in a `STATE.md` file so you can come back any day, and never publishes or sends anything for you.
+
+| Workflow | For | What it does | Claude Code |
+|---|---|---|---|
+| [Codebase health programme](https://hitendra1632.github.io/skillworld/workflows/codebase-health/) | developer | Map and audit a codebase, rank the risks, fix them in test-first batches, tighten CI and docs, and report health every month. | `codebase-health` |
+| [Content engine](https://hitendra1632.github.io/skillworld/workflows/content-engine/) | marketer | Set up a content machine: strategy and pillars, a search foundation, weekly production with an article, social posts and a newsletter, and a monthly review. | `content-engine` |
+| [First ten customers](https://hitendra1632.github.io/skillworld/workflows/first-ten-customers/) | founder | Find your first ten paying customers: who to target, what to offer, outreach messages, call questions, proposals and a weekly pipeline review. | `first-ten-customers` |
+| [Freelance launch](https://hitendra1632.github.io/skillworld/workflows/freelance-launch/) | freelancer | Set up a freelance business: a clear profile and portfolio, a brand, your prices and contract basics, and a weekly routine to win clients. | `freelance-launch` |
+| [Idea to shipped app](https://hitendra1632.github.io/skillworld/workflows/idea-to-shipped-app/) | developer | Take an app idea through spec, architecture, building in tested slices, docs and a release, with a post-release fix pass. | `idea-to-shipped-app` |
+| [Raise a seed round](https://hitendra1632.github.io/skillworld/workflows/raise-a-seed-round/) | founder | Prepare to raise: model and metrics, a story, an investor deck, a data room, and monthly investor updates. | `raise-a-seed-round` |
+| [Thesis or long paper](https://hitendra1632.github.io/skillworld/workflows/thesis-or-long-paper/) | student | Take a long paper from question to defence: scope, sources, outline, chapter by chapter writing, polish and a presentation. | `thesis-or-long-paper` |
+| [Zero to launch](https://hitendra1632.github.io/skillworld/workflows/zero-to-launch/) | founder | Take an idea to a launched product with a sharp position, a brand, launch content and a weekly growth loop. | `zero-to-launch` |
+
+Install one with `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --flow <name>` (see all with `--list-flows`), or download it from its page on the [website](https://hitendra1632.github.io/skillworld/#workflows).
+
 ## Skill Scout
 
 A tiny free skill that notices when you start a big job a recipe already covers and offers it once. It never pushes and installs only after your yes. Get it on the [website](https://hitendra1632.github.io/skillworld/#scout) or run `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- skill-scout`. See [`scout/README.md`](scout/README.md) for ChatGPT and Gemini setups.

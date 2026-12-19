@@ -1,0 +1,136 @@
+{
+ "slug": "zero-to-launch",
+ "title": "Zero to launch",
+ "audience": "founder",
+ "duration": "2 weeks, about 30 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Take an idea to a launched product with a sharp position, a brand, launch content and a weekly growth loop.",
+ "inputs": [
+  {
+   "name": "idea",
+   "ask": "What do you want to build, and who is it for?",
+   "required": true
+  },
+  {
+   "name": "website",
+   "ask": "Do you already have a website or landing page? Paste the link.",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the zero-to-launch workflow for: <describe my idea>",
+ "stages": [
+  {
+   "id": "validate",
+   "title": "Is it worth building?",
+   "goal": "Test the idea before spending time on it.",
+   "run": [
+    {
+     "recipe": "validate-an-idea"
+    }
+   ],
+   "saves": [
+    "validation-notes.md"
+   ],
+   "gate": {
+    "ask": "Go, change direction, or stop?",
+    "options": {
+     "go": "position",
+     "pivot": "validate",
+     "stop": "END"
+    }
+   }
+  },
+  {
+   "id": "position",
+   "title": "Say what it is",
+   "goal": "One clear sentence, a price and the main message.",
+   "parallel": true,
+   "run": [
+    {
+     "skill": "product-marketing",
+     "goal": "Save the result in the workflow folder, not in a hidden folder."
+    },
+    {
+     "skill": "pricing",
+     "goal": "Pre-launch pricing for a new product."
+    }
+   ],
+   "saves": [
+    "positioning.md",
+    "pricing.md"
+   ]
+  },
+  {
+   "id": "brand",
+   "title": "Look like a real company",
+   "run": [
+    {
+     "recipe": "brand-kit"
+    }
+   ],
+   "saves": [
+    "brand-kit.md"
+   ]
+  },
+  {
+   "id": "page-and-content",
+   "title": "Landing page and launch content",
+   "parallel": true,
+   "run": [
+    {
+     "skill": "copywriting",
+     "goal": "Write the landing page copy."
+    },
+    {
+     "skill": "social",
+     "goal": "Draft the launch posts."
+    }
+   ],
+   "saves": [
+    "landing-page-copy.md",
+    "launch-posts.md"
+   ]
+  },
+  {
+   "id": "launch-day",
+   "title": "Launch day checklist",
+   "goal": "Prepare everything. The person publishes and posts; the workflow never does.",
+   "run": [
+    {
+     "skill": "launch"
+    }
+   ],
+   "saves": [
+    "launch-checklist.md"
+   ],
+   "gate": {
+    "ask": "Are you ready to launch, or do you want to adjust something first?",
+    "options": {
+     "ready": "growth-loop",
+     "adjust": "page-and-content"
+    }
+   }
+  },
+  {
+   "id": "growth-loop",
+   "title": "Every week: content and numbers",
+   "repeat": "weekly",
+   "run": [
+    {
+     "recipe": "content-week"
+    },
+    {
+     "skill": "startup-metrics-framework",
+     "goal": "Review the week's numbers."
+    }
+   ],
+   "saves": [
+    "weekly-content.md",
+    "metrics-notes.md"
+   ]
+  }
+ ],
+ "version": "1.0.0"
+}

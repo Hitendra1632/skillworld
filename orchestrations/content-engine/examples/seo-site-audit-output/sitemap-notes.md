@@ -1,0 +1,1 @@
+SIMULATED: seo-sitemap needs /robots.txt and /sitemap.xml of the site; not fetched. Checklist to run later: sitemap listed in robots.txt, only 200 indexable URLs, lastmod present, new blog URLs added.

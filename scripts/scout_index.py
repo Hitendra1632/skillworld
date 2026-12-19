@@ -34,14 +34,21 @@ def main():
     dl = {d["name"]: d for d in J("data/downloads.json", []) if d.get("zip_file") and os.path.exists(os.path.join(ROOT, d["zip_file"]))}
     skills = [s for s in J("data/skills.json", []) if s["status"] == "winner" and s["name"] in dl and not s.get("excluded") and not s.get("risk_flags")]
     recipes = J("data/recipes.json", [])
-    override = (J("curation.json", {}) or {}).get("triggers", {})
+    cur = J("curation.json", {}) or {}
+    override = cur.get("triggers", {}); extra = cur.get("extra_triggers", {})
     entries, seen = [], set()
     for r in recipes:
         trig = [r["title"], r["one_liner"], f"run the {r['slug']} recipe"] + [o.rsplit(".", 1)[0].replace("-", " ") for o in r["outputs"]][:4] + [r["audience"] + " " + r["title"].lower()]
         entries.append({"name": r["slug"], "kind": "recipe", "one_liner": r["one_liner"], "who_its_for": r["audience"], "needs": r["needs"],
                         "author": "skillworld", "license": "MIT", "download_url": r["download_url"], "sha256": r["sha256"], "slug": r["slug"],
-                        "skills": r["skills"], "triggers": (override.get(r["slug"]) or trig)[:10]})
+                        "skills": r["skills"], "triggers": (override.get(r["slug"]) or (trig[:7] + extra.get(r["slug"], [])))[:14]})
         seen.add(r["slug"])
+    for f in J("data/orchestrations.json", []):
+        trig = [f["title"], f["one_liner"], f"run the {f['slug']} workflow", f["audience"] + " " + f["title"].lower()] + [s["title"].lower() for s in f["stages"]][:5]
+        entries.append({"name": f["slug"], "kind": "workflow", "one_liner": f["one_liner"], "who_its_for": f["audience"], "needs": f["needs"],
+                        "author": "skillworld", "license": "MIT", "download_url": f["download_url"], "sha256": f["sha256"], "slug": f["slug"],
+                        "skills": f["skills"], "install_items": f["install_items"], "triggers": (override.get(f["slug"]) or (trig[:6] + extra.get(f["slug"], [])))[:14]})
+        seen.add(f["slug"])
     for s in sorted(skills, key=lambda s: -s["score"]):
         n = s["name"]
         if n in seen: continue

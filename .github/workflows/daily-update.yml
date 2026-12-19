@@ -51,12 +51,15 @@ jobs:
           python3 scripts/package.py
           python3 scripts/packs.py
           python3 scripts/recipes.py
+          python3 scripts/orchestrations.py
           python3 scripts/scout_index.py
           python3 scripts/check_zips.py
           python3 scripts/build_site.py
 
       - name: Scout tests (informational)
-        run: python3 tests/test_scout.py
+        run: |
+          python3 tests/test_scout.py
+          python3 tests/test_orchestrations.py
         continue-on-error: true
 
       - name: Open issues for recipes that need review
@@ -69,7 +72,7 @@ jobs:
         run: |
           git config user.name "skillworld-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A skills data LEADERBOARD.md CHANGELOG.md README.md USAGE.md recipes scout/index
+          git add -A skills data LEADERBOARD.md CHANGELOG.md README.md USAGE.md recipes orchestrations scout/index
           if git diff --cached --quiet; then
             echo "No changes today."
           else
@@ -85,9 +88,9 @@ jobs:
           gh release view skills-latest >/dev/null 2>&1 || \
             gh release create skills-latest --title "Latest skills" \
               --notes "Rebuilt daily. Download any skill ZIP and upload it to Claude. See INSTALL.md."
-          gh release upload skills-latest dist/zips/*.zip dist/packs/*.zip dist/recipes/*.zip dist/recipes/conductors/*.zip dist/scout/skill-scout.zip --clobber
+          gh release upload skills-latest dist/zips/*.zip dist/packs/*.zip dist/recipes/*.zip dist/recipes/conductors/*.zip dist/flows/*.zip dist/flows/conductors/*.zip dist/scout/skill-scout.zip --clobber
           # remove ZIPs of skills that left the final set
-          keep=$( (ls dist/zips dist/packs dist/recipes/conductors dist/scout; ls dist/recipes | grep '\.zip$') )
+          keep=$( (ls dist/zips dist/packs dist/recipes/conductors dist/flows/conductors dist/scout; ls dist/recipes dist/flows | grep '\.zip$') )
           for a in $(gh release view skills-latest --json assets --jq '.assets[].name'); do
             echo "$keep" | grep -qx "$a" || gh release delete-asset skills-latest "$a" -y
           done

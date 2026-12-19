@@ -1,0 +1,2 @@
+# theme-choice.md (recipe step 3, theme-factory)
+Skill wants: show theme-showcase.pdf, ask the person, wait for explicit choice. Simulated person pick from the 10 themes (arctic-frost ... tech-innovation): **modern-minimalist** (clean, numbers-first, readable for investors). Reason given: little decoration, charts stay readable. Colors/fonts to be read from themes/modern-minimalist.md when building a real .pptx.

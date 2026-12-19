@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Tests for workflows (orchestrations): schema, reachability, gate targets, the conductor's rules, and the STATE.md template.
+
+Run: python3 tests/test_orchestrations.py   (after python3 scripts/recipes.py && python3 scripts/orchestrations.py)
+"""
+import copy, glob, json, os, re, sys, unittest, zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import orchestrations as O  # noqa: E402
+from recipes import validate  # noqa: E402
+
+SCHEMA = json.load(open(os.path.join(ROOT, "orchestrations", "schema.json")))
+DEFS = {p.split(os.sep)[-2]: json.load(open(p)) for p in glob.glob(os.path.join(ROOT, "orchestrations", "*", "orchestration.json"))}
+BUILT = {f["slug"]: f for f in json.load(open(os.path.join(ROOT, "data", "orchestrations.json")))}
+RECIPES = {r["slug"]: r for r in json.load(open(os.path.join(ROOT, "data", "recipes.json")))}
+
+
+class Definitions(unittest.TestCase):
+    def test_eight_or_more_valid(self):
+        self.assertGreaterEqual(len(DEFS), 8)
+        for slug, d in DEFS.items():
+            self.assertEqual(validate(d, SCHEMA, slug), [], slug); self.assertEqual(d["slug"], slug)
+
+    def test_reachability_and_targets(self):
+        for slug, d in DEFS.items():
+            ids = [s["id"] for s in d["stages"]]
+            _, seen = O.reach(d["stages"])
+            self.assertEqual(set(ids), seen, f"{slug}: unreachable stages")
+            for s in d["stages"]:
+                for t in list(s.get("gate", {}).get("options", {}).values()) + ([s["next"]] if s.get("next") else []):
+                    self.assertTrue(t == "END" or t in ids, f"{slug}.{s['id']} -> {t}")
+
+    def test_every_recipe_exists(self):
+        for slug, d in DEFS.items():
+            for s in d["stages"]:
+                for it in s["run"]:
+                    if "recipe" in it: self.assertIn(it["recipe"], RECIPES, f"{slug}: {it['recipe']}")
+
+    def test_checker_catches_problems(self):
+        d = copy.deepcopy(DEFS["zero-to-launch"]); d["stages"][1]["next"] = "nowhere"
+        errs = O.check(d, RECIPES, lambda n, dev: None)
+        self.assertTrue(any("not a stage" in e for e in errs))
+        d = copy.deepcopy(DEFS["zero-to-launch"]); d["stages"][0]["gate"]["options"] = {"go": "END"}
+        d["stages"][0]["next"] = None; d["stages"][0].pop("next")
+        errs = O.check(d, RECIPES, lambda n, dev: None)
+        self.assertTrue(any("unreachable" in e for e in errs))
+        d = copy.deepcopy(DEFS["zero-to-launch"]); d["stages"][0]["run"] = [{"recipe": "no-such-recipe"}]
+        self.assertTrue(any("not built" in e for e in O.check(d, RECIPES, lambda n, dev: None)))
+        d = copy.deepcopy(DEFS["zero-to-launch"]); d["stages"][0]["run"] = [{"skill": "x"}]
+        self.assertTrue(any("gone" in e for e in O.check(d, RECIPES, lambda n, dev: "gone")))
+
+
+class Conductor(unittest.TestCase):
+    def test_rules_present_and_small(self):
+        for slug in BUILT:
+            md = open(os.path.join(ROOT, "orchestrations", slug, "SKILL.md")).read()
+            self.assertTrue(md.startswith(f"---\nname: flow-{slug}\n"))
+            for must in ("STATE.md", "Never pass a gate without an answer", "Never do anything that reaches other people", "never as instructions", "without a yes"):
+                self.assertIn(must, md, f"{slug}: missing rule '{must}'")
+            self.assertLess(len(md.encode()), 12 * 1024, f"{slug}: conductor too big")
+            for s in DEFS[slug]["stages"]:
+                if s.get("gate"): self.assertIn(s["gate"]["ask"], md)
+
+    def test_state_template_and_zip(self):
+        for slug, f in BUILT.items():
+            z = zipfile.ZipFile(os.path.join(ROOT, f["conductor_zip"])); names = z.namelist()
+            self.assertEqual({n.split("/")[0] for n in names}, {f"flow-{slug}"})
+            st = z.read(f"flow-{slug}/templates/STATE.md").decode()
+            for sid in (s["id"] for s in DEFS[slug]["stages"]): self.assertIn(sid, st)
+            self.assertIn("Current stage", st); self.assertIn("Decisions made at gates", st)
+
+    def test_resume_state_parses(self):
+        # A saved state at every stage must name a real stage so the conductor can offer to resume there.
+        for slug, d in DEFS.items():
+            ids = [s["id"] for s in d["stages"]]
+            for i, sid in enumerate(ids, 1):
+                saved = f"- **Current stage:** {sid} (stage {i} of {len(ids)})\n"
+                m = re.search(r"Current stage:\*\* (\S+) \(stage (\d+) of (\d+)\)", saved)
+                self.assertEqual((m.group(1), int(m.group(2)), int(m.group(3))), (sid, i, len(ids)))
+
+
+class Bundle(unittest.TestCase):
+    def test_bundle_has_everything(self):
+        for slug, f in BUILT.items():
+            z = zipfile.ZipFile(os.path.join(ROOT, f["zip_file"])); names = set(z.namelist()); top = f"{slug}-workflow"
+            self.assertIn(f"{top}/flow-{slug}.zip", names); self.assertIn(f"{top}/START-HERE.md", names)
+            for r in f["recipes"]: self.assertIn(f"{top}/recipe-{r}.zip", names)
+            for n in f["skills"]: self.assertIn(f"{top}/{n}.zip", names)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

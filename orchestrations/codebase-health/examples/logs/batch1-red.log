@@ -1,0 +1,20 @@
+.F...
+======================================================================
+FAIL: test_default_list_not_mutated (tests.test_pricing.TestPricing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hitendrakumar/Documents/skillworld/orchestrations/codebase-health/examples/messy-project/tests/test_pricing.py", line 18, in test_default_list_not_mutated
+    self.assertEqual(pricing.total.__defaults__[0], [])
+AssertionError: Lists differ: ['seen', 'seen', 'seen'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'seen'
+
+- ['seen', 'seen', 'seen']
++ []
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=1)

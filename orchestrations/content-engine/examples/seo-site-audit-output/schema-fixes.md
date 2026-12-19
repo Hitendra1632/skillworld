@@ -1,0 +1,1 @@
+SIMULATED: skill `schema` (fallback `seo-schema` would need scripts). Suggested, unverified: Organization + SoftwareApplication on home/features; Article on blog posts; FAQPage markup not expected to earn rich results (skill says so). No live check done.

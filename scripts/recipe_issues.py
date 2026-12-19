@@ -12,17 +12,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--repo", default="Hitendra1632/skillworld"); a = ap.parse_args()
-    path = os.path.join(ROOT, "data", "recipes_review.json")
-    items = [x for x in json.load(open(path)) if x["kind"] == "dropped"] if os.path.exists(path) else []
+    items = []
+    for fn, label in (("recipes_review.json", "Recipe"), ("orchestrations_review.json", "Workflow")):
+        path = os.path.join(ROOT, "data", fn)
+        if os.path.exists(path): items += [dict(x, label=label) for x in json.load(open(path)) if x["kind"] == "dropped"]
     for x in items:
         m = re.match(r"step (\S+) needs review", x["reason"])
-        title = f"Recipe {x['slug']}: step {m.group(1) if m else '?'} needs review"
+        title = f"{x['label']} {x['slug']}: step {m.group(1) if m else '?'} needs review"
         try:
             found = subprocess.run(["gh", "issue", "list", "-R", a.repo, "--state", "open", "--search", f'"{title}" in:title', "--json", "title", "--jq", ".[].title"],
                                    capture_output=True, text=True, timeout=60)
             if title in found.stdout.splitlines():
                 print("already open:", title); continue
-            body = f"The daily build dropped the **{x['slug']}** recipe.\n\nReason: {x['reason']}\n\nPick a replacement skill (or add a fallback) in `recipes/{x['slug']}/recipe.json`, then re-run `python3 scripts/recipes.py`."
+            body = f"The daily build dropped the **{x['slug']}** {x['label'].lower()}.\n\nReason: {x['reason']}\n\nPick a replacement skill (or add a fallback) in `{'recipes' if x['label'] == 'Recipe' else 'orchestrations'}/{x['slug']}/{'recipe' if x['label'] == 'Recipe' else 'orchestration'}.json`, then re-run `python3 scripts/{'recipes' if x['label'] == 'Recipe' else 'orchestrations'}.py`."
             r = subprocess.run(["gh", "issue", "create", "-R", a.repo, "--title", title, "--body", body, "--label", "recipe-review"], capture_output=True, text=True, timeout=60)
             if r.returncode != 0:  # the label may not exist yet: retry without it
                 r = subprocess.run(["gh", "issue", "create", "-R", a.repo, "--title", title, "--body", body], capture_output=True, text=True, timeout=60)

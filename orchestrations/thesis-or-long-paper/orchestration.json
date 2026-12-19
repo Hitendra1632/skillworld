@@ -1,0 +1,146 @@
+{
+ "slug": "thesis-or-long-paper",
+ "title": "Thesis or long paper",
+ "audience": "student",
+ "duration": "Several weeks, many sessions",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Take a long paper from question to defence: scope, sources, outline, chapter by chapter writing, polish and a presentation.",
+ "inputs": [
+  {
+   "name": "topic",
+   "ask": "What is your topic or question?",
+   "required": true
+  },
+  {
+   "name": "level",
+   "ask": "What kind of paper is it, and how long?",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the thesis-or-long-paper workflow for: <my topic>",
+ "stages": [
+  {
+   "id": "question",
+   "title": "Question and scope",
+   "run": [
+    {
+     "skill": "interview-me",
+     "goal": "Sharpen the question and what is out of scope."
+    }
+   ],
+   "saves": [
+    "scope.md"
+   ],
+   "gate": {
+    "ask": "Is the scope right?",
+    "options": {
+     "yes": "sources",
+     "no": "question"
+    }
+   }
+  },
+  {
+   "id": "sources",
+   "title": "Sources",
+   "parallel": false,
+   "run": [
+    {
+     "skill": "paper-lookup"
+    },
+    {
+     "skill": "literature-review"
+    }
+   ],
+   "saves": [
+    "sources.md",
+    "literature-review.md"
+   ],
+   "goal": "Look sources up, then review them. The person must confirm the sources are real before anything is evaluated or cited.",
+   "gate": {
+    "ask": "Have you checked that these sources are real and relevant?",
+    "options": {
+     "yes": "outline",
+     "more": "sources"
+    }
+   }
+  },
+  {
+   "id": "outline",
+   "title": "Outline",
+   "run": [
+    {
+     "skill": "research-paper-writing",
+     "goal": "Outline only, no chapters yet. Keep only the general writing rules; ignore machine-learning-specific parts."
+    }
+   ],
+   "saves": [
+    "outline.md"
+   ],
+   "gate": {
+    "ask": "Approve the outline?",
+    "options": {
+     "approve": "chapter",
+     "revise": "outline"
+    }
+   }
+  },
+  {
+   "id": "chapter",
+   "title": "Write one chapter",
+   "run": [
+    {
+     "skill": "research-paper-writing",
+     "goal": "One chapter at a time. Keep only the general writing rules; ignore machine-learning-specific parts."
+    }
+   ],
+   "saves": [
+    "chapter-files.md"
+   ],
+   "gate": {
+    "ask": "Another chapter, or ready to polish?",
+    "options": {
+     "another": "chapter",
+     "done": "polish"
+    }
+   }
+  },
+  {
+   "id": "polish",
+   "title": "Polish and citations",
+   "run": [
+    {
+     "recipe": "make-writing-human",
+     "how": "Copy the recipe's output back into the workflow folder."
+    },
+    {
+     "skill": "literature-review",
+     "goal": "Check that every claim has a source in sources.md."
+    }
+   ],
+   "saves": [
+    "final-draft.md"
+   ]
+  },
+  {
+   "id": "defence",
+   "title": "Slides and defence prep",
+   "run": [
+    {
+     "skill": "presenting-conference-talks",
+     "goal": "Keep the general talk-structure rules; ignore Beamer-specific parts."
+    },
+    {
+     "skill": "pptx",
+     "goal": "If a .pptx cannot be built, write a slide-by-slide outline instead."
+    }
+   ],
+   "saves": [
+    "slides.md",
+    "likely-questions.md"
+   ]
+  }
+ ],
+ "version": "1.0.0"
+}

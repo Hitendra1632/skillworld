@@ -1,0 +1,144 @@
+{
+ "slug": "first-ten-customers",
+ "title": "First ten customers",
+ "audience": "founder",
+ "duration": "3 weeks, about 30 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Find your first ten paying customers: who to target, what to offer, outreach messages, call questions, proposals and a weekly pipeline review.",
+ "inputs": [
+  {
+   "name": "product",
+   "ask": "What do you sell, and what problem does it solve?",
+   "required": true
+  },
+  {
+   "name": "price_idea",
+   "ask": "Roughly what do you plan to charge?",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the first-ten-customers workflow for: <describe what I sell>",
+ "stages": [
+  {
+   "id": "buyer",
+   "title": "Pick who to go after",
+   "goal": "Describe the ideal first customer in plain terms.",
+   "run": [
+    {
+     "skill": "product-marketing",
+     "goal": "Describe the product and positioning in a page."
+    },
+    {
+     "skill": "customer-research",
+     "goal": "Describe the ideal first customer."
+    },
+    {
+     "skill": "interview-me",
+     "goal": "Sharpen the buyer description with the person."
+    }
+   ],
+   "saves": [
+    "buyer.md"
+   ]
+  },
+  {
+   "id": "offer",
+   "title": "Make the offer",
+   "parallel": true,
+   "run": [
+    {
+     "skill": "offers"
+    },
+    {
+     "skill": "pricing",
+     "goal": "Pricing for a product or service that has no customers yet."
+    }
+   ],
+   "saves": [
+    "offer.md",
+    "pricing.md"
+   ],
+   "gate": {
+    "ask": "Happy with this offer, or rework it?",
+    "options": {
+     "happy": "outreach-kit",
+     "rework": "offer"
+    }
+   }
+  },
+  {
+   "id": "outreach-kit",
+   "title": "Outreach kit",
+   "goal": "Messages the person sends themselves.",
+   "parallel": true,
+   "run": [
+    {
+     "skill": "copywriting",
+     "goal": "Write cold and warm outreach messages and follow-ups."
+    },
+    {
+     "skill": "sales-enablement",
+     "goal": "One-page sales sheet and call script."
+    },
+    {
+     "skill": "lead-magnets",
+     "goal": "One simple lead magnet idea."
+    }
+   ],
+   "saves": [
+    "outreach.md",
+    "sales-sheet.md",
+    "lead-magnet.md"
+   ]
+  },
+  {
+   "id": "discovery",
+   "title": "Prepare discovery calls",
+   "run": [
+    {
+     "skill": "customer-research",
+     "goal": "Write the discovery call questions for the buyer in buyer.md. Output is a file of questions, not an interview."
+    }
+   ],
+   "saves": [
+    "call-questions.md"
+   ]
+  },
+  {
+   "id": "proposal",
+   "title": "Proposal when a lead is ready",
+   "run": [
+    {
+     "recipe": "win-a-client"
+    }
+   ],
+   "saves": [
+    "proposal.md"
+   ],
+   "gate": {
+    "ask": "Another lead to write for, or move on to the weekly review?",
+    "options": {
+     "another": "proposal",
+     "review": "pipeline-review"
+    }
+   }
+  },
+  {
+   "id": "pipeline-review",
+   "title": "Every week: pipeline review",
+   "repeat": "weekly",
+   "run": [
+    {
+     "skill": "revops",
+     "goal": "Review the list of leads, stages and next actions."
+    }
+   ],
+   "saves": [
+    "pipeline-review.md"
+   ]
+  }
+ ],
+ "version": "1.0.0"
+}

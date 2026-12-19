@@ -144,3 +144,17 @@ details.skillmd{margin:30px 0}details.skillmd summary{cursor:pointer;font:600 1.
 .d-tip i{display:block;color:var(--mut);font-size:.85rem;margin-top:4px}
 @keyframes tipin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.d-tip{animation:none}}
+
+.levels{display:flex;align-items:stretch;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0 34px}
+.levels div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 22px;min-width:150px;text-align:center}
+.levels div b{display:block;font-size:1.1rem}.levels div span{color:var(--mut);font-size:.9rem}
+.levels div.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}.levels i{align-self:center;color:var(--mut);font-style:normal;font-size:1.3rem}
+.tl{list-style:none;margin:14px 0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:3px 0 3px 14px;font-size:.92rem;color:var(--mut)}
+.tl li i{position:absolute;left:-21px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--acc)}
+.tl li.rep i{background:var(--acc)}.tl li.gt span::after{content:" \25C7";color:var(--acc)}
+.tlbig .tl{display:flex;flex-wrap:wrap;gap:10px 22px;border:0;padding:0;margin:20px 0 6px}
+.tlbig .tl li{padding:0 0 0 18px}.tlbig .tl li i{left:0;top:.35em}
+.fc{border-top:3px solid var(--acc)}
+.tg{font-style:normal;font-size:.78rem;background:var(--acc-soft);color:var(--ink);border-radius:99px;padding:2px 9px;margin-left:8px}
+.gate{margin:6px 0 0;padding:8px 12px;background:var(--tint);border-radius:10px;font-size:.92rem}

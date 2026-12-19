@@ -1,0 +1,157 @@
+{
+ "slug": "idea-to-shipped-app",
+ "title": "Idea to shipped app",
+ "audience": "developer",
+ "duration": "2 to 4 weeks, across many sessions",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Take an app idea through spec, architecture, building in tested slices, docs and a release, with a post-release fix pass.",
+ "inputs": [
+  {
+   "name": "idea",
+   "ask": "What should the app do, for whom?",
+   "required": true
+  },
+  {
+   "name": "stack",
+   "ask": "Preferred language and framework, if any.",
+   "required": false
+  },
+  {
+   "name": "project_path",
+   "ask": "Where should the code live?",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the idea-to-shipped-app workflow for: <describe the app>",
+ "stages": [
+  {
+   "id": "spec",
+   "title": "Spec",
+   "run": [
+    {
+     "skill": "idea-refine",
+     "goal": "Ask at most 3 questions, then write the concept to a file."
+    },
+    {
+     "skill": "to-spec",
+     "goal": "Write spec.md in the workflow folder. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+    }
+   ],
+   "saves": [
+    "spec.md"
+   ],
+   "gate": {
+    "ask": "Approve the spec?",
+    "options": {
+     "approve": "architecture",
+     "revise": "spec"
+    }
+   }
+  },
+  {
+   "id": "architecture",
+   "title": "Architecture",
+   "run": [
+    {
+     "skill": "codebase-design"
+    },
+    {
+     "skill": "api-and-interface-design"
+    },
+    {
+     "skill": "documentation-and-adrs",
+     "goal": "Record the key decisions."
+    }
+   ],
+   "saves": [
+    "architecture.md",
+    "adr/"
+   ],
+   "gate": {
+    "ask": "Approve the architecture?",
+    "options": {
+     "approve": "slice",
+     "revise": "architecture"
+    }
+   }
+  },
+  {
+   "id": "slice",
+   "title": "Build one slice",
+   "goal": "Plan, test first, implement, review. Repeat per slice.",
+   "run": [
+    {
+     "recipe": "ship-a-feature",
+     "how": "The spec already exists: skip the recipe's spec step and its pull request and launch steps. Plan one slice, write tests first, implement, review. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+    }
+   ],
+   "saves": [
+    "code-and-tests-for-this-slice.md"
+   ],
+   "gate": {
+    "ask": "Another slice, or ready for docs and release?",
+    "options": {
+     "another": "slice",
+     "done": "docs"
+    }
+   }
+  },
+  {
+   "id": "docs",
+   "title": "Docs",
+   "run": [
+    {
+     "skill": "doc-coauthoring",
+     "goal": "README and usage docs."
+    }
+   ],
+   "saves": [
+    "README.md"
+   ],
+   "goal": "One pass, no interactive stages. Draft the README as a file."
+  },
+  {
+   "id": "release",
+   "title": "Release plan",
+   "goal": "Draft the CI configuration and the release checklist as files only. Never create workflows, push or deploy; the person does that.",
+   "run": [
+    {
+     "skill": "ci-cd-and-automation"
+    },
+    {
+     "skill": "shipping-and-launch"
+    }
+   ],
+   "saves": [
+    "release-checklist.md"
+   ],
+   "gate": {
+    "ask": "Released, and ready for the post-release pass?",
+    "options": {
+     "released": "post-release",
+     "wait": "release"
+    }
+   }
+  },
+  {
+   "id": "post-release",
+   "title": "Post-release fixes",
+   "run": [
+    {
+     "skill": "triage",
+     "goal": "Rank the fixes in a file. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+    },
+    {
+     "skill": "observability-and-instrumentation",
+     "goal": "Add the basics to see problems early."
+    }
+   ],
+   "saves": [
+    "fix-list.md"
+   ]
+  }
+ ],
+ "version": "1.0.0"
+}

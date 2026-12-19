@@ -1,0 +1,127 @@
+{
+ "slug": "raise-a-seed-round",
+ "title": "Raise a seed round",
+ "audience": "founder",
+ "duration": "4 to 6 weeks",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Prepare to raise: model and metrics, a story, an investor deck, a data room, and monthly investor updates.",
+ "inputs": [
+  {
+   "name": "company",
+   "ask": "What does the company do, and where is it today?",
+   "required": true
+  },
+  {
+   "name": "numbers",
+   "ask": "Your numbers: revenue, costs, users. A spreadsheet is fine.",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the raise-a-seed-round workflow for: <describe my company>",
+ "stages": [
+  {
+   "id": "numbers",
+   "title": "Model and metrics",
+   "run": [
+    {
+     "skill": "startup-financial-modeling",
+     "goal": "This is a guide. Produce the model as a spreadsheet, or as CSV files if a spreadsheet cannot be built."
+    },
+    {
+     "skill": "startup-metrics-framework",
+     "goal": "Write metrics.md."
+    }
+   ],
+   "saves": [
+    "model.xlsx",
+    "metrics.md"
+   ],
+   "gate": {
+    "ask": "Do the numbers hold up?",
+    "options": {
+     "yes": "story",
+     "fix": "numbers"
+    }
+   }
+  },
+  {
+   "id": "story",
+   "title": "The story",
+   "run": [
+    {
+     "skill": "product-marketing",
+     "goal": "This is a guide: apply it to write the positioning in story.md."
+    },
+    {
+     "skill": "copywriting",
+     "goal": "Write the investor narrative."
+    }
+   ],
+   "saves": [
+    "story.md"
+   ]
+  },
+  {
+   "id": "deck",
+   "title": "Investor deck",
+   "run": [
+    {
+     "recipe": "data-to-board-deck",
+     "how": "Hand the recipe the model, metrics.md and story.md, and ask for an investor deck with Problem, Market, Team and Ask slides. Copy its output into the workflow folder."
+    }
+   ],
+   "saves": [
+    "deck.md"
+   ],
+   "gate": {
+    "ask": "Happy with the deck?",
+    "options": {
+     "happy": "data-room",
+     "change": "deck"
+    }
+   }
+  },
+  {
+   "id": "data-room",
+   "title": "Data room checklist",
+   "goal": "Draft only. The person and a lawyer review before anything is shared.",
+   "run": [
+    {
+     "skill": "draft-nda",
+     "goal": "Draft only."
+    },
+    {
+     "skill": "doc-coauthoring",
+     "goal": "One pass, no interactive stages: data room index and FAQ."
+    }
+   ],
+   "saves": [
+    "data-room-index.md",
+    "nda-draft.md"
+   ],
+   "gate": {
+    "ask": "Has a lawyer reviewed these drafts, or do you want to stop here for now?",
+    "options": {
+     "reviewed": "investor-updates",
+     "later": "investor-updates"
+    }
+   }
+  },
+  {
+   "id": "investor-updates",
+   "title": "Every month: investor update",
+   "repeat": "monthly",
+   "run": [
+    {
+     "recipe": "investor-update"
+    }
+   ],
+   "saves": [
+    "monthly-updates.md"
+   ]
+  }
+ ],
+ "version": "1.0.0"
+}

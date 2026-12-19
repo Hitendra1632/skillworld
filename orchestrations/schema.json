@@ -1,0 +1,29 @@
+{
+  "$comment": "Workflow (orchestration) definition. Shares its input shape with recipes/schema.json. Stage order is list order; `next` overrides it; a repeat stage runs once, then the person sets its rhythm and the flow moves on.",
+  "type": "object",
+  "required": ["slug", "title", "one_liner", "audience", "duration", "needs", "inputs", "stages", "first_prompt", "version"],
+  "properties": {
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "title": {"type": "string", "minLength": 3},
+    "one_liner": {"type": "string", "minLength": 20},
+    "audience": {"type": "string", "enum": ["founder", "marketer", "analyst", "student", "freelancer", "writer", "creator", "developer", "teacher", "anyone"]},
+    "duration": {"type": "string", "minLength": 3},
+    "needs": {"type": "array", "items": {"type": "string"}},
+    "inputs": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["name", "ask", "required"],
+      "properties": {"name": {"type": "string"}, "ask": {"type": "string", "minLength": 5}, "required": {"type": "boolean"}}}},
+    "stages": {"type": "array", "minItems": 3, "items": {"type": "object", "required": ["id", "title", "run"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+        "title": {"type": "string", "minLength": 3},
+        "goal": {"type": "string"},
+        "run": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+        "parallel": {"type": "boolean"},
+        "gate": {"type": "object", "required": ["ask", "options"], "properties": {"ask": {"type": "string", "minLength": 5}, "options": {"type": "object"}}},
+        "next": {"type": "string"},
+        "repeat": {"type": "string", "enum": ["daily", "weekly", "monthly", "per-slice"]},
+        "saves": {"type": "array", "items": {"type": "string"}}
+      }}},
+    "first_prompt": {"type": "string", "minLength": 10},
+    "version": {"type": "string"}
+  }
+}

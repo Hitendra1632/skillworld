@@ -1,0 +1,1 @@
+Offer to Ledgerly (from offers.md, scoped): Clear Flow for the bank-connect + verify steps only (6 screens), voice guide, 1 revision, handover call. Guarantee as in offers.md. Start: [FILL date], 2 weeks.

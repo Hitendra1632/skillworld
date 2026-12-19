@@ -1,0 +1,1 @@
+SIMULATED: proposal.docx not created. The docx skill uses docx-js/python and then renders to check; no docx library available here. Outline of the Word file: title block, 5 headed sections as in proposal.md, price table (3 rows), footer "Draft", Calibri/DejaVu per brand. Needs a human or a machine with the library.

@@ -84,3 +84,15 @@ No cookies, no site analytics.
 
 **Known limits.** Recipes were run end to end on made-up inputs by an assistant following the skills' instructions, not by real users in the Claude app.
 `install.ps1 -Recipe` is untested on Windows. The Scout adapters for ChatGPT and Gemini are guides, not installs.
+
+## Workflows (internal name: orchestrations)
+
+`orchestrations/<slug>/orchestration.json` (schema `orchestrations/schema.json`): stages that run recipes and skills, with `gate`s (the person chooses a path),
+`parallel` items, `repeat` rhythms and a saved `STATE.md`. `python3 scripts/orchestrations.py` (run after `recipes.py`) checks every recipe and skill is
+in the final set, every `next` and gate target is a real stage or `END`, and no stage is unreachable. A departed skill drops the workflow with a warning, not a failure.
+It generates `SKILL.md` (conductor `flow-<slug>`), `README.md`, `MAP.md` (Mermaid) and `templates/STATE.md` in the folder (do not hand-edit), plus
+`dist/flows/<slug>-workflow.zip` (app bundle), `dist/flows/conductors/flow-<slug>.zip`, `data/orchestrations.json`.
+Tests: `python3 tests/test_orchestrations.py`. Worked examples with the state file at every stage: `orchestrations/<slug>/examples/`.
+The installer reads `downloads/flows.tsv`. Scout indexes workflows (`kind: workflow`) and suggests one only for a multi-week goal.
+Platform notes (subagents, scheduling, project memory): `docs/PLATFORMS.md` section 5.
+Claude Code has no separate plugin for workflows: the conductor is a skill, so `/flow-<slug>` works as a command.

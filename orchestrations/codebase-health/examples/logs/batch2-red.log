@@ -1,0 +1,30 @@
+.FE.....
+======================================================================
+ERROR: test_quote_in_name_is_data_not_sql (tests.test_db.TestDb)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hitendrakumar/Documents/skillworld/orchestrations/codebase-health/examples/messy-project/tests/test_db.py", line 9, in test_quote_in_name_is_data_not_sql
+    db.add_user("o'neil", "o@example.com")
+  File "/Users/hitendrakumar/Documents/skillworld/orchestrations/codebase-health/examples/messy-project/shop/db.py", line 7, in add_user
+    conn.execute("insert into users values ('%s','%s')" % (name, email))
+sqlite3.OperationalError: near "neil": syntax error
+
+======================================================================
+FAIL: test_injection_returns_nothing (tests.test_db.TestDb)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hitendrakumar/Documents/skillworld/orchestrations/codebase-health/examples/messy-project/tests/test_db.py", line 12, in test_injection_returns_nothing
+    self.assertEqual(db.find_user("x' OR '1'='1"), [])
+AssertionError: Lists differ: [('ann', 'ann@example.com')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+('ann', 'ann@example.com')
+
+- [('ann', 'ann@example.com')]
++ []
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+FAILED (failures=1, errors=1)

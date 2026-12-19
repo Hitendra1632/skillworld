@@ -1,0 +1,1 @@
+SIMULATED: no PDF produced (no PDF library installed here). Recipe fallback: investor-update.md is the deliverable. The footer line 'Draft for review. Figures have not been audited.' is already in investor-update.md. Not sent to investors.

@@ -1,0 +1,33 @@
+name: Tell us how a workflow went
+description: How far did you get with a skillworld workflow, and where did it break?
+labels: ["workflow-feedback"]
+body:
+  - type: input
+    id: workflow
+    attributes:
+      label: Which workflow?
+      placeholder: zero-to-launch
+    validations:
+      required: true
+  - type: input
+    id: stage
+    attributes:
+      label: Which stage did you get to?
+      placeholder: "position (stage 2 of 6)"
+    validations:
+      required: true
+  - type: dropdown
+    id: resumed
+    attributes:
+      label: Did it pick up where you stopped when you came back?
+      options: ["Yes", "No, it started over", "I did not come back yet"]
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you use it?
+      options: ["Claude app", "Claude Code", "Other"]
+  - type: textarea
+    id: broke
+    attributes:
+      label: Where did it break, or what was confusing?
+      description: Please do not paste private or confidential information.

@@ -76,7 +76,7 @@ def main(argv=None):
         e = entries.get(a.name)
         if not e: raise Refused(f"'{a.name}' is not in the skillworld index (it may be excluded or unpackaged)")
         dest = a.dest or (os.path.join(os.getcwd(), ".claude", "skills") if a.project else os.path.join(os.path.expanduser("~"), ".claude", "skills"))
-        parts = [("recipes/recipe-%s.zip" % e["slug"])] + [entries[s]["slug"] + ".zip" for s in e.get("skills", []) if s in entries] if e["kind"] == "recipe" else [e["slug"] + ".zip"]
+        parts = [("recipes/recipe-%s.zip" % e["slug"])] + [entries[s]["slug"] + ".zip" for s in e.get("skills", []) if s in entries] if e["kind"] == "recipe" else ([("flows/flow-%s.zip" % e["slug"])] + [x + ".zip" for x in e.get("install_items", [])] if e["kind"] == "workflow" else [e["slug"] + ".zip"])
         print(f"Name: {e['name']} ({e['kind']})\nAuthor: {e['author']}\nLicence: {e['license']}\nWhat it does: {e['one_liner']}\nWill be installed into: {dest}\nFiles: {', '.join(parts)}")
         if not a.yes:
             print("\nNothing was installed. Run again with --yes after the person has said yes."); return 2

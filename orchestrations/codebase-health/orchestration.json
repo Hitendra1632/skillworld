@@ -1,0 +1,121 @@
+{
+ "slug": "codebase-health",
+ "title": "Codebase health programme",
+ "audience": "developer",
+ "duration": "1 month, then monthly",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Map and audit a codebase, rank the risks, fix them in test-first batches, tighten CI and docs, and report health every month.",
+ "inputs": [
+  {
+   "name": "project_path",
+   "ask": "Path to the codebase.",
+   "required": true
+  },
+  {
+   "name": "pain",
+   "ask": "What hurts most today?",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the codebase-health workflow on: <path to my project>",
+ "stages": [
+  {
+   "id": "map",
+   "title": "Map and audit",
+   "run": [
+    {
+     "recipe": "inherit-a-codebase"
+    }
+   ],
+   "saves": [
+    "map-and-risks.md"
+   ],
+   "goal": "Copy the recipe's output files into the workflow folder."
+  },
+  {
+   "id": "backlog",
+   "title": "Risk-ranked backlog",
+   "goal": "Combine the risks into one ordered list.",
+   "run": [
+    {
+     "skill": "triage",
+     "goal": "Rank the risks into one ordered list. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+    },
+    {
+     "skill": "security-audit",
+     "goal": "Read-only review; save findings to a file."
+    }
+   ],
+   "saves": [
+    "backlog.md"
+   ],
+   "gate": {
+    "ask": "Approve the order of work?",
+    "options": {
+     "approve": "fix-batch",
+     "revise": "backlog"
+    }
+   }
+  },
+  {
+   "id": "fix-batch",
+   "title": "Fix one batch",
+   "goal": "Tests first, one small batch at a time.",
+   "run": [
+    {
+     "skill": "test-driven-development",
+     "goal": "Write failing tests for this batch, then the fix, then show the tests pass. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+    },
+    {
+     "skill": "code-simplification",
+     "goal": "Only where the tests already pass."
+    }
+   ],
+   "saves": [
+    "code-and-tests.md"
+   ],
+   "gate": {
+    "ask": "Another batch, or on to CI and docs?",
+    "options": {
+     "another": "fix-batch",
+     "done": "ci-and-docs"
+    }
+   }
+  },
+  {
+   "id": "ci-and-docs",
+   "title": "CI and docs",
+   "parallel": true,
+   "run": [
+    {
+     "skill": "ci-cd-and-automation"
+    },
+    {
+     "skill": "documentation-and-adrs"
+    }
+   ],
+   "saves": [
+    "ci-notes.md",
+    "docs.md"
+   ],
+   "goal": "One pass, no interactive stages. Draft CI and docs as files only. Never create workflows or push."
+  },
+  {
+   "id": "monthly-report",
+   "title": "Every month: health report",
+   "repeat": "monthly",
+   "run": [
+    {
+     "skill": "doc-coauthoring",
+     "goal": "One pass: a one-page report of what was fixed, what is still risky and what is next."
+    }
+   ],
+   "saves": [
+    "health-report.md"
+   ]
+  }
+ ],
+ "version": "1.0.0"
+}

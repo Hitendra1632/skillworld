@@ -1,0 +1,2 @@
+# Repeating stage: investor-updates (monthly). Run once; NO schedule created.
+Options explained to the person (conductor rule "Repeating stages"): (1) a scheduled task or recurring run if their tool has one; (2) a calendar reminder on the 5th; (3) just come back each month and say "run my raise-a-seed-round loop". Person chose (3) with no schedule. Remember: each update is sent by the person, never by the conductor.

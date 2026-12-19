@@ -1,0 +1,6 @@
+DRAFT ONLY. EXAMPLE, fictional parties. NOT LEGAL ADVICE: a licensed solicitor must review before use. Nothing is sent to anyone. (Skill draft-nda; clauses marked as that skill requires. Condensed; a full NDA is longer.)
+
+[COVER NOTE] Mutual NDA between TidyRoute Ltd [NEED: legal name, address, signatory] and [INVESTOR NAME: unknown, fill per investor]; purpose: evaluating a seed investment. Information: financials, model, customer list, product roadmap. Jurisdiction: England and Wales (assumed; confirm).
+1 Parties and purpose. 2 Definition of Confidential Information and exclusions (public, independently developed, received lawfully elsewhere). 3 Obligations: reasonable care, use only to evaluate the investment. 4 Permitted disclosures: advisers and partners on a need-to-know basis, bound by the same duty; legally required disclosure with notice.
+5 Term: 2 years of disclosure, obligations survive 3 years [LEGAL REVIEW REQUIRED: trade-secret duration]. 6 Return or destruction on request, written certificate. 7 Remedies: injunctive relief [LEGAL REVIEW REQUIRED]. 8 General: governing law, severability, entire agreement, written amendments, counterparts. [LEGAL REVIEW REQUIRED: dispute resolution]
+Notes: many investors refuse to sign NDAs at seed stage; ask a lawyer whether to use one before sharing the full data room.
