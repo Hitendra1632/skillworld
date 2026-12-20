@@ -1,110 +1,110 @@
 {
- "slug": "podcast-episode-kit",
- "title": "Podcast episode kit",
- "one_liner": "From an episode transcript, get title options, show notes with chapters, clip picks with captions, and a cover-art brief.",
- "audience": "creator",
- "time_estimate": "35 min",
- "needs": [
-  "nothing"
- ],
- "inputs": [
-  {
-   "name": "transcript",
-   "ask": "Paste the episode transcript with timestamps. If you only have the audio, get it typed out first with your podcast host or a transcription tool.",
-   "required": true
-  },
-  {
-   "name": "show_info",
-   "ask": "Show name, who it is for, and the guest's name and role if there is one.",
-   "required": true
-  },
-  {
-   "name": "links",
-   "ask": "Links to mention (guest site, resources, sponsors). Only these will appear. (optional)",
-   "required": false
-  },
-  {
-   "name": "platforms",
-   "ask": "Where do you post clips (Instagram, TikTok, YouTube Shorts, LinkedIn, X)? (optional)",
-   "required": false
-  }
- ],
- "outputs": [
-  "show-notes.md",
-  "clips-and-posts.md",
-  "cover-art-brief.md",
-  "show-notes-final.md"
- ],
- "steps": [
-  {
-   "id": "notes",
-   "skill": "copywriting",
-   "goal": "Write five title options, a short episode description, chapters with timestamps and key takeaways.",
-   "takes": [
-    "transcript",
-    "show_info",
-    "links"
-   ],
-   "produces": "show-notes.md",
-   "checkpoint": true,
-   "how": "Write show-notes.md directly from the transcript only. Chapter times must be timestamps that appear in the transcript. Do not invent quotes, guest credentials, links or claims. Use [ADD: ...] for anything missing. Ask at most 2 questions. Titles, description and takeaways may only use claims the speaker actually made: do not add words like 'online' (use it only if copied from show_info), 'what they would do differently' or benefit claims, and do not turn one anecdote into a general rule. Titles may not add superlatives such as 'biggest' or swap the speaker's wording (for example 'favourite') for stronger words than the transcript uses. A chapter that starts at the sign-off turn may only state what the transcript shows there; add no content beyond it. A chapter uses the host's question timestamp, so it can sit just before a clip that uses the guest's answer timestamp (for example 18:45 and 19:00); this is intended. No contrast phrasing ('not X, it's Y'). Do not add features, motives, reflections or settings the transcript does not state; put them in [ADD: ...] or [to confirm]."
-  },
-  {
-   "id": "clips",
-   "skill": "social",
-   "goal": "Pick the best five moments to clip, with timestamps and a caption for each, plus one text post.",
-   "takes": [
-    "transcript",
-    "show-notes.md",
-    "platforms"
-   ],
-   "produces": "clips-and-posts.md",
-   "checkpoint": false,
-   "how": "Use the 'podcast to social' ideas only: list five clips with a start time taken from the transcript, why each works, and a caption that makes sense without the episode. The transcript gives no end times, so write the length as [to confirm]; you may give the next transcript timestamp as an upper bound but never invent an end time or claim 15 to 60 seconds. Add one LinkedIn or X post. No calendars or strategy. Captions may only use claims the speaker actually made: no added benefits, 'only', or 'what she would do differently' unless said. No contrast phrasing ('not X, it's Y'); avoid formulaic phrasing in the post. Quotation marks only around verbatim transcript text, trimmed at sentence boundaries; otherwise write the caption without quote marks as a paraphrase. In 'why it works', add no judgement words the speaker did not say (such as 'honest'). Any count in the post ('two things', 'three lessons') must equal the items actually listed; recount before saving. End the post without a generic engagement question unless the user asked for one."
-  },
-  {
-   "id": "cover",
-   "skill": "image",
-   "goal": "Write a brief for the episode cover picture.",
-   "takes": [
-    "show-notes.md",
-    "show_info"
-   ],
-   "produces": "cover-art-brief.md",
-   "checkpoint": false,
-   "how": "Write the brief only (square size, text on image, mood, colours, what to avoid). Do not generate images or ask for API keys. Mark the 3000x3000 cover size as general guidance and [to confirm] against the host's specs. Mark any size or readability guidance not in the inputs (such as thumbnail pixel size) as general guidance or [to confirm]."
-  },
-  {
-   "id": "final",
-   "skill": "copy-editing",
-   "goal": "Tighten the show notes and check every timestamp and quote against the transcript.",
-   "takes": [
+  "slug": "podcast-episode-kit",
+  "title": "Podcast episode kit",
+  "one_liner": "From an episode transcript, get title options, show notes with chapters, clip picks with captions, and a cover-art brief.",
+  "audience": "creator",
+  "time_estimate": "35 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "transcript",
+      "ask": "Paste the episode transcript with timestamps. If you only have the audio, get it typed out first with your podcast host or a transcription tool.",
+      "required": true
+    },
+    {
+      "name": "show_info",
+      "ask": "Show name, who it is for, and the guest's name and role if there is one.",
+      "required": true
+    },
+    {
+      "name": "links",
+      "ask": "Links to mention (guest site, resources, sponsors). Only these will appear. (optional)",
+      "required": false
+    },
+    {
+      "name": "platforms",
+      "ask": "Where do you post clips (Instagram, TikTok, YouTube Shorts, LinkedIn, X)? (optional)",
+      "required": false
+    }
+  ],
+  "outputs": [
     "show-notes.md",
     "clips-and-posts.md",
-    "transcript"
-   ],
-   "produces": "show-notes-final.md",
-   "checkpoint": true,
-   "how": "Read the copy-editing SKILL.md and follow it directly with the inputs given. Save the complete edited show notes as show-notes-final.md and the corrected clips as clips-and-posts-final.md, with no edit log inside either file. The final clips file keeps the 'why it works' lines. Put the edit log in a separate edit-notes.md; the three files saved are show-notes-final.md, clips-and-posts-final.md and edit-notes.md. Check every quoted caption word for word against the transcript; fix or unquote any mismatch. Compare each timestamp and claim too. Do not write 'quotes match' in the log unless you checked each one. Unsupported phrases in the clips or notes must be removed, not only flagged. Make the edit log accurate: list only edits actually made, found by comparing the before and after files, and claim no change that is not in the final file. Add no new facts and no invented host name; keep [ADD: host name] if missing. No contrast phrasing. Strip working labels such as '(EXAMPLE ...)', '(draft)' and 'Notes on gaps' from the final show notes; keep [ADD: ...] placeholders. Count the items in the post against what it says before reporting."
-  }
- ],
- "fallbacks": {
-  "final": [
-   "content-humanizer"
+    "cover-art-brief.md",
+    "show-notes-final.md"
   ],
-  "cover": [
-   "banner-design"
-  ]
- },
- "first_prompt": "Run the podcast-episode-kit recipe. My show: <name and who it is for>. I will paste the episode transcript when asked.",
- "version": "1.0.0",
- "category": "write-and-publish",
- "difficulty": "starter",
- "related": [
-  "repurpose-one-into-ten",
-  "content-week",
-  "brand-kit"
- ],
- "featured": false,
- "added": "2026-12-20"
+  "steps": [
+    {
+      "id": "notes",
+      "skill": "copywriting",
+      "goal": "Write five title options, a short episode description, chapters with timestamps and key takeaways.",
+      "takes": [
+        "transcript",
+        "show_info",
+        "links"
+      ],
+      "produces": "show-notes.md",
+      "checkpoint": true,
+      "how": "Write show-notes.md directly from the transcript only. Chapter times must be timestamps that appear in the transcript. Do not invent quotes, guest credentials, links or claims. Use [ADD: ...] for anything missing. Ask at most 2 questions. Titles, description and takeaways may only use claims the speaker actually made: do not add words like 'online' (use it only if copied from show_info), 'what they would do differently' or benefit claims, and do not turn one anecdote into a general rule. Titles may not add superlatives such as 'biggest' or swap the speaker's wording (for example 'favourite') for stronger words than the transcript uses. A chapter that starts at the sign-off turn may only state what the transcript shows there; add no content beyond it. A chapter uses the host's question timestamp, so it can sit just before a clip that uses the guest's answer timestamp (for example 18:45 and 19:00); this is intended. No contrast phrasing ('not X, it's Y'). Do not add features, motives, reflections or settings the transcript does not state; put them in [ADD: ...] or [to confirm]. If show_info gives no host name, keep [ADD: host name]. Put each placeholder once, in the header block only: no repeated or orphan placeholder lines. Every title, chapter and takeaway must trace to a transcript line; add no chapter titles, guests, numbers or links the transcript does not give."
+    },
+    {
+      "id": "clips",
+      "skill": "social",
+      "goal": "Pick the best five moments to clip, with timestamps and a caption for each, plus one text post.",
+      "takes": [
+        "transcript",
+        "show-notes.md",
+        "platforms"
+      ],
+      "produces": "clips-and-posts.md",
+      "checkpoint": false,
+      "how": "Use the 'podcast to social' ideas only: list five clips with a start time taken from the transcript, why each works, and a caption that makes sense without the episode. The transcript gives no end times, so write the length as [to confirm]; you may give the next transcript timestamp as an upper bound but never invent an end time or claim 15 to 60 seconds. Add one LinkedIn or X post. No calendars or strategy. Captions may only use claims the speaker actually made: no added benefits, 'only', or 'what she would do differently' unless said. No contrast phrasing ('not X, it's Y'); avoid formulaic phrasing in the post. Quotation marks only around verbatim transcript text, trimmed at sentence boundaries; otherwise write the caption without quote marks as a paraphrase. In 'why it works', add no judgement words the speaker did not say (such as 'honest'). Any count in the post ('two things', 'three lessons') must equal the items actually listed; recount before saving. End the post without a generic engagement question unless the user asked for one. Do not add qualifiers the transcript lacks: keep 'the page' if the speaker said 'the page' (not 'product page'), and do not call an event 'first-year' or the episode 'latest' unless the transcript or show_info says so. Do not join a mistake and an advice line into one causal sentence. Each caption traces to one transcript line; add no facts, numbers, guests or links. Never put paraphrase inside quotation marks."
+    },
+    {
+      "id": "cover",
+      "skill": "image",
+      "goal": "Write a brief for the episode cover picture.",
+      "takes": [
+        "show-notes.md",
+        "show_info"
+      ],
+      "produces": "cover-art-brief.md",
+      "checkpoint": false,
+      "how": "Write the brief only (square size, text on image, mood, colours, what to avoid). Do not generate images or ask for API keys. Mark the 3000x3000 cover size as general guidance and [to confirm] against the host's specs. Mark any size or readability guidance not in the inputs (such as thumbnail pixel size) as general guidance or [to confirm]."
+    },
+    {
+      "id": "final",
+      "skill": "copy-editing",
+      "goal": "Tighten the show notes and check every timestamp and quote against the transcript.",
+      "takes": [
+        "show-notes.md",
+        "clips-and-posts.md",
+        "transcript"
+      ],
+      "produces": "show-notes-final.md",
+      "checkpoint": true,
+      "how": "Read the copy-editing SKILL.md and follow it directly with the inputs given. Save the complete edited show notes as show-notes-final.md and the corrected clips as clips-and-posts-final.md, with no edit log inside either file. The final clips file keeps the 'why it works' lines. Put the edit log in a separate edit-notes.md; the three files saved are show-notes-final.md, clips-and-posts-final.md and edit-notes.md. Check every quoted caption word for word against the transcript; fix or unquote any mismatch. Compare each timestamp and claim too. Do not write 'quotes match' in the log unless you checked each one. Unsupported phrases in the clips or notes must be removed, not only flagged. Make the edit log accurate: list only edits actually made, found by comparing the before and after files, and claim no change that is not in the final file. Add no new facts and no invented host name; keep [ADD: host name] if missing. No contrast phrasing. Strip working labels such as '(EXAMPLE ...)', '(draft)' and 'Notes on gaps' from the final show notes; keep [ADD: ...] placeholders. Count the items in the post against what it says before reporting. Placeholders stay once in the header block: no duplicate or orphan [ADD: ...] line at the end. In edit-notes.md list every rewording in the description and captions, not only 'shortened', and name each qualifier removed. Say in edit-notes.md if a checkpoint was auto-approved."
+    }
+  ],
+  "fallbacks": {
+    "final": [
+      "content-humanizer"
+    ],
+    "cover": [
+      "banner-design"
+    ]
+  },
+  "first_prompt": "Run the podcast-episode-kit recipe. My show: <name and who it is for>. I will paste the episode transcript when asked.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "starter",
+  "related": [
+    "repurpose-one-into-ten",
+    "content-week",
+    "brand-kit"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
 }
