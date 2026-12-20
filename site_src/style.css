@@ -162,7 +162,7 @@ details.skillmd{margin:30px 0}details.skillmd summary{cursor:pointer;font:600 1.
 /* theme v3: ink and coral. One coral accent (headline italic, eyebrows, numbers, main CTA). Audience tags are colour-coded. */
 :root{--t-founder:#fde9e3;--t-marketer:#fdf0d5;--t-analyst:#e2f0fb;--t-developer:#e6e9fb;--t-writer:#f1e7fa;--t-student:#e1f5ec;--t-researcher:#e1f5ec;--t-freelancer:#fbe7f0;--t-sales:#fde4e4;--t-designer:#fbe6f7;--t-creator:#fdf0d5;--t-teacher:#e1f5ee;--t-anyone:#eef0f4;--t-product:#e6e9fb;--t-legal:#eceff3;--t-life:#e3f5e1;--t-job:#e2f0fb}
 [data-theme=dark]{--t-founder:#3a211b;--t-marketer:#3a3016;--t-analyst:#17303f;--t-developer:#1e2440;--t-writer:#2e2040;--t-student:#173629;--t-researcher:#173629;--t-freelancer:#3d1f2e;--t-sales:#3d2020;--t-designer:#3d1f3a;--t-creator:#3a3016;--t-teacher:#16372f;--t-anyone:#1d222b;--t-product:#1e2440;--t-legal:#232a33;--t-life:#1d3519;--t-job:#17303f}
-.aud{background:var(--t-anyone);color:var(--ink);border:1px solid var(--line)}
+.aud{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;padding:4px 10px;border-radius:99px;background:var(--t-anyone);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
 .aud[data-aud=founder]{background:var(--t-founder)}.aud[data-aud=marketer]{background:var(--t-marketer)}.aud[data-aud=analyst]{background:var(--t-analyst)}
 .aud[data-aud=developer]{background:var(--t-developer)}.aud[data-aud=writer]{background:var(--t-writer)}.aud[data-aud=student]{background:var(--t-student)}
 .aud[data-aud=researcher]{background:var(--t-researcher)}.aud[data-aud=freelancer]{background:var(--t-freelancer)}.aud[data-aud=sales]{background:var(--t-sales)}
