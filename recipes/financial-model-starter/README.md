@@ -6,9 +6,9 @@ Turn what you know about your business into assumptions, three 12-month cases, k
 
 ## Steps
 
-1. **startup-financial-modeling** (wshobson): Write down every assumption behind the model, with a source for each.
+1. **startup-financial-modeling** (wshobson): Write down every assumption behind the model, with a source for each, in plain words.
 2. **startup-financial-modeling** (wshobson): Work out customers, revenue, costs and cash month by month for each case.
-3. **startup-metrics-framework** (wshobson): Work out the key numbers (run-rate, value of a customer, cost to win one) and what to ask a professional.
+3. **startup-metrics-framework** (wshobson): Work out the key numbers (what your regulars bring in per month and per year, what a regular is worth over time, cost to win one) and what to ask a professional.
 4. **xlsx** (anthropics): Build a workbook with the assumptions as inputs and the results by formula.
 
 ## Try it

@@ -7,8 +7,8 @@ Find sources, review the literature, polish your draft, critique it and make tal
 ## Steps
 
 1. **paper-lookup** (K-Dense-AI): Find relevant papers, citations and free full texts.
-2. **literature-review** (K-Dense-AI): Review the literature on the topic.
-3. **research-paper-writing** (Master-cai): Improve the writing of the draft using the review.
+2. **literature-review** (K-Dense-AI): Review the literature on the topic and say how it fits your draft.
+3. **research-paper-writing** (Master-cai): Improve the writing of the draft, filling gaps only with your answers.
 4. **scholar-evaluation** (K-Dense-AI): Give evidence-based, constructive feedback.
 5. **presenting-conference-talks** (Orchestra-Research): Make talk slides and speaker notes from the paper.
 

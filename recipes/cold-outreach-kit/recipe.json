@@ -15,7 +15,7 @@
     },
     {
       "name": "target_buyer",
-      "ask": "Who is the person who would pay you? Say what kind of business they run, roughly how big it is, and what is going on for them that makes them need you. Example: 'The owner of a small plumbing firm, 5 to 10 staff, whose paperwork is always behind.' This is about them, not about you.",
+      "ask": "Who is the person who would pay you? Say what kind of business they run, roughly how big it is, and what is going on for them that makes them need you. Example: 'The office manager of a 12-person dental practice, whose bookings are always behind.' This is about them, not about you.",
       "required": true
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "sender_name",
-      "ask": "What name and company should go at the bottom of the emails? Example: 'Priya Shah, Shah Bookkeeping'. Say 'skip' to leave [SENDER NAME] to fill in later.",
+      "ask": "What name and company should go at the bottom of the emails, and what phone number (only if you will call people)? Example: Priya Shah, Shah Bookkeeping, 555 0100. Say 'skip' to leave [SENDER NAME] and [PHONE NUMBER] to fill in later.",
       "required": false
     },
     {
@@ -59,7 +59,7 @@
     {
       "id": "buyer",
       "skill": "customer-research",
-      "goal": "Write a one-page picture of the buyer: what triggers them, what they worry about and the words they use.",
+      "goal": "Write a one-page buyer picture (who they are, what sets them off, what worries them, the words they use) from only what you wrote.",
       "takes": [
         "what_i_sell",
         "target_buyer",
@@ -67,12 +67,12 @@
       ],
       "produces": "buyer-profile.md",
       "checkpoint": true,
-      "how": "Use the persona structure, built only from what the person wrote; mark it as a first guess to test with real calls. Do not run online research. Quote the person's own words exactly; never put a phrase in quotation marks that is not in their input. Do not add details they did not write (where things are kept, what they owe, who else holds the role); mark any inference (assumption). Write buyer-profile.md, one page. At the checkpoint ask only: is anything here wrong or missing? Remove any line they cannot recognise. Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
+      "how": "Use the persona structure (the buyer picture), built only from what the person wrote; label it a first guess to test on real calls. No online research. Under Who, write only their input: no who pays, decides or does what. Quote only their exact words. Every worry or trigger that is not a near-quote ends with (assumption). Checkpoint: paste the whole file, ask only if anything is wrong or missing."
     },
     {
       "id": "hook",
       "skill": "offers",
-      "goal": "Decide what you give or ask for in the first message so a busy person has a reason to reply.",
+      "goal": "Pick the small first step you offer (the reason to reply) so a busy person has a reason to answer.",
       "takes": [
         "what_i_sell",
         "buyer-profile.md",
@@ -81,7 +81,7 @@
       ],
       "produces": "hook-offer.md",
       "checkpoint": true,
-      "how": "Write hook-offer.md: 3 options for a small, low-risk first step (for example a short audit, a sample, a short call of a length the person is comfortable with), one recommended, with why. If existing_item is blank, offer options that need nothing prepared (such as a question-and-answer call, or a quick look at something the buyer sends) and say which. The recommended option must name exactly one leave-behind (the one concrete item the buyer keeps; explain this term at the checkpoint), the same one used in the emails and call script; if the person has no item, use a short written recap after the call, marked [to confirm]. Do not recommend a combination or an item that does not exist yet. Do not call anything free, and add no scarcity, deadline or guarantee, unless the person said so; ask at the checkpoint whether it is free. If the person asks for a change, change only this output and say later steps will use it; never claim to have updated files not yet written. No contrast phrasing ('not X, it's Y'). Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
+      "how": "Write hook-offer.md: 3 options for a small, low-risk first step, each differing in what the buyer does; one recommended, with the reason taken from buyer-profile.md only. State nothing about the person's feelings or preferences. If existing_item is blank, offer options needing nothing prepared. Name one leave-behind, the same in all later files; the first time you write that word add: (the one small thing the buyer keeps after talking to you, such as a checklist). If none exists use a short written recap, [to confirm]. No 'free', scarcity or guarantee; ask at the checkpoint if it is free. Paste the whole file at the checkpoint, and again in full after any change; change only this file."
     },
     {
       "id": "emails",
@@ -97,7 +97,7 @@
       ],
       "produces": "email-sequence.md",
       "checkpoint": true,
-      "how": "Write email-sequence.md in one pass: first email under 100 words, three follow-ups each with something new (not just 'checking in'), a polite last email, and two subject lines for the first. Use [FIRST NAME] and [COMPANY] placeholders; if sample_prospect is given, show one filled-in example. Never claim results, customers or knowledge about the prospect that were not provided. Add a line at the top: 'Drafts only. Nothing has been sent. Check the email rules for your country and give an easy way to opt out.' Every email, including the polite last one, must end with an opt-out line, the sender name (or [SENDER NAME]) and a [POSTAL ADDRESS] placeholder. Do not make general claims about how practices or buyers usually behave unless the person supplied them; mark any such line [to confirm]. No generic closers or good wishes ('Closing the loop', 'good luck with the busy season', 'I wish [COMPANY] well'). Do not describe the leave-behind beyond what hook-offer.md says (no 'nothing to install' or 'works alongside your accountant'), and do not call it free unless hook-offer.md does. In the checkpoint message explain in one line each: the opt-out line (how the reader asks to stop) and [POSTAL ADDRESS] (the sender's business mailing address, which many countries require). If no price_to_quote is given, write no price and leave no [price] placeholder. Space the four emails on days 1, 4, 8 and 12 and label each with its day. Use the exact leave-behind from hook-offer.md in every email that mentions it. If proof says no clients yet, do not write 'I work with' or 'I help' as though clients exist; write 'I am starting to work with' or 'I focus on'. Do not make the subject line assume a problem the prospect has not confirmed. Do not add vague phrases such as 'direct attention' that claim an effect without support; mark any such claim [to confirm]. No contrast phrasing ('not X, it's Y', 'X but not Y'). Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
+      "how": "Write email-sequence.md: email 1 under 100 words with two subject lines that assume no problem the prospect has not confirmed; days 1, 4, 8, 12, each labelled. Each follow-up adds a new angle or question, never the same ask reworded. [FIRST NAME]/[COMPANY]; one filled example if sample_prospect given. Claim nothing unprovided; no 'I work with' if no clients (use 'I am starting to work with'). Top line: 'Drafts only. Nothing sent.' Each email ends with opt-out line, sender name once, [POSTAL ADDRESS]. Paste the whole file at the checkpoint; gloss opt-out and [POSTAL ADDRESS] in one line each; ask: does any email feel too pushy? Offer a softer last email only if yes."
     },
     {
       "id": "call",
@@ -113,7 +113,7 @@
       ],
       "produces": "call-script-and-objections.md",
       "checkpoint": false,
-      "how": "Use only the cold-call opener, voicemail and objection-handling parts. Do not build a deck, one-pager or playbook. For each objection give one answer the person can say as written, and a follow-up question. Only use proof from the inputs. Write call-script-and-objections.md in the output folder. Do not promise a fixed quote, deliverable or follow-up email unless it appears in hook-offer.md or email-sequence.md; if the voicemail mentions an email, it must exist in the sequence. Each objection's follow-up question must move toward the hook. Ignore references to other skills. Spoken lines must be sayable as written; put [to confirm] notes outside the quoted words. Do not hint at a quote or number unless hook-offer.md includes it. Say nothing about how the leave-behind works with the buyer's other providers or what it is worth to them, and do not call it free, unless hook-offer.md says so. If proof says no clients yet, do not write 'I work with' or 'I help' as though clients exist; say 'I am starting to work with' or 'I focus on'. Use the same single leave-behind as hook-offer.md. The voicemail may refer to the email only as 'the note I am sending on day 1' matching Email 1's timing in email-sequence.md. Each objection's follow-up question must ask for the specific thing the hook offers, not a general discovery question. No contrast phrasing ('not X, it's Y', 'X but not Y'). In the closing message, list each placeholder still to fill in and what it means. If where_names_come_from is blank, say once, plainly: this kit writes messages and does not find people; contact only people you have a lawful reason to contact, check your country's email rules, and start with a handful you already know. Do not invent a list or source. Do not write checkpoint or approval lines such as 'approved for this test run' into the output files. If you run without a live user, read the skill's SKILL.md and follow it directly with the inputs given."
+      "how": "Use only the cold-call opener, voicemail and objection parts. Per objection: one sayable answer and a follow-up question asking for the specific hook step. Use only the inputs' proof, price and leave-behind; if the voicemail mentions an email, call it 'the note I am sending on day 1'. Do not say what the call is not (such as nothing to buy). Put [to confirm] notes and process notes outside the spoken lines and outside the file. In the closing chat message list each remaining placeholder with its meaning, then one next action: if where_names_come_from holds any lead, repeat it back as the place to start (no names invented) and say 'Send Email 1 to one or two of them first'; otherwise say there is nothing to send yet and to come back with 3 to 5 people you have a lawful reason to contact (check your country's email rules)."
     }
   ],
   "fallbacks": {
@@ -141,7 +141,7 @@
   "next": [
     {
       "recipe": "win-a-client",
-      "why": "When someone replies, turn it into a proposal. If you have no names to contact yet, do that first."
+      "why": "When someone replies, turn the reply into a proposal. Skip it until you have a reply."
     }
   ]
 }

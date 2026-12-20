@@ -41,7 +41,7 @@
       ],
       "produces": "clarified-idea.md",
       "checkpoint": true,
-      "how": "Say first that \"not sure\" is a fine answer; give your best guess as an example with each question. Ask at most 5, one at a time, in plain words (explain a term like marketplace once). Re-ask an off-topic reply once more simply, then record \"not answered\". Write clarified-idea.md and stop for confirmation. Skip questions only if the run is automated or they cannot answer: mark answers 'taken as given, unverified' and give no confidence number."
+      "how": "Say first that \"not sure\" is a fine answer, that [to confirm] means not checked yet and [hypothesis] means my guess to test (these tags appear in the files). Before asking, list what you already understood from idea and known_competitors, and ask only about what is missing. Ask at most 4, one at a time, in plain words, each with your best guess as an example; explain a term like marketplace once. Skip success-after-six-months unless offered. Re-ask an off-topic reply once more simply, then record \"not answered\". Record every answer in the person's own words, including re-asks; leave out your examples and wording, and mark guesses they accepted \"accepted suggestion\". Write clarified-idea.md and stop for confirmation. If automated or they cannot answer, mark answers 'taken as given, unverified'; give no confidence number."
     },
     {
       "id": "demand",
@@ -53,7 +53,7 @@
       ],
       "produces": "demand-check.md",
       "checkpoint": false,
-      "how": "Label every claim not backed by the idea or customer_notes [to confirm] or [hypothesis]. Do not add details to the person's problem that they did not state (such as keys, insurance, safety); list them under 'Questions to ask customers'. Use headings: Who wants this, Why they would pay, Risks, First 3 things to find out. Give no overall risk rating. If customer notes were made up, say so. Flag, do not advise cutting, a feature the idea depends on. No contrast phrasing."
+      "how": "Label every claim not backed by the idea or customer_notes [to confirm] or [hypothesis]; put the 2-line key ([to confirm] = not checked yet, [hypothesis] = my guess to test) at the top. Do not add details the person did not state. Before listing something under 'Questions to ask customers', check the idea and answers; if they said it (for example keys), quote their words in the problem and do not list it as unstated. Do not call a feature (such as vetting people) essential unless they did. Use [hypothesis], never \"(from the idea)\", for your inferences. A loose number they gave (for example a neighbour pays 12 pounds) goes under 'Single remarks, not evidence' tagged [to confirm] and is the only price anchor for pricing.md. Headings: Who wants this, Why they would pay, Risks, First 3 things to find out. No overall risk rating. If customer notes were made up, say so. Flag, do not advise cutting, a feature the idea depends on. No contrast phrasing."
     },
     {
       "id": "competitors",
@@ -65,7 +65,7 @@
       ],
       "produces": "competitors.md",
       "checkpoint": false,
-      "how": "Start from known_competitors if given, marked [to confirm] unless checked. If you cannot search the web, do not invent company names, prices or numbers, and do not imply platforms exist: describe types of alternatives, mark names [to confirm], and end with a short 'Names to confirm' list. If competitive-landscape cannot search the web or is unavailable, read the full competitor-profiling SKILL.md and follow it with the inputs given."
+      "how": "Start from known_competitors if given, listed under \"You named\" and marked [to confirm] unless checked; put the 2-line key at the top. If you cannot search the web, do not invent company names, prices or numbers, and do not list types that suggest named platforms exist. Keep types to ways of solving the problem (word of mouth, local noticeboards, doing it themselves). End with a short 'Names to confirm' list and offer one web search: \"Want me to look up these names? I will only report what I find.\" If competitive-landscape cannot search the web or is unavailable, read the full competitor-profiling SKILL.md and follow it with the inputs given."
     },
     {
       "id": "pricing",
@@ -77,7 +77,7 @@
       ],
       "produces": "pricing.md",
       "checkpoint": true,
-      "how": "Pre-launch: suggest a price range to test and how to test it, not a final price list, with one sentence of reason for the model. If competitors.md has no prices, say the range has no market evidence. Do not state who pays (for example buyer or seller) as fact; offer the options to test. Mark any band a hypothesis; ~$10 and ~$100 anchors are rules of thumb. Then show demand-check.md, competitors.md and pricing.md together in short form and stop so the person can fix wrong names or assumptions. No contrast phrasing."
+      "how": "Pre-launch: suggest a price range to test and how to test it, not a final price list, with one sentence of reason. Put the 2-line key at the top. Use the person's own currency and figures; if they gave a price, build the range around it (for example 10-20% of 12 pounds is 1.20 to 2.40 pounds a walk). Use ~$10 and ~$100 only for software subscriptions, say so, and never apply them to a fee the person did not mention. If competitors.md has no prices and they gave none, say the range has no market evidence. Do not state who pays as fact; offer options to test. Mark any band [hypothesis]. Then show the full text of competitors.md and pricing.md plus the Risks and First 3 things lists of demand-check.md, each under 15 lines, and stop so the person can fix wrong names or assumptions. No contrast phrasing."
     },
     {
       "id": "report",
@@ -90,7 +90,7 @@
       ],
       "produces": "validation-report.md",
       "checkpoint": true,
-      "how": "Write in one pass from the files named; do not run the skill's interactive stages; ask only for missing facts. One page, in everyday words: a 2-line key ([to confirm] = not checked yet, [hypothesis] = my guess to test), the verdict, the evidence, three biggest risks (do not repeat demand-check.md word for word), and the next test. Verdict is one of \"Go\", \"No-go\" or \"Not yet: do this test first, go only if it passes\", with the test and a \"suggested pass mark\" in one sentence. Add one suggested way to find 10 people to talk to. Explain jargon like monetization or vetting in brackets. Say if customer notes were illustrative. No contrast phrasing."
+      "how": "Write in one pass from the files named; do not run the skill's interactive stages; ask only for missing facts. One page, in everyday words: a 2-line key ([to confirm] = not checked yet, [hypothesis] = my guess to test), the verdict, the evidence, three biggest risks (do not repeat demand-check.md word for word), and the next test. Verdict is one of \"Go\", \"No-go\" or \"Not yet: do this test first, go only if it passes\", with the test and a \"suggested pass mark\" in one sentence, saying the pass mark is your suggestion. Add one way to find 10 owners and 5 walkers, and say customer-interview-kit writes the script and invite message. Explain jargon like monetization or vetting in brackets. Say if customer notes were illustrative. End with the single next action (the test), then a Files list: each file name with one line on what it is for, and the full folder path. In the final summary list as still [to confirm] only what is in a saved file. No contrast phrasing."
     }
   ],
   "fallbacks": {

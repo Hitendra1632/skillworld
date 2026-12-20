@@ -10,7 +10,7 @@ A voice guide, visual rules, a colour and font theme, a banner and a poster.
 2. **theme-factory** (anthropics): Pick one ready-made colour and font theme that fits the brand, and say why.
 3. **visual-design-foundations** (wshobson): Set typography, colour, spacing and icon rules.
 4. **banner-design** (nextlevelbuilder): Design a banner for social media and the website.
-5. **canvas-design** (anthropics): Create a poster as a PDF using the theme.
+5. **canvas-design** (anthropics): Create a poster as a PDF using the theme, and show the person a picture of it before approval.
 
 ## Try it
 

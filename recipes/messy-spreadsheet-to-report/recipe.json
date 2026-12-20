@@ -11,12 +11,12 @@
   "inputs": [
     {
       "name": "spreadsheet",
-      "ask": "Which spreadsheet or CSV file should we use? Give the folder and file name, for example Downloads/coffee-sales.csv. If you are not sure, right-click the file and copy its full path.",
+      "ask": "Which spreadsheet or CSV file should we use? Give the folder and file name, for example Downloads/coffee-sales.csv. If you only know roughly where it is (for example \"the sales file in Downloads\"), say that and I will show you the matching file names to pick from.",
       "required": true
     },
     {
       "name": "question",
-      "ask": "What do you want to find out from the data? For example: which product earns the most, which shop does best, or just what is wrong with the file. If it is vague, say it in your own words and I will ask one follow-up.",
+      "ask": "What do you want to find out from the data? For example: which product earns the most money, which shop sells the most items, or just what is wrong with the file. If it is vague, say it in your own words and I will ask only what is missing.",
       "required": true
     },
     {
@@ -35,7 +35,7 @@
     {
       "id": "audit",
       "skill": "pandas-pro",
-      "goal": "Look through the data and list every problem, with a proposed fix for each.",
+      "goal": "Look through the data and list every problem, with a plain-language proposed fix for each, then restate your question and get approval.",
       "takes": [
         "spreadsheet",
         "question",
@@ -43,7 +43,7 @@
       ],
       "produces": "data-issues.md",
       "checkpoint": true,
-      "how": "Do not change the data in this step. Use pandas if installed, otherwise plain Python. Read the pandas-pro SKILL.md and follow it with the inputs given. If the question is vague, ask what 'best' means (money or units) before auditing. Write data-issues.md as a table: issue number, issue, how many rows, proposed fix. Count rows per issue. Also check near-duplicates (a row that looks like another row but on a different day). Tag every judgement-based fix with [to confirm]; say once in chat: \"[to confirm] marks a choice I want you to approve or reject; you do not need to run anything.\" Put any ambiguity that changes the answer (such as date order) first, with its effect on the ranking. Show the issues in chat as a numbered list; the person approves or rejects each (\"approve all\" is fine) with an optional short note. You write their answers into an 'Approved choices' block ending the file, one line per issue, quoting any reason; write \"(awaiting approval)\" until they answer. If they reject a fix, state its effect on the answer in one sentence and ask for a final yes. Keep run or test meta-commentary out of the file. Do not save code files in the output folder."
+      "how": "Do not change the data. Use pandas if installed, otherwise plain Python; follow the pandas-pro SKILL.md. If the person describes the file, list the folder with ls and offer matching names; never name a file you have not listed. Restate the question in one line in the plan and ask only what is missing (money or items; shop or product). data-issues.md: table of number, issue, rows (list row numbers, never \"all\"; mention odd formats such as $-12.00 by row), proposed fix, in plain words (say \"a repeated-looking row on a different day\", not near-duplicate). Tag judgement fixes [to confirm]. Put answer-changing ambiguity first. If a date reads two ways and only one fits the other dates, propose it, keep the row in the totals and say what changes otherwise. In chat show at most 8 one-sentence numbered lines, not the full file unless asked. Write the 'Approved choices' block from their replies, copying their words exactly in quotation marks or using none; \"(awaiting approval)\" until they answer. If they reject a fix, state its effect in one sentence; clear wording such as \"keep both\" is the final yes, so ask one combined \"OK to continue?\" only. Use only the time period they named; otherwise say \"in this file (1 to 7 March 2026)\", not \"this week\". No code files in the folder."
     },
     {
       "id": "clean",
@@ -68,7 +68,7 @@
       ],
       "produces": "summary.xlsx",
       "checkpoint": false,
-      "how": "Put the cleaned data on one sheet and the totals that answer the question on others, using formulas not typed numbers. Build the Left out sheet from the rows data-issues.md marks as left out, not by inferring from cleaned-data.csv. In the chat summary, give the totals you expect (from cleaned-data.csv) so the person can compare when they open the file. If you cannot build an .xlsx file, write a short outline named summary.xlsx.md that starts with 'SIMULATED:' and say so. If openpyxl and LibreOffice are missing, you may hand-write a minimal .xlsx, but include cached <v> values for every formula, set calcPr fullCalcOnLoad=\"1\", and say it was not recalculated here."
+      "how": "Put the cleaned data on one sheet and the totals that answer the question on others, using formulas not typed numbers. Build the Left out sheet from the rows data-issues.md marks as left out, not by inferring from cleaned-data.csv. In the chat summary, give the totals you expect (from cleaned-data.csv) so the person can compare when they open the file. If you cannot build an .xlsx file, write a short outline named summary.xlsx.md that starts with 'SIMULATED:' and say so. If openpyxl and LibreOffice are missing, you may hand-write a minimal .xlsx, but include cached <v> values for every formula, set calcPr fullCalcOnLoad=\"1\", and say it was not recalculated here. If you cannot build a real Excel file, say so in the plan before approval (\"I cannot make a real Excel file on this computer; you would get an outline instead\") and again in the chat summary."
     },
     {
       "id": "report",
@@ -82,7 +82,7 @@
       ],
       "produces": "report.md",
       "checkpoint": false,
-      "how": "Write the report in one pass from the files named. Do not run the skill's interactive stages. Start with a one-sentence answer that includes the condition it depends on (for example \"Espresso leads, if both 4 March rows are real sales\"), then what to fix at the source, then the rows left out. End with: 'Draft for you to check before using for decisions.' Take figures from cleaned-data.csv, not summary.xlsx. Tell the person to open summary.xlsx and check these totals match: list them; say it was not recalculated here. For every left-out row and every kept row marked [to confirm], give one line on how it would change the ranking. Do not estimate missing prices or amounts; for a row with no amount, say the amount is unknown and what it would take to change the ranking, with no word such as 'unlikely'. Use the person's own wording for the time period. Phrase fixes as direct instructions. No contrast phrasing ('not X, it is Y')."
+      "how": "Write the report in one pass from the files named; skip the skill's interactive stages. About 25 lines, one screen when printed. Line 1: the answer in two short sentences, one for the shop and one for the product, each with its own condition only where one applies (\"North earns the most ($241.50 vs $122.50). Espresso earns the most ($177.50) if both 4 March rows are real sales.\"). Then what to fix at the source as direct instructions, then left-out rows in one short sentence each with the effect on the ranking. At most one table per question; skip scenarios the person already ruled out. Take figures from cleaned-data.csv. If summary.xlsx exists, list its expected totals and say it was not recalculated here; if not, write one line: \"No Excel file was built here; the totals above come from cleaned-data.csv.\" Never tell the person to open a file not in the folder. For a row with no amount, say the amount is unknown and what it would take to change the ranking; no 'unlikely'. Use the person's own wording for the time period. No contrast phrasing. End with: 'Draft for you to check before using for decisions.'"
     }
   ],
   "fallbacks": {
@@ -102,7 +102,7 @@
   "next": [
     {
       "recipe": "data-to-board-deck",
-      "why": "If you need to present these numbers to others, turn the clean data into a short deck. Only if you ask.",
+      "why": "If you want to present these numbers to others, turn the clean data into a short slide deck.",
       "feeds": {
         "cleaned-data.csv": "data_file"
       }

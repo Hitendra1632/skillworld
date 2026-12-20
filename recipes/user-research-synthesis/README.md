@@ -7,7 +7,7 @@ Turn a pile of interview notes into clear themes, a ranked list of opportunities
 ## Steps
 
 1. **customer-research** (coreyhaines31): Find the recurring pains, goals and surprises across the notes and say how sure you can be of each.
-2. **product-manager-toolkit** (davila7): Turn the themes into opportunities (problems worth solving) and rank them, then let the researcher change the guessed scores before the readout.
+2. **product-manager-toolkit** (davila7): Turn the themes into problems worth solving, rank them with a simple score, then let the researcher change the guessed scores before the readout.
 3. **doc-coauthoring** (anthropics): Write a short readout that tells the team what you learned and what to do next.
 
 ## Try it

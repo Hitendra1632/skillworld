@@ -10,22 +10,27 @@
  "inputs": [
   {
    "name": "business_description",
-   "ask": "In a sentence or two: what do you sell, who buys it, and what three words should people use to describe how it feels? (for example: sourdough, neighbours, cozy)",
+   "ask": "In a sentence or two: what do you sell, who buys it, and what three words should people use to describe how it feels? (for example: sourdough, families, cozy)",
    "required": true
   },
   {
    "name": "order_and_contact",
-   "ask": "How do people order and collect from you (pickup day, delivery area, Instagram or website name, phone)? Skip anything you do not have yet; 'skip' leaves a fill-in line on the poster.",
+   "ask": "How do people order and collect from you? Tell me whichever you have: pickup day, delivery area, Instagram or website name, phone (for example: pickup Saturday, Instagram @yourname, no phone). Say 'no phone' or 'no delivery' if so, or 'skip' to get a fill-in line on the poster.",
+   "required": false
+  },
+  {
+   "name": "price_list",
+   "ask": "Do you have prices you want shown (for example: loaf $8, box of six $20)? Say 'skip' to leave prices off.",
    "required": false
   },
   {
    "name": "extras",
-   "ask": "Do you have a logo, a photo of your food, or a poster size in mind (A4 is the default)? Is there anything you never want said? Say 'skip' to use the defaults.",
+   "ask": "Is there anything I should know before I start, such as a logo file, a photo of your food, a poster size (A4 is the default), or words you never want used? Say 'skip' to use the defaults.",
    "required": false
   },
   {
    "name": "banner_platforms",
-   "ask": "Where will you show your brand online (for example Instagram, Facebook page, your own website, LinkedIn)? Not sure? Say 'skip' and I will pick.",
+   "ask": "A banner is the wide picture at the top of a website or social page (for example an Instagram post or Facebook cover). Where will you show your brand online (Instagram, Facebook page, your own website, LinkedIn)? Not sure? Say 'skip' and I will pick.",
    "required": false
   }
  ],
@@ -43,11 +48,12 @@
    "goal": "Define the brand voice, messaging and visual identity.",
    "takes": [
     "business_description",
-    "order_and_contact"
+    "order_and_contact",
+    "price_list"
    ],
    "produces": "brand-guide.md",
    "checkpoint": true,
-   "how": "Write brand-guide.md directly; do not run scripts or create other files. Use only facts from the input and keep their wording: do not add adjectives (\"families\" stays \"families\"). Mark any claim not given (pickup day, ordering method, handle, sourcing, delivery area) [to confirm] or leave it out; do not write voice rules that assume an unstated fact. No contrast phrasing: no \"not X but Y\", \"never X\", \"X, without Y\" lines. At the approval point ask: does this sound like you, and is anything missing or wrong? Offer one warmer line drawn only from their words. Use plain words: \"short design instruction sheet\", \"approval point\", \"colours and fonts\"."
+   "how": "Write brand-guide.md directly; do not run scripts or create other files. Use only the person's exact words for who buys and the feel; never take words from the questions' examples (such as neighbours) or add voice lines. Voice section: only their feel words; if they said nothing about how they talk, write \"Plain, everyday words\" and mark the rest [to confirm]; no style rules like \"warm greeting first\". Mark any claim not given (pickup day, handle, sourcing, delivery area) [to confirm] or leave it out. Write public lines in the third person about the business, not \"my street\" or \"us\" (use \"for people nearby\" or [to confirm]) and say so in one plain sentence. If they volunteered a fact the kit can use (prices, delivery area), ask once whether to include it. No contrast phrasing. Paste the full file and ask: does this sound like you, and is anything missing or wrong? Offer one warmer line from their words. Say \"Please check this\", not \"approval point\"; \"colours and fonts\", not jargon."
   },
   {
    "id": "theme",
@@ -58,7 +64,7 @@
    ],
    "produces": "theme-choice.md",
    "checkpoint": false,
-   "how": "Choose a preset yourself and explain the choice in two sentences; do not ask the person to look through a showcase. Use the preset's palette and fonts only; ignore slide and showcase instructions. Show the person the theme name, its colours as hex codes and the two fonts in one short message; if they dislike it, pick another preset. If a font is not installed, say which fallback is used and why."
+   "how": "Choose a preset yourself and explain the choice in two sentences; do not ask the person to look through a showcase. Use the preset's palette and fonts only; ignore slide and showcase instructions. Show the theme name, its colours by name each followed by its hex code in brackets, and the two fonts in one short message. Gloss once: \"the # code is the exact shade, so Canva or a designer can match it; you can ignore it\". If they dislike it, pick another preset. If a font is not installed, say which fallback is used and why."
   },
   {
    "id": "visual",
@@ -70,7 +76,7 @@
    ],
    "produces": "visual-rules.md",
    "checkpoint": false,
-   "how": "Name the theme's accent colours (everything except text and page background). At most 3 accent colours per piece; banner and poster follow the same rule. Say so in visual-rules.md only; never mention the colour-count rule to the person."
+   "how": "Name the theme's accent colours (everything except text and page background). At most 3 accent colours per piece; banner and poster follow the same rule. Note in visual-rules.md which accent colours are too light to carry text (aim for contrast of at least 4.5 to 1). Say so in visual-rules.md only; never mention the colour-count rule to the person."
   },
   {
    "id": "banner",
@@ -79,27 +85,31 @@
    "takes": [
     "brand-guide.md",
     "theme-choice.md",
+    "visual-rules.md",
     "banner_platforms",
     "order_and_contact",
+    "price_list",
     "extras"
    ],
    "produces": "banner-brief.md",
-   "checkpoint": false,
-   "how": "If banner_platforms is blank, default to website header and Instagram post; add a LinkedIn cover only if the business sells to other businesses or the person names it. The output is a written instruction sheet, not images: say so in one plain sentence and that it can go to a designer or into Canva. Take each size from banner-design's size list; mark only unlisted sizes and claims not in the input [to confirm]. Ask the person nothing new; use their answers so far. Follow the colour rule in visual-rules.md. No contrast phrasing."
+   "checkpoint": true,
+   "how": "If banner_platforms is blank, default to website header and Instagram post; add a LinkedIn cover only if the business sells to other businesses or the person names it. The output is a written instruction sheet, not images: say so in one plain sentence and that it can go to a designer or into Canva. Take each size from banner-design's size list; mark only unlisted sizes and claims not in the input [to confirm]. Ask nothing new. Write buttons and sub-lines with \"I\" or \"we\" only if the person did (else \"Message on Instagram\"). Headlines must make sense to a stranger: do not copy \"my street\" into them; mark such headlines [to confirm]. Show the brief in full (it is short) and ask if the headlines are fine before the poster. Follow the colour rule in visual-rules.md. No contrast phrasing."
   },
   {
    "id": "poster",
    "skill": "canvas-design",
-   "goal": "Create a poster as a PDF using the theme.",
+   "goal": "Create a poster as a PDF using the theme, and show the person a picture of it before approval.",
    "takes": [
     "brand-guide.md",
     "theme-choice.md",
+    "visual-rules.md",
     "order_and_contact",
+    "price_list",
     "extras"
    ],
    "produces": "poster.pdf",
    "checkpoint": true,
-   "how": "Use FreeSans and FreeSerif if installed; otherwise fall back to Helvetica and Times Bold and note the fallback in the brand outputs. Follow the colour rule in visual-rules.md; use only theme colours for text, body text at least 14 pt. Put the headline and sub-line in the upper two thirds and the ordering details in the lower band; if none were given, print a visible '[add your ordering details here]' line, leaving no empty bottom third. Check the preview image, then show it to the person (or give the full path to poster.pdf) before asking for approval. Tell them it is text and colour only, no photos, and a photo can be added later. No design-philosophy .md needed. If no PDF library is installed, hand-write a simple PDF; if you cannot create a PDF or image, write poster.md as a layout outline and say so. Print only facts from the input; any headline or tagline not given must carry a visible [to confirm] on the poster. No contrast phrasing."
+   "how": "Use FreeSans and FreeSerif if installed; otherwise fall back to Helvetica and Times Bold and note the fallback in the brand outputs. Follow visual-rules.md: use the theme's text colour for all text, body text at least 14 pt; accent colours only for shapes, rules and large headline words where contrast is clear. Print prices only if given. Put the headline and sub-line in the upper two thirds and the ordering details in the lower band. If the person said they have no phone, website or delivery, leave that line off; print a visible '[add your ordering details here]' line only if they skipped the whole contact question. Convert page 1 of poster.pdf to a PNG and show that image in the chat, plus the full folder path, before asking for approval. If you cannot render an image, say plainly \"I could not look at it myself\" and ask them to open poster.pdf and tell you what to change. Tell them it is text and colour only, no photos, and a photo can be added later. No design-philosophy .md needed. If no PDF library is installed, hand-write a simple PDF; if you cannot create a PDF or image, write poster.md as a layout outline and say so. Print only facts from the input; any headline or tagline not given must carry a visible [to confirm]. No contrast phrasing. In the final message say what to do with each file (print poster.pdf at A4; give banner-brief.md to a designer or paste it into Canva), name the colours and fonts they now own, and end with a short \"Still to fill in\" list."
   }
  ],
  "fallbacks": {},
@@ -112,7 +122,7 @@
  "next": [
   {
    "recipe": "launch-a-product",
-   "why": "Use your new look in the launch (works best if you already have a product list or prices)."
+   "why": "Use your new look in the launch (only if you already have a product list or prices; otherwise fill in the open items and re-run the poster step)."
   }
  ]
 }

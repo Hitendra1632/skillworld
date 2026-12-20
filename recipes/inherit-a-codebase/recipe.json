@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "project_path",
-      "ask": "Which folder is the codebase in? A full path is best, for example /Users/you/work/app. If you are not sure, give what you remember and I will look for it and ask you to confirm.",
+      "ask": "Which folder on this computer is the codebase in? A full path is best, for example /Users/you/work/app (a web address will not work here; if you only have a GitHub link, say so and I will ask before downloading anything). If you are not sure, give what you remember and I will look for it and ask you to confirm.",
       "required": true
     },
     {
@@ -35,7 +35,7 @@
       ],
       "produces": "architecture.md",
       "checkpoint": true,
-      "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. Read in full every entry point and every file that handles outside text or builds the output. Under 3,000 lines in total, read everything. Over that, read the rest by size and list the files only searched by keyword, not read. End with a section naming which files were read in full and which only searched; it must be literally true. Do not run any test; name the test command from the project files and mark it [not run]. Give the language version and setup command only if a CI file or manifest states them; otherwise [to confirm]. Mark guesses [to confirm]."
+      "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. First count lines (wc -l) of every source file and give the total. Under 3,000 in total, read every file in full, including the largest; over that, read entry points and files that handle outside text or build the output, and list the rest as only searched. If you cut a file short, say which lines in the message before the checkpoint. Never write \"every line\" beside a partial range. Record what the project's own docs (CLAUDE.md, README) state about setup, tests, run order and hand-made data files; do not mark those [to confirm]. Never write \"the only caller/place\" unless you searched for it. Gloss each technical word in the same sentence where it first appears (vendor, job, UTC, cache, entry point, data flow); recheck the draft for unglossed words. Do not run any test; name the test command and mark it [not run]. Language version and setup command only if a CI file or manifest states them. Mark guesses [to confirm]."
     },
     {
       "id": "risks",
@@ -47,7 +47,7 @@
       ],
       "produces": "risk-list.md",
       "checkpoint": false,
-      "how": "Do a focused read-only review; do not run scripts or change files. Run the project's test command only if the plan the person approved named it and they said yes; otherwise write [tests not run] and give the command. Use the security-audit skill as a checklist; read its SKILL.md and follow it directly with the inputs given, and do not run its bundled scripts. State the threat model you assume (use threat_model if given). Read the whole CI workflow file and every script that handles untrusted text; if one is too large to read, say so in the first paragraph of risk-list.md as a limit of this review. Number the findings under two headings, Confirmed and To confirm. A confirmed finding names an exact line you read, with no \"~\". Put working safeguards in a short \"What is already good\" list, not as risks. If one directory listing or search settles a fact, settle it. End with a count line that matches the list. Only if a finding depends on whether a file is committed, use git ls-files and git check-ignore. If git cannot run, read .gitignore and the workflow and mark the answer [to confirm], not settled from .git/index. Do not claim behaviour of code you did not read."
+      "how": "Do a focused read-only review; do not run scripts or change files. Run the project's test command only if the plan the person approved named it and they said yes; otherwise write [tests not run] and give the command. Use the security-audit skill as a checklist; read its SKILL.md and follow it directly with the inputs given, and do not run its bundled scripts. State the threat model you assume (use threat_model if given). Read the whole CI workflow file and every script that handles untrusted text; if one is too large to read, say so in the first paragraph of risk-list.md as a limit of this review. Number the findings under two headings, Confirmed and To confirm. Confirmed holds only what the lines you read show, written as \"the code does X at line N\" (exact line, no \"~\"). A claim that depends on what an attacker could reach (for example a symlink leaking a file) goes under To confirm, or is worded \"the code does not check for a symlink at line N\". Put working safeguards in a short \"What is already good\" list, not as risks. If one directory listing or search settles a fact, settle it. End with a count line that matches the list. Only if a finding depends on whether a file is committed, use git ls-files and git check-ignore. If git cannot run, read .gitignore and the workflow and mark the answer [to confirm], not settled from .git/index. Do not claim behaviour of code you did not read."
     },
     {
       "id": "ideas",
@@ -60,7 +60,7 @@
       ],
       "produces": "improvement-ideas.md",
       "checkpoint": false,
-      "how": "Write at most 5 ideas, each tied to a risk number or a file you read in full; add [to confirm] if you only searched the file. Explain each design term (module, interface, seam) in a few words the first time. Skip generic advice such as \"add a README\" unless a risk or missing file supports it."
+      "how": "Write at most 5 ideas, each tied to a risk number or a file you read in full; add [to confirm] if you only searched the file. Explain each design term in a few words in the same sentence where it first appears in an idea (for example \"the seam (a spot where you can swap what is behind it)\"); a glossary block is an extra, not a substitute. Skip generic advice such as \"add a README\" unless a risk or missing file supports it."
     },
     {
       "id": "guide",
@@ -73,7 +73,7 @@
       ],
       "produces": "onboarding-guide.md",
       "checkpoint": false,
-      "how": "Write it in one pass from the files named. Do not run the skill's interactive stages; read its SKILL.md and follow it directly with the inputs given. Carry over every [to confirm] marker; never turn one into a plain fact. Add no new facts. If the project documents its own workflow order in a file you read, quote that line and name the file; if that file may not be on the reader's machine, mark it [to confirm] and give this recipe's order as fallback. Include the runtime version and setup command if earlier files state them, else [to confirm]. Link to risk-list.md and list only the top 3 risks, not the whole list. No contrast phrasing."
+      "how": "Write it in one pass from the files named. Do not run the skill's interactive stages; read its SKILL.md and follow it directly with the inputs given. Carry over every [to confirm] marker; never turn one into a plain fact. Add no new facts. If the project documents its own run order in a file you read, quote that line verbatim in quotation marks and name the file, then say whether it matches the order you give; if it differs, show both and say which differences matter (for example a manual step the workflow lacks). Keep any manual step the project's routine names. Name run-order items by their commands, not as \"steps 2 to 3\", so they are not confused with this recipe's steps. Include the runtime version and setup command if earlier files state them, else [to confirm]. Link to risk-list.md and list only the top 3 risks, not the whole list. No contrast phrasing."
     }
   ],
   "fallbacks": {

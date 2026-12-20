@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "screen",
-      "ask": "Describe the page from top to bottom, or paste its HTML. For each part give the exact text, the size in px, the text colour and the background colour, as far as you know them: (1) heading, (2) the line under it, (3) each card or section with its button text and colour, (4) footer. Example: 'Heading: Pick your plan, 44px bold, #111111 on white.' Write 'I do not know' for anything you cannot tell.",
+      "ask": "Describe the page from top to bottom, or paste its HTML. For each part give the exact text, the size in px, the text colour and the background colour, as far as you know them: (1) heading, (2) the line under it, (3) each card or section with its button text and colour, (4) footer. Example: 'Heading: Pick your plan, 44px bold, #111111 on white.' Write 'I do not know' for anything you cannot tell. If you can check a detail on your page in a minute (which price is on which plan, a button colour), look it up now.",
       "required": true
     },
     {
@@ -20,7 +20,7 @@
     },
     {
       "name": "goal",
-      "ask": "What is the one thing you want visitors to do on this page? Example: pick a plan and start a free trial.",
+      "ask": "What is the one thing you want a visitor to DO on this page, as a short action? Example: click \"Start free trial\" on the Pro plan. A slogan or promise is not an action; if you only have a slogan, paste it and I will ask again.",
       "required": true
     },
     {
@@ -54,19 +54,19 @@
       ],
       "produces": "critique-report.md",
       "checkpoint": true,
-      "how": "Written review only: read impeccable's SKILL.md and follow its critique playbook (design-review half) with the inputs given; no live user, scripts, servers, helpers or browser. Start critique-report.md with 'Review from the description only; nothing was rendered.' then a three-line plain key: P0 blocks the main action, P1 serious, P2 moderate, P3 minor; 'Rules checked' means ten standard usability checks; n/a means the description gave no evidence. Number findings F1, F2 with a severity. Quote only details the person stated; label anything else [inferred] (missing actions, personas, scenarios, severity beyond the text). Apply a colour or size only to the element it was given for. If one phrase can mean two things (for example 'it glows'), list it under Questions and do not choose. Score a rule only with evidence; otherwise n/a. Write 'Rules checked: X of 10 (the rest could not be judged from the description)' with no points total; recount against the rows. Write 'Intent', never 'Mode' or 'heuristic', and name rules in plain words without contrast wording. Record the stated feel in the header and judge findings against it only where the description shows evidence. If asked to reorder findings, renumber, keep each severity, and add a one-line note that the person set the order. No contrast phrasing ('not X, it's Y', 'rather than', 'instead of'). This recipe overrides impeccable's own playbook (no sub-agents, no closing questions)."
+      "how": "Written review only: read impeccable's SKILL.md and follow its critique playbook (design-review half) with the inputs given; no live user, scripts, servers, helpers or browser. Start critique-report.md with 'Review from the description only; nothing was rendered.' then a plain key: P0 blocks the main action, P1 serious, P2 moderate, P3 minor; 'Rules checked' means ten standard usability checks; n/a means the description gave no evidence; [inferred] = my guess from what you said, [assumed] = a value I filled in to continue, [to confirm] = you need to check this. Gloss each term at first use, e.g. visual hierarchy (the order the eye reads the page), contrast ratio (how clearly text stands out from its background). Number findings F1, F2 with a severity, sorted P0 to P3 and in page order within a severity; if asked to move one, put it first and keep the rest in severity order. Quote only details the person stated; label anything else [inferred]. Apply a colour, size or background only to the element it was given for; for other text write 'on [background not stated]'. State nothing about where the eye goes, what visitors look for or whether text is a link unless given; else [inferred] or omit. List every 'I do not know' detail under Questions. Chat messages follow the no-contrast-phrasing rule too. If one phrase can mean two things (for example 'it glows'), list it under Questions and do not choose. Name the ten rules: 1 Shows what is happening, 2 Words match the visitor's, 3 Easy to undo or leave, 4 Consistent look and behaviour, 5 Prevents mistakes, 6 Options visible, 7 Shortcuts for expert visitors, 8 Clean, readable design, 9 Clear help after an error, 10 Help is available. Score Pass or Issue only when a stated detail proves it; a heading or one line of copy cannot prove rule 2 or 4; otherwise n/a. Write 'Rules checked: X of 10 (the rest could not be judged from the description)' with no points total; recount against the rows. Write 'Intent', never 'Mode' or 'heuristic', and name rules in plain words without contrast wording. Record the stated feel in the header and judge findings against it only where the description shows evidence. Findings must not contradict ui-copy-fixes.md: if prices are not mapped to plans, write 'price not mapped to a plan [to confirm]', never that a plan shows no price. No contrast phrasing ('not X, it's Y', 'rather than', 'instead of'). This recipe overrides impeccable's own playbook (no sub-agents, no closing questions)."
     },
     {
       "id": "audit",
       "skill": "unslop",
-      "goal": "Check the screen against the list of tell-tale signs of generic, machine-made design and note where each one appears.",
+      "goal": "Check the screen against the list of tell-tale signs of generic, machine-made design and note where each one appears. This step may find nothing, which is a fine result.",
       "takes": [
         "screen",
         "critique-report.md"
       ],
       "produces": "slop-audit.md",
       "checkpoint": false,
-      "how": "Audit only: go through the signs and list each with where it lives. Do not edit or redesign, run scripts, generate images or ask the person to choose a direction. Write slop-audit.md and say 'no signs found' plainly if the screen is clean. The spacing scale is 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64: list every off-scale spacing value and type size found, not only the first. Add nothing the description does not state; label inferences [inferred]. No contrast phrasing."
+      "how": "Audit only against the tell-tale-signs list; do not edit or redesign, run scripts, generate images or ask the person to choose a direction. List each sign found with where it lives. Do not repeat spacing or contrast findings already in critique-report.md unless the sign is on the list. If none are, write one line: 'No unslop signs found; spacing and contrast are in critique-report.md.' The spacing scale is 0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 (steps of 4px): list every off-scale value and type size. Add nothing the description does not state; label inferences [inferred]. No contrast phrasing."
     },
     {
       "id": "words",
@@ -81,7 +81,7 @@
       ],
       "produces": "ui-copy-fixes.md",
       "checkpoint": false,
-      "how": "Point edit: list each line that should change as before, after and a one-line reason. Leave good copy alone and invent no features, claims or numbers. Do not assign a price to a plan unless the input maps it; otherwise write 'price not mapped to a plan' and [to confirm]. A plan named Free gets no price; write [to confirm whether Free has a price]. If a claim cannot be confirmed (for example 'Most popular'), keep the original wording in After and add [to confirm] in the Reason column; never leave the line empty. Match the stated feel only with words that add no new claim. No internal labels such as 'Diagnosis' in the file. No contrast phrasing in any after text or reason."
+      "how": "Point edit: list each line that should change as before, after and a one-line reason. Leave good copy alone and invent no features, claims or numbers. Do not assign a price to a plan unless the input maps it; otherwise write 'price not mapped to a plan' and [to confirm]. A plan named Free gets no price; write [to confirm whether Free has a price]. If a claim cannot be confirmed (for example 'Most popular'), keep the original wording in After and add [to confirm] in the Reason column; never leave the line empty. Match the stated feel only with words that add no new claim. Do not change a button label unless the change clearly differs in purpose; a new label must not share its first word with the primary button ('Start with Free' next to 'Start free trial' is not allowed). If the only cause is an [inferred] finding, list the line under 'Left alone' with [to confirm], not as a fix. If a finding says a card has no price or a plan needs a price, quote its finding id so both files agree. No internal labels such as 'Diagnosis' in the file. No contrast phrasing in any after text or reason."
     },
     {
       "id": "fixes",
@@ -96,7 +96,7 @@
       ],
       "produces": "fix-list.md",
       "checkpoint": true,
-      "how": "Write fix-list.md directly in the order spacing, colour, type, icons, copy. For each fix give the finding id, current value, new value and a one-line reason that is true and stated plainly (no contrast phrasing). Change a size only when a finding names a cause; a value already on the scale (44px is on the 4px scale) stays unless a finding says otherwise. Keep the stated feel in mind for weights (400 to 500 only). Spacing uses the 4px scale from the audit; ignore visual-design-foundations' 8-point grid. When one element is larger on purpose (a featured card), move it to the nearest scale step that keeps it larger than the others and say the emphasis is kept; flag any fix that removes something the critique praised in Open points. Contrast: compute each ratio by WCAG relative luminance on that text's own stated or proposed background, show one decimal (for example 7.2:1), label it 'computed by hand' and check against 4.5:1 (contrast only, never font sizes). Mark every value you assume [assumed] or [to confirm] in the Current column. Give one treatment per item; write no 'or' alternatives. Do not write a full design system. End with 'Open points' listing every [to confirm] or [assumed] item with its finding id, then the line 'Nothing was rendered; colour ratios computed by hand.' Read the skill's SKILL.md and follow it directly; no live user."
+      "how": "Write fix-list.md directly in the order spacing, colour, type, icons, copy. For each fix give the finding id, current value, new value and a one-line reason that is true and stated plainly (no contrast phrasing). Change a size only when a finding names a cause; a value already on the scale (44px is on the 4px scale) stays unless a finding says otherwise. Keep the stated feel in mind for weights (400 to 500 only). Spacing uses the 4px scale from the audit; ignore visual-design-foundations' 8-point grid. When one element is larger on purpose (a featured card), move it to the nearest scale step that keeps it larger than the others and say the emphasis is kept; flag any fix that removes something the critique praised in Open points. Contrast: compute each ratio by WCAG relative luminance on that text's own stated or proposed background, show one decimal (for example 7.2:1), label it 'computed by hand' and write each as 'X:1 (needs 4.5:1 to be easy to read)'; never apply 4.5:1 to font sizes. Put an assumed background in the Current column as [assumed]. Mark every value you assume [assumed] or [to confirm] in the Current column. Gloss 'off-scale' (not on the 4px spacing steps) at first use. Open the file with a one-line verdict a boss can read. Give one treatment per item; write no 'or' alternatives. Do not write a full design system. A fix whose only cause is an [inferred] finding goes under Open points, not in the numbered list. End with 'Open points' listing every [to confirm] or [assumed] item from this file and ui-copy-fixes.md (for example Cancel anytime) with its finding id or row name, then a one-line 'Next action' for the founder or developer, then the line 'Nothing was rendered; colour ratios computed by hand.' Read the skill's SKILL.md and follow it directly; no live user."
     }
   ],
   "fallbacks": {
@@ -113,8 +113,8 @@
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
-    "brand-kit",
     "pricing-page",
+    "brand-kit",
     "make-writing-human"
   ],
   "featured": false,

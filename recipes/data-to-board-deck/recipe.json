@@ -1,93 +1,94 @@
 {
- "slug": "data-to-board-deck",
- "title": "Data to board deck",
- "one_liner": "Clean a spreadsheet, find what it says and turn it into a themed slide deck.",
- "audience": "analyst",
- "time_estimate": "45 min",
- "needs": [
-  "code execution (pandas, openpyxl, python-pptx or pptxgenjs; if missing, use the step fallbacks)"
- ],
- "inputs": [
-  {
-   "name": "data_file",
-   "ask": "Attach the spreadsheet or CSV (.xlsx, .xls or .csv) with your sales rows, one row per order. If it is another kind of file (Word, PDF, image), I will say so and ask again.",
-   "required": true
-  },
-  {
-   "name": "question",
-   "ask": "What decision or question should the deck answer? For example: where to put more budget next quarter, and are we on track?",
-   "required": true
-  },
-  {
-   "name": "target",
-   "ask": "Optional: a target to compare against, such as a quarterly revenue target. Without one I can show what the data says but not whether you are on track. Type \"skip\" if you do not have one.",
-   "required": false
-  }
- ],
- "outputs": [
-  "clean-data.xlsx",
-  "analysis.md",
-  "theme-choice.md",
-  "board-deck.pptx"
- ],
- "steps": [
-  {
-   "id": "clean",
-   "skill": "xlsx",
-   "goal": "Clean the data and save a tidy copy.",
-   "takes": [
-    "data_file"
-   ],
-   "produces": "clean-data.xlsx",
-   "checkpoint": false,
-   "how": "First check the attachment is a table; if it is a Word file, PDF or image, say so, do not use it and ask for the right file. If you cannot create a .xlsx, save clean-data.csv and say so in the plan. In your message list what you changed (duplicates, spellings, symbols, date formats, blanks left). Ask the person to confirm any guessed date format (day/month or month/day) at the next checkpoint. Name a currency only if the data shows one; otherwise write [to confirm]. Do not mention how the run was tested."
-  },
-  {
-   "id": "analyse",
-   "skill": "pandas-pro",
-   "goal": "Group, summarise and chart the data to answer the question.",
-   "takes": [
+  "slug": "data-to-board-deck",
+  "title": "Data to board deck",
+  "one_liner": "Clean a spreadsheet, find what it says and turn it into a themed slide deck.",
+  "audience": "analyst",
+  "time_estimate": "45 min",
+  "needs": [
+    "code execution (pandas, openpyxl, python-pptx or pptxgenjs; if missing, use the step fallbacks)"
+  ],
+  "inputs": [
+    {
+      "name": "data_file",
+      "ask": "Attach the spreadsheet or CSV (.xlsx, .xls or .csv) with your sales rows, one row per order. If it is another kind of file (Word, PDF, image), I will say so and ask again.",
+      "required": true
+    },
+    {
+      "name": "question",
+      "ask": "What decision or question should the deck answer? For example: where to put more budget next quarter, and are we on track?",
+      "required": true
+    },
+    {
+      "name": "target",
+      "ask": "Optional: a target to compare against, such as a quarterly revenue target (a sales figure, not a headcount or budget). Without one I can show what the data says but not whether you are on track. Type \"skip\" if you do not have one.",
+      "required": false
+    }
+  ],
+  "outputs": [
     "clean-data.xlsx",
-    "question"
-   ],
-   "produces": "analysis.md",
-   "checkpoint": true,
-   "how": "Read clean-data.xlsx, or clean-data.csv if that is what step 1 saved. Start analysis.md with a one-line plain answer to the question, including 'cannot answer yet' and what is missing. Then key numbers in tables; per-order values only over rows that have a value. Flag an incomplete period in one plain sentence (far fewer rows than the others; the data is unfinished, not wrong). Do not guess why; ask whether the export was taken part-way. With no target and an incomplete latest period, say the question cannot be answered. Suggest a chart type for each finding. Use only numbers in the data; describe trends only with figures, no 'efficient' or 'best' without cost data. If pandas is missing, use the csv module. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested or point to files that do not exist. No contrast phrasing."
-  },
-  {
-   "id": "theme",
-   "skill": "theme-factory",
-   "goal": "Pick one clean theme for the deck and say why.",
-   "takes": [
-    "question"
-   ],
-   "produces": "theme-choice.md",
-   "checkpoint": false,
-   "how": "Pick one theme and say why, then end with 'Say if you want to see other themes before I build the deck.' Do not wait for an answer unless the person already asked to choose. Do not mention how the run was tested or point to files that do not exist. No contrast phrasing."
-  },
-  {
-   "id": "deck",
-   "skill": "pptx",
-   "goal": "Turn the analysis into a short themed slide deck with speaker notes.",
-   "takes": [
     "analysis.md",
-    "question",
-    "theme-choice.md"
-   ],
-   "produces": "board-deck.pptx",
-   "checkpoint": true,
-   "how": "If you cannot create a .pptx, say so in the plan and write board-deck.md as a slide-by-slide outline with speaker notes; it counts as the deck output. Put key tables on the slides; no invented numbers, mark gaps [to confirm]. Keep an incomplete period out of like-for-like comparisons or label it. End with a 'What the data supports / what it cannot support' slide that answers the question as far as the data allows and lists missing inputs (target, cost data, full latest period). Do not add decisions or asks for the board that the person did not state; mark any such wording [to confirm]. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested or point to files that do not exist. No contrast phrasing."
-  }
- ],
- "fallbacks": {
-  "analyse": [
-   "no extra skill: use the Python standard library csv module"
-  ]
- },
- "first_prompt": "Run the data-to-board-deck recipe. The question is: <my question>",
- "version": "1.0.0",
- "category": "work-with-data",
- "difficulty": "standard",
- "added": "2026-12-01",
- "featured": false
+    "theme-choice.md",
+    "board-deck.pptx"
+  ],
+  "steps": [
+    {
+      "id": "clean",
+      "skill": "xlsx",
+      "goal": "Clean the data and save a tidy copy.",
+      "takes": [
+        "data_file"
+      ],
+      "produces": "clean-data.xlsx",
+      "checkpoint": false,
+      "how": "First check the attachment is a table; if it is a Word file, PDF or image, say so, do not use it and ask for the right file. If you cannot create a .xlsx, save clean-data.csv and say so in the plan. In your message list what you changed with exact counts (for example: 3 region spellings fixed, 1 region abbreviation read as a full name). Put every guess in a short 'Please confirm' list, including a guessed date format, and carry that list into analysis.md and the final message. Name a currency only if the data shows one; otherwise write [to confirm]. Do not mention how the run was tested."
+    },
+    {
+      "id": "analyse",
+      "skill": "pandas-pro",
+      "goal": "Group, summarise and chart the data to answer the question.",
+      "takes": [
+        "clean-data.xlsx",
+        "question"
+      ],
+      "produces": "analysis.md",
+      "checkpoint": true,
+      "how": "Read clean-data.xlsx, or clean-data.csv if that is what step 1 saved. Start analysis.md with a one-line plain answer to the question, including 'cannot answer yet' and what is missing. Then key numbers in tables; per-order values only over rows that have a value. Flag an incomplete period in one plain sentence: it has far fewer rows than the other periods, so it is kept out of comparisons. Say 'compare a full month with a full month', never 'like-for-like'. Do not guess why; ask whether the export was taken part-way. With no target and an incomplete latest period, say the question cannot be answered. Then end with one concrete offer: name the exact inputs that would make it answerable (a quarterly target, cost per region) and say you will update the deck when you get them. At the checkpoint ask the date-format question as a direct yes/no. Suggest a chart type for each finding. Use only numbers in the data; describe trends only with figures, no 'efficient' or 'best' without cost data. If pandas is missing, use the csv module. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested or look for or mention files that do not exist."
+    },
+    {
+      "id": "theme",
+      "skill": "theme-factory",
+      "goal": "Pick one clean theme for the deck and say why.",
+      "takes": [
+        "question"
+      ],
+      "produces": "theme-choice.md",
+      "checkpoint": false,
+      "how": "The theme-factory skill normally shows a showcase and waits for a choice; here, skip that and pick one theme and say why. End with 'Say if you want to see other themes before I build the deck.' Do not wait for an answer unless the person already asked to choose. Do not mention how the run was tested or point to files that do not exist."
+    },
+    {
+      "id": "deck",
+      "skill": "pptx",
+      "goal": "Turn the analysis into a short themed slide deck with speaker notes.",
+      "takes": [
+        "analysis.md",
+        "question",
+        "theme-choice.md"
+      ],
+      "produces": "board-deck.pptx",
+      "checkpoint": true,
+      "how": "If you cannot create a .pptx, say so in the plan and write board-deck.md as a slide-by-slide outline with speaker notes; it counts as the deck output. The first time you mention speaker notes, add '(private text under each slide that only the presenter sees)'. Put key tables on the slides; no invented numbers, mark gaps [to confirm]. Keep an incomplete period out of full-month comparisons or label it. Put the can/cannot-answer content only on the last slide, 'What the data supports / what it cannot support': it answers the question as far as the data allows and lists missing inputs (target, cost data, full latest period). Do not repeat it on an early slide. Do not add decisions or asks for the board that the person did not state; mark any such wording [to confirm]. Close with the 'Please confirm' list. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested or point to files that do not exist."
+    }
+  ],
+  "fallbacks": {
+    "analyse": [
+      "no extra skill: use the Python standard library csv module"
+    ]
+  },
+  "first_prompt": "Run the data-to-board-deck recipe. The question is: <my question>",
+  "version": "1.0.0",
+  "category": "work-with-data",
+  "difficulty": "standard",
+  "added": "2026-12-01",
+  "featured": false,
+  "next": []
 }

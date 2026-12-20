@@ -34,8 +34,13 @@
       "required": false
     },
     {
+      "name": "email_tool",
+      "ask": "Which email service do you send newsletters from, if any? For example: 'Mailchimp' or 'just Gmail'. (optional; skip if you have none)",
+      "required": false
+    },
+    {
       "name": "website_url",
-      "ask": "What is your blog or website address, for example www.mysite.com? It lets the article point to your other pages. (optional; skip if you have none and links will stay as placeholders)",
+      "ask": "What is your blog or website address, for example www.mysite.com? It lets the article point to your other pages. (optional; if you skip it, the article will have no links to other posts, and the posts and newsletter get one placeholder for the article address)",
       "required": false
     }
   ],
@@ -58,11 +63,12 @@
         "goal",
         "product_name",
         "channels",
-        "place"
+        "place",
+        "email_tool"
       ],
       "produces": "content-plan.md",
       "checkpoint": true,
-      "how": "Save every file in the folder the person names; that choice overrides ./content-week-output/. Use only the channels given; if none, propose two and confirm at the checkpoint. If the goal is blank, propose one in a sentence and get a yes before using it. Plan a Monday to Sunday week: every day gets a piece or an explicit rest day, with where and in what order each publishes. Explain any term in brackets on first use. Do not state product features or customer facts the person did not give; mark them [to confirm]."
+      "how": "Save every file in the folder the person names; that choice overrides ./content-week-output/. Never write the word 'checkpoint'; say 'pause for your OK' and explain once, in its own sentence: 'At each pause you only read the file and reply \"looks good\" or tell me what to change.' Use only the channels given; if none, propose two and confirm at the first pause. If the goal is blank, propose one and get a yes. Plan Monday to Sunday: every day a piece or a rest day, with where and in what order each publishes. Say 'search-result blurb (the meta description)' once. Ask nothing beyond the inputs except to resolve an obvious mix-up; no [to confirm] for an email tool the person named. Mark other unsupplied product or customer facts [to confirm]."
     },
     {
       "id": "brief",
@@ -88,7 +94,7 @@
       ],
       "produces": "article-draft.md",
       "checkpoint": true,
-      "how": "Write it in one pass. Read the skill's SKILL.md and follow it directly with the inputs given, without its interactive stages or reader testing; ask the person only for missing facts. Match the brief's target word count (within about 10%). After writing, count words per section and expand any section below 85% of its planned count. Do not add unplanned sections unless the total stays in range. Do not state prevalence claims ('most', 'rarely'), statistics, tool lists, durations or benefit claims that are not in the brief. Mark [to confirm] only facts that depend on the person or place (dates, amounts, local advice), not general technique. At the checkpoint show per-section word counts and list every [to confirm] and [link: ...] marker as a to-do, with the count. No contrast phrasing."
+      "how": "Write in one pass. Read the skill's SKILL.md and follow it directly, without its interactive stages or reader testing. Match the brief's word count (within about 10%). Stay inside the brief's key points: if a section is under 85% of plan, expand with the brief's own examples, never new techniques, tools, plant names, durations, prevalence claims or benefits. Reread and delete any advice (what to buy, use, water, store, plant) not in the brief. Mark [to confirm] only facts that depend on the person or place. Each FAQ question gets its own paragraph, with no link inside. At the pause, print the full article-draft.md in the chat, then per-section word counts and one line like '5 things to fill in', each [to confirm] and [link] listed once. Never write 'see file'. No contrast phrasing."
     },
     {
       "id": "human",
@@ -99,7 +105,7 @@
       ],
       "produces": "article.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it directly. Prefer a plain fix over any 'not X, but Y' construction. Do not add numbers, durations, statistics or claims that are not in the draft. Check the final word count is still within the brief's range. Cut slogan lines. Finish with a scan for negative parallelism, sentences repeated across article, posts and newsletter, and bold lead-ins. Keep placeholders and [to confirm] markers. Inside the article write 'this article', never 'the guide'. If the skill's scripts cannot run, do the pass by hand and say so. No contrast phrasing."
+      "how": "Read the skill's SKILL.md and follow it directly. Prefer a plain fix over any 'not X, but Y' construction. Add no numbers, durations, statistics or claims not in the draft. After the pass, recount words per section against the brief: a section below 85% or above 115% must be fixed, not only the total. Check each FAQ question still has its own paragraph. Cut slogan lines. Scan for negative parallelism, sentences repeated across article, posts and newsletter, and bold lead-ins. Keep placeholders and [to confirm] markers. Write 'this article', never 'the guide'. If the skill's scripts cannot run, do the pass by hand and say so. No contrast phrasing."
     },
     {
       "id": "social",
@@ -112,7 +118,7 @@
       ],
       "produces": "social-posts.md",
       "checkpoint": false,
-      "how": "Use only the channels in the plan. Post 1 is a one-sentence hook that makes a reader want the article, not a summary. No channel wording ('link in bio') unless that channel is confirmed. No stats, claims or personal anecdotes that are not in article.md or the inputs. Add no benefit or time-saved claims ('save an afternoon'). Use 'the guide' or 'the article', never first-person authorship ('I put together', 'our guide') unless the input gives a name. Do not state product features or customer facts the person did not give; mark them [to confirm]. No contrast phrasing."
+      "how": "Use only the channels in the plan. Post 1 is a one-sentence hook that makes a reader want the article, not a summary. No stats, claims or personal anecdotes not in article.md or the inputs. No benefit or time-saved claims, and no sentence about the reader's future ('your spring self will use it'). Say 'the article', never first-person authorship unless the input gives a name. Instagram captions cannot hold clickable links: put one placeholder [link: where you will put the article address, such as your bio] on one post only, not every post. Mark unsupplied product or customer facts [to confirm]. No contrast phrasing."
     },
     {
       "id": "news",
@@ -121,11 +127,12 @@
       "takes": [
         "article.md",
         "product_name",
-        "channels"
+        "channels",
+        "email_tool"
       ],
       "produces": "newsletter.md",
       "checkpoint": false,
-      "how": "Write 3 to 5 short sentences: why the reader should open it, one specific thing from article.md they will find, and one clear link. Use [first name] only if the person named an email tool. No stats, claims or personal anecdotes that are not in article.md or the inputs. Add no benefit or time-saved claims. Use 'the guide' or 'the article', never first-person authorship unless the input gives a name. Do not state product features or customer facts the person did not give; mark them [to confirm]. No contrast phrasing."
+      "how": "Write 3 to 5 short sentences: why the reader should open it, one specific thing from article.md they will find, and one link marked [link: add the article address]. Do not call the article 'new' or say what time of year it is unless the person said so. Use [first name] only if the person named an email tool. No stats, claims or personal anecdotes not in article.md or the inputs. No benefit or time-saved claims. Say 'the article', never first-person authorship unless the input gives a name. Mark unsupplied product or customer facts [to confirm]. No contrast phrasing."
     },
     {
       "id": "images",
@@ -137,7 +144,7 @@
       ],
       "produces": "image-briefs.md",
       "checkpoint": false,
-      "how": "Say in one line at the top that these are text descriptions only unless an image tool was used. Describe each image in words (subject, style, size). Give each graphic a different subject; no two briefs may show the same scene. Only generate images if an image tool is available."
+      "how": "Say in one line at the top that these are text descriptions only unless an image tool was used. Describe each image in words (subject, style, size). Give each graphic a different subject; no two briefs may show the same scene. Only generate images if an image tool is available. End with one line of next action, for example: 'Next: publish on the planned days and fill in each [link] and [to confirm] marker first.'"
     }
   ],
   "fallbacks": {

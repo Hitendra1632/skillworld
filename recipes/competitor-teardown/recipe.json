@@ -10,12 +10,12 @@
   "inputs": [
     {
       "name": "my_product",
-      "ask": "What is your product, who is it for and what makes it different? A few sentences. If you have your own price, add it and say if you are not sure of it.",
+      "ask": "First about you, not your rivals: what is your product, who is it for and what makes it different? A few sentences. If you have your own price, add it and say if you are not sure of it. Example: \"Jotly turns call recordings into action items, for small teams, $8 a month per person (not sure).\"",
       "required": true
     },
     {
       "name": "competitors",
-      "ask": "Name 2 to 4 competitors. If all you know is the names, that is fine, just list them. If you know more, add it next to each one: website address, price, features, or something a customer said. Say who told you each thing (you, a friend, a review), and write \"guess\" if you are guessing.",
+      "ask": "Now your rivals, a separate question: name 2 to 4 competitors. If all you know is the names, that is fine, just list them. If you know more, add it next to each one: website address, price, features, or something a customer said. Say who told you each thing (you, a friend, a review), and write \"guess\" if you are guessing. Example: \"Otter; Fireflies, about $10 a month, I am guessing\". If you paste your own tagline here by mistake, no problem, I will ask.",
       "required": true
     },
     {
@@ -34,7 +34,7 @@
     {
       "id": "profiles",
       "skill": "competitor-profiling",
-      "goal": "Write one short, dated profile per competitor from the facts you have.",
+      "goal": "Write one short, dated profile per competitor from the facts you have, and say how thin or solid those facts are.",
       "takes": [
         "my_product",
         "competitors",
@@ -42,7 +42,7 @@
       ],
       "produces": "competitor-profiles.md",
       "checkpoint": true,
-      "how": "Write ONE combined file, competitor-profiles.md, in the output folder (no raw folder tree). Use only the pages and notes the person gave; open a page only if they gave its address and you can reach it. Keep 'observed', 'inferred' and 'what it could mean' separate, add today's date (say it to the person first), and write 'not observed in what was provided' instead of 'they do not have'. Never invent prices, features, numbers or quotes. Quote only the person's own words from this chat, keep hedges like 'kind of' or 'I think', and never write 'a friend said' or 'the founder said' unless those words appear. Mark unknowns [to confirm]. Never say why a competitor did something. Keep the person's own price for their product as stated, with '(you were unsure)'. If they say a line was a guess or ask to remove it, delete it from every section and re-read the file before showing it; never blame your notes. Follow the skill's SKILL.md with pasted notes, skipping URL scraping. Before asking for approval, say in two sentences how much real information you have. If fewer than two competitors have more than a name, say the next three files will be mostly empty and offer: (a) pause to look up price, free plan and target customer for each (list those questions), or (b) continue anyway."
+      "how": "Write ONE combined file, competitor-profiles.md, in the output folder (no raw folder tree). Use only the pages and notes the person gave; open a page only if they gave its address and you can reach it. Right after the inputs and BEFORE showing the plan: if fewer than two competitors have more than a name, say \"You gave me names only. The next files will mostly be a list of what to look up. (a) Pause now and look up price, free plan and who each sells to, then come back. (b) Continue anyway for a short to-do-style set.\" and wait for the choice. In the plan, define in one plain line each: [to confirm] = a fact you need to check before relying on it; battlecard = a one-page cheat sheet for a sales call; map = a simple picture of where rivals sit. Never use \"inferred\" or \"2-axis\" without that kind of gloss. If they used the validate-an-idea recipe before, offer \"your earlier competitors list\"; do not print a file path; if none exists, say nothing. Use the headings \"What you told me\", \"What I am guessing from it (a guess, not a fact)\" and \"What to check\". For a competitor with only a name, write ONE line (\"Only the name was given. To look up: price, free plan, who it sells to, features.\") and repeat it for each; never write \"same as X\". Say today's date to the person first and put it in the file; write 'not mentioned in what you gave me' instead of 'they do not have'. Never invent prices, features, numbers or quotes. Quote only the person's own words from this chat, keep hedges like 'kind of' or 'I think', and never write 'a friend said' or 'the founder said' unless those words appear. Mark unknowns [to confirm], but keep what the person stated (for example '$8 a month per person (you were unsure)') as stated and list only what they did not say. Never say why a competitor did something. If they say a line was a guess or ask to remove it, delete it from every section and re-read the file before showing it; never blame your notes. Follow the skill's SKILL.md with pasted notes, skipping URL scraping. Before approval, say in one sentence how much real information you have, then ask only ONE question: approval of the file."
     },
     {
       "id": "gaps",
@@ -54,7 +54,7 @@
       ],
       "produces": "gap-analysis.md",
       "checkpoint": false,
-      "how": "Use only the feature gap table and a short strengths and weaknesses list per competitor. Skip the tracking system, cadence, funding and hiring signals. Include one honest section: 'where a competitor is the better choice'. Mark guesses as guesses. Mark a capability Yes only for the exact wording the person used (for example 'summaries', not 'summaries from recordings'); otherwise write Reported, Inferred or [to confirm]. Do not turn a target market size into a team-use Yes. Do not call a loss on price until the price is known; write 'depends on price [to confirm]'."
+      "how": "Use only the feature gap table and a short strengths and weaknesses list per competitor. Skip the tracking system, cadence, funding and hiring signals. Include one honest section: 'where a competitor is the better choice'. Mark guesses as guesses. Mark a capability Yes only for the exact wording the person used (for example 'summaries', not 'summaries from recordings'); otherwise write Reported, Inferred or [to confirm]. Do not turn a target market size into a team-use Yes. Do not call a loss on price until the price is known; write 'depends on price [to confirm]'. When nearly everything is [to confirm], describe our product in the person's own words (for example \"gives you the action items\"), not a paraphrase such as \"lists\"."
     },
     {
       "id": "map",
@@ -80,7 +80,7 @@
       ],
       "produces": "battlecard.md",
       "checkpoint": false,
-      "how": "Read the full SKILL.md of sales-enablement, including its battle card section. Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not call a competitor the cheapest or lowest priced unless the notes say so; check the notes for free plans first and say 'low price' or 'cheaper than X's paid plan' at most. Under where we lose, do not claim a loss on price, power or scale unless the notes say it (add no word such as 'scale' the notes do not use); otherwise write 'possible loss [to confirm]'. Do not state competitor motives. Do not list a win on a point the gap table marks [to confirm] for us; carry the [to confirm] into the card. No contrast phrasing. Do not call us simple or easy to start unless the person said so. Trap questions must be neutral questions about the buyer's current situation; never imply a rival weakness the notes do not state (for example setup effort). When there are almost no facts, write one short card with a 'Look these up first' list instead of per-competitor 'possible loss [to confirm]' lines."
+      "how": "Read the full SKILL.md of sales-enablement, including its battle card section. Write only a battle card (one page per competitor, or one page covering all), not a deck, one-pager or playbook. Every claim must come from the earlier files and be safe to say to a buyer who can check it; include where we lose and a trap question to ask. Do not call a competitor the cheapest or lowest priced unless the notes say so; check the notes for free plans first and say 'low price' or 'cheaper than X's paid plan' at most. Under where we lose, do not claim a loss on price, power or scale unless the notes say it (add no word such as 'scale' the notes do not use); otherwise write 'possible loss [to confirm]'. Do not state competitor motives. Do not list a win on a point the gap table marks [to confirm] for us; carry the [to confirm] into the card. No contrast phrasing. Do not call us simple or easy to start unless the person said so. Trap questions must be neutral questions about the buyer's current situation; never imply a rival weakness the notes do not state (for example setup effort). When there are almost no facts, write one short card with a 'Look these up first' list instead of per-competitor 'possible loss [to confirm]' lines, and do not write a 'Where we lose' section at all; print 'Not known yet'. Describe our product in the person's own words, not a paraphrase. Finish by printing this short card in full in chat so the person sees the main result, and end with one concrete next action (for example: look up each rival's price this week, then re-run)."
     }
   ],
   "fallbacks": {
