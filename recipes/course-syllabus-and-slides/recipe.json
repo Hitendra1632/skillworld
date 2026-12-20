@@ -1,0 +1,99 @@
+{
+  "slug": "course-syllabus-and-slides",
+  "title": "Course outline, feedback form and first lesson",
+  "one_liner": "Get a course outline from your topic and audience, a lesson-one plan, a short feedback questionnaire and lesson-one slides.",
+  "audience": "teacher",
+  "time_estimate": "30 min",
+  "needs": [
+    "code execution (pptxgenjs or python-pptx; if missing, a slides outline is written instead)"
+  ],
+  "inputs": [
+    {
+      "name": "topic_and_audience",
+      "ask": "What will you teach, and who will be in the room? Optionally add where and how many people. Example: \"Basic spreadsheets for adults who volunteer at a community library, about 8 people.\"",
+      "required": true
+    },
+    {
+      "name": "course_length",
+      "ask": "How many sessions, and how long is each? Example: \"4 sessions of 60 minutes\". Say \"skip\" and I will propose 4 sessions of 60 minutes, marked [to confirm]. If your numbers do not add up, I will list every combination that fits and ask which.",
+      "required": false
+    },
+    {
+      "name": "learner_facts",
+      "ask": "What do you actually know about the learners? Example: \"Mixed ages; some have never opened a spreadsheet.\" Say \"skip\" and I will write \"learners: not known\" and plan for no experience.",
+      "required": false
+    },
+    {
+      "name": "feedback_focus",
+      "ask": "What do you most want to hear back from learners? Example: \"Was the pace right, and what confused them?\" Say \"skip\" and I will ask about pace, clarity and what to change.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "syllabus.md",
+    "lesson-one-plan.md",
+    "feedback-questionnaire.md",
+    "lesson-one-slides.pptx"
+  ],
+  "steps": [
+    {
+      "id": "syllabus",
+      "skill": "doc-coauthoring",
+      "goal": "Write the course outline: what each session covers and what learners can do by the end.",
+      "takes": [
+        "topic_and_audience",
+        "course_length",
+        "learner_facts"
+      ],
+      "produces": "syllabus.md",
+      "checkpoint": false,
+      "how": "Follow the skill's SKILL.md but skip its question rounds and reader test; write syllabus.md in one pass. Never invent facts, names, dates or links; mark gaps [to confirm]. Quote learner facts in the person's own words ('lots of retired people', not 'some'). One plain goal per session. Label titles, goals, outcomes and any sharing session as a proposal, consistently. In the plan message, name helpers by what they do ('slide-making software'). Test python-pptx or pptxgenjs from the home folder; if missing, say you will give a slide outline and offer once, after the file list, to install it."
+    },
+    {
+      "id": "lesson",
+      "skill": "doc-coauthoring",
+      "goal": "Plan session one minute by minute, with materials and a quick check that learners followed.",
+      "takes": [
+        "syllabus.md",
+        "learner_facts"
+      ],
+      "produces": "lesson-one-plan.md",
+      "checkpoint": true,
+      "how": "Follow the skill's SKILL.md; write lesson-one-plan.md in one pass from session 1 of syllabus.md. Last row: hand out the feedback form, proposed 5 minutes [to confirm], taken from the final block; say so. Materials: only what the person said; all else [ADD], even paper and pens. Add no room facts (windows, lamps) and assume no device type. Mark each chosen count, group size, example or activity 'proposal' in its own row. At the checkpoint show syllabus.md and the plan, one example quick check ('in your own words, what makes this work?'), and gloss 'speaker notes' (private notes only you see)."
+    },
+    {
+      "id": "questionnaire",
+      "skill": "to-questionnaire",
+      "goal": "Write a short feedback form learners can fill in after session one.",
+      "takes": [
+        "feedback_focus",
+        "lesson-one-plan.md"
+      ],
+      "produces": "feedback-questionnaire.md",
+      "checkpoint": true,
+      "how": "Follow the skill's SKILL.md; the reader is a learner, so skip the sender interview. Count questions that serve feedback_focus first, add at most 2 more, total 4 to 6; cut before showing, never mention this rule. Anonymous: no names, emails or tracking. Paste-ready for an online form (such as Google Forms) or printing; mark open questions '(write your answer here)', never a bare '>'. No completion time unless given; write 'a few minutes'. Never invent results; mark gaps [ADD]. At the checkpoint show the whole file once; do not repeat the question list after it."
+    },
+    {
+      "id": "slides",
+      "skill": "pptx",
+      "goal": "Turn the lesson-one plan into a short slide deck.",
+      "takes": [
+        "lesson-one-plan.md"
+      ],
+      "produces": "lesson-one-slides.pptx",
+      "checkpoint": true,
+      "how": "Follow the skill's SKILL.md; use lesson-one-plan.md only: point-making titles, 3 bullets at most, speaker notes of one or two sentences, nothing absent from the plan. Any time in notes must fit its plan row; split a shared row's minutes. [ADD] gaps go in notes only; never point learners to the syllabus. If no file can be made, write lesson-one-slides.md headed 'SIMULATED slides outline', one '## Slide' per slide. Open with a one-line summary. Show the real folder path only. Last item: next action in 3 steps: fill every [ADD] gap in plan and notes; paste each '## Slide' into one slide and 'Speaker notes' into the notes pane; delete the SIMULATED and Summary lines. Write no 'Next, you could run' line."
+    }
+  ],
+  "fallbacks": {
+    "questionnaire": [
+      "doc-coauthoring"
+    ]
+  },
+  "first_prompt": "Run the course-syllabus-and-slides recipe. I teach: <topic> to <who the learners are>.",
+  "version": "1.0",
+  "category": "study-and-teach",
+  "difficulty": "starter",
+  "related": [],
+  "featured": false
+}

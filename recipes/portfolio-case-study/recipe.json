@@ -15,7 +15,7 @@
     },
     {
       "name": "project_facts",
-      "ask": "Tell me what you remember about this project, in any order and in your own words. Useful things: what was going wrong, who you worked with, what you did yourself, what you tried, and what changed afterwards. Numbers help; if you are not sure of one, say \"not sure\" and give your best guess.",
+      "ask": "Tell me what you remember about this project, in any order and in your own words. Useful things: the company or app name, roughly how long it took (a month or a year is fine), what was going wrong, who you worked with, what you did yourself, what you tried, and what changed afterwards. Numbers help; if you are not sure of one, say \"not sure\" and give your best guess. Say \"skip\" for anything you do not remember.",
       "required": true
     },
     {
@@ -46,7 +46,7 @@
       ],
       "produces": "case-study.md",
       "checkpoint": true,
-      "how": "Use only facts the person gave, in their own verbs and group nouns (\"people hated it\" becomes \"people disliked it\", not \"volunteers complained\"); add no denominator, purpose, reason, result or lesson they did not state. Missing number or detail: [ADD: what is needed]; never use the skill's example figures. Role line: \"Role: <what the person did on this project, in their words>\". A job title at the organisation (\"I was a program assistant\") goes on a separate line, \"Job title at the time: <title>\". If they gave only the title, write \"Role: [ADD: what you did on this project, in one line]\". Never invent quotation marks. Do not widen a figure's scope or call a trial live or rolled out beyond what was said. This limits what you add on your own: if the person asks you to add a detail they stated (for example \"it was one location\"), add it where they ask, with no argument or re-asking. Put one [ADD: confirm] on each figure they labelled example, estimated or not sure, in the results table cell only. Leave image spots as [IMAGE: what to show]. Mark every thin section with [ADD]; the 500-700 word target applies only if they gave enough facts. The first time each appears in the file, gloss it in brackets: results table (a small grid of before and after numbers), [ADD] (a blank only you can fill), [to confirm] (my guess, please check). No contrast phrasing. After the person approves, if more than 5 [ADD] markers remain, offer once: \"I can ask you the 3 most useful blank questions now and fill them in. Want that?\" If yes, add only their answers and re-save case-study.md."
+      "how": "Role line on its own line, in their words. Use only their nouns and verbs: no intensifier, frequency word, place, plural or count they did not give; mark unknowns [ADD]. Timeline only from a stated project length; if none, [ADD] and do not say you have a question. [ADD: confirm] on estimated figures. Image spots: [IMAGE: what to show]. Quote the saved [ADD] count. With under 4 facts, state each once and mark the rest [ADD]; never repeat a sentence across sections. Over 5 blanks, offer once the top 3 as separate short questions: goal (one line is enough), result detail, process detail. No contrast phrasing."
     },
     {
       "id": "voice",
@@ -58,7 +58,7 @@
       ],
       "produces": "case-study-final.md",
       "checkpoint": true,
-      "how": "Edit prose only. Keep every number, name, date, [ADD: ...], [IMAGE: ...] and [to confirm] marker exactly, and keep numerals as written (3, not three). Do not add facts or reasons, change tense or time words (now, currently, still), or add sequencing words (first, then) the draft lacked. Never imply the work is live or rolled out unless the draft says so. No contrast phrasing. Use the writing sample for style; with none, keep a plain first-person voice. Write the result to the output folder, not over case-study.md. After a '---' marker at the end, list up to 3 changes, accurately (name any edit that touched meaning, tense or order; claim 'no facts changed' only after re-reading against the draft), and say plainly the list must be deleted before the page goes live. At the checkpoint show the change list first, then the full file. With no writing sample and fewer than 3 edits, say up front: \"I changed very little; nothing here needs you unless you want a different tone.\" If the person asks for a change using facts they gave, make it as asked."
+      "how": "Edit prose only. Keep every number, name, marker ([ADD...], [IMAGE...], [to confirm]), tense and time word; a phrase the person used stays attached to what they said it about. With no sample and no edit beyond joining, splitting or grammar, say so in two lines (the real voice pass is better after the blanks are filled) and show only the changed sentences; full file only if asked. Otherwise list up to 3 edits that change a sentence beyond that, deleted words included, after '---' to delete before going live, then the file. No contrast phrasing."
     },
     {
       "id": "page-plan",
@@ -70,7 +70,7 @@
       ],
       "produces": "portfolio-page-plan.md",
       "checkpoint": false,
-      "how": "Write a plan only, no code and no website build: a project card (title, one-liner, result), the order of sections on the case study page, which visuals to prepare, and the 30-second test answered for this project. Keep it to one page and to what suits the target role. Gloss on first use: 30-second test (what a hiring manager should know after reading for 30 seconds), positioning tag (a short label for what you do), [to confirm] (my guess, please check). Use only what the person said. For the 'what you do' line and any positioning tag, quote them only if those exact words appear in their inputs; otherwise write a plain description labelled 'suggestion [to confirm]', say it is a guess, and give one plain alternative so they can choose or write their own. Never call words 'your words' unless you can point to them. Do not call an attempt failed, wrong or abandoned unless the person said so. State the read time from a word count of case-study-final.md excluding the '---' change list (about 200 words a minute) and say the count excludes it. Count the distinct [ADD] markers in case-study-final.md and say the number. If more than 5 remain, give no minutes range, say the draft is unfinished, and list the first ones to fill under Open items. Create no new [ADD] markers in the plan except contact details, listed separately under Open items. Finish with one next action: answer the top 3 blanks, then re-run the voice step if text changed. No contrast phrasing."
+      "how": "One-page plan for the target role; no code. The file has no glossary; in chat before it, gloss on first use: hero (top block of the page), card (tile on the work grid), tag (tile label), [to confirm] (I reworded this: pick mine or yours). Cover every section of case-study-final.md; mark blanks; Open items asks about photos; no-photo option per visual. Cite the user's exact words; add no 'looked at', 'researched', 'then', 'former', 'best work' or 'failed'. Reworded card line, tag or goal: [to confirm] plus one alternative in their words. Read time: words minus '---', 200 a minute. If blanks are filled later, update case-study.md, case-study-final.md, then this plan, and say all three changed. End in five lines, no 'Still open' list: result; folder; 'Do this first:' name who to ask (a teammate they named, a dashboard or a report) for counts, such as how many started and finished, in the weeks before and after; if none of the top 3 was answered, ask the goal once as one line; 'Not yet done: N blanks, N to confirm'; the next recipe, for after the blanks are filled."
     }
   ],
   "fallbacks": {
@@ -85,7 +85,6 @@
   "category": "get-hired",
   "difficulty": "starter",
   "related": [
-    "choose-between-job-offers",
     "make-writing-human"
   ],
   "featured": false,
@@ -93,11 +92,7 @@
   "next": [
     {
       "recipe": "make-writing-human",
-      "why": "Once you have filled in the blanks, check the whole page for machine-sounding wording."
-    },
-    {
-      "recipe": "choose-between-job-offers",
-      "why": "Later, when you have more than one offer on the table, compare them clearly."
+      "why": "for sentences you add or rewrite yourself after filling the blanks: check them for machine-sounding wording."
     }
   ]
 }

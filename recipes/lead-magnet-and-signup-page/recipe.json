@@ -1,0 +1,130 @@
+{
+  "slug": "lead-magnet-and-signup-page",
+  "title": "Free download and signup page",
+  "one_liner": "No email list yet? Get a free-download idea matched to your buyer, its outline, signup page words, a gentle popup and three posts to promote it.",
+  "audience": "marketer",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "business_and_buyer",
+      "ask": "In two or three sentences: what does your business sell, and who buys it? Example pattern: \"I [run/offer] [what you sell] for [who buys it] in [where].\" Say it in your own words.",
+      "required": true
+    },
+    {
+      "name": "customer_questions",
+      "ask": "What do your customers (or patients, clients, members) ask you most before or after they buy? Things people say to you, not prices or hours. Paste their real words, all of them. Example pattern: \"[a question a customer really asks you, in their words]\". Skip this and I will suggest ideas from your description, marked as untested.",
+      "required": false
+    },
+    {
+      "name": "existing_material",
+      "ask": "Do you already have anything that could become the download, such as a checklist you use, a guide, notes or photos? Example pattern: \"[a one-page thing you already give clients]\". Skip if not; I will not assume you have any.",
+      "required": false
+    },
+    {
+      "name": "channels",
+      "ask": "Where do you post, and which of those do you actually use? Example pattern: \"[the apps or sites you post on]\". Skip and I will write for Instagram and Facebook.",
+      "required": false
+    },
+    {
+      "name": "website",
+      "ask": "Do you have a website yet? Give the address, or say \"none yet\". Skip and I will assume none.",
+      "required": false
+    },
+    {
+      "name": "email_tool",
+      "ask": "Do you have a way to collect email addresses yet, such as an email service (a tool that stores addresses and sends your emails) or a form on your site? Example pattern: \"[the tool you use]\". Say \"none yet\" or skip; the page will then carry a note saying where to connect one.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "lead-magnet-plan.md",
+    "signup-page-copy.md",
+    "popup-text.md",
+    "promo-posts.md"
+  ],
+  "steps": [
+    {
+      "id": "idea",
+      "skill": "lead-magnets",
+      "goal": "Choose a free download that suits your buyer and outline what goes in it.",
+      "takes": [
+        "business_and_buyer",
+        "customer_questions",
+        "existing_material"
+      ],
+      "produces": "lead-magnet-plan.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write lead-magnet-plan.md: three ideas, one pick with a plain reason, then its outline (title, 5 to 7 sections). Prefer the idea built on their own questions; use every question given, counted correctly, or say which the pick leaves out. Never rank them 'most common'. Use their word for customers. Health, legal or money advice: write none; mark blanks [ADD: your own wording] if the owner is that professional, else [ADD: to be written or approved by a qualified person]. Give a time only if they gave one. PDFs or designs you cannot make: text outline only; say so."
+    },
+    {
+      "id": "page",
+      "skill": "copywriting",
+      "goal": "Write the words for a page where people swap their email address for the download.",
+      "takes": [
+        "business_and_buyer",
+        "lead-magnet-plan.md",
+        "website",
+        "email_tool"
+      ],
+      "produces": "signup-page-copy.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write signup-page-copy.md: headline, three bullets, a form with just an email box, button, and under it one line: we will email you the file; unsubscribe any time. State no email count and no read or fill-in time. Bullets cover only what the outline holds. Invent no proof, counts, quotes or urgency; no internal labels. No email tool: [ADD: where the form sends the file]. Add [ADD: link to your privacy page], glossed as a page saying what you do with email addresses; website-legal-pages can write one. Label: 'not legal advice, have a professional review; UK business: UK data-protection and email-marketing rules'."
+    },
+    {
+      "id": "popup",
+      "skill": "popups",
+      "goal": "Write one gentle popup that offers the download without nagging.",
+      "takes": [
+        "website",
+        "lead-magnet-plan.md",
+        "signup-page-copy.md"
+      ],
+      "produces": "popup-text.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write popup-text.md: one headline, one line, one button, and a neutral close such as 'No thanks'. Trigger on the visitor's own action (scrolling halfway, clicking a link), once per visit. No exit-intent, cookie or tracking advice, shaming wording or fake timers. No website yet: write the text, add 'use when you have a site' and skip choosing pages. Mark other gaps [to confirm]."
+    },
+    {
+      "id": "posts",
+      "skill": "social",
+      "goal": "Write three posts that point people to the download.",
+      "takes": [
+        "business_and_buyer",
+        "channels",
+        "website",
+        "lead-magnet-plan.md",
+        "signup-page-copy.md"
+      ],
+      "produces": "promo-posts.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write promo-posts.md: three posts, each a different angle, using only facts from earlier files and only the channels named. Say the download is ready only if the file exists; an outline means 'coming' wording. Add no claims the person did not make (who can take it, time to fill in). Never invent stories, numbers or quotes; mark gaps [ADD]. Open with one plain line on what is ready. End with one first action that gets the link, e.g. 'Pick a free email service that gives you a signup page, paste in signup-page-copy.md, then use its link in the posts', and name any file still to write. Then up to six open items, one blank each, none merged. Image ideas: text outline only."
+    }
+  ],
+  "fallbacks": {
+    "idea": [
+      "offers",
+      "content-strategy"
+    ],
+    "page": [
+      "offers"
+    ],
+    "popup": [
+      "copywriting"
+    ],
+    "posts": [
+      "content-strategy"
+    ]
+  },
+  "first_prompt": "Run the lead-magnet-and-signup-page recipe. My business is: <what you sell and who buys it>",
+  "version": "1.0",
+  "category": "market-and-grow",
+  "difficulty": "starter",
+  "related": [
+    "website-legal-pages",
+    "landing-page-from-brief",
+    "content-week"
+  ],
+  "featured": false
+}

@@ -1,0 +1,100 @@
+{
+  "slug": "pre-launch-security-check",
+  "title": "Pre-launch security check",
+  "one_liner": "Review your own web app's code for common security problems, get a fix list with exact places, and a short pre-launch checklist.",
+  "audience": "developer",
+  "time_estimate": "35 min",
+  "needs": [
+    "access to your project folder"
+  ],
+  "inputs": [
+    {
+      "name": "project_path",
+      "ask": "Reply with the folder first; it is the only required answer. Which folder on this computer holds your web app's code? Example: /Users/you/work/my-app. It must be code you own or are allowed to review. If I cannot open the folder, I will ask you to paste the main files instead. Note: I only read code; I cannot see your host or database, and a clean result does not mean safe.",
+      "required": true
+    },
+    {
+      "name": "app_description",
+      "ask": "Describe your app in one or two sentences: its name if it has one, and what personal data it keeps. Example: \"A booking site for a yoga studio; customers log in, and we store names, emails and bookings.\" Skip if you prefer; I will work it out from the code and mark it [to confirm].",
+      "required": false
+    },
+    {
+      "name": "worries",
+      "ask": "Is there one part you worry about most, such as login, payments or file uploads? Example: \"login and who can see whose bookings\". Skip and I will check the common problems everywhere.",
+      "required": false
+    },
+    {
+      "name": "launch_setup",
+      "ask": "Name your host (where the app will run, for example Render, Vercel, your own server), your launch date, and the web address if you have one. Example: \"Render, live in two weeks, domain not chosen yet.\" Skip and the checklist will leave those items as [ADD].",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "security-findings.md",
+    "fix-list.md",
+    "prelaunch-checklist.md"
+  ],
+  "steps": [
+    {
+      "id": "review",
+      "skill": "security-audit",
+      "goal": "Read your code for common security problems and list what you found, with the exact file and line.",
+      "takes": [
+        "project_path",
+        "app_description",
+        "worries"
+      ],
+      "produces": "security-findings.md",
+      "checkpoint": true,
+      "how": "Read-only: never run the app or probe live sites. Follow the skill's SKILL.md in guidance mode. Title the file with the folder name; name the app type only in the [to confirm] app line. Number findings F1, F2... each with file, line and a harm example the code supports; name what could be stolen only if the code shows where it is kept. Gloss each term once in one plain sentence about their app (SQL injection, route, environment variable). Under Not checked, name missing required files (db.js, package.json) and ask for them once at the checkpoint."
+    },
+    {
+      "id": "fixes",
+      "skill": "secure-code-guardian",
+      "goal": "Turn the findings into a fix list ordered by how much harm each could do, with the smallest fix for each.",
+      "takes": [
+        "project_path",
+        "security-findings.md",
+        "launch_setup"
+      ],
+      "produces": "fix-list.md",
+      "checkpoint": true,
+      "how": "Follow the skill's SKILL.md. Order fixes most to least harmful, citing finding ids. Each: exact file and line, a plain what-could-go-wrong example, a short change covering every route its finding lists, and its [to confirm]. When two fixes touch one line (login query, password hashing), say which goes first and show the final form once. Gloss in brackets (route, operator precedence). Never invent numbers, columns or roles. Do not edit files; applying a fix is a separate step."
+    },
+    {
+      "id": "checklist",
+      "skill": "security-and-hardening",
+      "goal": "Write a short checklist to tick off on launch day, tied to what was found.",
+      "takes": [
+        "fix-list.md",
+        "security-findings.md",
+        "app_description",
+        "launch_setup"
+      ],
+      "produces": "prelaunch-checklist.md",
+      "checkpoint": true,
+      "how": "Follow the skill's SKILL.md. Open with ready or not yet; the blocker list names every Must do item with its harm. Tick-box items tied to a fix number, keeping its [to confirm]; [ADD] if host or domain unknown. Each test fails before the fix and passes after, with full steps: log in with curl, send the token as -H \"Authorization: Bearer <token>\", make two accounts via the register route; never a live site; no invented counts. If the data has no route to create it, 'ask me to run it on a test copy'; missing file: 'cannot run until <file> exists'. npm audit: [not run] without a terminal. End with one next action, once: 'add <missing files>, then say apply fix 1', or 'apply fix 1', or 'later' with the plan's exact folder path."
+    }
+  ],
+  "fallbacks": {
+    "review": [
+      "security-reviewer"
+    ],
+    "fixes": [
+      "security-and-hardening"
+    ],
+    "checklist": [
+      "shipping-and-launch"
+    ]
+  },
+  "first_prompt": "Run the pre-launch-security-check recipe on my web app, which is in this folder: <path>",
+  "version": "1.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "related": [
+    "bug-to-fix-with-tests",
+    "website-legal-pages",
+    "pr-review-and-cleanup"
+  ],
+  "featured": false
+}

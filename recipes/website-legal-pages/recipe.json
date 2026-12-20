@@ -1,0 +1,111 @@
+{
+  "slug": "website-legal-pages",
+  "title": "Privacy policy draft for your site or app",
+  "one_liner": "Get a privacy policy draft built only from what your product really collects, a plain-language summary and a checklist for a lawyer.",
+  "audience": "founder",
+  "time_estimate": "30 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "product_facts",
+      "ask": "What does your site or app collect, and why? For every form or signup, say what it asks for, why, and how long you keep it. Example: \"Checkout: name, email, address; to post orders; kept 7 years. Newsletter: email; to announce products; until they unsubscribe. Contact form: name, email, message; to reply; deleted after a year.\" Write \"don't know\" for any part; I will mark it [ADD] and will not guess.",
+      "required": true
+    },
+    {
+      "name": "services_used",
+      "ask": "Which outside services receive your users' data, and what is each one for? Think of a payment company, an email tool, an online shop platform, a hosting company or website statistics. Example: \"Stripe for payments, Mailchimp for the newsletter; the contact form is sent by my shop platform.\" If a form just arrives in your inbox, say which service carries it, if you know. Skip if none or not sure, and I will list this as [ADD] for you to check.",
+      "required": false
+    },
+    {
+      "name": "user_location",
+      "ask": "In which countries or regions do your users live? Example: \"mostly the UK, a few in Ireland\". Skip if not sure, and I will not assume any country's rules; the lawyer checklist will ask you to confirm.",
+      "required": false
+    },
+    {
+      "name": "children",
+      "ask": "Is your product meant for, or likely to be used by, children? Answer yes, no or not sure. Skip is treated as not sure and marked [to confirm].",
+      "required": false
+    },
+    {
+      "name": "business_details",
+      "ask": "What business name, postal address and contact email should the policy show? Example: \"Barkline, 14 Mill Lane, Ashby, hello@barkline.example\". If you do not want your postal address shown (for example you work from home), say so and I will not leave a blank for it; I will add it to the lawyer's questions instead. Skip and I will leave clear [ADD] blanks.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "data-map.md",
+    "privacy-policy-draft.md",
+    "plain-summary.md",
+    "lawyer-checklist.md"
+  ],
+  "steps": [
+    {
+      "id": "data-map",
+      "skill": "doc-coauthoring",
+      "goal": "List what your product really collects, why, who else gets it and how long you keep it.",
+      "takes": [
+        "product_facts",
+        "services_used",
+        "user_location",
+        "children"
+      ],
+      "produces": "data-map.md",
+      "checkpoint": false,
+      "how": "Use the skill only to organise; skip its document-type questions. No web access. Columns: collected, why, who else receives it, how long kept. List only what was named: no usual extras, no Payment row. Form without fields: fields [ADD]. Who else: [ADD] unless linked to a service; 'comes only to me' is [to confirm]. Hedge, or service with no purpose: [to confirm]. Add one open item, no rows: 'Anything else you collect (for example an email address, payment details, a newsletter signup or a contact form): [to confirm]'."
+    },
+    {
+      "id": "policy",
+      "skill": "privacy-policy",
+      "goal": "Write a privacy policy draft that matches the data map, with open points clearly marked.",
+      "takes": [
+        "data-map.md",
+        "business_details",
+        "user_location",
+        "children"
+      ],
+      "produces": "privacy-policy-draft.md",
+      "checkpoint": true,
+      "how": "Follow the skill; skip web research and its 3-part output. Markers: only [ADD] and [to confirm]. Start 'Draft only, not legal advice; have a lawyer review before you publish.' Every sentence traces to data-map.md; carry its [to confirm]. Write 'we collect X', never 'only X' or a flat 'no one else'; keep the 'anything else you collect' point. Gloss terms in the sentence. Rights line: 'Your rights (what the law may let you ask us to do with your information, such as see it or delete it): contact us at <email>. Which of these rights apply to you depends on where you live: [to confirm].' No cookie text. End: 'Last updated: [ADD date you publish]'."
+    },
+    {
+      "id": "summary",
+      "skill": "copy-editing",
+      "goal": "Turn the draft into a short plain-language summary a customer could read in a minute.",
+      "takes": [
+        "privacy-policy-draft.md"
+      ],
+      "produces": "plain-summary.md",
+      "checkpoint": true,
+      "how": "Use the skill's rebuild-from-facts mode on the draft. Write about 10 short lines in the draft's own plain words. Add nothing the draft lacks; carry every [ADD] and [to confirm]. Never introduce a legal term the draft does not use (such as retention). Gloss a draft term customers may not know in the same line, and keep the rights line's 'depends on where you live'. Any example is labelled 'Example' and uses a different business. Show it in full."
+    },
+    {
+      "id": "checklist",
+      "skill": "privacy-policy",
+      "goal": "List what a lawyer should check, and what you must do yourself before publishing.",
+      "takes": [
+        "data-map.md",
+        "privacy-policy-draft.md",
+        "plain-summary.md",
+        "business_details"
+      ],
+      "produces": "lawyer-checklist.md",
+      "checkpoint": true,
+      "how": "Use only the skill's legal-review and before-you-publish parts. Open with a verdict: N open points, numbered: every [ADD] and [to confirm], including 'anything else you collect' and rights ('Last updated' not counted). Lawyer questions first (withheld address; 'which laws apply?'; anything else collected; cookies only if analytics or ads were named). Then one to-do per point, plus 'Last updated: fill in the date you publish'. Rights: 'Which rights customers have depends on where they live; leave this for the lawyer.' Where-to-look only from the answers, else 'check your site or shop settings, or ask whoever built it'. Closing message: group points as Answer now, Find out then tell me, Leave for the lawyer; repeat if asked what next. Last line: 'Next: answer the open points here and I will update the files, then send the folder to a lawyer. Do not publish before then.'"
+    }
+  ],
+  "fallbacks": {
+    "summary": [
+      "humanizer"
+    ]
+  },
+  "first_prompt": "Run the website-legal-pages recipe. My site or app is: <describe it and what it collects from people>",
+  "version": "1.0",
+  "category": "launch-and-sell",
+  "difficulty": "starter",
+  "related": [
+    "landing-page-from-brief",
+    "lead-magnet-and-signup-page"
+  ]
+}

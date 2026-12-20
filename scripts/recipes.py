@@ -19,8 +19,8 @@ BASE = "https://github.com/Hitendra1632/skillworld/releases/download/skills-late
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 FIXED = (2020, 1, 1, 0, 0, 0)
 STEP_LIB = {}
-SENSITIVE = {"win-a-client": "legal (the NDA draft)", "investor-update": "financial"}
-HEALTH_LEGAL_FIN = {"win-a-client", "investor-update"}
+SENSITIVE = {"win-a-client": "legal (the NDA draft)", "investor-update": "financial", "website-legal-pages": "legal (the privacy policy draft)"}
+HEALTH_LEGAL_FIN = {"win-a-client", "investor-update", "website-legal-pages"}
 
 
 def validate(obj, schema, path="recipe"):

@@ -1,0 +1,97 @@
+{
+  "slug": "incident-postmortem-kit",
+  "title": "Incident postmortem, runbook and action list",
+  "one_liner": "After an outage or bug, turn the timeline you paste into a blameless postmortem, a runbook for next time and an action-items list.",
+  "audience": "developer",
+  "time_estimate": "25 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "timeline",
+      "ask": "Paste what happened, in the order it happened, with times if you have them. Rough notes are fine. Example: \"09:10 deployed v88. 09:16 order errors alert. 09:33 rolled back. 09:36 errors gone.\"",
+      "required": true
+    },
+    {
+      "name": "impact",
+      "ask": "What was affected, and for how long? Answer in one sentence like this: \"Customers could not place orders for about 20 minutes.\" Counts help too, as failed out of total (for example \"30 of 400 orders\"). Skip if you do not know; I will write [to confirm] and not guess.",
+      "required": false
+    },
+    {
+      "name": "cause_evidence",
+      "ask": "Has anyone proved the cause, for example by reproducing it in a test environment? Write what was proved, or \"not yet\". Skip and I will treat the cause as not yet confirmed.",
+      "required": false
+    },
+    {
+      "name": "existing_runbook",
+      "ask": "Do you already have a runbook (a step-by-step guide for handling this kind of incident)? Paste its text (a link is no use, I may not be able to open it), or write \"none\". Skip and I will assume none.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "postmortem.md",
+    "runbook.md",
+    "action-items.md"
+  ],
+  "steps": [
+    {
+      "id": "postmortem",
+      "skill": "postmortem-writing",
+      "goal": "Write a blameless postmortem from your timeline: what happened, impact, what is and is not known about the cause.",
+      "takes": [
+        "timeline",
+        "impact",
+        "cause_evidence"
+      ],
+      "produces": "postmortem.md",
+      "checkpoint": true,
+      "how": "Follow the skill. Third person; no 'you', 'the user' or revision notes (sourcing goes in chat). Only the user's facts, in the user's nouns ('people', not 'customers'); no added role, mechanism, tool, severity or source name. Put nothing in quotes the user did not write. Impact skipped: Duration [to confirm], no 'about N hours'. Keep who did what to whom ('Priya was asked for help'). Open questions only from gaps in the inputs (not time zone, not named people). Theories: only named. Cause: not yet confirmed; no 5 Whys. Gloss 'rolled back'."
+    },
+    {
+      "id": "runbook",
+      "skill": "incident-runbook-templates",
+      "goal": "Write a short runbook so the next person on call can handle this kind of incident without guessing.",
+      "takes": [
+        "postmortem.md",
+        "existing_runbook"
+      ],
+      "produces": "runbook.md",
+      "checkpoint": true,
+      "how": "Follow the skill. Numbered checklist, how to spot it, first checks, fixes. Commands, dashboards, thresholds only from the inputs, else [ADD]. Checklist steps only for fixes followed by recovery; a fix that did not help goes under 'Did not help last time', never in the numbered list. Escalate lists each named person or channel once as 'Name (was asked for help last time)'; no role, no [ADD]. Say 'reports came N min after the deploy', never 'first sign' or 'it started'. Do not say whether a runbook existed unless given. No invented teams or status pages."
+    },
+    {
+      "id": "actions",
+      "skill": "documentation-and-adrs",
+      "goal": "Turn the postmortem's open questions and [to confirm] items into a short list of follow-up actions, and note which docs need updating.",
+      "takes": [
+        "postmortem.md",
+        "runbook.md",
+        "timeline"
+      ],
+      "produces": "action-items.md",
+      "checkpoint": true,
+      "how": "Follow the skill. Open with one verdict line, e.g. 'Cause not yet confirmed; action 1 looks for it, the other 3 fill gaps.' Then a table: action, why, owner [to confirm], due date [to confirm]. Rows only from the postmortem's Open questions and [to confirm] items; none for a skipped input or a person's role. Invent no owners, dates, tickets or documents; do not guess which fix worked. End with one next action naming only what the inputs named, the one most likely to settle the cause. Repeat it in closing."
+    }
+  ],
+  "fallbacks": {
+    "postmortem": [
+      "doc-coauthoring"
+    ],
+    "runbook": [
+      "doc-coauthoring"
+    ],
+    "actions": [
+      "doc-coauthoring"
+    ]
+  },
+  "first_prompt": "Run the incident-postmortem-kit recipe. Here is the timeline of what happened: <paste your notes>",
+  "version": "1.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "related": [
+    "bug-to-fix-with-tests"
+  ],
+  "featured": false,
+  "added": "2026-12-21"
+}

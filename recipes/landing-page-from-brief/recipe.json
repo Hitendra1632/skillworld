@@ -1,0 +1,124 @@
+{
+  "slug": "landing-page-from-brief",
+  "title": "Landing page from a product description",
+  "one_liner": "Turn one paragraph about your product into landing page words, a section-by-section layout, a ready-to-open index.html page that works with screen readers and keyboards and has basic search tags, and a short list of things to confirm before you publish.",
+  "audience": "founder",
+  "time_estimate": "45 min",
+  "needs": [
+    "code execution (optional; if you cannot save files, the page code is shown in chat to copy into a file named index.html)"
+  ],
+  "inputs": [
+    {
+      "name": "product_description",
+      "ask": "In one paragraph: what is your product, who is it for and what problem does it solve? Example: \"A rota app for small cafes; staff swap shifts and the owner approves them.\"",
+      "required": true
+    },
+    {
+      "name": "visitor_action",
+      "ask": "Visitor action: what should a visitor DO on the page (join a list, write to you, buy), and where should the button lead (an email address or a form link)? Example: \"join the waitlist; send them to mailto:hello@sproutswap.example\". Skip and the button will say 'Get in touch' with an [ADD] note for where it leads.",
+      "required": false
+    },
+    {
+      "name": "real_proof",
+      "ask": "Do you have anything real to show, such as a customer quote you may use, a number you can back up, or a well-known customer? Only give numbers you can back up, such as \"40 people tested it\"; if unsure, skip and I will leave them off. Example: \"Priya, a gardener, said 'it saved me a trip'\". Skip and the page will have no proof section.",
+      "required": false
+    },
+    {
+      "name": "look_and_feel",
+      "ask": "Look and feel: how should the page feel, and do you have brand colours or a logo? Example: \"calm and friendly, green, no logo yet\". Skip and I will propose one look and mark it as a proposal.",
+      "required": false
+    },
+    {
+      "name": "web_address",
+      "ask": "What web address will the page live at? Example: \"https://sproutswap.example\". \"Skip\" and \"none yet\" mean the same: I will explain at the end how to get one, and the search and sharing tags will carry an [ADD] note.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "landing-copy.md",
+    "page-layout.md",
+    "index.html",
+    "publish-checklist.md"
+  ],
+  "steps": [
+    {
+      "id": "copy",
+      "skill": "copywriting",
+      "goal": "Write the words for the page: headline, benefits, how it works, a button and a short list of questions.",
+      "takes": [
+        "product_description",
+        "visitor_action",
+        "real_proof"
+      ],
+      "produces": "landing-copy.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Recap in two lines, in their words, what the product does. Write landing-copy.md: headline = what it is plus who it is for, in their words; one line under it; up to 3 benefits, 3 steps, 4 questions, only as many as their words support, the rest [ADD]. Every line restates words they wrote; the Inferred list quotes their exact words beside each line, else delete the line or [ADD]. Never use new, variety, free, save, without buying, or an example noun they did not write. Price [ADD]. Quote numbers as written. Give each section's page heading text, or none. At the checkpoint read out Inferred first and ask what is not true."
+    },
+    {
+      "id": "layout",
+      "skill": "frontend-design",
+      "goal": "Plan the page section by section: order, a simple text sketch of each, colours, fonts and the one memorable thing.",
+      "takes": [
+        "product_description",
+        "look_and_feel",
+        "landing-copy.md"
+      ],
+      "produces": "page-layout.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write page-layout.md: one entry per section of landing-copy.md, in order, with a text sketch, then 4 to 6 named hex colours and system fonts only. Invent no content; mark gaps [ADD]. Give any design term its plain meaning where it first appears, headings included (\"Top section (first screen a visitor sees)\", not \"Hero\"). No skill internals. No images given: describe empty slots, no stock photos."
+    },
+    {
+      "id": "build",
+      "skill": "frontend-design",
+      "goal": "Build one index.html from the copy and the layout that opens by double-clicking it.",
+      "takes": [
+        "visitor_action",
+        "web_address",
+        "landing-copy.md",
+        "page-layout.md"
+      ],
+      "produces": "index.html",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it with the files given. Save one index.html: inline CSS, no external fonts, scripts, trackers or cookies; headings in order, alt text, visible focus, phone-friendly. Copy word for word. Headings come only from the page heading text in landing-copy.md; if one is missing, use the section name from page-layout.md and list it in the final summary. Keep every [ADD] visible, in plain words with no code (\"[ADD] Photo of seedlings here\"). Button links to the given destination, else [ADD]; no '#' or dead form. Cannot save files: show code in chat."
+    },
+    {
+      "id": "check",
+      "skill": "seo-technical",
+      "goal": "Check index.html for basic search and sharing tags and accessibility, and list what to confirm before publishing.",
+      "takes": [
+        "web_address",
+        "index.html",
+        "landing-copy.md"
+      ],
+      "produces": "publish-checklist.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it for this one file only. No web access; say what you could not measure. Check title, description, headings, share tags, alt text, phone view. Contrast: compute the ratio for each text and background pair (headings too) if you can run code; else write exactly \"not measured\", no opinion. State only what the files show; say unconfirmed figures are not confirmed, without repeating them. Open with a one-line verdict. Explain each tag once in plain words; h1, viewport, og: in one \"for a developer\" line. Name one free host (e.g. Netlify Drop). Mention brand-kit, pricing-page or website-legal-pages only where it fits. Next action: if an [ADD] is still visible, name those questions to answer before going live; only then pick a host. Mark gaps [to confirm]."
+    }
+  ],
+  "fallbacks": {
+    "copy": [
+      "offers"
+    ],
+    "layout": [
+      "impeccable",
+      "ui-ux-pro-max"
+    ],
+    "build": [
+      "impeccable",
+      "ui-ux-pro-max"
+    ],
+    "check": [
+      "seo-audit"
+    ]
+  },
+  "first_prompt": "Run the landing-page-from-brief recipe. My product is: <describe what it is, who it is for and what problem it solves>",
+  "version": "1.0",
+  "category": "design-and-brand",
+  "difficulty": "standard",
+  "related": [
+    "brand-kit",
+    "pricing-page",
+    "website-legal-pages"
+  ],
+  "featured": false
+}

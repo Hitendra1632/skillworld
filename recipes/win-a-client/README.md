@@ -11,7 +11,7 @@ Understand the client, set a price, shape the offer and write a proposal and NDA
 3. **pricing** (coreyhaines31): Set a price and options for the work.
 4. **doc-coauthoring** (anthropics): Write the proposal.
 5. **docx** (anthropics): Produce the proposal as a Word document.
-6. **draft-nda** (phuryn): Draft a mutual NDA for a lawyer to review.
+6. **draft-nda** (phuryn): Draft a confidentiality agreement (NDA) where both sides keep each other's information private, for a lawyer to review.
 
 ## Try it
 

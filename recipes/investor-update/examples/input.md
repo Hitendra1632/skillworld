@@ -12,3 +12,5 @@ figures:
 - Gross margin: 82 percent
 
 highlights: Signed first 3 studios with 15+ seats; shipped bank-feed import; hired a part-time support person; problem: onboarding takes too long (median 9 days to first report), driving 4 of 6 churned customers; ask: introductions to design-studio networks and a part-time finance advisor.
+
+sender: "Dana Lee, Ledgerleaf, USD" (invented)
