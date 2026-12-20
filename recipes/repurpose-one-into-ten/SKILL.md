@@ -18,10 +18,10 @@ Never skip a step silently.
 
 Before asking for inputs, check whether these files from an earlier recipe already exist. If so, offer to use them instead of asking again (the person decides):
 - `./make-writing-human-output/final.md` can serve as `source_piece`
-- `./podcast-episode-kit-output/show-notes-final.md` can serve as `source_piece`
-- `./seo-article-from-keyword-output/article.md` can serve as `source_piece`
 - `./content-week-output/article.md` can serve as `source_piece`
+- `./seo-article-from-keyword-output/article.md` can serve as `source_piece`
 - `./case-study-from-transcript-output/case-study.md` can serve as `source_piece`
+- `./podcast-episode-kit-output/show-notes-final.md` can serve as `source_piece`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

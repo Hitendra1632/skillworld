@@ -10,4 +10,4 @@ Rank 14 in SEO & AI Search. Beat 1 similar skill(s).
 
 Also considered:
 
-- seo-technical (shawnpang/startup-founder-skills) — 60.6
+- seo-technical (shawnpang/startup-founder-skills) — 60.5

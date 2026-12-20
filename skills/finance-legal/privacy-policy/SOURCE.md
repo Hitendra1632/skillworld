@@ -10,4 +10,4 @@ Rank 3 in Finance & Legal. Beat 1 similar skill(s).
 
 Also considered:
 
-- privacy-policy (shawnpang/startup-founder-skills) — 61.6
+- privacy-policy (shawnpang/startup-founder-skills) — 61.5

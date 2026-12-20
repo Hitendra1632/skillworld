@@ -10,5 +10,5 @@ Rank 3 in Marketing & Growth. Beat 2 similar skill(s).
 
 Also considered:
 
-- content-strategy (shawnpang/startup-founder-skills) — 57.6
+- content-strategy (shawnpang/startup-founder-skills) — 57.5
 - content-strategy (alirezarezvani/claude-skills) — 77.0
