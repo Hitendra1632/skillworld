@@ -6,7 +6,7 @@
 - **You get:** See the skill's description for what it produces.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 72.7/100
+- **Score:** 72.8/100
 
 **Try this in Claude:**
 

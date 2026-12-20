@@ -4,6 +4,6 @@ Vendored by skillworld from **[arpitg1304/robotics-agent-skills](https://github.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **75.7** | 4.7/25 | 10.0/10 | 15/15 | 29.0/30 | 15/15 | 2/5 |
+| **75.8** | 4.8/25 | 10.0/10 | 15/15 | 29.0/30 | 15/15 | 2/5 |
 
 Rank 6 in Robotics & Hardware. Beat 0 similar skill(s).

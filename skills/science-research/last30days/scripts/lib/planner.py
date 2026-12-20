@@ -19,7 +19,7 @@ from . import (
 
 _HEBREW_RE = re.compile(r'[\u0590-\u05FF]')
 
-DISCOVERY_SOURCE_ORDER = ("reddit", "hackernews", "digg", "x")
+DISCOVERY_SOURCE_ORDER = ("reddit", "hackernews", "digg", "trendshift", "x")
 
 HOST_PLAN_BACKFILL_SOURCES = (
     "podcasts",
@@ -32,9 +32,15 @@ HOST_PLAN_BACKFILL_SOURCES = (
     "stocktwits",
     "linkedin",
     "dripstack",
+    "trendshift",
     "devto",
     "v2ex",
     "juejin",
+    "bilibili",
+    "douyin",
+    "weibo",
+    "zhihu",
+    "fxmacrodata",
     "telegram",
     "trustpilot",
 )
@@ -154,12 +160,18 @@ SOURCE_CAPABILITIES = {
     "devto": {"discussion", "link", "reference"},
     "v2ex": {"discussion"},
     "juejin": {"discussion", "link", "reference"},
+    "bilibili": {"discussion", "video"},
+    "douyin": {"discussion", "video", "video_shortform", "social"},
+    "weibo": {"discussion", "social"},
+    "zhihu": {"discussion", "link", "reference"},
     "bluesky": {"discussion", "social"},
     "truthsocial": {"discussion", "social"},
     "linkedin": {"discussion", "social"},
     "polymarket": {"market"},
     "stocktwits": {"social", "market", "finance_social"},
     "dripstack": {"reference", "analysis", "link"},
+    "trendshift": {"reference", "analysis", "link"},
+    "fxmacrodata": {"reference", "market"},
     "digg": {"discussion", "social", "link"},
     "arxiv": {"reference", "analysis", "link"},
     "techmeme": {"discussion", "link", "reference"},

@@ -4,6 +4,6 @@ Vendored by skillworld from **[ParthJadhav/app-store-screenshots](https://github
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **81.5** | 13.5/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 2/5 |
+| **81.6** | 13.6/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 2/5 |
 
 Rank 10 in Mobile Development. Beat 0 similar skill(s).

@@ -6,7 +6,7 @@
 - **You get:** An editor that exports ad-style screenshots.
 - **Needs:** Node.js, a terminal
 - **Level:** engineer
-- **Score:** 81.5/100
+- **Score:** 81.6/100
 
 **Try this in Claude:**
 

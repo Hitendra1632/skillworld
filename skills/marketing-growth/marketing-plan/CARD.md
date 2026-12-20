@@ -6,7 +6,7 @@
 - **You get:** A sequenced marketing plan with priorities.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 93.6/100
+- **Score:** 93.7/100
 
 **Try this in Claude:**
 

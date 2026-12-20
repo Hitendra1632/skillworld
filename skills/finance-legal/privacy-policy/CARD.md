@@ -6,7 +6,7 @@
 - **You get:** A detailed privacy policy draft with clauses to review legally.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 80.0/100
+- **Score:** 79.9/100
 
 **Try this in Claude:**
 

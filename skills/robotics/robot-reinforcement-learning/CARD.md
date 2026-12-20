@@ -6,7 +6,7 @@
 - **You get:** Guidance on whether and how to apply reinforcement learning.
 - **Needs:** nothing
 - **Level:** engineer
-- **Score:** 76.7/100
+- **Score:** 76.8/100
 
 **Try this in Claude:**
 

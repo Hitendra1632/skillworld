@@ -6,7 +6,7 @@
 - **You get:** A trial plan and way to read the results fairly.
 - **Needs:** nothing
 - **Level:** engineer
-- **Score:** 73.7/100
+- **Score:** 73.8/100
 
 **Try this in Claude:**
 

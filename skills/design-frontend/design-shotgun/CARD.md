@@ -6,7 +6,7 @@
 - **You get:** A comparison board of design variants.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 86.5/100
+- **Score:** 86.6/100
 
 **Try this in Claude:**
 

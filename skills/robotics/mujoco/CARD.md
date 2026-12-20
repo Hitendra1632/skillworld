@@ -6,7 +6,7 @@
 - **You get:** A simulation model and Python code to run it.
 - **Needs:** code execution
 - **Level:** engineer
-- **Score:** 76.7/100
+- **Score:** 76.8/100
 
 **Try this in Claude:**
 

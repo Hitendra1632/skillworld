@@ -346,6 +346,30 @@ const fixture = (extra = {}) => ({
       assert.equal(images().length, 0, 'no extra undo steps before the turn');
       await page.close();
     });
+    await check('align to screen uses the visible screen and undoes each move once', async () => {
+      const logo = { id: 'logo', src: '', transform: { ...rect, x: 422 + 72, y: 100 } };
+      const slides = [slide('First', { imageElements: [logo] }), slide('Second')];
+      const { page, latest } = await open(fixture({ slidesByDevice: { watchos: slides } }));
+      const button = (name) => page.getByRole('button', { name, exact: true });
+      const undo = button('Undo');
+      await page.locator('main .rnd-editable').filter({ hasText: 'Pick an image' }).click();
+      const controls = page.getByRole('group', { name: 'Align to screen' });
+      assert.equal(await controls.getByRole('button').count(), 6);
+      await button('Center horizontally on screen').click();
+      await button('Align bottom edge to screen').click();
+      await button('Align bottom edge to screen').click();
+      const saved = () => latest().slidesByDevice.watchos[0].imageElements[0].transform;
+      await pause(750);
+      assert.deepEqual(saved(), { ...rect, x: 422 + 131, y: 424 });
+      await undo.click();
+      await pause(750);
+      assert.deepEqual(saved(), { ...logo.transform, x: 422 + 131 });
+      await undo.click();
+      await pause(750);
+      assert.deepEqual(saved(), logo.transform);
+      assert.ok(await undo.isDisabled());
+      await page.close();
+    });
     await check('canvas layer shortcuts step, jump, undo individually and leave text fields alone', async () => {
       const { page, latest } = await open(fixture({ slidesByDevice: { watchos: [slide('Layers', { layout: 'hero' })] } }));
       await page.getByRole('button', { name: 'Image', exact: true }).click();
@@ -368,6 +392,67 @@ const fixture = (extra = {}) => ({
       const saved = latest().slidesByDevice.watchos[0];
       assert.equal(saved.imageElements[0].transform.zIndex, 3);
       assert.equal(saved.transforms, undefined);
+      await page.close();
+    });
+    await check('canvas text drags by its letters, then clicks and selects text in place', async () => {
+      const overlay = { id: 'badge', text: { en: 'Badge' }, transform: { ...rect, y: 370 }, fontSize: 26 };
+      const { page, latest } = await open(fixture({ slidesByDevice: {
+        watchos: [slide('Headline', { textElements: [overlay] })],
+      } }));
+      const field = (name) => page.locator('main').getByRole('textbox', { name: new RegExp('^' + name + '(,|$)') });
+      const point = (locator, index) => locator.evaluate((el, i) => {
+        const range = document.createRange();
+        range.setStart(el.firstChild, i);
+        range.collapse(true);
+        const box = range.getBoundingClientRect();
+        return { x: box.x, y: box.y + box.height / 2 };
+      }, index);
+      const drag = async (a, b) => {
+        await page.mouse.move(a.x, a.y);
+        await page.mouse.down();
+        await page.mouse.move(b.x, b.y, { steps: 8 });
+        await page.mouse.up();
+      };
+      const undo = page.getByRole('button', { name: 'Undo', exact: true });
+      for (const name of ['Headline', 'Label', 'Text']) {
+        const text = field(name);
+        const start = await point(text, 2);
+        if (name === 'Text') await page.keyboard.down('Alt');
+        await drag(start, { x: start.x + 32, y: start.y - 35 });
+        if (name === 'Text') await page.keyboard.up('Alt');
+        const at = await point(text, 2);
+        assert.ok(Math.abs(at.x - start.x - 32) < 1.5 && Math.abs(at.y - start.y + 35) < 1.5, name + ' moved');
+        assert.equal(await page.evaluate(() => document.activeElement.isContentEditable), false);
+        assert.equal(await page.evaluate(() => getSelection().toString()), '');
+        await pause(750);
+        const saved = latest().slidesByDevice.watchos[0];
+        assert.equal(saved.headline.en, 'Headline');
+        assert.equal(saved.textElements[0].text.en, 'Badge');
+        if (name === 'Text') assert.ok(saved.textElements[0].transform.y < 370);
+        else assert.ok(saved.transforms.caption);
+        await page.keyboard.press('ControlOrMeta+z');
+        assert.equal(await undo.isDisabled(), true);
+        assert.ok(Math.abs((await point(text, 2)).x - start.x) < 0.1);
+      }
+      const headline = field('Headline');
+      const caret = await point(headline, 3);
+      assert.equal(await headline.evaluate((el) => getComputedStyle(el).cursor), 'move');
+      await drag(caret, { x: caret.x + 1, y: caret.y });
+      await pause(80);
+      assert.ok(await headline.evaluate((el) => el === document.activeElement));
+      assert.equal(await headline.evaluate((el) => getComputedStyle(el).cursor), 'text');
+      assert.equal(await page.evaluate(() => getSelection().anchorOffset), 3);
+      await drag(await point(headline, 1), await point(headline, 5));
+      assert.equal(await page.evaluate(() => getSelection().toString()), 'eadl');
+      assert.equal(await undo.isDisabled(), true);
+      await page.keyboard.type('!');
+      assert.equal(await headline.textContent(), 'H!ine');
+      await page.keyboard.press('Escape');
+      const badge = field('Text');
+      const word = await point(badge, 3);
+      await page.mouse.dblclick(word.x, word.y);
+      await pause(100);
+      assert.equal(await page.evaluate(() => getSelection().toString()), 'Badge');
       await page.close();
     });
     await check('drag guides align layer edges before release, across screens and in one undo', async () => {
@@ -831,6 +916,83 @@ const fixture = (extra = {}) => ({
         if (duo) assert.ok(latest().slidesByDevice[device][0].headline.en.includes(`${device} portrait`));
         await page.close();
       }
+    });
+    await check('hand pan moves only the viewport and leaves Space available to controls', async () => {
+      const { page, latest } = await open();
+      const scroller = page.locator('main .overflow-auto');
+      const headline = page.locator('main [contenteditable="plaintext-only"]').nth(1);
+      const left = () => scroller.evaluate((el) => el.scrollLeft);
+      const undo = page.getByRole('button', { name: 'Undo', exact: true });
+      await pause(400);
+      const box = await headline.boundingBox();
+      const x = box.x + box.width / 2, y = box.y + box.height / 2;
+      const initial = await left();
+      await page.mouse.move(x, y);
+      await page.keyboard.down('Space');
+      assert.equal(await headline.evaluate((el) => getComputedStyle(el).cursor), 'grab');
+      await page.mouse.down();
+      await page.mouse.move(x - 110, y, { steps: 5 });
+      await page.keyboard.up('Space');
+      await page.mouse.move(x - 160, y);
+      await page.mouse.up();
+      assert.ok(Math.abs(await left() - initial - 160) <= 1);
+      assert.equal(await scroller.getAttribute('data-pan'), null);
+      assert.equal(await page.locator('main .rnd-selected').count(), 0);
+      await page.mouse.down({ button: 'middle' });
+      await page.mouse.move(x, y, { steps: 4 });
+      await page.mouse.up({ button: 'middle' });
+      assert.ok(Math.abs(await left() - initial) <= 1);
+      await pause(750);
+      assert.ok(await undo.isDisabled());
+      assert.equal(latest().slidesByDevice.watchos[0].transforms, undefined);
+
+      await page.keyboard.down('Space');
+      await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+      assert.equal(await scroller.getAttribute('data-pan'), null);
+      await page.keyboard.up('Space');
+      await headline.click();
+      await page.keyboard.press('End');
+      await page.keyboard.press('Space');
+      await page.keyboard.type('draft');
+      assert.equal(await headline.innerText(), 'First draft');
+      const zoom = page.getByRole('button', { name: 'Zoom in', exact: true });
+      await zoom.focus();
+      const before = (await headline.boundingBox()).width;
+      await page.keyboard.press('Space');
+      await pause(200);
+      assert.ok((await headline.boundingBox()).width > before);
+      await page.close();
+    });
+    await check('hand pan keeps a selected layer in place on a zoomed isolated canvas', async () => {
+      const logo = { id: 'logo', src: '', transform: rect };
+      const { page, latest } = await open(fixture({
+        connectedCanvas: false,
+        slidesByDevice: { watchos: [slide('Logo', { imageElements: [logo] }), slide('Next')] },
+      }));
+      const layer = page.locator('main .rnd-editable').filter({ hasText: 'Pick an image' });
+      await layer.click();
+      await page.keyboard.down('Control');
+      for (let i = 0; i < 3; i++) {
+        await page.mouse.wheel(0, -30);
+        await pause(80);
+      }
+      await page.keyboard.up('Control');
+      await pause(350);
+      const before = await layer.boundingBox();
+      const x = before.x + before.width / 2, y = before.y + before.height / 2;
+      await page.mouse.move(x, y);
+      await page.keyboard.down('Space');
+      await page.mouse.down();
+      await page.mouse.move(x - 90, y - 70, { steps: 6 });
+      await page.mouse.up();
+      await page.keyboard.up('Space');
+      const after = await layer.boundingBox();
+      assert.ok(Math.abs(before.x - after.x - 90) <= 1 && Math.abs(before.y - after.y - 70) <= 1);
+      assert.ok(await layer.evaluate((el) => el.classList.contains('rnd-selected')));
+      await pause(750);
+      assert.deepEqual(latest().slidesByDevice.watchos[0].imageElements[0].transform, rect);
+      assert.ok(await page.getByRole('button', { name: 'Undo', exact: true }).isDisabled());
+      await page.close();
     });
     await check('Fit active screen recenters a manually panned canvas at default zoom', async () => {
       const { page } = await open();

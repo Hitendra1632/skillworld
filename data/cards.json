@@ -1771,18 +1771,6 @@
   "source_hash": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
  },
  {
-  "name": "draft-nda",
-  "one_liner": "Draft a non-disclosure agreement between two parties.",
-  "who_its_for": "Founders and teams needing an NDA",
-  "try_this": "Draft an NDA between <Company A> and <Company B> in <jurisdiction>.",
-  "you_get": "A detailed NDA draft with clauses flagged for legal review.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "e37a613bae8038220aac1e45f73596a419920015abe28d4a012d339a0e018247"
- },
- {
   "name": "stock-analysis",
   "one_liner": "Research and value a listed company with ratios and scores.",
   "who_its_for": "Individual investors researching stocks",
@@ -1793,6 +1781,18 @@
   ],
   "level": "intermediate",
   "source_hash": "e4a9e61dabb36ea50225b34a1d841f72a0e959df5b17b87ae46f56d701112fab"
+ },
+ {
+  "name": "draft-nda",
+  "one_liner": "Draft a non-disclosure agreement between two parties.",
+  "who_its_for": "Founders and teams needing an NDA",
+  "try_this": "Draft an NDA between <Company A> and <Company B> in <jurisdiction>.",
+  "you_get": "A detailed NDA draft with clauses flagged for legal review.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "e37a613bae8038220aac1e45f73596a419920015abe28d4a012d339a0e018247"
  },
  {
   "name": "privacy-policy",
@@ -2005,6 +2005,18 @@
   "source_hash": "3565cf1e080c45df995d6c4dee9b6b778a682bbd4196a225652ce6c4df47019c"
  },
  {
+  "name": "marketing-plan",
+  "one_liner": "Build a full marketing or go-to-market plan with priorities.",
+  "who_its_for": "Founders and marketing leads",
+  "try_this": "Create a go-to-market plan for <my product> with a team of <size> and a budget of <amount>.",
+  "you_get": "A sequenced marketing plan with priorities.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "36a9ecf77c664c3bcf55be48c83d453c69a99478b1c55925418606ded71cec7a"
+ },
+ {
   "name": "launch",
   "one_liner": "Plan a product or feature launch, from early access to announcement day.",
   "who_its_for": "Founders and product teams",
@@ -2027,18 +2039,6 @@
   ],
   "level": "beginner",
   "source_hash": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1"
- },
- {
-  "name": "marketing-plan",
-  "one_liner": "Build a full marketing or go-to-market plan with priorities.",
-  "who_its_for": "Founders and marketing leads",
-  "try_this": "Create a go-to-market plan for <my product> with a team of <size> and a budget of <amount>.",
-  "you_get": "A sequenced marketing plan with priorities.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "36a9ecf77c664c3bcf55be48c83d453c69a99478b1c55925418606ded71cec7a"
  },
  {
   "name": "reverse-engineer-marketing",
@@ -3435,7 +3435,8 @@
    "some sources may need keys"
   ],
   "level": "intermediate",
-  "source_hash": "fcd9ddb544fd9c535ff3d06a002ec66886e6b56f57ad992b57a70a51817e89e6"
+  "source_hash": "fcd9ddb544fd9c535ff3d06a002ec66886e6b56f57ad992b57a70a51817e89e6",
+  "stale": true
  },
  {
   "name": "security-and-hardening",
@@ -3893,7 +3894,8 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62"
+  "source_hash": "27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62",
+  "stale": true
  },
  {
   "name": "baoyu-article-illustrator",

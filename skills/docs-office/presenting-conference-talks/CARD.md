@@ -6,7 +6,7 @@
 - **You get:** Slides in PDF and PowerPoint plus speaker notes.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 83.9/100
+- **Score:** 83.8/100
 
 **Try this in Claude:**
 

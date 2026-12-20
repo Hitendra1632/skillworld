@@ -195,12 +195,15 @@ In the inspector, **Magnifier → Add** places a loupe over the device. Click or
 
 - **Find a screen** with the search button beside **Screens**, or press `⌘K` / `Ctrl+K` outside a text field. Search the open deck and other edited decks by device, layout, headline, label or text overlay in the current language. Type `3` for the third screen or `watch #3` for the third Apple Watch screen. Use the arrow keys and Enter to jump, or Escape to stay put. Each device remembers its last screen until you reload.
 - **Zoom** with the buttons at the bottom right, `Ctrl`/`⌘` + scroll, a trackpad pinch, or a two-finger pinch on a touch screen. The canvas zooms around the pointer, from a quarter of the fitted size up to 4×.
+- **Pan** by holding `Space` and dragging across the canvas, or by dragging with the middle mouse button. This works over a layer without selecting or moving it. While typing, `Space` still inserts a space.
 - **Arrow keys** move the selected element by about one preview pixel, or ten with `Shift`. With nothing selected (`Esc` deselects), `↑`/`↓` or `j`/`k` change screen.
+- **Move text** by dragging a label, headline or text overlay. Click to edit in place. While editing, drag to select characters. Press `Esc` to finish editing before moving the layer again.
 - **Dragging** lines up the selection with the edges and centres of the screen and nearby layers. Pink guides show where it will land. On a connected canvas, the screen under the selection's centre supplies the guides. Hold `Alt` to place it freely.
 - **Shift-drag** locks movement to the first horizontal or vertical direction. Hold `Alt` too to skip snapping on that axis.
 - **Shift-resize** keeps the starting proportions. Release `Shift` while resizing to adjust width and height independently. Devices and round magnifiers always keep their proportions.
 - **Rotating** with the corner handle turns freely; hold `Shift` for 15° steps.
 - **On a phone or tablet**, tap an element to select it, then drag or resize it. A swipe that starts on an unselected element scrolls the deck instead of moving it. Tap canvas text to edit it.
+- **Align to screen** in the inspector moves the selection box to an edge or centers it on either axis. On a connected canvas it uses the screen under the center of the selection, just like drag guides. Each move takes one Undo.
 - **On a phone held upright**, the inspector is a sheet docked under the canvas, so the canvas stays in view while you edit. Drag the sheet's handle, tap it, or focus it and press `↑`/`↓` to move between put away, about 40 % of the screen, and nearly full height. A phone on its side keeps the scrolling page.
 - **On any touch screen**, sliders and the small reset, delete and **Copy ideas** buttons respond to a finger-sized area around them. They look and sit exactly as they do with a mouse.
 
