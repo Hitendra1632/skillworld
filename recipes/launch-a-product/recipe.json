@@ -11,17 +11,32 @@
   "inputs": [
     {
       "name": "product_brief",
-      "ask": "Describe your product and who it is for, in a few sentences.",
+      "ask": "Describe your product in 3 to 5 sentences: what it does, who it is for, and how far along it is (idea, half built, or live). 'Don't know' is a fine answer for any part.",
       "required": true
+    },
+    {
+      "name": "known_competitors",
+      "ask": "Which apps or tools do people use instead of yours today? For example: 'Notion, a paper notebook'. Say skip if you are not sure.",
+      "required": false
+    },
+    {
+      "name": "target_timeline",
+      "ask": "Roughly when could your first testers try it? For example: 'in a month' or 'in three months'. Say skip if you have no idea.",
+      "required": false
+    },
+    {
+      "name": "price_idea",
+      "ask": "Do you have a price in mind? For example: '$4 a month'. Say skip if not.",
+      "required": false
     }
   ],
   "outputs": [
     "concept.md",
     "competitors.md",
     "positioning.md",
+    "launch-plan.md",
     "landing-page-copy.md",
     "launch-posts.md",
-    "launch-plan.md",
     "pitch-deck.pptx"
   ],
   "steps": [
@@ -34,7 +49,7 @@
       ],
       "produces": "concept.md",
       "checkpoint": false,
-      "how": "This skill is interactive: ask at most 3 questions, then write concept.md directly into the output folder (not into docs/). Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
+      "how": "This skill is interactive: ask at most 3 plain-language questions, one at a time, each saying 'skip is fine'. Never repeat what the brief says. Use: (1) 'Think of the last time someone quit a tool like this. What happened just before?' (2) 'What is the one thing a first user must be able to do for this to feel worth it?' (3) 'How many hours a week can you give this over the next two months?' No numeric success targets. If an answer looks pasted by mistake, ignore it and ask once more. Write concept.md directly into the output folder (not docs/). Phrase gaps as 'Open question: ...'. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status in the chat message instead."
     },
     {
       "id": "competitors",
@@ -42,11 +57,12 @@
       "goal": "List the main alternatives and how this product can stand out.",
       "takes": [
         "product_brief",
+        "known_competitors",
         "concept.md"
       ],
       "produces": "competitors.md",
       "checkpoint": false,
-      "how": "If a web search tool is available, search first, cite sources, and mark unverified names [to confirm]. If you cannot search, do not invent company names, prices or numbers: describe the types of alternatives, mark names as [to confirm], and ask the person for names they know. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
+      "how": "If a web search tool is available, search first, cite sources, and mark unverified names [to confirm]. If you cannot search, do not invent company names, prices or numbers or generalise about the market: describe the types of alternatives and write the names the person gave exactly as typed (e.g. 'Loop (your spelling)'), never expanding or correcting them. Without a search, add a line asking them to check which platforms those apps run on, and skip any positioning map. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status in the chat message instead."
     },
     {
       "id": "positioning",
@@ -58,7 +74,20 @@
       ],
       "produces": "positioning.md",
       "checkpoint": true,
-      "how": "Write positioning.md in the output folder as a plain document (audience, problem, promise, proof). Do not create other files. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
+      "how": "Write positioning.md in the output folder as a plain document (audience, problem, promise, proof). Do not create other files. Read concept.md's key behaviour (what the product does after a miss or failure) and make sure the promise does not contradict it. At the checkpoint show the promise in two voices (for example gentle and bold) and ask which fits. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status in the chat message instead."
+    },
+    {
+      "id": "plan",
+      "skill": "launch",
+      "goal": "Plan the launch from now to the announcement day, using the person's own timeline.",
+      "takes": [
+        "positioning.md",
+        "concept.md",
+        "target_timeline"
+      ],
+      "produces": "launch-plan.md",
+      "checkpoint": false,
+      "how": "Write launch-plan.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Do not describe features beyond what concept.md scopes into the MVP. These phases and dates are the source of truth for the landing page, posts and deck. If no timeline was given, propose a 6 to 10 week range labelled as a suggestion, not a fact, and do not assume a half-built product is finished in two weeks. Mark [to confirm] only facts you could not know; never mark what the person told you (platform, price idea, stage). Use [link] or [date] for blanks they must fill. Keep unconfirmed numbers and personal stories out of headlines and first-person lines. No contrast phrasing ('not X, but Y'), no fragment lists such as 'One small habit. One question each evening.' Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status in the chat message instead."
     },
     {
       "id": "landing",
@@ -66,11 +95,13 @@
       "goal": "Write the landing page copy from the positioning.",
       "takes": [
         "positioning.md",
-        "concept.md"
+        "concept.md",
+        "launch-plan.md",
+        "price_idea"
       ],
       "produces": "landing-page-copy.md",
       "checkpoint": false,
-      "how": "Write landing-page-copy.md only. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers, scenarios) as [to confirm] or [example]. Do not add features that concept.md does not list, such as tracking views; leave them out rather than marking them. In the FAQ, say only 'about 8 weeks' and mark any beta date [to confirm]. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
+      "how": "Write landing-page-copy.md only. Mark scenarios [example]. Do not add features that concept.md does not list; leave them out rather than marking them. Use only timing that appears in launch-plan.md; with no timeline given, write 'Early access date to be announced' and no number of weeks. Mark [to confirm] only facts you could not know; never mark what the person told you (platform, price idea, stage). Use [link] or [date] for blanks they must fill. Keep unconfirmed numbers and personal stories out of headlines and first-person lines. No contrast phrasing ('not X, but Y'), no fragment lists such as 'One small habit. One question each evening.' Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status in the chat message instead."
     },
     {
       "id": "posts",
@@ -78,37 +109,26 @@
       "goal": "Write launch posts for the main social networks.",
       "takes": [
         "positioning.md",
-        "concept.md"
+        "concept.md",
+        "launch-plan.md"
       ],
       "produces": "launch-posts.md",
       "checkpoint": false,
-      "how": "Write launch-posts.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP. Mark example scenarios [example]. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
-    },
-    {
-      "id": "plan",
-      "skill": "launch",
-      "goal": "Plan the launch from early access to announcement day.",
-      "takes": [
-        "positioning.md",
-        "landing-page-copy.md",
-        "concept.md"
-      ],
-      "produces": "launch-plan.md",
-      "checkpoint": false,
-      "how": "Write launch-plan.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP. The phases and dates here are the source of truth; landing FAQ dates must match them. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
+      "how": "Write launch-posts.md only. Read positioning.md as the product-marketing context; do not create .agents/; write only the named output file. Do not describe features beyond what concept.md scopes into the MVP. Mark example scenarios [example]. Label each post with its phase in launch-plan.md; posts about timing are teasers that must match that phase. Write first-person lines about the maker's history only from the person's own words, or leave them out. Use only timing that appears in launch-plan.md; with no timeline given, write 'Early access date to be announced' and no number of weeks. Mark [to confirm] only facts you could not know; never mark what the person told you (platform, price idea, stage). Use [link] or [date] for blanks they must fill. Keep unconfirmed numbers and personal stories out of headlines and first-person lines. No contrast phrasing ('not X, but Y'), no fragment lists such as 'One small habit. One question each evening.' Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status in the chat message instead."
     },
     {
       "id": "deck",
       "skill": "pptx",
-      "goal": "Build a short pitch deck from the positioning and competitor notes.",
+      "goal": "Build a short pitch deck. Ask first who will see it (investors, friends, early testers) and choose the slides to suit.",
       "takes": [
         "positioning.md",
         "competitors.md",
-        "concept.md"
+        "concept.md",
+        "launch-plan.md"
       ],
       "produces": "pitch-deck.pptx",
       "checkpoint": true,
-      "how": "Keep it to 8 slides or fewer. Check python-pptx or pptxgenjs is installed first. If neither works, write pitch-deck.md as a slide-by-slide outline and put SIMULATED on its first line. Mark anything not in the input (founder anecdotes, 'free', traction or user claims, example numbers) as [to confirm] or [example]; do not describe features beyond what concept.md scopes into the MVP. No contrast phrasing ('not X, but Y'), no fragment lists. Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status to the runner instead."
+      "how": "Keep it to 8 slides or fewer, built only from positioning, competitors, concept and launch-plan. If market size, business model or the ask were not given, add a slide titled 'Still to fill in' listing them. Check python-pptx or pptxgenjs works and say which output the person will get before building; ask before installing anything. If neither works, write pitch-deck.md as a slide-by-slide outline (SIMULATED on its first line) and say they can paste it into Keynote or PowerPoint. Use only timing that appears in launch-plan.md; with no timeline given, write 'Early access date to be announced' and no number of weeks. Mark [to confirm] only facts you could not know; never mark what the person told you (platform, price idea, stage). Use [link] or [date] for blanks they must fill. Keep unconfirmed numbers and personal stories out of headlines and first-person lines. No contrast phrasing ('not X, but Y'), no fragment lists such as 'One small habit. One question each evening.' Output files hold deliverable content only: no run or test notes, no 'checkpoint approved', no situation/diagnosis headers, no 'questions skipped'; report checkpoint status in the chat message instead."
     }
   ],
   "fallbacks": {
@@ -125,8 +145,22 @@
   "featured": false,
   "next": [
     {
+      "recipe": "customer-interview-kit",
+      "why": "Collect the tester quotes your launch plan needs as proof.",
+      "feeds": {
+        "positioning.md": "product_idea"
+      }
+    },
+    {
+      "recipe": "pricing-page",
+      "why": "Settle the price once you know who will pay.",
+      "feeds": {
+        "positioning.md": "product_brief"
+      }
+    },
+    {
       "recipe": "content-week",
-      "why": "Keep the momentum with a week of content.",
+      "why": "Keep the momentum with a week of content, once you have testers.",
       "feeds": {
         "positioning.md": "topic_and_audience"
       }

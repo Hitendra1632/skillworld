@@ -13,4 +13,4 @@ Get an honest review of one screen or page, and an ordered list of fixes with ex
 
 ## Try it
 
-> Run the design-critique-fix-list recipe. The screen is: <paste HTML or describe it>. It is for: <who uses it and what they should do>.
+> Run the design-critique-fix-list recipe. The screen is: <paste HTML or describe it>. Visitors are: <who>. They should: <one action>.

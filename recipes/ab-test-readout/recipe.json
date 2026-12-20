@@ -1,86 +1,86 @@
 {
- "slug": "ab-test-readout",
- "title": "Read the results of an A/B test",
- "one_liner": "Turn the numbers from a finished A/B test into a fair verdict, the caveats, and a one-page readout your team can act on.",
- "audience": "analyst",
- "time_estimate": "20 min",
- "needs": [
-  "code execution"
- ],
- "inputs": [
-  {
-   "name": "results",
-   "ask": "Paste the results: for each variant, the number of visitors and the number who did the thing you wanted (or give a CSV file path).",
-   "required": true
-  },
-  {
-   "name": "hypothesis",
-   "ask": "What did you change and what did you hope would happen?",
-   "required": true
-  },
-  {
-   "name": "test_plan",
-   "ask": "What was the plan: planned visitors per variant, how long it ran, the main measure, anything that must not get worse, and whether anyone checked results early?",
-   "required": false
-  }
- ],
- "outputs": [
-  "test-numbers.md",
-  "interpretation.md",
-  "readout.md"
- ],
- "steps": [
-  {
-   "id": "numbers",
-   "skill": "pandas-pro",
-   "goal": "Work out the rates, the difference, the uncertainty and the p-value.",
-   "takes": [
-    "results",
-    "hypothesis"
-   ],
-   "produces": "test-numbers.md",
-   "checkpoint": false,
-   "how": "With a small summary table, calculate directly (plain Python is fine); use pandas only for a raw file. Show the formulas and results in test-numbers.md: rates, difference, 95% interval, p-value. Never invent or round away numbers; mark made-up examples EXAMPLE. If there is no order-value variance, give revenue per visitor as a point estimate only and flag it [to confirm]."
-  },
-  {
-   "id": "interpret",
-   "skill": "ab-testing",
-   "goal": "Judge what the numbers do and do not show.",
-   "takes": [
+  "slug": "ab-test-readout",
+  "title": "Read the results of an A/B test",
+  "one_liner": "Turn the numbers from a finished A/B test into a fair verdict, the caveats, and a one-page readout your team can act on.",
+  "audience": "marketer",
+  "time_estimate": "20 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "results",
+      "ask": "For each version (A = the original, B = the one with your change), paste two numbers: visitors, and the number of people who did the thing you wanted, such as bought or signed up. Use the count of people, not money. If your tool also shows revenue, leave it out. Or give a CSV file path.",
+      "required": true
+    },
+    {
+      "name": "hypothesis",
+      "ask": "In one sentence, what did you change, and what did you hope would happen? Example: 'We added a free-shipping strip to product pages and hoped more people would buy.'",
+      "required": true
+    },
+    {
+      "name": "test_plan",
+      "ask": "Optional. Answer what you know and say 'skip' for the rest: (a) about how many days did it run, (b) what was the main thing you were measuring, (c) did anyone look at results before it finished, and roughly how many times, (d) was there anything that must not get worse, such as order value or returns?",
+      "required": false
+    }
+  ],
+  "outputs": [
     "test-numbers.md",
-    "hypothesis",
-    "test_plan"
-   ],
-   "produces": "interpretation.md",
-   "checkpoint": true,
-   "how": "Read the ab-testing SKILL.md and follow only its analysis part directly with the inputs given: go through its checklist (sample size reached, significance, effect size, guardrails, early peeking, segments). Do not design a new test and do not ask setup questions. If the minimum detectable effect is missing, write the sample-size item exactly as 'Reached on volume; power unverified'. Do not add facts that are not in the inputs; mark gaps [to confirm]. Decision rule: recommend either a rerun with a pre-registered plan or shipping with monitoring. Do not suggest 'extend' (continuing data collection past the plan) and forbid it in the same file. Write interpretation.md ending with what the result supports, what it does not, and a suggested decision. No contrast phrasing anywhere, including 'not X, it's Y', 'X but not Y' and 'promising but not confirmed'; state each point on its own. If the test was checked early, state the multiple-looks correction as an approximation (about 0.02 for three looks, rule of thumb, not computed) and say the ab-testing skill has no peeking-correction guidance. Record the checkpoint as 'confirmed by the person' or 'auto-approved (no one to ask)'; ask the person to confirm before the readout."
-  },
-  {
-   "id": "readout",
-   "skill": "doc-coauthoring",
-   "goal": "Write a one-page readout for the team.",
-   "takes": [
     "interpretation.md",
-    "test-numbers.md",
-    "hypothesis"
-   ],
-   "produces": "readout.md",
-   "checkpoint": false,
-   "how": "Write readout.md in one pass from the files named; do not run the skill's interactive stages. Keep it to one page: question, result, how sure, recommendation, what is not known. No contrast phrasing ('not X but Y', 'X but not Y'). Add no facts beyond the files named; mark gaps [to confirm]. End with: 'Draft for the analyst to review before sharing.'"
-  }
- ],
- "fallbacks": {
-  "readout": [
-   "docx"
-  ]
- },
- "first_prompt": "Run the ab-test-readout recipe. We changed <what you changed>. Results: <visitors and conversions for each variant>.",
- "version": "1.0.0",
- "category": "work-with-data",
- "difficulty": "starter",
- "related": [
-  "messy-spreadsheet-to-report"
- ],
- "featured": false,
- "added": "2026-12-20"
+    "readout.md"
+  ],
+  "steps": [
+    {
+      "id": "numbers",
+      "skill": "pandas-pro",
+      "goal": "Work out the rates, the difference, the uncertainty and the p-value.",
+      "takes": [
+        "results",
+        "hypothesis"
+      ],
+      "produces": "test-numbers.md",
+      "checkpoint": false,
+      "how": "With a small summary table, calculate directly (plain Python is fine); use pandas only for a raw file. Before calculating, check each conversion count is a whole number no larger than that version's visitors; if not, ask which column it is and do not guess. Show formulas and results in test-numbers.md: rates, difference, 95% interval, p-value. Write the hypothesis line in the person's own words only; add no prices, thresholds or dates. Never invent numbers; mark made-up examples EXAMPLE. If there is no order-value variance, give revenue per visitor as a point estimate only and flag it [to confirm]."
+    },
+    {
+      "id": "interpret",
+      "skill": "ab-testing",
+      "goal": "Judge what the numbers do and do not show.",
+      "takes": [
+        "test-numbers.md",
+        "hypothesis",
+        "test_plan"
+      ],
+      "produces": "interpretation.md",
+      "checkpoint": true,
+      "how": "Read the ab-testing SKILL.md and follow only its analysis checklist (sample size, significance, effect size, guardrails, early looks, segments) with the inputs given. Do not design a new test. Begin interpretation.md with one plain-words sentence answering the hypothesis, e.g. 'With these numbers we cannot say whether the change raises purchases; B was X points higher, and luck alone would give a gap this size about Y times in 100.' Gloss p-value, 95% interval, pre-registered, guardrail and power in brackets on first use. A missing planned visitor count is normal: never ask for it; write 'Visitors per version: N. Whether that was enough to detect a real lift is unknown.' If results were checked early, record the number of looks the person gave (do not assume one) and use about 0.02 for 2 to 3 looks, rule of thumb, not computed. Add no outside advice or statistical claims; mark gaps [to confirm]. Decision: rerun with a plan fixed before it starts, or ship with monitoring. For a rerun, give an approximate visitors-per-version from the observed rates, formula shown, labelled approximate. Mention extending the test only if the person raised it, as one plain line saying it is not an option. No contrast phrasing ('not X, it's Y', 'X but not Y'); state each point on its own. End with what the result supports, what it does not, and a suggested decision. At the checkpoint show the full file, not a summary; record 'confirmed by the person' or 'auto-approved (no one to ask)'."
+    },
+    {
+      "id": "readout",
+      "skill": "doc-coauthoring",
+      "goal": "Write a one-page readout for the team.",
+      "takes": [
+        "interpretation.md",
+        "test-numbers.md",
+        "hypothesis"
+      ],
+      "produces": "readout.md",
+      "checkpoint": false,
+      "how": "Write readout.md in one pass from the files named; do not run the skill's interactive stages. One page. Start with a one-line verdict the person can say aloud to their boss (same as the first line of interpretation.md). Then: question, what was tested and for how long (days and main measure from test_plan, if given), result, how sure, recommendation, what is not known. No contrast phrasing. Add no facts beyond the files named, including prices or thresholds; mark gaps [to confirm]. End with: 'Draft for review before sharing.'"
+    }
+  ],
+  "fallbacks": {
+    "readout": [
+      "docx"
+    ]
+  },
+  "first_prompt": "Run the ab-test-readout recipe. We changed <what you changed>. Results: <visitors and conversions for each variant>.",
+  "version": "1.0.0",
+  "category": "work-with-data",
+  "difficulty": "starter",
+  "related": [
+    "data-to-board-deck"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
 }

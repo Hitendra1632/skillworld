@@ -10,17 +10,22 @@
   "inputs": [
     {
       "name": "source_piece",
-      "ask": "Paste the one piece you want to reuse (article, newsletter, script or transcript).",
+      "ask": "Paste the one piece you want to reuse (article, newsletter, script or transcript). If it is already in your newsletter, say so.",
       "required": true
     },
     {
       "name": "platforms",
-      "ask": "Which platforms do you post on (for example Instagram, LinkedIn, X, TikTok, a newsletter)?",
+      "ask": "Where will these go? Name each place you actually post (for example your newsletter, LinkedIn, Instagram, X, TikTok). If you only send a newsletter, say \"newsletter only\". If you have an account you never use, name it and say so, and I will keep those posts few.",
       "required": true
     },
     {
+      "name": "volume",
+      "ask": "How many pieces do you want to post in the next two weeks? Say a number, or \"as many as you suggest\". Say skip to use all ten. (optional)",
+      "required": false
+    },
+    {
       "name": "voice_sample",
-      "ask": "Paste two or three posts you wrote that sound like you. The new pieces will match them. (optional)",
+      "ask": "Paste two or three things you wrote yourself, like earlier posts, a newsletter paragraph or an email to a friend. Not a footer, signature or sign-off line. If you have none, say skip and I will use the wording of your piece. (optional)",
       "required": false
     },
     {
@@ -39,7 +44,7 @@
     {
       "id": "posts",
       "skill": "social",
-      "goal": "Pick the best moments from your piece and turn eight of them into posts and short video scripts for your platforms.",
+      "goal": "Pick the best moments from your piece and write eight short pieces from them: text posts, one multi-part post (a numbered series of short messages), one swipe-through post (a carousel), two short video scripts and one quote post (one sentence as a picture). Posts go only on the places you named.",
       "takes": [
         "source_piece",
         "platforms",
@@ -48,12 +53,12 @@
       ],
       "produces": "posts-draft.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it directly with the inputs given; ask at most 2 questions. Write posts-draft.md with a short table of the moments you picked, then eight numbered pieces: three text posts, one X thread, one carousel outline, two short video scripts and one quote post. Put a platform from the platforms input in each piece's title (for example 'Piece 1, LinkedIn post'); never assign a platform the person did not list. Instagram captions cannot hold links, so write 'link in bio' there. Each piece must work without the original. Use only facts from source_piece. Do not add inner thoughts, realisations or admissions that are not in source_piece (such as 'I thought...', 'I had no answer', 'showed me the gap'); if one seems needed, write [to confirm]. Do not add claims about what an audience likes or knows (such as 'Yarn people love choice') or who a piece is for; put them in [to confirm]. Keep the source's own verb for reader actions: if the source says 'a reader told me', do not write 'wrote' or 'emailed'. Keep 'mostly', 'about' and 'some' exactly; never turn them into a plain statement. Do not explain why a fix worked (such as 'Fewer choices made it feel possible'); state only what the source says happened. The quote post uses one sentence copied from source_piece that has no 'not X but Y' construction. No contrast phrasing, for example 'X did Y. Z did not.', 'X know A. Y need B.', 'not X but Y'; state each point on its own. No staccato runs of three or more short fragments in any piece. No calendars, strategy or engagement advice. If source_piece is under about 500 words, say so at the top: the pieces will repeat the same few moments, so vary the angle and keep them short."
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given; ask at most 2 questions, and never ask about formats or mention the recipe. Write posts-draft.md with a short table of the moments you picked, then eight numbered pieces: three text posts, one multi-part post, one carousel outline, two short video scripts and one quote post. Put a platform from the platforms input in each piece's title (for example 'Piece 1, LinkedIn post'); never assign a platform the person did not list. If only a newsletter is listed, label pieces 1 to 3 'short notes for your newsletter or your own page', not text posts. If a platform is rarely or never used, give it at most three pieces and put the rest in the newsletter or mark them [optional]. If one or two platforms are active, say at the top that the pieces lean on them and days or pieces may be skipped. Write the multi-part post for the first listed platform and put [to confirm: platform] in the title if it is unclear; say 'multi-part post', never 'X thread'. Instagram captions cannot hold links, so write 'link in bio' there. Each piece must work without the original. Use only facts from source_piece. Copy each fix's tense and verb: if the source says 'was slicing', do not write 'used to slice' or 'had been slicing'. Do not add 'too', 'so' or 'because' between events the source lists separately. Do not turn a neighbour's advice or the writer's own routine into a command to the reader unless the source states it as one. Do not add inner thoughts, realisations or admissions that are not in source_piece (such as 'I thought...', 'I had no answer', 'showed me the gap'); if one seems needed, write [to confirm]. Do not add claims about what an audience likes or knows (such as 'Yarn people love choice') or who a piece is for; put them in [to confirm]. Keep the source's own verb for reader actions: if the source says 'a reader told me', do not write 'wrote' or 'emailed'. Keep 'mostly', 'about' and 'some' exactly. Do not explain why a fix worked (such as 'Fewer choices made it feel possible'); state only what the source says happened. Do not state video length and do not put stage directions in scripts: write 'Words to say:' before each script and mark any set direction [to confirm]. The quote post uses one sentence copied from source_piece that has no 'not X but Y' construction. No contrast phrasing, for example 'X did Y. Z did not.', 'X know A. Y need B.', 'not X but Y'; state each point on its own. No staccato runs of three or more short fragments in any piece. No calendars, strategy or engagement advice. Keep notes such as '(your own closing line)' out of the file body. If source_piece is under about 500 words, say so at the top using the real count from `wc -w`, never an estimate: the pieces will repeat the same few moments, so vary the angle and keep them short."
     },
     {
       "id": "newsletter",
       "skill": "copywriting",
-      "goal": "Write a newsletter section and a short link-in-bio blurb with three subject lines from the same piece.",
+      "goal": "Write a newsletter section and a short two-sentence blurb (for a profile, bio or the top of a post) with three subject lines for the newsletter, all from the same piece.",
       "takes": [
         "source_piece",
         "posts-draft.md",
@@ -62,7 +67,7 @@
       ],
       "produces": "newsletter-section.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Write the newsletter section as piece 9 and the blurb plus three subject lines as piece 10. Piece 9 is 150 to 250 words (title and link included); if source_piece is under about 500 words, 100 to 250 words, and do not pad to reach a length. Recount the words after the final edit and tell the user the real count in chat, not in the file. Use only facts from source_piece. Do not add inner thoughts, realisations or admissions that are not in source_piece (such as 'I thought...', 'Fewer choices made it feel possible', 'showed me the gap'); if one seems needed, write [to confirm]. Do not add claims about what an audience likes or knows. Keep the source's verbs for reader actions and keep 'mostly' as written. The blurb uses only facts stated in source_piece, in whole sentences with no lists of fragments; do not present changes from the source as the current product spec unless the source says so. No contrast phrasing (for example 'X did Y. Z did not.', 'X know A. Y need B.') and no staccato runs of short fragments. Match voice_sample if given. Keep notes out of the file body."
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Write the newsletter section as piece 9 and the blurb plus three subject lines as piece 10. If the person says the source is already in their newsletter, or piece 9 would be near-identical to source_piece (within about 20% of its length and mostly the same sentences), write piece 9 as a short follow-up that quotes at most two sentences and points back to the original; use [link] only if a link was given, otherwise one plain sentence with no link. In the blurb, write verbs exactly as the source gives them ('started feeding', 'began weighing'); do not add 'now', 'I feed' or 'I weigh' unless the source uses 'now' for that action. Write 'link in bio' only if Instagram is listed. Name the blurb's platform in its title (for example 'Piece 10, blurb for your LinkedIn About section') or put [to confirm: platform]. Piece 9 is 150 to 250 words (title and link included); if source_piece is under about 500 words, 100 to 250 words, and do not pad to reach a length. Recount the words after the final edit and tell the user the real count in chat, not in the file. Use only facts from source_piece. Do not add inner thoughts, realisations or admissions that are not in source_piece (such as 'I thought...', 'Fewer choices made it feel possible', 'showed me the gap'); if one seems needed, write [to confirm]. Do not add claims about what an audience likes or knows. Keep the source's verbs for reader actions and keep 'mostly' as written. The blurb uses only facts stated in source_piece, in whole sentences with no lists of fragments; do not present changes from the source as the current product spec unless the source says so. No contrast phrasing (for example 'X did Y. Z did not.', 'X know A. Y need B.') and no staccato runs of short fragments. Match voice_sample if given. Keep notes out of the file body."
     },
     {
       "id": "graphics",
@@ -73,7 +78,7 @@
       ],
       "produces": "graphic-briefs.md",
       "checkpoint": false,
-      "how": "Write briefs only for the carousel, the quote post (the quote piece from posts-draft.md) and one cover image: text on image, layout, size, colours. Copy text on images from posts-draft.md or source_piece and add no new facts or claims. Mark proposed colours, fonts and brand details [to confirm]. Do not generate images or ask for API keys. Keep skill notes out of the file. No contrast phrasing in any text on the images (for example 'X did Y. Z did not.'). Put a link on an image only if the person gave one; for Instagram use 'link in bio'."
+      "how": "Write briefs only for the carousel, the quote post (the quote piece from posts-draft.md) and one cover image: text on image, layout, size, colours. Copy text on images from posts-draft.md or source_piece and add no new facts or claims. Mark proposed colours, fonts and brand details [to confirm]. Do not generate images or ask for API keys. Keep skill notes out of the file. No contrast phrasing in any text on the images (for example 'X did Y. Z did not.'). Put a link on an image only if the person gave one; for Instagram use 'link in bio'. Title the file 'Instructions for making the pictures yourself, for example in Canva. No pictures were made.' Use words and sizes only."
     },
     {
       "id": "polish",
@@ -84,11 +89,12 @@
         "newsletter-section.md",
         "graphic-briefs.md",
         "source_piece",
+        "volume",
         "voice_sample"
       ],
       "produces": "ten-pieces.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Number the ten pieces and edit them in a real pass, keeping the person's voice (check against voice_sample and source_piece). Find every remaining contrast line (for example 'Yarn people love choice. Beginners did not.', 'X know the words. Y need the picture.') and every run of short fragments, and replace each with a plain statement built from source_piece's own words; if no plain statement exists, delete the line. Also remove any line that explains why a fix worked, any claim about what an audience likes, and any reader verb the source does not use. Keep 'mostly' wherever the source has it, in every piece. Edits must not change meaning or break grammar; if an edit makes a line worse, keep the original. Add no new facts, thoughts or realisations. In an Instagram caption or on an Instagram slide, replace a bare web address with 'link in bio'. Add a suggested order over two weeks that lists all ten pieces once, with no two pieces for the same platform on consecutive days; days may be left empty. Put piece 10 on the same day as piece 9, because its subject lines go out with the newsletter, and do not mention another day for them. No engagement advice or reposting. If posts-draft.md warns that source_piece is under about 500 words, repeat that warning at the top of ten-pieces.md. Do not include Notes, Skill note or Edit notes blocks. Save everything as ten-pieces.md."
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Number the ten pieces and edit them in a real pass, keeping the person's voice (check against voice_sample and source_piece). Find every remaining contrast line (for example 'Yarn people love choice. Beginners did not.', 'X know the words. Y need the picture.') and every run of short fragments, and replace each with a plain statement built from source_piece's own words; if no plain statement exists, delete the line. Also remove any line that explains why a fix worked, any claim about what an audience likes, and any reader verb the source does not use. Keep 'mostly' wherever the source has it, in every piece. Edits must not change meaning or break grammar; if an edit makes a line worse, keep the original. Add no new facts, thoughts or realisations. In an Instagram caption or on an Instagram slide, replace a bare web address with 'link in bio'. Put the two-week order as a table at the top of ten-pieces.md. If volume gives a number, order only that many pieces and list the rest under 'Spare pieces' (every piece is still written). The order lists all ten pieces once, with no two pieces for the same platform on consecutive days; days may be left empty. Put piece 10 on the same day as piece 9, because its subject lines go out with the newsletter, and do not mention another day for them. No engagement advice or reposting. If posts-draft.md warns that source_piece is under about 500 words, repeat that warning at the top of ten-pieces.md. Do not include Notes, Skill note or Edit notes blocks. After editing, rewrite the text-on-image lines in graphic-briefs.md to match the final wording of the carousel and quote post exactly, and say 'Updated graphic-briefs.md to match' once in chat. Save everything as ten-pieces.md. At the stop, tell the person in at most 4 plain lines what changed in general terms, which piece to post first and where the two-week table is, then ask 'Is this fine, or do you want any piece changed?'; never ask her to read the whole file to find the order. In the closing summary list the four files in the order to open them (ten-pieces.md first) and say graphic-briefs.md is instructions only."
     }
   ],
   "fallbacks": {
@@ -107,7 +113,7 @@
   "related": [
     "content-week",
     "make-writing-human",
-    "podcast-episode-kit"
+    "seo-article-from-keyword"
   ],
   "featured": true,
   "added": "2026-12-20"

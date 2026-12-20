@@ -10,17 +10,17 @@
  "inputs": [
   {
    "name": "data_file",
-   "ask": "Attach the spreadsheet or CSV.",
+   "ask": "Attach the spreadsheet or CSV (.xlsx, .xls or .csv) with your sales rows, one row per order. If it is another kind of file (Word, PDF, image), I will say so and ask again.",
    "required": true
   },
   {
    "name": "question",
-   "ask": "What decision or question should the deck answer?",
+   "ask": "What decision or question should the deck answer? For example: where to put more budget next quarter, and are we on track?",
    "required": true
   },
   {
    "name": "target",
-   "ask": "Optional: any target or goal to compare against (for example a quarterly target).",
+   "ask": "Optional: a target to compare against, such as a quarterly revenue target. Without one I can show what the data says but not whether you are on track. Type \"skip\" if you do not have one.",
    "required": false
   }
  ],
@@ -40,7 +40,7 @@
    ],
    "produces": "clean-data.xlsx",
    "checkpoint": false,
-   "how": "If you cannot create a .xlsx, save clean-data.csv and say so. Do not mention how the run was tested."
+   "how": "First check the attachment is a table; if it is a Word file, PDF or image, say so, do not use it and ask for the right file. If you cannot create a .xlsx, save clean-data.csv and say so in the plan. In your message list what you changed (duplicates, spellings, symbols, date formats, blanks left). Ask the person to confirm any guessed date format (day/month or month/day) at the next checkpoint. Name a currency only if the data shows one; otherwise write [to confirm]. Do not mention how the run was tested."
   },
   {
    "id": "analyse",
@@ -52,7 +52,7 @@
    ],
    "produces": "analysis.md",
    "checkpoint": true,
-   "how": "Read clean-data.xlsx, or clean-data.csv if that is what step 1 saved. Write analysis.md with the key numbers in tables. Compute per-order values only over rows that have a value. Flag any incomplete period; if the latest period has far fewer rows than the others and no target is given, say the question cannot be answered. Suggest a chart type for each finding. Use only numbers that are in the data. Do not call anything 'efficient' or 'best' without cost data. If pandas is missing, use the Python standard library csv module. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested (no 'non-interactive' or 'pre-approved'). Do not point to files that do not exist (such as run notes). No contrast phrasing."
+   "how": "Read clean-data.xlsx, or clean-data.csv if that is what step 1 saved. Start analysis.md with a one-line plain answer to the question, including 'cannot answer yet' and what is missing. Then key numbers in tables; per-order values only over rows that have a value. Flag an incomplete period in one plain sentence (far fewer rows than the others; the data is unfinished, not wrong). Do not guess why; ask whether the export was taken part-way. With no target and an incomplete latest period, say the question cannot be answered. Suggest a chart type for each finding. Use only numbers in the data; describe trends only with figures, no 'efficient' or 'best' without cost data. If pandas is missing, use the csv module. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested or point to files that do not exist. No contrast phrasing."
   },
   {
    "id": "theme",
@@ -63,7 +63,7 @@
    ],
    "produces": "theme-choice.md",
    "checkpoint": false,
-   "how": "Pick one theme and say why. If you cannot ask the user to choose, pick the best fit and say so. Do not mention how the run was tested (no 'non-interactive' or 'pre-approved'). Do not point to files that do not exist (such as run notes). No contrast phrasing."
+   "how": "Pick one theme and say why, then end with 'Say if you want to see other themes before I build the deck.' Do not wait for an answer unless the person already asked to choose. Do not mention how the run was tested or point to files that do not exist. No contrast phrasing."
   },
   {
    "id": "deck",
@@ -76,7 +76,7 @@
    ],
    "produces": "board-deck.pptx",
    "checkpoint": true,
-   "how": "If you cannot create a .pptx, write board-deck.md as a slide-by-slide outline with speaker notes and say so. Fallback file board-deck.md counts as the deck output. Put the key tables inline on the slides or in the outline; no invented numbers, mark gaps [to confirm]. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested (no 'non-interactive' or 'pre-approved'). Do not point to files that do not exist (such as run notes). No contrast phrasing."
+   "how": "If you cannot create a .pptx, say so in the plan and write board-deck.md as a slide-by-slide outline with speaker notes; it counts as the deck output. Put key tables on the slides; no invented numbers, mark gaps [to confirm]. Keep an incomplete period out of like-for-like comparisons or label it. End with a 'What the data supports / what it cannot support' slide that answers the question as far as the data allows and lists missing inputs (target, cost data, full latest period). Do not add decisions or asks for the board that the person did not state; mark any such wording [to confirm]. If a checkpoint cannot be answered, state the assumption and proceed. Do not mention how the run was tested or point to files that do not exist. No contrast phrasing."
   }
  ],
  "fallbacks": {

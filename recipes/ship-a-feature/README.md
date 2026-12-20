@@ -6,7 +6,7 @@ From a feature request to a spec, plan, tested code, review, PR text and launch 
 
 ## Steps
 
-1. **to-spec** (mattpocock): Turn the request into a spec.
+1. **to-spec** (mattpocock): Turn the request into a spec the person has read and agreed to.
 2. **writing-plans** (obra): Turn the spec into a multi-step plan.
 3. **test-driven-development** (obra): Write tests first, then the code, step by step.
 4. **code-review-and-quality** (addyosmani): Review the change from several angles.

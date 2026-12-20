@@ -6,8 +6,8 @@ Expand one line from your resume into a full project story, make it sound like y
 
 ## Steps
 
-1. **portfolio-case-study-writer** (davila7): Expand the bullet into a full case study: problem, process, solution, results, learnings.
-2. **humanizer** (blader): Make the draft sound like you, not like a template, without changing any fact.
+1. **portfolio-case-study-writer** (davila7): Expand the bullet into a full case study: problem, process, solution, results, learnings, with blanks marked wherever you have not said enough.
+2. **humanizer** (blader): Make the draft sound like you, not like a template, without changing any fact. You read the full result before the page plan is made.
 3. **interactive-portfolio** (davila7): Plan how this case study appears on your portfolio page so a hiring manager gets it in 30 seconds.
 
 ## Try it

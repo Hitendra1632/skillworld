@@ -1,105 +1,106 @@
 {
- "slug": "inherit-a-codebase",
- "title": "Inherit a codebase",
- "one_liner": "Map an unfamiliar codebase, list its risks and write an onboarding guide.",
- "audience": "developer",
- "time_estimate": "45 min",
- "needs": [
-  "a terminal"
- ],
- "inputs": [
-  {
-   "name": "project_path",
-   "ask": "Where is the codebase (folder path)?",
-   "required": true
-  },
-  {
-   "name": "threat_model",
-   "ask": "Who or what should the risk review assume as the threat (for example untrusted repo text, a malicious contributor, none)? Leave blank and the review states its own assumption.",
-   "required": false
-  }
- ],
- "outputs": [
-  "architecture.md",
-  "risk-list.md",
-  "improvement-ideas.md",
-  "onboarding-guide.md"
- ],
- "steps": [
-  {
-   "id": "map",
-   "skill": "documentation-and-adrs",
-   "goal": "Map the code and write the architecture notes.",
-   "takes": [
-    "project_path"
-   ],
-   "produces": "architecture.md",
-   "checkpoint": true,
-   "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. Size guide: for more than about 1,500 lines, read entry points and the largest files in full and list the rest as grep-only; this split is expected, so state it plainly without apology. End with a section listing which files were read in full and which only by grep. Do not add facts you did not read; mark guesses [to confirm]."
-  },
-  {
-   "id": "risks",
-   "skill": "security-audit",
-   "goal": "List security and reliability risks.",
-   "takes": [
-    "project_path",
-    "architecture.md"
-   ],
-   "produces": "risk-list.md",
-   "checkpoint": false,
-   "how": "Do a focused read-only review; do not run scripts or change files, except the project's own test command (report pass or fail). Use the security-audit skill as a checklist; read its SKILL.md and follow it directly with the inputs given, and do not run its bundled scripts. State the threat model you assume (use threat_model if given). Read the whole CI workflow file and every script that handles untrusted text. Mark each finding as confirmed (file and line) or [to confirm]. To decide tracked versus ignored files, check .gitignore and the workflow, and if git is unavailable read .git/index; say which source you used and settle the question rather than leaving it open. Do not claim behaviour of code you did not read."
-  },
-  {
-   "id": "ideas",
-   "skill": "codebase-design",
-   "goal": "Suggest simplifications and design improvements.",
-   "takes": [
-    "project_path",
-    "architecture.md",
-    "risk-list.md"
-   ],
-   "produces": "improvement-ideas.md",
-   "checkpoint": false
-  },
-  {
-   "id": "guide",
-   "skill": "doc-coauthoring",
-   "goal": "Write an onboarding guide for the next person: what it is, how to run it, where things live, risks, first tasks.",
-   "takes": [
+  "slug": "inherit-a-codebase",
+  "title": "Inherit a codebase",
+  "one_liner": "Map an unfamiliar codebase, list its risks and write an onboarding guide.",
+  "audience": "developer",
+  "time_estimate": "45 min",
+  "needs": [
+    "a terminal"
+  ],
+  "inputs": [
+    {
+      "name": "project_path",
+      "ask": "Which folder is the codebase in? A full path is best, for example /Users/you/work/app. If you are not sure, give what you remember and I will look for it and ask you to confirm.",
+      "required": true
+    },
+    {
+      "name": "threat_model",
+      "ask": "Is there anything specific you are worried about in this project, for example someone adding harmful text to it, or an outside contributor? Say 'skip' if you are not sure, and I will say what I assumed.",
+      "required": false
+    }
+  ],
+  "outputs": [
     "architecture.md",
     "risk-list.md",
-    "improvement-ideas.md"
-   ],
-   "produces": "onboarding-guide.md",
-   "checkpoint": false,
-   "how": "Write it in one pass from the files named. Do not run the skill's interactive stages; read its SKILL.md and follow it directly with the inputs given. Carry over every [to confirm] marker; never turn one into a plain fact. Add no new facts. If the project has its own documented workflow order, quote it as the authority over this recipe's order. No contrast phrasing."
-  }
- ],
- "fallbacks": {
-  "risks": [
-   "security-reviewer"
+    "improvement-ideas.md",
+    "onboarding-guide.md"
   ],
-  "guide": [
-   "documentation-and-adrs"
-  ]
- },
- "first_prompt": "Run the inherit-a-codebase recipe for the project at: <path>",
- "version": "1.0.0",
- "category": "build-software",
- "difficulty": "standard",
- "added": "2026-12-01",
- "featured": false,
- "next": [
-  {
-   "recipe": "bug-to-fix-with-tests",
-   "why": "Fix the most urgent problem the risk list found.",
-   "feeds": {
-    "risk-list.md": "bug_report"
-   }
+  "steps": [
+    {
+      "id": "map",
+      "skill": "documentation-and-adrs",
+      "goal": "Map the code and write the architecture notes. Writes nothing except architecture.md.",
+      "takes": [
+        "project_path"
+      ],
+      "produces": "architecture.md",
+      "checkpoint": true,
+      "how": "Read the code and write architecture.md directly: modules, entry points, data flow, how to run and test it. Read in full every entry point and every file that handles outside text or builds the output. Under 3,000 lines in total, read everything. Over that, read the rest by size and list the files only searched by keyword, not read. End with a section naming which files were read in full and which only searched; it must be literally true. Do not run any test; name the test command from the project files and mark it [not run]. Give the language version and setup command only if a CI file or manifest states them; otherwise [to confirm]. Mark guesses [to confirm]."
+    },
+    {
+      "id": "risks",
+      "skill": "security-audit",
+      "goal": "List security and reliability risks.",
+      "takes": [
+        "project_path",
+        "architecture.md"
+      ],
+      "produces": "risk-list.md",
+      "checkpoint": false,
+      "how": "Do a focused read-only review; do not run scripts or change files. Run the project's test command only if the plan the person approved named it and they said yes; otherwise write [tests not run] and give the command. Use the security-audit skill as a checklist; read its SKILL.md and follow it directly with the inputs given, and do not run its bundled scripts. State the threat model you assume (use threat_model if given). Read the whole CI workflow file and every script that handles untrusted text; if one is too large to read, say so in the first paragraph of risk-list.md as a limit of this review. Number the findings under two headings, Confirmed and To confirm. A confirmed finding names an exact line you read, with no \"~\". Put working safeguards in a short \"What is already good\" list, not as risks. If one directory listing or search settles a fact, settle it. End with a count line that matches the list. Only if a finding depends on whether a file is committed, use git ls-files and git check-ignore. If git cannot run, read .gitignore and the workflow and mark the answer [to confirm], not settled from .git/index. Do not claim behaviour of code you did not read."
+    },
+    {
+      "id": "ideas",
+      "skill": "codebase-design",
+      "goal": "Suggest simplifications and design improvements.",
+      "takes": [
+        "project_path",
+        "architecture.md",
+        "risk-list.md"
+      ],
+      "produces": "improvement-ideas.md",
+      "checkpoint": false,
+      "how": "Write at most 5 ideas, each tied to a risk number or a file you read in full; add [to confirm] if you only searched the file. Explain each design term (module, interface, seam) in a few words the first time. Skip generic advice such as \"add a README\" unless a risk or missing file supports it."
+    },
+    {
+      "id": "guide",
+      "skill": "doc-coauthoring",
+      "goal": "Write an onboarding guide for the next person: what it is, how to run it, where things live, risks, first tasks.",
+      "takes": [
+        "architecture.md",
+        "risk-list.md",
+        "improvement-ideas.md"
+      ],
+      "produces": "onboarding-guide.md",
+      "checkpoint": false,
+      "how": "Write it in one pass from the files named. Do not run the skill's interactive stages; read its SKILL.md and follow it directly with the inputs given. Carry over every [to confirm] marker; never turn one into a plain fact. Add no new facts. If the project documents its own workflow order in a file you read, quote that line and name the file; if that file may not be on the reader's machine, mark it [to confirm] and give this recipe's order as fallback. Include the runtime version and setup command if earlier files state them, else [to confirm]. Link to risk-list.md and list only the top 3 risks, not the whole list. No contrast phrasing."
+    }
+  ],
+  "fallbacks": {
+    "risks": [
+      "security-reviewer"
+    ],
+    "guide": [
+      "documentation-and-adrs"
+    ]
   },
-  {
-   "recipe": "ship-a-feature",
-   "why": "Add something new once you know the ground."
-  }
- ]
+  "first_prompt": "Run the inherit-a-codebase recipe for the project at: <path>",
+  "version": "1.0.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "added": "2026-12-01",
+  "featured": false,
+  "next": [
+    {
+      "recipe": "bug-to-fix-with-tests",
+      "why": "Fix the most urgent problem the risk list found. Offer it only if risk-list.md has a confirmed finding that describes wrong behaviour; otherwise offer ship-a-feature.",
+      "feeds": {
+        "risk-list.md": "bug_report"
+      }
+    },
+    {
+      "recipe": "ship-a-feature",
+      "why": "Add something new once you know the ground."
+    }
+  ]
 }

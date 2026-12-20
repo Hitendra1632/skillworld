@@ -12,12 +12,17 @@
   "inputs": [
     {
       "name": "code_location",
-      "ask": "Which folder or files hold the code to document? Give an absolute path (or confirm the working directory if you give a relative one). Say which functions or endpoints are public.",
+      "ask": "Where is your code? Tell me the folder or file name (for example \"my-project\" or \"shortlinks.py\"). I will find the full path and check it with you.",
       "required": true
     },
     {
+      "name": "public_functions",
+      "ask": "Which functions should other people be able to call? If you are not sure, say \"you decide\" (skip) and I will treat every function whose name does not start with an underscore as public, and show you the list.",
+      "required": false
+    },
+    {
       "name": "audience_for_docs",
-      "ask": "Who will read the docs, and what do they already know?",
+      "ask": "Who will read these docs, and what do they already know? For example \"teammates who know Python\" or \"beginners\". Say \"skip\" if you are not sure.",
       "required": false
     }
   ],
@@ -32,11 +37,12 @@
       "skill": "api-and-interface-design",
       "goal": "List every public function, what it returns, how it fails, and where it behaves inconsistently.",
       "takes": [
-        "code_location"
+        "code_location",
+        "public_functions"
       ],
       "produces": "api-notes.md",
       "checkpoint": true,
-      "how": "Do not change or redesign the code. Read it and write api-notes.md: a table of functions, returns and errors, then a short list of inconsistencies a caller could trip over. List the type errors for every parameter (for example slug as well as url), not just the first one found. Ask the person to confirm the list before the next step. If running unattended, state in chat that the list was auto-approved. Never write approval, pre-approved, or test wording into api-notes.md; record the checkpoint outcome in chat only. Before finishing, grep api-notes.md for approval, pre-approved and test, and remove any hit."
+      "how": "Do not change or redesign the code. Write api-notes.md: a table of functions, returns and errors (list type errors for every parameter, not just the first), then the inconsistencies, each marked Bug (clearly wrong, e.g. an auto-generated name that can collide) or Design choice. If the person names a function you cannot find, say so, do not document it, and ask where it is. At the checkpoint paste the full function table and numbered inconsistency list into chat (not a summary) and ask what is wrong or missing; apply changes, re-show, and ask again. Do not write approval, review or test-run wording into api-notes.md or mention this rule to the person."
     },
     {
       "id": "reference",
@@ -49,18 +55,20 @@
       ],
       "produces": "api-reference.md",
       "checkpoint": false,
-      "how": "Write only api-reference.md in the output folder. Do not write decision records or edit comments in the source. Run every example against the real code and fix the page if one is wrong. Put the inconsistencies under 'Known quirks'. Replay the examples in the order shown on the page, in one fresh process, and make sure the shown outputs match; do not reference helper scripts. If examples are not run together, say a few are illustrative."
+      "how": "Write only api-reference.md in the output folder. Do not write decision records or edit comments in the source. Run every example against the real code and fix the page if one is wrong. List every inconsistency from api-notes.md under 'Known quirks', none dropped, and give every function an Errors line. Replay the examples in page order in one fresh process so outputs match; for quirk examples say which earlier calls they depend on. If audience_for_docs is blank, write \"For developers who have not read the code\" and invent nothing more: no team size or relationship to the author. Count quirks from the bullets in the file."
     },
     {
       "id": "ai-version",
       "skill": "hads",
       "goal": "Make a compact version that both people and AI tools can read quickly.",
       "takes": [
-        "api-reference.md"
+        "api-reference.md",
+        "api-notes.md",
+        "code_location"
       ],
       "produces": "api-reference-hads.md",
       "checkpoint": false,
-      "how": "Convert the facts in api-reference.md only; do not add new claims. Keep every quirk from the Known quirks section, and give each [BUG] a fix that has been checked against the code. Give each function its own example block. Mark anything unverified with the [?] block and [to confirm]. If the person does not want this format, skip the step."
+      "how": "Do not add new claims, a version number or a title that is not in the source; say the page also uses api-notes.md and the code. Carry over every Known quirks item as [BUG], [NOTE] or [?]; if one is left out, say why. Use [BUG] only for clearly wrong behaviour; check its fix on a temporary clean copy in a scratch folder (never edit the person's files) and state on the page that it was checked on a copy. Mark design choices [?] with [to confirm] and say the fix was not run. Give each function its own example block. If the person does not want this format, skip the step."
     }
   ],
   "fallbacks": {

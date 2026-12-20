@@ -2,7 +2,7 @@
 
 Find what is wrong in a messy spreadsheet, clean it with your approval, and get a summary workbook and a short report that answers your question.
 
-**For:** analyst · **Time:** 30 min · **Needs:** code execution, a spreadsheet or CSV file
+**For:** anyone · **Time:** 30 min · **Needs:** code execution, a spreadsheet or CSV file
 
 ## Steps
 

@@ -1,7 +1,7 @@
 {
  "slug": "ad-creative-set",
  "title": "Ad creative set",
- "one_liner": "Get five tested-ready ad angles with headlines, text that fits each platform, and a brief for each picture, built from what your customers really say.",
+ "one_liner": "Get five different ad ideas (each one a different reason to buy, built from what your customers said), with headlines, text that fits each platform, and a brief for each picture.",
  "audience": "marketer",
  "time_estimate": "45 min",
  "needs": [
@@ -10,22 +10,37 @@
  "inputs": [
   {
    "name": "product_and_offer",
-   "ask": "What are you advertising, what does it cost (with currency), and exactly what does the offer cover (for example free delivery, which regions, any time limit, a trial)?",
+   "ask": "What are you advertising, and what does it cost? Example: 'a dimmable bedside lamp, 45.00 GBP'. If you are not sure of the price, say 'not sure of the price'.",
    "required": true
   },
   {
-   "name": "audience_and_platforms",
-   "ask": "Who should see the ads, and where will they run (Meta, Google search, LinkedIn, TikTok)?",
+   "name": "offer_details",
+   "ask": "Does the offer include anything extra, such as free delivery (over what amount, which regions) or a time limit? Example: 'free UK delivery over 40 GBP'. Say 'skip' if there is no offer.",
+   "required": false
+  },
+  {
+   "name": "audience",
+   "ask": "Who should see the ads? Example: 'parents of toddlers in the UK, aged 30 to 45'.",
+   "required": true
+  },
+  {
+   "name": "platforms",
+   "ask": "Where will the ads run? Pick any of: Facebook/Instagram (Meta ads), Google search, LinkedIn, TikTok.",
    "required": true
   },
   {
    "name": "customer_words",
-   "ask": "Paste 5 to 50 real customer reviews, comments or messages. The ads quote these; nothing is invented. If you have none, say so and the ads are marked as untested ideas. Also tell us whether you have permission to quote these customers in ads.",
+   "ask": "Paste 5 to 50 things real customers have said about the product (reviews, comments, messages), not your own policies or shipping terms. If you have none, say 'none' and the ads will be marked as untested ideas.",
+   "required": true
+  },
+  {
+   "name": "quote_permission",
+   "ask": "Have the people who wrote these words said you may quote them in ads? Answer 'yes for all', 'yes for some' (say which), or 'not asked yet'. 'Not asked yet' is a fine answer.",
    "required": true
   },
   {
    "name": "brand_notes",
-   "ask": "Brand colours, tone, words to avoid, and anything legally required (disclaimers). (optional)",
+   "ask": "Brand colours, tone, words to avoid, and anything legally required (disclaimers). Say 'skip' if you have none.",
    "required": false
   }
  ],
@@ -43,12 +58,15 @@
    "goal": "Write down who the product is for, what it promises, and what makes it different, so every ad starts from the same facts.",
    "takes": [
     "product_and_offer",
-    "audience_and_platforms",
+    "offer_details",
+    "audience",
+    "platforms",
+    "quote_permission",
     "brand_notes"
    ],
    "produces": "product-context.md",
    "checkpoint": true,
-   "how": "Write product-context.md directly in the output folder, not in .agents/. Draft from the inputs only; do not read a codebase. Mark anything unknown as ASK instead of guessing. Ask at most 3 questions. If the inputs do not say whether customers may be quoted in ads, ask that as one of the questions. Brand colours are brand facts, not product facts. Read the skill's SKILL.md and follow it directly with the inputs given, skipping its codebase and .agents/ defaults. If the price has no currency, ask for the currency again at this checkpoint, and keep the price out of all copy until it is given."
+   "how": "Write product-context.md directly in the output folder, not in .agents/. Draft from the inputs only; do not read a codebase. Mark anything unknown as 'ASK' and put at the top: 'ASK = only you can fill this in'. Brand colours are brand facts, not product facts. If the currency is missing, ask once and accept 'UK, pounds' as the currency; at this checkpoint ask again only if the exact price is still unknown, say this blocks only the price lines, and keep the price out of all copy until both are known. If there are no differentiators, write 'ASK - from customer words in step 2'; invent none. Read the skill's SKILL.md and follow it directly, skipping its codebase and .agents/ defaults."
   },
   {
    "id": "language",
@@ -60,20 +78,21 @@
    ],
    "produces": "customer-language.md",
    "checkpoint": false,
-   "how": "Analyse only the pasted material (analyse-existing-assets mode). Quote verbatim and number each quote so ads can cite it. Do not search the web or invent quotes. If there are fewer than 5 quotes, say the conclusions are thin."
+   "how": "Analyse only the pasted material (analyse-existing-assets mode). Quote verbatim and number each quote so ads can cite it. Do not search the web or invent quotes. If there are fewer than 5 quotes, say the conclusions are thin. Mark quotes that are negative or contain a price word 'feedback only' or 'needs price', and say which still work as an exact fragment. List 2 to 4 'what customers say makes it different' lines, each with its Q number, and add them to the differentiators line of product-context.md as 'from customers, please confirm'."
   },
   {
    "id": "ads",
    "skill": "ad-creative",
-   "goal": "Write five ad angles, each with headlines and text that fit the platform limits, and say which customer quote each one comes from.",
+   "goal": "Write five ad angles (each one a different reason to buy), numbered 1 to 5, with headlines and text that fit the platform limits, and say which customer quote each one comes from.",
    "takes": [
     "product-context.md",
     "customer-language.md",
-    "audience_and_platforms"
+    "platforms",
+    "quote_permission"
    ],
    "produces": "ad-angles-and-copy.md",
    "checkpoint": true,
-   "how": "Generate from scratch (mode 1) and write the file directly. Treat customer-language.md as the grounded inputs, so do not stop to ask for folders. Every angle cites a numbered quote or is labelled 'untested idea'. Show the character count next to each line and keep within the platform limits; count every character exactly (use a script if you can, hand counts are often wrong). Give each angle a one-line test idea naming the number to watch. No invented statistics, testimonials or guarantees. Quote customers only verbatim; any paraphrase must keep their meaning, timing and amounts exactly (no 'worth it', no comparison the customer did not make). Never put placeholders such as [to confirm] inside a copy line; put them in a note or leave that line out of the ready-to-run set. Do not describe the product's own light or colour from brand_notes. Label Meta's 125/40/30 as 'recommended' and Google's 30/90 as hard limits. Every line in ad-angles-and-copy.md must be within its hard limit before the file is saved; fix over-limit lines in this step and never leave them marked OVER for polish. Meta descriptions, Google headline 3 and Google descriptions must differ across angles, so the angles test different things. An offer fact such as 'Free delivery' may appear in at most 2 of the 5 angles, or in one headline slot only. When a headline turns one customer's report into a product outcome, attribute it ('one customer says') or keep it as quote text only; never state it as the product's own performance. Avoid vague effect promises ('see what X does for your Y'). Use 'not X' contrast headlines in at most one or two angles; no contrast phrasing in the other copy. If a quote contains a price objection and price or currency is unconfirmed, skip that quote as primary text or mark it 'needs currency'. Read the skill's SKILL.md and follow it directly with the inputs given."
+   "how": "Generate from scratch (mode 1) and write the file directly. Treat customer-language.md as the grounded inputs; do not stop to ask for folders. Every angle cites a numbered quote or is labelled 'untested idea'. Show the character count next to each line, counted exactly with a script, within the platform limits. Label Meta's 125/40/30 'recommended' and Google's 30/90 'hard limit', and explain both in one plain sentence each (hard limit = Google rejects anything longer; recommended = Meta cuts a longer line off with 'see more'); explain 'angle' too. Every line must be within its hard limit before saving; never leave lines marked OVER. Give each angle a one-line test idea naming the number to watch. Allowed product facts: only those in product-context.md without ASK, plus verbatim quotes. No invented statistics, testimonials or guarantees. Before saving, scan non-quote lines for implied facts and delete or rewrite them: range, collection, finish, colours, favourite, best-seller, independent, handmade, made for, designed for, new, night light, and plural products when only one exists. Headlines that turn one customer's report into a product result must say 'one customer says'. Quote verbatim; any paraphrase keeps meaning, timing and amounts exactly. No placeholders inside a copy line. Always return five usable angles with no numbering gaps: if a quote is held (price objection, price unconfirmed), use a price-free fragment of it or a labelled untested idea, and note the held quote. Use one quote text in at most three lines of an angle. If quote_permission is 'not asked yet' or no, mark every quote angle 'quotes need permission', also write the same angles as untested ideas with no quotes, and add a 2-line message the owner can send customers to ask permission. Meta descriptions, Google headline 3 and Google descriptions must differ across angles. An offer fact such as 'Free delivery' appears in at most 2 angles. Avoid vague effect promises. 'Not X' contrast headlines in at most 1 or 2 angles. End with 'Claims to confirm': every non-quote claim about the product and its source (owner words or Q number). Read the skill's SKILL.md and follow it directly."
   },
   {
    "id": "pictures",
@@ -85,7 +104,7 @@
    ],
    "produces": "image-briefs.md",
    "checkpoint": false,
-   "how": "Write briefs only (subject, setting, text on image, size, what to avoid). Do not generate images, call any service or ask for API keys. Show only what the product facts say it has. Include the size for each brief, and give the exact word count of any text on the image (count with a script). Any 'text on image' in quotation marks must be an exact fragment of the cited quote, or labelled 'paraphrase' or 'headline from the ad copy'. Never change what a quote refers to. Each brief keeps palette, style and avoids. No contrast phrasing in any text on image. Read the skill's SKILL.md and follow it directly with the inputs given; write briefs only, no generating."
+   "how": "Write briefs only (subject, setting, text on image, size, what to avoid). Do not generate images, call any service or ask for API keys. Include the size and the exact word count (by script) of any text on the image. Show only props the product facts or the quote mention; add no crib, baby, delivery box or other object not in the source. If brand_notes is empty write 'palette: not given [to confirm]' and name no colour. Text on image in quotation marks must be an exact fragment of the cited quote, or labelled 'paraphrase' or 'headline from the ad copy'; never change what a quote refers to. No contrast phrasing. Each brief keeps palette, style and avoids. Read the skill's SKILL.md and follow it directly; briefs only."
   },
   {
    "id": "polish",
@@ -93,11 +112,12 @@
    "goal": "Tighten the ad copy and check every line still fits its limit.",
    "takes": [
     "ad-angles-and-copy.md",
-    "image-briefs.md"
+    "image-briefs.md",
+    "quote_permission"
    ],
    "produces": "ad-set-final.md",
    "checkpoint": true,
-   "how": "Edit the copy lines only; keep each angle's source quote and character counts, and recount after editing. Save the complete set with its image briefs as ad-set-final.md. Put each angle's image brief directly under its copy and re-read the briefs against the edited copy. End ad-set-final.md with a visible 'Do not publish until' list (customer permission to quote, confirmed price and currency, offer limits, [to confirm] items). Carry each full image brief (palette, style and avoids) into ad-set-final.md unchanged unless the copy changed; condensing must not drop brand notes. No contrast phrasing in edited copy; do not add facts, and mark unknowns [to confirm]."
+   "how": "(1) Re-read every non-quote line against product-context.md and 'Claims to confirm'; remove or soften any claim with no source, even if approved earlier. (2) Tighten wording, keep each angle's source quote, recount characters. (3) Tell the person plainly what changed, or 'I changed nothing' and why. Save the set with its image briefs as ad-set-final.md: each angle's brief directly under its copy, full briefs (palette, style, avoids) unchanged unless the copy changed. No contrast phrasing; add no facts, mark unknowns [to confirm]. Start the checkpoint message and end the file with a visible 'Do not publish until' list (quote permission, exact price and currency, offer limits, [to confirm] items)."
   }
  ],
  "fallbacks": {
@@ -111,14 +131,14 @@
    "interview-me"
   ]
  },
- "first_prompt": "Run the ad-creative-set recipe. I am advertising: <product and offer>. I will paste my customer reviews when asked.",
+ "first_prompt": "Run the ad-creative-set recipe. I am advertising: <product and price>. I will paste my customer reviews when asked.",
  "version": "1.0.0",
  "category": "market-and-grow",
  "difficulty": "standard",
  "related": [
   "launch-a-product",
   "content-week",
-  "pricing-page"
+  "brand-kit"
  ],
  "featured": false,
  "added": "2026-12-20"

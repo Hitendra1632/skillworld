@@ -10,22 +10,32 @@
   "inputs": [
     {
       "name": "topic_and_audience",
-      "ask": "What topic, and who is the audience?",
+      "ask": "What is the topic, and who will read it? For example: 'growing vegetables in raised beds, for complete beginners'.",
       "required": true
     },
     {
       "name": "product_name",
-      "ask": "Product or company name, plus any facts about it you want stated. (optional)",
+      "ask": "What is your blog, business or product called, in a few words? For example: 'Green Thumb, a weekly blog on small-space gardening'. (optional; skip and I will leave names and facts out)",
       "required": false
     },
     {
       "name": "goal",
-      "ask": "What should this week of content achieve (sign-ups, awareness, sales)? (optional)",
+      "ask": "What should this week of content achieve? For example: more sign-ups, more readers coming back, more sales. (optional; skip and I will suggest one for your OK)",
+      "required": false
+    },
+    {
+      "name": "channels",
+      "ask": "Where will you post? For example: 'Instagram and an email newsletter'. (optional; skip or say 'not sure' and I will suggest two)",
+      "required": false
+    },
+    {
+      "name": "place",
+      "ask": "Roughly where are you, for example 'UK' or 'Pacific Northwest, USA'? Dates, prices and local advice can depend on it. (optional; skip if it does not apply)",
       "required": false
     },
     {
       "name": "website_url",
-      "ask": "Your website address, if any. (optional)",
+      "ask": "What is your blog or website address, for example www.mysite.com? It lets the article point to your other pages. (optional; skip if you have none and links will stay as placeholders)",
       "required": false
     }
   ],
@@ -46,11 +56,13 @@
       "takes": [
         "topic_and_audience",
         "goal",
-        "product_name"
+        "product_name",
+        "channels",
+        "place"
       ],
       "produces": "content-plan.md",
       "checkpoint": true,
-      "how": "Save every file in the folder the person names; that choice overrides ./content-week-output/. Use the goal if given. Plan a Monday to Sunday week: every day gets either a piece or an explicit rest day, and say where and in what order each piece publishes. Do not state product features or customer facts the person did not give; mark them [to confirm]."
+      "how": "Save every file in the folder the person names; that choice overrides ./content-week-output/. Use only the channels given; if none, propose two and confirm at the checkpoint. If the goal is blank, propose one in a sentence and get a yes before using it. Plan a Monday to Sunday week: every day gets a piece or an explicit rest day, with where and in what order each publishes. Explain any term in brackets on first use. Do not state product features or customer facts the person did not give; mark them [to confirm]."
     },
     {
       "id": "brief",
@@ -59,22 +71,24 @@
       "takes": [
         "topic_and_audience",
         "content-plan.md",
-        "website_url"
+        "website_url",
+        "place"
       ],
       "produces": "article-brief.md",
       "checkpoint": false,
-      "how": "No site or web access: skip competitor scoring and website relevance, mark gaps [to confirm], but still output meta title and description, internal-link placeholders, a target word count and FAQ answers."
+      "how": "No site or web access: skip competitor scoring and website relevance, mark gaps [to confirm], but still output meta title and description (the line shown under a page title in search results), a target word count and FAQ answers. Write link placeholders only for pages the person confirmed exist; otherwise [link: add a related post here if you have one]. Do not invent a 'next guide' or sign-up page."
     },
     {
       "id": "draft",
       "skill": "doc-coauthoring",
       "goal": "Co-write the main article from the brief.",
       "takes": [
-        "article-brief.md"
+        "article-brief.md",
+        "place"
       ],
       "produces": "article-draft.md",
       "checkpoint": true,
-      "how": "Write it in one pass. Read the skill's SKILL.md and follow it directly with the inputs given, without its interactive stages or reader testing; ask the person only for missing facts. Match the brief's target word count (within about 10%). After writing, count words per section and expand any section below 85% of its planned count. Do not add unplanned sections unless the total stays in range. Do not add prevalence claims ('most', 'rarely'), statistics or customer facts that are not in the brief; mark them [to confirm]. No contrast phrasing."
+      "how": "Write it in one pass. Read the skill's SKILL.md and follow it directly with the inputs given, without its interactive stages or reader testing; ask the person only for missing facts. Match the brief's target word count (within about 10%). After writing, count words per section and expand any section below 85% of its planned count. Do not add unplanned sections unless the total stays in range. Do not state prevalence claims ('most', 'rarely'), statistics, tool lists, durations or benefit claims that are not in the brief. Mark [to confirm] only facts that depend on the person or place (dates, amounts, local advice), not general technique. At the checkpoint show per-section word counts and list every [to confirm] and [link: ...] marker as a to-do, with the count. No contrast phrasing."
     },
     {
       "id": "human",
@@ -85,7 +99,7 @@
       ],
       "produces": "article.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it directly. Prefer a plain fix over any 'not X, but Y' construction. Do not add numbers, durations, statistics or claims that are not in the draft. Check the final word count is still within the brief's range. Cut slogan lines. Finish with a scan for negative parallelism, sentences repeated across article, posts and newsletter, and bold lead-ins. Keep placeholders and [to confirm] markers. If the skill's scripts cannot run, do the pass by hand and say so. No contrast phrasing."
+      "how": "Read the skill's SKILL.md and follow it directly. Prefer a plain fix over any 'not X, but Y' construction. Do not add numbers, durations, statistics or claims that are not in the draft. Check the final word count is still within the brief's range. Cut slogan lines. Finish with a scan for negative parallelism, sentences repeated across article, posts and newsletter, and bold lead-ins. Keep placeholders and [to confirm] markers. Inside the article write 'this article', never 'the guide'. If the skill's scripts cannot run, do the pass by hand and say so. No contrast phrasing."
     },
     {
       "id": "social",
@@ -93,11 +107,12 @@
       "goal": "Turn the article into five social posts.",
       "takes": [
         "article.md",
-        "product_name"
+        "product_name",
+        "channels"
       ],
       "produces": "social-posts.md",
       "checkpoint": false,
-      "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Add no benefit claims or time-saved claims ('save an afternoon', 'in an hour'). Use 'the guide' or 'the article', never first-person authorship ('I put together', 'our guide') unless the input gives a name. Do not state product features or customer facts the person did not give; mark them [to confirm]. No contrast phrasing."
+      "how": "Use only the channels in the plan. Post 1 is a one-sentence hook that makes a reader want the article, not a summary. No channel wording ('link in bio') unless that channel is confirmed. No stats, claims or personal anecdotes that are not in article.md or the inputs. Add no benefit or time-saved claims ('save an afternoon'). Use 'the guide' or 'the article', never first-person authorship ('I put together', 'our guide') unless the input gives a name. Do not state product features or customer facts the person did not give; mark them [to confirm]. No contrast phrasing."
     },
     {
       "id": "news",
@@ -105,11 +120,12 @@
       "goal": "Write a short newsletter that points to the article.",
       "takes": [
         "article.md",
-        "product_name"
+        "product_name",
+        "channels"
       ],
       "produces": "newsletter.md",
       "checkpoint": false,
-      "how": "No stats, claims or personal anecdotes that are not in article.md or the inputs. Add no benefit claims or time-saved claims ('save an afternoon', 'in an hour'). Use 'the guide' or 'the article', never first-person authorship ('I put together', 'our guide') unless the input gives a name. Do not state product features or customer facts the person did not give; mark them [to confirm]. No contrast phrasing."
+      "how": "Write 3 to 5 short sentences: why the reader should open it, one specific thing from article.md they will find, and one clear link. Use [first name] only if the person named an email tool. No stats, claims or personal anecdotes that are not in article.md or the inputs. Add no benefit or time-saved claims. Use 'the guide' or 'the article', never first-person authorship unless the input gives a name. Do not state product features or customer facts the person did not give; mark them [to confirm]. No contrast phrasing."
     },
     {
       "id": "images",
@@ -121,7 +137,7 @@
       ],
       "produces": "image-briefs.md",
       "checkpoint": false,
-      "how": "Describe each image in words (subject, style, size). Only generate images if an image tool is available."
+      "how": "Say in one line at the top that these are text descriptions only unless an image tool was used. Describe each image in words (subject, style, size). Give each graphic a different subject; no two briefs may show the same scene. Only generate images if an image tool is available."
     }
   ],
   "fallbacks": {

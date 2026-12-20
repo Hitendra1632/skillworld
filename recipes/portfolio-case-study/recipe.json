@@ -1,99 +1,103 @@
 {
- "slug": "portfolio-case-study",
- "title": "Turn a resume bullet into a portfolio case study",
- "one_liner": "Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page.",
- "audience": "jobseeker",
- "time_estimate": "35 min",
- "needs": [
-  "nothing"
- ],
- "inputs": [
-  {
-   "name": "resume_bullet",
-   "ask": "Paste the resume bullet (or a few lines) about the project you want to showcase.",
-   "required": true
-  },
-  {
-   "name": "project_facts",
-   "ask": "What else can you tell us: the problem, who you worked with, what you did yourself, what you tried, and what changed afterwards (numbers if you have them; say 'not sure' if you do not).",
-   "required": true
-  },
-  {
-   "name": "target_role",
-   "ask": "What kind of job are you showing this for (for example product manager, designer, marketer)?",
-   "required": true
-  },
-  {
-   "name": "writing_sample",
-   "ask": "A paragraph you wrote that sounds like you (optional; used to match your voice).",
-   "required": false
-  }
- ],
- "outputs": [
-  "case-study.md",
-  "case-study-final.md",
-  "portfolio-page-plan.md"
- ],
- "steps": [
-  {
-   "id": "draft",
-   "skill": "portfolio-case-study-writer",
-   "goal": "Expand the bullet into a full case study: problem, process, solution, results, learnings.",
-   "takes": [
-    "resume_bullet",
-    "project_facts",
-    "target_role"
-   ],
-   "produces": "case-study.md",
-   "checkpoint": true,
-   "how": "Use only facts the person gave. Where a number or detail is missing, write [ADD: what is needed] instead of inventing one; the skill's example figures are samples only and must not appear. Do not write conclusions, lessons, reviewer or implementer roles the person did not state. Do not state why something was done or what a step showed unless the person said so; use [ADD: ...] instead. Do not widen a figure's scope, and do not say a trial, test or pilot is live or rolled out beyond where the person said it ran. Put one [ADD: confirm] on each figure the person labelled example, estimated or not sure, in the results table cell only, not again in Quick Facts. Leave image spots as [IMAGE: what to show]. Write as much as the facts support and do not pad; mark every thin section with [ADD], and if Learnings has no facts, use one [ADD: ...] line instead of an empty section. The 500-700 word target applies only when the person supplied enough facts. No contrast phrasing ('not X, it's Y'). Read the skill's SKILL.md and follow it directly with the inputs given, without waiting for a live user."
-  },
-  {
-   "id": "voice",
-   "skill": "humanizer",
-   "goal": "Make the draft sound like you, not like a template, without changing any fact.",
-   "takes": [
+  "slug": "portfolio-case-study",
+  "title": "Turn a resume bullet into a portfolio case study",
+  "one_liner": "Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page.",
+  "audience": "jobseeker",
+  "time_estimate": "35 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "resume_bullet",
+      "ask": "Paste the resume bullet (or a few lines) about the one project you want to showcase.",
+      "required": true
+    },
+    {
+      "name": "project_facts",
+      "ask": "Tell me what you remember about this project, in any order and in your own words. Useful things: what was going wrong, who you worked with, what you did yourself, what you tried, and what changed afterwards. Numbers help; if you are not sure of one, say \"not sure\" and give your best guess.",
+      "required": true
+    },
+    {
+      "name": "target_role",
+      "ask": "What kind of job are you applying for? Give a job title, not a tool (for example UX designer, product manager, marketing coordinator). If you are changing careers, say what you are moving into.",
+      "required": true
+    },
+    {
+      "name": "writing_sample",
+      "ask": "Paste a paragraph you wrote that sounds like you, such as part of an email or a post. Type 'skip' to skip it; I will then use a plain first-person voice.",
+      "required": false
+    }
+  ],
+  "outputs": [
     "case-study.md",
-    "writing_sample"
-   ],
-   "produces": "case-study-final.md",
-   "checkpoint": false,
-   "how": "Edit prose only. Keep every number, name, date, [ADD: ...] and [IMAGE: ...] marker exactly, and keep numerals as written (3, not three). Do not add facts or reasons. Do not change tense or time words (now, currently, still, has been), and do not add sequencing words (first, then, started by) the draft did not have. Never imply the work is live or rolled out unless the draft says so. No contrast phrasing. If a writing sample is given use it for style; if not, keep a plain first-person voice. Write the result to the output folder, not over case-study.md. After a '---' marker at the end, list up to 3 changes and say the list must be deleted before publishing. The list must be accurate: name any edit that touched meaning, tense or order, and do not claim 'no facts changed' unless you re-read the result against the draft."
-  },
-  {
-   "id": "page-plan",
-   "skill": "interactive-portfolio",
-   "goal": "Plan how this case study appears on your portfolio page so a hiring manager gets it in 30 seconds.",
-   "takes": [
     "case-study-final.md",
-    "target_role"
-   ],
-   "produces": "portfolio-page-plan.md",
-   "checkpoint": false,
-   "how": "Write a plan only, no code and no website build: a project card (title, one-liner, result), the order of sections on the case study page, which visuals to prepare, and the 30-second test answered for this project. Keep it to one page and to what suits the target role. Use only what the person said. The 'what you do' line must use the person's own words, or be labelled 'suggestion [to confirm]'; do the same for any positioning line or tag. State the read time from a word count of case-study-final.md excluding the '---' change list (about 200 words a minute), never a larger figure, and say the count excludes it. No contrast phrasing."
-  }
- ],
- "fallbacks": {
-  "voice": [
-   "avoid-ai-writing",
-   "content-humanizer",
-   "copy-editing"
+    "portfolio-page-plan.md"
+  ],
+  "steps": [
+    {
+      "id": "draft",
+      "skill": "portfolio-case-study-writer",
+      "goal": "Expand the bullet into a full case study: problem, process, solution, results, learnings, with blanks marked wherever you have not said enough.",
+      "takes": [
+        "resume_bullet",
+        "project_facts",
+        "target_role"
+      ],
+      "produces": "case-study.md",
+      "checkpoint": true,
+      "how": "Use only facts the person gave, in their own verbs and group nouns (\"people hated it\" becomes \"people disliked it\", not \"volunteers complained\" or \"it did not work\"). Where a number or detail is missing, write [ADD: what is needed]; the skill's example figures must not appear. Role line: the job title only if the person said what they did, never in quotation marks they did not type; otherwise \"Role: [ADD: your role in one line]\". Summary: say only what was done; add no purpose, result, lesson or reviewer/implementer role the person did not state. Do not state why something was done or what a step showed; use [ADD: ...]. Do not widen a figure's scope or call a trial live or rolled out beyond what was said. Put one [ADD: confirm] on each figure the person labelled example, estimated or not sure, in the results table cell only, never in the Summary or Quick Facts. Leave image spots as [IMAGE: what to show]. Do not pad; mark every thin section with [ADD], and if Learnings has no facts use one [ADD: ...] line. The 500-700 word target applies only when the person supplied enough facts. No contrast phrasing ('not X, it's Y'). Read the skill's SKILL.md and follow it directly with the inputs given, without waiting for a live user."
+    },
+    {
+      "id": "voice",
+      "skill": "humanizer",
+      "goal": "Make the draft sound like you, not like a template, without changing any fact. You read the full result before the page plan is made.",
+      "takes": [
+        "case-study.md",
+        "writing_sample"
+      ],
+      "produces": "case-study-final.md",
+      "checkpoint": true,
+      "how": "Edit prose only. Keep every number, name, date, [ADD: ...] and [IMAGE: ...] marker exactly, and keep numerals as written (3, not three). Do not add facts or reasons. Do not change tense or time words (now, currently, still, has been), and do not add sequencing words (first, then, started by) the draft did not have. Never imply the work is live or rolled out unless the draft says so. No contrast phrasing. If a writing sample is given use it for style; if not, keep a plain first-person voice. Write the result to the output folder, not over case-study.md. After a '---' marker at the end, list up to 3 changes and say plainly that the list must be deleted before the page goes live. The list must be accurate: name any edit that touched meaning, tense or order, and do not claim 'no facts changed' unless you re-read the result against the draft."
+    },
+    {
+      "id": "page-plan",
+      "skill": "interactive-portfolio",
+      "goal": "Plan how this case study appears on your portfolio page so a hiring manager gets it in 30 seconds.",
+      "takes": [
+        "case-study-final.md",
+        "target_role"
+      ],
+      "produces": "portfolio-page-plan.md",
+      "checkpoint": false,
+      "how": "Write a plan only, no code and no website build: a project card (title, one-liner, result), the order of sections on the case study page, which visuals to prepare, and the 30-second test answered for this project. Keep it to one page and to what suits the target role. Use only what the person said. Quote the person in the 'what you do' line only if those exact words appear in their inputs; otherwise write a plain description of what they said they did, labelled 'suggestion [to confirm]', and never call words 'your words' unless you can point to them. Do the same for any positioning line or tag. Do not call an attempt failed, wrong or abandoned unless the person said so. State the read time from a word count of case-study-final.md excluding the '---' change list (about 200 words a minute), never a larger figure, and say the count excludes it. If more than 5 [ADD] markers remain, give no minutes range, say the draft is unfinished, and list the markers to fill first under Open items. No contrast phrasing."
+    }
+  ],
+  "fallbacks": {
+    "voice": [
+      "avoid-ai-writing",
+      "content-humanizer",
+      "copy-editing"
+    ]
+  },
+  "first_prompt": "Run the portfolio-case-study recipe. My resume bullet is: <paste bullet>. I am applying for: <role>",
+  "version": "1.0.0",
+  "category": "get-hired",
+  "difficulty": "starter",
+  "related": [
+    "choose-between-job-offers",
+    "make-writing-human"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "next": [
+    {
+      "recipe": "make-writing-human",
+      "why": "Once you have filled in the blanks, check the whole page for machine-sounding wording."
+    },
+    {
+      "recipe": "choose-between-job-offers",
+      "why": "When offers come in, compare them clearly."
+    }
   ]
- },
- "first_prompt": "Run the portfolio-case-study recipe. My resume bullet is: <paste bullet>. I am applying for: <role>",
- "version": "1.0.0",
- "category": "get-hired",
- "difficulty": "starter",
- "related": [
-  "choose-between-job-offers",
-  "make-writing-human"
- ],
- "featured": false,
- "added": "2026-12-20",
- "next": [
-  {
-   "recipe": "choose-between-job-offers",
-   "why": "When offers come in, compare them clearly."
-  }
- ]
 }

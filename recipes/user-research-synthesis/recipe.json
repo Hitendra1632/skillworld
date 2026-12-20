@@ -10,17 +10,17 @@
  "inputs": [
   {
    "name": "interview_notes",
-   "ask": "Paste your notes or transcripts from 3 or more customer or user conversations. Rough notes are fine. Please mark which notes belong to which person.",
+   "ask": "Paste your notes or transcripts from 3 or more customer or user conversations. Rough notes are fine. Label each person (P1, P2 ...). Put quotation marks around anything they said in their own words; leave quotes off anything you wrote in your own words or are unsure about.",
    "required": true
   },
   {
    "name": "research_question",
-   "ask": "What were you trying to find out? One or two sentences.",
+   "ask": "What were you trying to find out? One or two sentences, for example: \"I wanted to know why people stop using the app.\"",
    "required": true
   },
   {
    "name": "readout_audience",
-   "ask": "Who will read the summary (team, leadership, a client) and what do they need to decide? (optional)",
+   "ask": "Optional: who will read the summary (your team, leadership, a client) and what do they need to decide? Say 'skip' if you do not know yet; I will write for a general product team and mark it [to confirm].",
    "required": false
   }
  ],
@@ -40,19 +40,19 @@
    ],
    "produces": "research-themes.md",
    "checkpoint": true,
-   "how": "Read the customer-research SKILL.md and follow its 'analyze existing research' approach directly with the inputs given; no live user is available. Put quotation marks only around verbatim participant text; mark the note-taker's phrases as 'paraphrase' and never put them in quotes. Never invent a quote. Count a person under a theme only when their own words support the exact claim in the theme title; do not count anyone on a loosely related quote. List person IDs next to each count (e.g. 'Raised by 3 of 5: P1, P3, P4'). List single-person signals separately as low-confidence signals, not themes, and leave them out of theme counts. Give each theme exactly one confidence label: high, medium or low, with no ranges such as 'low to medium'. Cap confidence at medium when fewer than 6 people were interviewed. When fewer than 6 people were interviewed, put one early-signal line at the top saying these are early signals (not on every theme). Do not build personas. Use they/them for participants unless the notes state a gender. Do not state facts the notes do not give, such as the number of conversations per person; if needed, mark them [to confirm]. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly. Write research-themes.md in the output folder."
+   "how": "Read the customer-research SKILL.md and follow its 'analyze existing research' approach directly with the inputs given; no live user is available. Put quotation marks only around verbatim participant text; mark the note-taker's phrases as 'paraphrase', list them under low-confidence signals only and never count them toward a theme. If the researcher says a note was written from memory, move that person out of the count and tell them the new counts. Never invent a quote. Copy the research question in the researcher's own words; add no time spans they did not state. Describe pains and goals using only what the quotes say; add no effects no person stated. Count a person under a theme only when their own words support the exact claim in the theme title; do not count anyone on a loosely related quote. List person IDs next to each count (e.g. 'Raised by 3 of 5: P1, P3, P4'). List single-person signals separately as low-confidence signals, not themes, and leave them out of theme counts. Give each theme exactly one confidence label: high, medium or low, with no ranges such as 'low to medium'. Cap confidence at medium when fewer than 6 people were interviewed. When fewer than 6 people were interviewed, put one early-signal line at the top saying these are early signals (not on every theme). Do not build personas. Use they/them for participants unless the notes state a gender. Do not state facts the notes do not give. Write [to confirm] only for a gap that matters to a finding; never for the number of conversations per person. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly. At the checkpoint, say in plain words how many real themes (2 or more people) there are; if one or none, say the honest result is small and suggest interviewing more people. Do not pad. Write research-themes.md in the output folder."
   },
   {
    "id": "opportunities",
    "skill": "product-manager-toolkit",
-   "goal": "Turn the themes into opportunities (problems worth solving) and rank them.",
+   "goal": "Turn the themes into opportunities (problems worth solving) and rank them, then let the researcher change the guessed scores before the readout.",
    "takes": [
     "research-themes.md",
     "research_question"
    ],
    "produces": "opportunities.md",
-   "checkpoint": false,
-   "how": "Use opportunity and jobs-to-be-done thinking with a simple RICE ranking. Sort the table by RICE score and use the same numbering and order below it; if you override the order, give the reason in one line. Write job-to-be-done statements without quotation marks. Write opportunities.md directly; do not run the interview analyzer script on summarised themes. If the notes give no user numbers, define Reach as teams out of 100 and label it a guess; the RICE confidence percentage is also a guess. Label every score a guess. Count only people whose own words support a claim; do not cite loosely related people as support. For each opportunity add 'what would prove this wrong'. Do not propose solutions for more than the top 3. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly."
+   "checkpoint": true,
+   "how": "Use opportunity and jobs-to-be-done thinking with a simple RICE ranking. Sort the table by RICE score and use the same numbering and order below it; if you override the order, give the reason in one line. Write job-to-be-done statements without quotation marks. Write opportunities.md directly; do not run the interview analyzer script on summarised themes. Define RICE and 'job to be done' in one plain line above the table. Reach: use the user numbers the notes give; otherwise estimate out of the people interviewed (e.g. 3 of 5), never 'teams out of 100'. Label every score a guess. Cap Confidence at 30% for an opportunity backed by 1 person, and never rank it above a theme backed by 2 or more people without a one-line reason. Count only people whose own words support a claim; do not cite loosely related people as support. For each opportunity add 'what would prove this wrong'. Do not propose solutions for more than the top 3. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly."
   },
   {
    "id": "readout",
@@ -65,7 +65,7 @@
    ],
    "produces": "research-readout.md",
    "checkpoint": true,
-   "how": "Write the readout in one pass from the two files. Read the doc-coauthoring SKILL.md and follow it directly with the inputs given; skip its interactive stages and reader testing; ask only for missing facts. Maximum 2 pages: what we asked, who we talked to (count and roles, no names), 3 to 5 findings with evidence, what we are not sure about, recommended next steps. Reuse the exact counts, person IDs and confidence labels from research-themes.md; do not recount and do not add ranges to labels. Use they/them for participants unless the notes state a gender. Do not state facts the notes do not give, such as the number of conversations per person; if needed, mark them [to confirm]. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly. End with a line: 'Draft for the researcher to review before sharing.'"
+   "how": "Write the readout in one pass from the two files. Read the doc-coauthoring SKILL.md and follow it directly with the inputs given; skip its interactive stages and reader testing; ask only for missing facts. Maximum 2 pages: what we asked, who we talked to (count and roles, no names), up to 5 findings with evidence (themes first, then single-person signals under 'Early signals from one person'; if there is only one theme, say so in the first line), what we are not sure about, recommended next steps. Reuse the exact counts, person IDs and confidence labels from research-themes.md; do not recount and do not add ranges to labels. Use they/them for participants unless the notes state a gender. Do not state facts the notes do not give. Write [to confirm] only for a gap that matters to a finding; never for the number of conversations per person. If readout_audience is blank, write for a general product team and mark [to confirm] once at the top only. No contrast phrasing ('not X, but Y', 'X, not Y'); state what is true directly. End with a line: 'Draft for the researcher to review before sharing.'"
   }
  ],
  "fallbacks": {
@@ -89,8 +89,12 @@
  "added": "2026-12-20",
  "next": [
   {
+   "recipe": "customer-interview-kit",
+   "why": "Talk to more people to firm up these early signals."
+  },
+  {
    "recipe": "prd-from-rough-idea",
-   "why": "Turn what you learned into a plan.",
+   "why": "Once you have more evidence, turn the top opportunity into a plan.",
    "feeds": {
     "opportunities.md": "rough_idea"
    }

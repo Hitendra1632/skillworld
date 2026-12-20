@@ -1,117 +1,118 @@
 {
- "slug": "customer-interview-kit",
- "title": "Customer interview kit",
- "one_liner": "Get everything you need to talk to customers: a call script, an invite message, a notes sheet and a written backup questionnaire.",
- "audience": "founder",
- "time_estimate": "35 min",
- "needs": [
-  "nothing"
- ],
- "inputs": [
-  {
-   "name": "product_idea",
-   "ask": "What are you building or thinking of building, and for whom? A few sentences.",
-   "required": true
-  },
-  {
-   "name": "who_to_talk_to",
-   "ask": "Who do you want to talk to (job, situation) and where could you find them? Name any communities, customers or contacts.",
-   "required": true
-  },
-  {
-   "name": "biggest_doubt",
-   "ask": "What is the one thing you are least sure about and most afraid to hear? (optional)",
-   "required": false
-  },
-  {
-   "name": "call_length",
-   "ask": "How long should each call be? (optional; default 30 minutes)",
-   "required": false
-  }
- ],
- "outputs": [
-  "interview-script.md",
-  "outreach-message.md",
-  "notes-template.md",
-  "followup-questionnaire.md"
- ],
- "steps": [
-  {
-   "id": "script",
-   "skill": "customer-research",
-   "goal": "Write the call script: opening, questions about what people did in the past, and a close that asks who else to talk to.",
-   "takes": [
-    "product_idea",
-    "who_to_talk_to",
-    "biggest_doubt",
-    "call_length"
-   ],
-   "produces": "interview-script.md",
-   "checkpoint": true,
-   "how": "Use only the skill's primary-research guidance (calls and the interview reference). Write interview-script.md directly. 8 to 10 questions in total, and the closing 'anything I should have asked?' line counts as one of them. About real past behaviour, no pitching and no leading questions. At least 2 questions must be able to prove the person's biggest doubt wrong. Do not run online research or create a persona. Each question has exactly one verb to answer: no 'and' joining two asks, and no list of three verbs. The 'who else should I talk to?' question asks only that, with no second ask about whether they would be willing. Do not put example answers inside questions (no 'such as a meal kit or an app'). Do not presuppose the answer (no \"what annoyed you\", no \"how does X change\"). Do not ask about the same thing twice: planning methods, tools and past attempts each get one question, and probes must not repeat another question. Use call_length from the input, default 30 minutes. Questions must not presuppose an event happened: open with a screener such as \"Have you ever...? If yes, tell me about the last time\". Put probes on a separate line, not inside the question. Do not add facts not in the input; mark gaps [to confirm]. No contrast phrasing."
-  },
-  {
-   "id": "invite",
-   "skill": "copywriting",
-   "goal": "Write a short, friendly message to invite people to a call, plus a plan to find the first 10.",
-   "takes": [
-    "who_to_talk_to",
-    "interview-script.md"
-   ],
-   "produces": "outreach-message.md",
-   "checkpoint": false,
-   "how": "Write outreach-message.md: one email version and one short chat or DM version, plus a list of 3 to 5 places to find people. Do not call it a 'research study', do not pitch the product, and do not invent a gift-card amount or company name: use [YOUR NAME] and [YOUR COMPANY] placeholders. Do not promise anything the input or script does not state, and do not put a '[Thank-you gesture]' line in the email or DM signature. Treat this as a point edit of a plain message, not a page. The places to find people must be actual venues or groups named in who_to_talk_to or clearly tied to it, not a generic habit. If who_to_talk_to names only generic venues (for example 'a parent group' or 'a forum'), list them as the named venues and add '[group name: to confirm]' to each. The audience wording in the email must match the age range or situation in the input exactly. Name at least 3 venues or groups from the input; any '[to confirm]' extras do not count toward the 3 to 5. Do not state conversion ratios or targets that are not in the input. No contrast phrasing."
-  },
-  {
-   "id": "notes",
-   "skill": "product-manager-toolkit",
-   "goal": "Make a one-page notes sheet to fill in during each call so the answers can be compared later.",
-   "takes": [
-    "product_idea",
-    "interview-script.md"
-   ],
-   "produces": "notes-template.md",
-   "checkpoint": false,
-   "how": "Write notes-template.md directly using the skill's interview guide and what the interview analysis extracts (pains, workarounds, jobs, memorable quotes). Do not run any scripts. The sheet fits one page, has a blank block per question from the script, and a final line for 'who else should I talk to?'. Only include a 'Recorded with permission' field if the script's opening asks for recording consent; otherwise leave that field out."
-  },
-  {
-   "id": "questionnaire",
-   "skill": "to-questionnaire",
-   "goal": "Write a short written questionnaire for people who cannot get on a call.",
-   "takes": [
-    "product_idea",
-    "who_to_talk_to",
-    "interview-script.md"
-   ],
-   "produces": "followup-questionnaire.md",
-   "checkpoint": false,
-   "how": "Do not interview the person: the answers to the skill's two send questions are in who_to_talk_to and the script. to-questionnaire has disable-model-invocation: read its SKILL.md and follow it directly with the inputs given (no interview, no publishing). Write the file as followup-questionnaire.md in the output folder (not to-questionnaire-<slug>.md in the current folder). 6 to 8 questions, each answerable in two minutes, with an answer stub under each. Do not add a closing 'anything else?' item; it would break the count. Each question has exactly one verb to answer: no 'and' joining two asks (what happened and how much it cost), no parenthetical second ask. Do not put example answers inside questions (no 'such as a meal kit or an app'). Use a screener first, then past behaviour; do not presuppose an event happened. Use the skill template's own header names (Purpose, From, To, How your answers will be used), each on its own line separated by a blank line so markdown does not merge them. Use [DATE] and [YOUR NAME] placeholders. Do not tell the respondent which answers you hope for or fear. Do not name the product or its category in the purpose line, only the topic. Do not promise confidentiality or data handling beyond what the user supplied; use [YOUR PRIVACY NOTE] instead. The time estimate must equal question count times 2 minutes: count the numbered questions and recompute it before writing it. End with how to send the answers back. No contrast phrasing."
-  }
- ],
- "fallbacks": {
-  "script": [
-   "product-manager-toolkit",
-   "interview-me"
+  "slug": "customer-interview-kit",
+  "title": "Customer interview kit",
+  "one_liner": "Get everything you need to talk to customers: a call script, an invite message, a notes sheet and a written backup questionnaire.",
+  "audience": "founder",
+  "time_estimate": "35 min",
+  "needs": [
+    "nothing"
   ],
-  "invite": [
-   "customer-research"
-  ]
- },
- "first_prompt": "Run the customer-interview-kit recipe. I am building: <describe your idea> and I want to talk to: <who>",
- "version": "1.0.0",
- "category": "start-and-validate",
- "difficulty": "starter",
- "related": [
-  "validate-an-idea",
-  "user-research-synthesis",
-  "launch-a-product"
- ],
- "featured": false,
- "added": "2026-12-20",
- "next": [
-  {
-   "recipe": "user-research-synthesis",
-   "why": "Turn the notes from your calls into themes."
-  }
- ]
+  "inputs": [
+    {
+      "name": "product_idea",
+      "ask": "What are you building or thinking of building, and for whom? Two or three sentences about the person and their problem, not a feature list. For example: \"An app that plans weeknight dinners for busy parents.\"",
+      "required": true
+    },
+    {
+      "name": "who_to_talk_to",
+      "ask": "Who do you want to talk to? Give their job or situation and a rough age if you know it, for example \"working parents in their 30s\". A guess is fine.",
+      "required": true
+    },
+    {
+      "name": "where_to_find_them",
+      "ask": "Where could you find these people? Name any groups, communities, customers or contacts, for example \"a local parents Facebook group\". Say skip if you have none yet.",
+      "required": false
+    },
+    {
+      "name": "biggest_doubt",
+      "ask": "What is the one thing you most fear people will say, for example \"I would never pay for this\"? Say skip if you do not know.",
+      "required": false
+    },
+    {
+      "name": "call_length",
+      "ask": "How long should each call be? Most first calls are 20 to 30 minutes. Say skip to use 30.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "interview-script.md",
+    "outreach-message.md",
+    "notes-template.md",
+    "followup-questionnaire.md"
+  ],
+  "steps": [
+    {
+      "id": "script",
+      "skill": "customer-research",
+      "goal": "Write the call script: opening, questions about what people did in the past, and a close that asks who else to talk to.",
+      "takes": [
+        "product_idea",
+        "who_to_talk_to",
+        "biggest_doubt",
+        "call_length"
+      ],
+      "produces": "interview-script.md",
+      "checkpoint": true,
+      "how": "Use only the skill's primary-research guidance (calls and the interview reference). Write interview-script.md directly. 8 to 10 numbered questions in total; the closing 'anything I should have asked?' counts as one. Real past behaviour only, no pitching, no leading questions, no example answers inside questions. Each question is one ask. For a past event write a yes/no first question, then a line 'If yes: tell me about the last time' (one pair on two lines). Follow-ups go on a separate line labelled 'Follow-up (only if needed):'; they must not repeat another question or assume the event happened. 'Who else should I talk to?' asks only that. Do not add topics the person did not name; mark any you add '[added by me: keep or cut?]'; put a topic they asked for next to related questions, marked '[your request]'. Under 'These test your doubt' list the 2 question numbers whose answers could contradict biggest_doubt. If biggest_doubt is blank, write two questions on whether the problem is painful and whether people already spend time or money on it; never invent a doubt. Name a competitor or tool only if the input does. If product_idea is only a feature list, use it as context and re-ask once who it is for. Opening: why you are calling, no right answers, not selling; write '[recording: to confirm]', never how notes are taken. Use call_length, default 30 minutes. Mark gaps [to confirm]. Do not run online research or create a persona. No contrast phrasing."
+    },
+    {
+      "id": "invite",
+      "skill": "copywriting",
+      "goal": "Write a short, friendly message to invite people to a call, plus a list of places to find the first 10.",
+      "takes": [
+        "who_to_talk_to",
+        "where_to_find_them",
+        "call_length",
+        "interview-script.md"
+      ],
+      "produces": "outreach-message.md",
+      "checkpoint": true,
+      "how": "Write outreach-message.md: one email and one short chat or DM, plus a numbered list of 3 to 5 places to find people, each with one line on how to ask there, aiming for 10 people in total. Use the audience wording from who_to_talk_to exactly (age, working status); add no frequency like 'most weeknights'. Do not call it a 'research study', pitch the product, invent a gift amount, or promise anything the input or script does not state (no 'nothing to prepare'). Use the same call length in the subject and the body; if call_length was skipped, write '[length: to confirm]'. Sign with [YOUR NAME]; add [YOUR COMPANY] only if the person gave a company. No '[Thank-you gesture]' line. Places must come from where_to_find_them; if only generic ('a forum'), add '[group name: to confirm]' to each (extras do not count toward the 3 to 5). No conversion targets. No contrast phrasing."
+    },
+    {
+      "id": "notes",
+      "skill": "product-manager-toolkit",
+      "goal": "Make a one-page notes sheet to fill in during each call so the answers can be compared later.",
+      "takes": [
+        "product_idea",
+        "interview-script.md"
+      ],
+      "produces": "notes-template.md",
+      "checkpoint": false,
+      "how": "Write notes-template.md directly using the skill's interview guide and what the interview analysis extracts (pains, workarounds, jobs, memorable quotes). Do not run any scripts. One block per script question: its number, a short title, 3 blank lines and 'Quote: ____'. Then a line for 'who else should I talk to?'. Keep to one page (about 45 lines): shorten titles, never the blank lines. Only include a 'Recorded with permission' field if the script's opening asks for recording consent."
+    },
+    {
+      "id": "questionnaire",
+      "skill": "to-questionnaire",
+      "goal": "Write a short written questionnaire for people who cannot get on a call.",
+      "takes": [
+        "product_idea",
+        "who_to_talk_to",
+        "interview-script.md"
+      ],
+      "produces": "followup-questionnaire.md",
+      "checkpoint": false,
+      "how": "Do not interview the person: the answers to the skill's two send questions are in who_to_talk_to and the script. to-questionnaire has disable-model-invocation: read its SKILL.md and follow it directly with the inputs given (no interview, no publishing). Write followup-questionnaire.md in the output folder (not to-questionnaire-<slug>.md in the current folder). 6 to 8 numbered questions, each answerable in two minutes, with an answer stub under each; no closing 'anything else?' item. Each question is one ask, no example answers inside it. For a past event, write the yes/no question, then 'If yes: ...' on its own line. Cover the same topics as the call script, including any the person asked for; list any left out for the cap at the end as 'left out: ...'. Use the skill template's own header names (Purpose, From, To, How your answers will be used), each on its own line with a blank line between. Use [DATE] and [YOUR NAME]. Do not tell the respondent which answers you hope for or fear. Name only the topic in the purpose line, not the product or category. Use [YOUR PRIVACY NOTE] instead of promising confidentiality. The time estimate equals question count times 2 minutes: recount before writing it. End with how to send the answers back. At the end, tell the person: the invite and questionnaire go to customers, the script and notes are only for them; suggest 5 to 8 calls before the next recipe. No contrast phrasing."
+    }
+  ],
+  "fallbacks": {
+    "script": [
+      "product-manager-toolkit",
+      "interview-me"
+    ],
+    "invite": [
+      "customer-research"
+    ]
+  },
+  "first_prompt": "Run the customer-interview-kit recipe. I am building: <describe your idea> and I want to talk to: <who>",
+  "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "starter",
+  "related": [
+    "validate-an-idea",
+    "user-research-synthesis",
+    "launch-a-product"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
 }

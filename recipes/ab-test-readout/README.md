@@ -2,7 +2,7 @@
 
 Turn the numbers from a finished A/B test into a fair verdict, the caveats, and a one-page readout your team can act on.
 
-**For:** analyst · **Time:** 20 min · **Needs:** code execution
+**For:** marketer · **Time:** 20 min · **Needs:** code execution
 
 ## Steps
 

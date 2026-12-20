@@ -1,102 +1,120 @@
 {
- "slug": "seo-site-audit",
- "title": "SEO site audit",
- "one_liner": "Find why a site is not ranking and get a prioritised fix list.",
- "audience": "marketer",
- "time_estimate": "40 min",
- "needs": [
-  "internet access",
-  "code execution (optional; if the skill helper scripts are missing, fetch pages directly)"
- ],
- "inputs": [
-  {
-   "name": "website_url",
-   "ask": "Which website should we audit?",
-   "required": true
-  }
- ],
- "outputs": [
-  "audit.md",
-  "technical.md",
-  "content-briefs.md",
-  "schema-fixes.md",
-  "sitemap-notes.md"
- ],
- "steps": [
-  {
-   "id": "audit",
-   "skill": "seo-audit",
-   "goal": "Find out why the site is not ranking or lost traffic.",
-   "takes": [
-    "website_url"
-   ],
-   "produces": "audit.md",
-   "checkpoint": true,
-   "how": "Rank the problems by impact. For each of the three most valuable pages, name one target keyword; step 3 needs it. If you cannot fetch the site, say so and work only from what the person pastes. If best-selling product or page names are unknown, mark them [to confirm] and ask the person for them. Do not write test or approval notes such as 'pre-approved for this test' into audit.md; the checkpoint line records the person's approval, or leave it out. Mark dated claims about Google's behaviour (FAQ rich results, SearchAction, crawl and size limits, the Mobile-Friendly tool) as 'check current Google docs'. Do not add facts about the site that you did not see; mark them [to confirm]. No contrast phrasing."
-  },
-  {
-   "id": "technical",
-   "skill": "seo-technical",
-   "goal": "Check speed, rendering and security headers (the audit already covers crawling and indexing).",
-   "takes": [
-    "website_url",
-    "audit.md"
-   ],
-   "produces": "technical.md",
-   "checkpoint": false,
-   "how": "Do not repeat crawling, indexing, redirect or status-code checks; link to audit.md instead. If the skill's helper scripts (for example a CLAUDE_PLUGIN_ROOT script) are not installed, read its SKILL.md and follow it directly: fetch the pages yourself, and state what you could not check. Mark dated claims about Google limits or tools 'check current Google docs'."
-  },
-  {
-   "id": "briefs",
-   "skill": "seo-content-brief",
-   "goal": "Write briefs for the three highest-value pages to fix or create.",
-   "takes": [
-    "audit.md"
-   ],
-   "produces": "content-briefs.md",
-   "checkpoint": false,
-   "how": "If you cannot research live results, say so, skip competitor scoring and mark volumes and word counts [to confirm]. URL paths and slugs are placeholders marked [to confirm] unless the person gave them. Do not invent competitors, rankings or figures. Mark dated claims about Google 'check current Google docs'. No contrast phrasing."
-  },
-  {
-   "id": "schema",
-   "skill": "schema",
-   "goal": "Check and suggest structured data for the key pages.",
-   "takes": [
-    "website_url",
+  "slug": "seo-site-audit",
+  "title": "SEO site audit",
+  "one_liner": "Find why a site is not ranking and get a prioritised fix list.",
+  "audience": "marketer",
+  "time_estimate": "40 min",
+  "needs": [
+    "internet access",
+    "code execution (optional; if the skill helper scripts are missing, fetch pages directly)"
+  ],
+  "inputs": [
+    {
+      "name": "website_url",
+      "ask": "What is your website address? Type the address a customer would type to reach your shop (for example www.yourshop.com). Please do not paste a login or admin page, and never share passwords.",
+      "required": true
+    },
+    {
+      "name": "what_changed",
+      "ask": "Did anything change on your site around when visitors dropped (new design, new platform, new web address, moved pages)? Roughly when, and how much did visits fall? A guess is fine, or say skip.",
+      "required": false
+    },
+    {
+      "name": "key_pages",
+      "ask": "Which products or pages matter most to you, such as your best sellers? Say skip if you are not sure.",
+      "required": false
+    },
+    {
+      "name": "search_console",
+      "ask": "Do you have Google Search Console set up for this site? It is a free Google tool that shows which pages Google can and cannot find. Answer yes, no or not sure.",
+      "required": false
+    }
+  ],
+  "outputs": [
     "audit.md",
-    "content-briefs.md"
-   ],
-   "produces": "schema-fixes.md",
-   "checkpoint": false,
-   "how": "Reuse the page titles from content-briefs.md for the examples. URL paths and example values (slugs, stock status, prices) are placeholders marked [to confirm] unless given in the input. Mark dated claims about Google (FAQ rich results, SearchAction) 'check current Google docs'."
+    "technical.md",
+    "content-briefs.md",
+    "schema-fixes.md",
+    "sitemap-notes.md"
+  ],
+  "steps": [
+    {
+      "id": "audit",
+      "skill": "seo-audit",
+      "goal": "Find out why the site is not ranking or lost traffic.",
+      "takes": [
+        "website_url",
+        "what_changed",
+        "key_pages",
+        "search_console"
+      ],
+      "produces": "audit.md",
+      "checkpoint": true,
+      "how": "If the address contains /admin, /wp-admin or /login, say it looks like a private login page and ask again for the public address. Write for a shop owner: explain each term (canonical, redirect, indexing, sitemap, Search Console) in brackets once. Each problem gets what is wrong, how to check it, how to fix it. Rank by impact, using what_changed as the main clue. If the platform is Shopify, name Online Store > Navigation > URL Redirects for old addresses. If search_console is no or not sure, add one line on setting it up free. Put the three most valuable pages and one keyword each in a table headed 'Pages used by later steps' (use key_pages; if blank, [to confirm], do not ask again). Attribute a cause to the owner only if they said it; otherwise write 'common after a move [to confirm]'. If you cannot open the site, start with 'I could not open your site, so this is based on what you told me, not on measurements.' Never write 'simulated', 'fictional' or approval notes. Do not mention later files."
+    },
+    {
+      "id": "technical",
+      "skill": "seo-technical",
+      "goal": "Check speed, rendering and security headers (the audit already covers crawling and indexing).",
+      "takes": [
+        "website_url",
+        "audit.md"
+      ],
+      "produces": "technical.md",
+      "checkpoint": false,
+      "how": "Do not repeat crawling, indexing, redirect or status-code checks; link to audit.md instead. If the site could not be opened in step 1, first ask whether to build the remaining files from the description only. If helper scripts are missing, read the skill's SKILL.md and follow it directly, and state what you could not check. Write in the plain style of audit.md: explain each tool name once (for example 'PageSpeed Insights: a free Google page that scores how fast a page loads'). Give no size or crawl limits as numbers; for dated Google claims name the source page, for example developers.google.com/search/docs."
+    },
+    {
+      "id": "briefs",
+      "skill": "seo-content-brief",
+      "goal": "Write briefs for the three pages named in 'Pages used by later steps' in audit.md.",
+      "takes": [
+        "audit.md"
+      ],
+      "produces": "content-briefs.md",
+      "checkpoint": false,
+      "how": "Use only those pages and keywords. A new page the audit did not recommend goes under 'Ideas for later' in one line, with no brief. If you cannot research live results, say so, skip competitor scoring and mark volumes and word counts [to confirm]. URL paths are placeholders marked [to confirm]. Do not invent competitors, rankings or figures. No contrast phrasing."
+    },
+    {
+      "id": "schema",
+      "skill": "schema",
+      "goal": "Check and suggest structured data for the key pages.",
+      "takes": [
+        "website_url",
+        "audit.md",
+        "content-briefs.md"
+      ],
+      "produces": "schema-fixes.md",
+      "checkpoint": false,
+      "how": "Reuse the page titles from content-briefs.md and skip pages not in 'Pages used by later steps'. Keep placeholders out of valid-looking JSON values: write \"price\": \"REPLACE_WITH_PRICE\", and leave out availability unless the person gave stock status. Put a line above each block: 'Do not paste until every REPLACE_ value is filled in.' Name the source page for dated Google claims such as FAQ rich results."
+    },
+    {
+      "id": "sitemap",
+      "skill": "seo-sitemap",
+      "goal": "Check the sitemap and note what to change.",
+      "takes": [
+        "website_url"
+      ],
+      "produces": "sitemap-notes.md",
+      "checkpoint": false,
+      "how": "If helper scripts are not installed, read the skill's SKILL.md and follow it directly: fetch /robots.txt and /sitemap.xml yourself, and state what you could not check. Write in the plain style of audit.md and explain lastmod and similar terms once. Name the source page for dated Google sitemap claims; give no limits as numbers."
+    }
+  ],
+  "fallbacks": {
+    "schema": [
+      "seo-schema"
+    ]
   },
-  {
-   "id": "sitemap",
-   "skill": "seo-sitemap",
-   "goal": "Check the sitemap and note what to change.",
-   "takes": [
-    "website_url"
-   ],
-   "produces": "sitemap-notes.md",
-   "checkpoint": false,
-   "how": "If helper scripts are not installed, read the skill's SKILL.md and follow it directly: fetch /robots.txt and /sitemap.xml yourself, and state what you could not check. Mark dated claims about Google sitemap limits 'check current Google docs'."
-  }
- ],
- "fallbacks": {
-  "schema": [
-   "seo-schema"
+  "first_prompt": "Run the seo-site-audit recipe for: <my website address>. If you cannot open the site, still give me a plan from my description and say clearly what you could not check.",
+  "version": "1.0.0",
+  "category": "market-and-grow",
+  "difficulty": "standard",
+  "added": "2026-12-01",
+  "featured": false,
+  "next": [
+    {
+      "recipe": "seo-article-from-keyword",
+      "why": "After the repairs, write one new article for a keyword from the audit, using your own real experience."
+    }
   ]
- },
- "first_prompt": "Run the seo-site-audit recipe for: <my website address>. If the site cannot be reached, still produce a plan from my description, marked as simulated.",
- "version": "1.0.0",
- "category": "market-and-grow",
- "difficulty": "standard",
- "added": "2026-12-01",
- "featured": false,
- "next": [
-  {
-   "recipe": "seo-article-from-keyword",
-   "why": "Write the first article the audit recommends."
-  }
- ]
 }

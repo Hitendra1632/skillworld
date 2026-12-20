@@ -8,8 +8,8 @@ Start from a half-formed idea and end with a clear one-page brief, a short requi
 
 1. **interview-me** (addyosmani): Sharpen the idea into a short statement of what you really want, for whom, what success looks like and what is out of scope.
 2. **product-manager-toolkit** (davila7): Write a one-page requirements doc: problem, solution, why now, success measures, scope and open questions.
-3. **to-spec** (mattpocock): List the user stories (who wants what, so that what) and what is out of scope.
-4. **product-manager-toolkit** (davila7): Rank the features so you know what to build first, using simple scores for reach, impact, confidence and effort.
+3. **to-spec** (mattpocock): List the user stories (who wants what, so that what), the background work the feature needs, and what is out of scope.
+4. **product-manager-toolkit** (davila7): Rank the features with a simple scoring called RICE (reach, impact, confidence, effort) so you know what to build first.
 
 ## Try it
 

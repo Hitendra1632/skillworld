@@ -1,6 +1,8 @@
 # Input (fictional)
 
-goal_and_audience: The "Plans" screen of FitLog, a made-up workout tracker. Users are casual gym-goers choosing between Free and Pro. They should pick a plan.
+audience: Casual gym-goers choosing between Free and Pro.
+goal: Pick a plan.
+screen context: The "Plans" screen of FitLog, a made-up workout tracker.
 constraints: Brand colour is deep teal. Logo must stay.
 
 screen (described; EXAMPLE):

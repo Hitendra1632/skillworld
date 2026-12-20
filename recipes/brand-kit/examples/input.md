@@ -1,5 +1,7 @@
 # Input (MADE UP)
 
-- business_description: "Fernhill Roasters, a small two-person specialty coffee roastery in a mid-size town, selling beans online and at a weekend market. Customers: home brewers aged 25-45 who want honest, traceable coffee without snobbery. Should feel warm, earthy, plain-spoken, a little playful."
-- Assumed answers instead of interactive questions: no existing logo, English only, print poster A3 portrait.
+- business_description: "Fernhill Roasters sells specialty coffee beans to home brewers aged 25-45. Feel: warm, earthy, plain-spoken."
+- order_and_contact: skipped (poster gets a visible '[add your ordering details here]' line)
+- extras: no logo, English only, A3 portrait poster
+- banner_platforms: skipped (defaults to website header and Instagram post)
 - Checkpoints reached; approved in this example.

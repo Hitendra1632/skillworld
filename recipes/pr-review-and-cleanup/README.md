@@ -12,4 +12,4 @@ Review a code change from several angles, fix what must be fixed, simplify it, a
 
 ## Try it
 
-> Run the pr-review-and-cleanup recipe. The change is <branch or files>. It is meant to <goal>. The code is in <folder>.
+> Run the pr-review-and-cleanup recipe. The change is <branch or files>. It is meant to <goal>. The code is in <folder>. Tests run with <command>.

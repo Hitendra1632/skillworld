@@ -1,88 +1,86 @@
 {
- "slug": "big-purchase-decision",
- "title": "Decide on a big purchase",
- "one_liner": "Work out what you need, score your options in a spreadsheet and get a tough second opinion before you spend.",
- "audience": "everyday",
- "time_estimate": "30 min",
- "needs": [
-  "code execution",
-  "Python library openpyxl (for the .xlsx step)"
- ],
- "inputs": [
-  {
-   "name": "what_to_buy",
-   "ask": "What are you thinking of buying, and why now (for example a washing machine, a laptop, a used car, a sofa)?",
-   "required": true
-  },
-  {
-   "name": "options",
-   "ask": "List the options you are looking at, with price and anything you know about each (size, features, warranty, running costs). Paste from shop pages if you like.",
-   "required": true
-  },
-  {
-   "name": "budget_and_limits",
-   "ask": "Your budget, and any must-haves (size, brand you avoid, delivery date, space at home).",
-   "required": true
-  }
- ],
- "outputs": [
-  "needs.md",
-  "options-matrix.xlsx",
-  "second-opinion.md"
- ],
- "steps": [
-  {
-   "id": "needs",
-   "skill": "interview-me",
-   "goal": "Pin down what you actually need versus what shops make you think you need.",
-   "takes": [
-    "what_to_buy",
-    "budget_and_limits"
-   ],
-   "produces": "needs.md",
-   "checkpoint": true,
-   "how": "This skill is interactive: ask at most 3 questions, one at a time, each with your best guess attached. Read the inputs first and do not ask what they answer. If the inputs answer everything or the run is unattended, ask nothing: record your guessed answers in needs.md under 'Assumed' and mark the checkpoint 'not reviewed'. Write the restated needs (must-haves, nice-to-haves, deal-breakers, the budget ceiling, and weights adding to 100%) directly into needs.md in the output folder. Do not save anywhere else and do not hand off. Under 'Assumed', list every weight the inputs do not state. Do not add facts, prices or preferences the inputs do not give; mark any guess [to confirm]. No contrast phrasing."
-  },
-  {
-   "id": "matrix",
-   "skill": "xlsx",
-   "goal": "Build a spreadsheet that scores each option against your weights and shows the full cost over the years you will use it.",
-   "takes": [
-    "options",
-    "needs.md"
-   ],
-   "produces": "options-matrix.xlsx",
-   "checkpoint": false,
-   "how": "Keep the workbook small. First apply the deal-breakers in needs.md: an option that fails one (for example delivery too late or over budget) is marked out and not scored. Sheet 1: cost over the years of use (price plus running costs; repairs if known), counted once. Sheet 2: the weights from needs.md, one row per option, scores 1-10 and the weighted total by formula. Use only prices and facts from the options input; leave unknown cells empty and highlighted rather than guessing. Add a short legend saying which cells to edit. Recalculate and make sure there are no formula errors. Score cost proportionally: cost score = 10 * lowest total / this option's total, so a small cost gap gives a small score gap. For warranty, capacity and fit margin use fixed anchors written in the legend (for example fit margin = spare cm: 0 = 1, 5+ = 10; warranty: 1 year = 3, 5 years = 10). If openpyxl or code execution is missing, write options-matrix.csv (a fallback file, not a separate output) with the same columns, a first line 'SIMULATED / hand-computed totals', and totals worked out by hand. Do not mention SUMPRODUCT or editable formulas in the CSV; say 'recompute totals by hand after editing'. Say which library to install. Check any claim about a weight tipping point against the sheet's own scores before stating it."
-  },
-  {
-   "id": "second-opinion",
-   "skill": "idea-refine",
-   "goal": "Stress-test the leading choice: the strongest case against it, what you may be assuming, and whether to wait.",
-   "takes": [
-    "needs.md",
-    "options-matrix.xlsx"
-   ],
-   "produces": "second-opinion.md",
-   "checkpoint": true,
-   "how": "Use the skill's divergent then convergent thinking on the decision in the files named (if the matrix was written as options-matrix.csv, use that); the output is advisory. Argue the strongest case against the favourite and ask what would change the answer. Do not save notes outside the output folder. End with a short verdict and one line: 'Check prices and reviews yourself before you pay; this does not look them up.' Only state a threshold or tipping point if the matrix scores support it; otherwise mark it [to confirm]. Do not extend a quote or figure about one item (such as a repair cost for the old machine) to another item unless marked [to confirm]. Say plainly that cost scores scale proportionally. No contrast phrasing."
-  }
- ],
- "fallbacks": {
+  "slug": "big-purchase-decision",
+  "title": "Decide on a big purchase",
+  "one_liner": "Work out what you need, score your options in a spreadsheet and get a tough second opinion before you spend.",
+  "audience": "everyday",
+  "time_estimate": "30 min",
   "needs": [
-   "brainstorming"
+    "code execution",
+    "Python library openpyxl (for the spreadsheet step; a .csv table is made without it)"
   ],
-  "second-opinion": [
-   "brainstorming"
-  ]
- },
- "first_prompt": "Run the big-purchase-decision recipe. I am thinking of buying: <item> and my options are: <list>",
- "version": "1.0.0",
- "category": "everyday-life",
- "difficulty": "starter",
- "related": [
-  "choose-between-job-offers"
- ],
- "featured": false,
- "added": "2026-12-20"
+  "inputs": [
+    {
+      "name": "what_to_buy",
+      "ask": "What are you thinking of buying, and why now (for example a washing machine, a laptop, a used car, a sofa)?",
+      "required": true
+    },
+    {
+      "name": "options",
+      "ask": "List the options you are looking at, with the price and anything you know about each (size, features, warranty). Paste from shop pages if you like. Also note any extras you would have to buy and any yearly running costs. Leave out anything you do not know; I will mark it unknown, not guess.",
+      "required": true
+    },
+    {
+      "name": "budget_and_limits",
+      "ask": "What is your budget, and is that the most you can spend? Add how many years you hope to keep it and any must-haves (size, brand you avoid, delivery date, space at home). Say 'don't know' for anything you are unsure about.",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "needs.md",
+    "options-matrix.xlsx",
+    "second-opinion.md"
+  ],
+  "steps": [
+    {
+      "id": "needs",
+      "skill": "interview-me",
+      "goal": "Write down what you really need, what is a hard no, and how much each thing counts.",
+      "takes": [
+        "what_to_buy",
+        "budget_and_limits"
+      ],
+      "produces": "needs.md",
+      "checkpoint": true,
+      "how": "This skill is interactive: ask at most 3 questions, one at a time, each with your best guess attached. Read the inputs first and do not ask what they answer. A budget given as 'max', 'up to' or 'no more than' is a hard ceiling: record it and do not ask. Use the questions for what the item must handle day to day and what they would pay extra for. An off-topic reply gets the same question once more and counts as one question. If the inputs answer everything or the run is unattended, ask nothing: record your guessed answers in needs.md under 'Assumed' and mark the checkpoint 'not reviewed'. Write the restated needs (must-haves, nice-to-haves, hard nos, the budget ceiling, and weights adding to 100%) directly into needs.md in the output folder. Do not save anywhere else and do not hand off. Before showing weights, explain once: 'weight = how much each thing counts in the final score, all adding to 100%', and say 'hard no' for deal-breaker. Under 'Assumed', list every weight the inputs do not state. Do not add facts, prices or preferences the inputs do not give; mark any guess [to confirm]. When asked to change a weight, say which weights moved and by how much, naming the trade-off in one line before re-confirming. Write to the buyer as \"you\", never \"the person\". No contrast phrasing."
+    },
+    {
+      "id": "matrix",
+      "skill": "xlsx",
+      "goal": "Build a scoring sheet (a spreadsheet, or a table file if the spreadsheet tool is missing) that scores each option and shows the real cost over the years you will keep it.",
+      "takes": [
+        "options",
+        "needs.md"
+      ],
+      "produces": "options-matrix.xlsx",
+      "checkpoint": false,
+      "how": "Keep the workbook small. First apply the hard nos in needs.md: an option that fails one (for example delivery too late or over budget) is marked out and not scored. Sheet 1: cost over the years of use (price plus running costs; repairs if known), counted once. Sheet 2: the weights from needs.md, one row per option, scores 1-10 and the weighted total by formula. Use only prices and facts from the options input; leave unknown cells empty and highlighted rather than guessing. Add a short legend saying which cells to edit. Recalculate and make sure there are no formula errors. Score cost proportionally: cost score = 10 * lowest total / this option's total, so a small cost gap gives a small score gap. For warranty, capacity and fit margin use fixed anchors written in the legend as 'fixed points we agreed for scoring' (for example fit margin = spare cm: 0 = 1, 5+ = 10; warranty: 1 year = 3, 5 years = 10); list only anchors an option in play needs. In the chat summary say which scores rest on anchors you chose and that they can be changed. List facts that matter but were given for no option (for example battery, screen, processor) under 'Not scored' in the legend. If running costs, repairs and extras are all unknown, say in the legend and in chat: 'The total over the years is just the price, because nothing else was given.' If openpyxl or code execution is missing, say so in the plan and name the file the buyer will get instead: options-matrix.csv (a fallback file, not a separate output), which opens in Excel, Numbers or Google Sheets. In the CSV write UNKNOWN in empty cells (no colours, no years cell unless one exists), start with the line 'Totals worked out by hand, not by a spreadsheet formula', and say 'recompute totals by hand after editing'; do not mention SUMPRODUCT. Say which library to install. Check any claim about a weight tipping point against the sheet's own scores before stating it."
+    },
+    {
+      "id": "second-opinion",
+      "skill": "idea-refine",
+      "goal": "Stress-test the leading choice: the strongest case against it, what you may be assuming, and whether to wait.",
+      "takes": [
+        "needs.md",
+        "options-matrix.xlsx"
+      ],
+      "produces": "second-opinion.md",
+      "checkpoint": true,
+      "how": "Use the skill's divergent then convergent thinking on the decision in the files named (if the matrix was written as options-matrix.csv, use that); the output is advisory. Argue the strongest case against the favourite and ask what would change the answer. Do not save notes outside the output folder. Write to the buyer as \"you\", never \"the person\". With only prices and no running costs, the ranking does not depend on years of use: do not say it does; years matter only if running costs or repairs are known. Say a tipping point in plain words, for example 'if saving money counted for about 60% of the decision, the cheaper option would edge ahead', with the sheet's two totals; otherwise mark it [to confirm]. Say plainly that cost scores scale proportionally. Do not extend a quote or figure about one item (such as a repair cost for the old machine) to another unless marked [to confirm]. End with a short verdict, 2 or 3 things to check before paying (from 'What would change the answer'), and one line: 'Check prices and reviews yourself before you pay; this does not look them up.' No contrast phrasing."
+    }
+  ],
+  "fallbacks": {
+    "needs": [
+      "brainstorming"
+    ],
+    "second-opinion": [
+      "brainstorming"
+    ]
+  },
+  "first_prompt": "Run the big-purchase-decision recipe. I am thinking of buying: <item> and my options are: <list>",
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "related": [],
+  "featured": false,
+  "added": "2026-12-20"
 }

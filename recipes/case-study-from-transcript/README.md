@@ -13,4 +13,4 @@ Turn a recorded or typed customer conversation into a case study that uses their
 
 ## Try it
 
-> Run the case-study-from-transcript recipe. My product: <one sentence>. I will paste the customer transcript when asked.
+> Run the case-study-from-transcript recipe. My product: <one sentence>. I will paste the customer transcript and tell you what the customer agreed to.

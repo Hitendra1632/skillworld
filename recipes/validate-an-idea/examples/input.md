@@ -1,6 +1,7 @@
 # Inputs (MADE UP for this example run)
 
 - idea: "QuoteKit: a mobile app for solo tradespeople (plumbers, electricians, handymen) to build and send a professional quote by text message in under 2 minutes, with a link the customer can accept and pay a deposit through."
+- known_competitors: none given.
 - customer_notes (invented, illustrative only, not real research):
   - "I quote on the van seat at night, half the time I forget." (tradesperson 1)
   - "Customers go with whoever replies first." (tradesperson 2)

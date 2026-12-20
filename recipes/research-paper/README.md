@@ -2,7 +2,7 @@
 
 Find sources, review the literature, polish your draft, critique it and make talk slides.
 
-**For:** student · **Time:** 60 min · **Needs:** internet access, code execution (python-pptx is optional: without it you get a labelled SIMULATED slides outline)
+**For:** student · **Time:** 60 min · **Needs:** internet access (OpenAlex and ERIC are queried live), code execution (python-pptx is optional: without it you get a labelled SIMULATED slides outline)
 
 ## Steps
 

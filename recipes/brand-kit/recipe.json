@@ -10,12 +10,22 @@
  "inputs": [
   {
    "name": "business_description",
-   "ask": "What is the business, who is it for, and what should it feel like?",
+   "ask": "In a sentence or two: what do you sell, who buys it, and what three words should people use to describe how it feels? (for example: sourdough, neighbours, cozy)",
    "required": true
   },
   {
+   "name": "order_and_contact",
+   "ask": "How do people order and collect from you (pickup day, delivery area, Instagram or website name, phone)? Skip anything you do not have yet; 'skip' leaves a fill-in line on the poster.",
+   "required": false
+  },
+  {
+   "name": "extras",
+   "ask": "Do you have a logo, a photo of your food, or a poster size in mind (A4 is the default)? Is there anything you never want said? Say 'skip' to use the defaults.",
+   "required": false
+  },
+  {
    "name": "banner_platforms",
-   "ask": "Which banners do you need (for example LinkedIn, website header, Instagram)? (optional)",
+   "ask": "Where will you show your brand online (for example Instagram, Facebook page, your own website, LinkedIn)? Not sure? Say 'skip' and I will pick.",
    "required": false
   }
  ],
@@ -32,11 +42,12 @@
    "skill": "brand",
    "goal": "Define the brand voice, messaging and visual identity.",
    "takes": [
-    "business_description"
+    "business_description",
+    "order_and_contact"
    ],
    "produces": "brand-guide.md",
    "checkpoint": true,
-   "how": "Write brand-guide.md directly; do not run scripts or create other files. Use only facts from the input. Mark any claim not in the input (cadence, market day, web handle, sourcing practices) [to confirm] or leave it out. 'Traceable' and 'honest' describe what customers want, not proven practices: do not state them as claims the business meets without [to confirm]. Inferences such as 'roasted by the two of us' need the same [to confirm]. No contrast phrasing."
+   "how": "Write brand-guide.md directly; do not run scripts or create other files. Use only facts from the input and keep their wording: do not add adjectives (\"families\" stays \"families\"). Mark any claim not given (pickup day, ordering method, handle, sourcing, delivery area) [to confirm] or leave it out; do not write voice rules that assume an unstated fact. No contrast phrasing: no \"not X but Y\", \"never X\", \"X, without Y\" lines. At the approval point ask: does this sound like you, and is anything missing or wrong? Offer one warmer line drawn only from their words. Use plain words: \"short design instruction sheet\", \"approval point\", \"colours and fonts\"."
   },
   {
    "id": "theme",
@@ -47,7 +58,7 @@
    ],
    "produces": "theme-choice.md",
    "checkpoint": false,
-   "how": "Choose a preset yourself and explain the choice in two sentences; do not ask the person to look through a showcase. Use the preset's palette and fonts only; ignore slide and showcase instructions."
+   "how": "Choose a preset yourself and explain the choice in two sentences; do not ask the person to look through a showcase. Use the preset's palette and fonts only; ignore slide and showcase instructions. Show the person the theme name, its colours as hex codes and the two fonts in one short message; if they dislike it, pick another preset. If a font is not installed, say which fallback is used and why."
   },
   {
    "id": "visual",
@@ -59,7 +70,7 @@
    ],
    "produces": "visual-rules.md",
    "checkpoint": false,
-   "how": "Colour rule: count Sage, Olive and any fill, including a Forest Green fill; at most 3 counted colours per piece. The text colour and page background are free. The banner and poster must follow the same rule. Say so in visual-rules.md."
+   "how": "Name the theme's accent colours (everything except text and page background). At most 3 accent colours per piece; banner and poster follow the same rule. Say so in visual-rules.md only; never mention the colour-count rule to the person."
   },
   {
    "id": "banner",
@@ -68,11 +79,13 @@
    "takes": [
     "brand-guide.md",
     "theme-choice.md",
-    "banner_platforms"
+    "banner_platforms",
+    "order_and_contact",
+    "extras"
    ],
    "produces": "banner-brief.md",
    "checkpoint": false,
-   "how": "If banner_platforms is blank, default to website header, LinkedIn cover and Instagram post. A written brief only is acceptable; do not render images. Mark sizes and any claim not in the input [to confirm]. Follow the colour rule in visual-rules.md. No contrast phrasing."
+   "how": "If banner_platforms is blank, default to website header and Instagram post; add a LinkedIn cover only if the business sells to other businesses or the person names it. The output is a written instruction sheet, not images: say so in one plain sentence and that it can go to a designer or into Canva. Take each size from banner-design's size list; mark only unlisted sizes and claims not in the input [to confirm]. Ask the person nothing new; use their answers so far. Follow the colour rule in visual-rules.md. No contrast phrasing."
   },
   {
    "id": "poster",
@@ -80,11 +93,13 @@
    "goal": "Create a poster as a PDF using the theme.",
    "takes": [
     "brand-guide.md",
-    "theme-choice.md"
+    "theme-choice.md",
+    "order_and_contact",
+    "extras"
    ],
    "produces": "poster.pdf",
    "checkpoint": true,
-   "how": "Use FreeSans and FreeSerif if installed; otherwise fall back to Helvetica and Times Bold and note the fallback in the brand outputs. Follow the colour rule in visual-rules.md. Keep the headline clear of colour bands and check the preview image. No design-philosophy .md needed; skip it. If no PDF library is installed, hand-write a simple PDF; if you cannot create a PDF or image, write poster.md as a layout outline (headline, sub-line, blocks, colours, fonts) and say so. Print only facts from the input. Any draft tagline or headline not given in the input must carry a visible [to confirm] on the poster itself, or build the headline only from input phrases (for example 'Honest, traceable coffee, without the snobbery.'). No contrast phrasing."
+   "how": "Use FreeSans and FreeSerif if installed; otherwise fall back to Helvetica and Times Bold and note the fallback in the brand outputs. Follow the colour rule in visual-rules.md; use only theme colours for text, body text at least 14 pt. Put the headline and sub-line in the upper two thirds and the ordering details in the lower band; if none were given, print a visible '[add your ordering details here]' line, leaving no empty bottom third. Check the preview image, then show it to the person (or give the full path to poster.pdf) before asking for approval. Tell them it is text and colour only, no photos, and a photo can be added later. No design-philosophy .md needed. If no PDF library is installed, hand-write a simple PDF; if you cannot create a PDF or image, write poster.md as a layout outline and say so. Print only facts from the input; any headline or tagline not given must carry a visible [to confirm] on the poster. No contrast phrasing."
   }
  ],
  "fallbacks": {},
@@ -97,7 +112,7 @@
  "next": [
   {
    "recipe": "launch-a-product",
-   "why": "Use your new look in the launch."
+   "why": "Use your new look in the launch (works best if you already have a product list or prices)."
   }
  ]
 }

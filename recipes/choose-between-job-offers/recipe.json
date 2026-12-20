@@ -1,103 +1,106 @@
 {
- "slug": "choose-between-job-offers",
- "title": "Choose between two job offers",
- "one_liner": "Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision.",
- "audience": "jobseeker",
- "time_estimate": "30 min",
- "needs": [
-  "code execution",
-  "docx tooling (python-docx or docx npm), or the raw-XML fallback"
- ],
- "inputs": [
-  {
-   "name": "offers",
-   "ask": "Paste the details of each offer: pay, bonus, any shares, time off, hours, location, and anything promised in the interviews. Two or three offers is ideal.",
-   "required": true
-  },
-  {
-   "name": "my_situation",
-   "ask": "What is going on in your life right now that affects this choice (money needs, family, moving, how long you want to stay)? A few lines is fine.",
-   "required": false
-  },
-  {
-   "name": "decision_deadline",
-   "ask": "When do you have to answer? (optional)",
-   "required": false
-  }
- ],
- "outputs": [
-  "priorities.md",
-  "offer-comparison.md",
-  "stress-test.md",
-  "decision-memo.docx"
- ],
- "steps": [
-  {
-   "id": "priorities",
-   "skill": "interview-me",
-   "goal": "Find out what you really want from the next job, and how much each thing weighs.",
-   "takes": [
-    "offers",
-    "my_situation"
-   ],
-   "produces": "priorities.md",
-   "checkpoint": true,
-   "how": "Read the skill's SKILL.md and follow it directly with the inputs given. If there is no live user, do not ask questions: write best guesses and say so, even though the skill prefers interaction. With a live user, ask at most 4 questions, one at a time, each with your best guess attached. Read the offers and my_situation first so you do not ask what they already answer. Write the restated priorities (outcome, must-haves, deal-breakers, out of scope, and weights that add up to 100%) directly into priorities.md in the output folder. Do not save anywhere else and do not hand off to other skills. Label a weight [confirmed] only if the input states it or a live user said it. A weight you guessed is [assumed], even when it follows a stated preference. Facts given in the input, such as the deadline, are not guessed answers; list under 'guessed answers' only what you guessed. No contrast phrasing."
-  },
-  {
-   "id": "compare",
-   "skill": "offer-comparison-analyzer",
-   "goal": "Compare the offers side by side: total yearly pay, perks, growth, risk and a weighted score.",
-   "takes": [
-    "offers",
-    "priorities.md"
-   ],
-   "produces": "offer-comparison.md",
-   "checkpoint": false,
-   "how": "Use the weights in priorities.md for the scoring step instead of the skill's default weights. If a number is missing from the offers (for example the value of shares), ask for it or write 'unknown' and leave it out of the totals. Never invent figures. Show every calculation so the person can check it. Do not give a final recommendation in this file; list the key differences and the things to clarify with each company. State every assumed constant (working weeks per year, working days per year) next to its calculation and mark it [assumed]. If the commute is not given as each way or return, show both readings and put the question in the clarify list. Add a note that the 1 to 5 scores are judgement, not measurement; if totals are within about 0.1, say 'too close to call on score' and lead with the unknowns."
-  },
-  {
-   "id": "stress-test",
-   "skill": "idea-refine",
-   "goal": "Stress-test the leading choice: the strongest case against it, what you may be assuming, and whether to wait.",
-   "takes": [
-    "offer-comparison.md",
-    "priorities.md"
-   ],
-   "produces": "stress-test.md",
-   "checkpoint": true,
-   "how": "Name the favourite first (the higher weighted score, or 'none' if too close) before anything else. Use the skill's divergent then convergent thinking on the decision in the files named; the output is advisory. Produce: the named favourite, the strongest case against it, the assumptions it rests on, what would change the answer, and a wait-or-decide verdict. Mark any trigger threshold (for example months of runway) as [placeholder]. Do not save notes outside the output folder. End with one line: 'Advice to think with, not a decision for you.'"
-  },
-  {
-   "id": "memo",
-   "skill": "docx",
-   "goal": "Turn the result into a one-page decision memo you can keep or share with family or a mentor.",
-   "takes": [
+  "slug": "choose-between-job-offers",
+  "title": "Choose between two job offers",
+  "one_liner": "Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision.",
+  "audience": "jobseeker",
+  "time_estimate": "30 min",
+  "needs": [
+    "code execution",
+    "docx tooling (python-docx or docx npm), or the raw-XML fallback"
+  ],
+  "inputs": [
+    {
+      "name": "offers",
+      "ask": "Paste the details of each offer (two or three is ideal): company and role, pay with the currency and whether it is per year or per month, bonus, shares, health or retirement benefits, time off, hours, location, notice period and start date, and anything promised in interviews. If you are unsure of a number, write \"not sure\" next to it and do not guess.",
+      "required": true
+    },
+    {
+      "name": "my_situation",
+      "ask": "A few lines about your situation. Include if you can: roughly how many months you could pay your bills without a salary, whether anyone depends on your income, and how long you want to stay in the next job. Example: \"About 4 months of savings, partner also works, want 3+ years.\" A rough number is fine. Type \"skip\" and I will work from the offers alone and mark what I could not know.",
+      "required": false
+    },
+    {
+      "name": "decision_deadline",
+      "ask": "By what date do you have to give your answer? Example: \"Friday 9 January\". Type \"skip\" if you do not know and I will mark it [to confirm].",
+      "required": false
+    }
+  ],
+  "outputs": [
     "priorities.md",
     "offer-comparison.md",
-    "stress-test.md"
-   ],
-   "produces": "decision-memo.docx",
-   "checkpoint": false,
-   "how": "One page: the choice and why, the comparison table, the main risk of each offer, and 3 questions to ask the companies before you answer. Keep the figures exactly as in offer-comparison.md. Lead with the unknowns if the scores are too close to call, and list any open commute or assumption questions. If the docx tooling (docx npm package or python-docx) is missing, build the file from raw WordprocessingML with a styles part, or use the pdf fallback. Mark any [assumed] constant behind a figure shown in the memo, such as the commute hours. Do not claim more than the input supports (say the team exists, not that she will lead it now). If no live user confirmed the weights, say the lean rests on [assumed] weights and keep the wording tentative, not 'decide by' firm. Do not add facts not in the files; write [to confirm] for anything missing. No contrast phrasing. After building, render or check the page count if tooling allows; otherwise say the one-page fit is unverified."
-  }
- ],
- "fallbacks": {
-  "memo": [
-   "pdf"
+    "stress-test.md",
+    "decision-memo.docx"
   ],
-  "stress-test": [
-   "andreessen"
-  ]
- },
- "first_prompt": "Run the choose-between-job-offers recipe. My offers are: <paste each offer>",
- "version": "1.0.0",
- "category": "get-hired",
- "difficulty": "starter",
- "related": [
-  "portfolio-case-study",
-  "validate-an-idea"
- ],
- "featured": false,
- "added": "2026-12-20"
+  "steps": [
+    {
+      "id": "priorities",
+      "skill": "interview-me",
+      "goal": "Find out what you really want from the next job, and how much each thing weighs.",
+      "takes": [
+        "offers",
+        "my_situation",
+        "decision_deadline"
+      ],
+      "produces": "priorities.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. If there is no live user, do not ask questions: write best guesses and say so. With a live user, ask at most 4 questions, one at a time, each with your best guess attached; read offers and my_situation first so you do not ask what they answer. Write the restated priorities (outcome, must-haves, deal-breakers, out of scope, weights adding up to 100%) directly into priorities.md. Where the skill's own rules conflict with this step (stopping the turn, offering saves or handoffs, saving to docs/), this step wins; never mention the skill's save paths. Put in quotation marks only words the person typed; anything else is [inferred] and listed under guessed answers. Deal-breakers and out of scope: list only what was said, otherwise write 'none stated'. Ask for each weight in plain words (for example 'Stability: how safe the job and company feel'). Label a weight [confirmed] only if the input states it or the person said or changed that weight; otherwise [assumed]. Facts given in the input, such as the deadline, are not guessed answers. No contrast phrasing."
+    },
+    {
+      "id": "compare",
+      "skill": "offer-comparison-analyzer",
+      "goal": "Compare the offers side by side: total yearly pay, perks, growth, risk and a weighted score.",
+      "takes": [
+        "offers",
+        "priorities.md"
+      ],
+      "produces": "offer-comparison.md",
+      "checkpoint": true,
+      "how": "Use the weights in priorities.md for the scoring step instead of the skill's default weights. If a number is missing from the offers (for example the value of shares), ask for it or write 'unknown' and leave it out of the totals. Never invent figures. Show every calculation so the person can check it. Do not give a final recommendation in this file; list the key differences and the things to clarify with each company. State only the assumed constants a calculation actually uses, next to that calculation, marked [assumed]. With a live user, ask once, in one short message, for any blank that changes a figure (commute each way or return, whether the bonus is guaranteed, days off, option terms) and accept 'don't know'; for blanks left unanswered, show both readings and list the question. Score a factor only from facts in the offers or the person's answers. If the only basis is company type or size, give 3 and write 'no information' in the reason; never write 'as described' unless the person described it. Say a team exists, not that the person will lead it. Add a note that the 1 to 5 scores are judgement, not measurement; if totals are within about 0.1, say 'too close to call on score' and lead with the unknowns. At the checkpoint show the 1 to 5 marks with a one-line reason each and ask 'Change any of these marks?'."
+    },
+    {
+      "id": "stress-test",
+      "skill": "idea-refine",
+      "goal": "Stress-test the leading choice: the strongest case against it, what you may be assuming, and whether to wait.",
+      "takes": [
+        "offer-comparison.md",
+        "priorities.md",
+        "decision_deadline"
+      ],
+      "produces": "stress-test.md",
+      "checkpoint": true,
+      "how": "Name the favourite first (the higher weighted score, or 'none' if too close) before anything else. Use the skill's divergent then convergent thinking on the decision in the files named; the output is advisory. Produce: the named favourite, the strongest case against it, the assumptions it rests on, what would change the answer, and a wait-or-decide verdict. Run two sensitivity tests: shift the heaviest weight (for example flexibility to 40%), and re-score every mark labelled 'no information' as 3; say whether the favourite changes. Use decision_deadline for the verdict: if given, say how many days are left to get written answers; if blank, say the verdict cannot be firm and ask the person to check the date. Mark any trigger threshold (for example months of runway) [placeholder] only when the person gave no figure; if they gave one, use it. Do not save notes outside the output folder. End with one line: 'Advice to think with, not a decision for you.'"
+    },
+    {
+      "id": "memo",
+      "skill": "docx",
+      "goal": "Turn the result into a one-page decision memo you can keep or share with family or a mentor.",
+      "takes": [
+        "priorities.md",
+        "offer-comparison.md",
+        "stress-test.md",
+        "decision_deadline"
+      ],
+      "produces": "decision-memo.docx",
+      "checkpoint": false,
+      "how": "One page: the choice and why, the comparison table, the main risk of each offer, and exactly 3 questions to ask the companies, one question each and each addressed to one named company. Put anything the person must check themselves (for example whether the commute is each way) under 'To check yourself'. Keep figures and wording exactly as in offer-comparison.md: write 'target 8%', never 'up to 8%'. Lead with the unknowns if the scores are too close to call, and list any open commute or assumption questions. Include the deadline and runway line from stress-test.md if present. If the docx tooling (docx npm package or python-docx) is missing, build the file from raw WordprocessingML with a styles part, or use the pdf fallback. Mark any [assumed] constant behind a figure shown in the memo, such as the commute hours. Do not claim more than the input supports (say the team exists, not that the person will lead it). If no live user confirmed the weights, say the lean rests on [assumed] weights and keep the wording tentative. Do not add facts not in the files; write [to confirm] for anything missing. No contrast phrasing. After building, check the page count if tooling allows; otherwise say the one-page fit is unverified."
+    }
+  ],
+  "fallbacks": {
+    "memo": [
+      "pdf"
+    ],
+    "stress-test": [
+      "andreessen"
+    ]
+  },
+  "first_prompt": "Run the choose-between-job-offers recipe. My offers are: <paste each offer>",
+  "version": "1.0.0",
+  "category": "get-hired",
+  "difficulty": "starter",
+  "related": [
+    "big-purchase-decision",
+    "make-writing-human"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
 }

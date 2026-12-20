@@ -8,10 +8,10 @@ Find why a site is not ranking and get a prioritised fix list.
 
 1. **seo-audit** (coreyhaines31): Find out why the site is not ranking or lost traffic.
 2. **seo-technical** (AgriciDaniel): Check speed, rendering and security headers (the audit already covers crawling and indexing).
-3. **seo-content-brief** (AgriciDaniel): Write briefs for the three highest-value pages to fix or create.
+3. **seo-content-brief** (AgriciDaniel): Write briefs for the three pages named in 'Pages used by later steps' in audit.md.
 4. **schema** (coreyhaines31): Check and suggest structured data for the key pages.
 5. **seo-sitemap** (AgriciDaniel): Check the sitemap and note what to change.
 
 ## Try it
 
-> Run the seo-site-audit recipe for: <my website address>. If the site cannot be reached, still produce a plan from my description, marked as simulated.
+> Run the seo-site-audit recipe for: <my website address>. If you cannot open the site, still give me a plan from my description and say clearly what you could not check.

@@ -2,7 +2,7 @@
   "slug": "messy-spreadsheet-to-report",
   "title": "Turn a messy spreadsheet into a clear report",
   "one_liner": "Find what is wrong in a messy spreadsheet, clean it with your approval, and get a summary workbook and a short report that answers your question.",
-  "audience": "analyst",
+  "audience": "anyone",
   "time_estimate": "30 min",
   "needs": [
     "code execution",
@@ -11,13 +11,18 @@
   "inputs": [
     {
       "name": "spreadsheet",
-      "ask": "Which spreadsheet or CSV file should we use? Give the file path.",
+      "ask": "Which spreadsheet or CSV file should we use? Give the folder and file name, for example Downloads/coffee-sales.csv. If you are not sure, right-click the file and copy its full path.",
       "required": true
     },
     {
       "name": "question",
-      "ask": "What do you want to find out from the data?",
+      "ask": "What do you want to find out from the data? For example: which product earns the most, which shop does best, or just what is wrong with the file. If it is vague, say it in your own words and I will ask one follow-up.",
       "required": true
+    },
+    {
+      "name": "date_order",
+      "ask": "If the file has dates like 03/02/2026, is that 3 February or 2 March? Say 'skip' if you are not sure and I will flag it for you to decide.",
+      "required": false
     }
   ],
   "outputs": [
@@ -33,11 +38,12 @@
       "goal": "Look through the data and list every problem, with a proposed fix for each.",
       "takes": [
         "spreadsheet",
-        "question"
+        "question",
+        "date_order"
       ],
       "produces": "data-issues.md",
       "checkpoint": true,
-      "how": "Do not change the data in this step. Use pandas if it is installed, otherwise plain Python. Read the pandas-pro SKILL.md and follow it directly with the inputs given. Write data-issues.md as a table: issue number, issue, how many rows, proposed fix. Count rows per issue, not per format. Also check near-duplicates (same store, product, units and amount on adjacent dates). Tag every judgement-based fix, including duplicates, with [to confirm]. Keep run or test meta-commentary (such as 'pre-approved for this test run') out of the file. Flag anything ambiguous (dates, missing values, negatives) and ask the person to approve the choices. Do not save code files in the output folder. End the file with an 'Approved choices' block: one line per issue number, marked approve or reject."
+      "how": "Do not change the data in this step. Use pandas if installed, otherwise plain Python. Read the pandas-pro SKILL.md and follow it with the inputs given. If the question is vague, ask what 'best' means (money or units) before auditing. Write data-issues.md as a table: issue number, issue, how many rows, proposed fix. Count rows per issue. Also check near-duplicates (a row that looks like another row but on a different day). Tag every judgement-based fix with [to confirm]; say once in chat: \"[to confirm] marks a choice I want you to approve or reject; you do not need to run anything.\" Put any ambiguity that changes the answer (such as date order) first, with its effect on the ranking. Show the issues in chat as a numbered list; the person approves or rejects each (\"approve all\" is fine) with an optional short note. You write their answers into an 'Approved choices' block ending the file, one line per issue, quoting any reason; write \"(awaiting approval)\" until they answer. If they reject a fix, state its effect on the answer in one sentence and ask for a final yes. Keep run or test meta-commentary out of the file. Do not save code files in the output folder."
     },
     {
       "id": "clean",
@@ -57,11 +63,12 @@
       "goal": "Build a summary workbook with totals that update by formula.",
       "takes": [
         "cleaned-data.csv",
+        "data-issues.md",
         "question"
       ],
       "produces": "summary.xlsx",
       "checkpoint": false,
-      "how": "Put the cleaned data on one sheet and the totals that answer the question on others, using formulas not typed numbers. Add a sheet listing the rows left out. If you cannot build an .xlsx file, write a short outline named summary.xlsx.md that starts with 'SIMULATED:' and say so. If openpyxl and LibreOffice are missing, you may hand-write a minimal .xlsx, but include cached <v> values for every formula, set calcPr fullCalcOnLoad=\"1\", and state in the report that it was not recalculated."
+      "how": "Put the cleaned data on one sheet and the totals that answer the question on others, using formulas not typed numbers. Build the Left out sheet from the rows data-issues.md marks as left out, not by inferring from cleaned-data.csv. In the chat summary, give the totals you expect (from cleaned-data.csv) so the person can compare when they open the file. If you cannot build an .xlsx file, write a short outline named summary.xlsx.md that starts with 'SIMULATED:' and say so. If openpyxl and LibreOffice are missing, you may hand-write a minimal .xlsx, but include cached <v> values for every formula, set calcPr fullCalcOnLoad=\"1\", and say it was not recalculated here."
     },
     {
       "id": "report",
@@ -75,7 +82,7 @@
       ],
       "produces": "report.md",
       "checkpoint": false,
-      "how": "Write the report in one pass from the files named. Do not run the skill's interactive stages. Start with the answer, then what to fix at the source, then the rows left out. End with: 'Draft for you to check before using for decisions.' Take the figures from cleaned-data.csv, not summary.xlsx, as formula values may be uncalculated. For every left-out row and every kept row marked [to confirm], including the near-duplicate, give one line on how it would change the ranking (e.g. if the duplicate row is a real sale, product X overtakes Y). Add no facts that are not in the files; mark any guess [to confirm]. No contrast phrasing ('not X, it is Y')."
+      "how": "Write the report in one pass from the files named. Do not run the skill's interactive stages. Start with a one-sentence answer that includes the condition it depends on (for example \"Espresso leads, if both 4 March rows are real sales\"), then what to fix at the source, then the rows left out. End with: 'Draft for you to check before using for decisions.' Take figures from cleaned-data.csv, not summary.xlsx. Tell the person to open summary.xlsx and check these totals match: list them; say it was not recalculated here. For every left-out row and every kept row marked [to confirm], give one line on how it would change the ranking. Do not estimate missing prices or amounts; for a row with no amount, say the amount is unknown and what it would take to change the ranking, with no word such as 'unlikely'. Use the person's own wording for the time period. Phrase fixes as direct instructions. No contrast phrasing ('not X, it is Y')."
     }
   ],
   "fallbacks": {
@@ -88,15 +95,14 @@
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [
-    "data-to-board-deck",
-    "ab-test-readout"
+    "data-to-board-deck"
   ],
   "featured": false,
   "added": "2026-12-20",
   "next": [
     {
       "recipe": "data-to-board-deck",
-      "why": "Turn the clean data into a deck.",
+      "why": "If you need to present these numbers to others, turn the clean data into a short deck. Only if you ask.",
       "feeds": {
         "cleaned-data.csv": "data_file"
       }

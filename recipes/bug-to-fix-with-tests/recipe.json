@@ -11,13 +11,18 @@
   "inputs": [
     {
       "name": "bug_report",
-      "ask": "What goes wrong? Paste the error message or describe what you expected and what happened instead.",
+      "ask": "What goes wrong? Paste the error message if there is one. If not, tell me what you did, what you expected and what you got, ideally with a small example using real numbers.",
       "required": true
     },
     {
       "name": "project_location",
-      "ask": "Which folder holds the code, and what command runs its tests (for example: python3 -m unittest or npm test)?",
+      "ask": "Which folder on your computer holds the code? Example: projects/splitter",
       "required": true
+    },
+    {
+      "name": "test_command",
+      "ask": "How do you run its tests? Examples: python3 -m unittest, pytest, npm test. Say 'skip' if you do not know and I will look in the folder and tell you what I found.",
+      "required": false
     }
   ],
   "outputs": [
@@ -32,11 +37,12 @@
       "goal": "Reproduce the bug and find its real cause before touching any code.",
       "takes": [
         "bug_report",
-        "project_location"
+        "project_location",
+        "test_command"
       ],
       "produces": "root-cause.md",
       "checkpoint": true,
-      "how": "Do not edit any code in this step. If project_location is read-only or must not change, work on a copy and record where it is. Reproduce the bug by running the code, trace it back to its source, and write root-cause.md: symptom, how you reproduced it, root cause, and the fix you propose. If you cannot reproduce it, stop and report 'cannot reproduce'; do not rebuild the original code from guesswork, and clearly label any reconstruction. Stop and ask the person to approve the cause before the next step. Keep the original buggy files untouched. If you must reconstruct code, save it as splitter.reconstructed.py and label it a reconstruction. Do not invent facts about the code or the bug; mark anything unverified [to confirm]. Write only plain content in root-cause.md, with no harness or meta lines such as 'Checkpoint: pre-approved'. No contrast phrasing."
+      "how": "Do not edit any code in this step. Check the disk (ls) before asking about a folder or file; if the person corrects a folder name, confirm the new path exists and record the final path in root-cause.md. If the test command is skipped, find it in the folder. If project_location is read-only, work on a copy and record where. Reproduce the bug by running the code, trace it to its source, and write root-cause.md: symptom, how you reproduced it, root cause, proposed fix. If you cannot reproduce it, stop and report 'cannot reproduce'; label any reconstruction (save as splitter.reconstructed.py). Keep the original files untouched. Test any claim the person makes about the bug (for example 'the first person always pays more') against the original code and report the result; do not repeat it as fact. State what tests or comments show as such ('the existing test uses 4 people'), not as inference. Mark anything unverified [to confirm]. Say in plain words that a regression test is a small test that keeps this one bug from coming back, and that the fix goes into a copy so their own code stays safe until they choose to copy it over. At the checkpoint, print the proposed fix itself, including any rule you chose (for example who gets a leftover cent), and ask the person to approve the cause. If they change a rule, rewrite the proposed fix and Not verified sections together so none contradicts the change. Write only plain content in root-cause.md, with no harness or meta lines. No contrast phrasing."
     },
     {
       "id": "fix",
@@ -44,11 +50,12 @@
       "goal": "Write a test that fails because of the bug, make the smallest fix, and watch it pass.",
       "takes": [
         "root-cause.md",
-        "project_location"
+        "project_location",
+        "test_command"
       ],
       "produces": "fix-notes.md",
       "checkpoint": false,
-      "how": "Make the changes in a copy of the project (see below) and write fix-notes.md in the output folder. If a regression test for this bug already exists and passes, report that and do not write a duplicate. Otherwise run the tests once with only the new test added and save what failed (red), keeping the real test output. Then make the smallest change and run again (green). Record both runs in fix-notes.md. Do not tidy unrelated code or leave stray files in the output folder. Apply the fix in a separate copy (for example fix-copy/) so the buggy original and the evidence stay intact. Save raw test output in a logs/ subfolder. Run logs and the copy live only in those two places, so there are no stray files. Do not write harness or meta lines in fix-notes.md. No contrast phrasing. If there is no live user, read the skill's SKILL.md and follow it directly with the inputs given."
+      "how": "Make the changes in a copy of the project (fix-copy/) and write fix-notes.md in the output folder; save raw test output in logs/. If a regression test for this bug already exists and passes, report that and write no duplicate. Otherwise add only the new test to the copy and run the tests there with the original code, saving the real output as the red run (never record a red run made in another folder). Then make the smallest change and run again (green). Explain in plain words: red means the new test fails on the old code, which proves it catches the bug; green means it passes after the fix. Keep the main regression test about one thing: the shares add up to the total. If the person chose a rule (for example the extra cent goes to the last person), put it in a second, separately named test. fix-notes.md must include a Change summary with the pasted diff (also saved as logs/fix.diff) and a 'How to use this fix' section naming the exact files to copy from fix-copy/ into the real project. Offer to apply it only after the person says yes. Do not tidy unrelated code or leave stray files. Do not write harness or meta lines in fix-notes.md. No contrast phrasing. If there is no live user, read the skill's SKILL.md and follow it directly with the inputs given."
     },
     {
       "id": "verify",
@@ -57,11 +64,12 @@
       "takes": [
         "root-cause.md",
         "fix-notes.md",
-        "project_location"
+        "project_location",
+        "test_command"
       ],
       "produces": "verification.md",
       "checkpoint": false,
-      "how": "Run the full test command again now and read the result. Write verification.md as a short table: claim, command, result. List anything you did not check. Do not say it is done without a fresh run. Every row in the table must come from a run made in this step. A row backed by an earlier run must be labelled 'earlier run'. Do not write harness or meta lines in verification.md. No contrast phrasing."
+      "how": "Run the full test command again now and read the result. Write verification.md as a short table: claim, command, result. Each command must be something the person can paste and run (for example python3 -c \"from splitter import split_bill; print(split_bill(1000,3))\"). List anything you did not check, and leave out anything the person already decided in the conversation. Do not say it is done without a fresh run. Every row must come from a run made in this step; label a row backed by an earlier run 'earlier run'. Do not write harness or meta lines in verification.md. No contrast phrasing."
     }
   ],
   "fallbacks": {
@@ -86,7 +94,7 @@
   "next": [
     {
       "recipe": "pr-review-and-cleanup",
-      "why": "Review and tidy the fix before it goes out.",
+      "why": "Review and tidy the fix before it goes out. fix-notes.md carries the diff of the change.",
       "feeds": {
         "fix-notes.md": "change"
       }
