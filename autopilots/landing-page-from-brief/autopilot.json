@@ -118,7 +118,8 @@
   "related": [
     "brand-kit",
     "pricing-page",
-    "website-legal-pages"
+    "website-legal-pages",
+    "product-demo-video"
   ],
   "featured": false,
   "done_when": [
@@ -169,6 +170,12 @@
       "check": "publish-checklist.md opens with a one-line verdict and gives either a computed contrast ratio for each text and background colour pair or exactly the words 'not measured'.",
       "how_to_check": "Read the first non-heading line of publish-checklist.md for a single verdict sentence; grep -n -i -E 'contrast|not measured' and, if ratios are given, recompute one pair from index.html colours with the WCAG formula to confirm.",
       "kind": "content"
+    }
+  ],
+  "next": [
+    {
+      "autopilot": "launch-video",
+      "why": "Turn the page's story into a 30 to 60 second launch video. The video only uses what your page really says."
     }
   ]
 }

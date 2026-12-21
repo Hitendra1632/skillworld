@@ -396,7 +396,8 @@
   "difficulty": "standard",
   "related": [
    "inherit-a-codebase",
-   "bug-to-fix-with-tests"
+   "bug-to-fix-with-tests",
+   "architecture-diagram-pack"
   ],
   "featured": false,
   "added": "2026-12-20",
@@ -567,9 +568,16 @@
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
-   "website-legal-pages"
+   "website-legal-pages",
+   "product-demo-video"
   ],
   "featured": false,
+  "next": [
+   {
+    "autopilot": "product-demo-video",
+    "why": "Show the app in a short demo video for the store page and for your launch posts."
+   }
+  ],
   "done_when": [
    {
     "id": "three-files-exist",
@@ -672,11 +680,218 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/app-store-launch-kit.zip",
-  "bytes": 5700151,
-  "sha256": "2014164a5b3651707c58ecefe3b04c390f3bfa7b366127de43484803b23b1c4f",
+  "bytes": 5700434,
+  "sha256": "14bb60c42bdbd002c326583df0f259e15cc28897dbe80644b3613777151cbc5e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-app-store-launch-kit.zip",
-  "conductor_sha256": "786b97ed68c58b77b105cd18248d1cb06a2507a439d249b074eb0905b3d4dcab",
+  "conductor_sha256": "d931727853bb128231890dc7acf1f4e5379add2f957fba7b3ac1dbb717ea650a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-launch-kit.zip"
+ },
+ {
+  "slug": "architecture-diagram-pack",
+  "title": "Architecture diagram pack",
+  "one_liner": "Draw a system, a sequence and a data-flow diagram of your code, with every name checked against the repo, and export them as PNGs.",
+  "audience": "developer",
+  "time_estimate": "30 min",
+  "needs": [
+   "a terminal",
+   "access to your project folder (read-only)",
+   "for the PNG exports only: Python 3 with the Playwright package and a Chromium browser already installed. The diagram skill never installs them for you. Check with: python3 -c \"import playwright\". Without them you still get the three HTML diagrams and SVG files, and the job is reported as not finished until the PNGs exist"
+  ],
+  "inputs": [
+   {
+    "name": "project_path",
+    "ask": "Which folder on this computer is the project in? Give a full path, for example /Users/you/work/app. I only read it: I do not run it or change it. If only one part matters, name that folder too.",
+    "required": true
+   },
+   {
+    "name": "focus_flow",
+    "ask": "Which one thing should the sequence diagram follow, for example 'a user signs in' or 'the nightly job runs'? Say 'skip' and I will pick the main entry point and tell you which one I picked.",
+    "required": false
+   },
+   {
+    "name": "architecture_notes",
+    "ask": "If you already ran the inherit-a-codebase autopilot on this project, give me its architecture.md and I will start from it and re-check it against the code. Say 'skip' if you have not.",
+    "required": false
+   },
+   {
+    "name": "look",
+    "ask": "Should the diagrams use the plain default look, or your brand colours and fonts (give your website address, or paste the colours and fonts)? Say 'skip' for the plain default; I will say so beside the files.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "components.md",
+   "system-diagram.html",
+   "sequence-diagram.html",
+   "data-flow-diagram.html",
+   "name-check.md",
+   "diagrams-png/"
+  ],
+  "first_prompt": "Run the architecture-diagram-pack autopilot for the project at: <path>",
+  "version": "1.0.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "related": [
+   "inherit-a-codebase",
+   "api-docs-from-code",
+   "pr-review-and-cleanup"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "api-docs-from-code",
+    "why": "Document the public functions behind the components you just drew."
+   },
+   {
+    "autopilot": "pre-launch-security-check",
+    "why": "The system diagram shows the boundaries to review for security problems before you launch."
+   }
+  ],
+  "added": "2026-12-22",
+  "done_when": [
+   {
+    "id": "three-diagram-files",
+    "check": "system-diagram.html, sequence-diagram.html and data-flow-diagram.html all exist, are non-empty, and each contains an svg element with role=\"img\" and a title.",
+    "how_to_check": "Run ls -l on the three files; run grep -c 'role=\"img\"' and grep -c '<title>' on each (expect 1 or more of both).",
+    "kind": "file"
+   },
+   {
+    "id": "every-label-found-in-code",
+    "check": "Every node and actor label in the three diagrams has a grep hit in the project folder recorded in name-check.md, and the final count line in name-check.md says 0 missing.",
+    "how_to_check": "Extract the text labels from each HTML file; run grep -rnF -- \"<label>\" <project_path> for each (expect at least one hit) and compare with name-check.md; confirm its last line reports 0 missing.",
+    "kind": "match"
+   },
+   {
+    "id": "labels-match-components-list",
+    "check": "Every node and actor label in the diagrams appears in the name column of components.md, and no item marked [to confirm] in components.md appears in any diagram.",
+    "how_to_check": "Diff the label list from the three HTML files against the name column of components.md; run grep -n '\\[to confirm\\]' components.md and check that none of those names is in a diagram.",
+    "kind": "match"
+   },
+   {
+    "id": "sequence-messages-traced",
+    "check": "Every message in sequence-diagram.html matches a Calls or Data moved row in components.md that carries a file:line, and the diagram has at most 12 messages and 6 actors.",
+    "how_to_check": "Count the messages and actors in the HTML; for each message find its row in components.md and run sed -n '<line>p' <file> under the project folder to see the call or data move on that line.",
+    "kind": "count"
+   },
+   {
+    "id": "skill-checks-pass",
+    "check": "The diagram skill's own checkers report no findings for each of the three HTML files.",
+    "how_to_check": "From the installed diagram-design folder run python3 scripts/self_check.py <file> and python3 scripts/verify_geometry.py <file> for each file; expect exit code 0 and no findings printed.",
+    "kind": "test"
+   },
+   {
+    "id": "within-complexity-budget",
+    "check": "The system diagram and the data-flow diagram each have at most 9 nodes and at most 12 arrows.",
+    "how_to_check": "Open each HTML file and count the node boxes and the arrow paths (or count the distinct labels listed in name-check.md for that file); expect 9 or fewer nodes and 12 or fewer arrows.",
+    "kind": "count"
+   },
+   {
+    "id": "png-exports-present",
+    "check": "diagrams-png/ holds system-diagram.png, sequence-diagram.png and data-flow-diagram.png, each a valid PNG at least 1200 pixels wide and newer than its HTML source.",
+    "how_to_check": "Run file diagrams-png/*.png (expect PNG image data with width 1200 or more) and find diagrams-png -name '*.png' -newer <matching html> for each pair.",
+    "kind": "media"
+   },
+   {
+    "id": "no-secrets-in-output",
+    "check": "None of the HTML files, components.md or name-check.md contains an API key, token, password or private-key block from the project.",
+    "how_to_check": "Run grep -n -i -E 'api[_-]?key|secret|token|password|BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{20}' on those files and read each hit; expect none that holds a real value.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "steps": [
+   {
+    "id": "map",
+    "skill": "codebase-design",
+    "goal": "List the real components of the project, who calls whom and what data moves between them, each with the file that proves it.",
+    "takes": [
+     "project_path",
+     "architecture_notes",
+     "focus_flow"
+    ],
+    "produces": "components.md",
+    "checkpoint": true,
+    "how": "Read-only: run nothing, change nothing, skip .env and key files. Start with the part covered and what you did not read. Table: name exactly as written in the code, file path, one-line role. Then Calls (A to B, file:line), Data moved (what, from, to, file:line) and the flow chosen for the sequence. A component the code does not show goes under [to confirm]. Stop and let the person confirm the list and the flow."
+   },
+   {
+    "id": "system",
+    "skill": "diagram-design",
+    "goal": "Draw the system diagram: the components and how they connect.",
+    "takes": [
+     "components.md",
+     "look"
+    ],
+    "produces": "system-diagram.html",
+    "checkpoint": false,
+    "how": "Use the Architecture type. Draw only components from components.md, with the same name as written there. At most 9 nodes and 12 arrows; split into overview and detail if there are more. If look is skip, use the shipped default look and say so beside the file. Choose system fonts so the file asks the network for nothing. Then run the skill's self_check.py and verify_geometry.py on the file and fix what they report."
+   },
+   {
+    "id": "sequence",
+    "skill": "diagram-design",
+    "goal": "Draw the sequence diagram for the one chosen flow: who sends what to whom, in order.",
+    "takes": [
+     "components.md",
+     "focus_flow"
+    ],
+    "produces": "sequence-diagram.html",
+    "checkpoint": false,
+    "how": "Use the Sequence type for the flow chosen in components.md. Actors are components from components.md; every message is a row under Calls or Data moved there, so each one has a file:line. Return messages are dashed. At most 6 actors and 12 messages; if the flow is longer, draw its first half and say where it stops. Same file checks (self_check.py, verify_geometry.py) and the same look and fonts as the system diagram."
+   },
+   {
+    "id": "dataflow",
+    "skill": "diagram-design",
+    "goal": "Draw the data-flow diagram: what data goes in, where it is stored, how it changes and what comes out.",
+    "takes": [
+     "components.md",
+     "look"
+    ],
+    "produces": "data-flow-diagram.html",
+    "checkpoint": false,
+    "how": "Use the Data flow type. Lanes are layers of this project (inputs, code, stored data, outputs), not invented teams. Every file or store named is a Data moved row in components.md; a step that moves nothing is left out. At most 9 nodes. Same file checks, look and fonts as the other two. Never invent a data store: no evidence means [to confirm] in components.md and absent from the picture."
+   },
+   {
+    "id": "names",
+    "skill": "diagram-design",
+    "goal": "Prove that every component name in the three diagrams exists in the code, and fix any that does not.",
+    "takes": [
+     "project_path",
+     "components.md",
+     "system-diagram.html",
+     "sequence-diagram.html",
+     "data-flow-diagram.html"
+    ],
+    "produces": "name-check.md",
+    "checkpoint": false,
+    "how": "List every node and actor label from the three HTML files. For each, run grep -rnF on the project folder and record file:line, or MISSING. Drop labels such as USER or LEGEND only if you list them as outside the code. Fix a MISSING name in the diagram and components.md, or delete the node, then re-check. End with: total labels, found, missing (expect 0). Never mark a name found without a grep line."
+   },
+   {
+    "id": "export",
+    "skill": "diagram-design",
+    "goal": "Export the three diagrams as PNG files.",
+    "takes": [
+     "system-diagram.html",
+     "sequence-diagram.html",
+     "data-flow-diagram.html",
+     "name-check.md"
+    ],
+    "produces": "diagrams-png/",
+    "checkpoint": false,
+    "how": "Run python3 -c \"import playwright\" first. If it fails, show the skill's exact message, stop, and ask the person to set it up (never install it yourself); offer export_svg.py meanwhile, which needs no browser, and say the job is not done without PNGs. Otherwise run the skill's export_png.py on each file into diagrams-png/, same base names, scale 2. Never create PNGs any other way and never invent one."
+   }
+  ],
+  "skills": [
+   "codebase-design",
+   "diagram-design"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/architecture-diagram-pack.zip",
+  "bytes": 1655119,
+  "sha256": "b94ec8d0970f2b3efba4019ab90d7301154e149a2a9d04ccfed923b12d46261a",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-architecture-diagram-pack.zip",
+  "conductor_sha256": "1e83a420c211ac3c627f1b7fd20c48c2b957237543acb4cbf2fb0ab63f2fb052",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/architecture-diagram-pack.zip"
  },
  {
   "slug": "big-purchase-decision",
@@ -868,6 +1083,9 @@
   "version": "1.0.0",
   "category": "design-and-brand",
   "difficulty": "starter",
+  "related": [
+   "launch-video"
+  ],
   "featured": true,
   "next": [
    {
@@ -2856,6 +3074,218 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
  },
  {
+  "slug": "edit-talking-head-video",
+  "title": "Edit a talking-head video for YouTube and vertical platforms",
+  "one_liner": "Cut the silences and fillers from one talking-head recording, add captions that match the words, set loudness to about -14 LUFS and export a YouTube file and a vertical file.",
+  "audience": "developer",
+  "time_estimate": "30 min for a 10-minute recording",
+  "needs": [
+   "a terminal with FFmpeg 6.1 or newer and Python 3.10 or newer (check with: ffmpeg -version and python3 --version)",
+   "video-use installed from github.com/browser-use/video-use (its helper scripts must sit next to its SKILL.md)",
+   "ffmpeg-skill installed as the whole kajisho5/ffmpeg-skill repo or plugin, not the SKILL.md alone: its scripts/ folder does the loudness, captions and exports",
+   "to transcribe: an ElevenLabs API key in ELEVENLABS_API_KEY (a separate hosted service, check its current free allowance), or your own transcript or .srt for this video"
+  ],
+  "inputs": [
+   {
+    "name": "video_file",
+    "ask": "Which video file should I edit? Give the full path to one talking-head recording (mp4 or mov). Example: /Users/you/Videos/intro-take3.mov. Your original is never changed; all new files go in an edit folder next to it.",
+    "required": true
+   },
+   {
+    "name": "transcript_source",
+    "ask": "How should I get the words? Say \"ElevenLabs key\" if ELEVENLABS_API_KEY is set on this computer, or give the path to your own transcript or .srt for this exact recording, or say \"neither\". With \"neither\" I will stop and tell you what is missing, because I will not invent captions.",
+    "required": true
+   },
+   {
+    "name": "cut_style",
+    "ask": "How tight should the cuts be? Say \"tight\" (cut every pause over 0.4 seconds and the ums), \"natural\" (keep short breathing pauses), or name moments to keep or cut, such as \"keep the joke at 2:10\". If you skip this I will use natural.",
+    "required": false
+   },
+   {
+    "name": "extra_platform",
+    "ask": "Do you also post anywhere besides YouTube and vertical video (Reels, TikTok, Shorts)? Name one more from LinkedIn, X or Facebook and I will make a third file. Skip this if not.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "cut-plan.md",
+   "edited-master.mp4",
+   "captions.srt",
+   "leveled-master.mp4",
+   "export-youtube.mp4",
+   "export-vertical.mp4",
+   "export-report.md"
+  ],
+  "first_prompt": "Run the edit-talking-head-video autopilot on my recording: <full path to your video file>",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "standard",
+  "related": [
+   "video-to-written-content",
+   "podcast-episode-kit"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "video-to-written-content",
+    "why": "Turn the same talk into a blog post and social posts: paste the words from captions.srt as the transcript and drop the timestamps."
+   }
+  ],
+  "added": "2026-12-22",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "All seven output files (cut-plan.md, edited-master.mp4, captions.srt, leveled-master.mp4, export-youtube.mp4, export-vertical.mp4, export-report.md) exist, are not empty, and each .mp4 opens in ffprobe without an error.",
+    "how_to_check": "Run ls -l on the seven names, then ffprobe -v error -show_format on each .mp4; expect sizes above 0 and no error text.",
+    "kind": "file"
+   },
+   {
+    "id": "silences-cut",
+    "check": "edited-master.mp4 contains no silence of 0.8 seconds or longer at the threshold recorded in cut-plan.md (default -35 dB).",
+    "how_to_check": "ffmpeg -i edited-master.mp4 -af silencedetect=noise=-35dB:d=0.8 -f null - ; expect no silence_start lines (use the plan's threshold if it names another).",
+    "kind": "media"
+   },
+   {
+    "id": "length-matches-plan",
+    "check": "edited-master.mp4 is shorter than the original recording and its duration is within 2 seconds of the expected new length written in cut-plan.md.",
+    "how_to_check": "ffprobe -v error -show_entries format=duration on both videos; open cut-plan.md for the expected new length and compare.",
+    "kind": "length"
+   },
+   {
+    "id": "captions-match-words",
+    "check": "The words in captions.srt, in order, equal the words of the transcript that fall inside the kept segments; no cue ends after the edited video ends and no two cues overlap.",
+    "how_to_check": "Join the cue text of captions.srt, lowercase and strip punctuation; compare with the transcript words in edit/transcripts for the ranges in edl.json (or the person's own transcript); compare the last cue end with the ffprobe duration of edited-master.mp4.",
+    "kind": "match"
+   },
+   {
+    "id": "captions-on-exports",
+    "check": "export-youtube.mp4 has one subtitle stream with the same number of cues as captions.srt, and three frames taken from export-vertical.mp4 at cue midpoints show that cue's text burned in, inside the frame.",
+    "how_to_check": "ffprobe -show_streams -select_streams s on export-youtube.mp4 and count cues; extract 3 frames with ffmpeg -ss <cue midpoint> -frames:v 1 from export-vertical.mp4 and open them to read the text.",
+    "kind": "media"
+   },
+   {
+    "id": "loudness-near-14",
+    "check": "export-youtube.mp4 and export-vertical.mp4 each measure between -15 and -13 LUFS integrated, with a true peak at or below -1 dBTP as reported by check.py.",
+    "how_to_check": "python3 <ffmpeg-skill>/scripts/loudness.py FILE --measure-only on each export, or ffmpeg -i FILE -af loudnorm=print_format=json -f null - ; expect input_i between -15 and -13.",
+    "kind": "media"
+   },
+   {
+    "id": "platform-exports",
+    "check": "export-youtube.mp4 is 16:9 and 1280x720 or larger, export-vertical.mp4 is 9:16 and 1080x1920, both are H.264 video with AAC audio, and each has a duration within 0.5 seconds of edited-master.mp4.",
+    "how_to_check": "ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration on each file; compare the numbers with the stated sizes and with edited-master.mp4.",
+    "kind": "format"
+   },
+   {
+    "id": "report-numbers-measured",
+    "check": "Every duration, resolution and loudness figure in export-report.md matches the judge's own measurement within 0.5 seconds or 0.5 LU, and no figure is filled in without a measurement.",
+    "how_to_check": "Open export-report.md; re-run ffprobe and loudness.py --measure-only on each file and compare each figure; any value labelled 'not measured' counts as honest, not as a fail.",
+    "kind": "match"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "steps": [
+   {
+    "id": "plan",
+    "skill": "video-use",
+    "goal": "Read the recording, get a word-level transcript and write a plain-English plan of what will be cut.",
+    "takes": [
+     "video_file",
+     "transcript_source",
+     "cut_style"
+    ],
+    "produces": "cut-plan.md",
+    "checkpoint": true,
+    "how": "Follow the skill's Setup first: ffmpeg and ffprobe run, helpers exist, the key resolves (never print it). Missing tool: say which and stop. No key: use the person's transcript or .srt; with neither, stop; never invent dialogue. Keep everything in an edit/ folder; never overwrite the original. ffprobe it, then write cut-plan.md: length, silences of 0.4 s or more to cut, fillers, retakes, the silence threshold used (default -35 dB), expected new length. Wait for a yes."
+   },
+   {
+    "id": "cut",
+    "skill": "video-use",
+    "goal": "Cut the approved silences and fillers and join the pieces without pops.",
+    "takes": [
+     "video_file",
+     "cut-plan.md"
+    ],
+    "produces": "edited-master.mp4",
+    "checkpoint": false,
+    "how": "Only after the plan is approved. Snap every cut to a word boundary, pad 30 to 200 ms, 30 ms audio fades at each cut, per-segment extract then lossless concat. No overlays or animations, so no Node.js or Remotion is needed. Save the cut list as edit/edl.json and reuse the cached transcript; never re-transcribe. Verify with ffprobe (length near the plan's) and silencedetect at the plan's threshold; fix and re-render, at most 3 passes."
+   },
+   {
+    "id": "captions",
+    "skill": "video-use",
+    "goal": "Build captions from the spoken words, timed to the edited video.",
+    "takes": [
+     "edited-master.mp4",
+     "cut-plan.md"
+    ],
+    "produces": "captions.srt",
+    "checkpoint": false,
+    "how": "Build the SRT from the word-level transcript with output-timeline offsets (output_time = word.start - segment_start + segment_offset), as render.py --build-subtitles does. Keep the spoken words exactly; do not rewrite or shorten. Two lines at most per cue. Words that were cut must not appear. Check that the last cue ends before the edited video does."
+   },
+   {
+    "id": "loudness",
+    "skill": "ffmpeg-skill",
+    "goal": "Set the edited video's loudness to about -14 LUFS with a true peak of -1 dBTP or lower.",
+    "takes": [
+     "edited-master.mp4"
+    ],
+    "produces": "leveled-master.mp4",
+    "checkpoint": false,
+    "how": "Run loudness.py on edited-master.mp4 with -I -14 --tp -1 and write leveled-master.mp4; report the before and after numbers from its --json output, never estimates. You cannot listen, so say the sound was measured, not heard. If ffmpeg-skill's scripts folder is missing, tell the person to clone kajisho5/ffmpeg-skill; otherwise use two-pass ffmpeg loudnorm (I=-14:TP=-1:LRA=11)."
+   },
+   {
+    "id": "export-youtube",
+    "skill": "ffmpeg-skill",
+    "goal": "Export the 16:9 YouTube file with the captions as a toggleable track.",
+    "takes": [
+     "leveled-master.mp4",
+     "captions.srt"
+    ],
+    "produces": "export-youtube.mp4",
+    "checkpoint": false,
+    "how": "export.py --preset youtube --allow-long on leveled-master.mp4 (never trim, or captions drift), then caption.py --mode mux --srt captions.srt, saved as export-youtube.mp4. Run check.py --platform youtube. Report FAIL rows; a length WARN is only the upload limit, so name it and leave it."
+   },
+   {
+    "id": "export-vertical",
+    "skill": "ffmpeg-skill",
+    "goal": "Export the 9:16 vertical file with captions burned in, and a third file if another platform was named.",
+    "takes": [
+     "leveled-master.mp4",
+     "captions.srt",
+     "extra_platform"
+    ],
+    "produces": "export-vertical.mp4",
+    "checkpoint": false,
+    "how": "Crop first, then caption: export.py --preset reels --fit crop --allow-long, then caption.py --srt captions.srt --platform reels --max-lines 2. A 16:9 to 9:16 crop drops about 70% of the width: look at a frame and say if the speaker is cut off; offer --fit pad or blur. Then check.py --platform reels. If extra_platform is named, also write export-<platform>.mp4 the same way."
+   },
+   {
+    "id": "report",
+    "skill": "ffmpeg-skill",
+    "goal": "Measure the finished files and write down only what was measured.",
+    "takes": [
+     "edited-master.mp4",
+     "export-youtube.mp4",
+     "export-vertical.mp4"
+    ],
+    "produces": "export-report.md",
+    "checkpoint": false,
+    "how": "Write export-report.md: one row per file with ffprobe duration, resolution, codecs, integrated loudness and true peak (loudness.py --measure-only), the check.py result, and how captions are carried. Add the longest silence found in edited-master.mp4. A number that was not measured says 'not measured'. Final message: Result / Folder / Files / Open WARNs / Next autopilot."
+   }
+  ],
+  "skills": [
+   "video-use",
+   "ffmpeg-skill"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/edit-talking-head-video.zip",
+  "bytes": 632610,
+  "sha256": "0b2e270e9d59061450d1ea7c62b9dde3c4195099b58a07ef6c6d727392f700b5",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-edit-talking-head-video.zip",
+  "conductor_sha256": "427ee67b2b223e77140752c3619a34edcb32f2a9307e022f78c0ba676f3eeac3",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/edit-talking-head-video.zip"
+ },
+ {
   "slug": "financial-model-starter",
   "title": "Build a starter financial model",
   "one_liner": "Turn what you know about your business into assumptions, three 12-month cases, key numbers and a workbook, as a draft for your accountant to review.",
@@ -3203,6 +3633,200 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fix-signup-to-first-use.zip"
  },
  {
+  "slug": "how-was-this-video-made",
+  "title": "Find out how a video was made and plan your own version",
+  "one_liner": "Give it a video you want to learn from and get a shot list with the technique used in each shot, the sound and on-screen text, and a free-first plan to remake it with your own topic.",
+  "audience": "developer",
+  "time_estimate": "20 to 40 min",
+  "needs": [
+   "a terminal",
+   "Python 3.10 or newer and ffmpeg installed on your computer (step 1 checks both, and asks before installing the free rea-video tool)"
+  ],
+  "inputs": [
+   {
+    "name": "video",
+    "ask": "Where is the video file on your computer? Give the full path, for example: ~/Movies/reference.mp4. Use a video you are allowed to study. Under 3 minutes works best: every extra shot adds to the shot list.",
+    "required": true
+   },
+   {
+    "name": "remake_idea",
+    "ask": "What would you like to make in the same style? Example: \"a 30-second video about my pottery studio\". Say skip and I will plan the remake around a stand-in topic marked [to confirm: your topic].",
+    "required": false
+   },
+   {
+    "name": "own_footage",
+    "ask": "What footage, photos or screen recordings do you already have that could go in your version? Example: \"20 phone clips of the studio and 5 product photos\". Say skip and I will plan for filming everything yourself.",
+    "required": false
+   },
+   {
+    "name": "language",
+    "ask": "Which language should the report be in? Example: English. Say skip and I will use the language you are writing to me in.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "video-facts.md",
+   "shot-list.md",
+   "sound-and-overlays.md",
+   "remake-plan.md",
+   "how-it-was-made.md"
+  ],
+  "first_prompt": "Run the how-was-this-video-made autopilot. My reference video is at: <path to the file>. I want to make something similar about: <your topic>.",
+  "version": "1.0",
+  "category": "design-and-brand",
+  "difficulty": "standard",
+  "related": [
+   "video-to-written-content",
+   "repurpose-one-into-ten",
+   "brand-kit"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "video-to-written-content",
+    "why": "If the video has speech, turn what was said into a blog post and social posts.",
+    "feeds": {
+     "sound-and-overlays.md": "transcript"
+    }
+   },
+   {
+    "autopilot": "brand-kit",
+    "why": "Set your own colours, fonts and voice so the remake looks like you, not like the original."
+   }
+  ],
+  "added": "2026-12-22",
+  "done_when": [
+   {
+    "id": "all-files-exist",
+    "check": "All five output files exist and are not empty: video-facts.md, shot-list.md, sound-and-overlays.md, remake-plan.md, how-it-was-made.md.",
+    "how_to_check": "Run ls -l in the output folder (or test -s for each name) and confirm every file has a size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "facts-match-ffprobe",
+    "check": "The duration, width, height and frame rate written in video-facts.md equal what ffprobe reports for the input video, within 0.1 seconds for duration.",
+    "how_to_check": "Run ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of default=nw=1 <video> and compare each value with video-facts.md.",
+    "kind": "match"
+   },
+   {
+    "id": "shots-cover-whole-video",
+    "check": "The first shot in shot-list.md starts at 0 seconds, each shot starts where the previous one ends, and the last shot ends within 1 second of the video duration.",
+    "how_to_check": "Open shot-list.md, read the start-end column row by row for gaps or overlaps, and compare the last end time with the ffprobe duration.",
+    "kind": "count"
+   },
+   {
+    "id": "technique-and-evidence-per-shot",
+    "check": "Every row of the shot table in shot-list.md has a technique, a non-empty evidence cell and a confidence value of high, medium or low.",
+    "how_to_check": "Count the table rows with grep -c '^|' shot-list.md (minus the header rows), then grep for rows with an empty cell ('| |') and rows without high, medium or low; both lists must be empty.",
+    "kind": "content"
+   },
+   {
+    "id": "doubt-is-marked",
+    "check": "Every shot with confidence low, and every music or voice source that was not proven by a tool, carries a [to confirm: ...] tag that says what is missing.",
+    "how_to_check": "Run grep -n -i 'low' shot-list.md and grep -n -i -E 'music|voice' sound-and-overlays.md; each of those lines must also contain '[to confirm:' followed by text.",
+    "kind": "content"
+   },
+   {
+    "id": "remake-covers-every-shot",
+    "check": "remake-plan.md has one entry for every shot number in shot-list.md, and each entry names a route and the steps or kit needed.",
+    "how_to_check": "Extract the shot numbers from shot-list.md and from remake-plan.md (grep -oE 'Shot [0-9]+' on both), sort -u and diff them; the lists must be identical.",
+    "kind": "match"
+   },
+   {
+    "id": "plan-only-nothing-paid-run",
+    "check": "No paid generation was run: no output file contains an API key or the command remake-run, and every paid option in remake-plan.md is labelled 'paid, optional'.",
+    "how_to_check": "Run grep -n -i -E 'remake-run|api[_-]?key|sk-[A-Za-z0-9]' on all five files (expect no output) and grep -n -i 'paid' remake-plan.md to confirm each hit says 'paid, optional'.",
+    "kind": "content"
+   },
+   {
+    "id": "report-has-open-questions",
+    "check": "how-it-was-made.md has a verdict line, the shot table, a remake section and an 'Open questions' section, and every [to confirm] tag in the earlier files is listed there.",
+    "how_to_check": "Run grep -c -F '[to confirm' on the four earlier files and on how-it-was-made.md, and grep -n -E 'Verdict|Open questions' how-it-was-made.md; the headings exist and no tag is missing from the list.",
+    "kind": "format"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "steps": [
+   {
+    "id": "probe",
+    "skill": "ffmpeg-skill",
+    "goal": "Check your tools and measure the video: length, size, frame rate, audio and loudness.",
+    "takes": [
+     "video"
+    ],
+    "produces": "video-facts.md",
+    "checkpoint": false,
+    "how": "Read the skill's SKILL.md and follow it with the inputs given. Probe the file (ffprobe) and read its loudness. Check ffmpeg, python3 (3.10 or newer) and the rea-video command; write what is missing at the top of the file. If rea-video is missing, say plainly it needs Python 3.10+ and ffmpeg, then ask before installing it (free, from GitHub). Do not set up any API key. Never guess a number: copy each from the tool output."
+   },
+   {
+    "id": "shotlist",
+    "skill": "rea-video",
+    "goal": "List every shot with its start and end second and the technique used to make it.",
+    "takes": [
+     "video",
+     "video-facts.md"
+    ],
+    "produces": "shot-list.md",
+    "checkpoint": true,
+    "how": "Read the skill's SKILL.md and follow it with the inputs given. Run decompose without --vlm (no key, nothing leaves your computer), with --lang set from the language input. Read VIDEO.md and video/timeline.md, never breakdown.json. Look at each shot's keyframe yourself, then run review and apply-review. Write a table: shot, start-end, technique, evidence, confidence. If unsure, write [to confirm: what is missing]; never call a shot real or AI by style alone."
+   },
+   {
+    "id": "layers",
+    "skill": "rea-video",
+    "goal": "Describe what sits on top of the pictures: captions, on-screen text, stickers, voice, music and sound effects.",
+    "takes": [
+     "video",
+     "shot-list.md"
+    ],
+    "produces": "sound-and-overlays.md",
+    "checkpoint": false,
+    "how": "Read the skill's SKILL.md and follow it with the inputs given. Use the video/ files from step 2 (packaging, audio, rhythm); do not rerun the decompose. List caption timing and style, on-screen text, stickers, voice, music and sound effects with the shot each belongs to, and where cuts land on the beat. Music or voice source is [to confirm: how to check] unless the tool proves it. Quote speech as 'speech recognition, unchecked'."
+   },
+   {
+    "id": "remake",
+    "skill": "rea-video",
+    "goal": "Plan how to remake each shot yourself with free tools and your own material.",
+    "takes": [
+     "shot-list.md",
+     "sound-and-overlays.md",
+     "remake_idea",
+     "own_footage"
+    ],
+    "produces": "remake-plan.md",
+    "checkpoint": false,
+    "how": "Read the skill's SKILL.md and follow it with the inputs given. Plan only: do not run remake-run or any paid generator. One entry per shot: route (film it, screen-record it, your own photos, code-rendered animation in HyperFrames or Remotion, which need Node.js), steps, kit, and your swapped subject. Check each swapped action still works. Paid options are named once as 'paid, optional'. Never reuse the original's footage, music or people."
+   },
+   {
+    "id": "report",
+    "skill": "copy-editing",
+    "goal": "Join everything into one short report and check it against the measured facts.",
+    "takes": [
+     "video-facts.md",
+     "shot-list.md",
+     "sound-and-overlays.md",
+     "remake-plan.md"
+    ],
+    "produces": "how-it-was-made.md",
+    "checkpoint": true,
+    "how": "Read the skill's SKILL.md and follow it with the inputs given. Write one verdict line, the shot table, the sound and text summary, the remake steps in order and an 'Open questions' list of every [to confirm]. Check each shot, number and time against the earlier files and remove any claim they do not support. Say which tools could not run and what that weakened."
+   }
+  ],
+  "skills": [
+   "ffmpeg-skill",
+   "rea-video",
+   "copy-editing"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/how-was-this-video-made.zip",
+  "bytes": 116978,
+  "sha256": "89ac063d33bae039a7ffa8e9ee8ae38dd5b519e61157427c833e4e8b35aadbbd",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-how-was-this-video-made.zip",
+  "conductor_sha256": "2844a838e680ae0454134a42028fdc3b2c2ea90991fde5cb1083d3baf8a3ae6d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/how-was-this-video-made.zip"
+ },
+ {
   "slug": "incident-postmortem-kit",
   "title": "Incident postmortem, runbook and action list",
   "one_liner": "After an outage or bug, turn the timeline you paste into a blameless postmortem, a runbook for next time and an action-items list.",
@@ -3378,6 +4002,9 @@
   "version": "1.0.0",
   "category": "build-software",
   "difficulty": "standard",
+  "related": [
+   "architecture-diagram-pack"
+  ],
   "featured": false,
   "next": [
    {
@@ -3715,9 +4342,16 @@
   "related": [
    "brand-kit",
    "pricing-page",
-   "website-legal-pages"
+   "website-legal-pages",
+   "product-demo-video"
   ],
   "featured": false,
+  "next": [
+   {
+    "autopilot": "launch-video",
+    "why": "Turn the page's story into a 30 to 60 second launch video. The video only uses what your page really says."
+   }
+  ],
   "done_when": [
    {
     "id": "four-outputs-exist",
@@ -3833,10 +4467,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/landing-page-from-brief.zip",
-  "bytes": 86945,
-  "sha256": "9572d10d25799e95cb31b8ff79808e876e3251e3c19311bec09c8c5ca5d55c0c",
+  "bytes": 87248,
+  "sha256": "8b860d4411bde09cbdd1653279774cb52d3172b9ec8c656b89745af6ed070dfd",
   "conductor_zip": "dist/autopilots/conductors/autopilot-landing-page-from-brief.zip",
-  "conductor_sha256": "64fb6063f79d20c86844cdd496fa263593d39fe18abd1863ccfd47ecbd826f34",
+  "conductor_sha256": "b22078b3c1601fee989f12dd54826fd4d6780af7cb4cabd33dfc018be6b82ac8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/landing-page-from-brief.zip"
  },
  {
@@ -3884,6 +4518,10 @@
   "version": "1.0.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
+  "related": [
+   "launch-video",
+   "product-demo-video"
+  ],
   "featured": false,
   "next": [
    {
@@ -4065,6 +4703,182 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
  },
  {
+  "slug": "launch-video",
+  "title": "Launch video for your project",
+  "one_liner": "Turn your project's own code or website into a 30 to 60 second 1080p launch video with captions, music and post-ready share text, using only what the project really says.",
+  "audience": "developer",
+  "time_estimate": "60 min",
+  "needs": [
+   "a terminal with Node.js 18+ (for npx), FFmpeg 6.1+ and Python 3.10+, all free; Claude checks each one first, names any that is missing and asks before installing anything. A headless Chromium browser is also used for rendering (free; fetched only with your OK). No paid service or account is needed."
+  ],
+  "inputs": [
+   {
+    "name": "project",
+    "ask": "Which project should the video be about? Say 'this folder' to use the project you are in, or give its website address (for example: https://example.com).",
+    "required": true
+   },
+   {
+    "name": "duration",
+    "ask": "How many seconds long should the video be? Give a whole number from 30 to 60 (for example: 40). Say 'default' for 40.",
+    "required": true
+   },
+   {
+    "name": "tone",
+    "ask": "What tone should it have? Pick one of: default, polished, yc-parody, chaotic, deadpan, cinematic, app-store, or describe it in a few words. Say 'skip' and I will choose from the project. (optional)",
+    "required": false
+   },
+   {
+    "name": "format",
+    "ask": "Which shape do you need: landscape (1920x1080, for YouTube and your site), vertical (1080x1920, for Reels, TikTok and Shorts) or square (1080x1080)? Say 'skip' for landscape. (optional)",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "brag-plan.md",
+   "launch-draft.mp4",
+   "launch.srt",
+   "launch.mp4"
+  ],
+  "first_prompt": "Run the launch-video autopilot. The project is: <this folder, or a website address>. Make it <40> seconds long.",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "related": [
+   "launch-a-product",
+   "repurpose-one-into-ten",
+   "landing-page-from-brief",
+   "brand-kit"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "repurpose-one-into-ten",
+    "why": "Turn the video's story and caption lines into posts to share with it. Only the Caption lines and Facts in brag-plan.md are used.",
+    "feeds": {
+     "brag-plan.md": "source_piece"
+    }
+   }
+  ],
+  "added": "2026-12-22",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All four output files exist and are non-empty: brag-plan.md, launch-draft.mp4, launch.srt and launch.mp4.",
+    "how_to_check": "Run ls -l in the output folder (or test -s on each file) and confirm all four names are present with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "length-30-to-60s",
+    "check": "launch.mp4 is between 30 and 60 seconds long and within 2 seconds of the length the person asked for.",
+    "how_to_check": "Run ffprobe -v error -show_entries format=duration -of csv=p=0 launch.mp4 and compare the number with 30, 60 and the requested duration.",
+    "kind": "length"
+   },
+   {
+    "id": "at-least-1080p",
+    "check": "launch.mp4 has an H.264 video stream whose short side is at least 1080 pixels and long side at least 1920 (1920x1080 landscape or 1080x1920 vertical), unless the person chose square, which must be at least 1080x1080.",
+    "how_to_check": "Run ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,pix_fmt -of csv=p=0 launch.mp4 and compare with the chosen format.",
+    "kind": "media"
+   },
+   {
+    "id": "captions-file-valid",
+    "check": "launch.srt has at least 6 numbered cues in time order with no overlap, every cue ends before the video does, and no cue has more than 2 lines.",
+    "how_to_check": "Read launch.srt with a short python3 script that parses the times; compare the last end time with the ffprobe duration of launch.mp4.",
+    "kind": "format"
+   },
+   {
+    "id": "captions-burned-in",
+    "check": "The caption text of at least 3 different cues is visible in a frame of launch.mp4 taken inside that cue, and is not in the same frame of launch-draft.mp4.",
+    "how_to_check": "For 3 cues run ffmpeg -ss <cue midpoint> -i launch.mp4 -frames:v 1 f.png (and the same on launch-draft.mp4), then open both images and compare the text in the bottom band.",
+    "kind": "media"
+   },
+   {
+    "id": "no-placeholder-frames",
+    "check": "launch.mp4 has no black stretch longer than 0.5 s, no frozen stretch longer than 3 s, and no placeholder text such as lorem ipsum, TODO, Your Title or Coming soon in the plan, the caption file or the video's source folder.",
+    "how_to_check": "Run ffmpeg -i launch.mp4 -vf blackdetect=d=0.5,freezedetect=n=-50dB:d=3 -an -f null - and confirm no detections; run grep -r -n -i -E 'lorem|TODO|TBD|your title|coming soon|placeholder' brag-plan.md launch.srt and the composition folder; open a 5-second contact sheet of launch.mp4.",
+    "kind": "media"
+   },
+   {
+    "id": "facts-match-project",
+    "check": "Every number and named claim in launch.srt and brag-plan.md appears in the project's own files or in what the person typed, each fact in the Facts list names its source file, and no email address, key or token appears in the plan or captions.",
+    "how_to_check": "Extract digits and quoted claims with grep -o -E from launch.srt, grep each one in the project files (README, site copy); run grep -n -i -E '@[a-z0-9.-]+\\.[a-z]{2,}|sk-[A-Za-z0-9]{8,}|api[_-]?key|token' brag-plan.md launch.srt and confirm no match.",
+    "kind": "match"
+   },
+   {
+    "id": "loudness-14-lufs",
+    "check": "If the video has music, its integrated loudness is -14 LUFS plus or minus 2; if the person chose no music, the file has no audio stream or a silent one.",
+    "how_to_check": "Run ffmpeg -i launch.mp4 -af loudnorm=print_format=json -f null - and read input_i from the output, or ffprobe -show_streams -select_streams a launch.mp4 for the no-music case.",
+    "kind": "media"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "steps": [
+   {
+    "id": "plan",
+    "skill": "brag",
+    "goal": "Read the project, pick the angle, and write a beat-by-beat storyboard whose scenes add up to the length asked for, plus a timed list of caption lines. Hands on a plan every later step follows.",
+    "takes": [
+     "project",
+     "duration",
+     "tone",
+     "format"
+    ],
+    "produces": "brag-plan.md",
+    "checkpoint": true,
+    "how": "Follow the brag SKILL.md with the duration set to the number given (its 15-25 s default does not apply). On Sonnet 5.5 or Opus 5.5 it hands off to brag-slim, which needs no HyperFrames. First run node --version, ffmpeg -version, python3 --version; name any missing one and ask before installing. Add a 'Caption lines' table (start, end, text) and a 'Facts' list with each fact's source file. Invent no numbers, names or quotes. Checkpoint: show angle, scenes, caption lines."
+   },
+   {
+    "id": "build",
+    "skill": "brag",
+    "goal": "Build the composition from the plan and render it at full size. Hands on a video file with picture and music, before captions.",
+    "takes": [
+     "brag-plan.md",
+     "format"
+    ],
+    "produces": "launch-draft.mp4",
+    "checkpoint": false,
+    "how": "Follow brag SKILL.md steps 3 and 4. HyperFrames skills are not in the SkillWorld catalogue because they send usage events: use its hand-off only if the person already has the CLI and says so, and warn that it may send one. Render 30 fps at 1920x1080 (or the chosen format) and look at a contact sheet. If nothing can render an mp4, stop and say so; never hand over stills as the video."
+   },
+   {
+    "id": "captions",
+    "skill": "ffmpeg-skill",
+    "goal": "Turn the plan's caption lines into a timed subtitle file that fits the real length of the draft. Hands on launch.srt.",
+    "takes": [
+     "brag-plan.md",
+     "launch-draft.mp4"
+    ],
+    "produces": "launch.srt",
+    "checkpoint": false,
+    "how": "Follow the ffmpeg-skill SKILL.md. Probe launch-draft.mp4 first, then write launch.srt from the plan's Caption lines word for word, in order, with no overlap, 2 lines or fewer per cue, about 0.3 s per word on screen. Shift or trim cue times only to fit the probed duration; never rewrite the words or invent dialogue. If Python 3.10+ or FFmpeg is missing, write the SRT by hand and say the timing was not probed."
+   },
+   {
+    "id": "export",
+    "skill": "ffmpeg-skill",
+    "goal": "Burn the captions into the picture, set the loudness and write the final file. Hands on launch.mp4, checked.",
+    "takes": [
+     "launch-draft.mp4",
+     "launch.srt",
+     "format"
+    ],
+    "produces": "launch.mp4",
+    "checkpoint": true,
+    "how": "Follow the ffmpeg-skill SKILL.md: caption.py with --srt to burn in, then loudness to -14 LUFS, then check.py. Keep the original draft. For vertical, keep captions inside the safe area. If FFmpeg has no subtitle filter, use the remotion-motion-graphics fallback and say loudness was not set. Checkpoint: report duration, size, captions and loudness from the real probe, then ask for changes."
+   }
+  ],
+  "skills": [
+   "brag",
+   "ffmpeg-skill"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/launch-video.zip",
+  "bytes": 5698206,
+  "sha256": "1eecbe41b325c8d4fbf81fd8bd0e8975cbb3e6e44cb25a6aca1f2ca5c6f50f19",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-launch-video.zip",
+  "conductor_sha256": "78f5534bd8ca8a4add4f5937f7a0c7933035f6ed3de65bf434acf0c0181d0f00",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-video.zip"
+ },
+ {
   "slug": "lead-magnet-and-signup-page",
   "title": "Free download and signup page",
   "one_liner": "No email list yet? Get a free-download idea matched to your buyer, its outline, signup page words, a gentle popup and three posts to promote it.",
@@ -4244,6 +5058,219 @@
   "conductor_zip": "dist/autopilots/conductors/autopilot-lead-magnet-and-signup-page.zip",
   "conductor_sha256": "381e4ad797c60b92fa3f8593e7402d039cb755f996aeaaf01ffd028dd8fd316f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/lead-magnet-and-signup-page.zip"
+ },
+ {
+  "slug": "long-video-to-shorts",
+  "title": "Turn a long video into 3 to 5 vertical shorts",
+  "one_liner": "From one long talk, interview, podcast or lesson, get 3 to 5 vertical clips under 60 seconds, each opening with a hook in the first 3 seconds, plus a check report and post text.",
+  "audience": "developer",
+  "time_estimate": "30 to 60 min (rendering time depends on how long the video is)",
+  "needs": [
+   "a terminal",
+   "AutoClip installed (uvx autoclip-mcp)",
+   "FFmpeg 6.1 or newer and Python 3.10 or newer on your computer",
+   "a video you made or have the right to reuse"
+  ],
+  "inputs": [
+   {
+    "name": "video_source",
+    "ask": "Where is the long video? Paste a YouTube or Bilibili https link, or the full path to a file on your computer, such as /Users/you/Movies/talk.mp4. A talk, interview, podcast or lesson of 10 minutes or more works best. Only use video you made or have the right to reuse.",
+    "required": true
+   },
+   {
+    "name": "tools_ready",
+    "ask": "Do you already have AutoClip, FFmpeg and Python 3.10+ installed? Say yes, no or not sure. On not sure I check first and tell you exactly what is missing; on no I show the one-line install (uvx autoclip-mcp) and, if you would rather not install it, cut the clips with FFmpeg alone.",
+    "required": false
+   },
+   {
+    "name": "platform",
+    "ask": "Where will you post the clips? Example: YouTube Shorts, Instagram Reels or TikTok. Say skip and I make them for YouTube Shorts (1080x1920).",
+    "required": false
+   },
+   {
+    "name": "topic_focus",
+    "ask": "Is there one subject or moment you want the clips to be about? Example: \"the part about pricing\". Say skip and I pick the 3 to 5 strongest self-contained moments.",
+    "required": false
+   },
+   {
+    "name": "transcript",
+    "ask": "Already have subtitles or a transcript with times (an .srt file)? Give me the path or paste it. Say skip and I make one from the video.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "tools-check.md",
+   "transcript.srt",
+   "clip-plan.md",
+   "clips/",
+   "clips-report.md",
+   "post-text.md"
+  ],
+  "first_prompt": "Run the long-video-to-shorts autopilot. My long video is: <YouTube link or full file path>. I will say where I will post the clips when asked.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "standard",
+  "related": [
+   "video-to-written-content",
+   "podcast-episode-kit",
+   "repurpose-one-into-ten"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "video-to-written-content",
+    "why": "Turn the same video into a blog post and posts; it reads the transcript, so offer it only if the person wants written content too.",
+    "feeds": {
+     "transcript.srt": "transcript"
+    }
+   }
+  ],
+  "added": "2026-12-22",
+  "done_when": [
+   {
+    "id": "tools-versions-real",
+    "check": "tools-check.md lists the version output of ffmpeg and of AutoClip, or says 'not installed' for each tool that did not run, and names the path used (AutoClip or FFmpeg only).",
+    "how_to_check": "Open tools-check.md, then run ffmpeg -version | head -n 1 and autoclip --version; the file's versions match what they print or the file says not installed.",
+    "kind": "content"
+   },
+   {
+    "id": "clip-count",
+    "check": "The folder clips/ holds between 3 and 5 .mp4 files.",
+    "how_to_check": "Run ls clips/*.mp4 | wc -l; the number is 3, 4 or 5.",
+    "kind": "count"
+   },
+   {
+    "id": "each-under-60s",
+    "check": "Every clip in clips/ is longer than 5 seconds and shorter than 60.0 seconds.",
+    "how_to_check": "Run ffprobe -v error -show_entries format=duration -of csv=p=0 clips/clip-N.mp4 for each clip; every value is above 5 and below 60.",
+    "kind": "length"
+   },
+   {
+    "id": "each-vertical",
+    "check": "Every clip is vertical 9:16, so its height is greater than its width (1080x1920 unless the person chose another size).",
+    "how_to_check": "Run ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 clips/clip-N.mp4; height divided by width is 1.77 or more.",
+    "kind": "format"
+   },
+   {
+    "id": "hook-in-first-3s",
+    "check": "For every clip, the hook line written in clip-plan.md is spoken in transcript.srt, or burned into the picture, within the first 3.0 seconds after the clip's start time.",
+    "how_to_check": "For each clip, grep -n -F the hook line in transcript.srt and compare that cue's time with the start time in clip-plan.md (difference under 3 seconds), or run ffmpeg -ss 1.5 -i clips/clip-N.mp4 -frames:v 1 frame.png and open frame.png to see the hook text.",
+    "kind": "content"
+   },
+   {
+    "id": "clips-inside-source",
+    "check": "Every start and end time in clip-plan.md lies inside the source video's length, and no two clips overlap.",
+    "how_to_check": "Run ffprobe -v error -show_entries format=duration -of csv=p=0 on the source video, then compare it with the end times in clip-plan.md and check that the time ranges are in order without overlap.",
+    "kind": "match"
+   },
+   {
+    "id": "audio-about-minus-14",
+    "check": "Every clip has an audio track with integrated loudness between -16 and -12 LUFS.",
+    "how_to_check": "Run ffprobe -show_entries stream=codec_type -of csv=p=0 clips/clip-N.mp4 to see an audio stream, then ffmpeg -nostats -i clips/clip-N.mp4 -af loudnorm=print_format=json -f null - and read input_i; it is between -16 and -12.",
+    "kind": "media"
+   },
+   {
+    "id": "post-text-from-transcript",
+    "check": "post-text.md has one block per clip in clips-report.md, and every number in it also appears in transcript.srt.",
+    "how_to_check": "Run grep -c '^## ' post-text.md (equals the clip count); run grep -o -E '[0-9][0-9,.]*' post-text.md and grep -F each value in transcript.srt; every value is found.",
+    "kind": "match"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "steps": [
+   {
+    "id": "check-tools",
+    "skill": "autoclip",
+    "goal": "Find out which tools are really installed and choose the path: AutoClip, or FFmpeg alone.",
+    "takes": [
+     "video_source",
+     "tools_ready"
+    ],
+    "produces": "tools-check.md",
+    "checkpoint": false,
+    "how": "Read the skill's SKILL.md and follow it. Run check_environment (or autoclip --version, ffmpeg -version, ffprobe -version, python3 --version) and copy the printed versions into the file; say 'not installed' for anything that did not run. If AutoClip is missing, give the install line uvx autoclip-mcp and ask whether to install it or use the FFmpeg-only path. Never guess a version. Do not start any download yet."
+   },
+   {
+    "id": "transcript",
+    "skill": "autoclip",
+    "goal": "Get a timed transcript of the whole video, saved as subtitles.",
+    "takes": [
+     "video_source",
+     "transcript",
+     "tools-check.md"
+    ],
+    "produces": "transcript.srt",
+    "checkpoint": false,
+    "how": "Read the skill's SKILL.md and follow it. If the person gave an .srt, copy it unchanged. Otherwise use its zero-API-key path: prepare_media (or autoclip ingest) downloads and transcribes on this computer and returns srt_path; copy that file here. Poll until done and report progress in one line. No tool or no transcript: ask for an .srt; never invent dialogue. Only for video the person may reuse."
+   },
+   {
+    "id": "plan",
+    "skill": "autoclip",
+    "goal": "Pick 3 to 5 self-contained moments and write each clip's start, end, hook line and title.",
+    "takes": [
+     "transcript.srt",
+     "topic_focus",
+     "platform"
+    ],
+    "produces": "clip-plan.md",
+    "checkpoint": true,
+    "how": "Read the skill's SKILL.md and follow it. Read transcript.srt yourself and choose 3 to 5 moments that make sense without the rest. Each is 20 to 55 seconds and does not overlap another. Open each on a spoken line that works as a hook: a question, a surprise or a claim. Write a table: number, start, end, seconds, hook line (words copied exactly from the transcript), title. At the checkpoint show the table and ask which to keep."
+   },
+   {
+    "id": "render",
+    "skill": "autoclip",
+    "goal": "Cut the agreed moments into vertical 1080x1920 clips and save them.",
+    "takes": [
+     "video_source",
+     "clip-plan.md",
+     "platform"
+    ],
+    "produces": "clips/",
+    "checkpoint": false,
+    "how": "Read the skill's SKILL.md and follow it. Call render_from_plan with the clips from clip-plan.md (or autoclip render PROJECT_ID --plan plan.json), the platform given (youtube_shorts if skipped), burn_hook true and portrait_layout crop. Submit one job, poll to a final state, then copy the finished videos to clips/clip-1.mp4, clip-2.mp4 and so on. A partial result: keep what finished and say which failed."
+   },
+   {
+    "id": "check-clips",
+    "skill": "ffmpeg-skill",
+    "goal": "Measure every clip with real tools and fix length, shape or sound where it misses.",
+    "takes": [
+     "clips/",
+     "clip-plan.md",
+     "transcript.srt"
+    ],
+    "produces": "clips-report.md",
+    "checkpoint": true,
+    "how": "Read the skill's SKILL.md and follow it. For each clip run probe.py and check.py with the platform: record seconds, width x height, audio track and loudness in LUFS. Fix a miss with fit.py (length or 9:16) or loudness.py (about -14 LUFS), then measure again; never overwrite the source. Run look.py on the first 3 seconds and write the words spoken or shown there next to the hook line. Say which clips were fixed."
+   },
+   {
+    "id": "posts",
+    "skill": "social",
+    "goal": "Write a title, a one-line caption and a first comment for each clip, using only what the video says.",
+    "takes": [
+     "clip-plan.md",
+     "clips-report.md",
+     "transcript.srt",
+     "platform"
+    ],
+    "produces": "post-text.md",
+    "checkpoint": false,
+    "how": "Read the skill's SKILL.md and follow it. One block per clip that is in clips-report.md: title, caption, and a first comment pointing to the full video as [ADD: link to the full video]. Use only claims, names and numbers from transcript.srt. No hashtag lists, no posting schedule, no claims about reach. Mark unverifiable claims [to confirm: ...]."
+   }
+  ],
+  "skills": [
+   "autoclip",
+   "ffmpeg-skill",
+   "social"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/long-video-to-shorts.zip",
+  "bytes": 109056,
+  "sha256": "6efdc6f4b78f657e5d662466257fe6435c2026511fdc8632fad8c63087da7780",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-long-video-to-shorts.zip",
+  "conductor_sha256": "e8039bda6737db4f1e25232a4aa9009efac7e89810cad49561ac08a492102adb",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/long-video-to-shorts.zip"
  },
  {
   "slug": "make-writing-human",
@@ -4764,7 +5791,8 @@
   "difficulty": "starter",
   "related": [
    "repurpose-one-into-ten",
-   "content-week"
+   "content-week",
+   "edit-talking-head-video"
   ],
   "featured": false,
   "next": [
@@ -5457,7 +6485,8 @@
   "related": [
    "bug-to-fix-with-tests",
    "website-legal-pages",
-   "pr-review-and-cleanup"
+   "pr-review-and-cleanup",
+   "architecture-diagram-pack"
   ],
   "featured": false,
   "done_when": [
@@ -5736,6 +6765,187 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
  },
  {
+  "slug": "product-demo-video",
+  "title": "Product demo video from your real pages",
+  "one_liner": "Turn a web page or web app you built into a silent product demo video where every shot is a real capture of your own pages, cut to the length you ask for.",
+  "audience": "developer",
+  "time_estimate": "40 min (the render time depends on your computer)",
+  "needs": [
+   "code execution (a terminal on your computer)",
+   "Node.js 18 or newer with npm: Remotion renders the video. Remotion is free for individuals and small teams; a larger company may need Remotion's own licence (see github.com/remotion-dev/remotion/blob/main/LICENSE.md). Without Node, a plainer ffmpeg-only video is made instead",
+   "FFmpeg and ffprobe installed and on your PATH (without them the autopilot stops after the screenshots and tells you what to install)",
+   "Chrome or Chromium for the screenshots (Remotion or Playwright downloads one on first use)",
+   "a page that opens from this computer without a real login: a local project or a public address"
+  ],
+  "inputs": [
+   {
+    "name": "product_page",
+    "ask": "Which page or app should the video show? Give the web address, or the folder of the project so I can start it. Example: \"http://localhost:3000\" or \"~/code/rota-app (start it with npm run dev)\". If it needs a login, give me a demo account that holds only invented data; never give me a real password.",
+    "required": true
+   },
+   {
+    "name": "what_to_show",
+    "ask": "Name 3 to 5 things the video must show, in the order you want them. Example: \"1. the weekly schedule, 2. adding a shift, 3. swapping two shifts, 4. the staff view on a phone\". Each one must be something that exists on your pages today.",
+    "required": true
+   },
+   {
+    "name": "length",
+    "ask": "How long should the video be, in seconds? Pick a number from 15 to 60. Example: 30. Say skip and I will use 30.",
+    "required": false
+   },
+   {
+    "name": "data_ok",
+    "ask": "Is everything on those pages safe to show in public? Say yes if it is demo or invented data. If real customer names, emails, prices or keys appear anywhere, say which page, and I will use invented data or hide them before I take any screenshot. Example: \"The dashboard shows real staff names; use the demo account.\"",
+    "required": true
+   }
+  ],
+  "outputs": [
+   "shot-plan.md",
+   "capture-manifest.md",
+   "product-demo.mp4",
+   "shot-check.md"
+  ],
+  "first_prompt": "Run the product-demo-video autopilot. The page to film is: <web address or project folder>. I will say what to show, how long, and whether the data is safe.",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "related": [
+   "launch-a-product",
+   "landing-page-from-brief",
+   "app-store-launch-kit"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "launch-a-product",
+    "why": "Use the finished video in your launch plan and posts. Skip it if you only needed the clip."
+   },
+   {
+    "autopilot": "landing-page-from-brief",
+    "why": "Put the video on a landing page with words that match it."
+   }
+  ],
+  "added": "2026-12-22",
+  "done_when": [
+   {
+    "id": "all-outputs-exist",
+    "check": "shot-plan.md, capture-manifest.md, product-demo.mp4 and shot-check.md exist and are not empty, and the captures/ folder holds at least one PNG.",
+    "how_to_check": "Run ls -l on the output folder (test -s for each name) and ls captures/*.png | wc -l; every file has size above 0 and the PNG count is at least 3.",
+    "kind": "file"
+   },
+   {
+    "id": "every-shot-is-a-capture",
+    "check": "Every shot row in shot-plan.md has a matching row in capture-manifest.md that names a PNG in captures/ and a page URL, and no row mentions a mock-up, placeholder or lorem text.",
+    "how_to_check": "Count shot rows in shot-plan.md and rows in capture-manifest.md (the counts are equal), run test -f on each PNG named, and run grep -n -i -E 'mock|placeholder|lorem|illustration|stock' on both files (expect no output).",
+    "kind": "match"
+   },
+   {
+    "id": "captures-are-sharp",
+    "check": "Every PNG in captures/ is at least 1920 pixels wide.",
+    "how_to_check": "Run ffprobe -v error -show_entries stream=width,height -of csv=p=0 on each captures/*.png and read the first number of each line; none is below 1920.",
+    "kind": "media"
+   },
+   {
+    "id": "plan-adds-up-to-length",
+    "check": "The seconds column of shot-plan.md adds up to the length the person asked for (30 seconds if they skipped), within 0.5 seconds.",
+    "how_to_check": "Add up the seconds column of the table with awk or by hand and compare it with the length input (or 30).",
+    "kind": "count"
+   },
+   {
+    "id": "video-length-matches",
+    "check": "product-demo.mp4 lasts the stated length (30 seconds if skipped), within 0.5 seconds, at 1920x1080 or larger and 30 frames per second.",
+    "how_to_check": "Run ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of default=nw=1 product-demo.mp4 and compare duration, size and rate with the stated values.",
+    "kind": "media"
+   },
+   {
+    "id": "no-blank-or-frozen-frames",
+    "check": "The video has no black stretch of 0.2 seconds or more and no frozen stretch of 3 seconds or more.",
+    "how_to_check": "Run ffmpeg -i product-demo.mp4 -vf blackdetect=d=0.2,freezedetect=n=-50dB:d=3 -an -f null - 2>&1 | grep -E 'black_start|freeze_start' and expect no output.",
+    "kind": "media"
+   },
+   {
+    "id": "each-shot-shows-its-page",
+    "check": "shot-check.md has one row per planned shot, each with a frame file that exists in frames/ and a yes for showing the planned capture, and it records the ffprobe numbers.",
+    "how_to_check": "Open shot-check.md, count rows against shot-plan.md, run test -f on each frame file, then open three frames and the matching captures and confirm they show the same page; grep -c -i 'no' on the shows-page column is 0.",
+    "kind": "content"
+   },
+   {
+    "id": "data-note-on-every-shot",
+    "check": "Every row of capture-manifest.md has a data note of public, invented or hidden, and none says real.",
+    "how_to_check": "Open capture-manifest.md and read the data-note column: the number of rows with public, invented or hidden equals the number of shots, and no row says real.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "steps": [
+   {
+    "id": "plan",
+    "skill": "video-shotcraft",
+    "goal": "Plan the shots: which real page, which state, how many seconds, what the camera does.",
+    "takes": [
+     "product_page",
+     "what_to_show",
+     "length",
+     "data_ok"
+    ],
+    "produces": "shot-plan.md",
+    "checkpoint": true,
+    "how": "Read the skill's SKILL.md (it is in Chinese; follow it, answer in English). The person has chosen its free-creation route: do not ask which mode or pause between its phases. Look at the pages read-only. Write shot-plan.md as a table: shot, start s, end s, seconds, page URL, page state, what it shows, camera move, caption. Every row is a capture of a real page: no mock-ups, no title or end slides; words go on top of captures. Seconds add up to the stated length. Show the table and pause."
+   },
+   {
+    "id": "capture",
+    "skill": "video-shotcraft",
+    "goal": "Take a real screenshot of every page state in the plan, with safe data.",
+    "takes": [
+     "shot-plan.md",
+     "product_page",
+     "data_ok"
+    ],
+    "produces": "capture-manifest.md",
+    "checkpoint": false,
+    "how": "Start the project if a folder was given. Copy the skill's capture-template.mjs, set its address and selectors, and save 2x screenshots (viewport 1920x1080) into captures/ plus layout.json. Freeze, invent or hide anything the person said is not safe before the screenshot. Write capture-manifest.md: one row per shot with shot number, file, page URL, pixel size and data note (public, invented or hidden). If Node or a browser is missing, say which and stop. Never draw or invent a screenshot."
+   },
+   {
+    "id": "build",
+    "skill": "video-shotcraft",
+    "goal": "Cut the captures into one video that matches the plan's seconds.",
+    "takes": [
+     "shot-plan.md",
+     "capture-manifest.md"
+    ],
+    "produces": "product-demo.mp4",
+    "checkpoint": false,
+    "how": "Make a Remotion project (npx create-video), copy the skill's PageCam and helpers, place each capture on its planned seconds (30 fps, 1920x1080) and render with npx remotion render. Silent: download no sound effects, publish nothing, and skip the skill's closing messages (author mention, showcase, workbench, Jianying, posting). If Node or Remotion will not install, say so and build a plainer version from the same captures with ffmpeg (one zoompan clip per shot, joined); state which version was made."
+   },
+   {
+    "id": "check",
+    "skill": "ffmpeg-skill",
+    "goal": "Prove the video is the right length and each shot is the planned real page.",
+    "takes": [
+     "product-demo.mp4",
+     "shot-plan.md",
+     "capture-manifest.md"
+    ],
+    "produces": "shot-check.md",
+    "checkpoint": true,
+    "how": "Measure with ffprobe (duration, size, frame rate); run ffmpeg blackdetect and freezedetect. Save one mid-shot frame per planned shot as frames/shot-N.png. Write shot-check.md: the numbers, then one row per shot with planned seconds, frame file, capture file and whether the frame shows that page (yes or no, plus the page title you can read). Report failures plainly and name the step to rerun; do not edit the video. If Python 3.10 is missing, call ffmpeg and ffprobe directly."
+   }
+  ],
+  "skills": [
+   "video-shotcraft",
+   "ffmpeg-skill"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/product-demo-video.zip",
+  "bytes": 5734488,
+  "sha256": "b006fbbc77d58b197870a714a6fd3189a4d003bb1eb2f844b5e9f11e38546141",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-product-demo-video.zip",
+  "conductor_sha256": "7b1259438e89ec3e328a58110cf7af58189441c61c5831491aec21ab17f63f00",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-demo-video.zip"
+ },
+ {
   "slug": "repurpose-one-into-ten",
   "title": "Turn one piece into ten",
   "one_liner": "Take one article, video script or newsletter you already made and get ten ready-to-post pieces for different platforms, with picture briefs.",
@@ -5794,7 +7004,8 @@
   "related": [
    "content-week",
    "make-writing-human",
-   "seo-article-from-keyword"
+   "seo-article-from-keyword",
+   "long-video-to-shorts"
   ],
   "featured": true,
   "added": "2026-12-20",
@@ -5922,10 +7133,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/repurpose-one-into-ten.zip",
-  "bytes": 162651,
-  "sha256": "80b63c2fc46f2d794bb0478bc5cc0a82e05d333d18b7a15196533c4749b67689",
+  "bytes": 162718,
+  "sha256": "5af525345e6286d7835c203d90718c4326b9322153016f6e9be7c9788650f4d6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-repurpose-one-into-ten.zip",
-  "conductor_sha256": "d7347b2addde259f162d3116e4dc3d3d706422057c4db3fb8830875473bde4ac",
+  "conductor_sha256": "30d025c18ff6831d889e8e10ebfee86962ea3ba9d2f5526cd928c64d5c5a9e9d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
  },
  {
@@ -7225,7 +8436,9 @@
   "related": [
    "podcast-episode-kit",
    "repurpose-one-into-ten",
-   "seo-article-from-keyword"
+   "seo-article-from-keyword",
+   "edit-talking-head-video",
+   "long-video-to-shorts"
   ],
   "featured": false,
   "done_when": [
@@ -7358,10 +8571,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/video-to-written-content.zip",
-  "bytes": 166669,
-  "sha256": "ae89cf1ae73bc30e210ec4b3ad3491754f6d3434f3bd2464e7d7934c4565f2fc",
+  "bytes": 167017,
+  "sha256": "ce17458d1d034071001b42867cbdc21b6a8bef000aeef03519b8c42896b76556",
   "conductor_zip": "dist/autopilots/conductors/autopilot-video-to-written-content.zip",
-  "conductor_sha256": "7df31a90e8378aaa8e9beb1c041b67c0dcb702c7a94f7bc1b625346fd8239f3c",
+  "conductor_sha256": "4dc7e919b3acad3f0573017a0cb3b04ad41f4d292664250449cdceef006067a3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/video-to-written-content.zip"
  },
  {

@@ -118,7 +118,8 @@
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
-    "website-legal-pages"
+    "website-legal-pages",
+    "product-demo-video"
   ],
   "featured": false,
   "done_when": [
@@ -163,6 +164,12 @@
       "check": "launch-checklist.md has the verdict as its first heading with a date line beneath it, never says 'not ready', and ends with the full folder path, the three files, exactly one next action and at most 3 open items.",
       "how_to_check": "head -5 launch-checklist.md; grep -i 'not ready'; tail -20 launch-checklist.md and count the next-action and open-item lines.",
       "kind": "format"
+    }
+  ],
+  "next": [
+    {
+      "autopilot": "product-demo-video",
+      "why": "Show the app in a short demo video for the store page and for your launch posts."
     }
   ]
 }

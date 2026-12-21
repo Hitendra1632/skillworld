@@ -15,6 +15,12 @@ Check that these skills are installed: `transcribe`, `seo-content-brief`, `copyw
 give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently. Also look for the `autopilot-judge` skill, the independent checker that runs at the end. If it is missing, say so now and carry on; the final check then becomes a weaker self-check (see Final step: the judge).
 
+
+## Reuse earlier work
+
+Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
+- `./how-was-this-video-made-output/sound-and-overlays.md` can serve as `transcript`
+- `./long-video-to-shorts-output/transcript.srt` can serve as `transcript`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

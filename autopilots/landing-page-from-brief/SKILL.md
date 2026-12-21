@@ -84,4 +84,9 @@ If the final verdict is FAIL, never say the job is done. Say which checks failed
 - `publish-checklist.md`
 - `autopilot-run.json` (the judge's record)
 
+## When you finish
+
+Summarise what the person now has. Then say, in one or two lines, what they could run next (never start it without a yes):
+- Next, you could run the `launch-video` autopilot: Turn the page's story into a 30 to 60 second launch video. The video only uses what your page really says.
+
 Skills used keep their own licences; see the credits at https://hitendra1632.github.io/skillworld/autopilots/landing-page-from-brief/.

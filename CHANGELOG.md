@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22
+
+- Six new autopilots for video and diagrams: `launch-video`, `edit-talking-head-video`, `long-video-to-shorts`, `product-demo-video`, `architecture-diagram-pack` and `how-was-this-video-made`. Each has a "done when" list the judge checks. Large skills (for example video-shotcraft) now ship with their pictures and sounds trimmed so the ZIP still installs.
+
 ## 2026-12-21
 
 - Recipes are now Autopilots. Same free jobs, new name: start one with /autopilot <name> ("run the <name> recipe" still works), install with --autopilot (--recipe still works), and old /recipes/ links redirect to /autopilots/.

@@ -1,0 +1,198 @@
+{
+  "slug": "architecture-diagram-pack",
+  "title": "Architecture diagram pack",
+  "one_liner": "Draw a system, a sequence and a data-flow diagram of your code, with every name checked against the repo, and export them as PNGs.",
+  "audience": "developer",
+  "time_estimate": "30 min",
+  "needs": [
+    "a terminal",
+    "access to your project folder (read-only)",
+    "for the PNG exports only: Python 3 with the Playwright package and a Chromium browser already installed. The diagram skill never installs them for you. Check with: python3 -c \"import playwright\". Without them you still get the three HTML diagrams and SVG files, and the job is reported as not finished until the PNGs exist"
+  ],
+  "inputs": [
+    {
+      "name": "project_path",
+      "ask": "Which folder on this computer is the project in? Give a full path, for example /Users/you/work/app. I only read it: I do not run it or change it. If only one part matters, name that folder too.",
+      "required": true
+    },
+    {
+      "name": "focus_flow",
+      "ask": "Which one thing should the sequence diagram follow, for example 'a user signs in' or 'the nightly job runs'? Say 'skip' and I will pick the main entry point and tell you which one I picked.",
+      "required": false
+    },
+    {
+      "name": "architecture_notes",
+      "ask": "If you already ran the inherit-a-codebase autopilot on this project, give me its architecture.md and I will start from it and re-check it against the code. Say 'skip' if you have not.",
+      "required": false
+    },
+    {
+      "name": "look",
+      "ask": "Should the diagrams use the plain default look, or your brand colours and fonts (give your website address, or paste the colours and fonts)? Say 'skip' for the plain default; I will say so beside the files.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "components.md",
+    "system-diagram.html",
+    "sequence-diagram.html",
+    "data-flow-diagram.html",
+    "name-check.md",
+    "diagrams-png/"
+  ],
+  "steps": [
+    {
+      "id": "map",
+      "skill": "codebase-design",
+      "goal": "List the real components of the project, who calls whom and what data moves between them, each with the file that proves it.",
+      "takes": [
+        "project_path",
+        "architecture_notes",
+        "focus_flow"
+      ],
+      "produces": "components.md",
+      "checkpoint": true,
+      "how": "Read-only: run nothing, change nothing, skip .env and key files. Start with the part covered and what you did not read. Table: name exactly as written in the code, file path, one-line role. Then Calls (A to B, file:line), Data moved (what, from, to, file:line) and the flow chosen for the sequence. A component the code does not show goes under [to confirm]. Stop and let the person confirm the list and the flow."
+    },
+    {
+      "id": "system",
+      "skill": "diagram-design",
+      "goal": "Draw the system diagram: the components and how they connect.",
+      "takes": [
+        "components.md",
+        "look"
+      ],
+      "produces": "system-diagram.html",
+      "checkpoint": false,
+      "how": "Use the Architecture type. Draw only components from components.md, with the same name as written there. At most 9 nodes and 12 arrows; split into overview and detail if there are more. If look is skip, use the shipped default look and say so beside the file. Choose system fonts so the file asks the network for nothing. Then run the skill's self_check.py and verify_geometry.py on the file and fix what they report."
+    },
+    {
+      "id": "sequence",
+      "skill": "diagram-design",
+      "goal": "Draw the sequence diagram for the one chosen flow: who sends what to whom, in order.",
+      "takes": [
+        "components.md",
+        "focus_flow"
+      ],
+      "produces": "sequence-diagram.html",
+      "checkpoint": false,
+      "how": "Use the Sequence type for the flow chosen in components.md. Actors are components from components.md; every message is a row under Calls or Data moved there, so each one has a file:line. Return messages are dashed. At most 6 actors and 12 messages; if the flow is longer, draw its first half and say where it stops. Same file checks (self_check.py, verify_geometry.py) and the same look and fonts as the system diagram."
+    },
+    {
+      "id": "dataflow",
+      "skill": "diagram-design",
+      "goal": "Draw the data-flow diagram: what data goes in, where it is stored, how it changes and what comes out.",
+      "takes": [
+        "components.md",
+        "look"
+      ],
+      "produces": "data-flow-diagram.html",
+      "checkpoint": false,
+      "how": "Use the Data flow type. Lanes are layers of this project (inputs, code, stored data, outputs), not invented teams. Every file or store named is a Data moved row in components.md; a step that moves nothing is left out. At most 9 nodes. Same file checks, look and fonts as the other two. Never invent a data store: no evidence means [to confirm] in components.md and absent from the picture."
+    },
+    {
+      "id": "names",
+      "skill": "diagram-design",
+      "goal": "Prove that every component name in the three diagrams exists in the code, and fix any that does not.",
+      "takes": [
+        "project_path",
+        "components.md",
+        "system-diagram.html",
+        "sequence-diagram.html",
+        "data-flow-diagram.html"
+      ],
+      "produces": "name-check.md",
+      "checkpoint": false,
+      "how": "List every node and actor label from the three HTML files. For each, run grep -rnF on the project folder and record file:line, or MISSING. Drop labels such as USER or LEGEND only if you list them as outside the code. Fix a MISSING name in the diagram and components.md, or delete the node, then re-check. End with: total labels, found, missing (expect 0). Never mark a name found without a grep line."
+    },
+    {
+      "id": "export",
+      "skill": "diagram-design",
+      "goal": "Export the three diagrams as PNG files.",
+      "takes": [
+        "system-diagram.html",
+        "sequence-diagram.html",
+        "data-flow-diagram.html",
+        "name-check.md"
+      ],
+      "produces": "diagrams-png/",
+      "checkpoint": false,
+      "how": "Run python3 -c \"import playwright\" first. If it fails, show the skill's exact message, stop, and ask the person to set it up (never install it yourself); offer export_svg.py meanwhile, which needs no browser, and say the job is not done without PNGs. Otherwise run the skill's export_png.py on each file into diagrams-png/, same base names, scale 2. Never create PNGs any other way and never invent one."
+    }
+  ],
+  "fallbacks": {
+    "map": [
+      "documentation-and-adrs"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "three-diagram-files",
+      "check": "system-diagram.html, sequence-diagram.html and data-flow-diagram.html all exist, are non-empty, and each contains an svg element with role=\"img\" and a title.",
+      "how_to_check": "Run ls -l on the three files; run grep -c 'role=\"img\"' and grep -c '<title>' on each (expect 1 or more of both).",
+      "kind": "file"
+    },
+    {
+      "id": "every-label-found-in-code",
+      "check": "Every node and actor label in the three diagrams has a grep hit in the project folder recorded in name-check.md, and the final count line in name-check.md says 0 missing.",
+      "how_to_check": "Extract the text labels from each HTML file; run grep -rnF -- \"<label>\" <project_path> for each (expect at least one hit) and compare with name-check.md; confirm its last line reports 0 missing.",
+      "kind": "match"
+    },
+    {
+      "id": "labels-match-components-list",
+      "check": "Every node and actor label in the diagrams appears in the name column of components.md, and no item marked [to confirm] in components.md appears in any diagram.",
+      "how_to_check": "Diff the label list from the three HTML files against the name column of components.md; run grep -n '\\[to confirm\\]' components.md and check that none of those names is in a diagram.",
+      "kind": "match"
+    },
+    {
+      "id": "sequence-messages-traced",
+      "check": "Every message in sequence-diagram.html matches a Calls or Data moved row in components.md that carries a file:line, and the diagram has at most 12 messages and 6 actors.",
+      "how_to_check": "Count the messages and actors in the HTML; for each message find its row in components.md and run sed -n '<line>p' <file> under the project folder to see the call or data move on that line.",
+      "kind": "count"
+    },
+    {
+      "id": "skill-checks-pass",
+      "check": "The diagram skill's own checkers report no findings for each of the three HTML files.",
+      "how_to_check": "From the installed diagram-design folder run python3 scripts/self_check.py <file> and python3 scripts/verify_geometry.py <file> for each file; expect exit code 0 and no findings printed.",
+      "kind": "test"
+    },
+    {
+      "id": "within-complexity-budget",
+      "check": "The system diagram and the data-flow diagram each have at most 9 nodes and at most 12 arrows.",
+      "how_to_check": "Open each HTML file and count the node boxes and the arrow paths (or count the distinct labels listed in name-check.md for that file); expect 9 or fewer nodes and 12 or fewer arrows.",
+      "kind": "count"
+    },
+    {
+      "id": "png-exports-present",
+      "check": "diagrams-png/ holds system-diagram.png, sequence-diagram.png and data-flow-diagram.png, each a valid PNG at least 1200 pixels wide and newer than its HTML source.",
+      "how_to_check": "Run file diagrams-png/*.png (expect PNG image data with width 1200 or more) and find diagrams-png -name '*.png' -newer <matching html> for each pair.",
+      "kind": "media"
+    },
+    {
+      "id": "no-secrets-in-output",
+      "check": "None of the HTML files, components.md or name-check.md contains an API key, token, password or private-key block from the project.",
+      "how_to_check": "Run grep -n -i -E 'api[_-]?key|secret|token|password|BEGIN [A-Z ]*PRIVATE KEY|sk-[A-Za-z0-9]{20}' on those files and read each hit; expect none that holds a real value.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the architecture-diagram-pack autopilot for the project at: <path>",
+  "version": "1.0.0",
+  "category": "build-software",
+  "difficulty": "standard",
+  "added": "2026-12-22",
+  "featured": false,
+  "related": [
+    "inherit-a-codebase",
+    "api-docs-from-code",
+    "pr-review-and-cleanup"
+  ],
+  "next": [
+    {
+      "autopilot": "api-docs-from-code",
+      "why": "Document the public functions behind the components you just drew."
+    },
+    {
+      "autopilot": "pre-launch-security-check",
+      "why": "The system diagram shows the boundaries to review for security problems before you launch."
+    }
+  ]
+}

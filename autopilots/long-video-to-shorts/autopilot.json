@@ -1,0 +1,215 @@
+{
+  "slug": "long-video-to-shorts",
+  "title": "Turn a long video into 3 to 5 vertical shorts",
+  "one_liner": "From one long talk, interview, podcast or lesson, get 3 to 5 vertical clips under 60 seconds, each opening with a hook in the first 3 seconds, plus a check report and post text.",
+  "audience": "developer",
+  "time_estimate": "30 to 60 min (rendering time depends on how long the video is)",
+  "needs": [
+    "a terminal",
+    "AutoClip installed (uvx autoclip-mcp)",
+    "FFmpeg 6.1 or newer and Python 3.10 or newer on your computer",
+    "a video you made or have the right to reuse"
+  ],
+  "inputs": [
+    {
+      "name": "video_source",
+      "ask": "Where is the long video? Paste a YouTube or Bilibili https link, or the full path to a file on your computer, such as /Users/you/Movies/talk.mp4. A talk, interview, podcast or lesson of 10 minutes or more works best. Only use video you made or have the right to reuse.",
+      "required": true
+    },
+    {
+      "name": "tools_ready",
+      "ask": "Do you already have AutoClip, FFmpeg and Python 3.10+ installed? Say yes, no or not sure. On not sure I check first and tell you exactly what is missing; on no I show the one-line install (uvx autoclip-mcp) and, if you would rather not install it, cut the clips with FFmpeg alone.",
+      "required": false
+    },
+    {
+      "name": "platform",
+      "ask": "Where will you post the clips? Example: YouTube Shorts, Instagram Reels or TikTok. Say skip and I make them for YouTube Shorts (1080x1920).",
+      "required": false
+    },
+    {
+      "name": "topic_focus",
+      "ask": "Is there one subject or moment you want the clips to be about? Example: \"the part about pricing\". Say skip and I pick the 3 to 5 strongest self-contained moments.",
+      "required": false
+    },
+    {
+      "name": "transcript",
+      "ask": "Already have subtitles or a transcript with times (an .srt file)? Give me the path or paste it. Say skip and I make one from the video.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "tools-check.md",
+    "transcript.srt",
+    "clip-plan.md",
+    "clips/",
+    "clips-report.md",
+    "post-text.md"
+  ],
+  "steps": [
+    {
+      "id": "check-tools",
+      "skill": "autoclip",
+      "goal": "Find out which tools are really installed and choose the path: AutoClip, or FFmpeg alone.",
+      "takes": [
+        "video_source",
+        "tools_ready"
+      ],
+      "produces": "tools-check.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it. Run check_environment (or autoclip --version, ffmpeg -version, ffprobe -version, python3 --version) and copy the printed versions into the file; say 'not installed' for anything that did not run. If AutoClip is missing, give the install line uvx autoclip-mcp and ask whether to install it or use the FFmpeg-only path. Never guess a version. Do not start any download yet."
+    },
+    {
+      "id": "transcript",
+      "skill": "autoclip",
+      "goal": "Get a timed transcript of the whole video, saved as subtitles.",
+      "takes": [
+        "video_source",
+        "transcript",
+        "tools-check.md"
+      ],
+      "produces": "transcript.srt",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it. If the person gave an .srt, copy it unchanged. Otherwise use its zero-API-key path: prepare_media (or autoclip ingest) downloads and transcribes on this computer and returns srt_path; copy that file here. Poll until done and report progress in one line. No tool or no transcript: ask for an .srt; never invent dialogue. Only for video the person may reuse."
+    },
+    {
+      "id": "plan",
+      "skill": "autoclip",
+      "goal": "Pick 3 to 5 self-contained moments and write each clip's start, end, hook line and title.",
+      "takes": [
+        "transcript.srt",
+        "topic_focus",
+        "platform"
+      ],
+      "produces": "clip-plan.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it. Read transcript.srt yourself and choose 3 to 5 moments that make sense without the rest. Each is 20 to 55 seconds and does not overlap another. Open each on a spoken line that works as a hook: a question, a surprise or a claim. Write a table: number, start, end, seconds, hook line (words copied exactly from the transcript), title. At the checkpoint show the table and ask which to keep."
+    },
+    {
+      "id": "render",
+      "skill": "autoclip",
+      "goal": "Cut the agreed moments into vertical 1080x1920 clips and save them.",
+      "takes": [
+        "video_source",
+        "clip-plan.md",
+        "platform"
+      ],
+      "produces": "clips/",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it. Call render_from_plan with the clips from clip-plan.md (or autoclip render PROJECT_ID --plan plan.json), the platform given (youtube_shorts if skipped), burn_hook true and portrait_layout crop. Submit one job, poll to a final state, then copy the finished videos to clips/clip-1.mp4, clip-2.mp4 and so on. A partial result: keep what finished and say which failed."
+    },
+    {
+      "id": "check-clips",
+      "skill": "ffmpeg-skill",
+      "goal": "Measure every clip with real tools and fix length, shape or sound where it misses.",
+      "takes": [
+        "clips/",
+        "clip-plan.md",
+        "transcript.srt"
+      ],
+      "produces": "clips-report.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it. For each clip run probe.py and check.py with the platform: record seconds, width x height, audio track and loudness in LUFS. Fix a miss with fit.py (length or 9:16) or loudness.py (about -14 LUFS), then measure again; never overwrite the source. Run look.py on the first 3 seconds and write the words spoken or shown there next to the hook line. Say which clips were fixed."
+    },
+    {
+      "id": "posts",
+      "skill": "social",
+      "goal": "Write a title, a one-line caption and a first comment for each clip, using only what the video says.",
+      "takes": [
+        "clip-plan.md",
+        "clips-report.md",
+        "transcript.srt",
+        "platform"
+      ],
+      "produces": "post-text.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it. One block per clip that is in clips-report.md: title, caption, and a first comment pointing to the full video as [ADD: link to the full video]. Use only claims, names and numbers from transcript.srt. No hashtag lists, no posting schedule, no claims about reach. Mark unverifiable claims [to confirm: ...]."
+    }
+  ],
+  "fallbacks": {
+    "check-tools": [
+      "ffmpeg-skill"
+    ],
+    "transcript": [
+      "transcribe"
+    ],
+    "plan": [
+      "ffmpeg-skill"
+    ],
+    "render": [
+      "ffmpeg-skill"
+    ],
+    "posts": [
+      "copywriting"
+    ]
+  },
+  "first_prompt": "Run the long-video-to-shorts autopilot. My long video is: <YouTube link or full file path>. I will say where I will post the clips when asked.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "standard",
+  "related": [
+    "video-to-written-content",
+    "podcast-episode-kit",
+    "repurpose-one-into-ten"
+  ],
+  "featured": false,
+  "added": "2026-12-22",
+  "next": [
+    {
+      "autopilot": "video-to-written-content",
+      "why": "Turn the same video into a blog post and posts; it reads the transcript, so offer it only if the person wants written content too.",
+      "feeds": {
+        "transcript.srt": "transcript"
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "id": "tools-versions-real",
+      "check": "tools-check.md lists the version output of ffmpeg and of AutoClip, or says 'not installed' for each tool that did not run, and names the path used (AutoClip or FFmpeg only).",
+      "how_to_check": "Open tools-check.md, then run ffmpeg -version | head -n 1 and autoclip --version; the file's versions match what they print or the file says not installed.",
+      "kind": "content"
+    },
+    {
+      "id": "clip-count",
+      "check": "The folder clips/ holds between 3 and 5 .mp4 files.",
+      "how_to_check": "Run ls clips/*.mp4 | wc -l; the number is 3, 4 or 5.",
+      "kind": "count"
+    },
+    {
+      "id": "each-under-60s",
+      "check": "Every clip in clips/ is longer than 5 seconds and shorter than 60.0 seconds.",
+      "how_to_check": "Run ffprobe -v error -show_entries format=duration -of csv=p=0 clips/clip-N.mp4 for each clip; every value is above 5 and below 60.",
+      "kind": "length"
+    },
+    {
+      "id": "each-vertical",
+      "check": "Every clip is vertical 9:16, so its height is greater than its width (1080x1920 unless the person chose another size).",
+      "how_to_check": "Run ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 clips/clip-N.mp4; height divided by width is 1.77 or more.",
+      "kind": "format"
+    },
+    {
+      "id": "hook-in-first-3s",
+      "check": "For every clip, the hook line written in clip-plan.md is spoken in transcript.srt, or burned into the picture, within the first 3.0 seconds after the clip's start time.",
+      "how_to_check": "For each clip, grep -n -F the hook line in transcript.srt and compare that cue's time with the start time in clip-plan.md (difference under 3 seconds), or run ffmpeg -ss 1.5 -i clips/clip-N.mp4 -frames:v 1 frame.png and open frame.png to see the hook text.",
+      "kind": "content"
+    },
+    {
+      "id": "clips-inside-source",
+      "check": "Every start and end time in clip-plan.md lies inside the source video's length, and no two clips overlap.",
+      "how_to_check": "Run ffprobe -v error -show_entries format=duration -of csv=p=0 on the source video, then compare it with the end times in clip-plan.md and check that the time ranges are in order without overlap.",
+      "kind": "match"
+    },
+    {
+      "id": "audio-about-minus-14",
+      "check": "Every clip has an audio track with integrated loudness between -16 and -12 LUFS.",
+      "how_to_check": "Run ffprobe -show_entries stream=codec_type -of csv=p=0 clips/clip-N.mp4 to see an audio stream, then ffmpeg -nostats -i clips/clip-N.mp4 -af loudnorm=print_format=json -f null - and read input_i; it is between -16 and -12.",
+      "kind": "media"
+    },
+    {
+      "id": "post-text-from-transcript",
+      "check": "post-text.md has one block per clip in clips-report.md, and every number in it also appears in transcript.srt.",
+      "how_to_check": "Run grep -c '^## ' post-text.md (equals the clip count); run grep -o -E '[0-9][0-9,.]*' post-text.md and grep -F each value in transcript.srt; every value is found.",
+      "kind": "match"
+    }
+  ]
+}

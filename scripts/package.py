@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIMIT = 9 * 1024 * 1024            # stay under the app's ~10 MB upload limit
 DROPPABLE = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".mov", ".webm", ".mp3", ".wav",
              ".ttf", ".otf", ".woff", ".woff2", ".psd", ".pdf", ".zip", ".bin", ".onnx", ".mjs", ".js", ".json", ".html", ".css"}
+MEDIA_ONLY = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".mov", ".webm", ".mp3", ".wav", ".ttf", ".otf", ".woff", ".woff2", ".psd"}
 SKIP_DIRS = {".git", "node_modules", "__pycache__"}
 
 def files_of(src):
@@ -39,6 +40,13 @@ def choose(files):
         if rel in must or rel.startswith("UPSTREAM-") or rel.lower().startswith("license"): continue
         if size > 200 * 1024 and os.path.splitext(rel)[1].lower() in DROPPABLE:
             keep = [k for k in keep if k[0] != rel]; dropped.append(rel)
+    if total() > LIMIT:
+        # Second pass: many small pictures and sounds can still add up. Drop media (never code or text), biggest first.
+        for rel, p, size in sorted(keep, key=lambda x: -x[2]):
+            if total() <= LIMIT: break
+            if rel in must or rel.startswith("UPSTREAM-") or rel.lower().startswith("license"): continue
+            if os.path.splitext(rel)[1].lower() in MEDIA_ONLY:
+                keep = [k for k in keep if k[0] != rel]; dropped.append(rel)
     return keep, dropped
 
 def build(zpath, name, kept):

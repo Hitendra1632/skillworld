@@ -83,4 +83,9 @@ If the final verdict is FAIL, never say the job is done. Say which checks failed
 - `launch-checklist.md`
 - `autopilot-run.json` (the judge's record)
 
+## When you finish
+
+Summarise what the person now has. Then say, in one or two lines, what they could run next (never start it without a yes):
+- Next, you could run the `product-demo-video` autopilot: Show the app in a short demo video for the store page and for your launch posts.
+
 Skills used keep their own licences; see the credits at https://hitendra1632.github.io/skillworld/autopilots/app-store-launch-kit/.
