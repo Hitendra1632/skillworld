@@ -6,7 +6,7 @@
 - **You get:** A translation, optionally proofread.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 80.9/100
+- **Score:** 80.8/100
 
 **Try this in Claude:**
 

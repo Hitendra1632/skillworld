@@ -6,10 +6,8 @@ Vendored by skillworld from **[coreyhaines31/marketingskills](https://github.com
 |---|---|---|---|---|---|---|
 | **89.7** | 18.7/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 5/5 |
 
-Rank 8 in Product & Business. Beat 3 similar skill(s).
+Rank 8 in Product & Business. Beat 1 similar skill(s).
 
 Also considered:
 
 - competitors (coreyhaines31/marketingskills) — 88.7
-- competitor-alternatives (davila7/claude-code-templates) — 76.0
-- competitor-alternatives (alirezarezvani/claude-skills) — 77.8

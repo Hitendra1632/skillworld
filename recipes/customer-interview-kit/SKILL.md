@@ -17,9 +17,9 @@ Never skip a step silently.
 ## Reuse earlier work
 
 Before asking for inputs, check whether these files from an earlier recipe already exist. If so, offer to use them instead of asking again (the person decides):
-- `./launch-a-product-output/positioning.md` can serve as `product_idea`
-- `./validate-an-idea-output/clarified-idea.md` can serve as `product_idea`
 - `./prd-from-rough-idea-output/idea-brief.md` can serve as `product_idea`
+- `./validate-an-idea-output/clarified-idea.md` can serve as `product_idea`
+- `./launch-a-product-output/positioning.md` can serve as `product_idea`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

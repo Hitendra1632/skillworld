@@ -6,7 +6,7 @@
 - **You get:** A polished diagram with dark and light themes.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 88.9/100
+- **Score:** 88.8/100
 
 **Try this in Claude:**
 

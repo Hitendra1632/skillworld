@@ -6,7 +6,7 @@
 - **You get:** Generated images, including batches.
 - **Needs:** api-key, terminal
 - **Level:** engineer
-- **Score:** 80.9/100
+- **Score:** 80.8/100
 
 **Try this in Claude:**
 

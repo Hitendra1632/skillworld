@@ -6,7 +6,7 @@
 - **You get:** Review notes on code style, patterns and concurrency.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 77.6/100
+- **Score:** 77.5/100
 
 **Try this in Claude:**
 
