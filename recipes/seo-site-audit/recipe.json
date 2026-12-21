@@ -41,7 +41,7 @@
     {
       "id": "audit",
       "skill": "seo-audit",
-      "goal": "Find why the site lost traffic or is not ranking. 'Do this first': if a move happened, type three old page addresses and see whether each lands on the right new page (a redirect is a rule that sends an old address to the new one). 'Do this second': Search Console, unless search_console is a plain yes ('yes i think' is not sure): sign in with the Google account you or your helper would have used; if your shop is listed at search.google.com/search-console you have it; else Google asks you to prove the site is yours (e.g. adding a small code, or confirming through your domain account [to confirm on Google's page]); choose the whole web address, ask the helper first. Reports stay empty for days.",
+      "goal": "Find why the site lost traffic or is not ranking. 'Do this first' is exactly one action, never a choice. If what_changed names a move, redesign or new address, it is the old-address test: type three old page addresses and see whether each lands on the right new page (a redirect sends an old address to the new one). Otherwise it is the Search Console check, unless search_console is a plain yes ('yes i think' is not sure): sign in with the Google account you or your helper would have used; if your shop is listed at search.google.com/search-console you have it; else Google asks you to prove the site is yours [to confirm on Google's page]; choose the whole web address, ask the helper first. Reports stay empty for days. The other action goes under 'Do this second'; the old-address test goes under 'If you learn something was moved'.",
       "takes": [
         "website_url",
         "what_changed",
@@ -50,7 +50,7 @@
       ],
       "produces": "audit.md",
       "checkpoint": true,
-      "how": "Ask the inputs word for word; never echo /admin, /wp-admin or /login addresses. Under 'What you told me' restate what she said in her first message and ask only for what is missing (when, who); skipped is 'not answered', never 'not sure'. If the fetch fails, retry with and without www and https, ask 'Does it open in your browser?', then ask her to paste the address before saying could not open. Quote her exactly; no 'common' or 'likely' causes; no data: 'Questions to ask whoever did the move' [to confirm]. Say 'whether Google can find and list your pages', never crawling or indexing. Helper message is 'not sent'. Table 'Pages used by later steps' from key_pages."
+      "how": "Ask the inputs word for word; never echo /admin, /wp-admin or /login addresses. 'What you told me' restates her first message; skipped is 'not answered'. If the fetch fails, retry with and without www and https, then ask for the address; still failing, write 'I could not open it from here, so I cannot say whether Google can find and list your pages.' If what_changed is skipped, 'Do this first' is the Search Console check, no 'if'. Table 'Pages used by later steps' from key_pages."
     },
     {
       "id": "technical",
@@ -97,7 +97,7 @@
       ],
       "produces": "sitemap-notes.md",
       "checkpoint": false,
-      "how": "Fetch /robots.txt and /sitemap.xml yourself, with the audit's retry; say 'could not open' only if every attempt failed, and list only attempts made. Gloss lastmod once (the date a page last changed, e.g. 2026-03-01); no rules of thumb, numeric limits, platform defaults or unsourced menu paths. If the site could not be opened, say nothing here is measured: act on audit.md first, then technical.md. Final message: the one thing to do today (audit.md 'Do this first'), then 'Open audit.md first'. End with one next-action sentence, no recipe slug, no separate Next line: if the audit names a keyword, offer one article from it; else if what_changed names a helper, 'When your helper replies, send me the old page list and we update audit.md.'; else 'Tell me whether your shop is listed in Search Console and which product you want to sell, and we update audit.md.'"
+      "how": "Fetch /robots.txt and /sitemap.xml yourself, with the audit's retry; say 'could not open' only if every attempt failed. Gloss lastmod once (the date a page last changed, e.g. 2026-03-01). If the site could not be opened, say nothing here is measured. Final message: run pwd, print the absolute path of seo-site-audit-output/, then 'Open audit.md first'. End with one sentence naming audit.md 'Do this first', no 'if'. If asked 'what do I do first?', repeat it verbatim, do not re-list steps. Article offer only if the audit names a keyword."
     }
   ],
   "fallbacks": {

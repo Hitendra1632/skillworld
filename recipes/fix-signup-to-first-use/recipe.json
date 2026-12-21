@@ -47,7 +47,7 @@
       ],
       "produces": "dropoff-map.md",
       "checkpoint": false,
-      "how": "From their numbers and words only; tag gaps and guesses [to confirm]. One quote is one person; never say they felt something. Use their exact word for the main action (if hedged, reuse it, tag [to confirm]). Name the counts in plain words, never letters: 'sign-ups', 'added a first <action>', 'back a week later' (assumed: opened the app again 7+ days after sign-up [to confirm]). The chat summary lists the counts, caveats and baseline ('your starting number to compare against later'). No numbers: a 3-count plan."
+      "how": "Use their numbers and words only; tag gaps and guesses [to confirm]. One quote is one person; never say they felt something. Use their exact word for the main action; if hedged (\"i guess\", \"maybe\"), put [to confirm] right after the action word in the counts table and the \"What you told me\" line. Name counts in plain words, not letters: 'sign-ups', 'added a first <action>', 'back a week later' (assumed: opened the app 7+ days after sign-up [to confirm]). Chat summary: counts, caveats, baseline ('your starting number to compare against later'). No numbers: a 3-count plan."
     },
     {
       "id": "flow",
@@ -60,7 +60,7 @@
       ],
       "produces": "first-use-flow.md",
       "checkpoint": true,
-      "how": "Aim at the likely biggest drop. Use their own nouns and action (meal stays meal); add no time words (tonight, tomorrow), daily habit or targets (under two minutes) unless given, else [ADD: confirm]. Name the one action that is the first win and reuse it; gloss it in file and plan message: 'the first moment it is useful: <their action>'. Gloss 'no-code stand-in' as 'a way to do this by hand until the product changes'. 3 to 5 steps; say what stays and changes. Unmentioned things (welcome email): 'if you send one [ADD: confirm]'. Tag product claims [ADD: confirm]. Pause for OK."
+      "how": "Aim at the likely biggest drop. Use their nouns and action; add no time words, daily habit or targets unless given, else [ADD: confirm]. Name the one first-win action, glossed once: 'the first moment it is useful: <their action>'. 3 to 5 steps; say what stays and changes. Tag product claims and unmentioned things (welcome email) [ADD: confirm]. The by-hand stand-in ('a way to do this by hand until the product changes') may use only messages and links they already have; never invent services such as booking for someone. Pause for OK."
     },
     {
       "id": "winback",
@@ -73,7 +73,7 @@
       ],
       "produces": "win-back-messages.md",
       "checkpoint": true,
-      "how": "3 short messages from the skill's re-engagement advice only; no cancel-flow or discount parts. Use their words for the action and product. [ADD: confirm] on timing, links, sender, product behaviour, and any subject line or sign-off implying 'all it takes', account closure or a last email. No invented offers, numbers or proof. Turn a quote into a question. Group: 'signed up [ADD: N] days ago and not yet at the first win'. Flag unknown email permission first. Each message: one plain ask and a closing line letting them say stop (unsubscribe line), glossed once."
+      "how": "3 short messages from the skill's re-engagement advice; no cancel-flow or discount parts. Group: 'signed up [ADD: N] days ago, not yet at the first win'. Describe only what exists today in their own words; phrase any proposed flow change as a question or tag that sentence [ADD: confirm built]. Never offer to do work for the reader (book, set up, call, send a sample) unless they gave that offer; the only asks are a reply with a reason, or a link. No invented offers, numbers or proof. [ADD: confirm] timing, links, sender. Avoid 'all it takes', account-closure or last-email wording. Flag unknown email permission first. End each with a stop line (unsubscribe), glossed once."
     },
     {
       "id": "test",

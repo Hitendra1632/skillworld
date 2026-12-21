@@ -24,9 +24,16 @@ document.addEventListener('click',function(e){
   var d=e.target.closest('[data-dl]');if(d&&!d.classList.contains('done'))flash(d,'Downloading');
 });
 
+/* mobile menu */
+(function(){var h=$('header.top'),b=$('#menu');if(!h||!b)return;
+  function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+  b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+  h.addEventListener('click',function(e){if(e.target.closest('.nav a'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
+
 /* home: search, filters, sort */
 var grid=$('#grid');if(!grid)return;
-var cards=$$('.sk',grid),data=null,state={q:'',g:'',v:''};
+var cards=$$('.sk',grid),data=null,state={q:'',g:'',v:'',lim:24,sig:''},PAGE=24;
 var SYN={cover:'resume career job application',letter:'resume career job writing',resume:'cv career job portfolio',cv:'resume career portfolio',slides:'pptx presentation deck powerpoint',slide:'pptx presentation deck powerpoint',presentation:'pptx slides deck',deck:'pptx slides presentation',spreadsheet:'xlsx excel data csv',spreadsheets:'xlsx excel data csv',analyse:'analyze analysis data',analyze:'analysis data statistics',excel:'xlsx spreadsheet',word:'docx document',pdf:'document pdf forms',contract:'legal nda agreement terms',contracts:'legal nda agreement terms',lawyer:'legal contract',legal:'contract nda privacy',trip:'travel itinerary plan',travel:'trip itinerary planning',website:'landing page web frontend seo',ads:'advertising marketing creative copy',email:'newsletter copywriting marketing',blog:'writing seo content',video:'media editing film',image:'media design graphics',teacher:'education lesson course syllabus',lesson:'education teaching course',job:'career resume interview',money:'finance budget accounting',invoice:'finance accounting'};
 var STOP={make:1,using:1,use:1,a:1,an:1,the:1,to:1,my:1,for:1,of:1,and:1,in:1,on:1,with:1,i:1,me:1,want:1,get:1,better:1,at:1,how:1,do:1,is:1,it:1,claude:1};
 function words(s){return s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)}
@@ -60,8 +67,11 @@ function apply(){
   list.sort(function(a,b){
     if(qs.length&&scores[a]!==scores[b])return scores[b]-scores[a];
     return a-b});
-  list.forEach(function(idx,pos){cards[idx].style.order=pos});
-  $('#count').textContent=n+' skill'+(n===1?'':'s');
+  var sig=state.q+'|'+state.g+'|'+state.v;if(sig!==state.sig){state.sig=sig;state.lim=PAGE}
+  list.forEach(function(idx,pos){cards[idx].style.order=pos;if(pos>=state.lim)cards[idx].hidden=true});
+  var shown=Math.min(n,state.lim),mb=$('#more');
+  if(mb){mb.hidden=n<=state.lim;mb.textContent='Show '+Math.min(PAGE,n-state.lim)+' more ('+(n-state.lim)+' left)'}
+  $('#count').textContent=(n>shown?'Showing '+shown+' of '+n:n)+' skill'+(n===1?'':'s');
   $('#empty').hidden=n!==0;
   var t=$('#listtitle');t.textContent=state.q?'Results for “'+state.q+'”':state.v?(vt[state.v]||'Skills'):state.g?$('.pill[data-g="'+state.g+'"]').textContent:'All skills';
 }
@@ -73,6 +83,7 @@ fetch('skills.json').then(function(r){return r.json()}).then(function(d){data=d;
   var f=document.createDocumentFragment();for(var i=cards.length;i<data.length;i++){var el=build(data[i]);f.appendChild(el);cards.push(el)}grid.appendChild(f);
   prep();apply()});
 
+var mo=$('#more');if(mo)mo.addEventListener('click',function(){state.lim+=PAGE;apply()});
 var rg=$('#rgrid');
 function recipeFilter(){if(!rg)return;var qs=words(state.q).filter(function(w){return !STOP[w]}),shown=0;
   $$('.rc',rg).forEach(function(c){var t=c.getAttribute('data-t'),ok=qs.every(function(w){if(t.indexOf(w)>-1)return true;var al=(SYN[w]||'').split(' ').filter(Boolean);return al.some(function(x){return t.indexOf(x)>-1})});if(qs.length&&c.hasAttribute('data-dup'))ok=false;c.hidden=!ok;if(ok)shown++});

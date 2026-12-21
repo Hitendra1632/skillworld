@@ -1,136 +1,136 @@
 {
-  "slug": "repurpose-one-into-ten",
-  "title": "Turn one piece into ten",
-  "one_liner": "Take one article, video script or newsletter you already made and get ten ready-to-post pieces for different platforms, with picture briefs.",
-  "audience": "creator",
-  "time_estimate": "40 min",
-  "needs": [
-    "nothing"
-  ],
-  "inputs": [
-    {
-      "name": "source_piece",
-      "ask": "Paste the one piece you want to reuse (article, newsletter, script or transcript). If it is already in your newsletter, say so and roughly when it went out.",
-      "required": true
-    },
-    {
-      "name": "platforms",
-      "ask": "Where will these go? Name each place you actually post (for example your newsletter, LinkedIn, Instagram, X, TikTok), or say \"newsletter only\". If you have an account you never use, name it and say so.",
-      "required": true
-    },
-    {
-      "name": "send_rhythm",
-      "ask": "Newsletter only: which day does your next issue go out (for example Thursday 31 December)? I need it to build the schedule. If you also post elsewhere, say \"elsewhere\".",
-      "required": true
-    },
-    {
-      "name": "website",
-      "ask": "Do you have a website or blog? Say yes or no.",
-      "required": true
-    },
-    {
-      "name": "volume",
-      "ask": "How many pieces do you want, out of ten? Say a number, say \"as many as you suggest\", or skip to get all ten. If you post on platforms beyond your newsletter, this is a count of posts over the next two weeks, not the size of your list. (optional)",
-      "required": false
-    },
-    {
-      "name": "voice_sample",
-      "ask": "Paste two or three things you wrote yourself, like earlier posts, a newsletter paragraph or an email to a friend. Not a footer, signature or sign-off line. If you have none, say skip and I will use the wording of your piece. (optional)",
-      "required": false
-    },
-    {
-      "name": "link",
-      "ask": "A link where people can read the piece (for example your newsletter archive), if there is one. (optional)",
-      "required": false
-    }
-  ],
-  "outputs": [
+ "slug": "repurpose-one-into-ten",
+ "title": "Turn one piece into ten",
+ "one_liner": "Take one article, video script or newsletter you already made and get ten ready-to-post pieces for different platforms, with picture briefs.",
+ "audience": "creator",
+ "time_estimate": "40 min",
+ "needs": [
+  "nothing"
+ ],
+ "inputs": [
+  {
+   "name": "source_piece",
+   "ask": "Paste the one piece you want to reuse (article, newsletter, script or transcript). If it is already in your newsletter, say so and roughly when it went out.",
+   "required": true
+  },
+  {
+   "name": "platforms",
+   "ask": "Where will these go? Name each place you actually post (for example your newsletter, LinkedIn, Instagram, X, TikTok), or say \"newsletter only\". If you have an account you never use, name it and say so.",
+   "required": true
+  },
+  {
+   "name": "send_rhythm",
+   "ask": "Newsletter only: which day does your next issue go out (for example Thursday 31 December)? I need it to build the schedule. If you also post elsewhere, say \"elsewhere\".",
+   "required": true
+  },
+  {
+   "name": "website",
+   "ask": "Do you have a website or blog? Say yes or no.",
+   "required": true
+  },
+  {
+   "name": "volume",
+   "ask": "How many pieces do you want, out of ten? Say a number, say \"as many as you suggest\", or skip to get all ten. If you post on platforms beyond your newsletter, this is a count of posts over the next two weeks, not the size of your list. (optional)",
+   "required": false
+  },
+  {
+   "name": "voice_sample",
+   "ask": "Paste two or three things you wrote yourself, like earlier posts, a newsletter paragraph or an email to a friend. Not a footer, signature or sign-off line. If you have none, say skip and I will use the wording of your piece. (optional)",
+   "required": false
+  },
+  {
+   "name": "link",
+   "ask": "A link where people can read the piece (for example your newsletter archive), if there is one. (optional)",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "posts-draft.md",
+  "newsletter-section.md",
+  "graphic-briefs.md",
+  "ten-pieces.md"
+ ],
+ "steps": [
+  {
+   "id": "posts",
+   "skill": "social",
+   "goal": "Pick the best parts of your piece and write up to eight short pieces for the places you named: text posts and a numbered series of short messages, plus, only if you post there, a swipe-through post (a carousel), short video scripts and a one-sentence quote picture. Newsletter only: one pointer (a short note that quotes a line from the issue you already sent and says where to find it) plus at most two short notes.",
+   "takes": [
+    "source_piece",
+    "platforms",
+    "send_rhythm",
+    "website",
+    "voice_sample",
+    "link"
+   ],
+   "produces": "posts-draft.md",
+   "checkpoint": true,
+   "how": "Say once: 'I only write files into one folder. Nothing is posted, sent or scheduled.' Ask at most 2 questions. Start with a table 'Part of your piece': Post, Part used, Source sentences reused (name every one, or 'none'; at most 1 per post). Write in new words; open with a question or the strongest figure and vary the order; a post may merge two points. The carousel, numbered series and video scripts count as posts: compare each picture, slide or message line by line with the source. A line that keeps a source sentence's verb phrase with a word or two changed (for example dropping 'I') is reused. A carousel listing the source's points in the source's order is a slice: reorder, merge two, or open with the strongest figure. Use only facts from the source, voice_sample or her answers; delete claims about her readers unless the source states them. Never promise later posts. Fewer than four separable ideas: write fewer, say so. Title each piece with a platform she listed; gloss carousel and quote post. Sent source under about 300 words: say its word count, offer the pointer plus at most two notes. After a change, say what changed and ask 'Fine to go on?'."
+  },
+  {
+   "id": "newsletter",
+   "skill": "copywriting",
+   "goal": "Write a newsletter section and three subject lines (or three section headings if it goes inside her usual issue), all from the same piece. Add a two-sentence blurb only if she named a profile, bio or social account.",
+   "takes": [
+    "source_piece",
+    "posts-draft.md",
+    "voice_sample",
+    "link"
+   ],
+   "produces": "newsletter-section.md",
+   "checkpoint": false,
+   "how": "Piece 9 is the section; piece 10 the subject lines, or three section headings if it goes inside her usual issue (then mark '[to confirm: inside an issue on another topic, or as its own email?]'). Source already sent and under about 300 words: piece 9 is a pointer of at most 60 words: one or two quoted source sentences plus one reason to read it in the source's own words; point back with the link, else '[ADD: link to find it]'. Otherwise piece 9 is 150 to 250 words; recount after the final edit. Never promise future posts, a series or a follow-up; state only facts from the source, voice_sample or her answers. Keep the source's verbs and connectives; match voice_sample."
+  },
+  {
+   "id": "graphics",
+   "skill": "image",
+   "goal": "Write short briefs for the pictures that go with the posts, only where she has a place to use them.",
+   "takes": [
+    "posts-draft.md",
+    "newsletter-section.md",
+    "source_piece"
+   ],
+   "produces": "graphic-briefs.md",
+   "checkpoint": false,
+   "how": "Newsletter only: write 'No pictures needed for a newsletter-only plan.' as the whole file, unless she sends a separate issue, then one cover image brief only. No quote-post square unless she names a place to post it; no '[to confirm: colours and fonts]' line and no questions about newsletter name, colours or fonts. Otherwise write briefs only for the carousel, the quote post and one cover image: text on image, layout, size, colours; mark proposed colours, fonts and brand details [to confirm]. Copy text on images from posts-draft.md or source_piece; add no facts. If piece 9 is a follow-up, cover text is its subject line, never the source's title. No contrast phrasing on images; a link only if given ('link in bio' for Instagram). Generate no images, ask for no API keys, keep skill notes out. Title the file 'Instructions for making the pictures yourself, for example in Canva. No pictures were made.' when briefs exist."
+  },
+  {
+   "id": "polish",
+   "skill": "copy-editing",
+   "goal": "Tighten all ten pieces and put them in one file in posting order.",
+   "takes": [
     "posts-draft.md",
     "newsletter-section.md",
     "graphic-briefs.md",
-    "ten-pieces.md"
+    "source_piece",
+    "send_rhythm",
+    "website",
+    "volume",
+    "voice_sample"
+   ],
+   "produces": "ten-pieces.md",
+   "checkpoint": true,
+   "how": "Number the pieces and edit in her voice. Replace contrast lines and runs of short fragments with a plain statement in the source's words, or delete them; remove why-it-worked lines; never add facts; say 'tightened' only for pieces changed. Delete future-tense promises. Final check, run again on ten-pieces.md after tightening: for every post, carousel picture, series message and quote, list the source sentences it matches with a word or two changed. If more than one, rewrite in new words or cut it. Then correct the 'Part of your piece' table in posts-draft.md so its counts match the final text; do not say the check passed until it does. If you removed a claim not in the source, say so in the stop message before the file. Copy each changed piece back into posts-draft.md and newsletter-section.md, else say only ten-pieces.md is final. Table: Day 1 is her next send day; no two for one platform on consecutive days; piece 10 on piece 9's day; 'Where' carries piece 9's [to confirm]. Weekday-only dates stay as given, marked [to confirm]. Volume number: order only that many, rest under 'Saved for later issues'. Newsletter only with a sent source under about 300 words: one row (the pointer), rest saved; if saved pieces only re-quote the article, recommend sending only the pointer. Stop message before the file: 'You get N pieces, not ten: 1 to send on <day>, the rest saved.' Then ask 'Is this fine, or do you want any piece changed?'. Closing: files in order (ten-pieces.md first), graphic-briefs.md is instructions only, folder path (run pwd), each [to confirm] she can answer; gloss square brackets, carousel, quote post; end with one next action (send the pointer on its day). Suggest seo-article-from-keyword only if she has a website; content-week only if she said she posts regularly. Never state how often she posts unless she told you."
+  }
+ ],
+ "fallbacks": {
+  "polish": [
+   "content-humanizer",
+   "humanizer"
   ],
-  "steps": [
-    {
-      "id": "posts",
-      "skill": "social",
-      "goal": "Pick the best parts of your piece and write up to eight short pieces for the places you named: text posts and a numbered series of short messages, plus, only if you post there, a swipe-through post (a carousel), short video scripts and a one-sentence quote picture. Newsletter only: one pointer (a short note that quotes a line from the issue you already sent and says where to find it) plus at most two short notes.",
-      "takes": [
-        "source_piece",
-        "platforms",
-        "send_rhythm",
-        "website",
-        "voice_sample",
-        "link"
-      ],
-      "produces": "posts-draft.md",
-      "checkpoint": true,
-      "how": "Say once: 'I only write files into one folder. Nothing is posted, sent or scheduled.' Ask at most 2 questions, none about formats if newsletter only. Start with a table titled 'Part of your piece'. Write only formats that fit where she posts; title each piece with a platform she listed and gloss any carousel or quote post in its heading; scripts '(optional)', with 'Words to say:' first. Source under about 300 words and already sent: say its real word count and offer the pointer plus at most two notes, each making sense alone and naming the subject. Never split the source into consecutive chunks that reprint it; no numbered list unless it has four or more separate steps. Copy the source's verbs, tenses, hedges ('mostly') and connectives exactly; no why-it-worked lines, contrast phrasing or advice-as-commands. After a requested change, say what changed and ask 'Fine to go on?'."
-    },
-    {
-      "id": "newsletter",
-      "skill": "copywriting",
-      "goal": "Write a newsletter section and three subject lines (or three section headings if it goes inside her usual issue), all from the same piece. Add a two-sentence blurb only if she named a profile, bio or social account.",
-      "takes": [
-        "source_piece",
-        "posts-draft.md",
-        "voice_sample",
-        "link"
-      ],
-      "produces": "newsletter-section.md",
-      "checkpoint": false,
-      "how": "Piece 9 is the section; piece 10 the subject lines or headings. Source already in her newsletter and under about 300 words: piece 9 is a pointer, not a retelling: one or two quoted source sentences, at most about 60 words in all, plus one reason to read it in the source's own words (no season, place or time words the source lacks). Point back with the link, else write 'It was in an earlier issue [ADD: link to find it]'; 'last issue' only if she said so. If it goes inside her usual issue, write three section headings, not subject lines (a subject line belongs to a separate send), and mark '[to confirm: inside an issue on another topic, or as its own email?]'. Headings keep the source's verbs and repeat neither its title nor the quoted line. Never mention a blurb unless she named a profile. Otherwise piece 9 is 150 to 250 words (100 to 250 if the source is under about 500); recount after the final edit. Copy the source's verbs, tenses and connectives exactly; no contrast phrasing or staccato fragments; match voice_sample."
-    },
-    {
-      "id": "graphics",
-      "skill": "image",
-      "goal": "Write short briefs for the pictures that go with the posts, only where she has a place to use them.",
-      "takes": [
-        "posts-draft.md",
-        "newsletter-section.md",
-        "source_piece"
-      ],
-      "produces": "graphic-briefs.md",
-      "checkpoint": false,
-      "how": "Newsletter only: write 'No pictures needed for a newsletter-only plan.' as the whole file, unless she sends a separate issue, then one cover image brief only. No quote-post square unless she names a place to post it; no '[to confirm: colours and fonts]' line and no questions about newsletter name, colours or fonts. Otherwise write briefs only for the carousel, the quote post and one cover image: text on image, layout, size, colours; mark proposed colours, fonts and brand details [to confirm]. Copy text on images from posts-draft.md or source_piece; add no facts. If piece 9 is a follow-up, cover text is its subject line, never the source's title. No contrast phrasing on images; a link only if given ('link in bio' for Instagram). Generate no images, ask for no API keys, keep skill notes out. Title the file 'Instructions for making the pictures yourself, for example in Canva. No pictures were made.' when briefs exist."
-    },
-    {
-      "id": "polish",
-      "skill": "copy-editing",
-      "goal": "Tighten all ten pieces and put them in one file in posting order.",
-      "takes": [
-        "posts-draft.md",
-        "newsletter-section.md",
-        "graphic-briefs.md",
-        "source_piece",
-        "send_rhythm",
-        "website",
-        "volume",
-        "voice_sample"
-      ],
-      "produces": "ten-pieces.md",
-      "checkpoint": true,
-      "how": "Number the pieces and edit in her voice (voice_sample, source_piece). Replace contrast lines and runs of short fragments with a plain statement in the source's words, or delete them; remove why-it-worked lines; keep 'mostly' and the source's connectives. Never change meaning or add facts. Say 'tightened' only for named pieces actually changed. Fewer than ten: renumber 1 to N. Dates as she gave them; if she gave a weekday only and is unsure which, keep her words ('Thursday, not sure which') and mark the date [to confirm]. Table: Day 1 is her next send day; no two for one platform on consecutive days; piece 10 on piece 9's day; the 'Where' column carries piece 9's [to confirm] about inside an issue or its own email. Volume number: order only that many, the rest under 'Saved for later issues'. Newsletter only, source under about 300 words and already sent: one table row (the pointer); everything else under 'Saved for later issues' (written, not scheduled) with 'Paste one into a later issue, a few weeks on, as a reminder.' If every saved piece only re-quotes the sent article, say so and recommend sending only the pointer. Stop message before the file, three lines: 'You get N pieces, not ten: 1 to send on <day>, the rest saved.' / 'The pointer is X words and repeats an issue you already sent; the three headings are only choices for it.' / 'The table is at the top of the file.' Print the '[square brackets]' top line only if the file has a bracket. After the file ask 'Is this fine, or do you want any piece changed?'. Closing: say if wording is unchanged; files in order (ten-pieces.md first), graphic-briefs.md is instructions only; folder path (actually run pwd and print its output); gloss on first use [square brackets] (something I could not know), Saved for later issues, quote post, cover image, carousel, 'link in bio'; list each [to confirm] she can answer (never colours and fonts for newsletter only); end with one next action (send the pointer on its day). Suggest seo-article-from-keyword only if she has a website or blog, content-week only if she posts regularly, make-writing-human only if she gave a voice sample and the pieces sound stiff; otherwise say nothing about recipes."
-    }
-  ],
-  "fallbacks": {
-    "polish": [
-      "content-humanizer",
-      "humanizer"
-    ],
-    "graphics": [
-      "banner-design"
-    ]
-  },
-  "first_prompt": "Run the repurpose-one-into-ten recipe. I post on: <platforms>. I will paste the piece I want to reuse.",
-  "version": "1.0.0",
-  "category": "write-and-publish",
-  "difficulty": "starter",
-  "related": [
-    "content-week",
-    "make-writing-human",
-    "seo-article-from-keyword"
-  ],
-  "featured": true,
-  "added": "2026-12-20"
+  "graphics": [
+   "banner-design"
+  ]
+ },
+ "first_prompt": "Run the repurpose-one-into-ten recipe. I post on: <platforms>. I will paste the piece I want to reuse.",
+ "version": "1.0.0",
+ "category": "write-and-publish",
+ "difficulty": "starter",
+ "related": [
+  "content-week",
+  "make-writing-human",
+  "seo-article-from-keyword"
+ ],
+ "featured": true,
+ "added": "2026-12-20"
 }

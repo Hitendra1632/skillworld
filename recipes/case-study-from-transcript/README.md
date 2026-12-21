@@ -9,7 +9,7 @@ Turn a recorded or typed customer conversation into a case study that uses their
 1. **customer-research** (coreyhaines31): Pull out the customer's situation before, why they chose you, what changed, and their exact quotes. Flag every claim that needs their approval.
 2. **copywriting** (coreyhaines31): Write the case study: challenge, solution, results, with two or three real quotes.
 3. **copy-editing** (coreyhaines31): Tighten the draft and make sure each quote is unchanged.
-4. **social** (coreyhaines31): Write a post for LinkedIn and two short quote posts that point to the case study.
+4. **social** (coreyhaines31): Write a post for LinkedIn and two short quote posts that point to the case study, and end by telling the person the real folder and the first thing to do.
 
 ## Try it
 

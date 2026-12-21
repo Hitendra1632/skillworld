@@ -71,6 +71,7 @@ I_DL = svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>')
 I_COPY = svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>')
 I_SEARCH = svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')
 I_MOON = svg('<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>')
+I_MENU = svg('<path d="M4 7h16M4 12h16M4 17h16"/>')
 I_SUN = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>')
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z" fill="#fff"/></svg>'
 
@@ -140,8 +141,8 @@ PRERENDER = 24   # cards in the HTML; the rest are added from skills.json by app
 def page(title, desc, body, root, path):
     canon = f"{BASE}/{path}"
     nav = (f'<header class="top"><div class="wrap"><a class="logo" href="{root or "./"}">{LOGO} skillworld</a><nav class="nav" aria-label="Main">'
-           f'<a class="hide-s" href="{root}#recipes">Recipes</a><a class="hide-s" href="{root}#workflows">Workflows</a><a class="hide-s" href="{root}#browse">Skills</a><a class="hide-s" href="{root}#install">Install</a><a class="hide-s" href="{root}#how-we-rank">How we rank</a>'
-           f'<a href="{REPO}">GitHub</a><button id="theme" class="iconbtn" aria-label="Toggle dark mode" type="button">'
+           f'<div class="links" id="links"><a href="{root}#recipes">Recipes</a><a href="{root}#workflows">Workflows</a><a href="{root}#browse">Skills</a><a href="{root}#install">Install</a><a href="{root}#how-we-rank">How we rank</a></div>'
+           f'<a href="{REPO}">GitHub</a><button id="menu" class="iconbtn" aria-label="Open menu" aria-expanded="false" type="button">{I_MENU}</button><button id="theme" class="iconbtn" aria-label="Toggle dark mode" type="button">'
            f'<span class="moon">{I_MOON}</span><span class="sun">{I_SUN}</span></button></nav></div></header>')
     foot = (f'<footer><div class="wrap"><div class="cols"><div><a class="logo" href="{root or "./"}">{LOGO} skillworld</a>'
             f'<p>Free recipes that get a whole job done in Claude, built from the best open-source Agent Skills.</p>'
@@ -578,7 +579,7 @@ def main():
 <section id="list" class="tight"><div class="wrap"><h2 id="listtitle">All skills</h2>
 <div class="pills" id="pills" role="group" aria-label="Category">{pills}</div><div class="pills sub" id="subs" role="group" aria-label="Sub-category" hidden></div>
 <div class="count" id="count" aria-live="polite">{len(recs)} skills</div>
-<div class="grid" id="grid">{"".join(card(r) for r in recs[:PRERENDER])}</div><div class="empty" id="empty" hidden>No skill matches that yet. Try a simpler word, or <a href="{REPO}/issues/new?template=suggest-a-repo.md">suggest a repo</a>.</div></div></section>
+<div class="grid" id="grid">{"".join(card(r) for r in recs[:PRERENDER])}</div><div class="morewrap"><button class="btn ghost" id="more" type="button" hidden>Show more</button></div><div class="empty" id="empty" hidden>No skill matches that yet. Try a simpler word, or <a href="{REPO}/issues/new?template=suggest-a-repo.md">suggest a repo</a>.</div></div></section>
 <section id="scout"><div class="wrap"><div class="scoutbox"><div><p class="eyebrow">Skill Scout</p><h2>Get the right recipe, right when you need it.</h2>
 <p class="lead">A tiny free skill that notices when you start a big job a recipe already covers, and offers it once. It never pushes, and it installs only after you say yes.</p>
 <div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="btn" data-dl href="downloads/skill-scout.zip" download>{I_DL}<span>Download Skill Scout</span></a></div></div>

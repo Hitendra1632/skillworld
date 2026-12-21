@@ -1,152 +1,152 @@
 {
-  "slug": "ad-creative-set",
-  "title": "Ad creative set",
-  "one_liner": "Get five different ad ideas (each one a different reason to buy, built from what your customers said), with headlines, text that fits each platform, and a brief for each picture.",
-  "audience": "marketer",
-  "time_estimate": "45 min",
-  "needs": [
-    "nothing"
-  ],
-  "inputs": [
-    {
-      "name": "product_and_offer",
-      "ask": "What are you advertising, and what does it cost? Example: 'a dimmable bedside lamp, 45.00 GBP'. If you are not sure of the price, say 'not sure of the price'.",
-      "required": true
-    },
-    {
-      "name": "offer_details",
-      "ask": "Does the offer include anything extra, such as free delivery (over what amount, which regions) or a time limit? Example: 'free UK delivery over 40 GBP'. Say 'skip' if there is no offer.",
-      "required": false
-    },
-    {
-      "name": "product_facts",
-      "ask": "Up to 3 plain facts about the product, such as colour, size, what it is made of, or the colour of the light. Example: 'white ceramic base, 30 cm tall, warm light'. Say 'skip' if you have none.",
-      "required": false
-    },
-    {
-      "name": "audience",
-      "ask": "Who should see the ads? Example: 'parents of toddlers in the UK, aged 30 to 45'.",
-      "required": true
-    },
-    {
-      "name": "platforms",
-      "ask": "Where will the ads run? Pick any of: Facebook/Instagram (Meta ads), Google search, LinkedIn, TikTok.",
-      "required": true
-    },
-    {
-      "name": "customer_words",
-      "ask": "Paste 5 to 50 things real customers have said about the product (reviews, comments, messages), not your own policies or shipping terms. Add who wrote each if you know. If you have none, say 'none' and the ads will be marked as untested ideas.",
-      "required": true
-    },
-    {
-      "name": "quote_permission",
-      "ask": "Have the people who wrote these words said you may quote them in ads? Answer 'yes for all', 'yes for some' (say which), or 'not asked yet'. 'Not asked yet' is a fine answer. If you cannot tell who wrote a review (anonymous or marketplace), say so: those quotes cannot be used.",
-      "required": true
-    },
-    {
-      "name": "brand_notes",
-      "ask": "Anything about how your brand should look or sound? Example: 'cream and brown colours, friendly tone, never say cheap'. Also any warning text the law requires on your ads (most small shops have none). Say 'skip' if you have none; skipping is fine.",
-      "required": false
-    }
-  ],
-  "outputs": [
+ "slug": "ad-creative-set",
+ "title": "Ad creative set",
+ "one_liner": "Get five different ad ideas (each one a different reason to buy, built from what your customers said), with headlines, text that fits each platform, and a brief for each picture.",
+ "audience": "marketer",
+ "time_estimate": "45 min",
+ "needs": [
+  "nothing"
+ ],
+ "inputs": [
+  {
+   "name": "product_and_offer",
+   "ask": "What are you advertising, and what does it cost? Example: 'a dimmable bedside lamp, 45.00 GBP'. If you are not sure of the price, say 'not sure of the price'.",
+   "required": true
+  },
+  {
+   "name": "offer_details",
+   "ask": "Does the offer include anything extra, such as free delivery (over what amount, which regions) or a time limit? Example: 'free UK delivery over 40 GBP'. Say 'skip' if there is no offer.",
+   "required": false
+  },
+  {
+   "name": "product_facts",
+   "ask": "Up to 3 plain facts about the product, such as colour, size, what it is made of, or the colour of the light. Example: 'white ceramic base, 30 cm tall, warm light'. Say 'skip' if you have none.",
+   "required": false
+  },
+  {
+   "name": "audience",
+   "ask": "Who should see the ads? Example: 'parents of toddlers in the UK, aged 30 to 45'.",
+   "required": true
+  },
+  {
+   "name": "platforms",
+   "ask": "Where will the ads run? Pick any of: Facebook/Instagram (Meta ads), Google search, LinkedIn, TikTok.",
+   "required": true
+  },
+  {
+   "name": "customer_words",
+   "ask": "Paste 5 to 50 things real customers have said about the product (reviews, comments, messages), not your own policies or shipping terms. Add who wrote each if you know. If you have none, say 'none' and the ads will be marked as untested ideas.",
+   "required": true
+  },
+  {
+   "name": "quote_permission",
+   "ask": "Have the people who wrote these words said you may quote them in ads? Answer 'yes for all', 'yes for some' (say which), or 'not asked yet'. 'Not asked yet' is a fine answer. If you cannot tell who wrote a review (anonymous or marketplace), say so: those quotes cannot be used.",
+   "required": true
+  },
+  {
+   "name": "brand_notes",
+   "ask": "Anything about how your brand should look or sound? Example: 'cream and brown colours, friendly tone, never say cheap'. Also any warning text the law requires on your ads (most small shops have none). Say 'skip' if you have none; skipping is fine.",
+   "required": false
+  }
+ ],
+ "outputs": [
+  "product-context.md",
+  "customer-language.md",
+  "ad-angles-and-copy.md",
+  "image-briefs.md",
+  "ad-set-final.md"
+ ],
+ "steps": [
+  {
+   "id": "context",
+   "skill": "product-marketing",
+   "goal": "Write down who the product is for, what it promises, and what makes it different, so every ad starts from the same facts.",
+   "takes": [
+    "product_and_offer",
+    "offer_details",
+    "product_facts",
+    "audience",
+    "platforms",
+    "quote_permission",
+    "brand_notes"
+   ],
+   "produces": "product-context.md",
+   "checkpoint": true,
+   "how": "Write product-context.md directly in the output folder, from the inputs only; never mention codebases, .agents folders or skill defaults. At the top: '[to confirm] = only you can fill this in, later; nothing is needed now'; use it only where she gave nothing. Keep her own audience and price words. In Product write only her product words: no reusable, washable, eco, natural or similar word unless she wrote it or a quote says it. Show each skipped optional as one line ('Brand notes: skipped'). Ask about currency only if a price was given. Add 'What makes it different from other products: [to confirm] - from customer words in step 2'. In the plan, say that blank is filled after step 2, and gloss checkpoint in brackets once: a point where I stop and show you the file."
+  },
+  {
+   "id": "language",
+   "skill": "customer-research",
+   "goal": "Pull the exact phrases, pains, wishes and objections out of the customer words.",
+   "takes": [
+    "customer_words",
+    "product-context.md"
+   ],
+   "produces": "customer-language.md",
+   "checkpoint": false,
+   "how": "Analyse only the pasted material (analyse-existing-assets mode); no web search, no invented quotes. Quote verbatim, numbered Q1, Q2... Keep the customer's own words (husband stays husband; assume no gender); add no feeling or complaint they did not say. Fewer than 5 quotes: say conclusions are thin. Tag each quote 'usable as is', 'mentions price: use only the part about the product' or 'complaint: for you, not for ads', each with a one-clause meaning in the chat summary. Then list 2 to 4 'what customers say makes it different' lines ('One customer says ...'). Check each quote's grammar for who does or feels what, and word the line as the quote reads (for 'My husband reads in bed and the light doesn't disturb me', the speaker is the one not disturbed). Ask the owner once to approve 'these lines about your product' (never 'product page'); after approval replace the blank in product-context.md with them, not a second section; if she drops them, remove the blank."
+  },
+  {
+   "id": "ads",
+   "skill": "ad-creative",
+   "goal": "Write five ad ideas (each one a different reason to buy; the technical word is 'angle'), numbered 1 to 5, with headlines and text that fit the platform limits, and say which customer quote each one comes from.",
+   "takes": [
     "product-context.md",
     "customer-language.md",
+    "platforms",
+    "quote_permission",
+    "product_facts"
+   ],
+   "produces": "ad-angles-and-copy.md",
+   "checkpoint": true,
+   "how": "Mode 1; write the file directly from customer-language.md. Open with a 5-line summary (angle, source Q, strongest line) and 'Run today: one ad that uses no customer words'; never say 'no-quote'. If asked, gloss: 'Use today = built only from what you told me; After permission = quotes a customer, do not run until they say yes.' Limits: Meta cuts longer text with '...' (main text 125, headline 40, description 30); Google refuses it (headline 30, description 90); count by script. Angle titles keep the speaker's words; quote-derived lines are in quote marks, 'One customer says', or a question. Delete facts, buyer actions and product-quality adjectives (reusable, washable, eco-friendly, handmade, best-seller) not in the inputs. 'Use today' first: owner-stated facts only, titled by what the ad says, no Q numbers; if only audience words exist, say it is thin and never turn the audience into a product purpose. Then 'After permission'. Offer facts in at most 2 angles. End with the two-line permission message: 'Hello, you wrote \"[their exact words]\". May we use those words in an [platforms she chose only] ad for our [product]? We would show them with your first name / with no name.' (owner deletes one option) and 'Reply yes or no.'"
+  },
+  {
+   "id": "pictures",
+   "skill": "image",
+   "goal": "Write a clear brief for the picture that goes with each angle.",
+   "takes": [
+    "ad-angles-and-copy.md",
+    "brand_notes"
+   ],
+   "produces": "image-briefs.md",
+   "checkpoint": false,
+   "how": "Write briefs only (subject, setting, text on image, size, avoid); generate no images, call no service, ask for no keys. Do not paste image-briefs.md in chat: give one line (file path and how many briefs) and go straight to step 5. Give the size and exact word count (by script) of any picture text. For each angle with picture text give 'quote text (needs permission)', an exact fragment of the cited quote, and 'no-quote text' from the Use today headline; say which ad each pairs with. A Use today setting comes from owner-stated facts only (the product alone); a quote picture must show that quote. If two angles share subject and setting, say so or merge them. Write Avoid after Setting and fit it to it. If brand_notes was skipped write 'Palette: skipped, no colour named'. Keep palette and style in each brief."
+  },
+  {
+   "id": "polish",
+   "skill": "copy-editing",
+   "goal": "Tighten the ad copy and check every line still fits its limit.",
+   "takes": [
     "ad-angles-and-copy.md",
     "image-briefs.md",
-    "ad-set-final.md"
+    "quote_permission"
+   ],
+   "produces": "ad-set-final.md",
+   "checkpoint": true,
+   "how": "ad-set-final.md, four parts in order: Do not publish until (the only list of open items: 'Must do' quote permission with Q numbers and how many people; 'If you do not know who wrote a review, that quote cannot be used, so its ad stays off'; 'Only if you want them'), Use today, After permission, permission message (step 3 template); then a three-line Changed lines note. Re-scan every non-quote line against product-context.md and what she typed: list the descriptive words in each Use today line (reusable, handmade, natural, durable...), delete any she did not say, and name each deletion in Changed lines; also remove unsourced purposes and buyer-action claims. Then tighten, keep each angle's source quote, recount characters; drop a description under 10 characters; Use today main text must not repeat its headline. The step 5 chat message is a new message: line 1 is exactly 'Do not publish until' and its list, nothing above it (no step 4 recap, file dump or step number); put any step 4 note after the Close line. This overrides rule 4: show this summary, the full file only when asked. Paste the Use today ads, permission message and Changed lines; give the file path. 'Only if you want them': one line per skipped input, in chat too ('Price: not decided. Say add price <number> when you know it.'). Close: one-line result that does not call the ad ready while pictures are only briefs, absolute folder path, open items only from Do not publish until, exactly one line starting 'Next:' (never 'Next, you could run'): 'Next: take one clear photo of your product for the first picture, then send the permission message to the people behind the Q numbers used.' Then at most one 'Also useful: <recipe>, <reason>' line (brand-kit only if brand_notes was given), never starting with Next."
+  }
+ ],
+ "fallbacks": {
+  "pictures": [
+   "banner-design"
   ],
-  "steps": [
-    {
-      "id": "context",
-      "skill": "product-marketing",
-      "goal": "Write down who the product is for, what it promises, and what makes it different, so every ad starts from the same facts.",
-      "takes": [
-        "product_and_offer",
-        "offer_details",
-        "product_facts",
-        "audience",
-        "platforms",
-        "quote_permission",
-        "brand_notes"
-      ],
-      "produces": "product-context.md",
-      "checkpoint": true,
-      "how": "Write product-context.md directly in the output folder. Draft from the inputs only. Never mention codebases, .agents folders or skill defaults to the owner. At the top write '[to confirm] = only you can fill this in, later; nothing is needed now'; use it only where the owner gave nothing, and keep her own audience and price words, adding no age or detail. Show each skipped optional as one line ('Brand notes: skipped'). Ask about currency only if a price was given; keep price out of copy until known. Add the line 'What makes it different from other products: [to confirm] - from customer words in step 2'; invent none. In the plan, say that blank is filled after step 2."
-    },
-    {
-      "id": "language",
-      "skill": "customer-research",
-      "goal": "Pull the exact phrases, pains, wishes and objections out of the customer words.",
-      "takes": [
-        "customer_words",
-        "product-context.md"
-      ],
-      "produces": "customer-language.md",
-      "checkpoint": false,
-      "how": "Analyse only the pasted material (analyse-existing-assets mode); no web search, no invented quotes. Quote verbatim, numbered Q1, Q2... Keep the customer's own words (husband stays husband; assume no gender); add no feeling or complaint they did not say. Fewer than 5 quotes: say conclusions are thin. Tag each quote 'usable as is', 'mentions price: use only the part about the product' or 'complaint: for you, not for ads', each with a one-clause meaning in the chat summary. Then list 2 to 4 'what customers say makes it different' lines ('One customer says ...'). Check each quote's grammar for who does or feels what, and word the line as the quote reads (for 'My husband reads in bed and the light doesn't disturb me', the speaker is the one not disturbed). Ask the owner once to approve 'these lines about your product' (never 'product page'); after approval replace the blank in product-context.md with them, not a second section; if she drops them, remove the blank."
-    },
-    {
-      "id": "ads",
-      "skill": "ad-creative",
-      "goal": "Write five ad ideas (each one a different reason to buy; the technical word is 'angle'), numbered 1 to 5, with headlines and text that fit the platform limits, and say which customer quote each one comes from.",
-      "takes": [
-        "product-context.md",
-        "customer-language.md",
-        "platforms",
-        "quote_permission",
-        "product_facts"
-      ],
-      "produces": "ad-angles-and-copy.md",
-      "checkpoint": true,
-      "how": "Mode 1; write the file directly from customer-language.md. Open with a 5-line summary (angle, source Q, strongest line) and 'Run today: one ad that uses no customer words'; never use the term 'no-quote' in chat. If asked, gloss: 'Use today = an ad built only from what you told me, so nobody has to agree first. After permission = ads that quote a customer; do not run until they say yes.' Limits in plain words: Meta cuts longer text with '...' (main text 125, headline 40, description 30); Google refuses it (headline 30, description 90); say what each field is and count by script. Angle titles keep the speaker's own words. Quote-derived lines: in quote marks, 'One customer says', or a question. Delete facts and buyer actions not in the inputs ('choose/set your', handmade, best-seller). Structure: 'Use today' first (built from owner-stated facts only, each titled by what its ad says, no Q numbers; if the only facts are audience words, write the ad as the audience line, say it is thin and a product fact would help; never turn the audience into a product purpose), then 'After permission'. Offer facts and 'Not X' headlines in at most 2 angles. End with a fixed two-line permission message: 'Hello, you wrote \"[their exact words]\". May we use those words in an [platforms she chose only] ad for our [product]? We would show them with your first name / with no name.' (owner deletes one option) and 'Reply yes or no.'"
-    },
-    {
-      "id": "pictures",
-      "skill": "image",
-      "goal": "Write a clear brief for the picture that goes with each angle.",
-      "takes": [
-        "ad-angles-and-copy.md",
-        "brand_notes"
-      ],
-      "produces": "image-briefs.md",
-      "checkpoint": false,
-      "how": "Write briefs only (subject, setting, text on image, size, avoid); generate no images, call no service, ask for no keys. Give the size and exact word count (by script) of any picture text. For each angle with picture text give 'quote text (needs permission)', an exact fragment of the cited quote, and 'no-quote text' from the Use today headline; say which ad each pairs with. A Use today setting comes from owner-stated facts only (the product alone); a bed or book appears only in a picture paired with a quote that says it. A quote picture must show that quote (a person doing what it says, or its own words as the only text). If two angles would share subject and setting, say so in the Subject line or merge them. Write Avoid after Setting and fit it to it. If brand_notes was skipped write 'Palette: skipped, no colour named'. Keep palette and style in each brief."
-    },
-    {
-      "id": "polish",
-      "skill": "copy-editing",
-      "goal": "Tighten the ad copy and check every line still fits its limit.",
-      "takes": [
-        "ad-angles-and-copy.md",
-        "image-briefs.md",
-        "quote_permission"
-      ],
-      "produces": "ad-set-final.md",
-      "checkpoint": true,
-      "how": "(1) Re-scan every non-quote line against product-context.md; remove unsourced facts, purposes and buyer-action claims, naming each removal in Changed lines. (2) Tighten, keep each angle's source quote, recount characters. A description under 10 characters is dropped, not shortened; Use today main text must not repeat its headline word for word; mention any changed headline. ad-set-final.md has four parts in order: Do not publish until (the only list of open items: 'Must do' quote permission with Q numbers and how many people; 'If you do not know who wrote a review, that quote cannot be used, so its ad stays off'; 'Only if you want them'), Use today, After permission, permission message (same two-line template as step 3); then a three-line Changed lines note. Chat message line 1 is exactly 'Do not publish until' and its list; narration or headings only after. Then paste the Use today ads, the permission message and the three Changed lines; give the file path and offer the full file. 'Only if you want them': one line per skipped input, no example number ('Price: not decided. Say add price <number> when you know it.'). Close: one-line result that does not call the ad ready to run while pictures are only briefs, absolute folder path, open items only from Do not publish until (never name a [to confirm] item not in it), exactly one 'Next: take one clear photo of your product for the first picture, then send the permission message to the people behind the Q numbers used.' Promise no process the files do not hold. Then at most one 'Also useful: <recipe>, <reason in her terms>' line (brand-kit only if brand_notes was given); never start it with Next."
-    }
+  "polish": [
+   "content-humanizer"
   ],
-  "fallbacks": {
-    "pictures": [
-      "banner-design"
-    ],
-    "polish": [
-      "content-humanizer"
-    ],
-    "language": [
-      "interview-me"
-    ]
-  },
-  "first_prompt": "Run the ad-creative-set recipe. I am advertising: <product and price>. I will paste my customer reviews when asked.",
-  "version": "1.0.0",
-  "category": "market-and-grow",
-  "difficulty": "standard",
-  "related": [
-    "brand-kit",
-    "customer-interview-kit",
-    "ab-test-readout"
-  ],
-  "featured": false,
-  "added": "2026-12-20"
+  "language": [
+   "interview-me"
+  ]
+ },
+ "first_prompt": "Run the ad-creative-set recipe. I am advertising: <product and price>. I will paste my customer reviews when asked.",
+ "version": "1.0.0",
+ "category": "market-and-grow",
+ "difficulty": "standard",
+ "related": [
+  "brand-kit",
+  "customer-interview-kit",
+  "ab-test-readout"
+ ],
+ "featured": false,
+ "added": "2026-12-20"
 }

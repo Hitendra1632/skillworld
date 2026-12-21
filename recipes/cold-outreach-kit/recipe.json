@@ -86,12 +86,12 @@
       ],
       "produces": "hook-offer.md",
       "checkpoint": true,
-      "how": "File states current choices only, never what the person said or agreed to. Give 3 numbered low-risk first steps differing in what the buyer does, in plain words (say 'files from their accounting or till system', never 'exported'); recommend one as a guess. If existing_item is blank, options need nothing prepared; write 'Leave-behind: none' without asking and never list it as open. If given, ask separately: agree with option N? send it after every reply? Say the written reply to each person who answers is unpaid; ask if accepted. 'Just do it' is not a yes: re-ask once. No time line unless typed. No 'free', scarcity, guarantee."
+      "how": "Current choices only, never what the person said. Give 3 numbered low-risk first steps differing in what the buyer does; recommend one as a guess. No existing_item: options need nothing prepared; write 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Say the written reply is unpaid; ask if accepted ('just do it' is not a yes; re-ask once). No time line unless typed; no 'free', scarcity, guarantee. End with 'Facts the emails may use': at least 3 distinct facts, each a future step after their reply ('once they reply, you send ...'), never a finished action."
     },
     {
       "id": "emails",
       "skill": "copywriting",
-      "goal": "Write Email 1 on day 1 and three short follow-ups on days 4, 8 and 12 (a sequence: emails sent a few days apart to the same person) that stay polite and specific.",
+      "goal": "Write Email 1 on day 1 and up to three short follow-ups on days 4, 8 and 12 (a sequence: emails sent a few days apart to the same person), each adding something new, polite and specific.",
       "takes": [
         "buyer-profile.md",
         "hook-offer.md",
@@ -102,7 +102,7 @@
       ],
       "produces": "email-sequence.md",
       "checkpoint": true,
-      "how": "Drafts only: days 1, 4, 8, 12 labelled; top line 'Drafts only. Nothing sent.'; then a 'Plain words' block at the top glossing the opt-out line and [POSTAL ADDRESS] (any mailing address you will share). Before showing the file, quote in chat the exact last sentence of every email as the opt-out line. Only the person's words: no freelance, hands-on, experienced; proof as stated; name only in the signature. Email 1 under 100 words, two subject lines naming no unconfirmed problem. Each follow-up adds one new fact from hook-offer, else stop at Email 1 plus two follow-ups. No booking, signing, 'stays with you', 'owe nothing'; 'unpaid' only if hook-offer says it. Price only if typed. No [to confirm]. Blank proof: chat only."
+      "how": "Drafts only: days 1, 4, 8, 12 labelled; top line 'Drafts only. Nothing sent.'; 'Plain words' block glossing the opt-out line and [POSTAL ADDRESS]. Before showing the file, quote in chat each email's exact last sentence as the opt-out line. Only the person's words: no freelance, hands-on, experienced; name only in the signature. Email 1 under 100 words, two subject lines naming no unconfirmed problem. A follow-up uses only a hook-offer fact not yet used, and never says work is done or based on answers not yet given (say what you WILL do once they reply). First list in chat which fact each follow-up adds; with fewer than 3 unused facts, write only that many follow-ups and say so. No booking, signing, 'owe nothing'; 'unpaid' only if hook-offer says it. Price only if typed. Blank proof: chat only."
     },
     {
       "id": "call",

@@ -2,6 +2,7 @@
 
 my_product: Tidybooks is a monthly bookkeeping service for small food businesses (EXAMPLE company).
 customer_permission: Priya Nair of Corner Loaf bakery (EXAMPLE person) agreed by email to be named and quoted. Photo and exact numbers NOT yet approved.
+customer_details: Priya Nair of Corner Loaf; she; owner (EXAMPLE).
 extra_facts: Corner Loaf joined in March (EXAMPLE).
 
 transcript (invented for this run):

@@ -79,7 +79,7 @@
       ],
       "produces": "content-plan.md",
       "checkpoint": true,
-      "how": "Save in ./content-week-output/ unless told otherwise. Collect topic_and_audience and your_facts first; blank or 'none' facts: ask once, 'Even three sentences from your own experience help. Any?' Plan Monday to Sunday, one piece or rest day each, one line on the goal. Name posts by topic; use her nouns (pots, not containers). Skipped inputs read 'you did not say', never 'you have none'. Sign-up goal: ask signup_page once if blank; if none, 'make a sign-up page' first in Must fill (suggest lead-magnet-and-signup-page, a free download people swap their email for); else add [link: your sign-up page] to the article close, one Instagram post, the newsletter. No list or email_tool: plan a blog note, not a newsletter. Gloss meta description once. Never retitle. After a change show only changed rows; ask 'OK to continue?'."
+      "how": "Save in ./content-week-output/ unless told otherwise. Ask for topic_and_audience and your_facts first; if facts are blank or 'none', ask once for three sentences of experience. Plan Monday to Sunday, one piece or rest day each, one line on the goal. Name posts by topic, in her nouns; skipped inputs read 'you did not say'. Sign-up goal: no page means 'make a sign-up page' first in Must fill (suggest lead-magnet-and-signup-page); else add [link: your sign-up page] to the article close, one Instagram post and the newsletter. No list or email_tool: plan a blog note. Never retitle. After a change, re-read content-plan.md from disk, then show only the rows that differ from the version she last saw, exactly as saved, and say in one line what moved (for example: Newsletter moved Thu to Wed, so Post 2 moved Wed to Thu). If a swap moves another piece, name it. Never print a row that did not change. Ask 'OK to continue?'."
     },
     {
       "id": "brief",
@@ -159,7 +159,7 @@
       ],
       "produces": "image-briefs.md",
       "checkpoint": false,
-      "how": "Check the tool list for an image tool before saying none is connected; if none, one line: these are text descriptions; if one exists, ask once whether to generate (may use credits). Describe only objects named in article.md; each graphic matches its own post's words. List 'Must fill before publishing' (every [link], each [to confirm] the article needs, sign-up page) and 'Optional' (handle, post times), one line each; say where to find an answer only if she has facts to look in; repeat in chat. Last line 'Do this first:' no facts: run seo-article-from-keyword; facts: fill Must fill; make the sign-up page only if sign-ups are the goal and she has none. Ending: full folder path, same needed/optional counts as the draft checkpoint, ONE next step by the rule in next; others only if asked."
+      "how": "No image tool in the tool list: say in one line these are text descriptions; else ask once whether to generate (may use credits). Describe only objects in article.md; each graphic matches its own post. File ends with 'Must fill before publishing', 'Optional', then 'Do this first:' (no facts: seo-article-from-keyword; else fill Must fill). In chat give the absolute folder path from pwd, the draft's needed/optional counts, then exactly one line \"Next: <recipe>\", the first rule in next that fits. Print no other options."
     }
   ],
   "fallbacks": {
@@ -177,7 +177,7 @@
   "next": [
     {
       "recipe": "seo-article-from-keyword",
-      "why": "Recommend first if you gave no facts of your own, article.md is under 600 words, or it has more than three needed blanks: it asks questions that draw out your experience to deepen the article before repurposing.",
+      "why": "Recommend first if you gave no facts of your own, article.md is under 600 words, or it has more than three needed blanks: it asks questions that draw out your experience to deepen the article before repurposing. (The list of next recipes is for choosing from: name only the first one whose rule fits, as one line, never several.)",
       "feeds": {
         "article.md": "extra_material"
       }

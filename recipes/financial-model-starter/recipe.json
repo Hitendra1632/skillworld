@@ -55,7 +55,7 @@
       ],
       "produces": "assumptions.md",
       "checkpoint": true,
-      "how": "Three cases (cautious / middle / hopeful), 12 months: new customers and growth -/+25%, churn +/-25%. Follow-ups, one at a time, only for what is missing: if bills may cover an existing business too, 'is this for the new place alone?' before building; own pay; marketing; sales-linked costs (if 'no idea', suggest last month's supplier invoices or asking the accountant whether the bills include stock, and mark it the row to bring back); day-one customers or currency. Quote the owner's words exactly; 'owner (rough)' unless a plain figure. A skipped input is 'not given [to confirm]', never a stated fact; unsure own pay is 'not sure [to confirm]'. Defaults (growth 0%, sales-linked costs 0%): 'assumed by me [to confirm]'. Gaps: tax, walk-ins. End with the 2 or 3 rows that change the answer most and one line listing what to bring back. If an input changes, save v1/ and redo. Save in ./financial-model-starter-output/."
+      "how": "Cases: cautious/middle/hopeful, 12 months; new customers -/+25%, churn +/-25%. Ask missing items one at a time (new place alone, own pay, marketing, sales-linked costs). Source column: only a verbatim fragment from the owner's messages in quote marks, their spelling and numbers; a summary has no quote marks. Never add a number, range or word they did not type. Changed input: 'first said X, changed to Y after seeing the plan', the two figures given only. Skipped: 'not given [to confirm]'. End with the 2 or 3 rows that matter most and what to bring back. Before saving, re-check each quote against the chat; delete any inexact. Save in ./financial-model-starter-output/."
     },
     {
       "id": "projections",

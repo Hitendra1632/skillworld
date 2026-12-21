@@ -46,7 +46,7 @@
       ],
       "produces": "postmortem.md",
       "checkpoint": true,
-      "how": "Follow the skill. Third person; no 'you', 'the user' or revision notes (sourcing goes in chat). Only the user's facts, in the user's nouns ('people', not 'customers'); no added role, mechanism, tool, severity or source name. Put nothing in quotes the user did not write. Impact skipped: Duration [to confirm], no 'about N hours'. Keep who did what to whom ('Priya was asked for help'). Open questions only from gaps in the inputs (not time zone, not named people). Theories: only named. Cause: not yet confirmed; no 5 Whys. Gloss 'rolled back'."
+      "how": "Follow the skill. Third person; no 'you' or revision notes. Use only the user's facts and nouns ('people', not 'customers'); add no role, tool or severity. Quote nothing the user did not write. Impact skipped: Duration [to confirm]. Keep who did what to whom. Open questions only from input gaps. Cause: not yet confirmed; no 5 Whys. Gloss 'rolled back'. On a change request, edit the saved file in place, re-show all of it, and re-read it to restore any lost section. Save no copies."
     },
     {
       "id": "runbook",
@@ -58,12 +58,12 @@
       ],
       "produces": "runbook.md",
       "checkpoint": true,
-      "how": "Follow the skill. Numbered checklist, how to spot it, first checks, fixes. Commands, dashboards, thresholds only from the inputs, else [ADD]. Checklist steps only for fixes followed by recovery; a fix that did not help goes under 'Did not help last time', never in the numbered list. Escalate lists each named person or channel once as 'Name (was asked for help last time)'; no role, no [ADD]. Say 'reports came N min after the deploy', never 'first sign' or 'it started'. Do not say whether a runbook existed unless given. No invented teams or status pages."
+      "how": "Follow the skill. Sections: how to spot it, first checks, numbered fixes. Commands, dashboards, thresholds only from the inputs, else [ADD]. Number only fixes followed by recovery; one that did not help goes under 'Did not help last time'. Escalate: each named person or channel once as 'Name (was asked for help last time)'; no role. Say 'reports came N min after the deploy'. Say nothing about a prior runbook unless given. No invented teams. On a change request, edit in place and re-show all of it. Save no copies."
     },
     {
       "id": "actions",
       "skill": "documentation-and-adrs",
-      "goal": "Turn the postmortem's open questions and [to confirm] items into a short list of follow-up actions, and note which docs need updating.",
+      "goal": "Turn the postmortem's open questions and [to confirm] items into a short list of follow-up actions, note which docs need updating, and end with the one action to do first.",
       "takes": [
         "postmortem.md",
         "runbook.md",
@@ -71,7 +71,7 @@
       ],
       "produces": "action-items.md",
       "checkpoint": true,
-      "how": "Follow the skill. Open with one verdict line, e.g. 'Cause not yet confirmed; action 1 looks for it, the other 3 fill gaps.' Then a table: action, why, owner [to confirm], due date [to confirm]. Rows only from the postmortem's Open questions and [to confirm] items; none for a skipped input or a person's role. Invent no owners, dates, tickets or documents; do not guess which fix worked. End with one next action naming only what the inputs named, the one most likely to settle the cause. Repeat it in closing."
+      "how": "Follow the skill. One verdict line first, e.g. 'Cause not yet confirmed; action 1 looks for it.' Table: action, why, owner [to confirm], due [to confirm]; rows only from the postmortem's open questions and [to confirm] items. Invent no owners, dates or tickets. End the file with 'Next action:' naming only what the inputs named. Closing order: result line, folder, files, still open, then 'Do this first: <Next action, word for word>'. Related recipes follow in one line, never replace it."
     }
   ],
   "fallbacks": {

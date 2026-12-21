@@ -53,7 +53,7 @@
       ],
       "produces": "data-map.md",
       "checkpoint": false,
-      "how": "Use the skill only to organise; skip its document-type questions. No web access. Columns: collected, why, who else receives it, how long kept. List only what was named: no usual extras, no Payment row. Form without fields: fields [ADD]. Who else: [ADD] unless linked to a service; 'comes only to me' is [to confirm]. Hedge, or service with no purpose: [to confirm]. Add one open item, no rows: 'Anything else you collect (for example an email address, payment details, a newsletter signup or a contact form): [to confirm]'."
+      "how": "Organise only; skip the skill's document-type questions; no web. Columns: collected, why, who else receives it, how long kept. Only what was named; no Payment row. Write purposes and names in the person's own words; never add care schedule, watering or tracking unless said; part-given purpose: as said, or [to confirm]. Form without fields: [ADD]. Who else: [ADD] unless linked to a service; 'only to me': [to confirm]. Hedge, or service with no purpose: [to confirm]. One open item, no rows: 'Anything else you collect (email, payment details, newsletter, contact form): [to confirm]'."
     },
     {
       "id": "policy",
@@ -67,7 +67,7 @@
       ],
       "produces": "privacy-policy-draft.md",
       "checkpoint": true,
-      "how": "Follow the skill; skip web research and its 3-part output. Markers: only [ADD] and [to confirm]. Start 'Draft only, not legal advice; have a lawyer review before you publish.' Every sentence traces to data-map.md; carry its [to confirm]. Write 'we collect X', never 'only X' or a flat 'no one else'; keep the 'anything else you collect' point. Gloss terms in the sentence. Rights line: 'Your rights (what the law may let you ask us to do with your information, such as see it or delete it): contact us at <email>. Which of these rights apply to you depends on where you live: [to confirm].' No cookie text. End: 'Last updated: [ADD date you publish]'."
+      "how": "Follow the skill; skip web research and its 3-part output. Markers: only [ADD], [to confirm]. Start 'Draft only, not legal advice; have a lawyer review before you publish.' Every sentence traces to data-map.md in the person's own words: before showing, check each 'to show/to send' phrase and remove any word they did not use. Write 'we collect X', never 'only X' or a flat 'no one else'; keep the 'anything else you collect' point. Gloss terms. Rights: 'Your rights (what the law may let you ask us to do with your information, such as see it or delete it): contact us at <email>. Which apply depends on where you live: [to confirm].' No cookie text. End 'Last updated: [ADD date you publish]'."
     },
     {
       "id": "summary",
@@ -92,7 +92,7 @@
       ],
       "produces": "lawyer-checklist.md",
       "checkpoint": true,
-      "how": "Use only the skill's legal-review and before-you-publish parts. Open with a verdict: N open points, numbered: every [ADD] and [to confirm], including 'anything else you collect' and rights ('Last updated' not counted). Lawyer questions first (withheld address; 'which laws apply?'; anything else collected; cookies only if analytics or ads were named). Then one to-do per point, plus 'Last updated: fill in the date you publish'. Rights: 'Which rights customers have depends on where they live; leave this for the lawyer.' Where-to-look only from the answers, else 'check your site or shop settings, or ask whoever built it'. Closing message: group points as Answer now, Find out then tell me, Leave for the lawyer; repeat if asked what next. Last line: 'Next: answer the open points here and I will update the files, then send the folder to a lawyer. Do not publish before then.'"
+      "how": "Use only the skill's legal-review and before-you-publish parts. Open 'N open points' (each [ADD], [to confirm]; not 'Last updated'). Lawyer questions first: withheld address, which laws apply, anything else collected, cookies only if analytics or ads named. Then one to-do per point, plus 'Last updated: fill in the date you publish'; where to look only from answers, else 'ask whoever built it'. Rights: leave for the lawyer. Close: full absolute path of the output folder (resolve it), points grouped Answer now / Find out then tell me / Leave for the lawyer, then last line: 'Next: answer the open points here and I will update the files, then send the folder to a lawyer. Do not publish before then.' Related recipes only after it."
     }
   ],
   "fallbacks": {

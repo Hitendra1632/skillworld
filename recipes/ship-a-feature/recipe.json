@@ -15,7 +15,7 @@
     },
     {
       "name": "project_path",
-      "ask": "Where is the project on your computer (the folder path, like ~/code/myapp)? A GitHub web link will not work. If you only have the link, clone it first, or say \"no local copy\".",
+      "ask": "Where is the project on your computer (the folder path, like ~/code/myapp)? Is it a git repository, meaning does it have a .git folder? If you are not sure, say so and I will check; if it has none, I will tell you how to start one. A GitHub web link will not work. If you only have the link, clone it first, or say \"no local copy\".",
       "required": true
     },
     {
@@ -43,7 +43,7 @@
       ],
       "produces": "spec.md",
       "checkpoint": true,
-      "how": "Follow to-spec (spec kept in a file, no tracker). URL or missing project_path: ask for a local folder, never download. Read the project first; if it has one entry point tests can call, do not ask, say \"Tests will call the program through <it>, as the existing test does.\" Max 3 questions, one at a time, only for choices that change what is printed or done (output shape, empty case, flag name), each with a short gloss. Settle a hedge by reading the project (\"from reading <file>\"). Anything else the person did not say, including Out of Scope items, is [assumed]. Print \"I assumed these\" as a numbered list, one short line each; ask \"ok to accept all, or give numbers to change\". Retag (confirmed) only approved lines. Print the whole spec."
+      "how": "Follow to-spec (file, no tracker). No local project_path: ask for a folder. Read the project first; settle hedges \"from reading <file>\". Max 3 questions, one at a time, only for choices that change output. Print \"I assumed these\" as a numbered list. Every story and decision must trace to the person's words or a numbered line there; add no help text, flags or messages not listed. Tag (confirmed) only with a source (\"you said\" or \"assumed #N, accepted\"); else [assumed]. Ask \"ok to accept all, or give numbers to change\". Print the whole spec."
     },
     {
       "id": "plan",
@@ -67,7 +67,7 @@
       ],
       "produces": "code-and-tests.md",
       "checkpoint": false,
-      "how": "Name the project files that will change and suggest a new git branch. Run baseline tests first (baseline-run.log). Follow plan.md task order; if you change it, amend plan.md. If test_command is blank, detect the runner and state it; if none, ask once. Red run: print only \"N of M new tests failed, which proves they can catch the missing feature; <name> passed already because <reason>\" and the failing names; save the full log. After green, print the git diff command and name the branch and commit commands without running them. code-and-tests.md lists changed paths, results and commands."
+      "how": "List the project folder first and say whether .git exists. No .git: before any edit copy each file to change into originals/ in the output folder, and say so. With .git: suggest a new branch. Run baseline tests (baseline-run.log). Follow plan.md order; amend it if changed. Blank test_command: detect the runner, state it; none, ask once. Red run: print only \"N of M new tests failed, proving they can catch the missing feature; <name> passed already because <reason>\" and failing names; save the log. After green, name the diff and branch commands unrun, or point to originals/. code-and-tests.md lists paths, results, commands, backup folder."
     },
     {
       "id": "review",
@@ -99,11 +99,12 @@
       "goal": "Prepare the launch checklist and rollback plan.",
       "takes": [
         "spec.md",
-        "review.md"
+        "review.md",
+        "code-and-tests.md"
       ],
       "produces": "launch-checklist.md",
       "checkpoint": false,
-      "how": "Use only spec.md, review.md and saved logs; code facts \"from reading <file>\". List only checks that apply: for a command-line change write one line (\"No server, database, screen or network code is touched, from reading <file>\") instead of one N/A per web item. Omit Rollout and Release notes when no source speaks of them. List the folder to see whether .git exists and state it. Rollback names every changed file. Invent no rollout steps, owners or dates. No contrast phrasing. Final summary: changed files; one total of [to confirm] items, each in words, marking which block merging (or one line saying none); then branch, commit, push, open the PR with pr-description.md (name the commands), who answers open items. If asked what next, answer in at most four numbered steps without restating the file list."
+      "how": "Use only spec.md, review.md, code-and-tests.md and saved logs; code facts \"from reading <file>\". Command-line change: one line (\"No server, database, screen or network code is touched, from reading <file>\") instead of N/A web items. Omit Rollout and Release notes when no source speaks of them. State whether .git exists. Rollback names every changed file and a way back that exists: \"git revert\" with git, else the originals/ copies; never \"restore earlier text\" without a copy. Invent no rollout steps, owners or dates. No contrast phrasing. Final summary: changed files; one total of [to confirm] items, each in words, marking which block merging (or one line saying none); then branch, commit, push, open the PR with pr-description.md (name the commands), who answers open items. If asked what next, at most four numbered steps, no file list."
     }
   ],
   "fallbacks": {
