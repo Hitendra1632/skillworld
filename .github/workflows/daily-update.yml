@@ -63,6 +63,15 @@ jobs:
           python3 tests/test_orchestrations.py
         continue-on-error: true
 
+      - name: Make sure the issue labels exist (autopilot failure reports, feedback and review)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/autopilot_issue.py --print-labels | while IFS=$'\t' read -r name color desc; do
+            gh label create "$name" --color "$color" --description "$desc" --force || true
+          done
+        continue-on-error: true
+
       - name: Open issues for autopilots that need review
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

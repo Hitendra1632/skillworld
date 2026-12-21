@@ -77,6 +77,8 @@ This autopilot is not finished when its last skill saves a file. It is finished 
 
 If the final verdict is FAIL, never say the job is done. Say which checks failed and what the person can do.
 
+**If the final verdict is FAIL, offer a failure report** by following Part 3 of the `autopilot-judge` skill. It is opt-in and private by default: the setting `SKILLWORLD_ISSUES` is `ask` (the default) or `never` (skip it and say so). Draft a paraphrased issue for github.com/Hitendra1632/skillworld with nothing private in it (no files, content, links, paths, names, numbers or secrets), show the whole draft, and file it only after the person says yes. If the skill is missing, do not file anything: just say what failed.
+
 ## Output
 
 - `product-context.md`

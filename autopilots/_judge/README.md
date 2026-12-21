@@ -8,3 +8,4 @@ The independent checker behind every skillworld autopilot. An autopilot runs a c
 - Nothing is uploaded. The run file stays on your computer.
 
 How it works is in `SKILL.md`; the run file shape is in `run-schema.json`.
+- If an autopilot still fails after the retries, it can offer to write a failure report as a public issue on github.com/Hitendra1632/skillworld. It is opt-in: you read the whole draft first and nothing is filed without your yes. The draft never has your files, links, paths, names, numbers or secrets, only paraphrases. Set `SKILLWORLD_ISSUES=never` to switch the offer off.
