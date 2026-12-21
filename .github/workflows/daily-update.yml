@@ -45,6 +45,12 @@ jobs:
       - name: Score, rank and rebuild the final set
         run: python3 scripts/evaluate.py
 
+      - name: Autopilot health (counts only the reports people filed; zeros if none)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/autopilot_health.py --repo "$GITHUB_REPOSITORY"
+        continue-on-error: true
+
       - name: Cards, ZIPs, packs and website
         run: |
           python3 scripts/cards.py --build
@@ -61,6 +67,7 @@ jobs:
           python3 tests/test_scout.py
           python3 tests/test_autopilots.py
           python3 tests/test_orchestrations.py
+          python3 tests/test_autopilot_triage.py
         continue-on-error: true
 
       - name: Make sure the issue labels exist (autopilot failure reports, feedback and review)
