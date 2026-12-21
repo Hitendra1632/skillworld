@@ -92,8 +92,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/ab-test-readout.zip",
-  "bytes": 60339,
-  "sha256": "7772d1c7a19c0c4570285b418ed9421e05f85f5c2abdb03bdae34d7e91161979",
+  "bytes": 60340,
+  "sha256": "5df4d6057f7f26a5ec6313272785641995e1fb460a26d78ee4cb418c2c3fe21d",
   "conductor_zip": "dist/recipes/conductors/recipe-ab-test-readout.zip",
   "conductor_sha256": "b419a76d265ad535277b74d0a24c071007bb1670c83970c4e07441690ef0fcc9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-test-readout.zip"
@@ -249,8 +249,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/ad-creative-set.zip",
-  "bytes": 194123,
-  "sha256": "4c809bf8a547938bfd273ae97db0ae5949f44e9daed6aa715489c8c80c575a99",
+  "bytes": 194124,
+  "sha256": "fe457b99082e5018177f2fc18d0455688ad9aacf5345f81fce2ef69e85a97c81",
   "conductor_zip": "dist/recipes/conductors/recipe-ad-creative-set.zip",
   "conductor_sha256": "d1aeb092620ad4ca9bcab04d36e74b7e872f164090858668b8a730ec81764b17",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative-set.zip"
@@ -348,7 +348,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/api-docs-from-code.zip",
   "bytes": 27923,
-  "sha256": "c62fee5ef2a3d498b8b305d6b677522ff8dfdbfc4eefe50e40b39295ae21aa7d",
+  "sha256": "7620db6c480c63ff87e4adf76ea0bd0f8346f7acf3c97bf8be19f276cacb9028",
   "conductor_zip": "dist/recipes/conductors/recipe-api-docs-from-code.zip",
   "conductor_sha256": "367ceb935b2c135a4dba1f126e92f774f935c816a78f1198d16a76b44655578a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/api-docs-from-code.zip"
@@ -475,7 +475,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/app-store-launch-kit.zip",
   "bytes": 5680298,
-  "sha256": "313cc64124a0dcde5cd3d0f850d78dae483d8dc0dbe8f240858ee7212ed4890c",
+  "sha256": "33fcb5e1a41791bd781040e4dc7a8273315ca33627435fc9ad44e2df684e16e6",
   "conductor_zip": "dist/recipes/conductors/recipe-app-store-launch-kit.zip",
   "conductor_sha256": "c768f9eaf6a095c705850018653cdaae2249196effd968996fc5243f0fc8f76c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-launch-kit.zip"
@@ -493,7 +493,7 @@
   "inputs": [
    {
     "name": "what_to_buy",
-    "ask": "What are you thinking of buying, and why now (for example a washing machine, a laptop, a used car, a sofa)?",
+    "ask": "What are you thinking of buying, what will you mainly use it for, and why now (for example 'a laptop for editing family videos, my old one died last week')?",
     "required": true
    },
    {
@@ -530,7 +530,7 @@
     ],
     "produces": "needs.md",
     "checkpoint": true,
-    "how": "Open: 'Anything you do not tell me I mark UNKNOWN; each thing gets a share out of 100.' Ask at most 3 questions, one thing each, best guess attached; skip what inputs answer. Quote marks only around words typed, copied exactly; else paraphrase. Never state a motive, date or reason not said; put every inference under Assumed as 'my guess' with its reason. Include must-haves, limits, shares adding to 100, one scale line per criterion (for example 'Delivery: 2 days or fewer = 10, 3-4 = 8'). Changed limit: ask 'most you could stretch to?'"
+    "how": "Open: 'Anything you do not tell me I mark UNKNOWN; each thing gets a share out of 100.' Max 3 questions, one each, best guess attached; skip what inputs answer. Why column: only an exact typed quote, or 'Proposed by me, you said fine' / 'Proposed by me, not yet answered'; never quote a paraphrase. A guessed use goes under Assumed as 'my guess' with its reason. Include must-haves, limits, shares adding to 100, one scale line per criterion. Limit declared final: delete stretch notes, say what changed."
    },
    {
     "id": "matrix",
@@ -542,7 +542,7 @@
     ],
     "produces": "options-matrix.xlsx",
     "checkpoint": true,
-    "how": "Per option: price, extras, memory or size, guarantee, delivery, returns; UNKNOWN if not typed, never copied across. Score 1-10 only with needs.md scales; show weighted sums. Cost = 10 * lowest fully known total / this total; UNKNOWN extras or running cost: cost 0 now. Up to: each UNKNOWN criterion takes the TOP scale score (guarantee 10 at 5 years or more), never an invented middle value like 2 years; name it the ceiling, seller confirms. Same figures in file, chat, second-opinion.md. Ask 'Change any score, or say go?'. No openpyxl: options-matrix.csv, UTF-8 BOM."
+    "how": "One row per option; UNKNOWN if not typed. Score 1-10 only with needs.md scales. Cost = 10 * lowest fully known total / this total; UNKNOWN extras: cost 0 now. Up to: UNKNOWN non-cost criteria take the TOP scale score; cost = 10 * lowest fully known total / price alone, never higher (only the cheapest reaches 10). First time, say in one sentence what Up to assumes and that it may be unreachable. Over hard limit: 'over your limit', no up-to. Before checkpoints, check every quoted phrase was typed. Ask 'Change any score, or say go?'. No openpyxl: .csv, UTF-8 BOM."
    },
    {
     "id": "second-opinion",
@@ -554,7 +554,7 @@
     ],
     "produces": "second-opinion.md",
     "checkpoint": true,
-    "how": "Verdict in first 3 lines, then strongest case against the favourite; advisory only; options with prices. Say 'leads even in the best case of the others' only if it beats every other up-to score at top scale values; else say ranking could flip once UNKNOWNs are answered. Never call UNKNOWN returns or guarantee 'safe'. Per option with UNKNOWNs: 'scores X now, Y only if A and B prove best'. Ask 'What would change your answer?'. Write 'Decide your real top amount (the most you could pay).' once. End: verdict, 2 or 3 checks, 'Check prices and reviews yourself before you pay; this does not look them up.' Final chat: how to open a .csv; offer seller message on lowest-priced option's UNKNOWNs; last line one next action."
+    "how": "Verdict in first 3 lines, then strongest case against the favourite; advisory only. 'Leads even in the best case of the others' only if it beats every other up-to score; else ranking could flip. Never call UNKNOWNs 'safe'. Per UNKNOWN option: 'scores X now, up to Y only if A and B prove best; Y may be unreachable'. Ask 'What would change your answer?'. Write 'Decide your real top amount (the most you could pay).' once, only if no final limit given. End: verdict, 2-3 checks, 'Check prices and reviews yourself before you pay; this does not look them up.' Chat: how to open .csv; offer seller message on UNKNOWNs; last line one next action."
    }
   ],
   "skills": [
@@ -566,10 +566,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/big-purchase-decision.zip",
-  "bytes": 209693,
-  "sha256": "40c066e0f7fb05c6ced067c64a27495209aac914c95e4927cf04a57ee7e01ca0",
+  "bytes": 209637,
+  "sha256": "62afc56d95753af7fe03a52d222d52947f1b3c8939c3faf1dd73587e5c97d094",
   "conductor_zip": "dist/recipes/conductors/recipe-big-purchase-decision.zip",
-  "conductor_sha256": "c8ffe12d651b6537741723a7e886ca8d7a2410c8c7a2fa4c5d176e090bc4c323",
+  "conductor_sha256": "d9cfd4446df162439b86bcfafd32ce182c59cf9edc2cd8ea1edffa7ffc2dc3bc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/big-purchase-decision.zip"
  },
  {
@@ -859,7 +859,7 @@
    },
    {
     "name": "what_you_did",
-    "ask": "In one or two sentences, what did you actually set up or do for this customer, and when did they start? Check your own invoices or records for the start date before answering; the customer may not remember it. Write it plainly, for example: 'I built a weekly shortlist email; they started in March.' If you do not know what to put, say 'skip'.",
+    "ask": "In one or two sentences, what did you actually set up or do for this customer, and when did they start? Check your own invoices or records for the start date before answering; the customer may not remember it. Write it plainly, for example: 'I built a weekly shortlist email; they started in March.' If you do not know what to put, say 'skip'. If you skip, the Solution section stays empty and you must fill it in before emailing the customer.",
     "required": false
    },
    {
@@ -928,7 +928,7 @@
     ],
     "produces": "case-study-draft.md",
     "checkpoint": false,
-    "how": "Up to 700 words, from case-study-facts.md only, in the voice asked ([YOUR NAME] if unconfirmed). Non-quote sentences restate only the facts file, in the customer's nouns; never turn a quote into a new claim. Headline: company name plus a topic, e.g. 'How Ironworks Gym handles its newsletter'; no numbers, cadences or before/after claim. Introduce quotes neutrally ('Before, Tom said:'). Keep [to confirm] tags and number scope. Solution only from the user's answer, else [what was set up: to confirm]. 2 or 3 quotes, each once; none sensitive. Top line: 'Draft: not approved by the customer.' End with 'About' plus my_product word for word."
+    "how": "Up to 700 words, from case-study-facts.md only, in the voice asked ([YOUR NAME] if unconfirmed). Non-quote sentences restate only the facts file, in the customer's nouns. Quote intros are only 'Name said:' or 'Before, Name said:'. Never write 'the day that changed', 'then came', 'which led to' or 'that is why'; link two events only if the customer said that link. Headline: company name plus a topic, no numbers or before/after claim. Keep [to confirm] tags and number scope. Solution only from the user's answer, else [what was set up: to confirm]. 2 or 3 quotes, each once, none sensitive. Top line: 'Draft: not approved by the customer.' End with 'About' plus my_product word for word."
    },
    {
     "id": "edit",
@@ -941,7 +941,7 @@
     ],
     "produces": "case-study.md",
     "checkpoint": true,
-    "how": "Save the whole edited case study. Change no quote; other sentences restate only case-study-facts.md (delete any that generalise a quote); headline stays a topic, no cadence or before/after claim. Keep the 2 or 3 strongest quotes, always the 'Why they looked for something new' quote if one exists; tags kept. Also save, and say so, case-study-edit-notes.md (Removed, Changed, Kept) and case-study-message-to-customer.md: opens 'Thanks for talking with me'; numbered [quote pending approval] quotes word for word; names the quote with a number and asks what it covers; asks them to confirm any Conflicts item; attaches case-study.md or pastes it in full."
+    "how": "Save the whole edited case study, tags kept. Change no quote; delete sentences that generalise a quote or link events the customer did not link. Keep the 2 or 3 strongest quotes, always the 'Why they looked for something new' one. Also save case-study-edit-notes.md (Removed, Changed, Kept) and case-study-message-to-customer.md: opens 'Thanks for talking with me'; numbered quotes; asks what the number quote covers and to confirm any Conflicts item; ends 'The case study:' plus the case-study.md text pasted in. In that message copy, strip internal notes ('to confirm', 'differs from your product line', 'what was set up'); keep only [quote pending approval] on quotes and [YOUR NAME]. If what_you_did was skipped, delete the empty Solution section from the message copy and say so in the edit notes. Before the checkpoint, check the paste matches apart from this, then list every bracket left in the message file; say [YOUR NAME] is the only one only if it is."
    },
    {
     "id": "posts",
@@ -954,7 +954,7 @@
     ],
     "produces": "case-study-posts.md",
     "checkpoint": false,
-    "how": "Start 'Do not post until the customer has approved.' Quotes only from case-study.md, tags kept. No number quote unless permission (d) is yes; if only number quotes remain, use one tagged [number pending approval]. Outside quotes, restate only case-study.md in the customer's nouns; never state a cause or before/after link they did not say. Intro per quote: 'Name, role, on <topic of that quote>' (before: 'on what it was like before'; advice: 'on what they would tell others'). Say 'on what pushed them to look for something new' only for the facts file's 'Why they looked for something new' quote; if cut, skip that label. LinkedIn: strongest quote, one sentence on what was set up, no digits. Under three quotes: one quote post, say why. 'Notes for you': 'Next: 1) email case-study-message-to-customer.md and attach case-study.md. 2) Check start date in invoices. 3) Tell me their answer.' Close: one-line result; 'Folder:' plus pwd; 'Do this first:' item 1."
+    "how": "Start 'Do not post until the customer has approved.' Quotes only from case-study.md, tags kept. No number quote unless permission (d) is yes; if only number quotes remain, use one tagged [number pending approval]. Outside quotes, restate only case-study.md in the customer's nouns; never state a cause or before/after link they did not say. Intro per quote: 'Name, role, on <topic of that quote>' (before: 'on what it was like before'; advice: 'on what they would tell others'). Say 'on what pushed them to look for something new' only for the facts file's 'Why they looked for something new' quote; if cut, skip that label. LinkedIn: strongest quote, one sentence on what was set up, no digits. Under three quotes: one quote post, say why. 'Notes for you': 'Next: 1) if you skipped what you set up, write one sentence for The solution in case-study.md and the message; 2) put your name in case-study-message-to-customer.md and email it; 3) check the start date in invoices; 4) tell me their answer.' Close: one-line result; 'Folder:' plus pwd; 'Do this first:' item 1 (the Solution sentence if what you set up was skipped, else your name in the message)."
    }
   ],
   "skills": [
@@ -967,10 +967,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/case-study-from-transcript.zip",
-  "bytes": 149295,
-  "sha256": "278f34fb567e864178036fa2f8040c11f04f7024ad688d4a4c2d93fe2fa0fcb5",
+  "bytes": 149948,
+  "sha256": "766565be68b6ac3543452b24b6f9c09da70aed08379352aeba6e126c0fecd6fa",
   "conductor_zip": "dist/recipes/conductors/recipe-case-study-from-transcript.zip",
-  "conductor_sha256": "08386aab3f94338c67a4c6ad0b6658a038a45b23727b04824892666cc7752a3c",
+  "conductor_sha256": "d02d459beb1627f8690a83284fe1f3dbf635218b6928b1689db9f4ea229570c3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
  },
  {
@@ -986,7 +986,7 @@
   "inputs": [
    {
     "name": "offers",
-    "ask": "Paste the details of each offer (two or three is ideal): company name as you would write it, and role, pay with the currency and whether it is per year or per month, bonus, shares, health or retirement benefits, time off, hours, location, commute time each way if the job needs one, how many weeks of notice you must give your current employer, the start date each company proposes, and anything promised in interviews (for example promotion speed, team size, a raise), and your current pay in the same currency and period if you want it compared. One line per offer is fine. If you are unsure of a number, write \"not sure\" next to it; I will not guess it. Include each company's name as you would write it.",
+    "ask": "Paste the details of each offer (two or three is ideal): company name as you would write it, and role, pay with the currency and whether it is per year or per month, bonus, shares, health or retirement benefits, time off, hours, location, commute time each way if the job needs one, how many weeks of notice you must give your current employer, the start date each company proposes, and anything promised in interviews (for example promotion speed, team size, a raise), saying where each promise was made (for example \"a WhatsApp message, pasted below\" or \"said in the interview\"), and your current pay in the same currency and period if you want it compared. One line per offer is fine. If you are unsure of a number, write \"not sure\" next to it; I will not guess it. Include each company's name as you would write it.",
     "required": true
    },
    {
@@ -1027,7 +1027,7 @@
     ],
     "produces": "priorities.md",
     "checkpoint": true,
-    "how": "Follow the skill's SKILL.md; this step wins on conflict. Say once: no checking company claims, tax, legal or market-pay advice, no emails. Ask at most 4 questions, one at a time; in the pay question gloss weights: 'weights = how many of 100 points each thing gets'. Weights add to 100. Weight only factors the person typed a wish for or that differ in the typed offers. Any never-mentioned factor (growth, time off, shares): at most 10 points, [assumed]; ask once 'Which of these also matters to you: growth, time off, shares?' Legend: [confirmed] typed; [assumed] my guess; [to confirm] need your answer. A hedged 'do not care' stays [to confirm], small weight. Ask 'Anything you do not care about?' unguessed. Skipped situation: ask cover-3-months once. Disputed pair of guessed weights: ask which they keep, record 'would keep: X' in their words, move 10 points toward X, mark [assumed]. Deadline hedge ('i guess') is [to confirm]; weekday only: say 'I cannot count days without today's date', ask once; skipped: 'Deadline not given'. At the checkpoint gloss weights again and state how many of the 100 points are [assumed]."
+    "how": "Follow the skill's SKILL.md; this step wins on conflict. Say once: no checking company claims, tax, legal or market-pay advice, no emails. Ask at most 4 questions, one at a time; gloss 'weights = how many of 100 points each thing gets'. Legend: [confirmed] typed number or ranking; [assumed] my guess; [to confirm] need your answer. A factor only mentioned without a number ('a bit', 'matters') or never mentioned gets at most 10 points, [assumed]. Never plug leftover points into a guessed factor to reach 100: give them to factors with typed numbers, or show an 'unallocated' line the person fills at the checkpoint. Ask once for a number for each of growth, time off, shares if they matter. Count every guessed point toward the >25 [assumed] check. Skipped situation: ask cover-3-months once. Weekday-only deadline: 'I cannot count days without today's date', ask once. At the checkpoint state how many of the 100 points are [assumed]."
    },
    {
     "id": "compare",
@@ -1039,7 +1039,7 @@
     ],
     "produces": "offer-comparison.md",
     "checkpoint": true,
-    "how": "Use priorities.md weights and legend. If more than 25 weight points are [assumed] factors the person never mentioned, line 1 of the file says: the lead comes from my guesses, not your stated wishes. Company names exactly as typed, the word alone; add no Inc, Labs or sector. Every cell comes from the pasted offers: never add promotion speed, team size, raises or funding. Untyped benefit: 'not stated', never 'none'; keep hedges. Missing pay unit or currency: [to confirm]. Marks: untyped or hedged is 3. Figure gap (pay, days off, commute): better 4, other 2; under 10% keeps 3. Growth: if the person typed a growth wish (for example 'lead a team') or the role titles differ in level or scope, the offer that fits gets 4 and the other 2 (3 if its title does not differ), with one line quoting the typed words; Growth 3 for both only if no wish and same-level titles, then ask once 'Anything promised about promotion or team size?'. Every mark other than 3 gets one line quoting typed words and the rule. Ask at most 2 questions. Rows: start dates, 'Your notice to your current employer', 'vs your current pay' if given. Within 0.1: 'too close to call'; else 'leads by X'. No recommendation. End 'Ask each company': one open question per top-weighted factor, no quotation marks, never as if promised, each asking for something the person did not type; if the offers input already gives that factor, ask about the next unknown on that offer. Never ask a company for a fact the table shows as typed."
+    "how": "Use priorities.md weights and legend; if more than 25 points are [assumed], line 1: the lead comes from my guesses, not your stated wishes. Company names as typed. Cells only from pasted offers; untyped benefit is 'not stated', never 'none'. Name a promise only by its pasted source ('promised in a WhatsApp message you pasted'); never write 'not in writing', 'not in the contract' or 'not guaranteed' unless the person typed it. Marks: untyped or hedged 3; figure gap over 10% better 4, other 2; growth 3 unless a typed wish or differing titles; each non-3 quotes typed words. Score without 'unallocated' points and say so. Rows: start dates, notice, vs current pay if given. Within 0.1 'too close to call'; no recommendation. End 'Ask each company': one open question per top-weighted factor, about something not typed; if a promise matters, 'Can the raise be put in the offer letter?' [to confirm]."
    },
    {
     "id": "stress-test",
@@ -1052,7 +1052,7 @@
     ],
     "produces": "stress-test.md",
     "checkpoint": true,
-    "how": "Open with the legend. Name the favourite first (leads by 0.1 or more, else 'none: too close to call'). Advisory. Write: favourite, strongest case against (quote the risk the person volunteered), assumptions (only facts in the offers input; anything else a plain open question, no quotation marks), what would change the answer, wait-or-decide. Test 1: compute the smallest whole-point weight shift between two factors with opposite marks (gap divided by the per-point swing, shown in one line) that changes the leader; if Growth marks are equal, pick another pair and say so. Test 2: only a factor with no words for either company; set the favourite's mark to 1 and the other's to 5, saying the test set it; if none qualifies, skip in one line. Flip sentence: 'The lead would flip only if [factor] carried N more weight points and [factor] N fewer', N being the computed minimum; if another pair also flips it, add one clause saying so. Never write 10 unless computed. If more than 25 weight points are [assumed] factors never mentioned, the first line says the lead comes from my guesses, not your stated wishes. Guessed weights: say the lead rests on them. Deadline: if companies differ, show both and ask which binds; keep a hedge as [to confirm]. Count days only from a calendar date or days left, else say 'I cannot count days without today's date'. Skipped: 'Deadline not given. If either company can give a few extra days, ask for them.' If the person answers an open question at a checkpoint (for example which deadline binds), edit stress-test.md and priorities.md before moving on: replace any 'not yet asked' or 'I need your answer' line with their answer, keeping the hedge as [to confirm]. End: 'Advice to think with, not a decision for you.'"
+    "how": "Open with the legend. If a guessed weight (no typed number) changes the leader when set to 10 or lower, or more than 25 points are [assumed], line 1: the lead rests on my guess for [factor] ([N] points, not a number I typed). Name the favourite (leads by 0.1 or more, else 'none: too close to call'). Write: strongest case against (quote only a risk the person typed, or a figure gap), assumptions (typed facts; else an open question), what would change the answer, wait-or-decide. Describe a promise only by its pasted source; never write 'not in writing' or 'not guaranteed' unless typed; if the form matters, ask 'Can the raise be put in the offer letter?' [to confirm]. Test 1: smallest whole-point shift between two opposite-mark factors that flips the leader: 'The lead would flip only if [factor] carried N more weight points and [factor] N fewer'. Test 2 only for a factor with no typed words (favourite 1, other 5); else skip in one line. Deadline: if companies differ show both, ask which binds; count days only from a date or days left; skipped: 'Deadline not given. If either company can give a few extra days, ask for them.' End: 'Advice to think with, not a decision for you.'"
    },
    {
     "id": "memo",
@@ -1066,7 +1066,7 @@
     ],
     "produces": "decision-memo.docx",
     "checkpoint": false,
-    "how": "One voice, first person ('my notice'); 'not yet known' for gaps; no bracket tags; never 'I lean' or 'I choose' unless typed. Company names exactly as typed, the word alone. Use only facts in the files, keeping hedges (maybe, up to, 'I guess'); 'not stated' never becomes 'none'. Open with the flip sentence copied character for character from stress-test.md, after re-checking its N against the weights in priorities.md, then 'leads by X' ('too close to call' only within 0.1). If stress-test.md says the lead comes from my guesses, say so in the next sentence. Weights sentence: if no weight changed and weights were guessed, 'the weights are rough guesses I accepted, not numbers I set'. If the only change came from a hedged or non-numeric answer to the which-would-you-keep question, 'the weights are my guesses; I leaned toward [factor] (\"[typed words]\"), which moved its weight by 10 points'. Write 'I set [factor names] myself' only for a factor where the person typed a number or explicit ranking. Keep the hedge wording from priorities.md; never state an [assumed] or [to confirm] weight as set by the person. Table figures exactly as in offer-comparison.md, with each start date and my notice. Each Main risk: only the risk the person volunteered (verbatim) or a figure gap, ending 'which could mean ...'. Dates and any which-binds answer come from the updated stress-test.md, hedge kept; no day counts unless it has them. Exactly 3 questions, one question mark each, no 'and', each to one named company and asking for something not typed: per offer its top-weighted factor (if already given, the next unknown on that offer), then the biggest unknown figure. Never ask for a fact the table shows as typed. Before saving, check every cell, risk and quote against the typed offers; replace anything untyped with 'not stated'. Body 10 pt+, table 9 pt+; if fit cannot be checked say so once and keep under 350 words. No docx tooling: raw WordprocessingML or decision-memo.pdf; say which. Next step = only the three questions, each a few words with its company. Add the line asking each company whether it can wait a few days ONLY when stress-test.md says Deadline not given (memo says 'no answer date set yet'); when any date was given, add nothing else. Final reply: first line the one-line result, folder path, 3 lines of summary (do not paste the memo), Next step, 'Still open' in plain words with only genuinely unanswered items, then one offer only: 'I can draft the emails to both companies from the three questions.' Add no other recipe or offer."
+    "how": "First person ('my notice'); 'not yet known' for gaps; no bracket tags; never 'I lean' or 'I choose' unless typed. Company names as typed. Only facts in the files, hedges kept; 'not stated' never becomes 'none'. Open with the flip sentence copied exactly from stress-test.md, then 'leads by X' ('too close to call' within 0.1); if stress-test.md line 1 says the lead rests on my guess, repeat it next. Weights: 'I set [factors] myself' only for typed numbers; else 'the weights are rough guesses I accepted'. Table figures exactly as offer-comparison.md, with start dates and my notice. Main risk: only a risk the person typed or a figure gap, ending 'which could mean ...'; name any promise only by its pasted source ('promised in a WhatsApp message I pasted'); never 'not in writing', 'not in the contract' or 'not guaranteed' unless typed. Exactly 3 questions, one question mark each, no 'and', each to one named company about something not typed (the raise: 'Can it be put in the offer letter?'). Body 10 pt+, table 9 pt+, under 350 words. No docx tooling: raw WordprocessingML or decision-memo.pdf; say which. Ask-for-a-few-days line only when stress-test.md says Deadline not given. Final reply: one-line result (with the lead-rests-on-my-guess clause when it applies); folder path; 3 lines of summary; Next step = the three questions, each a few words with its company; 'Still open' (an unconfirmed promise is 'to confirm', not 'not in writing'); then: 'I can draft the emails to both companies from the three questions.'"
    }
   ],
   "skills": [
@@ -1079,10 +1079,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/choose-between-job-offers.zip",
-  "bytes": 221725,
-  "sha256": "61aec47f3554225f8fcc44940dab7ecb8e1492a2e63f87b2abd87dca86aa8f63",
+  "bytes": 219463,
+  "sha256": "e9d016433b2a5e9c01ee67574fb90f6edae5b04c6f7ec2ed6de5b4e8313e2b96",
   "conductor_zip": "dist/recipes/conductors/recipe-choose-between-job-offers.zip",
-  "conductor_sha256": "4bfdf2adc91e914502d78fd00e20a54bf97f87008b367cd9d42a2c7b66fc4786",
+  "conductor_sha256": "69db5efd4955d9f6f572342ebeb0322eec7b2f3b697c8ba63838df09a3cf0f40",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/choose-between-job-offers.zip"
  },
  {
@@ -1229,7 +1229,7 @@
     ],
     "produces": "call-script-and-objections.md",
     "checkpoint": true,
-    "how": "Phone parts only on a clear yes. Ask 'leave the phone script out?' once, only if will_phone was unsure or the person dislikes calling; for 'email only' or skip write replies only and say so in chat, never in the file. On yes add opener and voicemail; ask the phone number if missing. Facts from inputs only, else end (assumption); no durations, 'many', teasers, 'owe nothing'. 'Who are you?' with blank proof: use the what_i_sell sentence. 'Not interested': email 'Understood, I will not write again.'; phone 'Shall I take you off my list?' Price: typed price, else '[ADD PRICE]' as the whole line of objection 4. No 'Next action' section in the file. Closing chat, once, in order: if objection 4 is blank, 'Put your price there before Email 1; if you do not know it, run win-a-client'; next action (any where_names_come_from lead, invent no names, plus 'Send Email 1 to one or two first'; else find 5 businesses on a maps search, each owner's email from their website contact page or listing; skip any with none); 'Email only people with a reason to hear from you; rules differ by country, so check yours if unsure'; then the single 'Next, you could run' line."
+    "how": "Phone parts only on a clear yes; ask 'leave the phone script out?' once, only if will_phone was unsure or they dislike calling. 'Email only' or skip: replies only, say so in chat, not the file. On yes add opener and voicemail; ask the phone number if missing. Facts from inputs, else (assumption); no durations, 'many', teasers, 'owe nothing'. 'Who are you?' with blank proof: the what_i_sell sentence. 'Not interested': email 'Understood, I will not write again.'; phone 'Shall I take you off my list?' Objection 4: typed price, else '[ADD PRICE]' as the whole line. No 'Next action' section in the file. Next action: any where_names_come_from lead (invent no names), else find 5 businesses on a maps search, owner emails from their contact pages (skip any with none); plus 'Send Email 1 to one or two first'. Step 4 chat, in order: if objection 4 is blank, 'Put your price there before Email 1; if unsure, run win-a-client'; next action; 'Email only people with a reason to hear from you; rules differ by country, so check yours if unsure'. Stop there: no 'Next, you could run'. Finish message, once, in order: one-line result; full absolute folder path and file list; the next action again in one line; anything still [ADD] or [POSTAL ADDRESS]; then the single 'Next, you could run' line."
    }
   ],
   "skills": [
@@ -1242,10 +1242,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/cold-outreach-kit.zip",
-  "bytes": 142764,
-  "sha256": "6341a6ca038e9109bf6e93e33199cdad56c5aefea488e7d3529005d2e6c9a71c",
+  "bytes": 142894,
+  "sha256": "0f9bcca0b2bfcf8209a00caab29f1db55945cbc6ae074518f9dc093a73f2a560",
   "conductor_zip": "dist/recipes/conductors/recipe-cold-outreach-kit.zip",
-  "conductor_sha256": "99bcf3e285f1990edc7378c9f1afaf0bb7e3dbefae3bce4387e7cc48b0eaa01d",
+  "conductor_sha256": "a3bd7c10dcbbba57d523763756b0cd180fe21941ecbdc0e970177d4690d66a90",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
  },
  {
@@ -1363,8 +1363,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/competitor-teardown.zip",
-  "bytes": 85584,
-  "sha256": "536293debb15b1386025f2dd4eed2815f353356d9e51515f5bf742cdd0cdffe6",
+  "bytes": 85529,
+  "sha256": "cd9477643c35658d7de0cba5377e7e899ba903c4e90c1e583a48fdd59d5d27c7",
   "conductor_zip": "dist/recipes/conductors/recipe-competitor-teardown.zip",
   "conductor_sha256": "7c71e73a38c8a3e85fd30f580876ed9e90c3b2a7bf4558500afacb9490445ee5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
@@ -1577,8 +1577,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/content-week.zip",
-  "bytes": 432014,
-  "sha256": "6c4cea37aa796692b9274f5a9af26372755c38877dd5020f6de6a4425e05d62b",
+  "bytes": 432013,
+  "sha256": "ff943b13cef41e57444262e608e990acf816bef6f69466a0a1309755a0911192",
   "conductor_zip": "dist/recipes/conductors/recipe-content-week.zip",
   "conductor_sha256": "563db01f31c4961f09888a4b78d735d2573221d9ce0bbf6f91b0427686f561c6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
@@ -1685,8 +1685,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/course-syllabus-and-slides.zip",
-  "bytes": 206816,
-  "sha256": "b470ac2bd4fd752ca38af6ff7953ea5edc263e07c20d0c9c0aa6d4f1d60bf9ff",
+  "bytes": 206831,
+  "sha256": "21adc6eb15f31d4cd3feeda86d0c1b98bbeb3e266c0af335d8844e8d46c49a6c",
   "conductor_zip": "dist/recipes/conductors/recipe-course-syllabus-and-slides.zip",
   "conductor_sha256": "d3dd858809d35f724acafe19f8c18201ea537aa7810f633c394f93dde8c71bf5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/course-syllabus-and-slides.zip"
@@ -1810,9 +1810,9 @@
   "sensitive": false,
   "zip_file": "dist/recipes/customer-interview-kit.zip",
   "bytes": 88499,
-  "sha256": "1535ebbbfb386cde9a705f3bb14476eb3a42b7e6077f005ae21b87c97357e2da",
+  "sha256": "2cdf43ef227ef2419fcaec85b70a14a4ef9326c6a1648f3625dc5ab2fc637016",
   "conductor_zip": "dist/recipes/conductors/recipe-customer-interview-kit.zip",
-  "conductor_sha256": "1985683420627f6316a4e522601541bfc5d8b924db0689106c5e42242221b9f5",
+  "conductor_sha256": "cd6cc1cb8090288181e17070f9fb33e4f344a4507f1e6c3de1dc0743866acb72",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
  },
  {
@@ -1928,8 +1928,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/data-to-board-deck.zip",
-  "bytes": 520820,
-  "sha256": "f31ef44631ee3736181d25e00cba3bfbdce66e159e59cb7914990f6fcf17bdfc",
+  "bytes": 520848,
+  "sha256": "3d769f4f80d96661ffe605cd483d01c8aafb70e06387284547d547808fac66b8",
   "conductor_zip": "dist/recipes/conductors/recipe-data-to-board-deck.zip",
   "conductor_sha256": "3bf8e8303af25645bef87c709db036ee8a71be31b0fd0fa0dc6e6d69e967d36f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-to-board-deck.zip"
@@ -2055,8 +2055,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/design-critique-fix-list.zip",
-  "bytes": 2319875,
-  "sha256": "1a8d4f2551f2fd45785995c3386582949865ba9315f7a4626eda835c53efb445",
+  "bytes": 2319783,
+  "sha256": "3854e5ca7521282b9b79ffa05d22318c6a78df6f39d144f7e2a23fd0693c09d5",
   "conductor_zip": "dist/recipes/conductors/recipe-design-critique-fix-list.zip",
   "conductor_sha256": "9ccc7dbe3ac5e0da78a169af11b8ecefb565c9b58bb1fb1254a86c643d06248d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
@@ -2185,8 +2185,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/financial-model-starter.zip",
-  "bytes": 200476,
-  "sha256": "4e64582d6ad8b046a1d71b2b6844bbeb510e5cf7dcde65781b83ebd0c5f5b2e9",
+  "bytes": 200488,
+  "sha256": "2dbb5bf128efb593b47ef036be838086a57a21d507af439e3a38a0a8f779245b",
   "conductor_zip": "dist/recipes/conductors/recipe-financial-model-starter.zip",
   "conductor_sha256": "a38eb87f10c4bc9d0cb142571d4d0f9ef41e6674d711f3ef387f44f7577f132f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
@@ -2240,7 +2240,7 @@
   "steps": [
    {
     "id": "map",
-    "skill": "startup-metrics-framework",
+    "skill": "analytics",
     "goal": "Map where new people drop off between sign-up and their first real use, and which gap is biggest.",
     "takes": [
      "product_and_signup",
@@ -2293,25 +2293,19 @@
    }
   ],
   "skills": [
-   "startup-metrics-framework",
+   "analytics",
    "onboarding",
    "churn-prevention",
    "ab-testing"
   ],
-  "fallbacks_used": [
-   {
-    "step": "map",
-    "was": "analytics",
-    "now": "startup-metrics-framework"
-   }
-  ],
+  "fallbacks_used": [],
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/fix-signup-to-first-use.zip",
-  "bytes": 75474,
-  "sha256": "d76a3aa13d1052d9548a4275c6837b04b2235ebd4f02c4be4d99140f9cbd581d",
+  "bytes": 90286,
+  "sha256": "16cf4674b6acd1a534c39d1390efc11867127db86cdf54994ec9f7d3e64b30f9",
   "conductor_zip": "dist/recipes/conductors/recipe-fix-signup-to-first-use.zip",
-  "conductor_sha256": "6d8de1521021db9973af6fc04f11f21decb636248cbeb4f4ed31fcc79ea1d17e",
+  "conductor_sha256": "69914c77eb21d3322cb54e1f82400dc21d56ef6245c825d751544a3e1b2993d9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fix-signup-to-first-use.zip"
  },
  {
@@ -2371,7 +2365,7 @@
     ],
     "produces": "postmortem.md",
     "checkpoint": true,
-    "how": "Follow the skill. Third person; add no role, tool or severity. '14:09 checkout 500s' means errors first listed, never the start. Never write began, started or failed after for errors, or 'after <deploy>' on errors, unless the user gave the start. Summary: 'X was deployed at HH:MM. Errors are listed at HH:MM (start not known). Reports came N min after the deploy.' Impact: 'listed at HH:MM; start not known; ended HH:MM', never 'from'. Scan both for began|started|after near 'error' before showing. Cause unconfirmed. A note after the file must be true of it; if unsure, omit."
+    "how": "Follow the skill. Third person; add no role, tool or severity. Name only the user's own actors; if none given, go passive ('Priya in #infra was asked for help'), never 'On-call asked'. First-listed error time is not the start: write 'start not known', never began, started or 'after <deploy>' for errors. If cause is skipped, write only 'Cause not yet confirmed' and 'Whether <deploy> caused the errors is not confirmed'; never say what was tried. Scan for on-call|engineer|team|lead|owner|SRE|began|started. Gloss 'blameless' once in brackets."
    },
    {
     "id": "runbook",
@@ -2408,10 +2402,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/incident-postmortem-kit.zip",
-  "bytes": 36679,
-  "sha256": "787e9c7b853e0289c61703cbddfab82abcd168ab453ead6690f745bff788658c",
+  "bytes": 36646,
+  "sha256": "352fbe0d941dcaf2e8deecc4fc214ef383e60fca3ffe28a14545fae65beb0123",
   "conductor_zip": "dist/recipes/conductors/recipe-incident-postmortem-kit.zip",
-  "conductor_sha256": "42c40fb1968acb377ae831916557383c1020639da93bc063f06a6dbd9e819b4d",
+  "conductor_sha256": "897638d8285e2a87d0b768cdab4c4cff07e18a14f5bb2f380b33dcd57c3e3588",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/incident-postmortem-kit.zip"
  },
  {
@@ -2522,7 +2516,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/inherit-a-codebase.zip",
   "bytes": 659498,
-  "sha256": "3f2d7fe687453806c84e49dccd5829be96debf0dc46cdca538038e13b04be41e",
+  "sha256": "8b5458f503b4029ca3c91371923800845e45bf8cd3477193775bb705d9794d1b",
   "conductor_zip": "dist/recipes/conductors/recipe-inherit-a-codebase.zip",
   "conductor_sha256": "35a3792c9a2f543d89809eed3832402543009731022ede5a3fb5104bfd2d0ea0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
@@ -2633,10 +2627,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/recipes/investor-update.zip",
-  "bytes": 223131,
-  "sha256": "0e80165c9b23f787f328f03b06c01dae1d19422acad4120d8571b37fd43137ff",
+  "bytes": 223191,
+  "sha256": "f89cecc1debdf91a6b5bf14c201cd449fbb351c2c3350066e6505d15cad00c4b",
   "conductor_zip": "dist/recipes/conductors/recipe-investor-update.zip",
-  "conductor_sha256": "af6dc4515b950973b85a1c1273b7428abecf5672d8edf5fb1776b81f177cd1e7",
+  "conductor_sha256": "7e8adb2cda181efff681301aab679365419dba7c812f9b5b3b82f1023626c0cf",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/investor-update.zip"
  },
  {
@@ -2756,7 +2750,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/landing-page-from-brief.zip",
   "bytes": 66995,
-  "sha256": "c54fc117b449f9d9c3f9eb0d220aa334bb5da5b8334676b0f59466d9e013ffc8",
+  "sha256": "8efe7f7e3c647903d283aa3ccdadf60541ddc275331a9612baecc2d9985e0f73",
   "conductor_zip": "dist/recipes/conductors/recipe-landing-page-from-brief.zip",
   "conductor_sha256": "73a7eb9e14377786d22502ec88c121c6cb8e880ae556f1b9bdfe41741fe3769a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/landing-page-from-brief.zip"
@@ -2929,8 +2923,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/launch-a-product.zip",
-  "bytes": 354135,
-  "sha256": "c4a1af3adf13c6fba6fd3cd67bacad34740cde62879e58e6ca345531f6cfb56c",
+  "bytes": 354152,
+  "sha256": "c72fd13f4c2dfe6af82040ccb167b0c0f6bc262193509cfeb05aa0cf7a24d113",
   "conductor_zip": "dist/recipes/conductors/recipe-launch-a-product.zip",
   "conductor_sha256": "571c05304f9595b680cb683f8b8d73943c1a6852b2ea9934ebae6ddc253f13ae",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
@@ -3060,7 +3054,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/lead-magnet-and-signup-page.zip",
   "bytes": 134640,
-  "sha256": "11e44f926bb5569fcef70ab6b746c185f5dbdf3bba9082c9b2b2cc5496a81858",
+  "sha256": "3b853fc3fe2b55f9fbcd63b5fa74357c044c61cf8594f9c85f803456cecbd1c2",
   "conductor_zip": "dist/recipes/conductors/recipe-lead-magnet-and-signup-page.zip",
   "conductor_sha256": "bdb91c7e939fcdada1a70b061df4687a8c467ec62814ab34b0e36478374b3d3a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/lead-magnet-and-signup-page.zip"
@@ -3298,8 +3292,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/messy-spreadsheet-to-report.zip",
-  "bytes": 215931,
-  "sha256": "4c8cfcbae718c05215efbcbfba8f984d6e6b15833226bffe01e1edbf667ec2ce",
+  "bytes": 215944,
+  "sha256": "7822a069e2058c7cd5bc6902a6cb5352196b00d88443676bcae167966d3c4e70",
   "conductor_zip": "dist/recipes/conductors/recipe-messy-spreadsheet-to-report.zip",
   "conductor_sha256": "ea65d957f56c4133aff5efdae9c8c917182abc30f5f0233494207abd766b6cfd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/messy-spreadsheet-to-report.zip"
@@ -3326,7 +3320,7 @@
    },
    {
     "name": "free_time",
-    "ask": "How much time and energy do you have on a normal day this week, and what time do you finish classes or work? Say if weekends are different. Example: \"about 2 hours after classes, classes end at 3 pm, weekends 4 hours, tired by 9 pm\". Skip it and I will plan 30 minutes a day and mark that as a guess, written [to confirm] (a gap only you can fill).",
+    "ask": "How much time and energy do you have on a normal day this week, and what time do you finish classes or work? Say if weekends are different, and whether any daytime slot is free for calls or errands such as the post office or a shop. Example: \"about 2 hours after classes, classes end at 3 pm, weekends 4 hours, tired by 9 pm, can call or shop on a lunch break\". Skip it and I will plan 30 minutes a day and mark that as a guess, written [to confirm] (a gap only you can fill).",
     "required": false
    },
    {
@@ -3359,7 +3353,7 @@
     ],
     "produces": "what-matters.md",
     "checkpoint": false,
-    "how": "Follow the skill's SKILL.md; ask at most 2 plain questions, one at a time, none if inputs answer them: gift hand-over or post method first, then guest arrival time, then work hours. Turn weekdays into dates from today. Mark Christmas, Boxing Day, New Year, bank holidays [to confirm] (plus the next weekday if Christmas or Boxing Day is a weekend); one 'May be shut' line per such day. Top 3 from their signals only: quote marks only around words they typed, copied exactly; otherwise write 'you listed it' or 'you said it is overdue'. Never add feelings or reasons they did not give; label a guess '(my guess)' or leave it out. Head: 'Starter = first tiny job of the day. [to confirm] = a gap only you can fill.'"
+    "how": "Follow the skill's SKILL.md. Ask at most 2 plain questions, one at a time, none if inputs answer them. If time is evening-only, ask first when a daytime errand or call fits; record it under 'Time you have'. Then gift hand-over or post, guest arrival, work hours. Turn weekdays into dates; mark Christmas, Boxing Day, New Year, bank holidays [to confirm] with a 'May be shut' line. Use the person's own nouns ('reply to Priya', not 'invite'); never state unsaid facts (guests, school open): write [to confirm]. Top 3 from their signals; quote only typed words. Head: 'Starter = first tiny job of the day. [to confirm] = a gap only you can fill.'"
    },
    {
     "id": "break-down",
@@ -3371,7 +3365,7 @@
     ],
     "produces": "small-steps.md",
     "checkpoint": true,
-    "how": "Follow the skill's SKILL.md: small ordered steps only; no files, tests or tasks/ folders. Top line: 'Repeat as needed: do this block once for each topic or part you have left.' Per item: steps of 5 to 30 minutes, a 'done looks like' line, smallest first step marked. A guest or dated item is ready by the day before. Every gift, card or send item ends with a hand-over or post step. Never invent a by-date: use only dates the person gave, else write 'deadline [to confirm]'. Unknown count: 'How many are left: [to confirm]'."
+    "how": "Follow the skill's SKILL.md: small ordered steps only; no files, tests or tasks/ folders. Top line: 'Repeat as needed: do this block once for each topic or part you have left.' Per item: steps of 5 to 30 minutes, a 'done looks like' line, smallest first step marked. Use only places, people and routines the person named; write neutral steps like 'Give the form to the school (when open) [to confirm]'. For send or post items, step 1 is checking the last date to send; end with the hand-over or post step. Dated item ready the day before. By-dates only as given, else 'deadline [to confirm]'. Unknown count: 'How many are left: [to confirm]'."
    },
    {
     "id": "week-plan",
@@ -3384,7 +3378,7 @@
     ],
     "produces": "week-plan.md",
     "checkpoint": true,
-    "how": "Apply the skill's rules; never mention ADHD. Head: 'Written outline only: not added to any calendar'; if 30 min was assumed add 'This is a guess: tell me your real time and I will redo the week'. Budget = stated time, else 30, every day. Each day: starter under 10 min, then steps; an unfinished top-3 step always goes before any other. Unknown top-3 deadline: lookup on Day 1, submit by Day 3, never invent a date. Every gift or send item gets its hand-over or post step inside the 7 days, before its deadline; move other items out instead; posted gift by Day 2. Dated items finish a day early. Calls, visits, drop-offs only on days not 'may be shut'; if all are, the last day before the first shut day, [to confirm]. Bad day: 3 one-action steps under 10 min, no calls. Redo: overwrite week-plan.md, update what-matters.md. End: one-line result naming only what is scheduled and each item not, absolute folder, 'Your first job: <Day 1 starter>'."
+    "how": "Apply the skill's rules; never mention ADHD. Head: 'Written outline only: not added to any calendar'; if 30 min was assumed add 'This is a guess: tell me your real time and I will redo the week'. Each day: starter under 10 min, then steps; unfinished top-3 first. Calls, post-office and shop visits never go in an evening-only budget: use a stated daytime gap, else 'Needs daytime: <day> [to confirm]' outside the budget, naming the item at risk. A top-3 item with an unknown last date (e.g. last posting day): its date check is the Day 1 starter, before any packing; post it on the earliest daytime day. Dated items a day early. Bad day: 3 one-action steps, no calls. End week-plan.md with the one-line result, absolute folder, 'Your first job: <Day 1 starter>'. Final chat message: repeat result, folder, files and first job as the next action, then at most 3 urgent [to confirm] items; no Next-recipe line."
    }
   ],
   "skills": [
@@ -3396,10 +3390,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/plan-my-week.zip",
-  "bytes": 32186,
-  "sha256": "fc1078964f51356af97a5622b3ce0c587ff4cc63065b8ea2592c9485453cb8f4",
+  "bytes": 32326,
+  "sha256": "ae1a4667d03a82e0846bc9346f946042fd9cc5a32c8509f1ffe92d612b734f0b",
   "conductor_zip": "dist/recipes/conductors/recipe-plan-my-week.zip",
-  "conductor_sha256": "2676620bc3c20c6589924d9e6aeb753d9ae48cd76422b0b4f17a87cd39e89aa2",
+  "conductor_sha256": "def531d59b23f5cf917d06c2dc7a5192bd5dabb05bf444572a725c369d4c15f6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/plan-my-week.zip"
  },
  {
@@ -3527,7 +3521,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/podcast-episode-kit.zip",
   "bytes": 140683,
-  "sha256": "146a1418dd20e92e0e6b8f66e05df619d8d7dcb3b12a873a79a003add0688ee5",
+  "sha256": "df4ffadd610d87cf1fa962d921351186dadd6158dde720821bb95f0f5db1a411",
   "conductor_zip": "dist/recipes/conductors/recipe-podcast-episode-kit.zip",
   "conductor_sha256": "725c81ba6266f7dc30d91c148329d1b16b6581983ff766ccff9e3d538cdf910c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/podcast-episode-kit.zip"
@@ -3632,7 +3626,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/portfolio-case-study.zip",
   "bytes": 291479,
-  "sha256": "04801d154473e2ab375db2df573cd9d4695f42331aedf212bd923cd279942d9e",
+  "sha256": "1219054810f3e72c7042aa6909b8ebfea9d6ae01f246cddedfbc9c48212b5bf2",
   "conductor_zip": "dist/recipes/conductors/recipe-portfolio-case-study.zip",
   "conductor_sha256": "0b092721beb7948d3708fa7a668508bc6bbc80d1d117fbf18efa10647f51f629",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study.zip"
@@ -3736,7 +3730,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/pr-review-and-cleanup.zip",
   "bytes": 46831,
-  "sha256": "f5a0b973727cd73bc0273aa2056bf9970be1d09ae164d5156ee48ed14687c090",
+  "sha256": "5f6a71c21d38e74cb232f1dcabbc9fa57072aae901638da952cb33d219ee088a",
   "conductor_zip": "dist/recipes/conductors/recipe-pr-review-and-cleanup.zip",
   "conductor_sha256": "73372f501a3955cfafbc8037db24e78339101f454a6e1ec8a7e726ca972a9a85",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pr-review-and-cleanup.zip"
@@ -3886,7 +3880,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/prd-from-rough-idea.zip",
   "bytes": 42273,
-  "sha256": "398d5620f3ca175da056cc7aa5be2242403d7fa5ffc66a14f724df5e29ad817e",
+  "sha256": "5b4758aded0a7dc755eb064695df7b96f1280c80ee2e09c74565a11a686bd120",
   "conductor_zip": "dist/recipes/conductors/recipe-prd-from-rough-idea.zip",
   "conductor_sha256": "215941e4c9585eed6a2fe11859851bb62b94d2d8b45868a0746edebdc6268d87",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prd-from-rough-idea.zip"
@@ -4071,7 +4065,7 @@
     ],
     "produces": "guarantee.md",
     "checkpoint": true,
-    "how": "Use only what fits simple software: one guarantee, one way to pay, top 4 buyer worries. Show guarantee.md first with refund, cancel-any-time, monthly/yearly and fees all '[to confirm: not asked yet]'; ask the four together; fill in answers; re-show the full file. Say in one plain line that each [to confirm] is still open; ask the person to answer or accept each before copy. Use their words only; unknown start point: [to confirm: within 2 weeks of what?]. A hedge stays [to confirm: you said \"I guess\"]. Added worries: 'assumption: buyers may ask this'."
+    "how": "Show guarantee.md first, with refund, cancel-any-time, monthly/yearly and fees all '[to confirm: not asked yet]'. Ask the four together; question 1: 'Will you offer a refund? If yes, how many days, counted from when (day they pay, sign up, first use)?' '14 days i guess' becomes 'within 14 days [to confirm: 14 days of what?] [to confirm: you said \"I guess\"]'; 'of paying' or 'from sign-up' only once typed. Compare refund lines with the typed answer before showing. Added worries: 'assumption: buyers may ask this'."
    },
    {
     "id": "copy",
@@ -4084,7 +4078,7 @@
     ],
     "produces": "pricing-page-copy.md",
     "checkpoint": true,
-    "how": "Write pricing-page-copy.md in one pass: page text plus one plain situation line; notes and the SKILL.md read/skipped list go in chat. In the chat note before the file, say once in plain words that [NEED: ...] marks proof only the person can supply and [to confirm: ...] a question still open; write [NEED (proof I cannot invent): ...] on first use. Use only facts from files and brief, in the person's verbs; no invented counts or testimonials. Copy every Open flag onto the same claim once; drop only after an outright yes or no. Keep an unconfirmed basis or billing period out of the headline. How-to-pick line: confirmed boundaries only, else 'Pick by how many staff use it [to confirm: where Small ends]'. At most 5 open decisions; re-show changed files in full."
+    "how": "Write pricing-page-copy.md plus one plain situation line; notes go in chat. Say once that [NEED: ...] marks proof only the person can supply. Use only facts from the files and brief; invent no counts or testimonials. Every sentence restating a refund, guarantee or price, including Questions and comparison cells, carries the same start point, number and [to confirm] hedge as guarantee.md and pricing-plan.md. Keep unconfirmed basis or billing period out of the headline. Pick-line: confirmed boundaries only, else 'Pick by how many staff use it [to confirm: where Small ends]'. Reread for fragments like 'within 14 days .' before showing."
    },
    {
     "id": "test",
@@ -4110,10 +4104,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/pricing-page.zip",
-  "bytes": 120921,
-  "sha256": "dcb25a1f870fcd1b3484895add6d06e08cd91727c836175abdb18985e19e02d4",
+  "bytes": 120754,
+  "sha256": "e5ad0d557051881e8d5138fa277bd6914e9e2815f619fec111c2b3ef04d8e0de",
   "conductor_zip": "dist/recipes/conductors/recipe-pricing-page.zip",
-  "conductor_sha256": "64397e9966cce818c00f07848205ec96e1a75380e51af227e6b4abd8319a5bb1",
+  "conductor_sha256": "7ae92eee26fe524482afb63be5a33e73dfcf1fe6c6a781f115d7df0745382878",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
  },
  {
@@ -4194,7 +4188,7 @@
     ],
     "produces": "posts-draft.md",
     "checkpoint": true,
-    "how": "Say once: 'I only write files into one folder. Nothing is posted, sent or scheduled.' Ask at most 2 questions. Check every line against the source; rewrite any sharing 4 words in a row. Use only its facts and nouns. Never widen counts or outcomes: one customer stays \"a customer\", never \"customers\", \"no customer\" or \"nobody\"; state no result (\"fixed it\", \"worked\") the source did not. Cut the line or use [to confirm: ...]. Show table 'Part of your piece' (Post, Part used, Source sentences reused). Fewer than four ideas: write fewer, say so. Source under about 300 words: say its word count. Gloss carousel and quote post. Ask 'Fine to go on?'."
+    "how": "Say once: 'I only write files into one folder. Nothing is posted, sent or scheduled. A note in [square brackets], like [to confirm: 9 or 8], means I need your answer.' Ask at most 2 questions. Use only the source's facts; rewrite lines sharing 4 words in a row. Never widen counts or outcomes (one customer stays \"a customer\"); else cut or [to confirm: ...]. Show table 'Part of your piece'. Fewer than four ideas: write fewer, say so. Gloss carousel and quote post. On a change request, edit only the lines she named; never remove an unanswered marker. Compare with the previous version and name every piece that differs. Show the saved file. Ask 'Fine to go on?'."
    },
    {
     "id": "newsletter",
@@ -4239,7 +4233,7 @@
     ],
     "produces": "ten-pieces.md",
     "checkpoint": true,
-    "how": "Number the pieces; edit in her voice; cut contrast, why-it-worked lines and future promises; say 'tightened' only for changed pieces. Never widen counts or outcomes: one customer stays \"a customer\", never \"customers\", \"no customer\", \"nobody\" or \"everyone\"; state no result (\"fixed it\", \"worked\") the source did not. Cut the line or use [to confirm: ...]. Search for universals (no one, nobody, everyone, always, never), result verbs (fixed, solved, worked) and any noun not in source_piece, voice_sample or her answers (flyer, term, gender); compare each with the source. In the pointer use only timing she gave, the title, or '[to confirm: when it went out]'; never 'my last issue', 'last week', 'recently'. Cut 4-word runs shared with the source, rebuild the table, apply answered markers, copy changes back into the draft files. Table: Day 1 is her next send day; no two for one platform on consecutive days; piece 10 on piece 9's day; weekday-only dates [to confirm]. Volume number: order only that many, rest 'Saved for later issues'; say 'You get N pieces, not ten: 1 to send on <day>, the rest saved.' Ask 'Is this fine, or do you want any piece changed?'. Closing, in order: (1) 'Done. Your ten pieces are ready. First action: send piece 9 (or the pointer) on <day>.' (2) full path from running pwd, plus /repurpose-one-into-ten-output/; (3) files, ten-pieces.md first; (4) open markers. Last, an offer only, if she posts regularly: 'If you want more, say \"run the content-week recipe\" and I will start it then'."
+    "how": "Number the pieces; edit in her voice; cut contrast, why-it-worked lines and future promises; say 'tightened' only for changed pieces. Never widen counts or outcomes (one customer stays \"a customer\"); state no result the source lacks; else [to confirm: ...]. Check universals (no one, always), result verbs (fixed, worked) and nouns not in her inputs against the source. Pointer: only timing she gave, the title, or '[to confirm: when it went out]'. Cut 4-word runs shared with the source; apply answered markers; copy changes back into the draft files. Table: Day 1 is her next send day; no two for one platform on consecutive days; piece 10 on piece 9's day; weekday-only dates [to confirm]. Volume N: order only N, rest 'Saved for later issues'; say 'You get N pieces, not ten: 1 to send on <day>, the rest saved.' On a change request, edit only the lines she named; never remove an unanswered marker; compare with the previous version and name every piece that differs; show the saved file. Ask 'Is this fine, or do you want any piece changed?'. Close in order: (1) 'Done. Your ten pieces are ready. First action: send piece 9 (or the pointer) on <day>.' (2) full path from running pwd, plus /repurpose-one-into-ten-output/; (3) files, ten-pieces.md first; (4) open markers. Last, only if she posts regularly: 'If you want more, say \"run the content-week recipe\" and I will start it then'. Nothing after it: no 'Next, you could' list, no second paste of ten-pieces.md."
    }
   ],
   "skills": [
@@ -4252,10 +4246,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/repurpose-one-into-ten.zip",
-  "bytes": 142884,
-  "sha256": "a12edaa1002c10509b934355b2db4321dd3b890c296b158006220437cd944951",
+  "bytes": 142853,
+  "sha256": "b88e525be41923a5b1bc94f447e79c39d11a788ee096b6c87588c8709bd00a9d",
   "conductor_zip": "dist/recipes/conductors/recipe-repurpose-one-into-ten.zip",
-  "conductor_sha256": "19e47fd624c81d11ecf4c1dc28e8197ae4b620f20a68cc62a23d81a7975b39c6",
+  "conductor_sha256": "d93f3dfff89f07629887829c6abf26a4ff339f978c141936610594f1b01d4a5a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
  },
  {
@@ -4393,7 +4387,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/research-paper.zip",
   "bytes": 270009,
-  "sha256": "13d67481ae2980c378f3a4966cbbe09ecd974abf87f6d642a5a63c8565aaa2eb",
+  "sha256": "34618dd1b0a12349a6df05b328520e0ef285dd3538476632aa0cf7b749fbf162",
   "conductor_zip": "dist/recipes/conductors/recipe-research-paper.zip",
   "conductor_sha256": "c8e2fc8704061c83a4ee3d9576bb712038423d1b2c2a655122e0ab8c27aa3485",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
@@ -4638,7 +4632,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/seo-article-from-keyword.zip",
   "bytes": 90160,
-  "sha256": "21b55d01927497b2248dd688badd308282f7a5da4a979f731de24a5ed91406ee",
+  "sha256": "628ba432db56e286d094591e19d2fca561c6a088d1d3088401efdba8066bec8c",
   "conductor_zip": "dist/recipes/conductors/recipe-seo-article-from-keyword.zip",
   "conductor_sha256": "e011924c35a12334b2465b369bd80a31aa246a08c96ef562879578a1433c69c8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-article-from-keyword.zip"
@@ -4768,8 +4762,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/seo-site-audit.zip",
-  "bytes": 93341,
-  "sha256": "660590e34bd5c9cb3ffa989fe782ebbd864811c4e5cb8e75879f500778c90151",
+  "bytes": 93342,
+  "sha256": "499ad2efd499c78b1aa6d97c9dbee6475a9fea9c6205468c8c7a0de10ac88906",
   "conductor_zip": "dist/recipes/conductors/recipe-seo-site-audit.zip",
   "conductor_sha256": "a95cd1e538b636c9ccd9707dd1143be32c97be807827acf81c54e1b5cb2d6cca",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
@@ -4908,7 +4902,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/ship-a-feature.zip",
   "bytes": 84388,
-  "sha256": "60dac56e062761eb8bce6b844662ba48bba19218bc808680fb7809c6dc5a50c0",
+  "sha256": "2c495540b77f0f1c98d215e0317d22f584812358527179f5b326c83246597b4c",
   "conductor_zip": "dist/recipes/conductors/recipe-ship-a-feature.zip",
   "conductor_sha256": "f20d5438738237b703dd3c695861d30cbcdd642664432edb3a4b214918ed51f4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-feature.zip"
@@ -5017,7 +5011,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/user-research-synthesis.zip",
   "bytes": 58741,
-  "sha256": "982be825d3f4d367aa68d825933c5d16401da3be9f84475225900a8844f60e6d",
+  "sha256": "570857beea2c862772ec2697f3b96480ca9fa13bfaaf60bc25477092ba6469e8",
   "conductor_zip": "dist/recipes/conductors/recipe-user-research-synthesis.zip",
   "conductor_sha256": "03224c7fe44b4bf8709221e16dba7d534821eb26c86c5c189c7abc87d95ce08b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/user-research-synthesis.zip"
@@ -5161,8 +5155,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/validate-an-idea.zip",
-  "bytes": 58364,
-  "sha256": "ae0dc7c92b07c9cd10d2c090644263e4983d88bb7d9f2e29d7a6edac31595b99",
+  "bytes": 58365,
+  "sha256": "2918aabe62ae099825aea5faa2cfd040a0b9406c3d28ebcac91ffa52df58c6a3",
   "conductor_zip": "dist/recipes/conductors/recipe-validate-an-idea.zip",
   "conductor_sha256": "b89ff01ac595701e45a1f8776b79c8afa08060a3b1b10c3b0eec72fa2a25c205",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/validate-an-idea.zip"
@@ -5295,7 +5289,7 @@
   "sensitive": false,
   "zip_file": "dist/recipes/video-to-written-content.zip",
   "bytes": 147729,
-  "sha256": "2cfe1dbec27c1483b801a3de4b9fac16b681909cd4a1c25fdddfd821f6865acc",
+  "sha256": "df7d38baf7ad18bd1e1d7676e9bc0115d58aec5ba30de3747aba9873e6f063f6",
   "conductor_zip": "dist/recipes/conductors/recipe-video-to-written-content.zip",
   "conductor_sha256": "20b2ca49948ef4dad8dc0e9677a8452e9010c6a530b83c8b9472b67126b968e9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/video-to-written-content.zip"
@@ -5585,8 +5579,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/recipes/win-a-client.zip",
-  "bytes": 281647,
-  "sha256": "c0a2a35d78fd4ec9bf215a6f0c859bc8b1579a073344a9a0b823268ec97c641b",
+  "bytes": 281655,
+  "sha256": "c0adb0eaa03d3696a16b1fcad9acefcc6374e0bb81d8e755e01f10b11b1e6b5d",
   "conductor_zip": "dist/recipes/conductors/recipe-win-a-client.zip",
   "conductor_sha256": "28d6c501c4aeb0d327c550d73094ca2c4400e3a56807fba66b576581ec6c2cd6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-a-client.zip"
