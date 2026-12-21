@@ -21,7 +21,7 @@
     },
     {
       "name": "budget_and_limits",
-      "ask": "What is your budget, and is that the most you can spend? Add how many people will use it, how many years you hope to keep it and any must-haves (size, brand you avoid, delivery date, space at home). For example: 'about 500, can't go over, 2 people, keep it 4 years, must arrive by March'. Say 'don't know' for anything you are unsure about.",
+      "ask": "What is your budget, and is that the most you can spend? Add how many people will use it, how many years you hope to keep it, the date you need it by (if any) and any must-haves (size, brand you avoid, space at home). For example: 'about 500, can't go over, 2 people, keep it 4 years, need it by 12 March'. Say 'don't know' for anything you are unsure about.",
       "required": true
     }
   ],
@@ -41,7 +41,7 @@
       ],
       "produces": "needs.md",
       "checkpoint": true,
-      "how": "Open: 'Anything you do not tell me I mark UNKNOWN, not guessed; each thing gets a share out of 100.' Ask at most 3 questions, one thing each, best guess attached; skip what the inputs answer ('max' is a hard limit); years to keep and users first if missing. Quote exact words. needs.md: must-haves, nice-to-haves, limits, shares table adding to 100. Under Assumed list every inference with its reason, plus one scale line per criterion (for example 'Delivery: 2 days or fewer = 10, 3-4 = 8, 5 = 7; 16 GB = 10, 8 GB = 5'), so the buyer approves the scales here. Changed limit: ask 'most you could stretch to?'."
+      "how": "Open: 'Anything you do not tell me I mark UNKNOWN; each thing gets a share out of 100.' Ask at most 3 questions, one thing each, best guess attached; skip what inputs answer. Quote marks only around words typed, copied exactly; else paraphrase. Never state a motive, date or reason not said; put every inference under Assumed as 'my guess' with its reason. Include must-haves, limits, shares adding to 100, one scale line per criterion (for example 'Delivery: 2 days or fewer = 10, 3-4 = 8'). Changed limit: ask 'most you could stretch to?'"
     },
     {
       "id": "matrix",
@@ -53,7 +53,7 @@
       ],
       "produces": "options-matrix.xlsx",
       "checkpoint": true,
-      "how": "Per option: price, extras, memory or size, guarantee, delivery, returns; UNKNOWN if not typed, never copied between options. Score 1-10 only with the needs.md scales; show each weighted sum worked out. Cost = 10 * lowest total / this total, lowest taken only among options with fully known cost. UNKNOWN extras, delivery charge or running cost: cost scores 0 as it stands (never price only), cell shows UNKNOWN. Up to: raise every UNKNOWN criterion, cost included, to the best score anyone got; name each one. Same figures in file, chat, second-opinion.md. Ask 'Change any score, or say go?'. No openpyxl: options-matrix.csv, UTF-8 BOM."
+      "how": "Per option: price, extras, memory or size, guarantee, delivery, returns; UNKNOWN if not typed, never copied across. Score 1-10 only with needs.md scales; show weighted sums. Cost = 10 * lowest fully known total / this total; UNKNOWN extras or running cost: cost 0 now. Up to: each UNKNOWN criterion takes the TOP scale score (guarantee 10 at 5 years or more), never an invented middle value like 2 years; name it the ceiling, seller confirms. Same figures in file, chat, second-opinion.md. Ask 'Change any score, or say go?'. No openpyxl: options-matrix.csv, UTF-8 BOM."
     },
     {
       "id": "second-opinion",
@@ -65,7 +65,7 @@
       ],
       "produces": "second-opinion.md",
       "checkpoint": true,
-      "how": "Verdict in first 3 lines, then the strongest case against the favourite; advisory only; name options with prices. If it leads only in its best case, say so and name the option with most facts known; never call one with UNKNOWN returns or guarantee 'safe'. List every UNKNOWN criterion of the option (for example cost extras and guarantee) and write 'scores X now, Y only if A and B also prove best'; same wording in the final chat. Ask 'What would change your answer?'. Write 'Decide your real top amount (the most you could pay).' once, no figure the buyer did not type. End: verdict, 2 or 3 checks, 'Check prices and reviews yourself before you pay; this does not look them up.' Final chat: how to open a .csv; offer a seller message asking about each UNKNOWN fact to the lowest-priced option with unknowns; if yes, write it, append as 'Seller message'. No 'Next' line."
+      "how": "Verdict in first 3 lines, then strongest case against the favourite; advisory only; options with prices. Say 'leads even in the best case of the others' only if it beats every other up-to score at top scale values; else say ranking could flip once UNKNOWNs are answered. Never call UNKNOWN returns or guarantee 'safe'. Per option with UNKNOWNs: 'scores X now, Y only if A and B prove best'. Ask 'What would change your answer?'. Write 'Decide your real top amount (the most you could pay).' once. End: verdict, 2 or 3 checks, 'Check prices and reviews yourself before you pay; this does not look them up.' Final chat: how to open a .csv; offer seller message on lowest-priced option's UNKNOWNs; last line one next action."
     }
   ],
   "fallbacks": {

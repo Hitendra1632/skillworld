@@ -68,7 +68,7 @@
       ],
       "produces": "summary.xlsx",
       "checkpoint": false,
-      "how": "Cleaned data on one sheet, totals on others, by formula; 'Left out' from rows data-issues.md marks. Use openpyxl or LibreOffice if present. Else hand-write with zipfile: no blank spacer rows, cached <v> on every formula, fullCalcOnLoad=\"1\", text results t=\"str\". Check every sheet: each cell's row number equals its parent <row r>, rows ascend, columns in order, untyped cells numeric; rebuild on any failure. Say \"checked for structure, not opened in Excel here; it may offer a repair prompt\", give the expected totals, and point to cleaned-data.csv as the safe copy. If all fails, write summary.xlsx.md starting 'SIMULATED:'."
+      "how": "Cleaned data on one sheet; totals by formula on other sheets, products on their own sheet. 'Left out' columns: File line (row in the original file), date, store, product, why left out, Effect if put back (signed, e.g. 'Market St +$100.00', copied from data-issues.md). Use openpyxl or LibreOffice; else zipfile. Re-read each sheet XML before saying it passed: every row holds only its own row's cells, rows rise, formulas point at the right cells; rebuild on mismatch. Say \"checked for structure, not opened in Excel here\". If all fails, write summary.xlsx.md starting 'SIMULATED:'."
     },
     {
       "id": "report",
@@ -82,7 +82,7 @@
       ],
       "produces": "report.md",
       "checkpoint": false,
-      "how": "One pass from the named files; skip the skill's interactive stages; about 25 lines. Period: \"in this file (1 to 7 March 2026)\", worked out from the data, unless they used their own words; never \"this week\". Line 1: one short sentence for the shop and one for the product, each with a clause per judgement item that can change the winner. Each 'over $X' figure names its scenario. Then fix-at-source steps, then left-out rows with effects. A blank amount is unknown, never 'unlikely'. List summary.xlsx totals as checked for structure only, else write \"No Excel file was built here.\" End the file: 'Draft for you to check before using for decisions.' Chat closing: 'Decided by you', 'Still unknown', one next action, related recipe."
+      "how": "One pass from the named files; skip interactive stages; about 25 lines. Period: \"in this file (1 to 7 March 2026)\", never \"this week\". Line 1: one sentence for the shop and one for the product, each with a clause per judgement item that can change the winner, naming the scenario for each 'over $X'. Then fix-at-source steps, then left-out rows with effects. Blank amount is unknown. Say summary.xlsx was checked for structure only, else \"No Excel file was built here.\" End the file: 'Draft for you to check before using for decisions.' In chat, run pwd and print the full absolute path of the output folder; if unknown, ask where to save."
     }
   ],
   "fallbacks": {

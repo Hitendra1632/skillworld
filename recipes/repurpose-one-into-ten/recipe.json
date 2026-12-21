@@ -10,7 +10,7 @@
  "inputs": [
   {
    "name": "source_piece",
-   "ask": "Paste the one piece you want to reuse (article, newsletter, script or transcript). If it is already in your newsletter, say so and roughly when it went out.",
+   "ask": "Paste the one piece you want to reuse (article, newsletter, script or transcript). If it is already in your newsletter, say which issue (date or title) it was in, so the pointer can name it.",
    "required": true
   },
   {
@@ -65,7 +65,7 @@
    ],
    "produces": "posts-draft.md",
    "checkpoint": true,
-   "how": "Say once: 'I only write files into one folder. Nothing is posted, sent or scheduled.' Ask at most 2 questions. Write first, then check every line, slide and script against the source; rewrite any that shares 4 words in a row with it before showing anything. Then show table 'Part of your piece' (Post, Part used, Source sentences reused); 'none' only for a checked row. Use only the source's facts and nouns ('one student', 'classes'); add no objects, people, settings or promises, or cut the line or use [to confirm: ...]. Fewer than four ideas: write fewer, say so. Sent source under about 300 words: say its word count. Gloss carousel and quote post. After a change, ask 'Fine to go on?'."
+   "how": "Say once: 'I only write files into one folder. Nothing is posted, sent or scheduled.' Ask at most 2 questions. Check every line against the source; rewrite any sharing 4 words in a row. Use only its facts and nouns. Never widen counts or outcomes: one customer stays \"a customer\", never \"customers\", \"no customer\" or \"nobody\"; state no result (\"fixed it\", \"worked\") the source did not. Cut the line or use [to confirm: ...]. Show table 'Part of your piece' (Post, Part used, Source sentences reused). Fewer than four ideas: write fewer, say so. Source under about 300 words: say its word count. Gloss carousel and quote post. Ask 'Fine to go on?'."
   },
   {
    "id": "newsletter",
@@ -79,7 +79,7 @@
    ],
    "produces": "newsletter-section.md",
    "checkpoint": false,
-   "how": "Piece 9 is the section; piece 10 the subject lines, or three section headings if it goes inside her usual issue ('[to confirm: inside an issue on another topic, or as its own email?]' only if unsaid). Sent source under about 300 words: piece 9 is a pointer of at most 60 words (one or two quoted source sentences, one reason to read); link, else '[ADD: link to find it]'. Otherwise 150 to 250 words. Before saving, rewrite any line sharing 4 words in a row with the source (quoted pointer lines excepted). Copy the source's nouns; add no objects, people, settings or promises. Match voice_sample."
+   "how": "Piece 9 is the section; piece 10 the subject lines, or three headings if inside her usual issue ('[to confirm: inside an issue on another topic, or as its own email?]' only if unsaid). Sent source under about 300 words: piece 9 is a pointer of at most 60 words: one or two quoted source sentences, one reason to read, then link or '[ADD: link to find it]'. In the pointer never write 'my last issue', 'last week' or 'recently'; use only the timing she gave (for example 'a couple of weeks ago'), the title, or '[to confirm: when it went out]'. A rough date with 'I think' stays vague and marked. Otherwise 150 to 250 words, rewriting lines that share 4 words in a row with the source. Match voice_sample."
   },
   {
    "id": "graphics",
@@ -92,7 +92,7 @@
    ],
    "produces": "graphic-briefs.md",
    "checkpoint": false,
-   "how": "Newsletter only: write 'No pictures needed for a newsletter-only plan.' as the whole file, unless she sends a separate issue, then one cover image brief only; no quote-post square, no questions about colours or fonts. Otherwise brief only the carousel, quote post and one cover image: text on image, layout, size, colours; mark proposed colours, fonts and brand details [to confirm]. Copy image text from posts-draft.md or source_piece only after checking each noun is in the source (no 'term', 'flyer'). Cover text for a follow-up is its subject line. No contrast phrasing; link only if given. Generate no images. Title the file 'Instructions for making the pictures yourself, for example in Canva. No pictures were made.'"
+   "how": "Newsletter only: write 'No pictures needed for a newsletter-only plan.' as the whole file, unless she sends a separate issue, then one cover image brief only; no quote-post square, no questions about colours or fonts. Otherwise brief only the carousel, quote post and one cover image: text on image, layout, size, colours; mark proposed colours, fonts and brand details [to confirm]. Copy image text from posts-draft.md or source_piece only after checking each noun is in the source (no 'term', 'flyer'); never widen counts or outcomes (one customer stays \"a customer\"; no \"nobody\", \"fixed it\"). Cover text for a follow-up is its subject line. No contrast phrasing; link only if given. Generate no images. Title the file 'Instructions for making the pictures yourself, for example in Canva. No pictures were made.'"
   },
   {
    "id": "polish",
@@ -110,7 +110,7 @@
    ],
    "produces": "ten-pieces.md",
    "checkpoint": true,
-   "how": "Number the pieces; edit in her voice; remove contrast, why-it-worked lines and future promises; say 'tightened' only for changed pieces. Search the final text for any noun not in source_piece, voice_sample or her answers (flyer, term, gender) and remove or mark [to confirm]. Rewrite or cut any line sharing a 4-word run with the source, then rebuild the table from the final text. Apply answered markers; copy changes back into the draft files. Table: Day 1 is her next send day; no two for one platform on consecutive days; piece 10 on piece 9's day; weekday-only dates [to confirm]. Volume number: order only that many, rest 'Saved for later issues'. Say 'You get N pieces, not ten: 1 to send on <day>, the rest saved.' Ask 'Is this fine, or do you want any piece changed?'. Closing, in order: (1) 'Done. Your ten pieces are ready. First action: send piece 9 (or the pointer) on <day>.' (2) the full path from running pwd, plus /repurpose-one-into-ten-output/; (3) files, ten-pieces.md first; (4) open markers. Last, an offer only: 'If you want more, say \"run the content-week recipe\" and I will start it then' (if she posts regularly)."
+   "how": "Number the pieces; edit in her voice; cut contrast, why-it-worked lines and future promises; say 'tightened' only for changed pieces. Never widen counts or outcomes: one customer stays \"a customer\", never \"customers\", \"no customer\", \"nobody\" or \"everyone\"; state no result (\"fixed it\", \"worked\") the source did not. Cut the line or use [to confirm: ...]. Search for universals (no one, nobody, everyone, always, never), result verbs (fixed, solved, worked) and any noun not in source_piece, voice_sample or her answers (flyer, term, gender); compare each with the source. In the pointer use only timing she gave, the title, or '[to confirm: when it went out]'; never 'my last issue', 'last week', 'recently'. Cut 4-word runs shared with the source, rebuild the table, apply answered markers, copy changes back into the draft files. Table: Day 1 is her next send day; no two for one platform on consecutive days; piece 10 on piece 9's day; weekday-only dates [to confirm]. Volume number: order only that many, rest 'Saved for later issues'; say 'You get N pieces, not ten: 1 to send on <day>, the rest saved.' Ask 'Is this fine, or do you want any piece changed?'. Closing, in order: (1) 'Done. Your ten pieces are ready. First action: send piece 9 (or the pointer) on <day>.' (2) full path from running pwd, plus /repurpose-one-into-ten-output/; (3) files, ten-pieces.md first; (4) open markers. Last, an offer only, if she posts regularly: 'If you want more, say \"run the content-week recipe\" and I will start it then'."
   }
  ],
  "fallbacks": {

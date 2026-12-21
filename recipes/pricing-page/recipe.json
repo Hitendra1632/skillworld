@@ -15,7 +15,7 @@
     },
     {
       "name": "current_customers",
-      "ask": "Does anyone pay you today? If yes, say how much, in which currency, per month or per year, and how big each customer is, including your smallest and biggest (for example \"1 café with 5 staff pays $20 a month\"). If nobody pays yet, write \"none\". You can skip this.",
+      "ask": "Does anyone pay you today? If yes, say how much, in which currency, per month or per year, and how big each customer is, including your smallest and biggest (for example \"1 café with 5 staff pays $20 a month\"). If nobody pays yet, write \"none\", or \"none, I think\" if unsure; I will keep your wording. You can skip this.",
       "required": false
     },
     {
@@ -53,7 +53,7 @@
       ],
       "produces": "pricing-plan.md",
       "checkpoint": true,
-      "how": "Write pricing-plan.md directly; no web search. Prices 'starting price, not final'; no price basis: 'starting guess to test'. Name the plan basis plainly with an example; no reason given: 'Basis: my suggestion (<basis>). You gave no reason. [to confirm: is this how you want to split plans?]'. Quote marks only around verbatim typed words; an untyped unit goes outside: You said \"something like £40 maybe\". [to confirm: per month, per gym or per user?]. Check each quote character by character. At the checkpoint ask once the unit of a hedged competitor price; unanswered, keep the unit out of every sentence. Size boundaries: typed numbers only; if hedged, ask once where Small ends, else [to confirm]."
+      "how": "Write pricing-plan.md directly, no web search. Label prices 'starting price, not final'. Give every plan its own basis line ('Solo: <basis>. Team: <basis>'). Say 'a little under X' only if the number really is under X; otherwise 'my guess, no basis [to confirm]'. Never stretch one competitor number to a far-off plan. Quote only typed words; a hedged answer stays [to confirm: you said \"I think\"]; unknown traffic is 'unknown'. Who pays: only if typed, else [to confirm: who pays you?]. Plan audiences from the brief only; size boundaries typed numbers only. Say once what [to confirm] means."
     },
     {
       "id": "guarantee",
@@ -65,7 +65,7 @@
       ],
       "produces": "guarantee.md",
       "checkpoint": true,
-      "how": "The skill is built for services; use only what fits simple software: one guarantee, one way to pay, the top 4 buyer worries. Show guarantee.md first with refund, cancel-any-time, monthly/yearly and fees all '[to confirm: not asked yet]', ask the four together, then fill in the answers and re-show the full file. The guarantee uses their words only, no added condition; if the start point is unknown write [to confirm: within 2 weeks of what?]. A hedge stays [to confirm: you said \"I guess\"]. Worries are buyer questions answered from the plan or answers; added ones labelled 'assumption: buyers may ask this'. Name the parts of SKILL.md read and skipped."
+      "how": "Use only what fits simple software: one guarantee, one way to pay, top 4 buyer worries. Show guarantee.md first with refund, cancel-any-time, monthly/yearly and fees all '[to confirm: not asked yet]'; ask the four together; fill in answers; re-show the full file. Say in one plain line that each [to confirm] is still open; ask the person to answer or accept each before copy. Use their words only; unknown start point: [to confirm: within 2 weeks of what?]. A hedge stays [to confirm: you said \"I guess\"]. Added worries: 'assumption: buyers may ask this'."
     },
     {
       "id": "copy",
@@ -78,7 +78,7 @@
       ],
       "produces": "pricing-page-copy.md",
       "checkpoint": true,
-      "how": "Write pricing-page-copy.md in one pass: page text plus one plain situation line; notes and the SKILL.md read/skipped list go in chat. Use only facts from the files and brief; feature lines use the person's own verbs; no invented counts or testimonials; missing proof [NEED: ...]. Copy every Open flag from pricing-plan.md and guarantee.md onto the same claim, once each; drop a flag only after an outright yes or no. Same plan names; plain buttons ('Choose Starter'). Keep an unconfirmed basis or billing period out of the headline. The final how-to-pick line uses only confirmed boundaries; otherwise 'Pick by how many staff use it [to confirm: where Small ends]'. Checkpoint: at most 5 open decisions; re-show changed files in full."
+      "how": "Write pricing-page-copy.md in one pass: page text plus one plain situation line; notes and the SKILL.md read/skipped list go in chat. In the chat note before the file, say once in plain words that [NEED: ...] marks proof only the person can supply and [to confirm: ...] a question still open; write [NEED (proof I cannot invent): ...] on first use. Use only facts from files and brief, in the person's verbs; no invented counts or testimonials. Copy every Open flag onto the same claim once; drop only after an outright yes or no. Keep an unconfirmed basis or billing period out of the headline. How-to-pick line: confirmed boundaries only, else 'Pick by how many staff use it [to confirm: where Small ends]'. At most 5 open decisions; re-show changed files in full."
     },
     {
       "id": "test",
@@ -91,7 +91,7 @@
       ],
       "produces": "price-test-plan.md",
       "checkpoint": false,
-      "how": "Write price-test-plan.md in plain English: one question, the versions, what to count, how many people, when to stop. If traffic is given, first ask whether sign-ups are paid or free; state the assumed rate and size of change in plain words (e.g. 'if 3 in 100 visitors sign up and you want to notice 4.5 in 100'); say which figures are guesses. If traffic is blank, too low, or customers are few: name no counts; say a page test needs far more visitors than you have; 'stop after 10 to 15 conversations' with owners found via current customers or a community; ask each their size. Show each person one set of prices; ask 'would you choose a plan today: yes, maybe or no?' first, the expected price after. Direction, not proof. Never invent a second price. Same direction word in file and chat. No 'clean version' section; offer it in chat only. Show the file once. Final chat message, all in that one message, exactly: 'Result: <one line, guesses named, hedged items still hedged> / Folder: <path> / Files: <list> / Open: <each [to confirm] once> / First thing to do: <one concrete action, e.g. write 10 names of owners tonight> / One decision: <the biggest guess, not the refund> / Next recipes: customer-interview-kit and competitor-teardown, saying which fixes the weakest guess first'. Do not wait to be asked; if the first action and decision are not in this message, the run has failed. Name the SKILL.md parts read and skipped."
+      "how": "Write price-test-plan.md in plain English: one question, versions, what to count, how many people, when to stop. Keep hedges and unknowns as given; unknown traffic is never zero. If traffic is given, ask whether sign-ups are paid or free. If blank, unknown or customers few: name no counts, say a page test needs far more visitors, plan 10 to 15 conversations asking 'would you choose a plan today: yes, maybe or no?' before showing prices. Never invent a second price. Offer nothing beyond the four files. Final message, one item per line: Result (one line, at most 3 hedges named) / Folder / Files / Open (each [to confirm] once) / First thing to do (one concrete action) / One decision / Next recipes: customer-interview-kit and competitor-teardown, saying which first. A bare 'yes' to a Next recipe: ask which."
     }
   ],
   "fallbacks": {

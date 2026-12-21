@@ -57,6 +57,7 @@
       "goal": "Pull out the customer's situation before, why they chose you, what changed, and their exact quotes. Flag every claim that needs their approval.",
       "takes": [
         "transcript",
+        "my_product",
         "extra_facts",
         "customer_permission",
         "customer_details",
@@ -64,7 +65,7 @@
       ],
       "produces": "case-study-facts.md",
       "checkpoint": true,
-      "how": "Use only the transcript, quoted word for word. For each number, state only what the customer's words cover; if they do not say what it applies to (all slots or one day, which period), write 'applies to: not stated [to confirm]' unless extra_facts says. Never describe a situation more broadly than the quote. Don't-quote-me or not-sure quotes go under Sensitive quotes: ask drop or paraphrase. Copy permission answers exactly. Missing name or company: [CUSTOMER FULL NAME: to confirm] or [COMPANY: to confirm]. End with an approval checklist."
+      "how": "Use only the transcript, quoted word for word. Numbers: state only what the customer's words cover; if unsaid, 'applies to: not stated [to confirm]' unless extra_facts says. Never widen a quote. Put the quote about what made them look for something new under 'Why they looked for something new'. If a cadence or figure they describe differs from my_product, list it under Conflicts as [to confirm: differs from your product line] and ask at the checkpoint. Don't-quote-me quotes: Sensitive quotes, ask drop or paraphrase. Copy permission answers exactly. Missing name or company: [CUSTOMER FULL NAME: to confirm] or [COMPANY: to confirm]. End with an approval checklist."
     },
     {
       "id": "draft",
@@ -78,7 +79,7 @@
       ],
       "produces": "case-study-draft.md",
       "checkpoint": false,
-      "how": "Up to 700 words, from case-study-facts.md only, in the voice asked ([YOUR NAME] if unconfirmed). Every non-quote sentence restates only what the facts file says, in the customer's nouns; never turn a quote into a new claim ('nobody used the clipboard' is not 'no way to reach patients'). Introduce quotes neutrally ('Before, Tom said:'). Keep number scope and [to confirm] tags. Solution only from the user's answer, else [what was set up: to confirm]. 2 or 3 quotes, each once; no sensitive quotes. Top line: 'Draft: not approved by the customer.' End with 'About' plus my_product word for word."
+      "how": "Up to 700 words, from case-study-facts.md only, in the voice asked ([YOUR NAME] if unconfirmed). Non-quote sentences restate only the facts file, in the customer's nouns; never turn a quote into a new claim. Headline: company name plus a topic, e.g. 'How Ironworks Gym handles its newsletter'; no numbers, cadences or before/after claim. Introduce quotes neutrally ('Before, Tom said:'). Keep [to confirm] tags and number scope. Solution only from the user's answer, else [what was set up: to confirm]. 2 or 3 quotes, each once; none sensitive. Top line: 'Draft: not approved by the customer.' End with 'About' plus my_product word for word."
     },
     {
       "id": "edit",
@@ -91,7 +92,7 @@
       ],
       "produces": "case-study.md",
       "checkpoint": true,
-      "how": "Save the whole edited case study. Change no quote; other sentences restate only case-study-facts.md (delete any that generalise a quote or assume what a number covers). Keep the 2 or 3 strongest quotes, tags kept. Also save, and say so, case-study-edit-notes.md (Removed, Changed, Kept) and case-study-message-to-customer.md: opens 'Thanks for talking with me', no invented date, pastes each [quote pending approval] quote word for word as a numbered list (count equals tags), says which quote has a number and asks what it covers."
+      "how": "Save the whole edited case study. Change no quote; other sentences restate only case-study-facts.md (delete any that generalise a quote); headline stays a topic, no cadence or before/after claim. Keep the 2 or 3 strongest quotes, always the 'Why they looked for something new' quote if one exists; tags kept. Also save, and say so, case-study-edit-notes.md (Removed, Changed, Kept) and case-study-message-to-customer.md: opens 'Thanks for talking with me'; numbered [quote pending approval] quotes word for word; names the quote with a number and asks what it covers; asks them to confirm any Conflicts item; attaches case-study.md or pastes it in full."
     },
     {
       "id": "posts",
@@ -104,7 +105,7 @@
       ],
       "produces": "case-study-posts.md",
       "checkpoint": false,
-      "how": "Start 'Do not post until the customer has approved.' Use only quotes in case-study.md, tags kept. If numbers permission (d) is not yes, no quote containing a number goes in any post; if only number quotes remain, use one tagged [number pending approval] and say so in Notes. LinkedIn: strongest quote, one sentence on what was set up; add no digits or claims. Fewer than three eligible quotes: one quote post, say why. Then 'Notes for you': 'Next: 1) email case-study-message-to-customer.md. 2) Check the start date in your invoices. 3) Tell me their answer.' Close: one-line result; 'Folder:' plus pwd output; 'Do this first:' Next item 1."
+      "how": "Start 'Do not post until the customer has approved.' Quotes only from case-study.md, tags kept. No number quote unless permission (d) is yes; if only number quotes remain, use one tagged [number pending approval]. Outside quotes, restate only case-study.md in the customer's nouns; never state a cause or before/after link they did not say. Intro per quote: 'Name, role, on <topic of that quote>' (before: 'on what it was like before'; advice: 'on what they would tell others'). Say 'on what pushed them to look for something new' only for the facts file's 'Why they looked for something new' quote; if cut, skip that label. LinkedIn: strongest quote, one sentence on what was set up, no digits. Under three quotes: one quote post, say why. 'Notes for you': 'Next: 1) email case-study-message-to-customer.md and attach case-study.md. 2) Check start date in invoices. 3) Tell me their answer.' Close: one-line result; 'Folder:' plus pwd; 'Do this first:' item 1."
     }
   ],
   "fallbacks": {

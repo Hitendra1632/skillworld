@@ -82,11 +82,12 @@
         "what_i_sell",
         "buyer-profile.md",
         "proof",
-        "existing_item"
+        "existing_item",
+        "will_phone"
       ],
       "produces": "hook-offer.md",
       "checkpoint": true,
-      "how": "Give 3 numbered low-risk first steps differing in what the buyer does; recommend one, marked as a guess. No existing_item: steps need nothing prepared; write 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Say the written reply is unpaid; ask if accepted ('just do it' is not a yes; re-ask once). No time line unless typed; no 'free', scarcity, guarantee. End with 'Facts the emails may use': future steps after their reply ('once they reply, you send ...'), restating only the numbered options or what_i_sell. Never add a billing period, price model, feature, fit check or result the person did not type (no 'monthly', 'retainer'). Fewer than 3 is fine; list fewer."
+      "how": "3 numbered low-risk first steps differing in what the buyer does; recommend one, marked as a guess. If will_phone is 'email only' or skipped, every option must be answerable by email reply: none has you phoning. No existing_item: 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Ask if the written reply is unpaid ('just do it' is not a yes). No time line, 'free', scarcity, guarantee, billing or price terms unless typed. End with 'Facts the emails may use': one 'once they reply, you send ...' line per option, from the options or what_i_sell only."
     },
     {
       "id": "emails",
@@ -102,7 +103,7 @@
       ],
       "produces": "email-sequence.md",
       "checkpoint": true,
-      "how": "Drafts only: days 1, 4, 8, 12 labelled; top line 'Drafts only. Nothing sent.'; 'Plain words' block glossing the opt-out line and [POSTAL ADDRESS]; quote each email's last sentence in chat. Only the person's words (no freelance, experienced, monthly, retainer, package unless in what_i_sell); name only in signature. Email 1 under 100 words, two subject lines naming no unconfirmed problem. Follow-up subjects must be honest: never 'Re:' or 'Fwd:' or imply an earlier conversation; reuse Email 1's subject or write a new plain one. Each follow-up reuses one unused Facts line verbatim as a future step; say which. Fewer than 3: fewer follow-ups. No booking, 'owe nothing'; price only if typed."
+      "how": "Drafts only: days 1, 4, 8, 12 labelled; top line 'Drafts only. Nothing sent.'; 'Plain words' block glossing the opt-out line and [POSTAL ADDRESS]; quote each last sentence in chat. Only the person's words; name only in signature. Email 1: under 100 words, two subject lines naming no unconfirmed problem, uses the recommended option's Facts line. Follow-up subjects honest: no 'Re:'/'Fwd:'. Each follow-up uses a different Facts line, never one already used, and says which; none left means no follow-up. No call offer, booking or 'owe nothing'; price only if typed."
     },
     {
       "id": "call",

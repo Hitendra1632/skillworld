@@ -43,7 +43,7 @@
       ],
       "produces": "spec.md",
       "checkpoint": true,
-      "how": "Follow to-spec (file, no tracker). No local project_path: ask for a folder. Read the project first; settle hedges \"from reading <file>\". Max 3 questions, one at a time, only for choices that change output. Print \"I assumed these\" as a numbered list. Every story and decision must trace to the person's words or a numbered line there; add no help text, flags or messages not listed. Tag (confirmed) only with a source (\"you said\" or \"assumed #N, accepted\"); else [assumed]. Ask \"ok to accept all, or give numbers to change\". Print the whole spec."
+      "how": "Follow to-spec (file, no tracker); read the project first, say \"from reading <file>\". Max 3 questions, one at a time. Each \"so that\" repeats the person's own words or is omitted; none given: \"Reason not given [assumed]\", ask once what they will use the result for. Stories that only guard unchanged or rejected behaviour read \"As a <user of the command>, I want X (protects existing behaviour).\" with no \"so that\" and no invented persona. Before printing, search for \"so that\" and \"you said\" and check each against their messages. Number \"I assumed these\"."
     },
     {
       "id": "plan",
@@ -104,7 +104,7 @@
       ],
       "produces": "launch-checklist.md",
       "checkpoint": false,
-      "how": "Use only spec.md, review.md, code-and-tests.md and logs; code facts \"from reading <file>\". Command-line change: say no server, database, screen or network code is touched. Write every path absolute (<out> = output folder); every cp line names the exact files. Rollback: each changed file, plus git revert or cp <out>/originals/<f>. Ask once for the GitHub repository address; none: create an empty one first. No .git, no file swapping: git init; git add all files except the changed ones; cp <out>/originals/<f> back for each changed old file; git add; commit baseline; git branch -M main; git remote add origin <url>; git push -u origin main; git switch -c <branch>; cp <out>/new/<f> over each; git add; commit; git push -u origin <branch>; gh pr create --base main. <out>/new/ files must exist before saving. With .git: branch, commit, push, PR. Print the numbered commands in the checklist and chat. Summary: Folder: absolute path of <out>; files; [to confirm] count (merge blockers marked); next action."
+      "how": "Use only spec.md, review.md, code-and-tests.md, logs; code facts \"from reading <file>\". Say no server, database, screen or network code is touched. Absolute paths (<out> = output folder). Rollback: git revert or cp <out>/originals/<f> per changed file. Ask once for the GitHub repo address. No .git: git init, commit originals as baseline, push main, branch, cp <out>/new/<f> over each, commit, push, gh pr create. Numbered commands in file and chat. Summary: folder, files, one [to confirm] total across all six files, last line \"Next action:\" the one thing to do now (no repo: create an empty GitHub repo, put its address in place of <REPO-URL>, run commands 1-14 in <out>/launch-checklist.md). Offer the next recipe only after that line."
     }
   ],
   "fallbacks": {

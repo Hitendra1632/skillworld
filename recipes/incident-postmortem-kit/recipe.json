@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "timeline",
-      "ask": "Paste what happened, in the order it happened, with times if you have them. Rough notes are fine. Example: \"09:10 deployed v88. 09:16 order errors alert. 09:33 rolled back. 09:36 errors gone.\" If someone promised a follow-up, say what it covers (for example the postmortem, the fix or a customer message).",
+      "ask": "Paste what happened, in the order it happened, with times if you have them. Rough notes are fine. Example: \"09:10 deployed v88. 09:16 order errors alert. 09:33 rolled back. 09:36 errors gone.\" If you know when the errors really began, say so; otherwise I will write \"start not known\". If someone promised a follow-up, say what it covers (for example the postmortem, the fix or a customer message).",
       "required": true
     },
     {
@@ -46,7 +46,7 @@
       ],
       "produces": "postmortem.md",
       "checkpoint": true,
-      "how": "Follow the skill. Third person only; no 'you'. Use only the user's facts and nouns; add no role, tool or severity. The alert marks when errors were noticed, not when they began. Summary and Timeline state only what the timeline shows: 'The alert fired at HH:MM, N min after the deploy finished.' Never write that errors started, began or failed after any event unless the user gave the start time; else 'Errors were noticed at HH:MM (start not known).' If stated length and timeline differ, ask 'When did the errors actually start?'. Cause unconfirmed; no 5 Whys."
+      "how": "Follow the skill. Third person; add no role, tool or severity. '14:09 checkout 500s' means errors first listed, never the start. Never write began, started or failed after for errors, or 'after <deploy>' on errors, unless the user gave the start. Summary: 'X was deployed at HH:MM. Errors are listed at HH:MM (start not known). Reports came N min after the deploy.' Impact: 'listed at HH:MM; start not known; ended HH:MM', never 'from'. Scan both for began|started|after near 'error' before showing. Cause unconfirmed. A note after the file must be true of it; if unsure, omit."
     },
     {
       "id": "runbook",

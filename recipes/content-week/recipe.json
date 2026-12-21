@@ -15,7 +15,7 @@
     },
     {
       "name": "your_facts",
-      "ask": "Have you done this yourself? Write two or three lines on what you did and what happened, with any numbers, lengths or order you want used. For example: 'tomatoes in pots, little orange ones did best, cages tipped over'. Type 'none' if you have not. (optional; anything you skip stays a blank for you to fill)",
+      "ask": "Have you done this yourself? Write two or three lines on what you did and what happened, with any numbers, lengths or order you want used. For example: 'tomatoes in pots, little orange ones did best, cages tipped over'. Say if you are not sure of a number; I will mark it for you to check. Type 'none' if you have not. (optional; anything you skip stays a blank for you to fill)",
       "required": false
     },
     {
@@ -45,7 +45,7 @@
     },
     {
       "name": "signup_page",
-      "ask": "Do you have a page where people can join your email list? For example: 'yes, www.mysite.com/join' or 'not sure'. (optional; skip if sign-ups are not the goal)",
+      "ask": "Do you have a page where people can join your email list? For example: 'yes, www.mysite.com/join' or 'not sure'. If you say 'not sure', I will treat it as no page and say so. (optional; skip if sign-ups are not the goal)",
       "required": false
     },
     {
@@ -79,7 +79,7 @@
       ],
       "produces": "content-plan.md",
       "checkpoint": true,
-      "how": "Save in ./content-week-output/. Ask for topic_and_audience and your_facts first; if facts are blank, ask once for three sentences of experience. Plan Monday to Sunday, one piece or rest day each, posts named in her nouns. Order the week so any teaser or coming-soon post falls before the article's day and every later post says the article is out; article on Monday means no teaser. Check the table for this before showing it. Sign-up goal: no page means 'make a sign-up page' first in Must fill; else [link: your sign-up page] in the article close, one Instagram post, the newsletter. No email_tool: plan a blog note. Never retitle. Ask 'OK to continue?'."
+      "how": "Save in ./content-week-output/. Ask for topic_and_audience and your_facts first; blank facts: ask once for three sentences of experience. Plan Monday to Sunday, one piece or rest day each, in her nouns. Teasers fall before the article's day and later posts say it is out; Monday article, no teaser. Sign-up goal: signup_page blank or 'not sure' means no page, so 'make a sign-up page' is first under 'Must fill before publishing (blanks only you can fill)'; else [link: your sign-up page] in article close, one Instagram post, newsletter. No email_tool: plan a blog note. Never retitle. Ask 'OK to continue?'."
     },
     {
       "id": "brief",
@@ -107,7 +107,7 @@
       ],
       "produces": "article-draft.md",
       "checkpoint": true,
-      "how": "One pass; read the skill's SKILL.md, no interactive stages. Reuse the brief's copy-ready block unchanged at top. Match the brief's word count within 10%, excluding markers. Every sentence restates a brief point or your_facts in her words; no reasons, advice, order or method she did not give. Never add that nothing else was tried, that these were the only options, or how many things she tested, unless she said so. Gaps: own-line [to confirm: need]. Print draft, section counts, markers as 'needed before publishing' and 'optional'. Say: 'Send your numbers, or reply \"suggest\" and I fill each needed blank with a labelled suggestion.' No facts: point to seo-article-from-keyword."
+      "how": "One pass; read the skill's SKILL.md, no interactive stages. Keep the brief's copy-ready block at top; word count within 10% of the brief. Each sentence restates a brief point or your_facts in her words; no added reasons, advice, order or counts. A hedged figure (I think, about, roughly) keeps her hedge or an own-line [to confirm: is it exactly <her figure>?] in every copy, FAQ included; list it first under 'needed before publishing'. Other gaps: own-line [to confirm: need]. Print draft, section counts, needed and optional markers. Offer 'Send your numbers, or reply \"suggest\"'. No facts: point to seo-article-from-keyword."
     },
     {
       "id": "human",
@@ -118,7 +118,7 @@
       ],
       "produces": "article.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it; if it has no runnable script, do the pass by hand and say so. Add no numbers, claims or durations. Check each sentence against your_facts again; delete any claim about what was not tried or how many things were tested. Cut first/next/last chains and repeated 'with ...' openings across sections. Never pad an under-85% section; report it short. List each changed sentence, before and after. Recount words per section without markers. Cut slogans, bold lead-ins. Keep placeholders, markers, FAQ, copy-ready block. Write 'this article'. If over half the sentences are outline-style, recommend seo-article-from-keyword."
+      "how": "Read the skill's SKILL.md and follow it; no runnable script means a pass by hand, say so. Add no numbers, claims or durations; delete claims about what was not tried. A hedged figure (I think, about) keeps her hedge or its [to confirm] marker; never make it certain. Cut first/next/last chains, slogans, bold lead-ins. Never pad an under-85% section. List each changed sentence, before and after. Keep placeholders, markers, FAQ, copy-ready block. Write 'this article'. Over half outline-style: recommend seo-article-from-keyword."
     },
     {
       "id": "social",
@@ -133,7 +133,7 @@
       ],
       "produces": "social-posts.md",
       "checkpoint": false,
-      "how": "Use only the plan's channels. Take each post's tense (coming soon or now live) from the plan's day for the article; never write coming-soon wording after that day or ask for a date the plan gives. Post 1 is one sentence raising a question, no answer. Add no number, length, advice or timing not in article.md or your_facts. Restate results as your_facts words them; no 'clearly' or 'winner'. Never say how many things she tried or that nothing else was tried ('two tests', 'two different times') unless she said so. Say 'the article'. Share no 6-word run with article.md or another post. Sign-up goal: Post 5 asks for the sign-up with [link: your sign-up page]. One [link: where you will put the article address]. Mark unsupplied facts [to confirm: what]."
+      "how": "Use only the plan's channels. Tense (coming soon or now live) follows the plan's article day. Post 1 is one question sentence, no answer. Add no number, length, advice or timing not in article.md or your_facts; restate results in her words, hedges included: a hedged figure (I think, about), most of all in first-person Post 4, keeps her hedge or an own-line [to confirm: is it exactly <her figure>?]. No 'clearly', 'winner' or counts of what she tried. Say 'the article'; share no 6-word run with it or another post. Sign-up goal: Post 5 asks with [link: your sign-up page]. One [link: where you will put the article address]."
     },
     {
       "id": "news",
@@ -163,7 +163,7 @@
       ],
       "produces": "image-briefs.md",
       "checkpoint": false,
-      "how": "No image tool in the tool list: say in one line these are text descriptions; else ask once whether to generate (may use credits). Describe only objects in article.md; each graphic takes its tense from the plan's day for the article. Show results as your_facts words them. File ends with 'Must fill before publishing', 'Optional', 'Do this first: <one action>'. Chat: folder path, needed/optional counts, then exactly two agreeing lines: 'Do this first: <one action>' and 'Next: <recipe>' with a short reason. Do this first is that recipe's first step, else the first Must fill item; a missing sign-up page means lead-magnet-and-signup-page. If she says yes, start that recipe in the same reply with its first question, reusing her topic and facts. No to-do she cannot do."
+      "how": "No image tool: say in one line these are text descriptions; else ask once whether to generate (may use credits). Describe only objects in article.md, tense from the plan's article day, results in her words; a hedged figure in image text keeps her hedge or marker. File ends with 'Must fill before publishing (blanks only you can fill)', 'Optional', 'Do this first: <one action>' equal to the first Must fill item. Sign-up goal with signup_page blank or 'not sure': Do this first is make the sign-up page; Next is lead-magnet-and-signup-page. Chat: folder, counts, Do this first, Next with a short reason; on yes, start that recipe reusing her topic and facts."
     }
   ],
   "fallbacks": {
@@ -180,16 +180,16 @@
   "featured": false,
   "next": [
     {
+      "recipe": "lead-magnet-and-signup-page",
+      "why": "Recommend first when the goal is sign-ups and signup_page is blank or 'not sure', even if article.md is under 600 words: build a free download (like a printable checklist) and a page for it, then put its link into the [link: your sign-up page] markers.",
+      "feeds": {}
+    },
+    {
       "recipe": "seo-article-from-keyword",
-      "why": "Recommend first if you gave no facts of your own, article.md is under 600 words, or it has more than three needed blanks: it asks questions that draw out your experience to deepen the article before repurposing. Never add a second to-do the person cannot do (for example asking who made something she made herself). (The list of next recipes is for choosing from: name only the first one whose rule fits, as one line, never several.)",
+      "why": "Recommend when the goal is not sign-ups, or a sign-up page exists, and you gave no facts of your own, article.md is under 600 words, or it has more than three needed blanks: it asks questions that draw out your experience to deepen the article before repurposing. Never add a second to-do the person cannot do (for example asking who made something she made herself). (The list of next recipes is for choosing from: name only the first one whose rule fits, as one line, never several.)",
       "feeds": {
         "article.md": "extra_material"
       }
-    },
-    {
-      "recipe": "lead-magnet-and-signup-page",
-      "why": "Recommend next when the goal is sign-ups and you have no page where people can join your list: build a free download (like a printable checklist) and a page for it, then put its link into the [link: your sign-up page] markers.",
-      "feeds": {}
     },
     {
       "recipe": "repurpose-one-into-ten",
