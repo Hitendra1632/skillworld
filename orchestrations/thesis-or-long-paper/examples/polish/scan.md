@@ -1,2 +1,2 @@
-# scan.md (recipe make-writing-human step 1, skill ai-writing-detector; judged by hand, no scripts)
+# scan.md (autopilot make-writing-human step 1, skill ai-writing-detector; judged by hand, no scripts)
 Text type: academic thesis chapter. Patterns: (1) "is spreading ... often the first voice heard" is a stock opener; (2) stacked "Chapter 2 ... Chapter 3 ..." roadmap is mechanical but acceptable in a thesis; (3) "therefore" doing no work; (4) no first person where the field allows "I". Draft unchanged.

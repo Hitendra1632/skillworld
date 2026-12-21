@@ -1,0 +1,98 @@
+{
+  "slug": "portfolio-case-study",
+  "title": "Turn a resume bullet into a portfolio case study",
+  "one_liner": "Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page.",
+  "audience": "jobseeker",
+  "time_estimate": "35 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "resume_bullet",
+      "ask": "Paste the resume bullet (or a few lines) about the one project you want to showcase.",
+      "required": true
+    },
+    {
+      "name": "project_facts",
+      "ask": "Tell me what you remember about this project, in any order and in your own words. Useful things: the company or app name, your job title during this project (it may differ from your current job), how long the project took (a month or a year is fine), what was going wrong, who you worked with, what you did yourself, what you tried, and what changed afterwards. Numbers help; if you are not sure of one, say \"not sure\" and give your best guess. Say \"skip\" for anything you do not remember.",
+      "required": true
+    },
+    {
+      "name": "target_role",
+      "ask": "The job title you want next, for example UX designer, product manager or marketing coordinator. This is a job, not a program or tool (so not Figma or Excel). If you are changing careers, add what you are moving from.",
+      "required": true
+    },
+    {
+      "name": "writing_sample",
+      "ask": "Paste a paragraph you wrote that sounds like you, such as part of an email or a post. Type 'skip' to skip it; I will then use a plain first-person voice.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "case-study.md",
+    "case-study-final.md",
+    "portfolio-page-plan.md"
+  ],
+  "steps": [
+    {
+      "id": "draft",
+      "skill": "portfolio-case-study-writer",
+      "goal": "Expand the bullet into a full case study: problem, process, solution, results, learnings, with blanks marked wherever you have not said enough.",
+      "takes": [
+        "resume_bullet",
+        "project_facts",
+        "target_role"
+      ],
+      "produces": "case-study.md",
+      "checkpoint": true,
+      "how": "Role line on its own line: only the job they held during this project, in their words; if they gave only their current job, write Role: [ADD: your job title during this project], never 'I was in <current job>'. Use only their nouns and verbs, title too: no intensifier, plural, count or time span they did not give (keep 'early' or 'first month', never weeks or days); else [ADD: how early they cancelled]. [ADD: confirm] on estimates (explain once in chat: a figure from your guess, check it or give the real one). Image spots: [IMAGE: what to show]. Over 5 blanks, offer once the top 3 as short questions: role during project, goal, result detail. No contrast phrasing."
+    },
+    {
+      "id": "voice",
+      "skill": "humanizer",
+      "goal": "Make the draft sound like you, not like a template, without changing any fact. You read the full result before the page plan is made.",
+      "takes": [
+        "case-study.md",
+        "writing_sample"
+      ],
+      "produces": "case-study-final.md",
+      "checkpoint": true,
+      "how": "Edit prose only. Keep every number, name, marker ([ADD...], [IMAGE...], [to confirm]), tense and time word; a phrase the person used stays attached to what they said it about. With no sample and no edit beyond joining, splitting or grammar, say so in two lines (the real voice pass is better after the blanks are filled) and show only the changed sentences; full file only if asked. Otherwise list up to 3 edits that change a sentence beyond that, deleted words included, after '---' to delete before going live, then the file. No contrast phrasing."
+    },
+    {
+      "id": "page-plan",
+      "skill": "interactive-portfolio",
+      "goal": "Plan how this case study appears on your portfolio page so a hiring manager gets it in 30 seconds.",
+      "takes": [
+        "case-study-final.md",
+        "target_role"
+      ],
+      "produces": "portfolio-page-plan.md",
+      "checkpoint": false,
+      "how": "One-page plan for the target role; no code. In chat first, gloss hero (top block), card (work-grid tile), tag (tile label), [to confirm] (I reworded this: pick mine or yours). Cover every section; mark blanks; Open items asks about photos; no-photo option per visual. Cite their exact words; no Role claim unless filled; never add 'looked at', 'researched', 'then', 'former', 'best work', 'failed'. Reworded line, tag or goal: [to confirm] plus one alternative in their words. Read time: words minus '---', 200 a minute. After saving, when the person answers any blank or the goal, never defer or ask permission: write their words into all three files at once (grammar only; 'fix stuff faster' becomes 'I wanted to fix stuff faster'), remove that blank and its [to confirm], recount, reply 'Updated all three files: <what changed>. Not yet done: N blanks, N to confirm.' Loose or short answers still count. First summary ends in five lines: result; folder; 'Do this first:' who to ask for before and after counts; the goal question once if unanswered; 'Not yet done: N blanks, N to confirm'; next autopilot."
+    }
+  ],
+  "fallbacks": {
+    "voice": [
+      "avoid-ai-writing",
+      "content-humanizer",
+      "copy-editing"
+    ]
+  },
+  "first_prompt": "Run the portfolio-case-study autopilot. My resume bullet is: <paste bullet>. I am applying for: <role>",
+  "version": "1.0.0",
+  "category": "get-hired",
+  "difficulty": "starter",
+  "related": [
+    "make-writing-human"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "next": [
+    {
+      "autopilot": "make-writing-human",
+      "why": "for sentences you add or rewrite yourself after filling the blanks: check them for machine-sounding wording."
+    }
+  ]
+}

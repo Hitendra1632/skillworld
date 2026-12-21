@@ -1,0 +1,140 @@
+{
+  "slug": "case-study-from-transcript",
+  "title": "Case study from a customer call",
+  "one_liner": "Turn a recorded or typed customer conversation into a case study that uses their real words, plus a social post, with a checklist for getting their approval.",
+  "audience": "marketer",
+  "time_estimate": "35 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "transcript",
+      "ask": "Paste the written-out text of your conversation with the customer (typed notes are fine). Put only the conversation here. I will ask for six more things in the same message: answer them numbered 1 to 7, the transcript being number 1. If you only have a recording, say 'recording' and I will tell you how to get it typed out.",
+      "required": true
+    },
+    {
+      "name": "my_product",
+      "ask": "What do you sell, in one or two sentences? Write it the way you would tell a friend, for example: 'I help small trades firms set up simple hiring.'",
+      "required": true
+    },
+    {
+      "name": "customer_permission",
+      "ask": "Did the customer (for example Priya Nair of Corner Loaf) say yes to each of these? Answer yes, no or not sure for each line: a) their name, b) their company, c) using their exact words, d) using any numbers they gave, e) a photo. This is about permission to publish, not whether they were happy. \"I think that's fine\" counts as not sure, and I will mark it pending. Say where and roughly when they said yes (email, call, chat).",
+      "required": true
+    },
+    {
+      "name": "customer_details",
+      "ask": "Required: the customer's full name and company exactly as they should appear (the transcript often has only a first name), for example \"Priya Nair of Corner Loaf\". Optional: he, she or they, and a job title such as 'owner'. If you do not know the surname or company, say \"unknown\" and I will leave a tag.",
+      "required": true
+    },
+    {
+      "name": "what_you_did",
+      "ask": "In one or two sentences, what did you actually set up or do for this customer, and when did they start? Check your own invoices or records for the start date before answering; the customer may not remember it. Write it plainly, for example: 'I built a weekly shortlist email; they started in March.' If you do not know what to put, say 'skip'. If you skip, the Solution section stays empty and you must fill it in before emailing the customer.",
+      "required": false
+    },
+    {
+      "name": "extra_facts",
+      "ask": "Any numbers or dates you can confirm from your own records, for example 'they joined in March'? If the customer quoted a figure such as a percentage, also say what it covers (everything, or one day or service) and which period. If you do not know, say 'skip'.",
+      "required": false
+    },
+    {
+      "name": "voice",
+      "ask": "Should the case study and posts say \"I set up the reminder texts\" (first person) or use your name, like \"Dev set up the reminder texts\" (third person)? Say 'I' or 'my name'. If you do not know, say 'skip' and I will use 'I'.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "case-study-facts.md",
+    "case-study-draft.md",
+    "case-study.md",
+    "case-study-posts.md"
+  ],
+  "steps": [
+    {
+      "id": "facts",
+      "skill": "customer-research",
+      "goal": "Pull out the customer's situation before, why they chose you, what changed, and their exact quotes. Flag every claim that needs their approval.",
+      "takes": [
+        "transcript",
+        "my_product",
+        "extra_facts",
+        "customer_permission",
+        "customer_details",
+        "what_you_did"
+      ],
+      "produces": "case-study-facts.md",
+      "checkpoint": true,
+      "how": "Use only the transcript, quoted word for word. Numbers: state only what the customer's words cover; if unsaid, 'applies to: not stated [to confirm]' unless extra_facts says. Never widen a quote. Put the quote about what made them look for something new under 'Why they looked for something new'. If a cadence or figure they describe differs from my_product, list it under Conflicts as [to confirm: differs from your product line] and ask at the checkpoint. Don't-quote-me quotes: Sensitive quotes, ask drop or paraphrase. Copy permission answers exactly. Missing name or company: [CUSTOMER FULL NAME: to confirm] or [COMPANY: to confirm]. End with an approval checklist."
+    },
+    {
+      "id": "draft",
+      "skill": "copywriting",
+      "goal": "Write the case study: challenge, solution, results, with two or three real quotes.",
+      "takes": [
+        "case-study-facts.md",
+        "my_product",
+        "customer_permission",
+        "voice"
+      ],
+      "produces": "case-study-draft.md",
+      "checkpoint": false,
+      "how": "Up to 700 words, from case-study-facts.md only, in the voice asked ([YOUR NAME] if unconfirmed). Non-quote sentences restate only the facts file, in the customer's nouns. Quote intros are only 'Name said:' or 'Before, Name said:'. Never write 'the day that changed', 'then came', 'which led to' or 'that is why'; link two events only if the customer said that link. Headline: company name plus a topic, no numbers or before/after claim. Keep [to confirm] tags and number scope. Solution only from the user's answer, else [what was set up: to confirm]. 2 or 3 quotes, each once, none sensitive. Top line: 'Draft: not approved by the customer.' End with 'About' plus my_product word for word."
+    },
+    {
+      "id": "edit",
+      "skill": "copy-editing",
+      "goal": "Tighten the draft and make sure each quote is unchanged.",
+      "takes": [
+        "case-study-draft.md",
+        "case-study-facts.md",
+        "voice"
+      ],
+      "produces": "case-study.md",
+      "checkpoint": true,
+      "how": "Save the whole edited case study, tags kept. Change no quote; delete sentences that generalise a quote or link events the customer did not link. Keep the 2 or 3 strongest quotes, always the 'Why they looked for something new' one. Also save case-study-edit-notes.md (Removed, Changed, Kept) and case-study-message-to-customer.md: opens 'Thanks for talking with me'; numbered quotes; asks what the number quote covers and to confirm any Conflicts item; ends 'The case study:' plus the case-study.md text pasted in. In that message copy, strip internal notes ('to confirm', 'differs from your product line', 'what was set up'); keep only [quote pending approval] on quotes and [YOUR NAME]. If what_you_did was skipped, delete the empty Solution section from the message copy and say so in the edit notes. Before the checkpoint, check the paste matches apart from this, then list every bracket left in the message file; say [YOUR NAME] is the only one only if it is."
+    },
+    {
+      "id": "posts",
+      "skill": "social",
+      "goal": "Write a post for LinkedIn and two short quote posts that point to the case study, and end by telling the person the real folder and the first thing to do.",
+      "takes": [
+        "case-study.md",
+        "case-study-facts.md",
+        "voice"
+      ],
+      "produces": "case-study-posts.md",
+      "checkpoint": false,
+      "how": "Start 'Do not post until the customer has approved.' Quotes only from case-study.md, tags kept. No number quote unless permission (d) is yes; if only number quotes remain, use one tagged [number pending approval]. Outside quotes, restate only case-study.md in the customer's nouns; never state a cause or before/after link they did not say. Intro per quote: 'Name, role, on <topic of that quote>' (before: 'on what it was like before'; advice: 'on what they would tell others'). Say 'on what pushed them to look for something new' only for the facts file's 'Why they looked for something new' quote; if cut, skip that label. LinkedIn: strongest quote, one sentence on what was set up, no digits. Under three quotes: one quote post, say why. 'Notes for you': 'Next: 1) if you skipped what you set up, write one sentence for The solution in case-study.md and the message; 2) put your name in case-study-message-to-customer.md and email it; 3) check the start date in invoices; 4) tell me their answer.' Close: one-line result; 'Folder:' plus pwd; 'Do this first:' item 1 (the Solution sentence if what you set up was skipped, else your name in the message)."
+    }
+  ],
+  "fallbacks": {
+    "edit": [
+      "humanizer",
+      "avoid-ai-writing"
+    ],
+    "facts": [
+      "interview-me"
+    ]
+  },
+  "first_prompt": "Run the case-study-from-transcript autopilot. My product: <one sentence>. I will paste the customer transcript and tell you what the customer agreed to.",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "starter",
+  "related": [
+    "ad-creative-set",
+    "win-a-client",
+    "portfolio-case-study"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "next": [
+    {
+      "autopilot": "repurpose-one-into-ten",
+      "why": "Turn the case study into ten posts, once the customer has approved it and at least three approved quotes remain.",
+      "feeds": {
+        "case-study.md": "source_piece"
+      }
+    }
+  ]
+}

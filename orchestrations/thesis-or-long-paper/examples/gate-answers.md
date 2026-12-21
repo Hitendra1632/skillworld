@@ -9,7 +9,7 @@
 | outline (2nd) | Approve the outline? | "approve" | chapter |
 | chapter (1st, Introduction) | Another chapter, or ready to polish? | "another" | chapter (loop) |
 | chapter (2nd, Method) | Another chapter, or ready to polish? | "done (rest written offline later)" | polish |
-| polish | recipe checkpoint after humanizer | "looks fine, go on" | defence |
+| polish | autopilot checkpoint after humanizer | "looks fine, go on" | defence |
 | defence | end of workflow | "great, I'll review the slides myself" | END |
 
 Non-default branches proven: scope `no`, outline `revise`, chapter `another`. Each looping stage was run at most twice.

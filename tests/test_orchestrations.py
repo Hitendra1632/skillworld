@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Tests for workflows (orchestrations): schema, reachability, gate targets, the conductor's rules, and the STATE.md template.
 
-Run: python3 tests/test_orchestrations.py   (after python3 scripts/recipes.py && python3 scripts/orchestrations.py)
+Run: python3 tests/test_orchestrations.py   (after python3 scripts/autopilots.py && python3 scripts/orchestrations.py)
 """
 import copy, glob, json, os, re, sys, unittest, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import orchestrations as O  # noqa: E402
-from recipes import validate  # noqa: E402
+from autopilots import validate  # noqa: E402
 
 SCHEMA = json.load(open(os.path.join(ROOT, "orchestrations", "schema.json")))
 DEFS = {p.split(os.sep)[-2]: json.load(open(p)) for p in glob.glob(os.path.join(ROOT, "orchestrations", "*", "orchestration.json"))}
 BUILT = {f["slug"]: f for f in json.load(open(os.path.join(ROOT, "data", "orchestrations.json")))}
-RECIPES = {r["slug"]: r for r in json.load(open(os.path.join(ROOT, "data", "recipes.json")))}
+AUTOPILOTS = {r["slug"]: r for r in json.load(open(os.path.join(ROOT, "data", "autopilots.json")))}
 
 
 class Definitions(unittest.TestCase):
@@ -31,24 +31,32 @@ class Definitions(unittest.TestCase):
                 for t in list(s.get("gate", {}).get("options", {}).values()) + ([s["next"]] if s.get("next") else []):
                     self.assertTrue(t == "END" or t in ids, f"{slug}.{s['id']} -> {t}")
 
-    def test_every_recipe_exists(self):
+    def test_every_autopilot_exists(self):
         for slug, d in DEFS.items():
             for s in d["stages"]:
                 for it in s["run"]:
-                    if "recipe" in it: self.assertIn(it["recipe"], RECIPES, f"{slug}: {it['recipe']}")
+                    if "autopilot" in it: self.assertIn(it["autopilot"], AUTOPILOTS, f"{slug}: {it['autopilot']}")
 
     def test_checker_catches_problems(self):
         d = copy.deepcopy(DEFS["zero-to-launch"]); d["stages"][1]["next"] = "nowhere"
-        errs = O.check(d, RECIPES, lambda n, dev: None)
+        errs = O.check(d, AUTOPILOTS, lambda n, dev: None)
         self.assertTrue(any("not a stage" in e for e in errs))
         d = copy.deepcopy(DEFS["zero-to-launch"]); d["stages"][0]["gate"]["options"] = {"go": "END"}
         d["stages"][0]["next"] = None; d["stages"][0].pop("next")
-        errs = O.check(d, RECIPES, lambda n, dev: None)
+        errs = O.check(d, AUTOPILOTS, lambda n, dev: None)
         self.assertTrue(any("unreachable" in e for e in errs))
-        d = copy.deepcopy(DEFS["zero-to-launch"]); d["stages"][0]["run"] = [{"recipe": "no-such-recipe"}]
-        self.assertTrue(any("not built" in e for e in O.check(d, RECIPES, lambda n, dev: None)))
+        d = copy.deepcopy(DEFS["zero-to-launch"]); d["stages"][0]["run"] = [{"autopilot": "no-such-autopilot"}]
+        self.assertTrue(any("not built" in e for e in O.check(d, AUTOPILOTS, lambda n, dev: None)))
         d = copy.deepcopy(DEFS["zero-to-launch"]); d["stages"][0]["run"] = [{"skill": "x"}]
-        self.assertTrue(any("gone" in e for e in O.check(d, RECIPES, lambda n, dev: "gone")))
+        self.assertTrue(any("gone" in e for e in O.check(d, AUTOPILOTS, lambda n, dev: "gone")))
+
+
+class Compat(unittest.TestCase):
+    def test_old_recipe_key_is_still_read(self):
+        o = {"stages": [{"id": "a", "run": [{"recipe": "brand-kit", "how": "x"}, {"skill": "copywriting"}]}]}
+        O.normalize(o)
+        self.assertEqual(o["stages"][0]["run"][0], {"autopilot": "brand-kit", "how": "x"})
+        self.assertEqual(o["stages"][0]["run"][1], {"skill": "copywriting"})
 
 
 class Conductor(unittest.TestCase):
@@ -85,7 +93,7 @@ class Bundle(unittest.TestCase):
         for slug, f in BUILT.items():
             z = zipfile.ZipFile(os.path.join(ROOT, f["zip_file"])); names = set(z.namelist()); top = f"{slug}-workflow"
             self.assertIn(f"{top}/flow-{slug}.zip", names); self.assertIn(f"{top}/START-HERE.md", names)
-            for r in f["recipes"]: self.assertIn(f"{top}/recipe-{r}.zip", names)
+            for r in f["autopilots"]: self.assertIn(f"{top}/autopilot-{r}.zip", names)
             for n in f["skills"]: self.assertIn(f"{top}/{n}.zip", names)
 
 

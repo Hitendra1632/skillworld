@@ -1,9 +1,10 @@
 # skillworld installer for Claude Code (Windows PowerShell)
 #   irm __BASE__/install.ps1 -OutFile install.ps1; .\install.ps1 <skill> [<skill> ...]
-# Options: -List  -Bundle <name>  -Recipe <slug>  -ListRecipes  -Flow <slug>  -ListFlows  -Path <slug>  -ListPaths  -All  -Project  -Force
+# Options: -List  -Bundle <name>  -Autopilot <slug>  -ListAutopilots  -Flow <slug>  -ListFlows  -Path <slug>  -ListPaths  -All  -Project  -Force
+# (-Recipe and -ListRecipes still work: they are the old names of -Autopilot and -ListAutopilots)
 # Installs into %USERPROFILE%\.claude\skills (or .\.claude\skills with -Project). No admin rights needed.
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$Skills,
-      [switch]$List, [switch]$ListRecipes, [string]$Recipe, [switch]$ListFlows, [string]$Flow, [switch]$ListPaths, [string]$Path, [string]$Bundle, [switch]$All, [switch]$Project, [switch]$Force)
+      [switch]$List, [Alias('ListRecipes')][switch]$ListAutopilots, [Alias('Recipe')][string]$Autopilot, [switch]$ListFlows, [string]$Flow, [switch]$ListPaths, [string]$Path, [string]$Bundle, [switch]$All, [switch]$Project, [switch]$Force)
 $ErrorActionPreference = 'Stop'
 $Base = if ($env:SKILLWORLD_BASE) { $env:SKILLWORLD_BASE } else { '__BASE__' }
 $Dest = if ($Project) { Join-Path (Get-Location) '.claude\skills' } else { Join-Path $HOME '.claude\skills' }
@@ -13,10 +14,10 @@ try {
   $sums = @{}
   $text = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/checksums.txt").Content
   foreach ($line in $text -split "`n") { $p = $line.Trim() -split '\s+'; if ($p.Count -ge 2) { $sums[$p[1]] = $p[0] } }
-  if ($List) { $sums.Keys | Where-Object { ($_ -notlike 'bundles/*') -and ($_ -notlike 'recipes/*') -and ($_ -notlike 'flows/*') } | ForEach-Object { $_ -replace '\.zip$','' } | Sort-Object; return }
-  if ($ListRecipes -or $Recipe) {
-    $tsv = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/recipes.tsv").Content -split "`n" | Where-Object { $_.Trim() }
-    if ($ListRecipes) { foreach ($l in $tsv) { $f = $l -split "`t"; '{0,-22} {1}' -f $f[0], $f[1] }; return }
+  if ($List) { $sums.Keys | Where-Object { ($_ -notlike 'bundles/*') -and ($_ -notlike 'autopilots/*') -and ($_ -notlike 'recipes/*') -and ($_ -notlike 'flows/*') } | ForEach-Object { $_ -replace '\.zip$','' } | Sort-Object; return }
+  if ($ListAutopilots -or $Autopilot) {
+    $tsv = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/autopilots.tsv").Content -split "`n" | Where-Object { $_.Trim() }
+    if ($ListAutopilots) { foreach ($l in $tsv) { $f = $l -split "`t"; '{0,-22} {1}' -f $f[0], $f[1] }; return }
   }
   if ($ListFlows -or $Flow) {
     $ftsv = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/flows.tsv").Content -split "`n" | Where-Object { $_.Trim() }
@@ -24,7 +25,7 @@ try {
   }
   if ($ListPaths -or $Path) {
     $ptsv = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/paths.tsv").Content -split "`n" | Where-Object { $_.Trim() }
-    $rtsv2 = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/recipes.tsv").Content -split "`n" | Where-Object { $_.Trim() }
+    $rtsv2 = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/autopilots.tsv").Content -split "`n" | Where-Object { $_.Trim() }
     if ($ListPaths) { foreach ($l in $ptsv) { $f = $l -split "`t"; '{0,-26} {1}' -f $f[0], $f[1] }; return }
   }
   $installed = 0; $skipped = 0
@@ -52,11 +53,11 @@ try {
     foreach ($rs in ($pf[2] -split ' ')) {
       if ($rs -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { continue }
       $rrow = $rtsv2 | Where-Object { ($_ -split "`t")[0] -eq $rs } | Select-Object -First 1
-      if (-not $rrow) { Write-Host "  recipe $rs is not available right now"; continue }
-      Install-Zip "recipes/recipe-$rs.zip"
+      if (-not $rrow) { Write-Host "  autopilot $rs is not available right now"; continue }
+      Install-Zip "autopilots/autopilot-$rs.zip"
       foreach ($s in (($rrow -split "`t")[2] -split ' ')) { if ($s -match '^[a-z0-9][a-z0-9._-]*$') { Install-Zip "$s.zip" } }
     }
-    Write-Host "`nThen start Claude Code and run the first recipe, then the next: $($pf[3])"
+    Write-Host "`nThen start Claude Code and run the first autopilot, then the next: $($pf[3])"
   }
   elseif ($Flow) {
     if ($Flow -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { throw "'$Flow' is not a valid workflow name (use -ListFlows)" }
@@ -64,20 +65,20 @@ try {
     if (-not $row) { throw "No workflow called $Flow (use -ListFlows)" }
     $f = $row -split "`t"
     Install-Zip "flows/flow-$Flow.zip"
-    foreach ($s in ($f[2] -split ' ')) { if ($s -match '^(recipes/)?[a-z0-9][a-z0-9._-]*$') { Install-Zip "$s.zip" } }
+    foreach ($s in ($f[2] -split ' ')) { if ($s -match '^((autopilots|recipes)/)?[a-z0-9][a-z0-9._-]*$') { Install-Zip "$s.zip" } }
     Write-Host "`nThen start Claude Code and say: $($f[3])"
   }
-  elseif ($Recipe) {
-    if ($Recipe -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { throw "'$Recipe' is not a valid recipe name (use -ListRecipes)" }
-    $row = $tsv | Where-Object { ($_ -split "`t")[0] -eq $Recipe } | Select-Object -First 1
-    if (-not $row) { throw "No recipe called $Recipe (use -ListRecipes)" }
+  elseif ($Autopilot) {
+    if ($Autopilot -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { throw "'$Autopilot' is not a valid autopilot name (use -ListAutopilots)" }
+    $row = $tsv | Where-Object { ($_ -split "`t")[0] -eq $Autopilot } | Select-Object -First 1
+    if (-not $row) { throw "No autopilot called $Autopilot (use -ListAutopilots)" }
     $f = $row -split "`t"
-    Install-Zip "recipes/recipe-$Recipe.zip"
+    Install-Zip "autopilots/autopilot-$Autopilot.zip"
     foreach ($s in ($f[2] -split ' ')) { if ($s -match '^[a-z0-9][a-z0-9._-]*$') { Install-Zip "$s.zip" } }
     Write-Host "`nThen start Claude Code and say: $($f[3])"
   }
   elseif ($Bundle) { Install-Zip "bundles/$Bundle.zip" }
-  elseif ($All) { $sums.Keys | Where-Object { ($_ -notlike 'bundles/*') -and ($_ -notlike 'recipes/*') -and ($_ -notlike 'flows/*') } | Sort-Object | ForEach-Object { Install-Zip $_ } }
+  elseif ($All) { $sums.Keys | Where-Object { ($_ -notlike 'bundles/*') -and ($_ -notlike 'autopilots/*') -and ($_ -notlike 'recipes/*') -and ($_ -notlike 'flows/*') } | Sort-Object | ForEach-Object { Install-Zip $_ } }
   elseif ($Skills) { foreach ($s in $Skills) { if ($s -match '^[a-z0-9][a-z0-9._-]*$') { Install-Zip "$s.zip" } else { Write-Host "  skipped '$s' (not a valid skill name)" } } }
   else { Write-Host 'Usage: .\install.ps1 <skill> [<skill> ...] | -List | -Bundle top-25 | -All  [-Project] [-Force]'; return }
   Write-Host "`nDone: $installed installed, $skipped skipped."

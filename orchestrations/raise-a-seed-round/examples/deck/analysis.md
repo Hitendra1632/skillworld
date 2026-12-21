@@ -1,5 +1,5 @@
 SIMULATED/EXAMPLE: pandas-pro could not run (pandas not installed); figures computed by hand/stdlib from model.csv and metrics.md. DRAFT for professional review.
-# analysis.md (recipe step 2; checkpoint: person saw it, said "go on")
+# analysis.md (autopilot step 2; checkpoint: person saw it, said "go on")
 Question (passed in by conductor): "Show a seed investor why TidyRoute is worth GBP 600k now."
 | Finding | Numbers (EXAMPLE) | Chart |
 |---|---|---|

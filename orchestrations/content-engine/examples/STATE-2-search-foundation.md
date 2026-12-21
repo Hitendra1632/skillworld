@@ -12,7 +12,7 @@
 - strategy: change then fits
 - seo-site-audit checkpoint after audit.md: continue
 ## Files produced
-content-strategy.md, content-strategy-run1.md, pillar-brief.md, seo-site-audit-output/{audit,technical,content-briefs,schema-fixes,sitemap-notes}.md  (recipe writes to its own folder, not ./content-engine/)
+content-strategy.md, content-strategy-run1.md, pillar-brief.md, seo-site-audit-output/{audit,technical,content-briefs,schema-fixes,sitemap-notes}.md  (autopilot writes to its own folder, not ./content-engine/)
 ## Next step
 Stage 3 weekly-production: ask which topic this week (suggest topic #1 from content-strategy.md), run content-week.
 ## Rhythm

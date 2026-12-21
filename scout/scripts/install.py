@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Skill Scout installer. Installs ONE skill or recipe from the skillworld index, only after an explicit --yes.
+"""Skill Scout installer. Installs ONE skill or autopilot from the skillworld index, only after an explicit --yes.
 
   python3 install.py <name>          show what would be installed (nothing is written)
   python3 install.py <name> --yes    install it
@@ -64,7 +64,7 @@ def safe_extract(zbytes, dest_root, force):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Install one skillworld skill or recipe after an explicit yes.")
+    ap = argparse.ArgumentParser(description="Install one skillworld skill or autopilot after an explicit yes.")
     ap.add_argument("name"); ap.add_argument("--yes", action="store_true"); ap.add_argument("--force", action="store_true")
     ap.add_argument("--dest"); ap.add_argument("--project", action="store_true")
     a = ap.parse_args(argv)
@@ -76,7 +76,7 @@ def main(argv=None):
         e = entries.get(a.name)
         if not e: raise Refused(f"'{a.name}' is not in the skillworld index (it may be excluded or unpackaged)")
         dest = a.dest or (os.path.join(os.getcwd(), ".claude", "skills") if a.project else os.path.join(os.path.expanduser("~"), ".claude", "skills"))
-        parts = [("recipes/recipe-%s.zip" % e["slug"])] + [entries[s]["slug"] + ".zip" for s in e.get("skills", []) if s in entries] if e["kind"] == "recipe" else ([("flows/flow-%s.zip" % e["slug"])] + [x + ".zip" for x in e.get("install_items", [])] if e["kind"] == "workflow" else [e["slug"] + ".zip"])
+        parts = [("autopilots/autopilot-%s.zip" % e["slug"])] + [entries[s]["slug"] + ".zip" for s in e.get("skills", []) if s in entries] if e["kind"] in ("autopilot", "recipe") else ([("flows/flow-%s.zip" % e["slug"])] + [x + ".zip" for x in e.get("install_items", [])] if e["kind"] == "workflow" else [e["slug"] + ".zip"])
         print(f"Name: {e['name']} ({e['kind']})\nAuthor: {e['author']}\nLicence: {e['license']}\nWhat it does: {e['one_liner']}\nWill be installed into: {dest}\nFiles: {', '.join(parts)}")
         if not a.yes:
             print("\nNothing was installed. Run again with --yes after the person has said yes."); return 2

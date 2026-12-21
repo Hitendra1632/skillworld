@@ -6,12 +6,12 @@ Take an idea to a launched product with a sharp position, a brand, launch conten
 
 ## Stages
 
-1. **Is it worth building?**: Validate an idea recipe
+1. **Is it worth building?**: Validate an idea autopilot
 2. **Say what it is**: product-marketing, pricing
-3. **Look like a real company**: Brand kit recipe
+3. **Look like a real company**: Brand kit autopilot
 4. **Landing page and launch content**: copywriting, social
 5. **Launch day checklist**: launch
-6. **Every week: content and numbers** (repeats weekly): Content week recipe, startup-metrics-framework
+6. **Every week: content and numbers** (repeats weekly): Content week autopilot, startup-metrics-framework
 
 ## Try it
 

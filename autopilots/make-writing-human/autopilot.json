@@ -1,0 +1,109 @@
+{
+  "slug": "make-writing-human",
+  "title": "Make writing sound human",
+  "one_liner": "Scan a draft for machine-sounding patterns, rewrite it, and give it a final edit.",
+  "audience": "writer",
+  "time_estimate": "15 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "draft",
+      "ask": "Paste the text you want to improve (an email, post, newsletter or page).",
+      "required": true
+    },
+    {
+      "name": "voice_sample",
+      "ask": "Paste a paragraph or two you wrote yourself, such as an email or a post, so the rewrite can sound like you. Say 'skip' if you do not have one; that is fine. (optional)",
+      "required": false
+    },
+    {
+      "name": "voice_words",
+      "ask": "If you have no sample, describe how you want it to sound in a few words, for example 'friendly, a bit cheeky, no corporate talk'. Say 'skip' to leave it out. (optional)",
+      "required": false
+    },
+    {
+      "name": "context",
+      "ask": "Who will read this, and where? A few words is enough, for example 'customers, in our email newsletter'. Say 'skip' to leave it out. (optional)",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "scan.md",
+    "rewritten.md",
+    "humanized.md",
+    "final.md"
+  ],
+  "steps": [
+    {
+      "id": "scan",
+      "skill": "ai-writing-detector",
+      "goal": "Scan for AI-writing patterns without changing the text.",
+      "takes": [
+        "draft",
+        "context"
+      ],
+      "produces": "scan.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Judge the patterns yourself and note the kind of text it is (email, post, report), using context if given. Write scan.md in plain words for a non-technical reader: no internal jargon such as 'P0' or 'profile', and do not mention scripts, tools or settings you did or did not run. Under a heading 'Check these before you publish', list every promise or number the draft gives no proof for: numbers, customer counts, results, prices, shipping or discount terms, guarantees, named offers. Also list vague capability phrases (such as 'advanced analytics') so the next step does not fill them in. In the plan, call this 'a list of promises and numbers to check' and say in one sentence what it means and that [to confirm] is a flag meaning 'check this before sending; I will not guess'. Do not use the word 'claim' without that gloss."
+    },
+    {
+      "id": "rewrite",
+      "skill": "avoid-ai-writing",
+      "goal": "Rewrite the flagged parts.",
+      "takes": [
+        "draft",
+        "scan.md",
+        "voice_sample",
+        "voice_words"
+      ],
+      "produces": "rewritten.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Describe features only in the draft's own terms. Keep vague phrases such as 'advanced analytics' general, drop them, or add [to confirm]; never turn them into a specific output. Do not add features, motives, reasons, benefits, settings, costs, numbers or a call to action the draft lacks (for example 'this is meant to help'). Offers and terms a reader could rely on (price, discount, shipping, guarantee, customer count, results) stay with a short [to confirm]. Vague capability or ease phrases (such as \"advanced sensors\", \"quick and effortless\") are dropped unless the draft gives them a concrete meaning. Aim for no more than about one [to confirm] per two sentences. Markers have no commentary; explain in chat. No contrast phrasing ('not X, it's Y'). Keep business types as given. If neither voice input is given, skip it. If voice_sample is absent but voice_words is given, use those words only as a tone guide for word choice and rhythm. Do not add facts, product jokes or new promises to match the tone; say in chat what you did. Put notes in chat, not in rewritten.md. Tell the person if the text got noticeably shorter, with old and new word counts."
+    },
+    {
+      "id": "human",
+      "skill": "humanizer",
+      "goal": "Make the rhythm and voice sound like a person.",
+      "takes": [
+        "rewritten.md",
+        "voice_words"
+      ],
+      "produces": "humanized.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Change rhythm and word choice only: do not add claims, features, facts, or reason or purpose clauses that are not in rewritten.md. If a sentence is moved, move it whole; write no new link sentence. Keep business types as given. No contrast phrasing. Keep [to confirm] markers short and unchanged. If rewritten.md already reads naturally, keep it and say so. Put notes in chat, not in humanized.md. At the pause, say in plain words: 'I am pausing so you can check the text. Say OK, or tell me what to change.' Do not say 'checkpoint'. If they ask for a change, edit humanized.md only, show the full text and ask once more. Add a new fact or offer only if they state it exactly; otherwise leave it out and say why. Continue only after a clear yes, or an explicit pre-approval. If voice_sample is absent but voice_words is given, use those words only as a tone guide for word choice and rhythm. Do not add facts, product jokes or new promises to match the tone; say in chat what you did. If the text is more than a third shorter than the draft, say so at the pause and name the biggest cuts (for example the opener and the closing tagline) so the person can ask for any back."
+    },
+    {
+      "id": "edit",
+      "skill": "copy-editing",
+      "goal": "Tighten and proofread the final text.",
+      "takes": [
+        "humanized.md"
+      ],
+      "produces": "final.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it directly with the inputs given. Make a real proofread pass: fix grammar, repeated words and leftover pattern phrases, and tighten wordy lines. Do not add claims, reasons, numbers or a call to action. No contrast phrasing. Do not reword a sentence so its meaning is softer or different from the draft (for example \"holistic approach to your morning ritual\" becoming \"fits your morning routine\"); if you change the meaning, say so in chat. Keep sentences complete and natural, not clipped openers. If final.md equals humanized.md, say 'no changes needed' and name the checks. A promise or number counts as supported only if the draft states it directly; remove it or mark [to confirm] otherwise. Start the final chat reply with one line: the result and the new word count against the draft. Then show the full text of final.md, then ONE list of [to confirm] items, most important first (price, discount, shipping, customer counts), then say: 'Before you send this, replace each [to confirm] with the checked fact or delete that part.' Do not add a separate check list that repeats the [to confirm] list; only add a line for anything you dropped or softened. Keep markers short in final.md; notes stay in chat."
+    }
+  ],
+  "fallbacks": {
+    "human": [
+      "content-humanizer"
+    ]
+  },
+  "first_prompt": "Run the make-writing-human autopilot on this text: <paste text>",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "starter",
+  "added": "2026-12-01",
+  "featured": true,
+  "next": [
+    {
+      "autopilot": "repurpose-one-into-ten",
+      "why": "Turn the finished text into ten ready-to-post pieces, once the [to confirm] items are checked.",
+      "feeds": {
+        "final.md": "source_piece"
+      }
+    }
+  ]
+}

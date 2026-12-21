@@ -1,0 +1,134 @@
+{
+  "slug": "validate-an-idea",
+  "title": "Validate an idea",
+  "one_liner": "Find out whether an idea is worth building: demand, competitors, pricing and risks.",
+  "audience": "founder",
+  "time_estimate": "30 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "idea",
+      "ask": "Describe your idea in plain words: who it is for, what problem it solves and where you would start. For example: \"An app that connects busy dog owners with local dog walkers in Leeds.\" A rough sentence or two is fine; I will ask follow-up questions.",
+      "required": true
+    },
+    {
+      "name": "known_competitors",
+      "ask": "Name any apps, websites, groups or people that already do something like this, even if you are not sure of the name. Say \"none\" if you do not know any.",
+      "required": false
+    },
+    {
+      "name": "customer_notes",
+      "ask": "Do you have anything real from customers, such as messages, reviews or survey answers? If you have none, say \"none\". That is normal at this stage and I will not make any up.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "clarified-idea.md",
+    "demand-check.md",
+    "competitors.md",
+    "pricing.md",
+    "validation-report.md"
+  ],
+  "steps": [
+    {
+      "id": "clarify",
+      "skill": "interview-me",
+      "goal": "Ask questions one at a time until the idea is clear.",
+      "takes": [
+        "idea"
+      ],
+      "produces": "clarified-idea.md",
+      "checkpoint": true,
+      "how": "Say first that \"not sure\" is fine, [to confirm] means not checked yet, [hypothesis] means my guess to test. List what you understood; ask only what is missing: at most 4 questions, one at a time, plain words, each with an example guess. Explain terms like marketplace once; add no jargon labels to the file. Re-ask an off-topic reply once, then record \"not answered\". Record every answer in their words, re-asks included (describe the first reply accurately); tag one that repeats your example \"accepted suggestion\". Write clarified-idea.md and stop for confirmation."
+    },
+    {
+      "id": "demand",
+      "skill": "before-you-build",
+      "goal": "Check demand, pricing and risks before any building.",
+      "takes": [
+        "clarified-idea.md",
+        "customer_notes"
+      ],
+      "produces": "demand-check.md",
+      "checkpoint": true,
+      "how": "2-line key at the top. Label every claim not backed by the idea or customer_notes [to confirm] or [hypothesis]; never \"(from the idea)\". Add no detail they did not state: name an item such as a house key only if they did, else 'something valuable'. Do not quote an \"accepted suggestion\" as their words; do not call a feature essential unless they did. A loose number (a neighbour pays 12 pounds) goes under 'Single remarks, not evidence', [to confirm], and is the only price anchor. Headings: Who wants this, Why they would pay, Single remarks, not evidence, Risks, Questions to ask customers, First 3 things to find out. No risk rating. Show the whole file and say \"tell me if anything is wrong\"."
+    },
+    {
+      "id": "competitors",
+      "skill": "competitive-landscape",
+      "goal": "Map the alternatives and the gaps.",
+      "takes": [
+        "clarified-idea.md",
+        "known_competitors"
+      ],
+      "produces": "competitors.md",
+      "checkpoint": false,
+      "how": "Start from known_competitors under \"You named\", marked [to confirm]; 2-line key at the top. If you cannot search, invent no names, prices or numbers; list only ways of solving the problem (word of mouth, noticeboards, doing it themselves), then 'Names to confirm'. With nothing to work from, write only those two sections and say so in one line. Offer \"Want me to look up these names? I will only report what I find.\" only if you can search; otherwise say once \"I cannot look things up in this session\". Never mention skills or swaps. If competitive-landscape cannot search, follow competitor-profiling's SKILL.md."
+    },
+    {
+      "id": "pricing",
+      "skill": "pricing",
+      "goal": "Suggest a price and tiers with reasons.",
+      "takes": [
+        "clarified-idea.md",
+        "competitors.md"
+      ],
+      "produces": "pricing.md",
+      "checkpoint": true,
+      "how": "2-line key at the top. Suggest a price range to test and how to test it, with one [hypothesis] sentence of reason. Use their currency and figures; call a band 'a range to test', never 'your cut' (for example, if a neighbour pays 12 pounds per walk, 10 to 20 percent is 1.20 to 2.40 pounds). Until the unit is confirmed, show the percentage and 'per unit to confirm'. Tag ideas like a free first trial [hypothesis]. With no market prices, say the range has no market evidence. Explain 'Tiers' in plain words or omit it. Show competitors.md and pricing.md in full and stop; ask only for the figure to confirm and any change. When a figure is corrected, update every saved file that mentions it."
+    },
+    {
+      "id": "report",
+      "skill": "doc-coauthoring",
+      "goal": "Write a short go / no-go report with the evidence.",
+      "takes": [
+        "demand-check.md",
+        "competitors.md",
+        "pricing.md"
+      ],
+      "produces": "validation-report.md",
+      "checkpoint": true,
+      "how": "Write in one pass from the files and the answers given at checkpoints; skip the skill's interactive stages. One page, everyday words: 2-line key, verdict, evidence, the three risks that most change the verdict (rephrased, not copied from demand-check.md), next test. Verdict: \"Go\", \"No-go\" or \"Not yet: do this test first, go only if it passes\", with the test and a suggested pass mark (say it is your suggestion). Give one way to reach each group the test needs, such as a neighbourhood group for owners and a student noticeboard for walkers; customer-interview-kit writes the script and invite. Gloss jargon once. End with the single next action, then a Files list (name, one line, full folder path)."
+    }
+  ],
+  "fallbacks": {
+    "competitors": [
+      "competitor-profiling"
+    ]
+  },
+  "first_prompt": "Run the validate-an-idea autopilot for: <my idea>",
+  "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "standard",
+  "added": "2026-12-01",
+  "featured": true,
+  "next": [
+    {
+      "autopilot": "customer-interview-kit",
+      "why": "Get a script and an invite message so you can talk to the people the report says to test with.",
+      "feeds": {
+        "clarified-idea.md": "product_idea"
+      }
+    },
+    {
+      "autopilot": "competitor-teardown",
+      "why": "If you named or found 2 to 4 competitors, look closer at them. Without named competitors, find them first.",
+      "feeds": {
+        "competitors.md": "competitors"
+      }
+    },
+    {
+      "autopilot": "brand-kit",
+      "why": "Once the test passes, give the idea a look and a voice."
+    },
+    {
+      "autopilot": "launch-a-product",
+      "why": "Once the test passes, turn the idea into launch material.",
+      "feeds": {
+        "clarified-idea.md": "product_brief"
+      }
+    }
+  ]
+}

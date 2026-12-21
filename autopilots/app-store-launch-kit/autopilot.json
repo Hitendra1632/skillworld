@@ -1,0 +1,124 @@
+{
+  "slug": "app-store-launch-kit",
+  "title": "App store launch kit",
+  "one_liner": "Get your store listing text, a screenshot plan with captions and a launch-day checklist for your mobile app.",
+  "audience": "developer",
+  "time_estimate": "30 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "app_name",
+      "ask": "What is your app called? Example: \"PlantPal\". If you have not picked a name yet, say so.",
+      "required": false
+    },
+    {
+      "name": "app_brief",
+      "ask": "In two or three sentences: what does your app do, and who is it for? Example: \"A habit tracker for night-shift nurses; one tap logs a habit and a widget shows streaks.\"",
+      "required": true
+    },
+    {
+      "name": "screens",
+      "ask": "List the main screens of your app. Example: \"home list, add plant, plant page\". If you skip, I will plan only from what you described.",
+      "required": false
+    },
+    {
+      "name": "platforms",
+      "ask": "Which stores are you launching on: Apple App Store, Google Play, or both? Example: \"both\". If you skip, I will write for both.",
+      "required": false
+    },
+    {
+      "name": "rival_apps",
+      "ask": "Name one to three similar apps people might choose instead (app names, not features). Example: \"Habitica, Streaks\". I will not look them up; I use them only to decide what your listing stresses, and I will show you what changed because of them. If you skip, I will not compare with any rival.",
+      "required": false
+    },
+    {
+      "name": "launch_date",
+      "ask": "When do you plan to go live? Example: \"14 March\" or \"in about 6 weeks\". A date, not a price. If you skip, the checklist counts in days before and after launch.",
+      "required": false
+    },
+    {
+      "name": "price",
+      "ask": "Is the app free, paid, or does it have in-app purchases? Example: \"free\" or \"$2.99 one time\". If you skip, I will leave price out.",
+      "required": false
+    },
+    {
+      "name": "real_proof",
+      "ask": "Do you have real proof, such as a rating, tester quote or press mention? Paste it exactly as it was said. Example: \"12 beta testers, 4.8 out of 5 average\". If you skip, I will leave proof out.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "store-listing.md",
+    "screenshot-plan.md",
+    "launch-checklist.md"
+  ],
+  "steps": [
+    {
+      "id": "listing",
+      "skill": "app-store-optimization",
+      "goal": "Write the title, subtitle, search keywords and description for your store page.",
+      "takes": [
+        "app_name",
+        "app_brief",
+        "platforms",
+        "rival_apps",
+        "price",
+        "real_proof"
+      ],
+      "produces": "store-listing.md",
+      "checkpoint": true,
+      "how": "Write store-listing.md with character counts. State store limits once at the top as 'as I know them; check the store [to confirm]'. Use only the brief's features and words ('reminds you', never 'never forget'); keywords add no unnamed feature. Subtitle repeats no title words. Rivals steer emphasis only and are never named; under '## Gaps' write 'Because of <rival>, the listing stresses <user's words>'. Price only if given. Unnamed app: [ADD: app name]. One-sentence brief: ask what else the app does. Description under 400 characters: flag as a short draft under Gaps. Before the checkpoint explain once: the keyword field is a hidden Apple-only box (100 characters) of guessed search words; short or blank is fine; Google Play has none. No saved line refers to this chat."
+    },
+    {
+      "id": "screenshots",
+      "skill": "app-store-screenshots",
+      "goal": "Plan store screenshots (fewer if your app has fewer real screens), each with a short caption and one idea it sells.",
+      "takes": [
+        "app_name",
+        "app_brief",
+        "screens",
+        "store-listing.md",
+        "real_proof"
+      ],
+      "produces": "screenshot-plan.md",
+      "checkpoint": true,
+      "how": "Write only a plan, opening with: 'This is a written plan; no images were made. Capture each screen from your app.' List the screens you infer and ask once: 'Which of these does your app really have, and is there another?' Plan only confirmed screens; a notification counts only if the user says so. If the main benefit is not a screen (such as a reminder), ask once whether to show it, e.g. a lock-screen mock; if no, note under Gaps. Per screen: a 3 to 5 word caption, which screen to capture, and the one idea it sells. Captions and ideas restate only the brief or what the user confirmed; never add speed, ease, count or quality words (fast, seconds, easy, instantly, one tap) the user did not use. Check each idea line against the brief before saving. Unconfirmed screen: [ADD: which screen, or drop this one], no caption. No saved line refers to the chat or states a store limit."
+    },
+    {
+      "id": "checklist",
+      "skill": "launch",
+      "goal": "Turn everything into a day-by-day launch checklist and say whether you are ready.",
+      "takes": [
+        "app_brief",
+        "launch_date",
+        "price",
+        "store-listing.md",
+        "screenshot-plan.md"
+      ],
+      "produces": "launch-checklist.md",
+      "checkpoint": true,
+      "how": "For a store app, no Product Hunt tactics. The verdict is the first heading, with a date line under it, e.g. 'Target date: Mon 15 Feb 2027 (about 8 weeks from <today>)'. If readiness hinges on unknowns (build, privacy policy, age rating, accounts), the verdict is 'Cannot tell yet' and each unknown is listed neutrally, e.g. 'Not stated: is the build finished?' then 'Once these are answered, the verdict can be set.' Never 'not ready'. Convert a relative date from today and get an OK in chat before dating tasks. Tasks: check the app name, app icon, support address, category. Gloss each in one neutral line saying what the task is, e.g. '(search each store to see whether your name is already taken)'; never state a rule on uniqueness, limits, fees or review times as fact; any gloss naming a store rule gets [to confirm]. Day ranges: 'a suggested order, not a deadline'; note a holiday, add no rest days; explain T-minus once. In the saved file never write I, me, you did not say, you approved or any mention of the chat. End the file with the full folder path, files, ONE next action (a small step doable today, no payment; 'decide which store first' if no store was named), at most 3 open items from the unknowns plus 'N more in the checklist'. Closing chat repeats the action and items word for word. Suggest website-legal-pages only if the privacy policy is unknown."
+    }
+  ],
+  "fallbacks": {
+    "listing": [
+      "copywriting"
+    ],
+    "screenshots": [
+      "copywriting"
+    ],
+    "checklist": [
+      "shipping-and-launch"
+    ]
+  },
+  "first_prompt": "Run the app-store-launch-kit autopilot. My app is: <describe what it does and who it is for>",
+  "version": "1.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "related": [
+    "website-legal-pages"
+  ],
+  "featured": false
+}

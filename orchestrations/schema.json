@@ -1,5 +1,5 @@
 {
-  "$comment": "Workflow (orchestration) definition. Shares its input shape with recipes/schema.json. Stage order is list order; `next` overrides it; a repeat stage runs once, then the person sets its rhythm and the flow moves on.",
+  "$comment": "Workflow (orchestration) definition. Shares its input shape with autopilots/schema.json. Stage order is list order; `next` overrides it; a repeat stage runs once, then the person sets its rhythm and the flow moves on.",
   "type": "object",
   "required": [
     "slug",

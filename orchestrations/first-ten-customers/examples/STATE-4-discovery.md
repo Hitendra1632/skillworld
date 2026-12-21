@@ -8,6 +8,6 @@
 ## Files produced
 S1-* S2-* S3-* S4-call-questions.md
 ## Next step
-Stage 5 win-a-client recipe: needs client_info and my_services per lead; nda_details optional.
+Stage 5 win-a-client autopilot: needs client_info and my_services per lead; nda_details optional.
 ## Rhythm
 (not set)

@@ -1,0 +1,95 @@
+{
+  "slug": "plan-my-week",
+  "title": "Turn an overwhelming to-do list into a calm week",
+  "one_liner": "Break a big to-do list into small steps, get a realistic one-week plan with an easy first task each day, and a gentle plan for a bad day.",
+  "audience": "everyday",
+  "time_estimate": "20 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "todo_list",
+      "ask": "What is on your to-do list? Type or paste everything, in any order, even half-formed. Example: \"tax forms, ring the landlord about the tap, reply to Sam, clear the spare room\".",
+      "required": true
+    },
+    {
+      "name": "fixed_dates",
+      "ask": "Is anything fixed in time this week: a deadline, appointment, bill or renewal, a guest arriving, a gift or birthday, or work or classes at set times? Example: \"dentist Wed 5 pm, rent due Fri, sister arrives Thu around 6 pm, cafe shift Tue and Thu 4 to 9 pm\". Include shift start and end times, guest arrival times, and the time a deadline closes. You can paste a rota or email and I will pick out the dates. For a gift, say whether you hand it over in person or post it, and by when. Say if you will be away or shops and offices are shut. If you are not sure of a date, say \"not sure\" and I will ask you to check it first. Skip it if nothing is fixed.",
+      "required": false
+    },
+    {
+      "name": "free_time",
+      "ask": "How much time and energy do you have on a normal day this week, and what time do you finish classes or work? Say if weekends are different, and whether any daytime slot is free for calls or errands such as the post office or a shop. Example: \"about 2 hours after classes, classes end at 3 pm, weekends 4 hours, tired by 9 pm, can call or shop on a lunch break\". Skip it and I will plan 30 minutes a day and mark that as a guess, written [to confirm] (a gap only you can fill).",
+      "required": false
+    },
+    {
+      "name": "getting_stuck",
+      "ask": "What usually makes a task hard to start? Example: \"I do not know where to begin\" or \"phone calls\". Skip it if you are not sure.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "what-matters.md",
+    "small-steps.md",
+    "week-plan.md"
+  ],
+  "steps": [
+    {
+      "id": "check-in",
+      "skill": "interview-me",
+      "goal": "Sort out what is fixed, how much time you really have, and the 3 things that matter most this week.",
+      "takes": [
+        "todo_list",
+        "fixed_dates",
+        "free_time",
+        "getting_stuck"
+      ],
+      "produces": "what-matters.md",
+      "checkpoint": false,
+      "how": "Follow the skill's SKILL.md. Ask at most 2 plain questions, one at a time, none if inputs answer them. If time is evening-only, ask first when a daytime errand or call fits; record it under 'Time you have'. Then gift hand-over or post, guest arrival, work hours. Turn weekdays into dates; mark Christmas, Boxing Day, New Year, bank holidays [to confirm] with a 'May be shut' line. Use the person's own nouns ('reply to Priya', not 'invite'); never state unsaid facts (guests, school open): write [to confirm]. Top 3 from their signals; quote only typed words. Head: 'Starter = first tiny job of the day. [to confirm] = a gap only you can fill.'"
+    },
+    {
+      "id": "break-down",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Split every item into small steps of 5 to 30 minutes, each with a clear finish line.",
+      "takes": [
+        "todo_list",
+        "what-matters.md"
+      ],
+      "produces": "small-steps.md",
+      "checkpoint": true,
+      "how": "Follow the skill's SKILL.md: small ordered steps only; no files, tests or tasks/ folders. Top line: 'Repeat as needed: do this block once for each topic or part you have left.' Per item: steps of 5 to 30 minutes, a 'done looks like' line, smallest first step marked. Use only places, people and routines the person named; write neutral steps like 'Give the form to the school (when open) [to confirm]'. For send or post items, step 1 is checking the last date to send; end with the hand-over or post step. Dated item ready the day before. By-dates only as given, else 'deadline [to confirm]'. Unknown count: 'How many are left: [to confirm]'."
+    },
+    {
+      "id": "week-plan",
+      "skill": "i-have-adhd",
+      "goal": "Lay the steps across the week in a workable order, with an easy starter each day and a gentle plan for a bad day, and finish by naming the first job to do.",
+      "takes": [
+        "what-matters.md",
+        "small-steps.md",
+        "free_time"
+      ],
+      "produces": "week-plan.md",
+      "checkpoint": true,
+      "how": "Apply the skill's rules; never mention ADHD. Head: 'Written outline only: not added to any calendar'; if 30 min was assumed add 'This is a guess: tell me your real time and I will redo the week'. Each day: starter under 10 min, then steps; unfinished top-3 first. Calls, post-office and shop visits never go in an evening-only budget: use a stated daytime gap, else 'Needs daytime: <day> [to confirm]' outside the budget, naming the item at risk. A top-3 item with an unknown last date (e.g. last posting day): its date check is the Day 1 starter, before any packing; post it on the earliest daytime day. Dated items a day early. Bad day: 3 one-action steps, no calls. End week-plan.md with the one-line result, absolute folder, 'Your first job: <Day 1 starter>'. Final chat message: repeat result, folder, files and first job as the next action, then at most 3 urgent [to confirm] items; no Next-autopilot line."
+    }
+  ],
+  "fallbacks": {
+    "check-in": [
+      "idea-refine"
+    ],
+    "break-down": [
+      "doc-coauthoring"
+    ],
+    "week-plan": [
+      "doc-coauthoring"
+    ]
+  },
+  "first_prompt": "Run the plan-my-week autopilot. Here is everything on my to-do list, in any order: <paste it here>",
+  "version": "1.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "related": [],
+  "featured": false
+}

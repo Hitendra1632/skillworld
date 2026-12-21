@@ -10,7 +10,7 @@ Find your first ten paying customers: who to target, what to offer, outreach mes
 2. **Make the offer**: offers, pricing
 3. **Outreach kit**: copywriting, sales-enablement, lead-magnets
 4. **Prepare discovery calls**: customer-research
-5. **Proposal when a lead is ready**: Win a client recipe
+5. **Proposal when a lead is ready**: Win a client autopilot
 6. **Every week: pipeline review** (repeats weekly): revops
 
 ## Try it

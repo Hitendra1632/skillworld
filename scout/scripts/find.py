@@ -2,7 +2,7 @@
 """Skill Scout matcher. Reads the local index and prints at most ONE match as small JSON.
 
   python3 find.py "make a pitch deck for my startup"
-  -> {"match": {"name": "...", "kind": "recipe", "confidence": 0.82, "one_liner": "...", ...}}   or   {"match": null}
+  -> {"match": {"name": "...", "kind": "autopilot", "confidence": 0.82, "one_liner": "...", ...}}   or   {"match": null}
 
 Plain keyword / BM25 matching over each entry's triggers and one-liner. It never loads the index into a conversation:
 only the single result is printed. Standard library only.
@@ -75,7 +75,7 @@ def find(query, docs, k1=1.4, b=0.75):
         cover = got_w / total_w
         exact = len(base) == 1 and known[0] in nm
         if cover < 0.5 or (hit < 2 and not exact) or len(known) * 2 <= len(base) and len(base) > 2: continue
-        score *= (0.5 + cover) * (1.12 if e["kind"] == "recipe" else 1.0)
+        score *= (0.5 + cover) * (1.12 if e["kind"] in ("autopilot", "recipe") else 1.0)  # "recipe" is the old kind name
         if best is None or score > best[0]: second = best[0] if best else 0.0; best = (score, e, cover)
         elif score > second: second = score
     if not best: return None

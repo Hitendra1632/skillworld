@@ -7,7 +7,7 @@ Ran all 6 stages end to end with 3 non-default gate branches (scope no, outline 
 1. `sources`: three skills marked parallel, but there is no hand-off order: scholar-evaluation has nothing to evaluate until paper-lookup returns real papers. Parallel is wrong for scholar-evaluation.
 2. `sources` has no gate, so nothing forces the person to run real searches before `outline`. I stopped under rule 4, but the stage can pass with only placeholders.
 3. `polish` -> `scholar-evaluation` "Check the citations": the skill is a developmental review / rubric auditor, forbids prestige and citation-count judgments, no DOI check. It does not verify citations. literature-review (verify citations) or paper-lookup (identifier resolution) fit better.
-4. `polish` recipe writes to `./make-writing-human-output/`, not `./thesis-or-long-paper/`; the conductor never says to copy results back. The recipe also needs a `draft`: no instruction says which chapter or all.
+4. `polish` autopilot writes to `./make-writing-human-output/`, not `./thesis-or-long-paper/`; the conductor never says to copy results back. The autopilot also needs a `draft`: no instruction says which chapter or all.
 5. `chapter` has no way to say which chapter is next and no loop counter; STATE.md has no "chapters done / remaining" field.
 6. `defence` -> presenting-conference-talks assumes a compiled paper, Beamer/LaTeX and an ML conference; pptx assumes pptxgenjs/node. A thesis defence needs neither.
 
@@ -22,7 +22,7 @@ All source entries (EX-1..EX-5), the literature review content, interview answer
 
 ## Suggested edits to orchestration.json
 1. stage `sources`: set `"parallel": false`, order `paper-lookup`, `literature-review`, then replace `scholar-evaluation` with `literature-review` goal "Verify every citation (DOI check) and flag any unverifiable entry"; add a gate `{"ask":"Have you reviewed the real sources and are they the ones you will cite?","options":{"yes":"outline","no":"sources"}}`.
-2. stage `polish`: change the second run item to `{"skill":"literature-review","goal":"Check the citations: verify each DOI and reference format."}` (skill is in the final set); add a `goal` to the recipe item: "Run on one chapter at a time; copy final.md results into ./thesis-or-long-paper/".
+2. stage `polish`: change the second run item to `{"skill":"literature-review","goal":"Check the citations: verify each DOI and reference format."}` (skill is in the final set); add a `goal` to the autopilot item: "Run on one chapter at a time; copy final.md results into ./thesis-or-long-paper/".
 3. stage `chapter`: add goal text "Ask which chapter from outline.md; adapt the skill's ML-oriented guides to the person's field; keep a list of chapters done in STATE.md."
 4. stage `defence`: replace `presenting-conference-talks` goal with "Use only for the structure of the talk and speaker notes; skip Beamer/LaTeX"; keep `pptx`; add fallback "if no pptx tooling, write slides.md outline".
 5. templates/STATE.md: add fields "Chapters done:", "Offline tasks for the person:".

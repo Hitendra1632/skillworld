@@ -83,8 +83,8 @@
    "goal": "Plan, test first, implement, review. Repeat per slice.",
    "run": [
     {
-     "recipe": "ship-a-feature",
-     "how": "The spec already exists: skip the recipe's spec step and its pull request and launch steps. Plan one slice, write tests first, implement, review. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+     "autopilot": "ship-a-feature",
+     "how": "The spec already exists: skip the autopilot's spec step and its pull request and launch steps. Plan one slice, write tests first, implement, review. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
     }
    ],
    "saves": [

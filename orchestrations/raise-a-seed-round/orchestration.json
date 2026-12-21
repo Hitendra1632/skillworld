@@ -68,8 +68,8 @@
    "title": "Investor deck",
    "run": [
     {
-     "recipe": "data-to-board-deck",
-     "how": "Hand the recipe the model, metrics.md and story.md, and ask for an investor deck with Problem, Market, Team and Ask slides. Copy its output into the workflow folder."
+     "autopilot": "data-to-board-deck",
+     "how": "Hand the autopilot the model, metrics.md and story.md, and ask for an investor deck with Problem, Market, Team and Ask slides. Copy its output into the workflow folder."
     }
    ],
    "saves": [
@@ -115,7 +115,7 @@
    "repeat": "monthly",
    "run": [
     {
-     "recipe": "investor-update"
+     "autopilot": "investor-update"
     }
    ],
    "saves": [

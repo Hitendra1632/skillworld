@@ -1,0 +1,113 @@
+{
+  "slug": "pricing-page",
+  "title": "Build a pricing page from scratch",
+  "one_liner": "Choose your plans and prices, add a guarantee, write the pricing page and plan a simple price test.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "product_brief",
+      "ask": "In two or three sentences: what does your product do, and who uses it? Example: \"A rota app for small cafes; staff swap shifts and the owner approves.\"",
+      "required": true
+    },
+    {
+      "name": "current_customers",
+      "ask": "Does anyone pay you today? If yes, say how much, in which currency, per month or per year, and how big each customer is, including your smallest and biggest (for example \"1 café with 5 staff pays $20 a month\"). If nobody pays yet, write \"none\", or \"none, I think\" if unsure; I will keep your wording. You can skip this.",
+      "required": false
+    },
+    {
+      "name": "competitor_prices",
+      "ask": "What do similar products or alternatives charge? Example: \"Tool X is about $30 a month\". Say per month or per user if you know. A guess is fine; I will mark it [to confirm]. Skip if you do not know.",
+      "required": false
+    },
+    {
+      "name": "customer_feedback",
+      "ask": "Has anyone said anything about price? For example \"is it free\", \"too expensive\" or a number they would pay. Paste only what a customer said about money or whether it is free, in their exact words; messages about problems or features belong elsewhere. Or write \"nobody\". You can skip this.",
+      "required": false
+    },
+    {
+      "name": "traffic",
+      "ask": "About how many people visit your site per month, how many sign up, and are those sign-ups paid or free? Example: \"500 visitors, 20 free sign-ups\". If you do not know, write \"don't know\"; that is fine and I will plan a different kind of test.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "pricing-plan.md",
+    "guarantee.md",
+    "pricing-page-copy.md",
+    "price-test-plan.md"
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "skill": "pricing",
+      "goal": "Choose what you charge for, 2 or 3 plans, and a first price for each.",
+      "takes": [
+        "product_brief",
+        "current_customers",
+        "competitor_prices",
+        "customer_feedback"
+      ],
+      "produces": "pricing-plan.md",
+      "checkpoint": true,
+      "how": "Write pricing-plan.md directly, no web search. Label prices 'starting price, not final'. Give every plan its own basis line ('Solo: <basis>. Team: <basis>'). Say 'a little under X' only if the number really is under X; otherwise 'my guess, no basis [to confirm]'. Never stretch one competitor number to a far-off plan. Quote only typed words; a hedged answer stays [to confirm: you said \"I think\"]; unknown traffic is 'unknown'. Who pays: only if typed, else [to confirm: who pays you?]. Plan audiences from the brief only; size boundaries typed numbers only. Say once what [to confirm] means."
+    },
+    {
+      "id": "guarantee",
+      "skill": "offers",
+      "goal": "Add a fair guarantee and answer the main worries buyers have about paying.",
+      "takes": [
+        "product_brief",
+        "pricing-plan.md"
+      ],
+      "produces": "guarantee.md",
+      "checkpoint": true,
+      "how": "Show guarantee.md first, with refund, cancel-any-time, monthly/yearly and fees all '[to confirm: not asked yet]'. Ask the four together; question 1: 'Will you offer a refund? If yes, how many days, counted from when (day they pay, sign up, first use)?' '14 days i guess' becomes 'within 14 days [to confirm: 14 days of what?] [to confirm: you said \"I guess\"]'; 'of paying' or 'from sign-up' only once typed. Compare refund lines with the typed answer before showing. Added worries: 'assumption: buyers may ask this'."
+    },
+    {
+      "id": "copy",
+      "skill": "copywriting",
+      "goal": "Write the words for the pricing page: headline, plan cards, comparison, questions and buttons.",
+      "takes": [
+        "product_brief",
+        "pricing-plan.md",
+        "guarantee.md"
+      ],
+      "produces": "pricing-page-copy.md",
+      "checkpoint": true,
+      "how": "Write pricing-page-copy.md plus one plain situation line; notes go in chat. Say once that [NEED: ...] marks proof only the person can supply. Use only facts from the files and brief; invent no counts or testimonials. Every sentence restating a refund, guarantee or price, including Questions and comparison cells, carries the same start point, number and [to confirm] hedge as guarantee.md and pricing-plan.md. Keep unconfirmed basis or billing period out of the headline. Pick-line: confirmed boundaries only, else 'Pick by how many staff use it [to confirm: where Small ends]'. Reread for fragments like 'within 14 days .' before showing."
+    },
+    {
+      "id": "test",
+      "skill": "ab-testing",
+      "goal": "Plan a simple, honest test of your first price with real people; with few customers this is a short set of conversations.",
+      "takes": [
+        "pricing-plan.md",
+        "pricing-page-copy.md",
+        "traffic"
+      ],
+      "produces": "price-test-plan.md",
+      "checkpoint": false,
+      "how": "Write price-test-plan.md in plain English: one question, versions, what to count, how many people, when to stop. Keep hedges and unknowns as given; unknown traffic is never zero. If traffic is given, ask whether sign-ups are paid or free. If blank, unknown or customers few: name no counts, say a page test needs far more visitors, plan 10 to 15 conversations asking 'would you choose a plan today: yes, maybe or no?' before showing prices. Never invent a second price. Offer nothing beyond the four files. Final message, one item per line: Result (one line, at most 3 hedges named) / Folder / Files / Open (each [to confirm] once) / First thing to do (one concrete action) / One decision / Next autopilots: customer-interview-kit and competitor-teardown, saying which first. A bare 'yes' to a Next autopilot: ask which."
+    }
+  ],
+  "fallbacks": {
+    "plan": [
+      "offers",
+      "paywalls"
+    ]
+  },
+  "first_prompt": "Run the pricing-page autopilot. My product is: <describe what you sell and who buys it>",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "related": [
+    "customer-interview-kit",
+    "competitor-teardown"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
+}

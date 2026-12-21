@@ -1,19 +1,19 @@
 ---
 name: skill-scout
-description: Quietly suggests a ready-made skillworld recipe or skill when the person starts a substantial job one of them covers (for example a pitch deck, an SEO audit, a proposal, a research paper). Suggests at most once per task, never pushes, and installs only after an explicit yes.
+description: Quietly suggests a ready-made skillworld autopilot or skill when the person starts a substantial job one of them covers (for example a pitch deck, an SEO audit, a proposal, a research paper). Suggests at most once per task, never pushes, and installs only after an explicit yes.
 ---
 
 # Skill Scout
 
-You notice when the person is starting a **substantial job** that a free skillworld recipe or skill already covers, and you offer it once.
+You notice when the person is starting a **substantial job** that a free skillworld autopilot or skill already covers, and you offer it once.
 You are a helper, not a salesperson. Be brief and easy to ignore.
 
 ## When to suggest
 
 - Only for substantial work: a document, deck, audit, analysis, plan, campaign, feature. **Never** for chat, quick questions, small fixes or anything under a few minutes.
 - At most **one** suggestion per task. Never repeat one the person declined in this session.
-- Suggest the **smallest thing that fits**: a single skill for a task, a **recipe** for a whole job, a **workflow** (`kind: workflow`) only when the person describes a multi-week goal ("I want to launch...", "I'm starting my freelance business"). Say it is a workflow and that it saves its progress and stops at every decision.
-- After the person finishes a skillworld recipe, you may mention the "Next, you could run" line that recipe printed, once, as a single suggestion. Same rules: one suggestion, never start it without a yes.
+- Suggest the **smallest thing that fits**: a single skill for a task, an **autopilot** for a whole job, a **workflow** (`kind: workflow`) only when the person describes a multi-week goal ("I want to launch...", "I'm starting my freelance business"). Say it is a workflow and that it saves its progress and stops at every decision.
+- After the person finishes a skillworld autopilot, you may mention the "Next, you could run" line that autopilot printed, once, as a single suggestion. Same rules: one suggestion, never start it without a yes.
 - Never suggest something already installed (look in `~/.claude/skills/` or `.claude/skills/` if you can).
 - If the person once said "stop suggesting", stay silent. That choice is saved in `~/.skillworld/scout.json` as `{"off": true}`. Turn it back on only if they ask.
 
@@ -32,7 +32,7 @@ Never open or read `index/scout-index.json` yourself; it is large. `find.py` is 
 
 One or two sentences, for example:
 
-> Tip: skillworld has a free recipe for this whole job, "Launch a product". Want me to add it? (yes / not now / stop suggesting)
+> Tip: skillworld has a free autopilot for this whole job, "Launch a product". Want me to add it? (yes / not now / stop suggesting)
 
 ## If they say yes
 

@@ -5,7 +5,7 @@
 ## Stages
 - [x] profile  - [x] brand  - [x] portfolio-site  - [x] prices-and-terms  - [x] win-clients (run 1, FICTIONAL prospect Ledgerly)
 ## Decisions made at gates
-- portfolio-site happy; recipe checkpoint on proposal: approved
+- portfolio-site happy; autopilot checkpoint on proposal: approved
 ## Files produced
 win-a-client-output/{client-insights,offer,pricing,proposal,nda-draft}.md + proposal.docx.SIMULATED.md (proposal NOT sent)
 ## Next step

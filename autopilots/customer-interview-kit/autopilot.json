@@ -1,0 +1,118 @@
+{
+  "slug": "customer-interview-kit",
+  "title": "Customer interview kit",
+  "one_liner": "Get everything you need to talk to customers: a call script, an invite message, a notes sheet and a written backup questionnaire.",
+  "audience": "founder",
+  "time_estimate": "35 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "product_idea",
+      "ask": "What are you building or thinking of building, and for whom? Two or three sentences about the person and their problem, not a feature list. For example: \"A tool that helps freelance designers chase late invoices.\"",
+      "required": true
+    },
+    {
+      "name": "who_to_talk_to",
+      "ask": "Who do you want to talk to? Give their job or situation and a rough age if you know it, for example \"freelance designers who bill by the project\". For parents, the children's ages help too. A guess is fine.",
+      "required": true
+    },
+    {
+      "name": "where_to_find_them",
+      "ask": "Where could you find these people? Name any groups, communities, customers or contacts, for example \"a local parents Facebook group\". If you know none yet, say skip and I will suggest one starting action.",
+      "required": false
+    },
+    {
+      "name": "biggest_doubt",
+      "ask": "What is the one thing you most fear people will say, for example \"I would never pay for this\"? Say skip if you do not know.",
+      "required": false
+    },
+    {
+      "name": "call_length",
+      "ask": "How long should each call be? Most first calls are 20 to 30 minutes. Say skip to use 30.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "interview-script.md",
+    "outreach-message.md",
+    "notes-template.md",
+    "followup-questionnaire.md"
+  ],
+  "steps": [
+    {
+      "id": "script",
+      "skill": "customer-research",
+      "goal": "Write the call script: opening, questions about what people did in the past, and a close that asks who else to talk to.",
+      "takes": [
+        "product_idea",
+        "who_to_talk_to",
+        "biggest_doubt",
+        "call_length"
+      ],
+      "produces": "interview-script.md",
+      "checkpoint": true,
+      "how": "Write interview-script.md: 8 to 10 numbered questions, the last 'anything I should have asked?'; one ask each, no pitching, leading wording or example answers. Past event: yes/no, then 'If yes: tell me about the last time'. Opening: why you call, no right answers, not selling, '[recording question: to confirm]'. Self-check before the checkpoint: compare each question's topic with the nouns and facts in product_idea, who_to_talk_to and biggest_doubt; tag '[added by me: keep or cut?]' every topic not there (changes, cancellations, pricing, tools, volume, frequency), however natural. Only opening-pattern, where-it-came-in, who-else and anything-else need no tag. Mark the 2 doubt-testing questions, or say the doubt was skipped. Checkpoint: ask 'Keep question N? yes / cut' per tag; no answer keeps, say so once; apply answers, strip all tags. Ask 'Will you record calls? Ask permission each call.'; no or unsure deletes the recording line. In chat never claim you used only the user's words or that nothing is leading. Plan names: call script, invite message, notes sheet, written backup. Length: N questions at about 2 minutes each."
+    },
+    {
+      "id": "invite",
+      "skill": "copywriting",
+      "goal": "Write a short, friendly message to invite people to a call, plus a list of places to find the first 10.",
+      "takes": [
+        "who_to_talk_to",
+        "where_to_find_them",
+        "call_length",
+        "interview-script.md"
+      ],
+      "produces": "outreach-message.md",
+      "checkpoint": true,
+      "how": "Write outreach-message.md: one email, one short DM (greets [NAME]), then numbered places, up to 5, or 1 to 3 if where_to_find_them is skipped; aim for 10 people; each place gets one line on how to ask. Copy audience wording from who_to_talk_to ('maybe 30 to 40' becomes 'around 30 to 40'); add no meal, frequency or segment not named. Same call length everywhere (default 30). No 'research study', pitch, gift or unstated promise. End email and DM with 'If you prefer, I can send a short written version instead.' Sign [YOUR NAME]. Named places: 'Your <group type>: [group name: to confirm]'. A group post is a short DM without [NAME]. Skipped places: place 1 'message 5 people you know who fit'; at most one more 'If you are in one: <group type from who_to_talk_to> [group name: to confirm]', never a near-duplicate; then 'If you do not know 5 who fit, ask a friend to introduce you to one.' and a line asking the user to name any group they belong to."
+    },
+    {
+      "id": "notes",
+      "skill": "product-manager-toolkit",
+      "goal": "Make a one-page notes sheet to fill in during each call so the answers can be compared later.",
+      "takes": [
+        "product_idea",
+        "interview-script.md"
+      ],
+      "produces": "notes-template.md",
+      "checkpoint": false,
+      "how": "Write notes-template.md directly from the skill's interview guide. One block per kept script question, in script order: number, short title in the user's words, 3 lines holding only '.', then 'Quote: ____'. The 'who else' question gets only 'Name / how to reach: ____'. About 45 to 60 lines; shorten titles, never blanks; add no blocks beyond the script's. Add 'Recorded with permission: yes / no' only if the script keeps the recording line. In chat, one line: each '.' is a blank line to write on; call it 'a place to write what each person said and one quote'. Say only what the person needs next; no step bookkeeping."
+    },
+    {
+      "id": "questionnaire",
+      "skill": "to-questionnaire",
+      "goal": "Write a short written questionnaire for people who cannot get on a call, show it and the notes sheet in full, and give the folder path and the first action.",
+      "takes": [
+        "product_idea",
+        "who_to_talk_to",
+        "interview-script.md"
+      ],
+      "produces": "followup-questionnaire.md",
+      "checkpoint": true,
+      "how": "Follow to-questionnaire's SKILL.md directly (no publishing, no interview, no chat mention of that). Write followup-questionnaire.md: 5 to 6 numbered questions on kept script topics, same order and wording, with an answer stub; one ask each; no example answers or closing 'anything else?'. No script numbers in respondent text; put them under '## For you only: delete this section before sending (which form question matches which script question)'. Headers: Purpose (topic only), From, To, How your answers will be used. Context: 'If a call is not a good fit, this short written version asks about the main topics.' Use [DATE], [YOUR NAME], [YOUR PRIVACY NOTE]; only 'Short answers are fine.' End with how to send answers back. Checkpoint: one line that 'For you only' is never seen by respondents; show this file, then notes-template.md, in full. Privacy note example 'I will read your answers myself.', labelled 'edit it so it is true for you'. Ending order: one-line result; the one next action: 'Fill [YOUR NAME] and [NAME], then message 5 friends who fit with the short DM' (or post the invite in the first named place), then book 3 calls, then 5 to 8; full absolute folder path; files are plain text to paste into an email or doc; blanks: 'fill once' ([YOUR NAME], [DATE], privacy note) and 'fill for each message' ([NAME]); the recording default. Do not say what you have not started."
+    }
+  ],
+  "fallbacks": {
+    "script": [
+      "product-manager-toolkit",
+      "interview-me"
+    ],
+    "invite": [
+      "customer-research"
+    ]
+  },
+  "first_prompt": "Run the customer-interview-kit autopilot. I am building: <describe your idea> and I want to talk to: <who>",
+  "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "starter",
+  "related": [
+    "validate-an-idea",
+    "user-research-synthesis",
+    "competitor-teardown"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
+}

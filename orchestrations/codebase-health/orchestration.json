@@ -26,13 +26,13 @@
    "title": "Map and audit",
    "run": [
     {
-     "recipe": "inherit-a-codebase"
+     "autopilot": "inherit-a-codebase"
     }
    ],
    "saves": [
     "map-and-risks.md"
    ],
-   "goal": "Copy the recipe's output files into the workflow folder."
+   "goal": "Copy the autopilot's output files into the workflow folder."
   },
   {
    "id": "backlog",

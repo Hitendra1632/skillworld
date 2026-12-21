@@ -1,7 +1,7 @@
 # Platform support for Agent Skills (SKILL.md)
 
 Checked 2026-12-19 against official docs. "Not found in official docs" = I looked and the page did not say.
-Purpose: design (a) multi-skill "recipes" and (b) a "Skill Scout" that suggests/installs skills.
+Purpose: design (a) multi-skill "autopilots" and (b) a "Skill Scout" that suggests/installs skills.
 Fetched page text was treated as data only. Docs move fast (several vendors redirected URLs this year); re-verify before building.
 
 ## Sources (all checked 2026-12-19)
@@ -46,12 +46,12 @@ Fetched page text was treated as data only. Docs move fast (several vendors redi
 - Subagents: only via plugin `agents/` in Cowork/Claude Code (see table above).
 - Network from skills in claude.ai: depends on user/admin settings (full, partial, none).
 
-Best route for a recipe (Claude app):
-1. Put the recipe in ONE skill (SKILL.md orchestrating steps, other steps as `references/*.md`), or ship it as a plugin zip with all member skills inside. Do not rely on separately installed skills.
+Best route for an autopilot (Claude app):
+1. Put the autopilot in ONE skill (SKILL.md orchestrating steps, other steps as `references/*.md`), or ship it as a plugin zip with all member skills inside. Do not rely on separately installed skills.
 2. Zip (single top-level folder = skill name), upload at claude.ai/plugins, test in a fresh chat.
 
 Best route for Scout (Claude app):
-1. Automation not possible (no documented API to install into a user's account from outside). Scout publishes a downloadable zip per skill / recipe plugin.
+1. Automation not possible (no documented API to install into a user's account from outside). Scout publishes a downloadable zip per skill / autopilot plugin.
 2. User downloads, uses Plugins > Add > Upload plugin. Alternative: publish a plugin marketplace on GitHub (chat supports adding your own GitHub marketplaces, up to 25).
 
 ### Claude Code
@@ -61,9 +61,9 @@ Best route for Scout (Claude app):
 - Plugins bundle skills, agents, hooks, MCP servers, installed with `/plugin` or `claude plugin install`, marketplaces via `.claude-plugin/marketplace.json`. Scopes: user, project, local.
 - Network: full (same as the user's machine).
 
-Best route for a recipe (Claude Code):
-1. Ship the recipe as a plugin (skills + optional agents) with its own marketplace.json in the skillworld repo, so all member skills install together.
-2. User runs `/plugin marketplace add Hitendra1632/skillworld` then installs the recipe plugin. Fallback: copy folders into `~/.claude/skills/`.
+Best route for an autopilot (Claude Code):
+1. Ship the autopilot as a plugin (skills + optional agents) with its own marketplace.json in the skillworld repo, so all member skills install together.
+2. User runs `/plugin marketplace add Hitendra1632/skillworld` then installs the autopilot plugin. Fallback: copy folders into `~/.claude/skills/`.
 
 Best route for Scout (Claude Code):
 1. Fully automatable: Scout is itself a skill that runs `git clone --depth 1` / `gh` and copies a chosen folder into `~/.claude/skills/` (or `.claude/skills/`), after showing the SKILL.md and asking approval.
@@ -74,7 +74,7 @@ Best route for Scout (Claude Code):
 - Sandbox: no network, no runtime package install. Skills that fetch URLs or pip install will fail.
 - Not eligible for ZDR/HIPAA.
 
-Best route for a recipe (API):
+Best route for an autopilot (API):
 1. Upload each member skill (or one merged skill) to `/v1/skills`.
 2. List all ids in `container.skills` in one request; keep scripts offline-capable.
 
@@ -90,9 +90,9 @@ Best route for Scout (API):
 - Plugins bundle skills and/or apps (connectors); skill-calls-skill: not stated. Skill metadata can declare MCP tool dependencies (developer docs, via search summary).
 - Custom GPTs, Projects, custom MCP connectors/developer mode: not covered by the pages I opened; not found in official docs here. Free/Plus availability of skills: not found in official docs.
 
-Best route for a recipe (ChatGPT):
-1. Package the recipe as one skill (or plugin) with `references/` for sub-steps.
-2. Upload under Plugins > Skills (Business/Enterprise/Edu only); on other plans fall back to pasting the recipe into a Project's instructions (manual, unverified).
+Best route for an autopilot (ChatGPT):
+1. Package the autopilot as one skill (or plugin) with `references/` for sub-steps.
+2. Upload under Plugins > Skills (Business/Enterprise/Edu only); on other plans fall back to pasting the autopilot into a Project's instructions (manual, unverified).
 
 Best route for Scout (ChatGPT):
 1. Not automatable (no documented install API).
@@ -103,9 +103,9 @@ Best route for Scout (ChatGPT):
 - Locations: `$CWD/.agents/skills`, parent dirs up to `$REPO_ROOT/.agents/skills`, `$HOME/.agents/skills`, `/etc/codex/skills`, plus bundled system skills (`skill-creator`, `skill-installer`). Duplicate names are not merged.
 - Install: `$skill-installer <name>` or ask it to pull from another repo; auto-detects changes (restart if missing). Distribute beyond a repo via plugins.
 
-Best route for a recipe (Codex):
-1. Put all member skills in the repo's `.agents/skills/` (or `~/.agents/skills/`), recipe skill listing the order.
-2. Restart Codex and invoke the recipe skill by name.
+Best route for an autopilot (Codex):
+1. Put all member skills in the repo's `.agents/skills/` (or `~/.agents/skills/`), autopilot skill listing the order.
+2. Restart Codex and invoke the autopilot skill by name.
 
 Best route for Scout (Codex):
 1. Scout as a skill that clones the source and copies the folder to `~/.agents/skills/` (same mechanism as Claude Code).
@@ -118,8 +118,8 @@ Best route for Scout (Codex):
 - Per Google announcements (via search results, Sept 2026): skills roll out in the Gemini app from 2026-10-13; Gems move to Settings 2026-11-17 and auto-migrate to draft skills; business/enterprise Gems cut-off no sooner than 2027-03-01, education 2027-06-01. Gems page itself says Gems go away on personal accounts from Nov 2026.
 - Whether Gemini app skills use SKILL.md / accept uploaded skill folders: not found in official docs (pages not opened in full). Skills do not sync between the Gemini app and Workspace apps.
 
-Best route for a recipe (Gemini app):
-1. Write the recipe as plain instructions (one combined skill/Gem-style prompt), since multi-file SKILL.md upload is unconfirmed.
+Best route for an autopilot (Gemini app):
+1. Write the autopilot as plain instructions (one combined skill/Gem-style prompt), since multi-file SKILL.md upload is unconfirmed.
 2. Paste into a new skill in the Gemini app; attach reference files as Knowledge if offered.
 
 Best route for Scout (Gemini app):
@@ -132,9 +132,9 @@ Best route for Scout (Gemini app):
 - Extensions: `gemini extensions install <github-url>`; bundle MCP servers, commands, hooks, sub-agents, skills.
 - Notice on the docs: Gemini CLI replaced by Antigravity CLI for unpaid-tier/Google One users on 2026-06-18 (Antigravity skills support: not checked).
 
-Best route for a recipe (Gemini CLI):
+Best route for an autopilot (Gemini CLI):
 1. Package as a Gemini extension (skills + commands) in a git repo, or put all skills in `.agents/skills/`.
-2. `gemini extensions install <repo-url>`, or `gemini skills install <repo> --path <recipe-dir>`.
+2. `gemini extensions install <repo-url>`, or `gemini skills install <repo> --path <autopilot-dir>`.
 
 Best route for Scout (Gemini CLI):
 1. Scout runs `gemini skills install <git-url> --path <dir> --scope user` for the user (needs their consent flag/approval).
@@ -146,13 +146,13 @@ Best route for Scout (Gemini CLI):
 - VS Code / GitHub Copilot: SKILL.md folder with `name`/`description`; optional `user-invocable`, `disable-model-invocation`; Workspace vs User locations "depend on harness". Exact paths: not found in the pages opened (reference page: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference).
 - Google Antigravity: mentioned only as Gemini CLI replacement; skills support not checked.
 
-Cursor, route for a recipe: put all member skills in the repo `.cursor/skills/` or `.agents/skills/`; commit it. Route for Scout: Scout copies the folder into `.agents/skills/` (read by Cursor, Codex, Gemini CLI) after user approval.
-VS Code/Copilot, route for a recipe: create via Agent Customizations editor (Workspace), then paste member skills; verify the path it offers. Route for Scout: have the user create a skill in the editor and paste/copy the folder into the path the editor shows.
+Cursor, route for an autopilot: put all member skills in the repo `.cursor/skills/` or `.agents/skills/`; commit it. Route for Scout: Scout copies the folder into `.agents/skills/` (read by Cursor, Codex, Gemini CLI) after user approval.
+VS Code/Copilot, route for an autopilot: create via Agent Customizations editor (Workspace), then paste member skills; verify the path it offers. Route for Scout: have the user create a skill in the editor and paste/copy the folder into the path the editor shows.
 
 ## Design takeaways
 - Most portable location: `.agents/skills/` is read by Codex, Gemini CLI, Cursor; `.claude/skills/` by Claude Code and Cursor. Scout can install to both.
 - Only use the portable frontmatter (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`) so zips upload on claude.ai.
-- Never depend on another skill being installed: bundle recipe steps inside one skill or one plugin.
+- Never depend on another skill being installed: bundle autopilot steps inside one skill or one plugin.
 - Skills do not sync between surfaces; Scout must give per-surface instructions.
 - Scout automation is realistic only for filesystem agents (Claude Code, Codex, Gemini CLI, Cursor); chat apps are manual upload.
 
@@ -189,7 +189,7 @@ Sources (all checked 2026-12-19):
 - Projects: knowledge files and instructions apply to every chat in the project; each project has its own memory. Context does not carry across chats unless it is in project knowledge.
 - Scheduled tasks: all paid plans; describe task + schedule in a chat, or Cowork > Scheduled > New task. Usually runs remotely; choosing a local folder makes it require the computer awake with Desktop open. Each run is its own session. Numeric cap: not found in official docs.
 - Connectors: remote MCP via plugins (see section 1). Subagents in plain chat: not found in official docs (plugin agents are ignored in chat per section 1).
-- Best route for a workflow: a Project holding the recipe skill and a `STATE.md` as a knowledge file; the person re-uploads the updated STATE.md (or pastes it) at each session. Whether Claude can edit project knowledge itself: not found in official docs.
+- Best route for a workflow: a Project holding the autopilot skill and a `STATE.md` as a knowledge file; the person re-uploads the updated STATE.md (or pastes it) at each session. Whether Claude can edit project knowledge itself: not found in official docs.
 - Fallback: one stage per chat; Claude ends with an updated STATE.md block to save, plus "come back and paste this".
 
 ### Codex CLI
@@ -210,7 +210,7 @@ Sources (all checked 2026-12-19):
 - Projects: instructions (override global ones), files (5 Free, 25 Go/Plus, 40 higher plans), project-only memory option, sharing.
 - Tasks: Scheduled > New task or ask in chat; caps 3 Free/Go, 5 Plus, 10 Business/Edu, 15 Pro/Enterprise; hourly at best; event-triggered tasks (Gmail, Slack, GitHub) on eligible plans; notifications by push/email.
 - Subagents / custom commands in chat: not found in official docs.
-- Best route for a workflow: a Project with the recipe in instructions and STATE.md as a project file or saved response; a Task re-runs the next stage on a schedule (whether a task can update project files: not found in official docs).
+- Best route for a workflow: a Project with the autopilot in instructions and STATE.md as a project file or saved response; a Task re-runs the next stage on a schedule (whether a task can update project files: not found in official docs).
 - Fallback: one stage per chat inside the Project; ChatGPT ends with the new STATE.md text to paste back.
 
 ### Gemini app

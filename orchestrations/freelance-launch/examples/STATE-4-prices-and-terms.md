@@ -10,6 +10,6 @@
 ## Files produced
 offers.md, pricing.md (EXAMPLE amounts), nda-draft.md (placeholders, lawyer review)
 ## Next step
-Stage 5 win-clients: needs a real prospect (client_info) each week. Run recipe once with a FICTIONAL prospect.
+Stage 5 win-clients: needs a real prospect (client_info) each week. Run autopilot once with a FICTIONAL prospect.
 ## Rhythm
 (not set)

@@ -2,6 +2,10 @@
 
 ## 2026-12-21
 
+- Recipes are now Autopilots. Same free jobs, new name: start one with /autopilot <name> ("run the <name> recipe" still works), install with --autopilot (--recipe still works), and old /recipes/ links redirect to /autopilots/.
+
+## 2026-12-21
+
 - ➕ entered final set: `alirezarezvani/claude-skills::competitive-intel`
 - ➖ left final set: `alirezarezvani/claude-skills::chief-ai-officer-advisor`
 

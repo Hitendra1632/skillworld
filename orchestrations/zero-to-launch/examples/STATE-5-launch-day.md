@@ -9,6 +9,6 @@
 ## Files produced
 S1-* ... S5-launch-checklist.md
 ## Next step
-Stage 6 first run: content-week recipe then metrics review. Need from Maya: topic/audience, goal, website (none).
+Stage 6 first run: content-week autopilot then metrics review. Need from Maya: topic/audience, goal, website (none).
 ## Rhythm
 (not set)

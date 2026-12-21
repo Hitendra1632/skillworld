@@ -26,8 +26,8 @@ Saved by the workflow after every stage. On a new session, read this file first 
 ## Next step
 Say which stage is next and what you need from the person.
 
-## Recipe answers and loop counts
-(what the person told each recipe; which run number each looping or repeating stage is on)
+## Autopilot answers and loop counts
+(what the person told each autopilot; which run number each looping or repeating stage is on)
 
 ## Slices, batches or chapters (done / next)
 (for stages that loop by gate)

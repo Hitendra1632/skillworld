@@ -16,6 +16,6 @@
 ## Files produced
 S1-*, S2-positioning.md, S2-pricing.md
 ## Next step
-Stage 3 brand kit recipe. Need from Maya: "what should it feel like" (we have: calm, friendly) and which banners (LinkedIn? Instagram?).
+Stage 3 brand kit autopilot. Need from Maya: "what should it feel like" (we have: calm, friendly) and which banners (LinkedIn? Instagram?).
 ## Rhythm
 (not set)

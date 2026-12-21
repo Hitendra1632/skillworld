@@ -1,4 +1,4 @@
-# Lead 2: Marco Reyes (fictional commercial photographer) (recipe win-a-client steps 1-3)
+# Lead 2: Marco Reyes (fictional commercial photographer) (autopilot win-a-client steps 1-3)
 Input client_info (EXAMPLE notes from a call): invoices agencies, ~250 transactions a month, wants quarterly review, VAT/sales-tax unsure.
 Insights (customer-research): need = fewer hours on admin and no year-end panic. Quote-style evidence is Priya's notes only, none invented.
 Offer (offers): S2 offer, scope adjusted to tier Plus.

@@ -85,13 +85,13 @@ fetch('skills.json').then(function(r){return r.json()}).then(function(d){data=d;
 
 var mo=$('#more');if(mo)mo.addEventListener('click',function(){state.lim+=PAGE;apply()});
 var rg=$('#rgrid');
-function recipeFilter(){if(!rg)return;var qs=words(state.q).filter(function(w){return !STOP[w]}),shown=0;
+function autopilotFilter(){if(!rg)return;var qs=words(state.q).filter(function(w){return !STOP[w]}),shown=0;
   $$('.rc',rg).forEach(function(c){var t=c.getAttribute('data-t'),ok=qs.every(function(w){if(t.indexOf(w)>-1)return true;var al=(SYN[w]||'').split(' ').filter(Boolean);return al.some(function(x){return t.indexOf(x)>-1})});if(qs.length&&c.hasAttribute('data-dup'))ok=false;c.hidden=!ok;if(ok)shown++});
   $$('.sec',rg).forEach(function(s){s.hidden=qs.length>0&&!$$('.rc',s).some(function(c){return !c.hidden})});
   $$('[data-hide-search]').forEach(function(x){x.hidden=qs.length>0});var sn=$('#secnav');if(sn)sn.hidden=qs.length>0;
   var re=$('#rempty');if(re)re.hidden=shown!==0||!qs.length}
-var q=$('#q');q.addEventListener('input',function(){state.q=q.value.trim();recipeFilter();$$('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});if(data)apply()});
-$$('.chip').forEach(function(c){c.addEventListener('click',function(){q.value=c.textContent;state.q=c.textContent;recipeFilter();$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});state.g='';state.v='';sync();apply();recipeFilter();($('#recipes')||$('#list')).scrollIntoView()})});
+var q=$('#q');q.addEventListener('input',function(){state.q=q.value.trim();autopilotFilter();$$('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});if(data)apply()});
+$$('.chip').forEach(function(c){c.addEventListener('click',function(){q.value=c.textContent;state.q=c.textContent;autopilotFilter();$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});state.g='';state.v='';sync();apply();autopilotFilter();($('#autopilots')||$('#list')).scrollIntoView()})});
 var vt={};
 function subs(){var box=$('#subs');box.innerHTML='';if(!state.g||!data){box.hidden=true;return}
   var seen={},list=[];data.forEach(function(s){if(s.g===state.g&&!seen[s.v]){seen[s.v]=1;vt[s.v]=s.vtitle;list.push(s.v)}});

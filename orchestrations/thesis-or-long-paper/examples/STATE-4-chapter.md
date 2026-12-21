@@ -22,7 +22,7 @@
 - scope.md, sources.md, literature-review.md, outline.md, chapter-1-introduction.md, chapter-2-method.md
 
 ## Next step
-Stage 5: polish. For this test the recipe runs on chapter 1 only.
+Stage 5: polish. For this test the autopilot runs on chapter 1 only.
 
 ## Rhythm (repeating stages only)
 (not set)

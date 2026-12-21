@@ -1,7 +1,7 @@
 # Skill Scout
 
 A small, free skill that notices when you start a substantial job (a pitch deck, an SEO audit, a proposal) that a skillworld
-recipe or skill already covers, and offers it once. It never pushes, and it installs only after an explicit yes.
+autopilot or skill already covers, and offers it once. It never pushes, and it installs only after an explicit yes.
 Setup per platform is below. What each platform really supports is recorded in [`docs/PLATFORMS.md`](../docs/PLATFORMS.md) (checked 2026-12-19).
 
 ## Claude Code (and other tools that read `~/.claude/skills`)
@@ -16,7 +16,7 @@ Setup per platform is below. What each platform really supports is recorded in [
 
 1. Download `skill-scout.zip` from https://hitendra1632.github.io/skillworld/downloads/skill-scout.zip
 2. In Claude: Plugins, Add, Upload plugin, choose the ZIP. (Turn on Code execution and file creation first.)
-3. Scout suggests a recipe or skill and gives you the download link and the three upload steps.
+3. Scout suggests an autopilot or skill and gives you the download link and the three upload steps.
 
 *Automatic:* suggesting only. The app cannot install a skill from inside a chat, so you upload the ZIP yourself.
 
@@ -26,7 +26,7 @@ ChatGPT does not load SKILL.md files the way Claude does, so this is a guide, no
 
 1. Create a Custom GPT (or a Project) and paste the text from [`adapters/chatgpt/instructions.md`](adapters/chatgpt/instructions.md).
 2. Optionally add https://hitendra1632.github.io/skillworld/scout-index.json to its knowledge, or paste the compact top-100 list from the same folder.
-3. When it suggests a recipe, it can run the steps from its own instructions or link you to the download.
+3. When it suggests an autopilot, it can run the steps from its own instructions or link you to the download.
 
 *Automatic:* suggesting only.
 
@@ -35,7 +35,7 @@ ChatGPT does not load SKILL.md files the way Claude does, so this is a guide, no
 Same idea: a guide, not a true install.
 
 1. Create a Gem and paste the text from [`adapters/gemini/instructions.md`](adapters/gemini/instructions.md).
-2. Ask it for a job; it suggests a recipe or skill and links to the page.
+2. Ask it for a job; it suggests an autopilot or skill and links to the page.
 3. Gemini CLI users can install skills directly: `gemini skills install <git-url> --path <dir> --scope user` (it asks for your consent).
 
 *Automatic:* suggesting only in the Gemini app; the CLI can install.

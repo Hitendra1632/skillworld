@@ -12,6 +12,6 @@
 ## Files produced
 - model-v1.csv, model.csv, metrics.md, story.md
 ## Next step
-Stage 3: investor deck via the data-to-board-deck recipe. Person must fill the [NEED] items in story.md (market count, customer evidence, use of funds).
+Stage 3: investor deck via the data-to-board-deck autopilot. Person must fill the [NEED] items in story.md (market count, customer evidence, use of funds).
 ## Rhythm (repeating stages only)
 (not set)

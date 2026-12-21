@@ -6,7 +6,7 @@ Map and audit a codebase, rank the risks, fix them in test-first batches, tighte
 
 ## Stages
 
-1. **Map and audit**: Inherit a codebase recipe
+1. **Map and audit**: Inherit a codebase autopilot
 2. **Risk-ranked backlog**: triage, security-audit
 3. **Fix one batch**: test-driven-development, code-simplification
 4. **CI and docs**: ci-cd-and-automation, documentation-and-adrs

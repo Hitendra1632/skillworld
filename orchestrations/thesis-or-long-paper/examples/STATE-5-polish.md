@@ -11,11 +11,11 @@
 
 ## Stages
 - [x] question  - [x] sources  - [x] outline  - [x] chapter
-- [x] polish: Polish and citations (recipe ran on ch 1 only; citation check FAILED on placeholders)
+- [x] polish: Polish and citations (autopilot ran on ch 1 only; citation check FAILED on placeholders)
 - [ ] defence
 
 ## Decisions made at gates
-- recipe checkpoint (humanizer): approved
+- autopilot checkpoint (humanizer): approved
 
 ## Files produced
 - scope.md, sources.md, literature-review.md, outline.md, chapter-1-introduction.md, chapter-2-method.md, polish/{scan,rewritten,humanized,final,citation-check}.md, final-draft.md

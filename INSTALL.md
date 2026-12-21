@@ -48,14 +48,14 @@ skillworld skips any skill whose scan shows risks, such as turning off permissio
 Official help page: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 
-## Recipes and Skill Scout
+## Autopilots and Skill Scout
 
-A **recipe** is one free pack that runs a whole job (a pitch deck, an SEO audit, a proposal) using several skills in order.
+An **autopilot** is one free pack that runs a whole job (a pitch deck, an SEO audit, a proposal) using several skills in order.
 
-- **Claude app:** open the recipe page on the website, download the ZIP, unzip it, then upload each ZIP inside (Plugins, Add, Upload plugin), starting with the one named `recipe-...`. Then paste the line shown on the page.
-- **Claude Code:** `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --recipe launch-a-product` (see all with `--list-recipes`). Windows: `.\install.ps1 -Recipe launch-a-product`.
+- **Claude app:** open the autopilot page on the website, download the ZIP, unzip it, then upload each ZIP inside (Plugins, Add, Upload plugin), starting with the one named `autopilot-...`. Then paste the line shown on the page.
+- **Claude Code:** `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --autopilot launch-a-product` (see all with `--list-autopilots`). Windows: `.\install.ps1 -Autopilot launch-a-product`.
 
-**Skill Scout** suggests a recipe or skill when you start a big job, and installs only after your yes: `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- skill-scout`. Setup for the Claude app, ChatGPT and Gemini is in [`scout/README.md`](scout/README.md).
+**Skill Scout** suggests an autopilot or skill when you start a big job, and installs only after your yes: `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- skill-scout`. Setup for the Claude app, ChatGPT and Gemini is in [`scout/README.md`](scout/README.md).
 
 ## Workflows
 
@@ -68,7 +68,7 @@ It stops at every decision and never publishes, sends or spends anything for you
 
 ## Install a whole path
 
-A path is a short list of recipes in order, toward a bigger goal (for example "Idea to first customer").
+A path is a short list of autopilots in order, toward a bigger goal (for example "Idea to first customer").
 
 ```bash
 curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --list-paths

@@ -1,0 +1,116 @@
+{
+  "slug": "fix-signup-to-first-use",
+  "title": "Fix the gap between sign-up and first use",
+  "one_liner": "See where new users drop off, get a better first-use flow, a short win-back message sequence and a simple test plan.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "product_and_signup",
+      "ask": "In two or three sentences: what does your product do, and what do new people see or do right after sign-up? Then name the one thing a person does that tells you they have really used it, in your own word. Example: \"A bill-splitting app for flatmates; after sign-up you land on an empty dashboard and must create a group. Really used = added a first bill.\"",
+      "required": true
+    },
+    {
+      "name": "drop_off_numbers",
+      "ask": "Answer in order: (1) how many people signed up last month, (2) how many of those did the main thing, and say what you counted, (3) how many of the people in (2) were back a week later. Example: \"240, 90 added a first bill, 30 of those 90\". If (3) is a different group, say so. Write \"don't know\" for any you lack. You can skip this; I will plan a simple way to count instead.",
+      "required": false
+    },
+    {
+      "name": "what_users_said",
+      "ask": "Has anyone told you why they stopped or got stuck? Paste their exact words with names and email addresses removed, or write \"nobody\". You can skip this; I will list possible reasons, clearly marked as guesses.",
+      "required": false
+    },
+    {
+      "name": "contact_and_consent",
+      "ask": "Two quick yes/no questions. 1) Do you have email addresses for people who signed up and went quiet? 2) Did they give permission, meaning they ticked a box or said yes to emails from you? Example: \"1 yes, 2 yes\" or \"1 no\". \"Not sure\" is fine: I will treat it as no and flag it. You can skip this; I will write the messages as drafts and flag the permission check first.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "dropoff-map.md",
+    "first-use-flow.md",
+    "win-back-messages.md",
+    "test-plan.md"
+  ],
+  "steps": [
+    {
+      "id": "map",
+      "skill": "analytics",
+      "goal": "Map where new people drop off between sign-up and their first real use, and which gap is biggest.",
+      "takes": [
+        "product_and_signup",
+        "drop_off_numbers",
+        "what_users_said"
+      ],
+      "produces": "dropoff-map.md",
+      "checkpoint": false,
+      "how": "Use their numbers and words only; tag gaps and guesses [to confirm]. One quote is one person; never say they felt something. Use their exact word for the main action; if hedged (\"i guess\", \"maybe\"), put [to confirm] right after the action word in the counts table and the \"What you told me\" line. Name counts in plain words, not letters: 'sign-ups', 'added a first <action>', 'back a week later' (assumed: opened the app 7+ days after sign-up [to confirm]). Chat summary: counts, caveats, baseline ('your starting number to compare against later'). No numbers: a 3-count plan."
+    },
+    {
+      "id": "flow",
+      "skill": "onboarding",
+      "goal": "Design a better first-use flow that gets a new person to the first moment the product works for them, quickly.",
+      "takes": [
+        "product_and_signup",
+        "dropoff-map.md",
+        "what_users_said"
+      ],
+      "produces": "first-use-flow.md",
+      "checkpoint": true,
+      "how": "Aim at the likely biggest drop. Use their nouns and action; add no time words, daily habit or targets unless given, else [ADD: confirm]. Name the one first-win action, glossed once: 'the first moment it is useful: <their action>'. 3 to 5 steps; say what stays and changes. Tag product claims and unmentioned things (welcome email) [ADD: confirm]. The by-hand stand-in ('a way to do this by hand until the product changes') may use only messages and links they already have; never invent services such as booking for someone. Pause for OK."
+    },
+    {
+      "id": "winback",
+      "skill": "churn-prevention",
+      "goal": "Write a short win-back message sequence for people who signed up and went quiet.",
+      "takes": [
+        "first-use-flow.md",
+        "dropoff-map.md",
+        "contact_and_consent"
+      ],
+      "produces": "win-back-messages.md",
+      "checkpoint": true,
+      "how": "3 short messages from the skill's re-engagement advice; no cancel-flow or discount parts. Group: 'signed up [ADD: N] days ago, not yet at the first win'. Describe only what exists today in their own words; phrase any proposed flow change as a question or tag that sentence [ADD: confirm built]. Never offer to do work for the reader (book, set up, call, send a sample) unless they gave that offer; the only asks are a reply with a reason, or a link. No invented offers, numbers or proof. [ADD: confirm] timing, links, sender. Avoid 'all it takes', account-closure or last-email wording. Flag unknown email permission first. End each with a stop line (unsubscribe), glossed once."
+    },
+    {
+      "id": "test",
+      "skill": "ab-testing",
+      "goal": "Plan a simple, honest test of the new first-use flow and the win-back messages.",
+      "takes": [
+        "dropoff-map.md",
+        "first-use-flow.md",
+        "win-back-messages.md",
+        "drop_off_numbers"
+      ],
+      "produces": "test-plan.md",
+      "checkpoint": true,
+      "how": "One-line summary. Baseline is always last month's share, never 'today'. Gloss 'split test' as two versions shown to two groups at once; if they gave a sign-up count say whether half each is too few, else 'a few hundred sign-ups a month is too few'; give no number. Too few: before-and-after count plus 5 walkthroughs, labelled direction, not proof. Use plain words for the counts, not letters. End 'Do this week:' one action naming where to look (analytics tool, user list, or you); no tracking: for 20 recent sign-ups note yes/no added a first <action>, opened the app 7+ days later. Last line: get the counts, then decide whether to change the first screen; no added steps. Max 3 open items."
+    }
+  ],
+  "fallbacks": {
+    "map": [
+      "startup-metrics-framework"
+    ],
+    "flow": [
+      "product-manager-toolkit"
+    ],
+    "winback": [
+      "copywriting"
+    ],
+    "test": [
+      "product-manager-toolkit"
+    ]
+  },
+  "first_prompt": "Run the fix-signup-to-first-use autopilot. My product is: <what it does>, and after sign-up people <what happens next>.",
+  "version": "1.0",
+  "category": "market-and-grow",
+  "difficulty": "standard",
+  "related": [
+    "customer-interview-kit",
+    "user-research-synthesis"
+  ],
+  "featured": false
+}

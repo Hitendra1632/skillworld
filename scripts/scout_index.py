@@ -2,12 +2,12 @@
 """Build the Skill Scout index and package the Scout skill.
 
 Writes:
-  scout/index/scout-index.json    one entry per installable skill and recipe (name, kind, one_liner, who_its_for, needs,
+  scout/index/scout-index.json    one entry per installable skill and autopilot (name, kind, one_liner, who_its_for, needs,
                                   author, license, download_url, sha256, triggers). Skills without a ZIP are left out.
   dist/scout/skill-scout.zip      the Scout skill (single top-level folder `skill-scout`) with a copy of the index
   data/scout.json                 small summary for the site
 
-Runs daily after `cards.py --build`, `package.py` and `recipes.py`. `triggers` are 5-10 short phrases derived from the
+Runs daily after `cards.py --build`, `package.py` and `autopilots.py`. `triggers` are 5-10 short phrases derived from the
 card and description; curation.json may carry a "triggers" object {name: [phrases]} to override them.
 Usage: python3 scripts/scout_index.py
 """
@@ -33,15 +33,15 @@ def main():
     cards = {c["name"]: c for c in J("data/cards.json", [])}
     dl = {d["name"]: d for d in J("data/downloads.json", []) if d.get("zip_file") and os.path.exists(os.path.join(ROOT, d["zip_file"]))}
     skills = [s for s in J("data/skills.json", []) if s["status"] == "winner" and s["name"] in dl and not s.get("excluded") and not s.get("risk_flags")]
-    recipes = J("data/recipes.json", [])
+    autopilots = J("data/autopilots.json", [])
     cur = J("curation.json", {}) or {}
     override = cur.get("triggers", {}); extra = cur.get("extra_triggers", {})
     entries, seen = [], set()
-    for r in recipes:
-        trig = [r["title"], r["one_liner"], f"run the {r['slug']} recipe"] + [o.rsplit(".", 1)[0].replace("-", " ") for o in r["outputs"]][:4] + [r["audience"] + " " + r["title"].lower()]
-        entries.append({"name": r["slug"], "kind": "recipe", "one_liner": r["one_liner"], "who_its_for": r["audience"], "needs": r["needs"],
+    for r in autopilots:
+        trig = [r["title"], r["one_liner"], f"run the {r['slug']} autopilot"] + [o.rsplit(".", 1)[0].replace("-", " ") for o in r["outputs"]][:4] + [r["audience"] + " " + r["title"].lower()]
+        entries.append({"name": r["slug"], "kind": "autopilot", "one_liner": r["one_liner"], "who_its_for": r["audience"], "needs": r["needs"],
                         "author": "skillworld", "license": "MIT", "download_url": r["download_url"], "sha256": r["sha256"], "slug": r["slug"],
-                        "skills": r["skills"], "triggers": (override.get(r["slug"]) or (trig[:7] + extra.get(r["slug"], [])))[:14]})
+                        "skills": r["skills"], "triggers": (override.get(r["slug"]) or (trig[:7] + extra.get(r["slug"], []) + [f"run the {r['slug']} recipe"]))[:14]})  # last phrase: the old name
         seen.add(r["slug"])
     for f in J("data/orchestrations.json", []):
         trig = [f["title"], f["one_liner"], f"run the {f['slug']} workflow", f["audience"] + " " + f["title"].lower()] + [s["title"].lower() for s in f["stages"]][:5]
@@ -73,9 +73,9 @@ def main():
         z.writestr(zipfile.ZipInfo("skill-scout/index/scout-index.json", FIXED), open(idx_path, "rb").read())
         z.writestr(zipfile.ZipInfo("skill-scout/SOURCE.md", FIXED), b"# skill-scout\n\nPart of skillworld (MIT): https://github.com/Hitendra1632/skillworld\n")
     sha = hashlib.sha256(open(zpath, "rb").read()).hexdigest()
-    json.dump({"entries": len(entries), "recipes": len(recipes), "zip": "dist/scout/skill-scout.zip", "sha256": sha, "bytes": os.path.getsize(zpath)},
+    json.dump({"entries": len(entries), "autopilots": len(autopilots), "zip": "dist/scout/skill-scout.zip", "sha256": sha, "bytes": os.path.getsize(zpath)},
               open(os.path.join(ROOT, "data", "scout.json"), "w"), indent=1)
-    print(f"scout index: {len(entries)} entries ({len(recipes)} recipes), skill-scout.zip {os.path.getsize(zpath) // 1024} KB")
+    print(f"scout index: {len(entries)} entries ({len(autopilots)} autopilots), skill-scout.zip {os.path.getsize(zpath) // 1024} KB")
 
 
 if __name__ == "__main__":

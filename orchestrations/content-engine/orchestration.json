@@ -52,7 +52,7 @@
    "goal": "Only if there is a website to audit.",
    "run": [
     {
-     "recipe": "seo-site-audit"
+     "autopilot": "seo-site-audit"
     }
    ],
    "saves": [
@@ -65,8 +65,8 @@
    "repeat": "weekly",
    "run": [
     {
-     "recipe": "content-week",
-     "how": "Reuse the strategy and pillar brief from earlier stages as the topic. Copy the recipe's output into the stage folder."
+     "autopilot": "content-week",
+     "how": "Reuse the strategy and pillar brief from earlier stages as the topic. Copy the autopilot's output into the stage folder."
     }
    ],
    "saves": [

@@ -62,17 +62,17 @@ Open `site_src/style.css`. The top two lines define every colour as variables (`
 - Lighthouse was run locally (mobile simulation) on the earlier design: home 95/100/100/100, a skill page 99/100/100/100. Re-run it after big layout changes; the live URL has not been measured.
 
 
-## Recipes and Skill Scout
+## Autopilots and Skill Scout
 
-**Recipes** (`recipes/<slug>/recipe.json`, validated by `recipes/schema.json`). `python3 scripts/recipes.py` checks every step against the
-final set (not excluded, no risk flags, has a ZIP, level fits the audience), switches to a fallback if a skill left, and drops a recipe
-(with a warning, not a failure) if no fallback works. It generates the conductor `SKILL.md` and `README.md` in each recipe folder (do not hand-edit),
-`dist/recipes/<slug>.zip` (app bundle), `dist/recipes/conductors/recipe-<slug>.zip`, `data/recipes.json` and `data/recipes_review.json`.
-`scripts/recipe_issues.py` opens a "Recipe <slug>: step <id> needs review" issue for a dropped recipe. Worked examples live in `recipes/<slug>/examples/`
+**Autopilots** (`autopilots/<slug>/autopilot.json`, validated by `autopilots/schema.json`). `python3 scripts/autopilots.py` checks every step against the
+final set (not excluded, no risk flags, has a ZIP, level fits the audience), switches to a fallback if a skill left, and drops an autopilot
+(with a warning, not a failure) if no fallback works. It generates the conductor `SKILL.md` and `README.md` in each autopilot folder (do not hand-edit),
+`dist/autopilots/<slug>.zip` (app bundle), `dist/autopilots/conductors/autopilot-<slug>.zip`, `data/autopilots.json` and `data/autopilots_review.json`.
+`scripts/autopilot_issues.py` opens an "Autopilot <slug>: step <id> needs review" issue for a dropped autopilot. Worked examples live in `autopilots/<slug>/examples/`
 (binary outputs were written as outlines when the tools were not installed; the first line of those files says so).
 
-**Website copy.** Landing page text is in the `home` template and `recipe_card`, `recipe_install` and the recipe page block of `scripts/build_site.py`;
-colours and layout in `site_src/style.css`. Recipe search is `recipeFilter` in `site_src/app.js`.
+**Website copy.** Landing page text is in the `home` template and `autopilot_card`, `autopilot_install` and the autopilot page block of `scripts/build_site.py`;
+colours and layout in `site_src/style.css`. Autopilot search is `autopilotFilter` in `site_src/app.js`.
 
 **Skill Scout** (`scout/`): `SKILL.md`, `scripts/find.py` (BM25 matcher, prints at most one match), `scripts/install.py` (checksum-verified, needs `--yes`),
 adapters for ChatGPT and Gemini, and `scripts/scout_index.py`, which builds `scout/index/scout-index.json` and `dist/scout/skill-scout.zip` daily.
@@ -82,13 +82,13 @@ Platform notes with sources and dates: `docs/PLATFORMS.md`.
 **Usage.** `scripts/usage.py` runs first in the daily workflow, appends the release assets' download counts to `data/usage.csv` and rewrites `USAGE.md`.
 No cookies, no site analytics.
 
-**Known limits.** Recipes were run end to end on made-up inputs by an assistant following the skills' instructions, not by real users in the Claude app.
-`install.ps1 -Recipe` is untested on Windows. The Scout adapters for ChatGPT and Gemini are guides, not installs.
+**Known limits.** Autopilots were run end to end on made-up inputs by an assistant following the skills' instructions, not by real users in the Claude app.
+`install.ps1 -Autopilot` is untested on Windows. The Scout adapters for ChatGPT and Gemini are guides, not installs.
 
 ## Workflows (internal name: orchestrations)
 
-`orchestrations/<slug>/orchestration.json` (schema `orchestrations/schema.json`): stages that run recipes and skills, with `gate`s (the person chooses a path),
-`parallel` items, `repeat` rhythms and a saved `STATE.md`. `python3 scripts/orchestrations.py` (run after `recipes.py`) checks every recipe and skill is
+`orchestrations/<slug>/orchestration.json` (schema `orchestrations/schema.json`): stages that run autopilots and skills, with `gate`s (the person chooses a path),
+`parallel` items, `repeat` rhythms and a saved `STATE.md`. `python3 scripts/orchestrations.py` (run after `autopilots.py`) checks every autopilot and skill is
 in the final set, every `next` and gate target is a real stage or `END`, and no stage is unreachable. A departed skill drops the workflow with a warning, not a failure.
 It generates `SKILL.md` (conductor `flow-<slug>`), `README.md`, `MAP.md` (Mermaid) and `templates/STATE.md` in the folder (do not hand-edit), plus
 `dist/flows/<slug>-workflow.zip` (app bundle), `dist/flows/conductors/flow-<slug>.zip`, `data/orchestrations.json`.
@@ -99,6 +99,6 @@ Claude Code has no separate plugin for workflows: the conductor is a skill, so `
 
 ## Sections and paths
 
-- Recipe sections come from each recipe's `category` in `recipe.json`. A section with fewer than 3 recipes merges into a neighbour (see `plan_sections` in `scripts/build_site.py`). Section pages are `recipes/<section>/`.
-- `paths.json` (repo root) lists paths: slug, title, for, goal, recipes (3+ that exist), optional `workflow`. `recipes.py` validates it and writes `data/paths.json`; the site shows them on the home page and on each recipe page. Progress ticks are stored only in the visitor's own browser.
-- `next`, `before`, `feeds`, `also_in` in `recipe.json` build the "Do this next" links and the "Next, you could run" lines in each conductor. They are checked for missing slugs and loops.
+- Autopilot sections come from each autopilot's `category` in `autopilot.json`. A section with fewer than 3 autopilots merges into a neighbour (see `plan_sections` in `scripts/build_site.py`). Section pages are `autopilots/<section>/`.
+- `paths.json` (repo root) lists paths: slug, title, for, goal, autopilots (3+ that exist), optional `workflow`. `autopilots.py` validates it and writes `data/paths.json`; the site shows them on the home page and on each autopilot page. Progress ticks are stored only in the visitor's own browser.
+- `next`, `before`, `feeds`, `also_in` in `autopilot.json` build the "Do this next" links and the "Next, you could run" lines in each conductor. They are checked for missing slugs and loops.

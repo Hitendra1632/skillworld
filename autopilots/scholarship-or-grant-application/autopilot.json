@@ -1,0 +1,102 @@
+{
+  "slug": "scholarship-or-grant-application",
+  "title": "Write a scholarship or grant application",
+  "one_liner": "Find your real story, draft the essay or statement to the funder's rules, make it sound like you and trim it to the word limit.",
+  "audience": "student",
+  "time_estimate": "45 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "prompt_and_rules",
+      "ask": "Paste the scholarship's question and rules. Please include the exact question, the word limit, what they say they look for, the deadline and how much money it is. If you do not know one, say so.",
+      "required": true
+    },
+    {
+      "name": "about_me",
+      "ask": "Tell us about yourself in rough notes, like: \"im Sam, 2nd year nursing. one moment: sat with a resident who stopped eating... the money would pay for uniform, books and placement travel, amount not sure.\" Cover what you study or do, one moment that matters to this application, what the money would pay for and roughly how much (include costs even if you do not know the amount), what you want to do after, and anything you do NOT want mentioned. Not your timetable or CV. Use first names only for people you mention. Say \"not sure\" where you are not sure.",
+      "required": true
+    },
+    {
+      "name": "writing_sample",
+      "ask": "Optional: a paragraph you wrote that sounds like you. An email, a message or a school essay paragraph is fine. If you have nothing, skip it.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "my-story.md",
+    "application-draft.md",
+    "application-voice.md",
+    "application-final.md"
+  ],
+  "steps": [
+    {
+      "id": "story",
+      "skill": "interview-me",
+      "goal": "Find the true story behind your application and what the funder should remember.",
+      "takes": [
+        "prompt_and_rules",
+        "about_me"
+      ],
+      "produces": "my-story.md",
+      "checkpoint": true,
+      "how": "Ask at most 4 plain-word questions, one at a time, each with a best guess, e.g. 'The prompt asks for a moment that made you want to be a nurse. What did you take from that night?'. Ask only about gaps against the funder's criteria; never about a figure about_me gave. If a total differs from its parts, ask once: 'is 1000 what you need, or the most the scholarship gives?'. On 'just do it' or a skipped question, stop asking, list it under Still missing and say once it will show as [ADD]. Write my-story.md ('The point:', the one moment, plan for the funds, not to mention, still missing) from their words only; add no reactions, people's words or frequencies. Unknown amount: 'placement travel (amount not known)'. First use: 'the funder (the group giving the money, here <name>)'. Plan line: 'I will save your files in <folder>'. If my-story.md and application-final.md already exist there, reuse them and resume at the draft step with the new answers. At the stop list the moment, the point, what the money pays for, what you leave out and why. Flag an unsure figure once, then only in the final 'to confirm' line. Say 'I will stop twice and show you a whole file; say OK or tell me what to change'."
+    },
+    {
+      "id": "draft",
+      "skill": "doc-coauthoring",
+      "goal": "Write a first full draft that answers the prompt and fits the funder's rules.",
+      "takes": [
+        "my-story.md",
+        "prompt_and_rules",
+        "about_me"
+      ],
+      "produces": "application-draft.md",
+      "checkpoint": false,
+      "how": "Write in one pass, first person, near the word limit; skip the skill's interactive stages and reader testing. Use only facts the person gave, in their words: add no qualifiers (for example 'part time'), endings, years or terms. Write a lesson or motive only if stated in nearly those words; otherwise [ADD: <one-line question>], at most 3, one per criterion. Cover every named cost; an unknown amount gets no number. Keep their tense, hedges and names exactly ('Eastbrook CC'; never expand). Mark every hedged figure (about, like, maybe, roughly) as [check: about 400], never print it as exact. If a stated total does not equal its parts and the reason is unknown, print the parts only, or add [check: 1,000 total, rest not explained]. Example figure: 'EXAMPLE: 1,200 a year'. No contrast phrasing. If the facts cannot fill the limit, stop short; do not pad. End with 'Where each sentence came from': quote the person's exact words and say 'chat answer' or 'your notes'. Delete any sentence with no source."
+    },
+    {
+      "id": "voice",
+      "skill": "humanizer",
+      "goal": "Remove the stiff, generic feel so it sounds like you.",
+      "takes": [
+        "application-draft.md",
+        "writing_sample"
+      ],
+      "produces": "application-voice.md",
+      "checkpoint": false,
+      "how": "Edit prose only, into a new file; do not overwrite application-draft.md. Keep every fact, number, name, hedge ('I think', 'maybe') and [ADD] or [check] marker unless the person confirmed a firmer statement. Add or change no facts, dates, seasons or causes; if a sentence needs a detail, use [ADD]. Delete any reflection or motive that neither about_me nor my-story.md states and list each in the note line. Use writing_sample for style; with none, make light edits and write the note line 'No writing sample, so I only made light edits; your own voice is not matched yet.' No meta commentary in the essay. No contrast phrasing."
+    },
+    {
+      "id": "finish",
+      "skill": "copy-editing",
+      "goal": "Fix errors, trim to the word limit and check the essay against the funder's rules.",
+      "takes": [
+        "application-voice.md",
+        "prompt_and_rules"
+      ],
+      "produces": "application-final.md",
+      "checkpoint": true,
+      "how": "Run the clarity and proofreading passes; add no facts. Check every sentence against about_me, my-story.md and earlier files; turn untraceable claims into [ADD] or [check: ...]. Keep names, hedges and EXAMPLE figures as given. Give the deadline as given; say to check it on the funder's page. No contrast phrasing. Final text first, then a checklist. Count words with markers removed and a bracketed figure as one word; say 'N words written so far, M blank', with length as one measure (for example about 30 percent of the limit). 'What the scholarship asks for': each criterion in the funder's words, met, partly met or not met against the essay only, one quoted phrase. Gloss each marker type present: '[ADD: ...] marks a gap only you can fill; [check: ...] means a number you were unsure about; confirm it and delete the brackets.' Each gap, figure or total appears once in the whole message; do not repeat left-out items under figures to check or re-ask a confirmed figure (mark it in the essay, name it only in the closing line). If a total did not match its parts, say once what it might be (the cost, or the award amount). If 4 or more [ADD] remain or the text is under half the limit, start 'This is a partly written essay with gaps, not one you can submit yet.' Ask numbered plain questions: gap questions, plus at most 2 detail questions (for example what happened next), none if the person was terse or said 'just do it'. Say if answering would reach the limit; if not add 'Answering these fills about N words; to reach the limit I also need more true detail'. Never pad. Ask 'Want to answer them now?' If yes, redo draft, voice and finish once, whole file. Later wording or order changes: rerun only finish, whole file. If they decline, close with: one-line result, full absolute folder path, numbered questions repeated, 'To finish later, say: run the scholarship-or-grant-application autopilot and paste your answers. I will reuse the files in <folder> and not ask for your notes again.' Name the brackets and hedges to remove before submitting; if under half the limit, name the criterion that would gain most from more true detail. Next: answer the numbered questions, then make-writing-human once no [ADD] remains (never before). When none remains, offer the co-authoring review as one yes/no question. End with: 'Your words and your facts: check everything is true before you submit.'"
+    }
+  ],
+  "fallbacks": {
+    "voice": [
+      "avoid-ai-writing",
+      "content-humanizer"
+    ],
+    "story": [
+      "brainstorming"
+    ]
+  },
+  "first_prompt": "Run the scholarship-or-grant-application autopilot. The prompt and rules are: <paste them>",
+  "version": "1.0.0",
+  "category": "study-and-teach",
+  "difficulty": "standard",
+  "related": [
+    "make-writing-human"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
+}

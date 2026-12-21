@@ -1,0 +1,105 @@
+{
+  "slug": "choose-between-job-offers",
+  "title": "Choose between two job offers",
+  "one_liner": "Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision.",
+  "audience": "jobseeker",
+  "time_estimate": "30 min",
+  "needs": [
+    "code execution",
+    "docx tooling (python-docx or docx npm), or the raw-XML fallback"
+  ],
+  "inputs": [
+    {
+      "name": "offers",
+      "ask": "Paste the details of each offer (two or three is ideal): company name as you would write it, and role, pay with the currency and whether it is per year or per month, bonus, shares, health or retirement benefits, time off, hours, location, commute time each way if the job needs one, how many weeks of notice you must give your current employer, the start date each company proposes, and anything promised in interviews (for example promotion speed, team size, a raise), saying where each promise was made (for example \"a WhatsApp message, pasted below\" or \"said in the interview\"), and your current pay in the same currency and period if you want it compared. One line per offer is fine. If you are unsure of a number, write \"not sure\" next to it; I will not guess it. Include each company's name as you would write it.",
+      "required": true
+    },
+    {
+      "name": "my_situation",
+      "ask": "A few lines about your situation. Include if you can: roughly how many months you could pay your bills without a salary, whether anyone depends on your income, and how long you want to stay in the next job. Example: \"About 4 months of savings, partner also works, want 3+ years.\" If you would rather not give months, just answer: could you cover 3 months without a salary? yes / no / not sure. Type \"skip\" and I will work from the offers alone and mark what I could not know.",
+      "required": false
+    },
+    {
+      "name": "decision_deadline",
+      "ask": "By what calendar date must you answer each company, or how many days do you have left? Example: \"Brightwell Wednesday 7 January, Fernhill 9 January\" or \"Brightwell 5 days left\". If you only know a weekday, say so; I cannot count days without today's date and will ask once. Type skip to leave it out; I will not ask again.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "priorities.md",
+    "offer-comparison.md",
+    "stress-test.md",
+    "decision-memo.docx"
+  ],
+  "steps": [
+    {
+      "id": "priorities",
+      "skill": "interview-me",
+      "goal": "Find out what you really want from the next job, and how much each thing weighs.",
+      "takes": [
+        "offers",
+        "my_situation",
+        "decision_deadline"
+      ],
+      "produces": "priorities.md",
+      "checkpoint": true,
+      "how": "Follow the skill's SKILL.md; this step wins on conflict. Say once: no checking company claims, tax, legal or market-pay advice, no emails. Ask at most 4 questions, one at a time; gloss 'weights = how many of 100 points each thing gets'. Legend: [confirmed] typed number or ranking; [assumed] my guess; [to confirm] need your answer. A factor only mentioned without a number ('a bit', 'matters') or never mentioned gets at most 10 points, [assumed]. Never plug leftover points into a guessed factor to reach 100: give them to factors with typed numbers, or show an 'unallocated' line the person fills at the checkpoint. Ask once for a number for each of growth, time off, shares if they matter. Count every guessed point toward the >25 [assumed] check. Skipped situation: ask cover-3-months once. Weekday-only deadline: 'I cannot count days without today's date', ask once. At the checkpoint state how many of the 100 points are [assumed]."
+    },
+    {
+      "id": "compare",
+      "skill": "offer-comparison-analyzer",
+      "goal": "Compare the offers side by side: total yearly pay, perks, growth, risk and a weighted score (a 1 to 5 mark on each thing you care about, times how much it matters, added up).",
+      "takes": [
+        "offers",
+        "priorities.md"
+      ],
+      "produces": "offer-comparison.md",
+      "checkpoint": true,
+      "how": "Use priorities.md weights and legend; if more than 25 points are [assumed], line 1: the lead comes from my guesses, not your stated wishes. Company names as typed. Cells only from pasted offers; untyped benefit is 'not stated', never 'none'. Name a promise only by its pasted source ('promised in a WhatsApp message you pasted'); never write 'not in writing', 'not in the contract' or 'not guaranteed' unless the person typed it. Marks: untyped or hedged 3; figure gap over 10% better 4, other 2; growth 3 unless a typed wish or differing titles; each non-3 quotes typed words. Score without 'unallocated' points and say so. Rows: start dates, notice, vs current pay if given. Within 0.1 'too close to call'; no recommendation. End 'Ask each company': one open question per top-weighted factor, about something not typed; if a promise matters, 'Can the raise be put in the offer letter?' [to confirm]."
+    },
+    {
+      "id": "stress-test",
+      "skill": "idea-refine",
+      "goal": "Test how solid the leading offer is: the best argument against it, what you may be taking for granted, and whether to wait.",
+      "takes": [
+        "offer-comparison.md",
+        "priorities.md",
+        "decision_deadline"
+      ],
+      "produces": "stress-test.md",
+      "checkpoint": true,
+      "how": "Open with the legend. If a guessed weight (no typed number) changes the leader when set to 10 or lower, or more than 25 points are [assumed], line 1: the lead rests on my guess for [factor] ([N] points, not a number I typed). Name the favourite (leads by 0.1 or more, else 'none: too close to call'). Write: strongest case against (quote only a risk the person typed, or a figure gap), assumptions (typed facts; else an open question), what would change the answer, wait-or-decide. Describe a promise only by its pasted source; never write 'not in writing' or 'not guaranteed' unless typed; if the form matters, ask 'Can the raise be put in the offer letter?' [to confirm]. Test 1: smallest whole-point shift between two opposite-mark factors that flips the leader: 'The lead would flip only if [factor] carried N more weight points and [factor] N fewer'. Test 2 only for a factor with no typed words (favourite 1, other 5); else skip in one line. Deadline: if companies differ show both, ask which binds; count days only from a date or days left; skipped: 'Deadline not given. If either company can give a few extra days, ask for them.' End: 'Advice to think with, not a decision for you.'"
+    },
+    {
+      "id": "memo",
+      "skill": "docx",
+      "goal": "Turn the result into a one-page decision memo you can keep or share with family or a mentor.",
+      "takes": [
+        "priorities.md",
+        "offer-comparison.md",
+        "stress-test.md",
+        "decision_deadline"
+      ],
+      "produces": "decision-memo.docx",
+      "checkpoint": false,
+      "how": "First person ('my notice'); 'not yet known' for gaps; no bracket tags; never 'I lean' or 'I choose' unless typed. Company names as typed. Only facts in the files, hedges kept; 'not stated' never becomes 'none'. Open with the flip sentence copied exactly from stress-test.md, then 'leads by X' ('too close to call' within 0.1); if stress-test.md line 1 says the lead rests on my guess, repeat it next. Weights: 'I set [factors] myself' only for typed numbers; else 'the weights are rough guesses I accepted'. Table figures exactly as offer-comparison.md, with start dates and my notice. Main risk: only a risk the person typed or a figure gap, ending 'which could mean ...'; name any promise only by its pasted source ('promised in a WhatsApp message I pasted'); never 'not in writing', 'not in the contract' or 'not guaranteed' unless typed. Exactly 3 questions, one question mark each, no 'and', each to one named company about something not typed (the raise: 'Can it be put in the offer letter?'). Body 10 pt+, table 9 pt+, under 350 words. No docx tooling: raw WordprocessingML or decision-memo.pdf; say which. Ask-for-a-few-days line only when stress-test.md says Deadline not given. Final reply: one-line result (with the lead-rests-on-my-guess clause when it applies); folder path; 3 lines of summary; Next step = the three questions, each a few words with its company; 'Still open' (an unconfirmed promise is 'to confirm', not 'not in writing'); then: 'I can draft the emails to both companies from the three questions.'"
+    }
+  ],
+  "fallbacks": {
+    "memo": [
+      "pdf"
+    ],
+    "stress-test": [
+      "andreessen"
+    ]
+  },
+  "first_prompt": "Run the choose-between-job-offers autopilot. My offers are: <paste each offer>. Savings and who depends on me (optional): <...>. Deadline (optional): <...>",
+  "version": "1.0.0",
+  "category": "get-hired",
+  "difficulty": "starter",
+  "related": [
+    "make-writing-human"
+  ],
+  "featured": false,
+  "added": "2026-12-20"
+}

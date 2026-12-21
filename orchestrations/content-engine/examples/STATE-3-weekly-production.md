@@ -8,7 +8,7 @@
 ## Stages
 - [x] strategy  - [x] search-foundation (SIMULATED)  - [x] weekly-production (run 1, week 1)  - [ ] monthly-review
 ## Decisions made at gates
-- strategy: change then fits; recipe checkpoints (plan, draft): approved
+- strategy: change then fits; autopilot checkpoints (plan, draft): approved
 ## Files produced
 content-week-output/{content-plan,article-brief,article,social-posts,newsletter,image-briefs}.md (not copied into ./content-engine/; article-draft.md was not kept)
 ## Next step

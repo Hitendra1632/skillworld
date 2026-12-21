@@ -11,10 +11,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(ROOT, "data", "usage.csv")
 
 
-def kind_of(name, recipes, packs, flows=()):
+def kind_of(name, autopilots, packs, flows=()):
     base = name[:-4] if name.endswith(".zip") else name
     if base.startswith("flow-") or base.endswith("-workflow") or base in flows: return "workflow"
-    if base.startswith("recipe-") or base in recipes: return "recipe"
+    if base.startswith(("autopilot-", "recipe-")) or base in autopilots: return "autopilot"   # recipe-<slug>.zip is the old name, still on the release
     if base in packs: return "pack"
     return "skill"
 
@@ -36,7 +36,7 @@ def main():
     a = ap.parse_args()
     today = dt.date.today().isoformat()
     J = lambda p: json.load(open(os.path.join(ROOT, p))) if os.path.exists(os.path.join(ROOT, p)) else []
-    recipes = {r["slug"] for r in J("data/recipes.json")}
+    autopilots = {r["slug"] for r in J("data/autopilots.json")}
     flows = {r["slug"] for r in J("data/orchestrations.json")} if os.path.exists(os.path.join(ROOT, "data", "orchestrations.json")) else set()
     packs = {p["slug"] for p in J("data/packs.json")}
     rows = load_rows()
@@ -44,7 +44,7 @@ def main():
     if assets is not None:
         rows = [r for r in rows if r["date"] != today]
         for x in assets:
-            rows.append({"date": today, "asset": x["name"], "kind": kind_of(x["name"], recipes, packs, flows), "downloads": str(x["download_count"])})
+            rows.append({"date": today, "asset": x["name"], "kind": kind_of(x["name"], autopilots, packs, flows), "downloads": str(x["download_count"])})
         os.makedirs(os.path.dirname(CSV), exist_ok=True)
         with open(CSV, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=["date", "asset", "kind", "downloads"]); w.writeheader(); w.writerows(rows)
@@ -73,7 +73,7 @@ def write_report(rows, today):
         lines += ["No data recorded yet. The daily workflow starts filling this in.", ""]
     else:
         w7, w30 = window(rows, 7, today), window(rows, 30, today)
-        for kind, title in (("recipe", "Recipes"), ("workflow", "Workflows"), ("pack", "Packs"), ("skill", "Skills")):
+        for kind, title in (("autopilot", "Autopilots"), ("workflow", "Workflows"), ("pack", "Packs"), ("skill", "Skills")):
             lines += [f"## Top {title.lower()}", "", "| Asset | Last 7 days | Last 30 days | All time |", "|---|---:|---:|---:|"]
             items = sorted([(a, v) for a, v in w30.items() if v[2] == kind], key=lambda x: (-x[1][1], -x[1][0], x[0]))[:10]
             for a, v in items: lines.append(f"| {a} | {w7[a][0]} | {v[0]} | {v[1]} |")

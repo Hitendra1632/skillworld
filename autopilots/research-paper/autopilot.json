@@ -1,0 +1,125 @@
+{
+  "slug": "research-paper",
+  "title": "Research paper",
+  "one_liner": "Find sources, review the literature, polish your draft, critique it and make talk slides.",
+  "audience": "student",
+  "time_estimate": "60 min",
+  "needs": [
+    "internet access (OpenAlex and ERIC are queried live)",
+    "code execution (python-pptx is optional: without it you get a labelled SIMULATED slides outline)"
+  ],
+  "inputs": [
+    {
+      "name": "topic",
+      "ask": "What is the research topic or question? For example: 'Do four-day school weeks affect student attendance in small rural districts?'",
+      "required": true
+    },
+    {
+      "name": "place",
+      "ask": "Optional: Which country or school system is this about? For example 'England'. Say 'skip' and I will search without a place.",
+      "required": false
+    },
+    {
+      "name": "draft",
+      "ask": "Paste your current draft or notes, for example a few sentences about what you looked at and what you found. Rough is fine. If it is only a few sentences or you have none, also answer: What did you measure? What did you compare it with? How big was the change (a number and what it is a number of, for example attendance rose from 91 to 93 percent)? Say 'not sure' to any and I will leave a blank.",
+      "required": true
+    },
+    {
+      "name": "venue",
+      "ask": "Optional: Is this for a class, a journal or a conference? For example 'an education-policy journal'. Say 'skip' and I will write for a general academic reader.",
+      "required": false
+    },
+    {
+      "name": "talk_minutes",
+      "ask": "Optional: How many minutes is your talk? For example '10'. Say 'skip' and I will plan for 8 minutes.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "sources.md",
+    "literature-review.md",
+    "polished-draft.md",
+    "critique.md",
+    "talk-slides.pptx"
+  ],
+  "steps": [
+    {
+      "id": "sources",
+      "skill": "paper-lookup",
+      "goal": "Find relevant papers, citations and free full texts where available.",
+      "takes": [
+        "topic",
+        "place"
+      ],
+      "produces": "sources.md",
+      "checkpoint": false,
+      "how": "Needs internet; if offline, label every source SIMULATED, stop at the step-2 checkpoint and ask for real sources. State assumptions (review type, place, talk length, venue) and which came from skipped answers; never assume a country, programme or law. Gloss once in plain words: narrative review = I read what published studies found and summarise it in plain sentences, with no formal search protocol; checkpoint = a point where I stop and show you the file; OpenAlex, ERIC, Crossref = free databases of papers. Run 3+ queries: their exact words; outcome and group; before-and-after (OpenAlex or Crossref, plus ERIC: https://api.ies.ed.gov/eric/?search=<terms>&format=json&rows=20). List every relevant study, nulls included: every direction the abstract states, counts, who got the intervention (abstract's wording or 'abstract does not say'), how the outcome was measured. Print abstracts in full. Run Crossref by DOI for every record to get authors and journal; write [to confirm] only if Crossref returns none. For every record with no abstract, run Crossref first, then the ERIC title search (https://api.ies.ed.gov/eric/?search=title:<title>&format=json&rows=5), and log the result of each. 'Lookups not done' may name only lookups that returned nothing, never ones skipped. Never invent a citation."
+    },
+    {
+      "id": "review",
+      "skill": "literature-review",
+      "goal": "Review the literature on the topic and say how it fits your draft.",
+      "takes": [
+        "topic",
+        "draft",
+        "sources.md"
+      ],
+      "produces": "literature-review.md",
+      "checkpoint": true,
+      "how": "Use only found or pasted sources; cite each study in sources.md that bears on the outcome, or say why not. Write the file first. Then add 'Words in this review' at the top: search the body for each candidate (percentage points, 95% CI, statistically significant, low certainty, odds, exposure measure, difference-in-differences) and gloss only those the body uses, plus 'abstract'. Never gloss a term the body lacks; always gloss one it uses, low certainty included. If a gloss will not fit one line, write a short worked example in the file (20 to 30 on a 0 to 100 scale, never draft numbers). Say 'result', never 'main estimate'. After a percentage-point result add one plain size sentence (1 point is about 1 extra day in 100). Each one-line study summary carries every direction its abstract states and any limiting clause (for example 'no change on the first measure, small rise on a second, small negative result on a third; the authors call the effects too small to be meaningful'), never a bare 'no improvement'. Keep that exact line as the study's wording and paste it word for word into every later file. Headline count: only studies whose abstract says every pupil got or ate meals, attendance an outcome. 'Can offer', 'eligible', 'universal' with no statement of who got meals goes on a does-not-say line; slides match. Other lines, each with a reason: partial-week or targeted, parent- or self-reported, no comparison, breakfast, policy cut back. If the count is 0 add: 'None of the studies I could read says every pupil got the meals, so I cannot count studies of that.' Mark own inferences [to confirm]; never infer their setting or design, or liken it to published designs unless they gave a comparison group. Quote the draft exactly; address 'you'; no contrast words. File: review, references, limits in two sentences, no open questions. Checkpoint: ask one question: 'Keep your claim as it is, or make it less sure? (If less sure, I would add \"maybe\" after \"I think\".)' and say the slides will not quote study counts unless asked. Record the answer in their exact words; paste changed paragraphs."
+    },
+    {
+      "id": "polish",
+      "skill": "research-paper-writing",
+      "goal": "Improve the writing of the draft, filling gaps only with your answers.",
+      "takes": [
+        "draft",
+        "literature-review.md"
+      ],
+      "produces": "polished-draft.md",
+      "checkpoint": false,
+      "how": "Adapt this skill, written for computer-science papers, to the person's field; say in one plain sentence what you used, no ML terms. If the draft is under about 300 words, use the three draft answers plus any checkpoint fact, put everything unanswered in [ADD], and say this step mostly cleans up wording and lists what to add; do not call it polished. Merge each answer as their own sentence in their exact words, small words included; keep every hedge ('i think', 'maybe') on its sentence or tag [to confirm]. Never add parentheticals, programme or law names, a country, 'overall', 'we expected', 'we examined', or any method, fact, qualifier, limit or number from an example or earlier file. Title only as [ADD: title]. If they chose to make the claim less sure, apply the step-2 wording by default and ask nothing; say once they can ask for the other order. Offer 'a bit' only if the draft already has it. Manuscript free of notes. Run grep -o on the manuscript only and paste the counts as one chat line, brackets balanced (ADD: 3, to confirm: 0, TO FILL: 0), since step 4 copies it. Add one legend line there: [ADD] = you supply it, [to confirm] = no source found yet, [TO FILL] = a reference or number is missing. Their citations only; address 'you'; no contrast words."
+    },
+    {
+      "id": "critique",
+      "skill": "scholar-evaluation",
+      "goal": "Give evidence-based, constructive feedback.",
+      "takes": [
+        "polished-draft.md",
+        "literature-review.md"
+      ],
+      "produces": "critique.md",
+      "checkpoint": true,
+      "how": "Qualitative developmental feedback only, no scores. Say in chat, in plain words, which of the skill's checks you did not run; keep script names out of critique.md. Quote polished-draft.md only; label any quote from the original draft as the original. 'Check against your original': one table of every difference between polished-draft.md and the pasted draft or chat answers (original words / polished words); flag every dropped hedge or word and every added word (by, them, the); 'adds nothing' only if empty. Copy the tag counts from the step-3 line; if none, rerun grep -o. 'What to keep': hedges and sentence clarity only, never praise the design. State gaps as what is missing (a unit, a count, a source, who a pronoun like 'they' refers to); never quote sentences as faults. Include a short claim-evidence map and a row saying the review found studies pointing different ways (its counts, any [to confirm] study) that the draft does not cite. Paste each study's one-line summary from literature-review.md word for word, including any negative or limiting clause; never turn 'would suggest a channel' into 'reports a channel'. Before finishing, compare every study line in critique.md against the review; any shorter line is a defect and must be fixed. Address 'you'; no contrast words. Checkpoint: ask 'Want to change the polished draft because of this feedback before I make the slides? Say what, or say go ahead.' If they ask, update polished-draft.md and paste the changed lines. If unattended, state it was auto-approved."
+    },
+    {
+      "id": "talk",
+      "skill": "presenting-conference-talks",
+      "goal": "Make talk slides and speaker notes from the paper.",
+      "takes": [
+        "polished-draft.md",
+        "venue",
+        "talk_minutes"
+      ],
+      "produces": "talk-slides.pptx",
+      "checkpoint": false,
+      "how": "Adapt this skill, written for machine-learning venues, to the person's field; say in one plain sentence what you used. Use talk_minutes, else 8 minutes, and say which. Test from an empty folder (not one holding a skill named pptx): python3 -c \"import pptx; pptx.Presentation()\"; then build talk-slides.pptx. If it fails, write talk-slides.md (first line 'SIMULATED slides outline, replaces talk-slides.pptx because python-pptx is unavailable'; per slide a title, bullets, 2 to 3 sentences of notes) and say: 'Paste each slide's title, bullets and notes into PowerPoint or Google Slides; if you use Python I can rebuild the file after pip install python-pptx.' Build only slides with content from their own sentences; drop any that repeat one already used; for a draft under about 300 words call it an outline to fill in, and say how long it runs (about 130 words a minute), do not stretch. Titles state the point and keep every hedge. [ADD: title] goes in slide 1's title line, the topic in a body line of slide 1; other [ADD] in slide bodies. Notes use only sentences from polished-draft.md plus 'Published studies report...', no conclusions. Review content only in notes or one 'Related studies' slide, no counts unless approved at step 2; paste each study's line from literature-review.md word for word, negative and limiting clauses included, and check each slide line against the review before saving. No contrast words. Reply of about ten lines: result, the literature finding in one plain sentence (what a count of 0 means for their claim), folder, one line naming all files, open decisions, one next action; then assumptions in their hedged words and scripts not run. Do not repeat the tag legend. Offer make-writing-human only if the draft is over about 300 words. Next action, draft under about 300 words: 'If you have attendance figures, write the number and what it is a number of. If you do not, say so and I will mark the claim as not yet backed by your own data.' Otherwise: fill [ADD], then add citations from literature-review.md."
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the research-paper autopilot for the topic: <my topic>",
+  "version": "1.0.0",
+  "category": "study-and-teach",
+  "difficulty": "standard",
+  "added": "2026-12-01",
+  "featured": false,
+  "next": [
+    {
+      "autopilot": "make-writing-human",
+      "why": "Once your draft has a page or more of your own text, make it sound less machine-written.",
+      "feeds": {
+        "polished-draft.md": "draft"
+      }
+    }
+  ]
+}

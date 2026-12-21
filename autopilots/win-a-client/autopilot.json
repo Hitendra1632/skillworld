@@ -1,0 +1,155 @@
+{
+  "slug": "win-a-client",
+  "title": "Win a client",
+  "one_liner": "Understand the client, set a price, shape the offer and write a proposal and NDA draft.",
+  "audience": "freelancer",
+  "time_estimate": "45 min",
+  "needs": [
+    "code execution",
+    "python-docx or node docx (optional; .md outline if missing)"
+  ],
+  "inputs": [
+    {
+      "name": "client_info",
+      "ask": "Who is the client and what do they need? Paste their brief or your notes. Example: 'Ravi runs a small restaurant and wants a new website.'",
+      "required": true
+    },
+    {
+      "name": "discovery_notes",
+      "ask": "Do you have notes or a transcript from a call with the client? Paste them, or say 'skip' and I will work from the brief alone.",
+      "required": false
+    },
+    {
+      "name": "my_services",
+      "ask": "What do you offer this client, and how much experience do you have? Example: 'Freelance web designer, 5 years, small business sites, 8 pages or fewer.'",
+      "required": true
+    },
+    {
+      "name": "pricing_info",
+      "ask": "What do you charge for this job, and what does it cover? This is your price, not the client's. Example: 'a fixed 1,500 pounds for a site of up to 5 pages' or '300 pounds a day'. Say 'skip' if you do not know yet and I will leave prices blank.",
+      "required": false
+    },
+    {
+      "name": "terms_info",
+      "ask": "Do you already know your payment terms (for example a deposit), how many rounds of corrections you allow, how long you support the site after launch, and when you could start or finish? Paste what you know, or say 'skip'.",
+      "required": false
+    },
+    {
+      "name": "my_name",
+      "ask": "What name should go on the proposal and the NDA, your own name or your business name?",
+      "required": true
+    },
+    {
+      "name": "nda_details",
+      "ask": "Do you have the full legal names and addresses of both sides, and the law that governs the agreement? Example: 'Priya Nair, 12 High St; Spice Lane Ltd, 4 Mill Rd; English law'. If the client has only a shop or trading name, say so. Say 'skip' and I will leave clear blanks in square brackets, like [DATE], for the facts I do not have.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "client-insights.md",
+    "pricing.md",
+    "offer.md",
+    "proposal.md",
+    "proposal.docx",
+    "nda-draft.md"
+  ],
+  "steps": [
+    {
+      "id": "insights",
+      "skill": "customer-research",
+      "goal": "Turn the client's notes into clear conclusions about what they need.",
+      "takes": [
+        "client_info",
+        "discovery_notes"
+      ],
+      "produces": "client-insights.md",
+      "checkpoint": false,
+      "how": "From the brief alone, give best guesses marked Likely, Possible or Unknown, each with a one-line reason from the brief only (never industry norms), plus questions to ask the client. Headings: 'What the brief says', 'Best guesses', 'Questions to ask the client'. Do not use the words hypothesis, confidence or discovery. Invent no quotes. Describe the client and wishes only in the freelancer's words: no size words (small, large), no 'her photos'; write 'photos' and ask who supplies them. Ask no question offering a service the freelancer did not mention. If the 'I think' or 'maybe' is the freelancer's, write 'the freelancer is not sure'. Mention their notes only if discovery_notes was given."
+    },
+    {
+      "id": "offer",
+      "skill": "offers",
+      "goal": "Shape a stronger offer: scope, bonuses, guarantee.",
+      "takes": [
+        "client-insights.md",
+        "my_services"
+      ],
+      "produces": "offer.md",
+      "checkpoint": false,
+      "how": "Keep scope and support length modest. Use only the freelancer's words for the client and work (no size words, no 'her photos'). Name no feature the freelancer or brief did not state, and no extra that conflicts with a stated maximum. A wish or a maybe is not a deliverable. With two or more packages, mark the offer as depending on which package the client picks; with one, say nothing about choosing. Say 'package', not 'tier'. Include a guarantee only if the freelancer asked for one. Say in plain words what the person now has, not how you edited files. No contrast phrasing, no salesy wording."
+    },
+    {
+      "id": "pricing",
+      "skill": "pricing",
+      "goal": "Set a price and options for the work.",
+      "takes": [
+        "client-insights.md",
+        "offer.md",
+        "my_services",
+        "pricing_info",
+        "terms_info"
+      ],
+      "produces": "pricing.md",
+      "checkpoint": true,
+      "how": "Adapt this software skill to a fixed price or day rate. With one price and no stated differences, write one package; do not split features. An optional extra is a paid add-on (for example a logo), only if the freelancer said they would charge for it separately, marked [to confirm]. A client wish or a maybe (editable menu, online booking) is not an extra: write it as 'Not priced yet [to confirm]'; if unsure whether it is in the price, ask the freelancer once before writing. No price: [to confirm]. Payment terms, support length and correction rounds exactly as in terms_info, with no added timing, else [to confirm]. Say 'package', not 'tier'. At the pause, explain 'optional extras (paid add-ons the client can say yes or no to)' using the actual line from the draft, then ask 'Is this how you would offer it?', apply the answer and align offer.md. No contrast phrasing, no salesy wording."
+    },
+    {
+      "id": "proposal",
+      "skill": "doc-coauthoring",
+      "goal": "Write the proposal.",
+      "takes": [
+        "client-insights.md",
+        "offer.md",
+        "pricing.md",
+        "my_name",
+        "pricing_info",
+        "terms_info"
+      ],
+      "produces": "proposal.md",
+      "checkpoint": true,
+      "how": "One pass from the files named; skip the skill's interactive stages. First person as the freelancer; my_name only in header and About. Use the freelancer's words only (photos, online booking; no size words, no 'your photos'); keep stated maximums. List no deliverable they never promised. With two or more packages list features per package, never the top one as base, and end Next steps 'Tell me which package you prefer and answer the questions above.'; with one and an optional extra, end 'Tell me if you want the optional extra and answer the questions above.'; with none, 'Answer the questions above.' No hourly rate behind a fixed price. Mark [to confirm] only what the freelancer did not state (price, payment split, rounds, dates, deliverables, 'How we would work' steps), once per row or section; mark nothing they stated or confirmed. Under the table write only 'Rows marked [to confirm] are still open.' Never state in the text what a question then asks (who supplies photos, the menu). 'I think' or 'maybe' becomes 'I understand you may want X, and I would like to confirm that with you.' Add 'Questions for you' from client-insights.md, minus any already answered (budget, when the price is fixed). Last line: 'Draft for the freelancer to review before sending.' At the pause say: 'Tell me what to change (for example shorter, move a section, remove an extra) or say approved. Anything marked [to confirm] is still blank.' Removals apply to offer.md and pricing.md too."
+    },
+    {
+      "id": "word",
+      "skill": "docx",
+      "goal": "Produce the proposal as a Word document.",
+      "takes": [
+        "proposal.md"
+      ],
+      "produces": "proposal.docx",
+      "checkpoint": false,
+      "how": "If python-docx or node docx is missing, write proposal-outline.md instead of proposal.docx. Put at the top: 'Word file could not be made on this computer. Paste this into Word or Google Docs.' Include every heading and the full table from proposal.md. Say the same in plain words in the final summary. Run pwd first and save all files in <pwd>/win-a-client-output/."
+    },
+    {
+      "id": "nda",
+      "skill": "draft-nda",
+      "goal": "Draft a confidentiality agreement (NDA) where both sides keep each other's information private, for a lawyer to review.",
+      "takes": [
+        "client_info",
+        "my_services",
+        "my_name",
+        "nda_details"
+      ],
+      "produces": "nda-draft.md",
+      "checkpoint": false,
+      "how": "Fill what you know; leave clear blanks in square brackets, like [DATE], never called 'placeholders'. A trading name alone goes in with [legal name to confirm]. Top line: 'Draft for a qualified lawyer to review. This is not legal advice.' Write 'assumed, to confirm' for assumptions; state no separate agreement and list no confidential information types the inputs do not support. Final summary: the real folder path from pwd; one line naming every kind of blank left (dates, addresses, length, governing law); then 'What you still need to do': the stated terms already settled (name them), decisions that unblock the proposal, questions for the client taken from proposal.md (not client-insights.md), lawyer review. Say proposal.md is not ready to send until every [to confirm] is gone. Mention [ADD] only if a file contains it."
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the win-a-client autopilot. The client is: <describe the client>",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "added": "2026-12-01",
+  "featured": false,
+  "next": [
+    {
+      "autopilot": "customer-interview-kit",
+      "why": "Prepare the call with this client so you can settle the open questions before you send the proposal."
+    },
+    {
+      "autopilot": "case-study-from-transcript",
+      "why": "Once the project is finished, turn the client conversation into a case study."
+    }
+  ]
+}

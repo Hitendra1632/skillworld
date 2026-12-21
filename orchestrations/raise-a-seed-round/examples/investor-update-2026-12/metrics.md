@@ -1,1 +1,1 @@
-SIMULATED/EXAMPLE: same December figures as ../metrics.md (recipe step 1 re-derives them from `figures`). Identical results: MRR 18,280; ARR 219,360; churn 5.36%; CAC 1,777.78; LTV:CAC 2.41; payback 7.7 months; net burn 39,720; runway 5.3 months; burn multiple 1.62.
+SIMULATED/EXAMPLE: same December figures as ../metrics.md (autopilot step 1 re-derives them from `figures`). Identical results: MRR 18,280; ARR 219,360; churn 5.36%; CAC 1,777.78; LTV:CAC 2.41; payback 7.7 months; net burn 39,720; runway 5.3 months; burn multiple 1.62.

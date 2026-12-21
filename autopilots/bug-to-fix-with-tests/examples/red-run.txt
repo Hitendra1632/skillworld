@@ -1,0 +1,32 @@
+..FF.
+======================================================================
+FAIL: test_remainder_spread_over_first_people (test_splitter.SplitBillTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hitendrakumar/Documents/skillworld/autopilots/bug-to-fix-with-tests/examples/project/test_splitter.py", line 23, in test_remainder_spread_over_first_people
+    self.assertEqual(split_bill(1001, 4), [251, 250, 250, 250])
+AssertionError: Lists differ: [250, 250, 250, 250] != [251, 250, 250, 250]
+
+First differing element 0:
+250
+251
+
+- [250, 250, 250, 250]
+?            -----
+
++ [251, 250, 250, 250]
+?  +++++
+
+
+======================================================================
+FAIL: test_shares_add_up_to_total_when_not_divisible (test_splitter.SplitBillTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hitendrakumar/Documents/skillworld/autopilots/bug-to-fix-with-tests/examples/project/test_splitter.py", line 19, in test_shares_add_up_to_total_when_not_divisible
+    self.assertEqual(sum(shares), 1000)
+AssertionError: 999 != 1000
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=2)

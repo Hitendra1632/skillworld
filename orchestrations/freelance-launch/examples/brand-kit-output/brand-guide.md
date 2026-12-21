@@ -1,5 +1,5 @@
 # Brand guide: Priya Nair, UX writer (FICTIONAL)
-Written directly by hand; the brand skill's node scripts (inject-brand-context.cjs, validate-asset.cjs) were not run (recipe says do not run scripts).
+Written directly by hand; the brand skill's node scripts (inject-brand-context.cjs, validate-asset.cjs) were not run (autopilot says do not run scripts).
 **Positioning:** Plain words for money screens.
 **Audience:** founders and product leads at early fintech startups.
 **Voice:** calm, precise, a little dry. Short sentences. Never hype, no jargon.

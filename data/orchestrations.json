@@ -28,13 +28,13 @@
     "title": "Map and audit",
     "run": [
      {
-      "recipe": "inherit-a-codebase"
+      "autopilot": "inherit-a-codebase"
      }
     ],
     "saves": [
      "map-and-risks.md"
     ],
-    "goal": "Copy the recipe's output files into the workflow folder."
+    "goal": "Copy the autopilot's output files into the workflow folder."
    },
    {
     "id": "backlog",
@@ -119,7 +119,7 @@
     ]
    }
   ],
-  "recipes": [
+  "autopilots": [
    "inherit-a-codebase"
   ],
   "skills": [
@@ -133,7 +133,7 @@
    "ci-cd-and-automation"
   ],
   "install_items": [
-   "recipes/recipe-inherit-a-codebase",
+   "autopilots/autopilot-inherit-a-codebase",
    "documentation-and-adrs",
    "security-audit",
    "codebase-design",
@@ -146,10 +146,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/codebase-health-workflow.zip",
-  "bytes": 701990,
-  "sha256": "08b6ff63c45667206ceb045cfb20fb94acdaac146af14716619cb6b0b028a584",
+  "bytes": 702334,
+  "sha256": "1c72da6274c964fcc5b1308e98fdc62d4089d52d5c37101316e21b3c55e2d0d8",
   "conductor_zip": "dist/flows/conductors/flow-codebase-health.zip",
-  "conductor_sha256": "199feae8da18ba59e0a98171676e0045d731f00e0943f2736a2f892d813c61fe",
+  "conductor_sha256": "52514e3b1d0097e4b17c0f550135309720c26f8b5fbd702c19e88ed754938029",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/codebase-health-workflow.zip"
  },
  {
@@ -207,7 +207,7 @@
     "goal": "Only if there is a website to audit.",
     "run": [
      {
-      "recipe": "seo-site-audit"
+      "autopilot": "seo-site-audit"
      }
     ],
     "saves": [
@@ -220,8 +220,8 @@
     "repeat": "weekly",
     "run": [
      {
-      "recipe": "content-week",
-      "how": "Reuse the strategy and pillar brief from earlier stages as the topic. Copy the recipe's output into the stage folder."
+      "autopilot": "content-week",
+      "how": "Reuse the strategy and pillar brief from earlier stages as the topic. Copy the autopilot's output into the stage folder."
      }
     ],
     "saves": [
@@ -248,7 +248,7 @@
     ]
    }
   ],
-  "recipes": [
+  "autopilots": [
    "seo-site-audit",
    "content-week"
   ],
@@ -268,8 +268,8 @@
    "ab-testing"
   ],
   "install_items": [
-   "recipes/recipe-seo-site-audit",
-   "recipes/recipe-content-week",
+   "autopilots/autopilot-seo-site-audit",
+   "autopilots/autopilot-content-week",
    "seo-audit",
    "seo-technical",
    "seo-content-brief",
@@ -287,10 +287,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/content-engine-workflow.zip",
-  "bytes": 572445,
-  "sha256": "5bae8a4250fe2cf8c2985cdd7c024bf5a880cbe1372b6b824318cc2e85286e16",
+  "bytes": 573056,
+  "sha256": "3b4c6653d55af2b93fe4a146203ad1eea7eb9e443f4004cf71b93b189a3a03f7",
   "conductor_zip": "dist/flows/conductors/flow-content-engine.zip",
-  "conductor_sha256": "48be09c98de14cd53437bfcbf8cae04424cb46fc506aa8828f515e85113fc20d",
+  "conductor_sha256": "4a792bd34004653aee93409f18796e9b1cdd39a44774c2fdfb2f7430bb78507c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-engine-workflow.zip"
  },
  {
@@ -407,7 +407,7 @@
     "title": "Proposal when a lead is ready",
     "run": [
      {
-      "recipe": "win-a-client"
+      "autopilot": "win-a-client"
      }
     ],
     "saves": [
@@ -436,7 +436,7 @@
     ]
    }
   ],
-  "recipes": [
+  "autopilots": [
    "win-a-client"
   ],
   "skills": [
@@ -454,7 +454,7 @@
    "revops"
   ],
   "install_items": [
-   "recipes/recipe-win-a-client",
+   "autopilots/autopilot-win-a-client",
    "customer-research",
    "offers",
    "pricing",
@@ -471,10 +471,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/first-ten-customers-workflow.zip",
-  "bytes": 440415,
-  "sha256": "44ec49c1c76a202876ff58dac2a7f8930ea808eb9d38656c996ce02ebb5689a0",
+  "bytes": 440732,
+  "sha256": "77d12c54747077ebeffa98382fde089bfe4d7392c74e9803a2ab4adcb80e4943",
   "conductor_zip": "dist/flows/conductors/flow-first-ten-customers.zip",
-  "conductor_sha256": "d63dd8a2bbdadcda14b16573db1ce8f3820fdd84f165f80961511bc398b7be62",
+  "conductor_sha256": "92b93da3686ea1db376685ec9261deb678192eedc15b37aaa6e4d6945794983b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/first-ten-customers-workflow.zip"
  },
  {
@@ -527,7 +527,7 @@
     "title": "Brand basics",
     "run": [
      {
-      "recipe": "brand-kit"
+      "autopilot": "brand-kit"
      }
     ],
     "saves": [
@@ -582,7 +582,7 @@
     "repeat": "weekly",
     "run": [
      {
-      "recipe": "win-a-client",
+      "autopilot": "win-a-client",
       "how": "Reuse the offers, pricing and profile from earlier stages as inputs."
      }
     ],
@@ -591,7 +591,7 @@
     ]
    }
   ],
-  "recipes": [
+  "autopilots": [
    "brand-kit",
    "win-a-client"
   ],
@@ -613,8 +613,8 @@
    "interactive-portfolio"
   ],
   "install_items": [
-   "recipes/recipe-brand-kit",
-   "recipes/recipe-win-a-client",
+   "autopilots/autopilot-brand-kit",
+   "autopilots/autopilot-win-a-client",
    "brand",
    "theme-factory",
    "visual-design-foundations",
@@ -634,10 +634,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/freelance-launch-workflow.zip",
-  "bytes": 3210757,
-  "sha256": "fdc332a03c8f139078ca37618d40e783d098baa1b871a496ed49473b340b69de",
+  "bytes": 3211348,
+  "sha256": "ee98da3d262acdf30b9cbdfdc8e9a41bd4dc5e2bb911429d650d8773900fcd9f",
   "conductor_zip": "dist/flows/conductors/flow-freelance-launch.zip",
-  "conductor_sha256": "8785a2d279ed88d81a9bb1d20dad84ef7519231d60c16ab4fb7fd93886e0e6ab",
+  "conductor_sha256": "39a7eaeb17c60b74f2fe6f71d2f7e612ef97cfcd2d2886625d0cd6530ac3158e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/freelance-launch-workflow.zip"
  },
  {
@@ -726,8 +726,8 @@
     "goal": "Plan, test first, implement, review. Repeat per slice.",
     "run": [
      {
-      "recipe": "ship-a-feature",
-      "how": "The spec already exists: skip the recipe's spec step and its pull request and launch steps. Plan one slice, write tests first, implement, review. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
+      "autopilot": "ship-a-feature",
+      "how": "The spec already exists: skip the autopilot's spec step and its pull request and launch steps. Plan one slice, write tests first, implement, review. Write the result to a file; do not use an issue tracker; never open a pull request, publish or send anything."
      }
     ],
     "saves": [
@@ -796,7 +796,7 @@
     ]
    }
   ],
-  "recipes": [
+  "autopilots": [
    "ship-a-feature"
   ],
   "skills": [
@@ -816,7 +816,7 @@
    "observability-and-instrumentation"
   ],
   "install_items": [
-   "recipes/recipe-ship-a-feature",
+   "autopilots/autopilot-ship-a-feature",
    "to-spec",
    "writing-plans",
    "test-driven-development",
@@ -835,10 +835,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/idea-to-shipped-app-workflow.zip",
-  "bytes": 170406,
-  "sha256": "0e963264c56243afa4c79404c96728a60ccccc3e8538f7c7de3539cfa66bc46a",
+  "bytes": 170734,
+  "sha256": "65b2cd6b068002221578bf6753eca0d0d76f5d927065811cbddcd12d28716686",
   "conductor_zip": "dist/flows/conductors/flow-idea-to-shipped-app.zip",
-  "conductor_sha256": "f2d1a4262d53540cac6522ce3e4eb2e1d6ab42e8fcd037260419cde32af92918",
+  "conductor_sha256": "b59fcff7bb7524bc03775b59788e84cbee46feb222325a5c3c1f2e7399d9000a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-shipped-app-workflow.zip"
  },
  {
@@ -912,8 +912,8 @@
     "title": "Investor deck",
     "run": [
      {
-      "recipe": "data-to-board-deck",
-      "how": "Hand the recipe the model, metrics.md and story.md, and ask for an investor deck with Problem, Market, Team and Ask slides. Copy its output into the workflow folder."
+      "autopilot": "data-to-board-deck",
+      "how": "Hand the autopilot the model, metrics.md and story.md, and ask for an investor deck with Problem, Market, Team and Ask slides. Copy its output into the workflow folder."
      }
     ],
     "saves": [
@@ -959,7 +959,7 @@
     "repeat": "monthly",
     "run": [
      {
-      "recipe": "investor-update"
+      "autopilot": "investor-update"
      }
     ],
     "saves": [
@@ -967,7 +967,7 @@
     ]
    }
   ],
-  "recipes": [
+  "autopilots": [
    "data-to-board-deck",
    "investor-update"
   ],
@@ -985,8 +985,8 @@
    "draft-nda"
   ],
   "install_items": [
-   "recipes/recipe-data-to-board-deck",
-   "recipes/recipe-investor-update",
+   "autopilots/autopilot-data-to-board-deck",
+   "autopilots/autopilot-investor-update",
    "xlsx",
    "pandas-pro",
    "theme-factory",
@@ -1002,10 +1002,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/raise-a-seed-round-workflow.zip",
-  "bytes": 638113,
-  "sha256": "0d0d58d4f810c23b4771c1959013be7c300a70204c2728c20a5ac211b51f3e41",
+  "bytes": 638752,
+  "sha256": "261a3005fdd93b401d7ee3e081c6a490a2a30c856ec459f689405622b43fcd42",
   "conductor_zip": "dist/flows/conductors/flow-raise-a-seed-round.zip",
-  "conductor_sha256": "90d86a84a9224d70a1a8dd0ef32c902c7d687e43bc8df6e7fdcafc3e2c436e84",
+  "conductor_sha256": "d247c4afb23da9fcb32dd7fc8fb0f63f3195ccaf56af38de0e3781871ab8ad31",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/raise-a-seed-round-workflow.zip"
  },
  {
@@ -1122,8 +1122,8 @@
     "title": "Polish and citations",
     "run": [
      {
-      "recipe": "make-writing-human",
-      "how": "Copy the recipe's output back into the workflow folder."
+      "autopilot": "make-writing-human",
+      "how": "Copy the autopilot's output back into the workflow folder."
      },
      {
       "skill": "literature-review",
@@ -1153,7 +1153,7 @@
     ]
    }
   ],
-  "recipes": [
+  "autopilots": [
    "make-writing-human"
   ],
   "skills": [
@@ -1169,7 +1169,7 @@
    "pptx"
   ],
   "install_items": [
-   "recipes/recipe-make-writing-human",
+   "autopilots/autopilot-make-writing-human",
    "ai-writing-detector",
    "avoid-ai-writing",
    "humanizer",
@@ -1184,10 +1184,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/thesis-or-long-paper-workflow.zip",
-  "bytes": 817095,
-  "sha256": "8565f0c1cea1f7caf70371f845240a6dea70f80c4e5c196bffb24ffc0e9f873e",
+  "bytes": 817436,
+  "sha256": "44bb881a5284310a333c43a1cc4c9468ce6194811d946ab97366735ce73866e2",
   "conductor_zip": "dist/flows/conductors/flow-thesis-or-long-paper.zip",
-  "conductor_sha256": "de32b68dd443c7a64ea5bad519f4c5700529b139231ea9d1b50e6805032656da",
+  "conductor_sha256": "7cf33a28ed67a003a3f5d14d54d28855678889d712eef810cce1a8e9111ffa30",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/thesis-or-long-paper-workflow.zip"
  },
  {
@@ -1220,7 +1220,7 @@
     "goal": "Test the idea before spending time on it.",
     "run": [
      {
-      "recipe": "validate-an-idea"
+      "autopilot": "validate-an-idea"
      }
     ],
     "saves": [
@@ -1260,7 +1260,7 @@
     "title": "Look like a real company",
     "run": [
      {
-      "recipe": "brand-kit"
+      "autopilot": "brand-kit"
      }
     ],
     "saves": [
@@ -1312,7 +1312,7 @@
     "repeat": "weekly",
     "run": [
      {
-      "recipe": "content-week"
+      "autopilot": "content-week"
      },
      {
       "skill": "startup-metrics-framework",
@@ -1325,7 +1325,7 @@
     ]
    }
   ],
-  "recipes": [
+  "autopilots": [
    "validate-an-idea",
    "brand-kit",
    "content-week"
@@ -1352,9 +1352,9 @@
    "startup-metrics-framework"
   ],
   "install_items": [
-   "recipes/recipe-validate-an-idea",
-   "recipes/recipe-brand-kit",
-   "recipes/recipe-content-week",
+   "autopilots/autopilot-validate-an-idea",
+   "autopilots/autopilot-brand-kit",
+   "autopilots/autopilot-content-week",
    "interview-me",
    "before-you-build",
    "competitive-landscape",
@@ -1378,10 +1378,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/zero-to-launch-workflow.zip",
-  "bytes": 3388672,
-  "sha256": "d3d4f4e5d1f04f6d3af849ef71a617eb988e3d0a67d271364f36cac59a4744c9",
+  "bytes": 3389568,
+  "sha256": "074fc7687248dd20a338f4c6a1696eb52a1ed0716a493d46feb1dee9a5b7ec4b",
   "conductor_zip": "dist/flows/conductors/flow-zero-to-launch.zip",
-  "conductor_sha256": "55bc1e266fe4cbef64c0df5df9f892d0f1ec371cddb1cd9b8b07a518c857bddf",
+  "conductor_sha256": "45b372601aa0622099e86a1d818b5ef3c6be20750750edf13021641999c16b2d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/zero-to-launch-workflow.zip"
  }
 ]

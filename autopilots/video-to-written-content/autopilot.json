@@ -1,0 +1,128 @@
+{
+  "slug": "video-to-written-content",
+  "title": "Turn a talk or video into a blog post and posts",
+  "one_liner": "From a recorded talk or video, get a clean transcript, a blog post outline and draft, a short summary and social posts, using only what was said.",
+  "audience": "creator",
+  "time_estimate": "30 min",
+  "needs": [
+    "nothing (only if you give an audio or video file instead of text: code execution and an OpenAI key; otherwise paste the text)"
+  ],
+  "inputs": [
+    {
+      "name": "transcript",
+      "ask": "What did you say in the talk or video? Paste the words here (a transcript). Example: \"Today I want to talk about how we got neighbours to turn up...\". If you only have an audio or video file, tell me where it is on your computer and I will try to type it out; if I cannot, I will ask you to paste the text.",
+      "required": true
+    },
+    {
+      "name": "author",
+      "ask": "What name should appear as the author, and what do you do, in a few words? Example: \"Priya Nair, a freelance potter\". Leave out years and numbers: I take those from the talk. Say skip and I will leave [ADD: author name].",
+      "required": false
+    },
+    {
+      "name": "reader",
+      "ask": "Who should the blog post be for? Example: \"people thinking of selling crafts online\". Say skip and I will write for the people your talk speaks to.",
+      "required": false
+    },
+    {
+      "name": "platforms",
+      "ask": "Where will you post the short posts? Example: \"LinkedIn and Instagram\". Say skip and I will write general posts that work on any site.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "clean-transcript.md",
+    "blog-outline.md",
+    "blog-draft.md",
+    "summary-and-posts.md",
+    "blog-post-final.md"
+  ],
+  "steps": [
+    {
+      "id": "clean",
+      "skill": "transcribe",
+      "goal": "Get a clean, readable transcript of what was said.",
+      "takes": [
+        "transcript",
+        "author"
+      ],
+      "produces": "clean-transcript.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. In the plan, first explain each tag and term once with an example: [to confirm] = you decide; [ADD] = only you can supply; checkpoint = I pause and show the whole file. Pasted text: do not run the tool; fix only spelling, filler words and paragraphs; note name respellings in the file. Audio or video file: use the tool only if its key works, else ask for pasted text. Mark only truly unclear words [unclear: ...]. If years or counts in an answer differ from the transcript, ask which is right, then update every saved file."
+    },
+    {
+      "id": "outline",
+      "skill": "seo-content-brief",
+      "goal": "Plan the blog post: a working title, 4 to 6 headings and a short search-result blurb.",
+      "takes": [
+        "clean-transcript.md",
+        "reader",
+        "author"
+      ],
+      "produces": "blog-outline.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Do not search the web or fetch pages; skip competitor tables; start the file with SIMULATED, no web data. Cite the transcript lines under each heading. Write the blurb only from claims in the transcript: no 'most people' or general facts. Show the title, blurb and headings in the chat, and carry the blurb into blog-post-final.md. Mark only needed gaps [ADD: ...]."
+    },
+    {
+      "id": "draft",
+      "skill": "copywriting",
+      "goal": "Write the blog post draft from the outline, in the speaker's own words and ideas.",
+      "takes": [
+        "clean-transcript.md",
+        "blog-outline.md",
+        "author",
+        "reader"
+      ],
+      "produces": "blog-draft.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Say the situation in the chat only, never in the file. Every sentence must trace to a transcript line: no linking sentences, reasons, or words like most, many, habits, tips. No assumed gender; use the name or 'they'. Write it as a post: drop greetings and speech openers, merge one-line sections into neighbours, keep the outline's 4 to 6 headings (say why if they differ). Quote marks only around spoken words. At the checkpoint, paste the full draft into the chat."
+    },
+    {
+      "id": "posts",
+      "skill": "social",
+      "goal": "Write a three-sentence summary and three short social posts from the draft.",
+      "takes": [
+        "blog-draft.md",
+        "clean-transcript.md",
+        "platforms"
+      ],
+      "produces": "summary-and-posts.md",
+      "checkpoint": false,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write one 3-sentence summary and 3 posts for the platforms named (general if skipped). Use only claims and words from the draft and transcript, with no added advice; recount any number. Mark missing content [ADD: ...] (for example a link to the post) and unverifiable claims [to confirm: ...]; never tag a sentence that matches the transcript. No scheduling or hashtag advice."
+    },
+    {
+      "id": "final",
+      "skill": "copy-editing",
+      "goal": "Check every claim and quote against the transcript and fix small wording slips.",
+      "takes": [
+        "blog-draft.md",
+        "summary-and-posts.md",
+        "clean-transcript.md",
+        "author"
+      ],
+      "produces": "blog-post-final.md",
+      "checkpoint": true,
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Check the post, summary, posts, title and blurb against clean-transcript.md; remove any claim or word not said. Put them first in blog-post-final.md, then 'Notes for you, delete before publishing': Verdict (matching the edits), real wording fixes (say what was removed), and open items the person can act on now. Treat answered items as closed and update every saved file. End with one Next: offer to apply an answer, e.g. 'Is 12 years right? I will remove the tag.'"
+    }
+  ],
+  "fallbacks": {
+    "clean": [
+      "copy-editing"
+    ],
+    "outline": [
+      "content-strategy"
+    ],
+    "final": [
+      "content-humanizer"
+    ]
+  },
+  "first_prompt": "Run the video-to-written-content autopilot. My talk or video is about: <topic>. I will paste the transcript when asked.",
+  "version": "1.0",
+  "category": "write-and-publish",
+  "difficulty": "starter",
+  "related": [
+    "podcast-episode-kit",
+    "repurpose-one-into-ten",
+    "seo-article-from-keyword"
+  ],
+  "featured": false
+}

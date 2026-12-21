@@ -1,0 +1,123 @@
+{
+  "slug": "podcast-episode-kit",
+  "title": "Podcast episode kit",
+  "one_liner": "From an episode transcript, get title options, show notes with chapters, clip picks with captions, and a cover-art brief.",
+  "audience": "creator",
+  "time_estimate": "35 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "transcript",
+      "ask": "Paste the episode transcript with times like [03:15]. If it has no times, say so and I will ask you when each topic starts. If you only have audio, get it typed out first with your podcast host or a transcription tool.",
+      "required": true
+    },
+    {
+      "name": "show_info",
+      "ask": "Tell me the show name, who it is for, your name as host, and (if there is a guest) the guest's full name and what they do, as you want them printed. Say skip for the host name if you would rather add it later.",
+      "required": true
+    },
+    {
+      "name": "links",
+      "ask": "Any links to mention, such as a guest site or sponsor? Only these will appear. Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "platforms",
+      "ask": "Where do you post clips, for example Instagram, TikTok, YouTube Shorts, LinkedIn or X? Say skip and I will keep the captions general.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "show-notes.md",
+    "clips-and-posts.md",
+    "cover-art-brief.md",
+    "show-notes-final.md"
+  ],
+  "steps": [
+    {
+      "id": "notes",
+      "skill": "copywriting",
+      "goal": "Write five title options, a short episode description, chapters with timestamps and key takeaways.",
+      "takes": [
+        "transcript",
+        "show_info",
+        "links"
+      ],
+      "produces": "show-notes.md",
+      "checkpoint": true,
+      "how": "Write show-notes.md from the transcript only. First tell the person in one plain sentence that you will pause after steps 1 and 4, that [ADD: ...] is for them to fill in and [to confirm] is to check with their podcast host; put that key under each saved file's header. Ask once, in one message, only what show_info lacks; do not ask for a host name they skipped (keep [ADD: host name]). If the pasted text is not a transcript (for example a show blurb), say so and ask again. If it has no timestamps, ask for each topic's start time; never make up times. Chapter times must appear in the transcript. Titles stay in the guest's own words: no superlatives, benefit claims or arcs the speaker did not state (secret, perfect, best, learned). If asked for punchier titles, offer two built from real quotes or actions; for words the speaker never said, say so and suggest they write that title. Do not add qualifiers (first, latest, online, only, always) or turn one anecdote into a rule. Every title, chapter and takeaway traces to a transcript line. No contrast phrasing ('not X, it's Y'). Each placeholder appears once, in the header block. At the checkpoint, paste the five titles, description and chapter list into the chat, not only the file name."
+    },
+    {
+      "id": "clips",
+      "skill": "social",
+      "goal": "Pick the best five moments to clip, with timestamps and a caption for each, plus one text post.",
+      "takes": [
+        "transcript",
+        "show-notes.md",
+        "platforms"
+      ],
+      "produces": "clips-and-posts.md",
+      "checkpoint": false,
+      "how": "List five clips, each with a start time from the transcript, why it works, and a caption that makes sense without the episode. Write the length as [to confirm] and add one plain line under the list: I only know where each moment starts; listen to the audio and choose where each clip ends. Never invent an end time. Captions use only claims the speaker made; no added benefits or judgement words. Put quote marks only around verbatim transcript text; paraphrase has none. Do not call a list of changes a habit, tip or lesson unless the speaker did. Do not join a mistake and an advice line into one causal sentence. Add one LinkedIn or X post; any count in it must equal the items listed, so recount. No contrast phrasing, no generic engagement question. No calendars or strategy."
+    },
+    {
+      "id": "cover",
+      "skill": "image",
+      "goal": "Write a brief for the episode cover picture.",
+      "takes": [
+        "show-notes.md",
+        "show_info"
+      ],
+      "produces": "cover-art-brief.md",
+      "checkpoint": false,
+      "how": "Write the brief only (square size, text on image, mood, colours, what to avoid). Do not generate images or ask for API keys. Mood, colour and picture ideas may only use things in show_info or said in the transcript; add no times of day, seasons, places or objects it does not mention. Mark the 3000x3000 size and any readability guidance as general guidance or [to confirm] against the host's specs."
+    },
+    {
+      "id": "final",
+      "skill": "copy-editing",
+      "goal": "Check every timestamp, quote and claim in the show notes, clips and cover brief against the transcript, with only small wording fixes.",
+      "takes": [
+        "show-notes.md",
+        "clips-and-posts.md",
+        "cover-art-brief.md",
+        "transcript"
+      ],
+      "produces": "show-notes-final.md",
+      "checkpoint": true,
+      "how": "Follow the copy-editing SKILL.md. Make at most small wording edits to the description; do not rewrite titles, chapters or takeaways. Save show-notes-final.md and clips-and-posts-final.md (keep the 'why it works' lines), with no edit log inside; put the log in edit-notes.md, listing only edits actually made (compare before and after) and every qualifier removed. Check each quoted caption word for word and each timestamp; remove unsupported phrases and any unstated time, place or object in cover-art-brief.md, and list that fix in edit-notes.md. Add no new facts; keep [ADD: ...] placeholders once in the header; strip working labels like '(draft)'. Note in edit-notes.md if a checkpoint was auto-approved. If you made fewer than three edits, say so at the checkpoint and paste the changed lines instead of asking for a long review. In the final summary, say to use show-notes-final.md and clips-and-posts-final.md (the files without -final can be deleted), list every [ADD: ...] left with its file name, and give one line on each next autopilot."
+    }
+  ],
+  "fallbacks": {
+    "final": [
+      "content-humanizer"
+    ],
+    "cover": [
+      "banner-design"
+    ]
+  },
+  "first_prompt": "Run the podcast-episode-kit autopilot. My show: <name and who it is for>. I will paste the episode transcript when asked.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "starter",
+  "related": [
+    "repurpose-one-into-ten",
+    "content-week"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "next": [
+    {
+      "autopilot": "repurpose-one-into-ten",
+      "why": "Turns one finished piece into ten posts, so paste your show notes or an article you write from the episode.",
+      "feeds": {
+        "show-notes-final.md": "source_piece"
+      }
+    },
+    {
+      "autopilot": "content-week",
+      "why": "Plans a week of posts around the episode topic."
+    }
+  ]
+}

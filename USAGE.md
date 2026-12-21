@@ -3,7 +3,7 @@
 Download counts for the `skills-latest` release assets, recorded daily (last update 2026-12-21).
 Counts are totals reported by GitHub for each file. No individual is tracked, and there are no cookies or analytics on the site.
 
-## Top recipes
+## Top autopilots
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|

@@ -7,10 +7,10 @@ Ran all 5 stages once, gate answered "happy", resume test after stage 2. Text ou
 - NDA: shortened outline with placeholders, flagged for a lawyer.
 ## Broken handoffs and misfits
 1. Stage `profile`: neither skill writes a profile. `portfolio-case-study-writer` is built around resume bullets for job seekers (PM/UX/engineer roles, no freelancer section); `copy-editing` edits existing copy. `profile.md` had no author: the conductor wrote it by hand. 
-2. Recipes save into `./brand-kit-output/` and `./win-a-client-output/`; the conductor says `./freelance-launch/`. `saves` entries "brand kit" and "proposals" are not filenames.
-3. `brand` skill relies on node scripts and a brand-context file; recipe tells it not to. `banner-design` asks questions and generates images; `canvas-design` needs to render PDF. Both fell back to text.
+2. Autopilots save into `./brand-kit-output/` and `./win-a-client-output/`; the conductor says `./freelance-launch/`. `saves` entries "brand kit" and "proposals" are not filenames.
+3. `brand` skill relies on node scripts and a brand-context file; autopilot tells it not to. `banner-design` asks questions and generates images; `canvas-design` needs to render PDF. Both fell back to text.
 4. `interactive-portfolio` is an advice skill (patterns, a persona), not a site builder; "portfolio site files" came only because the conductor wrote one HTML page. Its examples assume job hunting for developers.
-5. Stage `prices-and-terms` is `parallel: true` but `pricing` should read `offers.md` (the win-a-client recipe orders offer then pricing). `pricing` skill is SaaS-only (tiers, per-seat); needs a goal to adapt it.
+5. Stage `prices-and-terms` is `parallel: true` but `pricing` should read `offers.md` (the win-a-client autopilot orders offer then pricing). `pricing` skill is SaaS-only (tiers, per-seat); needs a goal to adapt it.
 6. Stage `win-clients` repeats offers + pricing + NDA that stage 4 already made, and it needs a real prospect every week; no input for it exists in orchestration.json and nothing finds prospects. First run could only use a made-up one.
 7. `draft-nda` expects named parties and jurisdiction up front; handled with placeholders.
 8. Rule 8 (legal/financial disclaimer) is present in this conductor and worked.
