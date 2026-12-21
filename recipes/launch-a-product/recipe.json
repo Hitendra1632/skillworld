@@ -62,7 +62,7 @@
       ],
       "produces": "competitors.md",
       "checkpoint": false,
-      "how": "Before saying you cannot look things up, call ToolSearch for web search or fetch, then try competitor-profiling, then competitive-intel. No names given: search the category once (product kind plus audience), list at most 3 results with source links, each 'found by search, to confirm', and say in the file that a search ran. Only if all three fail say 'I can't look things up here', naming what you tried; ask once for one line per name, filed under 'You said'. Names exactly as typed. Differences: 'Possible difference, to confirm'. Chat: one line, full path; offer 'say show me <file>'."
+      "how": "Try web search or fetch (ToolSearch), then competitor-profiling, then competitive-intel, before saying you cannot look things up. No names given: search the category once; at most 3 results with source links, each 'found by search, to confirm'. If all fail, say what you tried and ask once. Record a named alternative as the name only, exactly as typed. Put anyone's story about it (who quit, why) in concept.md as a question to test, never here. Differences: 'Possible difference, to confirm'. Chat: one line, full path."
     },
     {
       "id": "positioning",
@@ -74,7 +74,7 @@
       ],
       "produces": "positioning.md",
       "checkpoint": true,
-      "how": "Plain document; no other files. Copy the audience and promise from the person's exact words ('always quit' stays 'always quit'); never paraphrase to a near-synonym; write '(your words)' only for a verbatim substring of what they typed. No filler like 'each day'. Problem: only what they said or lived (their quit story, as the maker's story or a question to test), never a belief about people in general. Promise: only what is being built; no undecided outcome; no 'most apps do X'. Unknown numbers: 'Number of X: [to confirm]'. Before the file, one line: [to confirm] = check this fact, [ADD] = you fill this in, Open question = something you have not told me yet, so I left it blank. Gloss positioning ('who it is for, the problem, your promise, and what shows it is real') and proof ('with no users yet: what already works, plus tester quotes still to come'). Checkpoint: show the promise in two voices (gentle, bold), ask which fits, then say 'Two things are still open: <1>, <2>. Answer either in a line and I will update every file, or leave them.' Write the chosen sentence word for word into Promise, show the one-line change, and reuse it unchanged in the landing page, posts and deck."
+      "how": "Plain document; no other files. Use their exact words for audience and promise; no near-synonyms. Problem: only what they said or lived. Promise: only what is being built. Gloss positioning and proof in a clause each. Checkpoint order: write the file with Promise as [pending choice]; show two voices (gentle, bold) and ask which fits; fill the chosen sentence in word for word and show the one-line diff. If they ask to remove or change anything (a person, a name, a fact), search every saved file first, change all of them, list each file touched with a one-line diff, and wait for a yes. Never defer it."
     },
     {
       "id": "plan",

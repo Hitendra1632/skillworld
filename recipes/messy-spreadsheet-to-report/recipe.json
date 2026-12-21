@@ -43,7 +43,7 @@
       ],
       "produces": "data-issues.md",
       "checkpoint": true,
-      "how": "Do not change the data. Use pandas if installed, else plain Python. If the person only describes the file, ls the folder and offer only names you listed. Restate the question in one line; ask only what is missing (money or items; shop or product). data-issues.md opens '[to confirm] means I am guessing; please say yes or no.' Then a table of at most 8 rows: number, issue, rows (numbers, never \"all\"), proposed fix; judgement items first. In each judgement fix cell say whether the top shop or product changes. For a blank amount give the break-even figure labelled with the scenario it assumes (for example 'over $117.00 at these totals; over $81.00 if 03/02/2026 is 3 February'), so the report can copy it intact. Name negatives and blanks by what they are, never as a return or sale unless the person said so. Compare rows ignoring the date; a repeat on another day is \"a repeated-looking row on a different day\". If a date reads two ways and only one fits the other dates, propose it and keep the row. Approved choices block: quote only words pasted verbatim from the reply; for a mixed reply, one line for the changed item plus `All other items: \"<exact words>\"`. Hedged approval: keep the hedge and ask one \"Is that a yes to items <list>?\". Write \"(awaiting approval)\" until they answer. If they reject a fix, state its effect in one sentence; \"keep both\" is final, so ask one combined \"OK to continue?\". Use only the time period they named, else \"in this file (1 to 7 March 2026)\"."
+      "how": "Write the date range as \"in this file (1 to 7 March 2026)\", never \"this week\". Change no data. Open data-issues.md with '[to confirm] means I am guessing; please say yes or no.' Then at most 8 rows (number, issue, row numbers, proposed fix), judgement items first, saying if the top shop or product changes. End with an Approved choices block reading \"(awaiting approval)\". After they answer, rewrite that block ON DISK with their quoted words, re-read the file and confirm \"(awaiting approval)\" is gone. Chat alone does not count."
     },
     {
       "id": "clean",
@@ -55,7 +55,7 @@
       ],
       "produces": "cleaned-data.csv",
       "checkpoint": false,
-      "how": "Read the 'Approved choices' block at the end of data-issues.md and apply only the approved fixes. Never delete the original. Keep a list of every row you leave out and why; the workbook's 'Left out' sheet and the report's table are the only record of it. Save cleaned-data.csv with capitalised headers (Date, Store, Product, Units, Revenue) and numbers with two decimals, so later recipes get a stable schema."
+      "how": "Open data-issues.md from disk first; if its Approved choices block still says \"(awaiting approval)\" or is empty, stop and fix the file (or ask the person) instead of applying fixes from memory. Then apply only the approved fixes. Never delete the original. Keep a list of every row left out and why; the workbook's \"Left out\" sheet and the report are its only record. Save cleaned-data.csv with headers Date, Store, Product, Units, Revenue and two-decimal numbers."
     },
     {
       "id": "workbook",
@@ -68,7 +68,7 @@
       ],
       "produces": "summary.xlsx",
       "checkpoint": false,
-      "how": "Put the cleaned data on one sheet and the totals that answer the question on others, using formulas not typed numbers. Build the Left out sheet from the rows data-issues.md marks as left out, not by inferring from cleaned-data.csv. In the chat summary, give the totals you expect (from cleaned-data.csv) so the person can compare when they open the file. Order: use openpyxl or LibreOffice if present. If both are missing, first hand-write a minimal .xlsx with Python zipfile, with cached <v> values for every formula and calcPr fullCalcOnLoad=\"1\", and say it was not recalculated here. Write the outline summary.xlsx.md, starting with 'SIMULATED:', only if that fails; then say so in the plan before approval and in the chat summary, in plain words: \"SIMULATED means a written description of the workbook, not a real Excel file\"."
+      "how": "Cleaned data on one sheet, totals on others, by formula; 'Left out' from rows data-issues.md marks. Use openpyxl or LibreOffice if present. Else hand-write with zipfile: no blank spacer rows, cached <v> on every formula, fullCalcOnLoad=\"1\", text results t=\"str\". Check every sheet: each cell's row number equals its parent <row r>, rows ascend, columns in order, untyped cells numeric; rebuild on any failure. Say \"checked for structure, not opened in Excel here; it may offer a repair prompt\", give the expected totals, and point to cleaned-data.csv as the safe copy. If all fails, write summary.xlsx.md starting 'SIMULATED:'."
     },
     {
       "id": "report",
@@ -82,7 +82,7 @@
       ],
       "produces": "report.md",
       "checkpoint": false,
-      "how": "Write in one pass from the named files; skip the skill's interactive stages. About 25 lines. Line 1: two short sentences, one for the shop and one for the product, each with a clause for every judgement item that can change that winner, for example \"Latte earns the most ($157.50) if 03/02/2026 is 2 March; otherwise Espresso.\" Every 'would need to be over $X' figure must come from the totals printed in the same sentence, or name its scenario (for example 'over $117.00 at these totals; over $81.00 if 03/02/2026 is 3 February'). Never put a closest-case threshold beside a headline figure from another case. Then fix-at-source instructions naming the effect, then left-out rows, one short sentence each with its effect. Use the person's own wording for the time period. No contrast phrasing. Never tell the person to open a file not in the folder. Take figures from cleaned-data.csv; if summary.xlsx exists list its totals and say it was not recalculated here, else write \"No Excel file was built here; the totals above come from cleaned-data.csv.\" For a blank amount say it is unknown, never 'unlikely'. End the file with: 'Draft for you to check before using for decisions.' In the chat closing, list 'Decided by you' and 'Still unknown (changes the answer)' separately, then one next action (find the missing fact, re-run steps 2 to 4), then the related recipe."
+      "how": "One pass from the named files; skip the skill's interactive stages; about 25 lines. Period: \"in this file (1 to 7 March 2026)\", worked out from the data, unless they used their own words; never \"this week\". Line 1: one short sentence for the shop and one for the product, each with a clause per judgement item that can change the winner. Each 'over $X' figure names its scenario. Then fix-at-source steps, then left-out rows with effects. A blank amount is unknown, never 'unlikely'. List summary.xlsx totals as checked for structure only, else write \"No Excel file was built here.\" End the file: 'Draft for you to check before using for decisions.' Chat closing: 'Decided by you', 'Still unknown', one next action, related recipe."
     }
   ],
   "fallbacks": {

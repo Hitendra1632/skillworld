@@ -15,7 +15,7 @@
     },
     {
       "name": "project_path",
-      "ask": "Where is the project on your computer (the folder path, like ~/code/myapp)? Is it a git repository, meaning does it have a .git folder? If you are not sure, say so and I will check; if it has none, I will tell you how to start one. A GitHub web link will not work. If you only have the link, clone it first, or say \"no local copy\".",
+      "ask": "Where is the project on your computer (the folder path, like ~/code/myapp)? Is it a git repository, meaning does it have a .git folder? If you are not sure, say so and I will check; if it has none, I will give you the commands to start one. A GitHub web link will not work. If you only have the link, clone it first, or say \"no local copy\".",
       "required": true
     },
     {
@@ -67,7 +67,7 @@
       ],
       "produces": "code-and-tests.md",
       "checkpoint": false,
-      "how": "List the project folder first and say whether .git exists. No .git: before any edit copy each file to change into originals/ in the output folder, and say so. With .git: suggest a new branch. Run baseline tests (baseline-run.log). Follow plan.md order; amend it if changed. Blank test_command: detect the runner, state it; none, ask once. Red run: print only \"N of M new tests failed, proving they can catch the missing feature; <name> passed already because <reason>\" and failing names; save the log. After green, name the diff and branch commands unrun, or point to originals/. code-and-tests.md lists paths, results, commands, backup folder."
+      "how": "Resolve the output folder once with pwd; write it as an absolute path in every command, never ./ship-a-feature-output after a cd. List project_path; say whether .git exists. No .git: copy each file to change into <out>/originals/ first; after green save each final changed file in <out>/new/. With .git: suggest a branch. Run baseline tests (baseline-run.log). Blank test_command: detect and state the runner; none, ask once. Red run: print only \"N of M new tests failed; <name> passed already because <reason>\" and failing names. After green, one command per changed file, tests included: \"cd <project_path> && diff -u <out>/originals/<f> <f>\" (new files against /dev/null). Run each from another directory, say it works, reuse word for word."
     },
     {
       "id": "review",
@@ -79,7 +79,7 @@
       ],
       "produces": "review.md",
       "checkpoint": true,
-      "how": "First check each spec.md decision against a named test; any with none goes under Must-fix and blocks \"approve\". Then one finding per applicable axis naming the file or test; write \"nothing found\" rather than filling an axis. Check every count or claim (tests affected, \"adds no new input\") by searching the file and state how many. Say the same assistant wrote the code and this review, and how to open the diff. At the checkpoint: with must-fix items ask whether to fix now (fix, re-run, update code-and-tests.md; else Known gaps); with none ask only \"Ready to move on?\"."
+      "how": "Check each spec.md decision against a named test; any with none goes under Must-fix and blocks \"approve\". Then one finding per applicable axis naming the file or test; \"nothing found\" otherwise. Verify every count or claim by searching the file. Say the same assistant wrote the code and this review. Copy code-and-tests.md's diff commands word for word (absolute output-folder paths), check they cover every changed file, tests included, and run each from a different folder. Must-fix items: ask whether to fix now (fix, re-run, update code-and-tests.md; else Known gaps); none: ask only \"Ready to move on?\""
     },
     {
       "id": "pr",
@@ -104,7 +104,7 @@
       ],
       "produces": "launch-checklist.md",
       "checkpoint": false,
-      "how": "Use only spec.md, review.md, code-and-tests.md and saved logs; code facts \"from reading <file>\". Command-line change: one line (\"No server, database, screen or network code is touched, from reading <file>\") instead of N/A web items. Omit Rollout and Release notes when no source speaks of them. State whether .git exists. Rollback names every changed file and a way back that exists: \"git revert\" with git, else the originals/ copies; never \"restore earlier text\" without a copy. Invent no rollout steps, owners or dates. No contrast phrasing. Final summary: changed files; one total of [to confirm] items, each in words, marking which block merging (or one line saying none); then branch, commit, push, open the PR with pr-description.md (name the commands), who answers open items. If asked what next, at most four numbered steps, no file list."
+      "how": "Use only spec.md, review.md, code-and-tests.md and logs; code facts \"from reading <file>\". Command-line change: say no server, database, screen or network code is touched. Write every path absolute (<out> = output folder); every cp line names the exact files. Rollback: each changed file, plus git revert or cp <out>/originals/<f>. Ask once for the GitHub repository address; none: create an empty one first. No .git, no file swapping: git init; git add all files except the changed ones; cp <out>/originals/<f> back for each changed old file; git add; commit baseline; git branch -M main; git remote add origin <url>; git push -u origin main; git switch -c <branch>; cp <out>/new/<f> over each; git add; commit; git push -u origin <branch>; gh pr create --base main. <out>/new/ files must exist before saving. With .git: branch, commit, push, PR. Print the numbered commands in the checklist and chat. Summary: Folder: absolute path of <out>; files; [to confirm] count (merge blockers marked); next action."
     }
   ],
   "fallbacks": {

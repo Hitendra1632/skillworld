@@ -15,7 +15,7 @@
     },
     {
       "name": "your_facts",
-      "ask": "Have you done this yourself? Write two or three lines about what you did, even rough ones. For example: 'tomatoes in pots, little orange ones did best, cages tipped over'. Type 'none' if you have not. (optional; anything you skip stays a blank for you to fill)",
+      "ask": "Have you done this yourself? Write two or three lines on what you did and what happened, with any numbers, lengths or order you want used. For example: 'tomatoes in pots, little orange ones did best, cages tipped over'. Type 'none' if you have not. (optional; anything you skip stays a blank for you to fill)",
       "required": false
     },
     {
@@ -79,7 +79,7 @@
       ],
       "produces": "content-plan.md",
       "checkpoint": true,
-      "how": "Save in ./content-week-output/ unless told otherwise. Ask for topic_and_audience and your_facts first; if facts are blank or 'none', ask once for three sentences of experience. Plan Monday to Sunday, one piece or rest day each, one line on the goal. Name posts by topic, in her nouns; skipped inputs read 'you did not say'. Sign-up goal: no page means 'make a sign-up page' first in Must fill (suggest lead-magnet-and-signup-page); else add [link: your sign-up page] to the article close, one Instagram post and the newsletter. No list or email_tool: plan a blog note. Never retitle. After a change, re-read content-plan.md from disk, then show only the rows that differ from the version she last saw, exactly as saved, and say in one line what moved (for example: Newsletter moved Thu to Wed, so Post 2 moved Wed to Thu). If a swap moves another piece, name it. Never print a row that did not change. Ask 'OK to continue?'."
+      "how": "Save in ./content-week-output/. Ask for topic_and_audience and your_facts first; if facts are blank, ask once for three sentences of experience. Plan Monday to Sunday, one piece or rest day each, posts named in her nouns. Order the week so any teaser or coming-soon post falls before the article's day and every later post says the article is out; article on Monday means no teaser. Check the table for this before showing it. Sign-up goal: no page means 'make a sign-up page' first in Must fill; else [link: your sign-up page] in the article close, one Instagram post, the newsletter. No email_tool: plan a blog note. Never retitle. Ask 'OK to continue?'."
     },
     {
       "id": "brief",
@@ -94,7 +94,7 @@
       ],
       "produces": "article-brief.md",
       "checkpoint": false,
-      "how": "No web access: skip competitor scoring, mark gaps [to confirm: what is needed]. Default 600 to 800 words; count only words your_facts can fill, never the topic line. Under 60%: say 'Your facts cover about N words, not 700.' Offer in plain words: send more facts; accept a short article limited to what she told you (narrow title and meta description to match, with her OK: the one exception to never retitling); or first answer the questions in seo-article-from-keyword, which draws out her experience. No facts: recommend the last; run no later step until she chooses. Copy-ready block on top: 'Paste into your blog settings' (meta title, meta description, URL slug) and 'For the article only' (FAQ answers, once); gloss each; meta description lists no section the article cannot fill. Show title, word count and section titles in two lines; never say H1 or H2."
+      "how": "No web access: skip competitor scoring; mark gaps [to confirm: what is needed]. Default 600 to 800 words, counting only words your_facts can fill. Under 60%: say 'Your facts cover about N words, not 700.' Offer: send more facts; a short article limited to what she told you (narrow title and meta description, with her OK); or seo-article-from-keyword first. No facts: recommend the last and stop. Top block 'Paste into your blog settings' (meta title, meta description, URL slug) and 'For the article only' (FAQ answers once), each glossed. Never state what she did not try or how many things she tested unless she said so. Show title, word count, section titles in two lines."
     },
     {
       "id": "draft",
@@ -107,7 +107,7 @@
       ],
       "produces": "article-draft.md",
       "checkpoint": true,
-      "how": "One pass; read the skill's SKILL.md, no interactive stages. Reuse the brief's copy-ready block unchanged at the top, outside word counts. Match the brief's word count (reduced target if set) within 10%, without [to confirm] and [link] lines. Every sentence restates a brief point or your_facts in her nouns (pots, not containers); no reason clauses, no advice she did not give; none says the article covers what its section leaves blank. Gaps: own-line marker naming the need, e.g. [to confirm: size of pot you used]. At the pause print the draft, section counts and markers grouped 'needed before publishing' (a published sentence would be false without it, or the title promises it) and 'optional', true counts. Say: 'Send your numbers, or reply \"suggest\" and I fill each needed blank with a labelled suggestion.' No facts given: point to seo-article-from-keyword instead."
+      "how": "One pass; read the skill's SKILL.md, no interactive stages. Reuse the brief's copy-ready block unchanged at top. Match the brief's word count within 10%, excluding markers. Every sentence restates a brief point or your_facts in her words; no reasons, advice, order or method she did not give. Never add that nothing else was tried, that these were the only options, or how many things she tested, unless she said so. Gaps: own-line [to confirm: need]. Print draft, section counts, markers as 'needed before publishing' and 'optional'. Say: 'Send your numbers, or reply \"suggest\" and I fill each needed blank with a labelled suggestion.' No facts: point to seo-article-from-keyword."
     },
     {
       "id": "human",
@@ -118,7 +118,7 @@
       ],
       "produces": "article.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it; if it has no runnable script, do the pass by hand and say so. Add no numbers, claims or durations. Fix stutters across a section, not only adjacent sentences: cut first/next/last chains across sections and the same 'with ...' opening in three sections. Never pad an under-85% section; report it short. List each changed sentence, before and after. Recount words per section without markers and report it. Cut slogans, bold lead-ins. Keep placeholders, markers, FAQ, copy-ready block. Write 'this article'. If over half the sentences are outline-style ('This section gives...'), say the pass cannot make it sound human and recommend seo-article-from-keyword."
+      "how": "Read the skill's SKILL.md and follow it; if it has no runnable script, do the pass by hand and say so. Add no numbers, claims or durations. Check each sentence against your_facts again; delete any claim about what was not tried or how many things were tested. Cut first/next/last chains and repeated 'with ...' openings across sections. Never pad an under-85% section; report it short. List each changed sentence, before and after. Recount words per section without markers. Cut slogans, bold lead-ins. Keep placeholders, markers, FAQ, copy-ready block. Write 'this article'. If over half the sentences are outline-style, recommend seo-article-from-keyword."
     },
     {
       "id": "social",
@@ -126,12 +126,14 @@
       "goal": "Turn the article into five social posts.",
       "takes": [
         "article.md",
+        "content-plan.md",
+        "your_facts",
         "product_name",
         "channels"
       ],
       "produces": "social-posts.md",
       "checkpoint": false,
-      "how": "Use only the plan's channels. Post 1 is one sentence raising a question or surprise, with no answer. No stats, claims, advice or timing (planting now, waiting for fruit) not in article.md or the inputs; use her nouns. Compare each post with all of article.md, FAQ included, and each other: rewrite any sentence sharing 6 words in a row; give each post its own angle. Sign-up goal: Post 5 asks for the sign-up with [link: your sign-up page]. Never say the article covers what its section leaves blank. One [link: where you will put the article address]. Say 'the article'. Mark unsupplied facts [to confirm: what]; if a post would be only a placeholder, say so in chat. If a post differs from the plan's description, say so."
+      "how": "Use only the plan's channels. Take each post's tense (coming soon or now live) from the plan's day for the article; never write coming-soon wording after that day or ask for a date the plan gives. Post 1 is one sentence raising a question, no answer. Add no number, length, advice or timing not in article.md or your_facts. Restate results as your_facts words them; no 'clearly' or 'winner'. Never say how many things she tried or that nothing else was tried ('two tests', 'two different times') unless she said so. Say 'the article'. Share no 6-word run with article.md or another post. Sign-up goal: Post 5 asks for the sign-up with [link: your sign-up page]. One [link: where you will put the article address]. Mark unsupplied facts [to confirm: what]."
     },
     {
       "id": "news",
@@ -146,7 +148,7 @@
       ],
       "produces": "newsletter.md",
       "checkpoint": false,
-      "how": "Write 3 to 5 short sentences: why open it, one specific thing from article.md in new words (no 6-word run shared with it), one [link: add the article address]. No 'new post' line unless the article is final. Blank email_tool: ask once about a list; none means a note for the top of the article or a blog banner; say so in chat. Sign-up goal: add a [link: your sign-up page] line; say in chat, not in the file, that a newsletter mostly reaches existing readers, so the main asks are the article close and Post 5. No writer feelings unless supplied. Greeting: Mailchimp *|FNAME|*; other tools [first name], adding 'replace [first name] with your tool's name tag' to Must fill. Name the article by its plan title. Sign off with product_name, else none."
+      "how": "Write 3 to 5 short sentences: why open it, one specific thing from article.md in new words (never how many things she tried or that nothing else was tried unless she said so) (no 6-word run shared with it), one [link: add the article address]. No 'new post' line unless the article is final. Blank email_tool: ask once about a list; none means a note for the top of the article or a blog banner; say so in chat. Sign-up goal: add a [link: your sign-up page] line; say in chat, not in the file, that a newsletter mostly reaches existing readers, so the main asks are the article close and Post 5. No writer feelings unless supplied. Greeting: Mailchimp *|FNAME|*; other tools [first name], adding 'replace [first name] with your tool's name tag' to Must fill. Name the article by its plan title. Sign off with product_name, else none."
     },
     {
       "id": "images",
@@ -154,12 +156,14 @@
       "goal": "Write image briefs for the article header and social graphics.",
       "takes": [
         "article.md",
+        "content-plan.md",
         "social-posts.md",
+        "your_facts",
         "signup_page"
       ],
       "produces": "image-briefs.md",
       "checkpoint": false,
-      "how": "No image tool in the tool list: say in one line these are text descriptions; else ask once whether to generate (may use credits). Describe only objects in article.md; each graphic matches its own post. File ends with 'Must fill before publishing', 'Optional', then 'Do this first:' (no facts: seo-article-from-keyword; else fill Must fill). In chat give the absolute folder path from pwd, the draft's needed/optional counts, then exactly one line \"Next: <recipe>\", the first rule in next that fits. Print no other options."
+      "how": "No image tool in the tool list: say in one line these are text descriptions; else ask once whether to generate (may use credits). Describe only objects in article.md; each graphic takes its tense from the plan's day for the article. Show results as your_facts words them. File ends with 'Must fill before publishing', 'Optional', 'Do this first: <one action>'. Chat: folder path, needed/optional counts, then exactly two agreeing lines: 'Do this first: <one action>' and 'Next: <recipe>' with a short reason. Do this first is that recipe's first step, else the first Must fill item; a missing sign-up page means lead-magnet-and-signup-page. If she says yes, start that recipe in the same reply with its first question, reusing her topic and facts. No to-do she cannot do."
     }
   ],
   "fallbacks": {
@@ -177,7 +181,7 @@
   "next": [
     {
       "recipe": "seo-article-from-keyword",
-      "why": "Recommend first if you gave no facts of your own, article.md is under 600 words, or it has more than three needed blanks: it asks questions that draw out your experience to deepen the article before repurposing. (The list of next recipes is for choosing from: name only the first one whose rule fits, as one line, never several.)",
+      "why": "Recommend first if you gave no facts of your own, article.md is under 600 words, or it has more than three needed blanks: it asks questions that draw out your experience to deepen the article before repurposing. Never add a second to-do the person cannot do (for example asking who made something she made herself). (The list of next recipes is for choosing from: name only the first one whose rule fits, as one line, never several.)",
       "feeds": {
         "article.md": "extra_material"
       }

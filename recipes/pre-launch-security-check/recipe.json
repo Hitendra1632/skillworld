@@ -15,7 +15,7 @@
     },
     {
       "name": "app_description",
-      "ask": "Describe your app in one or two sentences: its name if it has one, and what personal data it keeps. Example: \"A booking site for a yoga studio; customers log in, and we store names, emails and bookings.\" Skip if you prefer; I will work it out from the code and mark it [to confirm].",
+      "ask": "Describe your app in one or two sentences: its name if it has one, and what personal data it keeps. Example: \"A booking site for a yoga studio; we store names, emails and bookings.\" I will quote only what you say; anything else I learn from the code is labelled (from the code) or [to confirm]. Skip if you prefer.",
       "required": false
     },
     {
@@ -46,7 +46,7 @@
       ],
       "produces": "security-findings.md",
       "checkpoint": true,
-      "how": "Read-only: never run the app or probe live sites. Follow the skill's SKILL.md in guidance mode. Number findings F1, F2... each with file, line and a harm example the code supports. Gloss each term once. Name missing files under Not checked. If project_path cannot be opened and code is pasted, save to ./pre-launch-security-check-output/, run pwd, and print that real absolute path in the plan and ending. Never write placeholder paths like /Users/you; if nothing can be written, say so and paste each file in full."
+      "how": "Read-only: never run the app or probe live sites. Number findings F1, F2... each with file, line and a harm example that follows from the exact code: trace what is saved and returned before claiming an effect. If it depends on something unseen (file extension, server settings), say 'could' and mark [to confirm]. Client-sent file type and name cannot be trusted. Gloss terms once. Label facts (from you), (from the code) or [to confirm]. Missing files go under Not checked. Pasted code: save to ./pre-launch-security-check-output/, run pwd, print that path."
     },
     {
       "id": "fixes",
@@ -59,7 +59,7 @@
       ],
       "produces": "fix-list.md",
       "checkpoint": true,
-      "how": "Follow the skill's SKILL.md. Order fixes most to least harmful, citing finding ids. Each: file and line, a plain what-could-go-wrong example, the minimal change covering every route its finding lists, and its [to confirm]. Snippets must not add settings, numbers or behaviours the original code lacks (token lifetime, bcrypt cost, rate-limit counts): leave them out or use a named placeholder marked [to confirm: your choice]. Give no minutes or hours. If two fixes touch one line, say which goes first and show the final form once. Do not edit files."
+      "how": "Order most to least harmful, citing finding ids, but put a fix before any that depends on it (login checks need an unforgeable token secret). Each: file and line, a plain what-could-go-wrong example, the minimal change covering every route its finding lists, and its [to confirm]. For login or other security-critical code, show the full replacement with the check kept; never a snippet that drops a check. Use only names in the code; any new name or setting is a placeholder marked [to confirm: your choice]. Do not edit files."
     },
     {
       "id": "checklist",
@@ -73,7 +73,7 @@
       ],
       "produces": "prelaunch-checklist.md",
       "checkpoint": true,
-      "how": "Follow the skill's SKILL.md. Open with ready or not yet; list each Must do item with its harm. Tick-box items tied to a fix number, keeping its [to confirm]; [ADD] if host or domain unknown. Each test gives starting state and exact result before and after, possible with the fix-list code; if fixes share code, test the later with only earlier fixes applied. Use curl with -H \"Authorization: Bearer <token>\", two accounts via register; never a live site. No route to create data: 'ask me to run it on a test copy'. npm audit: [not run] without a terminal. Add no numbers or settings the fix list lacks; give no minutes or hours. End with one next action and 'Folder: <real absolute path>'."
+      "how": "Open with ready or not yet; never ready while a Must do is open. Split Must do by dependency, not severity (login checks need an unforgeable token secret). Tick-boxes cite a fix number, keep its [to confirm]; [ADD] if host unknown. Each Must do gets a test: start state (any account or row needed), exact command, status and body before and after, from fix-list code only; else [to confirm: run on a test copy] with the curl and setup, never a live site. No practical test (password storage): a one-line manual check. End with one next action and 'Folder: <real absolute path>'."
     }
   ],
   "fallbacks": {

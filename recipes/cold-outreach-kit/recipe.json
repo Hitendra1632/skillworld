@@ -86,7 +86,7 @@
       ],
       "produces": "hook-offer.md",
       "checkpoint": true,
-      "how": "Current choices only, never what the person said. Give 3 numbered low-risk first steps differing in what the buyer does; recommend one as a guess. No existing_item: options need nothing prepared; write 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Say the written reply is unpaid; ask if accepted ('just do it' is not a yes; re-ask once). No time line unless typed; no 'free', scarcity, guarantee. End with 'Facts the emails may use': at least 3 distinct facts, each a future step after their reply ('once they reply, you send ...'), never a finished action."
+      "how": "Give 3 numbered low-risk first steps differing in what the buyer does; recommend one, marked as a guess. No existing_item: steps need nothing prepared; write 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Say the written reply is unpaid; ask if accepted ('just do it' is not a yes; re-ask once). No time line unless typed; no 'free', scarcity, guarantee. End with 'Facts the emails may use': future steps after their reply ('once they reply, you send ...'), restating only the numbered options or what_i_sell. Never add a billing period, price model, feature, fit check or result the person did not type (no 'monthly', 'retainer'). Fewer than 3 is fine; list fewer."
     },
     {
       "id": "emails",
@@ -102,7 +102,7 @@
       ],
       "produces": "email-sequence.md",
       "checkpoint": true,
-      "how": "Drafts only: days 1, 4, 8, 12 labelled; top line 'Drafts only. Nothing sent.'; 'Plain words' block glossing the opt-out line and [POSTAL ADDRESS]. Before showing the file, quote in chat each email's exact last sentence as the opt-out line. Only the person's words: no freelance, hands-on, experienced; name only in the signature. Email 1 under 100 words, two subject lines naming no unconfirmed problem. A follow-up uses only a hook-offer fact not yet used, and never says work is done or based on answers not yet given (say what you WILL do once they reply). First list in chat which fact each follow-up adds; with fewer than 3 unused facts, write only that many follow-ups and say so. No booking, signing, 'owe nothing'; 'unpaid' only if hook-offer says it. Price only if typed. Blank proof: chat only."
+      "how": "Drafts only: days 1, 4, 8, 12 labelled; top line 'Drafts only. Nothing sent.'; 'Plain words' block glossing the opt-out line and [POSTAL ADDRESS]; quote each email's last sentence in chat. Only the person's words (no freelance, experienced, monthly, retainer, package unless in what_i_sell); name only in signature. Email 1 under 100 words, two subject lines naming no unconfirmed problem. Follow-up subjects must be honest: never 'Re:' or 'Fwd:' or imply an earlier conversation; reuse Email 1's subject or write a new plain one. Each follow-up reuses one unused Facts line verbatim as a future step; say which. Fewer than 3: fewer follow-ups. No booking, 'owe nothing'; price only if typed."
     },
     {
       "id": "call",

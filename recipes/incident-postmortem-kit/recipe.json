@@ -10,12 +10,12 @@
   "inputs": [
     {
       "name": "timeline",
-      "ask": "Paste what happened, in the order it happened, with times if you have them. Rough notes are fine. Example: \"09:10 deployed v88. 09:16 order errors alert. 09:33 rolled back. 09:36 errors gone.\"",
+      "ask": "Paste what happened, in the order it happened, with times if you have them. Rough notes are fine. Example: \"09:10 deployed v88. 09:16 order errors alert. 09:33 rolled back. 09:36 errors gone.\" If someone promised a follow-up, say what it covers (for example the postmortem, the fix or a customer message).",
       "required": true
     },
     {
       "name": "impact",
-      "ask": "What was affected, and for how long? Answer in one sentence like this: \"Customers could not place orders for about 20 minutes.\" Counts help too, as failed out of total (for example \"30 of 400 orders\"). Skip if you do not know; I will write [to confirm] and not guess.",
+      "ask": "What was affected, and for how long? Answer in one sentence like this: \"Customers could not place orders for about 20 minutes.\" Counts help too, as failed out of total (for example \"30 of 400 orders\"). If your length does not match the times in the timeline, I will ask when the errors actually started. Skip if you do not know; I will write [to confirm] and not guess.",
       "required": false
     },
     {
@@ -46,7 +46,7 @@
       ],
       "produces": "postmortem.md",
       "checkpoint": true,
-      "how": "Follow the skill. Third person; no 'you' or revision notes. Use only the user's facts and nouns ('people', not 'customers'); add no role, tool or severity. Quote nothing the user did not write. Impact skipped: Duration [to confirm]. Keep who did what to whom. Open questions only from input gaps. Cause: not yet confirmed; no 5 Whys. Gloss 'rolled back'. On a change request, edit the saved file in place, re-show all of it, and re-read it to restore any lost section. Save no copies."
+      "how": "Follow the skill. Third person only; no 'you'. Use only the user's facts and nouns; add no role, tool or severity. The alert marks when errors were noticed, not when they began. Summary and Timeline state only what the timeline shows: 'The alert fired at HH:MM, N min after the deploy finished.' Never write that errors started, began or failed after any event unless the user gave the start time; else 'Errors were noticed at HH:MM (start not known).' If stated length and timeline differ, ask 'When did the errors actually start?'. Cause unconfirmed; no 5 Whys."
     },
     {
       "id": "runbook",
@@ -71,7 +71,7 @@
       ],
       "produces": "action-items.md",
       "checkpoint": true,
-      "how": "Follow the skill. One verdict line first, e.g. 'Cause not yet confirmed; action 1 looks for it.' Table: action, why, owner [to confirm], due [to confirm]; rows only from the postmortem's open questions and [to confirm] items. Invent no owners, dates or tickets. End the file with 'Next action:' naming only what the inputs named. Closing order: result line, folder, files, still open, then 'Do this first: <Next action, word for word>'. Related recipes follow in one line, never replace it."
+      "how": "Follow the skill. Verdict line first, e.g. 'Cause not yet confirmed; action 1 looks for it.' Table: action, why, owner [to confirm], due [to confirm]; rows only from the postmortem's open questions; invent no owners, dates or tickets. If a follow-up was promised, add '<Name> writes the follow-up [to confirm what it covers]'. End with 'Next action:' naming action 1. Closing: result line, folder, files, still open, 'Do this first: <Next action>', then exactly: 'To do that next, send: run the bug-to-fix-with-tests recipe (find a bug's real cause and fix it with tests).' If they say yes, reply once with that exact phrase and nothing else."
     }
   ],
   "fallbacks": {
