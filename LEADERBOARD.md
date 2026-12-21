@@ -1,6 +1,6 @@
 # Leaderboard
 
-Updated 2026-12-21 15:40 UTC · 8269 unique skills scored from 87 repos · 334 made the final set.
+Updated 2026-12-21 17:03 UTC · 8269 unique skills scored from 87 repos · 334 made the final set.
 
 Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final set (`skills/`).
 

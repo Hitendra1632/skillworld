@@ -1,71 +1,159 @@
 # 🌍 skillworld
 
-**Ready-made autopilots for the whole job, built from the world's best skills. Updated every day.**
+**World's best skills. Updated every day.**
+
+**Skills are tools. Autopilots do the job.**
 
 ### 👉 [**Pick a job and get it done: the autopilots**](https://hitendra1632.github.io/skillworld/#autopilots)
 
 [![The skillworld website](docs/site-preview.png)](https://hitendra1632.github.io/skillworld/)
 
-**Don't collect skills. Get the job done.** An autopilot is one free pack that runs a whole job in Claude, from rough idea to finished files, using the right skills in the right order. Every autopilot has a worked example you can read first.
+An autopilot is one free pack that runs a whole job in Claude, from rough idea to finished files, using the right skills in the right order. An independent judge then checks the job is really done. Every autopilot has a worked example you can read first. Everything is free, and nothing is tracked.
+
+## How autopilots work
+
+1. **Pick one.** Choose the job on the [website](https://hitendra1632.github.io/skillworld/#autopilots), add the autopilot once, and start it with one line, for example `/autopilot launch-a-product`.
+2. **It runs, and a judge checks it.** Claude runs the skills in order and saves your files. Then a separate judge tests every "done when" check with evidence from the files. Anything that fails is rerun (up to two times), and you are asked: "Is this what you wanted?"
+3. **Failures make it better.** If a job still fails, you can choose to send a short report with nothing private in it (`SKILLWORLD_ISSUES=never` turns this off). When three or more people hit the same failure, a draft fix is proposed, and the owner reviews and merges every change.
 
 ## Autopilots
 
-| Autopilot | For | What you get | Claude Code |
-|---|---|---|---|
-| [Read the results of an A/B test](https://hitendra1632.github.io/skillworld/autopilots/ab-test-readout/) | analyst | Turn the numbers from a finished A/B test into a fair verdict, the caveats, and a one-page readout your team can act on. | `ab-test-readout` |
-| [Ad creative set](https://hitendra1632.github.io/skillworld/autopilots/ad-creative-set/) | marketer | Get five tested-ready ad angles with headlines, text that fits each platform, and a brief for each picture, built from what your customers really say. | `ad-creative-set` |
-| [Write the docs for your code's public functions](https://hitendra1632.github.io/skillworld/autopilots/api-docs-from-code/) | developer | Read the code, list what each public function really does, and write a reference page with examples that have been run. | `api-docs-from-code` |
-| [Decide on a big purchase](https://hitendra1632.github.io/skillworld/autopilots/big-purchase-decision/) | everyday | Work out what you need, score your options in a spreadsheet and get a tough second opinion before you spend. | `big-purchase-decision` |
-| [Brand kit](https://hitendra1632.github.io/skillworld/autopilots/brand-kit/) | founder | A voice guide, visual rules, a colour and font theme, a banner and a poster. | `brand-kit` |
-| [Fix a bug and prove it](https://hitendra1632.github.io/skillworld/autopilots/bug-to-fix-with-tests/) | developer | Find the real cause of a bug, write a test that fails because of it, fix it, and show the tests now pass. | `bug-to-fix-with-tests` |
-| [Case study from a customer call](https://hitendra1632.github.io/skillworld/autopilots/case-study-from-transcript/) | marketer | Turn a recorded or typed customer conversation into a case study that uses their real words, plus a social post, with a checklist for getting their approval. | `case-study-from-transcript` |
-| [Choose between two job offers](https://hitendra1632.github.io/skillworld/autopilots/choose-between-job-offers/) | jobseeker | Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision. | `choose-between-job-offers` |
-| [Cold outreach kit](https://hitendra1632.github.io/skillworld/autopilots/cold-outreach-kit/) | sales | Write the messages that start sales conversations: a clear picture of your buyer, a reason to reply, a 4-email sequence and a call script with answers to common pushback. | `cold-outreach-kit` |
-| [Competitor teardown](https://hitendra1632.github.io/skillworld/autopilots/competitor-teardown/) | founder | Study 2 to 4 competitors, see where you win and lose, find your open space and get a one-page battlecard. | `competitor-teardown` |
-| [Content week](https://hitendra1632.github.io/skillworld/autopilots/content-week/) | marketer | A week of content from one topic: plan, article, social posts, newsletter and image ideas. | `content-week` |
-| [Customer interview kit](https://hitendra1632.github.io/skillworld/autopilots/customer-interview-kit/) | founder | Get everything you need to talk to customers: a call script, an invite message, a notes sheet and a written backup questionnaire. | `customer-interview-kit` |
-| [Data to board deck](https://hitendra1632.github.io/skillworld/autopilots/data-to-board-deck/) | analyst | Clean a spreadsheet, find what it says and turn it into a themed slide deck. | `data-to-board-deck` |
-| [Design critique and fix list](https://hitendra1632.github.io/skillworld/autopilots/design-critique-fix-list/) | designer | Get an honest review of one screen or page, and an ordered list of fixes with exact sizes, colours and wording that you or a developer can apply. | `design-critique-fix-list` |
-| [Build a starter financial model](https://hitendra1632.github.io/skillworld/autopilots/financial-model-starter/) | legal-finance | Turn what you know about your business into assumptions, three 12-month cases, key numbers and a workbook, as a draft for your accountant to review. | `financial-model-starter` |
-| [Inherit a codebase](https://hitendra1632.github.io/skillworld/autopilots/inherit-a-codebase/) | developer | Map an unfamiliar codebase, list its risks and write an onboarding guide. | `inherit-a-codebase` |
-| [Investor update](https://hitendra1632.github.io/skillworld/autopilots/investor-update/) | founder | Turn your monthly numbers into a clear update with a metrics sheet and a PDF. | `investor-update` |
-| [Launch a product](https://hitendra1632.github.io/skillworld/autopilots/launch-a-product/) | founder | From a rough idea to positioning, landing-page copy, launch posts and a pitch deck. | `launch-a-product` |
-| [Make writing sound human](https://hitendra1632.github.io/skillworld/autopilots/make-writing-human/) | writer | Scan a draft for machine-sounding patterns, rewrite it, and give it a final edit. | `make-writing-human` |
-| [Turn a messy spreadsheet into a clear report](https://hitendra1632.github.io/skillworld/autopilots/messy-spreadsheet-to-report/) | analyst | Find what is wrong in a messy spreadsheet, clean it with your approval, and get a summary workbook and a short report that answers your question. | `messy-spreadsheet-to-report` |
-| [Podcast episode kit](https://hitendra1632.github.io/skillworld/autopilots/podcast-episode-kit/) | creator | From an episode transcript, get title options, show notes with chapters, clip picks with captions, and a cover-art brief. | `podcast-episode-kit` |
-| [Turn a resume bullet into a portfolio case study](https://hitendra1632.github.io/skillworld/autopilots/portfolio-case-study/) | jobseeker | Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page. | `portfolio-case-study` |
-| [Review a change and clean it up](https://hitendra1632.github.io/skillworld/autopilots/pr-review-and-cleanup/) | developer | Review a code change from several angles, fix what must be fixed, simplify it, and write the pull request description. | `pr-review-and-cleanup` |
-| [Turn a rough idea into a product requirements doc](https://hitendra1632.github.io/skillworld/autopilots/prd-from-rough-idea/) | pm | Start from a half-formed idea and end with a clear one-page brief, a short requirements doc, user stories and a ranked feature list. | `prd-from-rough-idea` |
-| [Build a pricing page from scratch](https://hitendra1632.github.io/skillworld/autopilots/pricing-page/) | founder | Choose your plans and prices, add a guarantee, write the pricing page and plan a simple price test. | `pricing-page` |
-| [Turn one piece into ten](https://hitendra1632.github.io/skillworld/autopilots/repurpose-one-into-ten/) | creator | Take one article, video script or newsletter you already made and get ten ready-to-post pieces for different platforms, with picture briefs. | `repurpose-one-into-ten` |
-| [Research paper](https://hitendra1632.github.io/skillworld/autopilots/research-paper/) | student | Find sources, review the literature, polish your draft, critique it and make talk slides. | `research-paper` |
-| [Write a scholarship or grant application](https://hitendra1632.github.io/skillworld/autopilots/scholarship-or-grant-application/) | student | Find your real story, draft the essay or statement to the funder's rules, make it sound like you and trim it to the word limit. | `scholarship-or-grant-application` |
-| [SEO article from a keyword](https://hitendra1632.github.io/skillworld/autopilots/seo-article-from-keyword/) | marketer | Turn one search phrase and your own real experience into a brief, a finished article and the markup search engines read. | `seo-article-from-keyword` |
-| [SEO site audit](https://hitendra1632.github.io/skillworld/autopilots/seo-site-audit/) | marketer | Find why a site is not ranking and get a prioritised fix list. | `seo-site-audit` |
-| [Ship a feature](https://hitendra1632.github.io/skillworld/autopilots/ship-a-feature/) | developer | From a feature request to a spec, plan, tested code, review, PR text and launch checklist. | `ship-a-feature` |
-| [Make sense of your user research](https://hitendra1632.github.io/skillworld/autopilots/user-research-synthesis/) | pm | Turn a pile of interview notes into clear themes, a ranked list of opportunities and a short readout for your team. | `user-research-synthesis` |
-| [Validate an idea](https://hitendra1632.github.io/skillworld/autopilots/validate-an-idea/) | founder | Find out whether an idea is worth building: demand, competitors, pricing and risks. | `validate-an-idea` |
-| [Win a client](https://hitendra1632.github.io/skillworld/autopilots/win-a-client/) | freelancer | Understand the client, set a price, shape the offer and write a proposal and NDA draft. | `win-a-client` |
+Each one shows the skills it uses, what you get, and how many reported runs worked. Only runs people report are counted; nothing is collected silently.
 
-Install one in Claude Code with `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --autopilot <name>` (e.g. `--autopilot launch-a-product`). In the Claude app, download it from its page on the website. The live list is on the [website](https://hitendra1632.github.io/skillworld/#autopilots).
+<!-- BEGIN autopilots -->
+### Start and validate
+
+Test an idea before you spend time building it.
+
+| Autopilot | For | What you get | Skills used | Start line | Reports |
+|---|---|---|---|---|---|
+| [Competitor teardown](https://hitendra1632.github.io/skillworld/autopilots/competitor-teardown/) | founder | Study 2 to 4 competitors, see where you win and lose, find your open space and get a one-page cheat sheet (battlecard) for sales conversations. | competitor-profiling, competitive-intel, competitive-landscape, sales-enablement | `/autopilot competitor-teardown` | No reports yet |
+| [Customer interview kit](https://hitendra1632.github.io/skillworld/autopilots/customer-interview-kit/) | founder | Get everything you need to talk to customers: a call script, an invite message, a notes sheet and a written backup questionnaire. | customer-research, copywriting, product-manager-toolkit, to-questionnaire | `/autopilot customer-interview-kit` | No reports yet |
+| [Build a starter financial model](https://hitendra1632.github.io/skillworld/autopilots/financial-model-starter/) | legal-finance | Turn what you know about your business into assumptions, three 12-month cases, key numbers and a workbook, as a draft for your accountant to review. | startup-financial-modeling, startup-metrics-framework, xlsx | `/autopilot financial-model-starter` | No reports yet |
+| [Turn a rough idea into a product requirements doc](https://hitendra1632.github.io/skillworld/autopilots/prd-from-rough-idea/) | pm | Start from a half-formed idea and end with a clear one-page brief, a short requirements doc, user stories and a ranked feature list. | interview-me, product-manager-toolkit, to-spec | `/autopilot prd-from-rough-idea` | No reports yet |
+| [Validate an idea](https://hitendra1632.github.io/skillworld/autopilots/validate-an-idea/) | founder | Find out whether an idea is worth building: demand, competitors, pricing and risks. | interview-me, before-you-build, competitive-landscape, pricing, doc-coauthoring | `/autopilot validate-an-idea` | No reports yet |
+
+### Launch and sell
+
+Get a product out and win your first customers.
+
+| Autopilot | For | What you get | Skills used | Start line | Reports |
+|---|---|---|---|---|---|
+| [App store launch kit](https://hitendra1632.github.io/skillworld/autopilots/app-store-launch-kit/) | developer | Get your store listing text, a screenshot plan with captions and a launch-day checklist for your mobile app. | app-store-optimization, app-store-screenshots, launch | `/autopilot app-store-launch-kit` | No reports yet |
+| [Case study from a customer call](https://hitendra1632.github.io/skillworld/autopilots/case-study-from-transcript/) | marketer | Turn a recorded or typed customer conversation into a case study that uses their real words, plus a social post, with a checklist for getting their approval. | customer-research, copywriting, copy-editing, social | `/autopilot case-study-from-transcript` | No reports yet |
+| [Cold outreach kit](https://hitendra1632.github.io/skillworld/autopilots/cold-outreach-kit/) | sales | Write the messages that start sales conversations: a clear picture of your buyer, a reason to reply, a 4-email sequence and a call script with answers to common pushback. | customer-research, offers, copywriting, sales-enablement | `/autopilot cold-outreach-kit` | No reports yet |
+| [Investor update](https://hitendra1632.github.io/skillworld/autopilots/investor-update/) | founder | Turn your monthly numbers into a clear update with a metrics sheet and a PDF. | startup-metrics-framework, xlsx, doc-coauthoring, pdf | `/autopilot investor-update` | No reports yet |
+| [Launch a product](https://hitendra1632.github.io/skillworld/autopilots/launch-a-product/) | founder | From a rough idea to positioning, landing-page copy, launch posts and a pitch deck. | idea-refine, competitive-landscape, product-marketing, launch, copywriting, social, pptx | `/autopilot launch-a-product` | No reports yet |
+| [Launch video for your project](https://hitendra1632.github.io/skillworld/autopilots/launch-video/) | developer | Turn your project's own code or website into a 30 to 60 second 1080p launch video with captions, music and post-ready share text, using only what the project really says. | brag, ffmpeg-skill | `/autopilot launch-video` | No reports yet |
+| [Build a pricing page from scratch](https://hitendra1632.github.io/skillworld/autopilots/pricing-page/) | founder | Choose your plans and prices, add a guarantee, write the pricing page and plan a simple price test. | pricing, offers, copywriting, ab-testing | `/autopilot pricing-page` | No reports yet |
+| [Product demo video from your real pages](https://hitendra1632.github.io/skillworld/autopilots/product-demo-video/) | developer | Turn a web page or web app you built into a silent product demo video where every shot is a real capture of your own pages, cut to the length you ask for. | video-shotcraft, ffmpeg-skill | `/autopilot product-demo-video` | No reports yet |
+| [Privacy policy draft for your site or app](https://hitendra1632.github.io/skillworld/autopilots/website-legal-pages/) | founder | Get a privacy policy draft built only from what your product really collects, a plain-language summary and a checklist for a lawyer. | doc-coauthoring, privacy-policy, copy-editing | `/autopilot website-legal-pages` | No reports yet |
+| [Win a client](https://hitendra1632.github.io/skillworld/autopilots/win-a-client/) | freelancer | Understand the client, set a price, shape the offer and write a proposal and NDA draft. | customer-research, offers, pricing, doc-coauthoring, docx, draft-nda | `/autopilot win-a-client` | No reports yet |
+
+### Market and grow
+
+Be found, post steadily and keep people coming back.
+
+| Autopilot | For | What you get | Skills used | Start line | Reports |
+|---|---|---|---|---|---|
+| [Ad creative set](https://hitendra1632.github.io/skillworld/autopilots/ad-creative-set/) | marketer | Get five different ad ideas (each one a different reason to buy, built from what your customers said), with headlines, text that fits each platform, and a brief for each picture. | product-marketing, customer-research, ad-creative, image, copy-editing | `/autopilot ad-creative-set` | No reports yet |
+| [Content week](https://hitendra1632.github.io/skillworld/autopilots/content-week/) | marketer | A week of content from one topic: plan, article, social posts, newsletter and image ideas. | content-strategy, seo-content-brief, doc-coauthoring, humanizer, social, copywriting, image | `/autopilot content-week` | No reports yet |
+| [Fix the gap between sign-up and first use](https://hitendra1632.github.io/skillworld/autopilots/fix-signup-to-first-use/) | founder | See where new users drop off, get a better first-use flow, a short win-back message sequence and a simple test plan. | startup-metrics-framework, onboarding, churn-prevention, ab-testing | `/autopilot fix-signup-to-first-use` | No reports yet |
+| [Free download and signup page](https://hitendra1632.github.io/skillworld/autopilots/lead-magnet-and-signup-page/) | marketer | No email list yet? Get a free-download idea matched to your buyer, its outline, signup page words, a gentle popup and three posts to promote it. | lead-magnets, copywriting, popups, social | `/autopilot lead-magnet-and-signup-page` | No reports yet |
+| [SEO article from a keyword](https://hitendra1632.github.io/skillworld/autopilots/seo-article-from-keyword/) | marketer | Turn one search phrase and your own real experience into a brief, a finished article and the hidden page data that search engines read. | seo-content-brief, copywriting, copy-editing, seo-schema | `/autopilot seo-article-from-keyword` | No reports yet |
+| [SEO site audit](https://hitendra1632.github.io/skillworld/autopilots/seo-site-audit/) | marketer | Find why a site is not ranking and get a prioritised fix list. | seo-audit, seo-technical, seo-content-brief, schema, seo-sitemap | `/autopilot seo-site-audit` | No reports yet |
+
+### Work with data
+
+Turn spreadsheets and notes into clear reports.
+
+| Autopilot | For | What you get | Skills used | Start line | Reports |
+|---|---|---|---|---|---|
+| [Read the results of an A/B test](https://hitendra1632.github.io/skillworld/autopilots/ab-test-readout/) | marketer | Turn the numbers from a finished A/B test into a fair verdict, the caveats, and a one-page readout your team can act on. | pandas-pro, ab-testing, doc-coauthoring | `/autopilot ab-test-readout` | No reports yet |
+| [Data to board deck](https://hitendra1632.github.io/skillworld/autopilots/data-to-board-deck/) | analyst | Clean a spreadsheet, find what it says and turn it into a themed slide deck. | xlsx, pandas-pro, theme-factory, pptx | `/autopilot data-to-board-deck` | No reports yet |
+| [Turn a messy spreadsheet into a clear report](https://hitendra1632.github.io/skillworld/autopilots/messy-spreadsheet-to-report/) | anyone | Find what is wrong in a messy spreadsheet, clean it with your approval, and get a summary workbook and a short report that answers your question. | pandas-pro, xlsx, doc-coauthoring | `/autopilot messy-spreadsheet-to-report` | No reports yet |
+| [Make sense of your user research](https://hitendra1632.github.io/skillworld/autopilots/user-research-synthesis/) | pm | Turn a pile of interview notes into clear themes, a ranked list of opportunities and a short readout for your team. | customer-research, product-manager-toolkit, doc-coauthoring | `/autopilot user-research-synthesis` | No reports yet |
+
+### Write and publish
+
+Draft, polish and send out writing that sounds like you.
+
+| Autopilot | For | What you get | Skills used | Start line | Reports |
+|---|---|---|---|---|---|
+| [Edit a talking-head video for YouTube and vertical platforms](https://hitendra1632.github.io/skillworld/autopilots/edit-talking-head-video/) | developer | Cut the silences and fillers from one talking-head recording, add captions that match the words, set loudness to about -14 LUFS and export a YouTube file and a vertical file. | video-use, ffmpeg-skill | `/autopilot edit-talking-head-video` | No reports yet |
+| [Turn a long video into 3 to 5 vertical shorts](https://hitendra1632.github.io/skillworld/autopilots/long-video-to-shorts/) | developer | From one long talk, interview, podcast or lesson, get 3 to 5 vertical clips under 60 seconds, each opening with a hook in the first 3 seconds, plus a check report and post text. | autoclip, ffmpeg-skill, social | `/autopilot long-video-to-shorts` | No reports yet |
+| [Make writing sound human](https://hitendra1632.github.io/skillworld/autopilots/make-writing-human/) | writer | Scan a draft for machine-sounding patterns, rewrite it, and give it a final edit. | ai-writing-detector, avoid-ai-writing, humanizer, copy-editing | `/autopilot make-writing-human` | No reports yet |
+| [Podcast episode kit](https://hitendra1632.github.io/skillworld/autopilots/podcast-episode-kit/) | creator | From an episode transcript, get title options, show notes with chapters, clip picks with captions, and a cover-art brief. | copywriting, social, image, copy-editing | `/autopilot podcast-episode-kit` | No reports yet |
+| [Turn one piece into ten](https://hitendra1632.github.io/skillworld/autopilots/repurpose-one-into-ten/) | creator | Take one article, video script or newsletter you already made and get ten ready-to-post pieces for different platforms, with picture briefs. | social, copywriting, image, copy-editing | `/autopilot repurpose-one-into-ten` | No reports yet |
+| [Turn a talk or video into a blog post and posts](https://hitendra1632.github.io/skillworld/autopilots/video-to-written-content/) | creator | From a recorded talk or video, get a clean transcript, a blog post outline and draft, a short summary and social posts, using only what was said. | transcribe, seo-content-brief, copywriting, social, copy-editing | `/autopilot video-to-written-content` | No reports yet |
+
+### Get hired, study and teach, everyday life
+
+CVs, interviews and the offer. Research, study guides and lesson plans. Plans and comparisons for life outside work.
+
+| Autopilot | For | What you get | Skills used | Start line | Reports |
+|---|---|---|---|---|---|
+| [Decide on a big purchase](https://hitendra1632.github.io/skillworld/autopilots/big-purchase-decision/) | everyday | Work out what you need, score your options in a spreadsheet and get a tough second opinion before you spend. | interview-me, xlsx, idea-refine | `/autopilot big-purchase-decision` | No reports yet |
+| [Choose between two job offers](https://hitendra1632.github.io/skillworld/autopilots/choose-between-job-offers/) | jobseeker | Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision. | interview-me, offer-comparison-analyzer, idea-refine, docx | `/autopilot choose-between-job-offers` | No reports yet |
+| [Course outline, feedback form and first lesson](https://hitendra1632.github.io/skillworld/autopilots/course-syllabus-and-slides/) | teacher | Get a course outline from your topic and audience, a lesson-one plan, a short feedback questionnaire and lesson-one slides. | doc-coauthoring, to-questionnaire, pptx | `/autopilot course-syllabus-and-slides` | No reports yet |
+| [Turn an overwhelming to-do list into a calm week](https://hitendra1632.github.io/skillworld/autopilots/plan-my-week/) | everyday | Break a big to-do list into small steps, get a realistic one-week plan with an easy first task each day, and a gentle plan for a bad day. | interview-me, planning-and-task-breakdown, i-have-adhd | `/autopilot plan-my-week` | No reports yet |
+| [Turn a resume bullet into a portfolio case study](https://hitendra1632.github.io/skillworld/autopilots/portfolio-case-study/) | jobseeker | Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page. | portfolio-case-study-writer, humanizer, interactive-portfolio | `/autopilot portfolio-case-study` | No reports yet |
+| [Research paper](https://hitendra1632.github.io/skillworld/autopilots/research-paper/) | student | Find sources, review the literature, polish your draft, critique it and make talk slides. | paper-lookup, literature-review, research-paper-writing, scholar-evaluation, presenting-conference-talks | `/autopilot research-paper` | No reports yet |
+| [Write a scholarship or grant application](https://hitendra1632.github.io/skillworld/autopilots/scholarship-or-grant-application/) | student | Find your real story, draft the essay or statement to the funder's rules, make it sound like you and trim it to the word limit. | interview-me, doc-coauthoring, humanizer, copy-editing | `/autopilot scholarship-or-grant-application` | No reports yet |
+
+### Design and brand
+
+Look like a real company, then critique and fix.
+
+| Autopilot | For | What you get | Skills used | Start line | Reports |
+|---|---|---|---|---|---|
+| [Brand kit](https://hitendra1632.github.io/skillworld/autopilots/brand-kit/) | founder | A voice guide, visual rules, a colour and font theme, a banner and a poster. | brand, theme-factory, visual-design-foundations, banner-design, canvas-design | `/autopilot brand-kit` | No reports yet |
+| [Design critique and fix list](https://hitendra1632.github.io/skillworld/autopilots/design-critique-fix-list/) | designer | Get an honest review of one screen or page, and an ordered list of fixes with exact sizes, colours and wording that you or a developer can apply. | impeccable, unslop, copywriting, visual-design-foundations | `/autopilot design-critique-fix-list` | No reports yet |
+| [Find out how a video was made and plan your own version](https://hitendra1632.github.io/skillworld/autopilots/how-was-this-video-made/) | developer | Give it a video you want to learn from and get a shot list with the technique used in each shot, the sound and on-screen text, and a free-first plan to remake it with your own topic. | ffmpeg-skill, rea-video, copy-editing | `/autopilot how-was-this-video-made` | No reports yet |
+| [Landing page from a product description](https://hitendra1632.github.io/skillworld/autopilots/landing-page-from-brief/) | founder | Turn one paragraph about your product into landing page words, a section-by-section layout, a ready-to-open index.html page that works with screen readers and keyboards and has basic search tags, and a short list of things to confirm before you publish. | copywriting, frontend-design, seo-technical | `/autopilot landing-page-from-brief` | No reports yet |
+
+### Build software
+
+Ship features, fix bugs and understand a codebase.
+
+| Autopilot | For | What you get | Skills used | Start line | Reports |
+|---|---|---|---|---|---|
+| [Write the docs for your code's public functions](https://hitendra1632.github.io/skillworld/autopilots/api-docs-from-code/) | developer | Read the code, list what each public function really does, and write a reference page with examples that have been run. | api-and-interface-design, documentation-and-adrs, hads | `/autopilot api-docs-from-code` | No reports yet |
+| [Architecture diagram pack](https://hitendra1632.github.io/skillworld/autopilots/architecture-diagram-pack/) | developer | Draw a system, a sequence and a data-flow diagram of your code, with every name checked against the repo, and export them as PNGs. | codebase-design, diagram-design | `/autopilot architecture-diagram-pack` | No reports yet |
+| [Fix a bug and prove it](https://hitendra1632.github.io/skillworld/autopilots/bug-to-fix-with-tests/) | developer | Find the real cause of a bug, write a test that fails because of it, fix it, and show the tests now pass. | systematic-debugging, test-driven-development, verification-before-completion | `/autopilot bug-to-fix-with-tests` | No reports yet |
+| [Incident postmortem, runbook and action list](https://hitendra1632.github.io/skillworld/autopilots/incident-postmortem-kit/) | developer | After an outage or bug, turn the timeline you paste into a blameless postmortem, a runbook for next time and an action-items list. | postmortem-writing, incident-runbook-templates, documentation-and-adrs | `/autopilot incident-postmortem-kit` | No reports yet |
+| [Inherit a codebase](https://hitendra1632.github.io/skillworld/autopilots/inherit-a-codebase/) | developer | Map an unfamiliar codebase, list its risks and write an onboarding guide. | documentation-and-adrs, security-audit, codebase-design, doc-coauthoring | `/autopilot inherit-a-codebase` | No reports yet |
+| [Review a change and clean it up](https://hitendra1632.github.io/skillworld/autopilots/pr-review-and-cleanup/) | developer | Review a code change from several angles, fix what must be fixed, simplify it, and write the pull request description. | code-review-and-quality, code-simplification, pr | `/autopilot pr-review-and-cleanup` | No reports yet |
+| [Pre-launch security check](https://hitendra1632.github.io/skillworld/autopilots/pre-launch-security-check/) | developer | Review your own web app's code for common security problems, get a fix list with exact places, and a short pre-launch checklist. | security-audit, secure-code-guardian, security-and-hardening | `/autopilot pre-launch-security-check` | No reports yet |
+| [Ship a feature](https://hitendra1632.github.io/skillworld/autopilots/ship-a-feature/) | developer | From a feature request to a spec, plan, tested code, review, PR text and launch checklist. | to-spec, writing-plans, test-driven-development, code-review-and-quality, pr, shipping-and-launch | `/autopilot ship-a-feature` | No reports yet |
+<!-- END autopilots -->
+
+Install one in Claude Code with `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --autopilot <name>` (e.g. `--autopilot launch-a-product`), then start it with `/autopilot <name>`. In the Claude app, download it from its page on the website. The live list is on the [website](https://hitendra1632.github.io/skillworld/#autopilots).
 
 ### Paths
 
 Autopilots in order toward a bigger goal. Install a whole path with `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --path <name>` (list them with `--list-paths`).
 
-- **Idea to first customer** (about 160 min): [validate-an-idea](https://hitendra1632.github.io/skillworld/autopilots/validate-an-idea/) → [brand-kit](https://hitendra1632.github.io/skillworld/autopilots/brand-kit/) → [launch-a-product](https://hitendra1632.github.io/skillworld/autopilots/launch-a-product/) → [win-a-client](https://hitendra1632.github.io/skillworld/autopilots/win-a-client/)
-- **Know your market** (about 115 min): [customer-interview-kit](https://hitendra1632.github.io/skillworld/autopilots/customer-interview-kit/) → [competitor-teardown](https://hitendra1632.github.io/skillworld/autopilots/competitor-teardown/) → [pricing-page](https://hitendra1632.github.io/skillworld/autopilots/pricing-page/)
-- **Grow an audience** (about 160 min): [content-week](https://hitendra1632.github.io/skillworld/autopilots/content-week/) → [seo-site-audit](https://hitendra1632.github.io/skillworld/autopilots/seo-site-audit/) → [seo-article-from-keyword](https://hitendra1632.github.io/skillworld/autopilots/seo-article-from-keyword/) → [repurpose-one-into-ten](https://hitendra1632.github.io/skillworld/autopilots/repurpose-one-into-ten/)
-- **Land your first clients** (about 120 min): [cold-outreach-kit](https://hitendra1632.github.io/skillworld/autopilots/cold-outreach-kit/) → [win-a-client](https://hitendra1632.github.io/skillworld/autopilots/win-a-client/) → [case-study-from-transcript](https://hitendra1632.github.io/skillworld/autopilots/case-study-from-transcript/)
-- **New codebase to first pull request** (about 165 min): [inherit-a-codebase](https://hitendra1632.github.io/skillworld/autopilots/inherit-a-codebase/) → [bug-to-fix-with-tests](https://hitendra1632.github.io/skillworld/autopilots/bug-to-fix-with-tests/) → [pr-review-and-cleanup](https://hitendra1632.github.io/skillworld/autopilots/pr-review-and-cleanup/) → [ship-a-feature](https://hitendra1632.github.io/skillworld/autopilots/ship-a-feature/)
-- **Data to decision** (about 95 min): [messy-spreadsheet-to-report](https://hitendra1632.github.io/skillworld/autopilots/messy-spreadsheet-to-report/) → [ab-test-readout](https://hitendra1632.github.io/skillworld/autopilots/ab-test-readout/) → [data-to-board-deck](https://hitendra1632.github.io/skillworld/autopilots/data-to-board-deck/)
-- **Research to roadmap** (about 180 min): [customer-interview-kit](https://hitendra1632.github.io/skillworld/autopilots/customer-interview-kit/) → [user-research-synthesis](https://hitendra1632.github.io/skillworld/autopilots/user-research-synthesis/) → [prd-from-rough-idea](https://hitendra1632.github.io/skillworld/autopilots/prd-from-rough-idea/) → [ship-a-feature](https://hitendra1632.github.io/skillworld/autopilots/ship-a-feature/)
-- **Get the offer** (about 80 min): [portfolio-case-study](https://hitendra1632.github.io/skillworld/autopilots/portfolio-case-study/) → [make-writing-human](https://hitendra1632.github.io/skillworld/autopilots/make-writing-human/) → [choose-between-job-offers](https://hitendra1632.github.io/skillworld/autopilots/choose-between-job-offers/)
+<!-- BEGIN paths -->
+- **Idea to first customer** (about about 160 min): [validate-an-idea](https://hitendra1632.github.io/skillworld/autopilots/validate-an-idea/) → [brand-kit](https://hitendra1632.github.io/skillworld/autopilots/brand-kit/) → [launch-a-product](https://hitendra1632.github.io/skillworld/autopilots/launch-a-product/) → [win-a-client](https://hitendra1632.github.io/skillworld/autopilots/win-a-client/)
+- **Know your market** (about about 115 min): [customer-interview-kit](https://hitendra1632.github.io/skillworld/autopilots/customer-interview-kit/) → [competitor-teardown](https://hitendra1632.github.io/skillworld/autopilots/competitor-teardown/) → [pricing-page](https://hitendra1632.github.io/skillworld/autopilots/pricing-page/)
+- **Grow an audience** (about about 160 min): [content-week](https://hitendra1632.github.io/skillworld/autopilots/content-week/) → [seo-site-audit](https://hitendra1632.github.io/skillworld/autopilots/seo-site-audit/) → [seo-article-from-keyword](https://hitendra1632.github.io/skillworld/autopilots/seo-article-from-keyword/) → [repurpose-one-into-ten](https://hitendra1632.github.io/skillworld/autopilots/repurpose-one-into-ten/)
+- **Land your first clients** (about about 120 min): [cold-outreach-kit](https://hitendra1632.github.io/skillworld/autopilots/cold-outreach-kit/) → [win-a-client](https://hitendra1632.github.io/skillworld/autopilots/win-a-client/) → [case-study-from-transcript](https://hitendra1632.github.io/skillworld/autopilots/case-study-from-transcript/)
+- **New codebase to first pull request** (about about 165 min): [inherit-a-codebase](https://hitendra1632.github.io/skillworld/autopilots/inherit-a-codebase/) → [bug-to-fix-with-tests](https://hitendra1632.github.io/skillworld/autopilots/bug-to-fix-with-tests/) → [pr-review-and-cleanup](https://hitendra1632.github.io/skillworld/autopilots/pr-review-and-cleanup/) → [ship-a-feature](https://hitendra1632.github.io/skillworld/autopilots/ship-a-feature/)
+- **Data to decision** (about about 95 min): [messy-spreadsheet-to-report](https://hitendra1632.github.io/skillworld/autopilots/messy-spreadsheet-to-report/) → [ab-test-readout](https://hitendra1632.github.io/skillworld/autopilots/ab-test-readout/) → [data-to-board-deck](https://hitendra1632.github.io/skillworld/autopilots/data-to-board-deck/)
+- **Research to roadmap** (about about 180 min): [customer-interview-kit](https://hitendra1632.github.io/skillworld/autopilots/customer-interview-kit/) → [user-research-synthesis](https://hitendra1632.github.io/skillworld/autopilots/user-research-synthesis/) → [prd-from-rough-idea](https://hitendra1632.github.io/skillworld/autopilots/prd-from-rough-idea/) → [ship-a-feature](https://hitendra1632.github.io/skillworld/autopilots/ship-a-feature/)
+- **Get the offer** (about about 80 min): [portfolio-case-study](https://hitendra1632.github.io/skillworld/autopilots/portfolio-case-study/) → [make-writing-human](https://hitendra1632.github.io/skillworld/autopilots/make-writing-human/) → [choose-between-job-offers](https://hitendra1632.github.io/skillworld/autopilots/choose-between-job-offers/)
+- **Launch it on video** (about about 185 min): [launch-a-product](https://hitendra1632.github.io/skillworld/autopilots/launch-a-product/) → [launch-video](https://hitendra1632.github.io/skillworld/autopilots/launch-video/) → [product-demo-video](https://hitendra1632.github.io/skillworld/autopilots/product-demo-video/) → [repurpose-one-into-ten](https://hitendra1632.github.io/skillworld/autopilots/repurpose-one-into-ten/)
+- **Get more from a video you recorded** (about about 90 min): [edit-talking-head-video](https://hitendra1632.github.io/skillworld/autopilots/edit-talking-head-video/) → [long-video-to-shorts](https://hitendra1632.github.io/skillworld/autopilots/long-video-to-shorts/) → [video-to-written-content](https://hitendra1632.github.io/skillworld/autopilots/video-to-written-content/)
+- **Explain your code** (about about 105 min): [inherit-a-codebase](https://hitendra1632.github.io/skillworld/autopilots/inherit-a-codebase/) → [architecture-diagram-pack](https://hitendra1632.github.io/skillworld/autopilots/architecture-diagram-pack/) → [api-docs-from-code](https://hitendra1632.github.io/skillworld/autopilots/api-docs-from-code/)
+- **Learn from a video you admire** (about about 120 min): [how-was-this-video-made](https://hitendra1632.github.io/skillworld/autopilots/how-was-this-video-made/) → [brand-kit](https://hitendra1632.github.io/skillworld/autopilots/brand-kit/) → [launch-video](https://hitendra1632.github.io/skillworld/autopilots/launch-video/)
+<!-- END paths -->
 
 ## Workflows
 
 Skill (one ability) → Autopilot (one job) → **Workflow (the whole system).** A workflow runs several autopilots and skills in stages, stops at every decision, saves its progress in a `STATE.md` file so you can come back any day, and never publishes or sends anything for you.
 
+<!-- BEGIN workflows -->
 | Workflow | For | What it does | Claude Code |
 |---|---|---|---|
 | [Codebase health programme](https://hitendra1632.github.io/skillworld/workflows/codebase-health/) | developer | Map and audit a codebase, rank the risks, fix them in test-first batches, tighten CI and docs, and report health every month. | `codebase-health` |
@@ -76,6 +164,7 @@ Skill (one ability) → Autopilot (one job) → **Workflow (the whole system).**
 | [Raise a seed round](https://hitendra1632.github.io/skillworld/workflows/raise-a-seed-round/) | founder | Prepare to raise: model and metrics, a story, an investor deck, a data room, and monthly investor updates. | `raise-a-seed-round` |
 | [Thesis or long paper](https://hitendra1632.github.io/skillworld/workflows/thesis-or-long-paper/) | student | Take a long paper from question to defence: scope, sources, outline, chapter by chapter writing, polish and a presentation. | `thesis-or-long-paper` |
 | [Zero to launch](https://hitendra1632.github.io/skillworld/workflows/zero-to-launch/) | founder | Take an idea to a launched product with a sharp position, a brand, launch content and a weekly growth loop. | `zero-to-launch` |
+<!-- END workflows -->
 
 Install one with `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --flow <name>` (see all with `--list-flows`), or download it from its page on the [website](https://hitendra1632.github.io/skillworld/#workflows).
 

@@ -360,19 +360,66 @@ def health_line(slug):
     """'Works X of Y reported runs' from the reports people filed, or an honest 'No reports yet'. Nothing is collected silently."""
     h = HEALTH.get(slug) or {}
     y = h.get("reported_runs", 0)
-    if not y: return '<p class="health">No reported runs yet</p>'
-    return f'<p class="health">Works {h.get("passes", 0)} of {y} reported run{"" if y == 1 else "s"}</p>'
+    if not y: return '<p class="health none" title="Only runs people report as GitHub issues are counted. Nothing is collected silently.">No reports yet</p>'
+    return f'<p class="health" title="Only runs people report as GitHub issues are counted. Nothing is collected silently.">Works {h.get("passes", 0)} of {y} reported run{"" if y == 1 else "s"}</p>'
+
+
+def start_line(slug, label=None):
+    """The copy-paste line that starts an autopilot in Claude (the conductor answers to it)."""
+    t = f"/autopilot {slug}"
+    return (f'<div class="cmd sm"><code>{E(t)}</code><button type="button" data-copy="{E(t)}" aria-label="Copy the start line {E(t)}">{I_COPY}<span>Copy</span></button></div>')
 
 
 def autopilot_card(rc, root="", dup=False, today=""):
-    chain = "".join(f'<span>{E(s["skill"])}</span>' for s in rc["steps"][:4]) + (f'<span class="more">+{len(rc["steps"]) - 4}</span>' if len(rc["steps"]) > 4 else "")
-    outs = ", ".join(rc["outputs"][:4]) + ("…" if len(rc["outputs"]) > 4 else "")
+    """One card: title, what you get, skills used (in order), the honest health line and the copy-paste start line."""
+    used = list(dict.fromkeys(s["skill"] for s in rc["steps"]))
+    chain = "".join(f'<li>{E(n)}</li>' for n in used)
+    outs = ", ".join(rc["outputs"][:5]) + (f" and {len(rc['outputs']) - 5} more" if len(rc["outputs"]) > 5 else "")
     text = " ".join([rc["title"], rc["one_liner"], rc["audience"], " ".join(rc["skills"]), " ".join(rc["outputs"])]).lower()
     newb = '<span class="newb">New</span>' if today and is_new(rc, today) else ""
     return (f'<article class="rc" data-t="{E(text)}"{" data-dup=1" if dup else ""}><span class="aud" data-aud="{E(rc["audience"])}">{E(rc["audience"])}</span>{newb}<h3><a href="{root}autopilots/{rc["slug"]}/">{E(rc["title"])}</a></h3><p>{E(rc["one_liner"])}</p>'
-            f'<div class="chain" aria-label="Steps">{chain}</div><p class="gets"><b>You get:</b> {E(outs)}</p>'
+            f'<p class="gets"><b>You get:</b> {E(outs)}</p>'
+            f'<div class="used"><span class="lbl">Skills used</span><ul class="chain" aria-label="Skills used, in order">{chain}</ul></div>'
             f'<div class="rmeta"><span>{len(rc["steps"])} steps</span><span>about {E(rc["time_estimate"])}</span><span>Free</span></div>{health_line(rc["slug"])}'
+            f'{start_line(rc["slug"])}'
             f'<a class="btn" href="{root}autopilots/{rc["slug"]}/#get">Get this autopilot</a></article>')
+
+
+def health_text(slug):
+    h = HEALTH.get(slug) or {}
+    y = h.get("reported_runs", 0)
+    return "No reports yet" if not y else f"Works {h.get('passes', 0)} of {y} reported run{'' if y == 1 else 's'}"
+
+
+def readme_blocks(autopilots, secs, paths, flows):
+    """Markdown for the three generated blocks in README.md (autopilots by section, paths, workflows)."""
+    cell = lambda t: str(t).replace("|", "/").replace("\n", " ")
+    ap_url = lambda slug: BASE + "/autopilots/" + slug + "/"
+    out, parts = {}, []
+    for sid, title, helptxt, rs in secs:
+        rows = []
+        for r in rs:
+            skills = ", ".join(dict.fromkeys(st["skill"] for st in r["steps"]))
+            rows.append("| [" + cell(r["title"]) + "](" + ap_url(r["slug"]) + ") | " + cell(r["audience"]) + " | " + cell(r["one_liner"]) + " | " + cell(skills)
+                        + " | `/autopilot " + r["slug"] + "` | " + health_text(r["slug"]) + " |")
+        parts.append("### " + title + "\n\n" + helptxt + "\n\n| Autopilot | For | What you get | Skills used | Start line | Reports |\n|---|---|---|---|---|---|\n" + "\n".join(rows))
+    out["autopilots"] = "\n\n".join(parts)
+    built = {r["slug"] for r in autopilots}
+    out["paths"] = "\n".join("- **" + cell(pt["title"]) + "** (about " + cell(pt["total_time"]) + "): " + " → ".join("[" + a + "](" + ap_url(a) + ")" for a in pt["autopilots"] if a in built) for pt in paths)
+    out["workflows"] = "| Workflow | For | What it does | Claude Code |\n|---|---|---|---|\n" + "\n".join(
+        "| [" + cell(f["title"]) + "](" + BASE + "/workflows/" + f["slug"] + "/) | " + cell(f["audience"]) + " | " + cell(f["one_liner"]) + " | `" + f["slug"] + "` |" for f in flows)
+    return out
+
+
+def update_readme(blocks):
+    """Fill the <!-- BEGIN x --> ... <!-- END x --> blocks in README.md and docs/README.head.md (the daily evaluate.py copies the head into README.md)."""
+    for rel in ("README.md", os.path.join("docs", "README.head.md")):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path): continue
+        txt = open(path, encoding="utf-8").read(); new = txt
+        for name, body in blocks.items():
+            new = re.sub(rf"(<!-- BEGIN {name} -->\n).*?(\n?<!-- END {name} -->)", lambda m: m.group(1) + body + "\n" + m.group(2).lstrip("\n"), new, flags=re.S)
+        if new != txt: open(path, "w", encoding="utf-8").write(new)
 
 
 def main():
@@ -574,17 +621,18 @@ def main():
     drift = "".join(f'<span><i></i>{E(o)}</span>' for o in ["pitch-deck.pptx", "launch-plan.md", "board-deck.pptx", "investor-update.pdf", "audit.md", "proposal.docx"][:6])
     chips = "".join(f'<button class="chip" type="button" aria-pressed="false">{E(t)}</button>' for t in ["Launch a product", "Investor update", "Win a client", "SEO audit", "Research paper"])
     home = f'''<section class="hero" id="home"><div class="drift" aria-hidden="true">{drift}</div>
-<div class="wrap"><p class="eyebrow">Ready-made autopilots for Claude</p><h1>Don’t collect skills. <em>Get the job done.</em></h1>
-<p class="sub">One free download runs a whole job in Claude, from rough idea to finished files. The right skills, in the right order, already worked out.</p>
+<div class="wrap"><p class="eyebrow">World’s best skills. Updated every day.</p><h1>Skills are tools. <em>Autopilots do the job.</em></h1>
+<p class="sub">One free download runs a whole job in Claude, from rough idea to finished files. The right skills, in the right order, and a judge that checks the job is really done.</p>
 <div class="cta"><a class="btn" href="#autopilots">See the {len(autopilots)} autopilots</a><a class="btn ghost" href="#why">Why autopilots beat skills</a></div>
 <div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What job do you want done?" aria-label="Search autopilots and skills" autocomplete="off"></div>
 <div class="chips" aria-label="Example searches">{chips}</div>
 <div class="stats"><div><b>{len(autopilots)}</b>job autopilots</div><div><b>{len(recs)}</b>skills inside</div><div><b>100%</b>free and open</div></div></div></section>
 <section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><p class="eyebrow">Autopilots</p><h2>Pick a job. Get the files.</h2>
 <p class="lead">Each autopilot is one pack that takes you from “I need this done” to finished results, with every handoff worked out and a real example to look at first.</p>
-{start_h}{pop_h}{paths_h}
+{start_h}{pop_h}
 <nav class="secnav" id="secnav" aria-label="Autopilot sections">{secnav}</nav>
 <div id="rgrid">{rsections}</div>
+{paths_h}
 <div class="empty" id="rempty" hidden>No autopilot for that yet. <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a>, or look at the single skills <a href="#list">further down</a>.</div>
 <p class="note" style="margin-top:22px">Missing a job? <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a>.</p></div></section>
 <section id="workflows"><div class="wrap"><p class="eyebrow">Workflows</p><h2>Running something bigger? Take a whole workflow.</h2>
@@ -595,10 +643,11 @@ def main():
 <p class="lead">Most people do not want a skill. They want the pitch deck, the audit, the proposal. An autopilot is built around that result.</p>
 <div class="vs"><div class="vs-a"><h3>Loose skills</h3><ul><li>Hundreds to choose from, and you have to know which</li><li>Each one does a small piece of the job</li><li>You work out the order and what to hand over between them</li><li>Results end up scattered across chats</li><li>You only find a missing step when something breaks</li></ul></div>
 <div class="vs-b"><h3>An autopilot</h3><ul><li>You pick the job, not the tools</li><li>Skills chosen and ordered for you</li><li>Handoffs worked out, with checkpoints where you approve</li><li>Everything saved as files in one folder</li><li>A real worked example you can read before you start</li></ul></div></div></div></section>
-<section><div class="wrap"><p class="eyebrow">How it works</p><h2>Pick it. Add it. Say the job.</h2>
-<div class="steps"><div class="step"><div class="art" aria-hidden="true"><div class="mock-search">{svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 16)} launch a product<b></b></div></div><h3>Pick a job</h3><p>Choose the autopilot that matches what you need done.</p></div>
-<div class="step"><div class="art" aria-hidden="true"><div class="mock-dl">{I_DL}</div></div><h3>Add it once</h3><p>One download for the Claude app, or one command for Claude Code.</p></div>
-<div class="step"><div class="art" aria-hidden="true"><div class="mock-tog">autopilot <i></i></div></div><h3>Say the job</h3><p>Paste one line. Claude asks what it needs, runs each step and saves your files.</p></div></div></div></section>
+<section id="how"><div class="wrap"><p class="eyebrow">How autopilots work</p><h2>Pick one. It runs. A judge checks it.</h2>
+<p class="lead">No agent to build and nothing to configure. Claude does the work, a separate checker decides if it is done, and every failure makes the autopilot better.</p>
+<div class="steps"><div class="step"><div class="art" aria-hidden="true"><div class="mock-search">{svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 16)} /autopilot brand-kit<b></b></div></div><h3>Pick one</h3><p>Choose the job, add the autopilot once, then paste its start line.</p></div>
+<div class="step"><div class="art" aria-hidden="true"><div class="mock-tog">judge <i></i></div></div><h3>It runs, a judge checks it</h3><p>Claude runs the skills in order and saves your files. A separate judge tests every “done when” check with evidence, and reruns what fails.</p></div>
+<div class="step"><div class="art" aria-hidden="true"><div class="mock-dl">{svg('<path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/>')}</div></div><h3>Failures make it better</h3><p>If a check still fails, you can send a private-by-default report. Three or more of the same failure open a proposed fix, and the owner approves every change.</p></div></div></div></section>
 <section id="browse"><div class="wrap"><p class="eyebrow">Under the hood</p><h2>Or browse all {len(recs)} single skills.</h2><p class="lead">Every autopilot is made of these. Add one on its own if you only need a single job done.</p><div class="tiles">{tiles}</div></div></section>
 <section id="list" class="tight"><div class="wrap"><h2 id="listtitle">All skills</h2>
 <div class="pills" id="pills" role="group" aria-label="Category">{pills}</div><div class="pills sub" id="subs" role="group" aria-label="Sub-category" hidden></div>
@@ -686,7 +735,8 @@ def main():
         warn = ('<p class="note"><b>Please note:</b> this autopilot produces legal or financial material. Treat the result as a draft for a qualified professional to review.</p>' if rc.get("sensitive") else "")
         gets = "".join(f"<li>{E(o)}</li>" for o in rc["outputs"])
         body = f"""<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}#autopilots">Autopilots</a> / {E(rc["title"])}</p>
-<div class="sp-head"><h1>{E(rc["title"])}</h1><p class="lead">{E(rc["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(rc["audience"])}</span><span>About {E(rc["time_estimate"])}</span><span>{len(rc["steps"])} steps</span><span>{len(rc["skills"])} skills</span></div></div>
+<div class="sp-head"><h1>{E(rc["title"])}</h1><p class="lead">{E(rc["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(rc["audience"])}</span><span>About {E(rc["time_estimate"])}</span><span>{len(rc["steps"])} steps</span><span>{len(rc["skills"])} skills</span></div>
+<div class="startrow"><span class="lbl">Start line</span>{start_line(rc["slug"])}{health_line(rc["slug"])}</div></div>
 <div class="getbox" id="get"><h2>Get this autopilot</h2>{autopilot_install(rc, root)}</div>
 <div class="sp-grid"><div><h2 style="font-size:1.7rem">What you get</h2><ul class="good">{gets}</ul>{warn}
 <h2 style="font-size:1.7rem;margin-top:36px">What happens, step by step</h2><ol class="rsteps">{steps_h}</ol>
@@ -761,6 +811,7 @@ def main():
     urls = [f"{BASE}/"] + [f'{BASE}/autopilots/{x["slug"]}/' for x in autopilots] + [f'{BASE}/autopilots/{x[0]}/' for x in secs] + [f'{BASE}/workflows/{x["slug"]}/' for x in flows] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
     open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    update_readme(readme_blocks(autopilots, secs, paths, flows))
     print(f"site built: {len(flows)} workflows, {len(autopilots)} autopilots, {len(recs)} skill pages, {nz} zips, {len(bundle_info) + 1} bundles, {len(packs)} packs")
 
 if __name__ == "__main__":

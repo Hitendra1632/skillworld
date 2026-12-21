@@ -68,6 +68,7 @@ jobs:
           python3 tests/test_autopilots.py
           python3 tests/test_orchestrations.py
           python3 tests/test_autopilot_triage.py
+          python3 tests/test_site.py
         continue-on-error: true
 
       - name: Make sure the issue labels exist (autopilot failure reports, feedback and review)
