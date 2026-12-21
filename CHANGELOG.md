@@ -3,6 +3,7 @@
 ## 2026-12-21
 
 - Recipes are now Autopilots. Same free jobs, new name: start one with /autopilot <name> ("run the <name> recipe" still works), install with --autopilot (--recipe still works), and old /recipes/ links redirect to /autopilots/.
+- Every autopilot now ends with an independent judge (the free `autopilot-judge` skill, installed with the autopilot). It checks each "done when" condition with tools, asks "Is this what you wanted?", and saves `autopilot-run.json` next to your files. Workflows run the same judge at every stage gate. Nothing is uploaded.
 
 ## 2026-12-21
 

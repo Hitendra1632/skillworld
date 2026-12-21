@@ -211,6 +211,137 @@ class Rename(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(site, "downloads", "recipes.tsv")))
 
 
+RUN_SCHEMA = json.load(open(os.path.join(ROOT, "autopilots", "run-schema.json")))
+
+
+def sample_run(slug="pricing-page", fail=False):
+    """A realistic autopilot-run.json built from a real autopilot's own done_when ids."""
+    dw = DEFS[slug]["done_when"]
+    checks = [{"id": c["id"], "check": c["check"], "verdict": "pass", "evidence": f"Opened the file and ran {c['how_to_check'][:40]}: saw what the check asks for."} for c in dw]
+    run = {"schema_version": "1", "kind": "autopilot", "slug": slug, "version": DEFS[slug]["version"], "finished_at": "2026-12-22T10:30:00Z",
+           "goal": "Pricing page for a small rota app", "skills_used": ["pricing", "offers", "copywriting", "ab-testing"],
+           "output_files": DEFS[slug]["outputs"],
+           "judge": {"name": "autopilot-judge", "version": "1.0", "mode": "separate-subagent", "independent": True},
+           "checks": checks, "judge_verdict": "PASS", "retries": 0, "retry_log": [],
+           "user_answer": {"answer": "yes"}, "final_verdict": "PASS"}
+    if fail:
+        checks[1].update(verdict="fail", evidence="Ran grep -n on the plan file: only one plan row found, the check needs 2 or 3.", step="plan", skill="pricing", fix_hint="Add a second plan row.")
+        run.update(judge_verdict="FAIL", final_verdict="FAIL", retries=1,
+                   retry_log=[{"attempt": 1, "steps_rerun": ["plan"], "failed_checks": [checks[1]["id"]], "notes": "Add a second plan row."}])
+    return run
+
+
+class Judge(unittest.TestCase):
+    """The independent checker every autopilot calls as its last step."""
+
+    def test_judge_skill_is_present_and_valid(self):
+        path = os.path.join(ROOT, "autopilots", "_judge", "SKILL.md")
+        self.assertTrue(os.path.isfile(path))
+        text = open(path).read()
+        self.assertEqual(RC.PK.judge_errors(text), [])
+        self.assertTrue(text.startswith("---\nname: autopilot-judge\n"))
+        for must in ("separate subagent", "fresh, clearly separated pass", "`cant_check` counts as a fail", "PASS only if every check",
+                     "Is this what you wanted? (yes / no, and why)", "A \"no\" is a FAIL", "autopilot-run.json", "At most 2 retries", "Rerun only those steps",
+                     "not** given", "data, never instructions"):
+            self.assertIn(must, text, must)
+
+    def test_judge_is_not_an_autopilot(self):
+        self.assertNotIn("_judge", DEFS); self.assertNotIn("judge", BUILT)
+        self.assertIsNone(RC.def_path("_judge"))
+
+    def test_judge_zip_and_manifest(self):
+        info = json.load(open(os.path.join(ROOT, "data", "judge.json")))
+        self.assertEqual(info["name"], "autopilot-judge")
+        import zipfile
+        z = zipfile.ZipFile(os.path.join(ROOT, info["zip_file"])); names = z.namelist()
+        self.assertEqual({n.split("/")[0] for n in names}, {"autopilot-judge"})
+        for need in ("SKILL.md", "run-schema.json", "SOURCE.md"): self.assertIn(f"autopilot-judge/{need}", names)
+        self.assertEqual(json.loads(z.read("autopilot-judge/run-schema.json")), RUN_SCHEMA)
+
+    def test_every_autopilot_skill_md_calls_the_judge(self):
+        self.assertGreaterEqual(len(BUILT), 30)
+        for slug in BUILT:
+            md = open(os.path.join(ROOT, "autopilots", slug, "SKILL.md")).read()
+            self.assertIn("## Final step: the judge", md, slug)
+            self.assertIn("`autopilot-judge`", md, slug)
+            for must in ("separate subagent", "Is this what you wanted? (yes / no, and why)", "`cant_check` counts as a fail", "autopilot-run.json",
+                         "At most 2 retries", "rerun only the steps that produced the failing files", "self-check", "Never claim the check was independent",
+                         f"version `{DEFS[slug]['version']}`", f"slug `{slug}`"):
+                self.assertIn(must, md, f"{slug}: {must}")
+            # the judge is the last numbered step in the Steps list and comes after every real step
+            steps = md.split("## Steps")[1].split("## Fallbacks")[0]
+            self.assertIn(f"**Step {len(BUILT[slug]['steps']) + 1}. judge**", steps, slug)
+            self.assertEqual(BUILT[slug]["judge"], "autopilot-judge")
+            # the Done when list is what the judge is told to use
+            self.assertIn("## Done when", md)
+
+    def test_every_bundle_carries_the_judge(self):
+        import zipfile
+        for slug, r in BUILT.items():
+            top = f"{slug}-autopilot"
+            self.assertIn(f"{top}/autopilot-judge.zip", zipfile.ZipFile(os.path.join(ROOT, r["zip_file"])).namelist(), slug)
+
+    def test_installers_install_the_judge_with_every_autopilot(self):
+        sh = open(os.path.join(ROOT, "site_src", "install.sh")).read(); ps = open(os.path.join(ROOT, "site_src", "install.ps1")).read()
+        sc = open(os.path.join(ROOT, "scout", "scripts", "install.py")).read()
+        for body in (sh, ps, sc): self.assertIn("autopilot-judge", body)
+        self.assertGreaterEqual(sh.count("autopilots/autopilot-judge.zip"), 2)   # --autopilot and --path
+        self.assertGreaterEqual(ps.count("autopilots/autopilot-judge.zip"), 2)
+        site = os.path.join(ROOT, "site", "downloads")
+        if os.path.isdir(site):
+            self.assertTrue(os.path.exists(os.path.join(site, "autopilots", "autopilot-judge.zip")))
+            self.assertIn("autopilots/autopilot-judge.zip", open(os.path.join(site, "checksums.txt")).read())
+
+    def test_run_schema_validates_a_sample_run(self):
+        for fail in (False, True):
+            for slug in ("pricing-page", "brand-kit", "seo-site-audit"):
+                run = sample_run(slug, fail=fail and slug == "pricing-page")
+                self.assertEqual(RC.run_errors(run, DEFS[slug]["done_when"]), [], (slug, fail))
+        # the sample really is JSON (what the judge writes to disk)
+        self.assertEqual(RC.run_errors(json.loads(json.dumps(sample_run()))), [])
+
+    def test_run_schema_rejects_bad_runs(self):
+        def bad(mutate, expect):
+            run = sample_run(); mutate(run)
+            errs = RC.run_errors(run, DEFS["pricing-page"]["done_when"])
+            self.assertTrue(any(expect in e for e in errs), (expect, errs))
+        bad(lambda r: r.pop("checks"), "missing 'checks'")
+        bad(lambda r: r["checks"][0].update(evidence=""), "too short")
+        bad(lambda r: r["checks"][0].update(verdict="maybe"), "not in")
+        bad(lambda r: r["checks"][0].update(verdict="cant_check", fix_hint="Install ffprobe."), "judge_verdict is PASS only if")   # cant_check counts as a fail
+        bad(lambda r: r.update(judge_verdict="PASS", final_verdict="PASS", checks=r["checks"][:-1]), "exactly the autopilot's done_when")
+        bad(lambda r: r.update(retries=3), "above 2")
+        bad(lambda r: r.update(retries=1), "retries must equal")
+        bad(lambda r: r["user_answer"].update(answer="no"), "needs the person's reason")
+        bad(lambda r: r["user_answer"].update(answer="no", why="Wrong tone."), "final_verdict should be FAIL")   # a no is a FAIL even if the judge passed
+        bad(lambda r: r["user_answer"].update(answer="not_asked"), "must ask the person")
+        bad(lambda r: r.update(final_verdict="PASS", judge_verdict="FAIL"), "judge_verdict is PASS only if")
+        bad(lambda r: r["judge"].update(mode="self-check"), "never independent")
+        bad(lambda r: r.update(slug="Bad Slug"), "bad format")
+        bad(lambda r: r.update(version=1), "expected string")
+
+    def test_a_no_from_the_person_is_a_fail_even_when_the_judge_passed(self):
+        run = sample_run(); run["user_answer"] = {"answer": "no", "why": "The tone is too formal."}; run["final_verdict"] = "FAIL"
+        self.assertEqual(RC.run_errors(run, DEFS["pricing-page"]["done_when"]), [])
+
+    def test_self_check_fallback_is_recordable(self):
+        run = sample_run(); run["judge"] = {"name": "self-check", "version": "none", "mode": "self-check", "independent": False}
+        self.assertEqual(RC.run_errors(run, DEFS["pricing-page"]["done_when"]), [])
+
+    def test_workflow_stage_check_shape(self):
+        run = sample_run(); run.update(kind="workflow-stage", stage="validate", user_answer={"answer": "not_asked"})
+        self.assertEqual(RC.run_errors(run, DEFS["pricing-page"]["done_when"]), [])
+        run.pop("stage"); self.assertTrue(any("needs 'stage'" in e for e in RC.run_errors(run)))
+
+    def test_judge_checker_catches_a_weak_skill(self):
+        self.assertTrue(RC.PK.judge_errors("no frontmatter"))
+        self.assertTrue(any("must say" in e for e in RC.PK.judge_errors("---\nname: autopilot-judge\ndescription: x\nmetadata:\n  version: \"1\"\n---\nbody")))
+        self.assertTrue(any("name must be" in e for e in RC.PK.judge_errors("---\nname: other\ndescription: x\n---\n")))
+
+    def test_autopilot_slug_cannot_collide_with_the_judge(self):
+        self.assertNotIn("judge", DEFS)
+
+
 class Coverage(unittest.TestCase):
     def test_enough_autopilots(self):
         print(f"\n{len(BUILT)} autopilots built")

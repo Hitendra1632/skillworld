@@ -18,7 +18,7 @@ usage() {
   say "  install.sh <skill> [<skill> ...]   install one or more skills"
   say "  install.sh --list                  show every skill name"
   say "  install.sh --bundle top-25         install a starter bundle (or a category bundle)"
-  say "  install.sh --autopilot <slug>      install a whole autopilot: its conductor and every skill it needs"
+  say "  install.sh --autopilot <slug>      install a whole autopilot: its conductor, the checker (autopilot-judge) and every skill it needs"
   say "  install.sh --list-autopilots       show the autopilots"
   say "  install.sh --flow <slug>           install a whole workflow: its conductor, its autopilots and every skill"
   say "  install.sh --list-flows            show the workflows"
@@ -132,8 +132,9 @@ case "$MODE" in
           line="$(awk -F'\t' -v r="$AUTOPILOT" '$1==r' "$TMP/autopilots.tsv")"
           [ -n "$line" ] || fail "no autopilot called $AUTOPILOT (try --list-autopilots)"
           needs="$(printf '%s' "$line" | awk -F'\t' '{print $3}')"
-          say "Installing autopilot $AUTOPILOT into $DEST: the conductor plus its skills"
+          say "Installing autopilot $AUTOPILOT into $DEST: the conductor, the checker (autopilot-judge) and its skills"
           fetch "autopilots/autopilot-$AUTOPILOT.zip" || exit 1
+          fetch "autopilots/autopilot-judge.zip" || say "  could not install the checker (autopilot-judge); the autopilot will say so and check its own work instead, which is weaker"
           [ -e "$DEST/recipe-$AUTOPILOT" ] && say "  note: an older copy named recipe-$AUTOPILOT is installed. It does the same job, so you can delete the old folder."
           for s in $needs; do
             [[ "$s" =~ ^[a-z0-9][a-z0-9._-]*$ ]] || { say "  skipped '$s' (not a valid skill name)"; continue; }
@@ -144,6 +145,7 @@ case "$MODE" in
           pline="$(awk -F'\t' -v r="$PATHSLUG" '$1==r' "$TMP/paths.tsv")"
           [ -n "$pline" ] || fail "no path called $PATHSLUG (try --list-paths)"
           say "Installing path $PATHSLUG into $DEST: every autopilot, in order"
+          fetch "autopilots/autopilot-judge.zip" || say "  could not install the checker (autopilot-judge); the autopilots will say so and check their own work instead, which is weaker"
           for rs in $(printf '%s' "$pline" | awk -F'\t' '{print $3}'); do
             [[ "$rs" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { say "  skipped '$rs'"; continue; }
             rline="$(awk -F'\t' -v r="$rs" '$1==r' "$TMP/autopilots.tsv")"

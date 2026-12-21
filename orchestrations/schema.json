@@ -1,5 +1,5 @@
 {
-  "$comment": "Workflow (orchestration) definition. Shares its input shape with autopilots/schema.json. Stage order is list order; `next` overrides it; a repeat stage runs once, then the person sets its rhythm and the flow moves on.",
+  "$comment": "Workflow (orchestration) definition. Shares its input shape with autopilots/schema.json. Stage order is list order; `next` overrides it; a repeat stage runs once, then the person sets its rhythm and the flow moves on. At every stage gate (and at the end of every stage) the conductor runs the autopilot-judge skill; add stage-level done_when to say exactly what must hold. Older definitions without it keep working: the checks are generated.",
   "type": "object",
   "required": [
     "slug",
@@ -146,6 +146,35 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "done_when": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "Optional. Objective checks the autopilot-judge runs at this stage's gate, in the same shape as an autopilot's done_when. When absent the workflow generates default checks: every saved file exists and is not empty, and each autopilot in the stage has an autopilot-run.json with final_verdict PASS. Every stage gets a judge check; there is no way to switch it off.",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "check",
+                "how_to_check"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                  "minLength": 3
+                },
+                "check": {
+                  "type": "string",
+                  "minLength": 12
+                },
+                "how_to_check": {
+                  "type": "string",
+                  "minLength": 8
+                }
+              }
             }
           }
         }

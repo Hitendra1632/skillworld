@@ -50,6 +50,7 @@ try {
     $prow = $ptsv | Where-Object { ($_ -split "`t")[0] -eq $Path } | Select-Object -First 1
     if (-not $prow) { throw "No path called $Path (use -ListPaths)" }
     $pf = $prow -split "`t"
+    Install-Zip "autopilots/autopilot-judge.zip"   # the independent checker every autopilot calls at the end
     foreach ($rs in ($pf[2] -split ' ')) {
       if ($rs -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { continue }
       $rrow = $rtsv2 | Where-Object { ($_ -split "`t")[0] -eq $rs } | Select-Object -First 1
@@ -74,6 +75,7 @@ try {
     if (-not $row) { throw "No autopilot called $Autopilot (use -ListAutopilots)" }
     $f = $row -split "`t"
     Install-Zip "autopilots/autopilot-$Autopilot.zip"
+    Install-Zip "autopilots/autopilot-judge.zip"   # the independent checker (skill name autopilot-judge)
     foreach ($s in ($f[2] -split ' ')) { if ($s -match '^[a-z0-9][a-z0-9._-]*$') { Install-Zip "$s.zip" } }
     Write-Host "`nThen start Claude Code and say: $($f[3])"
   }

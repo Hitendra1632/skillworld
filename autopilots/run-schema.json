@@ -1,0 +1,194 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "skillworld autopilot-run.json",
+  "$comment": "Written by the autopilot-judge skill next to an autopilot's output files (or as stage-check.json in a workflow stage folder). It stays on the person's computer and is never uploaded. Extra rules the checker enforces beyond this schema: judge_verdict is PASS only if every check passed (cant_check counts as a fail); retries is at most 2 and equals the length of retry_log; final_verdict is PASS only if judge_verdict is PASS and the person answered yes (workflow stages: not_asked is allowed). See run_errors() in scripts/autopilots.py.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "slug",
+    "version",
+    "finished_at",
+    "goal",
+    "skills_used",
+    "output_files",
+    "judge",
+    "checks",
+    "judge_verdict",
+    "retries",
+    "retry_log",
+    "user_answer",
+    "final_verdict"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["1"]
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["autopilot", "workflow-stage"]
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The autopilot slug (or the workflow slug for a stage check)."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The autopilot (or workflow) version the run used."
+    },
+    "stage": {
+      "type": "string",
+      "description": "Workflow stage id. Only for kind workflow-stage."
+    },
+    "finished_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}",
+      "description": "ISO 8601 date or date-time the run closed."
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 3,
+      "description": "The person's goal in one short line."
+    },
+    "skills_used": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Every skill that actually ran, including a fallback that replaced the planned skill."
+    },
+    "output_files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "File names saved, relative to the output folder."
+    },
+    "judge": {
+      "type": "object",
+      "required": ["name", "version", "mode", "independent"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "autopilot-judge, or self-check when the judge skill was missing."
+        },
+        "version": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["separate-subagent", "fresh-pass", "self-check"]
+        },
+        "independent": {
+          "type": "boolean",
+          "description": "False when the worker checked its own work (mode self-check)."
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "check", "verdict", "evidence"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "check": {
+            "type": "string",
+            "minLength": 3
+          },
+          "verdict": {
+            "type": "string",
+            "enum": ["pass", "fail", "cant_check"]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 8,
+            "description": "What was run or opened and what was seen. For cant_check, why it could not be tested."
+          },
+          "step": {
+            "type": "string",
+            "description": "Step id that produced the failing output (failures only)."
+          },
+          "skill": {
+            "type": "string",
+            "description": "Skill that ran that step (failures only)."
+          },
+          "fix_hint": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "judge_verdict": {
+      "type": "string",
+      "enum": ["PASS", "FAIL"]
+    },
+    "retries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "retry_log": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["attempt", "steps_rerun", "failed_checks", "notes"],
+        "properties": {
+          "attempt": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "steps_rerun": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "failed_checks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "user_answer": {
+      "type": "object",
+      "required": ["answer"],
+      "properties": {
+        "answer": {
+          "type": "string",
+          "enum": ["yes", "no", "not_asked"]
+        },
+        "why": {
+          "type": "string",
+          "description": "The person's reason when they said no."
+        }
+      }
+    },
+    "final_verdict": {
+      "type": "string",
+      "enum": ["PASS", "FAIL"],
+      "description": "PASS only if judge_verdict is PASS and the person said yes."
+    }
+  }
+}

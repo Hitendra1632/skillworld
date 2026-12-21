@@ -19,6 +19,23 @@ for r in rows:
     if errs:
         bad += 1; print("FAIL", r["zip_name"], "; ".join(errs))
 
+# the shared judge skill: one folder `autopilot-judge` with SKILL.md, run-schema.json and SOURCE.md; every autopilot and workflow bundle carries it
+JUDGE = "autopilot-judge"
+jp = os.path.join(ROOT, "data", "judge.json")
+if os.path.exists(jp):
+    ji = json.load(open(jp)); errs = []
+    jz = zipfile.ZipFile(os.path.join(ROOT, ji["zip_file"])); jn = jz.namelist()
+    if {n.split("/")[0] for n in jn} != {JUDGE}: errs.append("top-level folder")
+    for need in ("SKILL.md", "run-schema.json", "SOURCE.md"):
+        if f"{JUDGE}/{need}" not in jn: errs.append(f"{need} missing")
+    if f"{JUDGE}/SKILL.md" in jn:
+        m = re.search(r"^name:\s*(\S+)", jz.read(f"{JUDGE}/SKILL.md").decode("utf-8", "replace"), re.M)
+        if not m or m.group(1) != JUDGE: errs.append("frontmatter name")
+    if errs: bad += 1; print("FAIL judge", "; ".join(errs))
+    print("checked the judge skill ZIP")
+else:
+    bad += 1; print("FAIL judge: data/judge.json missing (run scripts/package.py)")
+
 # autopilot ZIPs: the conductor is a single skill folder `autopilot-<slug>`; the app bundle holds the conductor plus one valid ZIP per skill
 rp = os.path.join(ROOT, "data", "autopilots.json")
 nrec = 0
@@ -33,8 +50,9 @@ if os.path.exists(rp):
             if not m or m.group(1) != want: errs.append("conductor frontmatter name")
         if f"{want}/SOURCE.md" not in cn: errs.append("conductor SOURCE.md missing")
         b = zipfile.ZipFile(os.path.join(ROOT, rc["zip_file"])); bn = b.namelist(); top = f"{rc['slug']}-autopilot"
-        for need in [f"{top}/START-HERE.md", f"{top}/{want}.zip"] + [f"{top}/{n}.zip" for n in rc["skills"]]:
+        for need in [f"{top}/START-HERE.md", f"{top}/{want}.zip", f"{top}/{JUDGE}.zip"] + [f"{top}/{n}.zip" for n in rc["skills"]]:
             if need not in bn: errs.append(f"bundle missing {need.split('/')[-1]}")
+        if f"{want}/SKILL.md" in cn and JUDGE not in c.read(f"{want}/SKILL.md").decode("utf-8", "replace"): errs.append("conductor does not call the judge")
         if rc["bytes"] > 60 * 1024 * 1024: errs.append("bundle very large")
         legacy = os.path.join(ROOT, os.path.dirname(rc["conductor_zip"]), f"recipe-{rc['slug']}.zip")   # old name, kept for one release
         if not os.path.exists(legacy) or open(legacy, "rb").read() != open(os.path.join(ROOT, rc["conductor_zip"]), "rb").read(): errs.append("old-name conductor ZIP (recipe-<slug>.zip) missing or different")
@@ -54,7 +72,7 @@ if os.path.exists(fp):
         for need in (f"{want}/templates/STATE.md", f"{want}/SOURCE.md"):
             if need not in cn: errs.append(f"conductor missing {need.split('/')[-1]}")
         b = zipfile.ZipFile(os.path.join(ROOT, f["zip_file"])); bn = b.namelist(); top = f"{f['slug']}-workflow"
-        for need in [f"{top}/START-HERE.md", f"{top}/{want}.zip"] + [f"{top}/autopilot-{r}.zip" for r in f["autopilots"]] + [f"{top}/{n}.zip" for n in f["skills"]]:
+        for need in [f"{top}/START-HERE.md", f"{top}/{want}.zip"] + [f"{top}/autopilot-{r}.zip" for r in f["autopilots"]] + [f"{top}/{JUDGE}.zip"] + [f"{top}/{n}.zip" for n in f["skills"]]:
             if need not in bn: errs.append(f"bundle missing {need.split('/')[-1]}")
         if errs: bad += 1; print("FAIL workflow", f["slug"], "; ".join(errs))
     print(f"checked {nflow} workflow ZIPs")

@@ -52,8 +52,8 @@ Official help page: [Use skills in Claude](https://support.claude.com/en/article
 
 An **autopilot** is one free pack that runs a whole job (a pitch deck, an SEO audit, a proposal) using several skills in order.
 
-- **Claude app:** open the autopilot page on the website, download the ZIP, unzip it, then upload each ZIP inside (Plugins, Add, Upload plugin), starting with the one named `autopilot-...`. Then paste the line shown on the page.
-- **Claude Code:** `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --autopilot launch-a-product` (see all with `--list-autopilots`). Windows: `.\install.ps1 -Autopilot launch-a-product`.
+- **Claude app:** open the autopilot page on the website, download the ZIP, unzip it, then upload each ZIP inside (Plugins, Add, Upload plugin), starting with the one named `autopilot-...`. Then paste the line shown on the page. Also upload `autopilot-judge.zip`: it is the independent checker every autopilot runs at the end.
+- **Claude Code:** `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --autopilot launch-a-product` (see all with `--list-autopilots`). The installer also adds `autopilot-judge`, the checker that confirms the job is really done. Windows: `.\install.ps1 -Autopilot launch-a-product`.
 
 **Skill Scout** suggests an autopilot or skill when you start a big job, and installs only after your yes: `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- skill-scout`. Setup for the Claude app, ChatGPT and Gemini is in [`scout/README.md`](scout/README.md).
 

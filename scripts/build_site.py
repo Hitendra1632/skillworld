@@ -235,13 +235,13 @@ def autopilot_install(rc, root):
     app = (f'<div id="p1-{uid}" role="tabpanel" aria-labelledby="t1-{uid}" class="panel"><h3>Add it to the Claude app</h3>'
            f'<div style="margin:16px 0"><a class="btn" data-dl href="{rc["download_url"]}" download>{I_DL}<span>Download the autopilot (free)</span></a></div>'
            f'<div class="ol"><div>{mock(1, rc["slug"])}<b>1. Download and unzip</b><small>You will see the autopilot ZIP plus one ZIP per skill it uses. Do not unzip those.</small></div>'
-           f'<div>{mock(2)}<b>2. Upload each ZIP</b><small>In Claude: Plugins, Add, Upload plugin. Start with the one named autopilot-{E(rc["slug"])}.zip, then the rest.</small></div>'
+           f'<div>{mock(2)}<b>2. Upload each ZIP</b><small>In Claude: Plugins, Add, Upload plugin. Start with the one named autopilot-{E(rc["slug"])}.zip, then autopilot-judge.zip (the checker that confirms the job is really done), then the rest.</small></div>'
            f'<div>{mock(3, "autopilot-" + rc["slug"])}<b>3. Tell Claude the job</b><small>Paste the line below. Claude asks what it needs, runs each step and saves the files.</small></div></div>'
            f'{cmd(rc["first_prompt"])}'
            f'<p class="note">First time? Turn on <b>Code execution and file creation</b> in Settings, Capabilities. '
            f'<a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Official guide</a>.</p></div>')
     code = (f'<div id="p2-{uid}" role="tabpanel" aria-labelledby="t2-{uid}" class="panel" hidden><h3>Install it in Claude Code</h3>'
-            f'<p>One command installs the autopilot and every skill it needs into <code>~/.claude/skills/</code>, after checking each download.</p>{cmd(sh + "--autopilot " + rc["slug"])}'
+            f'<p>One command installs the autopilot, the independent checker (<code>autopilot-judge</code>) and every skill it needs into <code>~/.claude/skills/</code>, after checking each download.</p>{cmd(sh + "--autopilot " + rc["slug"])}'
             f'<p class="note">On Windows, use PowerShell:</p>{winps}'
             f'<p>Then start Claude Code and say:</p>{cmd(rc["first_prompt"])}</div>')
     tabs = (f'<div class="tabs" role="tablist" aria-label="Install method"><button class="tab" role="tab" id="t1-{uid}" aria-selected="true" aria-controls="p1-{uid}" type="button">Claude app</button>'
@@ -328,7 +328,7 @@ def flow_install(f, root):
     app = (f'<div id="p1-{uid}" role="tabpanel" aria-labelledby="t1-{uid}" class="panel"><h3>Add it to the Claude app</h3>'
            f'<div style="margin:16px 0"><a class="btn" data-dl href="{f["download_url"]}" download>{I_DL}<span>Download the workflow (free)</span></a></div>'
            f'<div class="ol"><div>{mock(1, f["slug"] + "-workflow")}<b>1. Download and unzip</b><small>You will see the workflow ZIP, one ZIP per autopilot and one per skill. Do not unzip those.</small></div>'
-           f'<div>{mock(2)}<b>2. Upload each ZIP</b><small>In Claude: Plugins, Add, Upload plugin. Start with flow-{E(f["slug"])}.zip, then the autopilot-... ones, then the rest.</small></div>'
+           f'<div>{mock(2)}<b>2. Upload each ZIP</b><small>In Claude: Plugins, Add, Upload plugin. Start with flow-{E(f["slug"])}.zip, then the autopilot-... ones (including autopilot-judge.zip, the checker), then the rest.</small></div>'
            f'<div>{mock(3, "flow-" + f["slug"])}<b>3. Tell Claude the goal</b><small>Paste the line below. Claude shows the map, asks what it needs and saves progress in a STATE.md file.</small></div></div>'
            f'{cmd(f["first_prompt"])}<p class="note">First time? Turn on <b>Code execution and file creation</b> in Settings, Capabilities. '
            f'<a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Official guide</a>.</p></div>')
@@ -462,6 +462,10 @@ def main():
         if pk.get("zip_file") and os.path.exists(os.path.join(ROOT, pk["zip_file"])):
             shutil.copy(os.path.join(ROOT, pk["zip_file"]), os.path.join(SITE, "downloads", "packs", pk["slug"] + ".zip"))
     tsv = []
+    # The independent checker every autopilot and workflow installs next to its conductor (skill name autopilot-judge).
+    jsrc = os.path.join(ROOT, "dist", "autopilots", "conductors", "autopilot-judge.zip")
+    assert os.path.exists(jsrc), "autopilot-judge.zip is missing: run scripts/package.py first"
+    jdst = os.path.join(SITE, "downloads", "autopilots", "autopilot-judge.zip"); shutil.copy(jsrc, jdst); sums.append((sha(jdst), "autopilots/autopilot-judge.zip"))
     for rc in autopilots:
         for key, rel in ((rc["zip_file"], f"autopilots/{rc['slug']}.zip"), (rc["conductor_zip"], f"autopilots/autopilot-{rc['slug']}.zip")):
             src = os.path.join(ROOT, key)

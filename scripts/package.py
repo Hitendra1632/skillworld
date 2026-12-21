@@ -51,6 +51,58 @@ def build(zpath, name, kept):
             zi.external_attr = (0o755 if os.access(p, os.X_OK) else 0o644) << 16
             z.writestr(zi, open(p, "rb").read())
 
+JUDGE_NAME = "autopilot-judge"
+JUDGE_MUST_SAY = ["Is this what you wanted? (yes / no, and why)", "cant_check", "autopilot-run.json", "separate subagent", "PASS only if every check"]
+
+
+def judge_errors(text):
+    """Everything wrong with autopilots/_judge/SKILL.md. Empty = fine."""
+    errs = []
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m: return ["_judge/SKILL.md has no frontmatter"]
+    fm = m.group(1)
+    nm = re.search(r"^name:\s*(\S+)", fm, re.M)
+    if not nm or nm.group(1) != JUDGE_NAME: errs.append(f"_judge frontmatter name must be {JUDGE_NAME}")
+    if not re.search(r"^description:\s*\S", fm, re.M): errs.append("_judge frontmatter needs a description")
+    if not re.search(r"^\s+version:\s*[\"']?\d", fm, re.M): errs.append("_judge frontmatter needs metadata.version")
+    for phrase in JUDGE_MUST_SAY:
+        if phrase not in text: errs.append(f"_judge/SKILL.md must say: {phrase}")
+    return errs
+
+
+def build_judge():
+    """The shared checker skill: one ZIP with a single top-level folder `autopilot-judge` (SKILL.md, README.md, run-schema.json, SOURCE.md).
+    Every autopilot installs it alongside its conductor. Deterministic bytes. Writes dist/autopilots/conductors/autopilot-judge.zip and data/judge.json.
+    Returns (info dict, errors)."""
+    d = os.path.join(ROOT, "autopilots", "_judge")
+    sk = os.path.join(d, "SKILL.md"); rs = os.path.join(ROOT, "autopilots", "run-schema.json")
+    if not os.path.isfile(sk): return None, ["autopilots/_judge/SKILL.md is missing"]
+    if not os.path.isfile(rs): return None, ["autopilots/run-schema.json is missing"]
+    text = open(sk, encoding="utf-8").read()
+    errs = judge_errors(text)
+    try: json.load(open(rs))
+    except ValueError as ex: errs.append(f"run-schema.json is not valid JSON: {ex}")
+    if errs: return None, errs
+    version = re.search(r"^\s+version:\s*[\"']?([0-9][0-9.]*)", text, re.M).group(1)
+    readme = open(os.path.join(d, "README.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(d, "README.md")) else ""
+    source = ("# Autopilot judge\n\nA skillworld skill (MIT). It is installed with every skillworld autopilot and checks, with tools, that the autopilot's job is really done.\n"
+              "Source: https://github.com/Hitendra1632/skillworld/tree/main/autopilots/_judge\n")
+    cpath = os.path.join(ROOT, "dist", "autopilots", "conductors", JUDGE_NAME + ".zip")
+    os.makedirs(os.path.dirname(cpath), exist_ok=True)
+    fixed = (2020, 1, 1, 0, 0, 0)
+    with zipfile.ZipFile(cpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for nm, body in ((f"{JUDGE_NAME}/SKILL.md", text), (f"{JUDGE_NAME}/README.md", readme),
+                         (f"{JUDGE_NAME}/run-schema.json", open(rs, encoding="utf-8").read()), (f"{JUDGE_NAME}/SOURCE.md", source)):
+            zi = zipfile.ZipInfo(nm, fixed); zi.compress_type = zipfile.ZIP_DEFLATED; zi.external_attr = 0o644 << 16
+            z.writestr(zi, body)
+    blob = open(cpath, "rb").read()
+    info = dict(name=JUDGE_NAME, version=version, zip_file=f"dist/autopilots/conductors/{JUDGE_NAME}.zip", bytes=len(blob),
+                sha256=hashlib.sha256(blob).hexdigest(),
+                download_url=f"https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/{JUDGE_NAME}.zip")
+    json.dump(info, open(os.path.join(ROOT, "data", "judge.json"), "w"), indent=1)
+    return info, []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="Hitendra1632/skillworld")
@@ -92,6 +144,11 @@ def main():
     built = [r for r in rows if r.get("zip_file")]
     print(f"{len(built)} ZIPs built, {len(skipped)} skipped")
     for n, why in skipped: print("  skipped", n, "-", why)
+    jinfo, jerrs = build_judge()
+    if jerrs:
+        for e in jerrs: print("ERROR judge:", e)
+        sys.exit(1)
+    print(f"judge skill {jinfo['name']} v{jinfo['version']} packaged ({jinfo['bytes']} bytes)")
     for r in built:
         if r["dropped_files"]: print("  trimmed", r["name"], "dropped", len(r["dropped_files"]), "files")
         if r["bytes"] > 5 * 1024 * 1024: print("  note: large ZIP", r["name"], r["bytes"] // 1024, "KB")

@@ -134,6 +134,7 @@
   ],
   "install_items": [
    "autopilots/autopilot-inherit-a-codebase",
+   "autopilots/autopilot-judge",
    "documentation-and-adrs",
    "security-audit",
    "codebase-design",
@@ -143,13 +144,14 @@
    "code-simplification",
    "ci-cd-and-automation"
   ],
+  "judge": "autopilot-judge",
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/codebase-health-workflow.zip",
-  "bytes": 708065,
-  "sha256": "3d0ecc009a9cf441a64b5ee6a004784e7f1860e566491f3bdd01f6cef98453cf",
+  "bytes": 720312,
+  "sha256": "059cb1964bd84b6187384151b468639b26838e8390364fa27dd12e582f0cfc5c",
   "conductor_zip": "dist/flows/conductors/flow-codebase-health.zip",
-  "conductor_sha256": "52514e3b1d0097e4b17c0f550135309720c26f8b5fbd702c19e88ed754938029",
+  "conductor_sha256": "e94fd91131a4f262d718007d29d69b0be675a1dc5b55d81fd12b50b5eeb5f939",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/codebase-health-workflow.zip"
  },
  {
@@ -270,6 +272,7 @@
   "install_items": [
    "autopilots/autopilot-seo-site-audit",
    "autopilots/autopilot-content-week",
+   "autopilots/autopilot-judge",
    "seo-audit",
    "seo-technical",
    "seo-content-brief",
@@ -284,13 +287,14 @@
    "seo-google",
    "ab-testing"
   ],
+  "judge": "autopilot-judge",
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/content-engine-workflow.zip",
-  "bytes": 584122,
-  "sha256": "eaa628577a9eaaafb3aa921884e96f6ceda7ee23e0bbbcec2c6360bffa3701d3",
+  "bytes": 599293,
+  "sha256": "7858c68ddacbc59d29eda946cae4d1a7e55cb85d06a67d4e8d67711ba0f505c6",
   "conductor_zip": "dist/flows/conductors/flow-content-engine.zip",
-  "conductor_sha256": "4a792bd34004653aee93409f18796e9b1cdd39a44774c2fdfb2f7430bb78507c",
+  "conductor_sha256": "a2cf58b3a3eb31ddf8f161f95b29adafd1814a1fa294830220a09f65f7eda3f8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-engine-workflow.zip"
  },
  {
@@ -455,6 +459,7 @@
   ],
   "install_items": [
    "autopilots/autopilot-win-a-client",
+   "autopilots/autopilot-judge",
    "customer-research",
    "offers",
    "pricing",
@@ -468,13 +473,14 @@
    "lead-magnets",
    "revops"
   ],
+  "judge": "autopilot-judge",
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/first-ten-customers-workflow.zip",
-  "bytes": 448159,
-  "sha256": "e9159d64b4e381b8b0d11fcb1a88edfd224ac89fcc736ea6b1d07a2cc88c781e",
+  "bytes": 460704,
+  "sha256": "3c2ab7aeefffbfcb285eea8f1fa1746b6057d95a9ed75bad06cd8e89739d7ffb",
   "conductor_zip": "dist/flows/conductors/flow-first-ten-customers.zip",
-  "conductor_sha256": "92b93da3686ea1db376685ec9261deb678192eedc15b37aaa6e4d6945794983b",
+  "conductor_sha256": "9cdd96f4793b652654bbfcfae373aa381483dc8cb444236bfff4847b639ad007",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/first-ten-customers-workflow.zip"
  },
  {
@@ -615,6 +621,7 @@
   "install_items": [
    "autopilots/autopilot-brand-kit",
    "autopilots/autopilot-win-a-client",
+   "autopilots/autopilot-judge",
    "brand",
    "theme-factory",
    "visual-design-foundations",
@@ -631,13 +638,14 @@
    "copy-editing",
    "interactive-portfolio"
   ],
+  "judge": "autopilot-judge",
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/freelance-launch-workflow.zip",
-  "bytes": 3223662,
-  "sha256": "e2ea30109847246091d5dda468d1c1ae12a80ab606c28fc62bce6fc41ef3f9a1",
+  "bytes": 3239064,
+  "sha256": "aea20ac0242a91f23475573bc0d8db2ef14a63961c5ac3ce6dd108a57e45e4ed",
   "conductor_zip": "dist/flows/conductors/flow-freelance-launch.zip",
-  "conductor_sha256": "39a7eaeb17c60b74f2fe6f71d2f7e612ef97cfcd2d2886625d0cd6530ac3158e",
+  "conductor_sha256": "63041fe43320fe2998f789de5fad45ee7432b0049d750e9b7fb15f2afee3f800",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/freelance-launch-workflow.zip"
  },
  {
@@ -817,6 +825,7 @@
   ],
   "install_items": [
    "autopilots/autopilot-ship-a-feature",
+   "autopilots/autopilot-judge",
    "to-spec",
    "writing-plans",
    "test-driven-development",
@@ -832,13 +841,14 @@
    "triage",
    "observability-and-instrumentation"
   ],
+  "judge": "autopilot-judge",
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/idea-to-shipped-app-workflow.zip",
-  "bytes": 177125,
-  "sha256": "2e25b11a68333182e06f9756dd7a9375d5d3319d706009b4b4414982326a324b",
+  "bytes": 189731,
+  "sha256": "ac76bce99d5fe10b9863c457df4768e4a02f43eb8f056d976dc18065b99cf00b",
   "conductor_zip": "dist/flows/conductors/flow-idea-to-shipped-app.zip",
-  "conductor_sha256": "b59fcff7bb7524bc03775b59788e84cbee46feb222325a5c3c1f2e7399d9000a",
+  "conductor_sha256": "a4bb0fce44ce0853e7a68c5ea54674910b44ce33eb77510bc5de5f9deb889938",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-shipped-app-workflow.zip"
  },
  {
@@ -987,6 +997,7 @@
   "install_items": [
    "autopilots/autopilot-data-to-board-deck",
    "autopilots/autopilot-investor-update",
+   "autopilots/autopilot-judge",
    "xlsx",
    "pandas-pro",
    "theme-factory",
@@ -999,13 +1010,14 @@
    "copywriting",
    "draft-nda"
   ],
+  "judge": "autopilot-judge",
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/raise-a-seed-round-workflow.zip",
-  "bytes": 651274,
-  "sha256": "d38df00a184bd898ceed76c8b86d3cdb5ef5cd3e0072984c1dcc84a53e3ff8dd",
+  "bytes": 666800,
+  "sha256": "4494e1a324da0911bd4730efa1d0cd6eefb86c86b1d0248e16b0f105f466ea77",
   "conductor_zip": "dist/flows/conductors/flow-raise-a-seed-round.zip",
-  "conductor_sha256": "d247c4afb23da9fcb32dd7fc8fb0f63f3195ccaf56af38de0e3781871ab8ad31",
+  "conductor_sha256": "c2bc63662fb160b8ca6cf6abe1f329d956a44112008b81687d7d304ef0a0a10e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/raise-a-seed-round-workflow.zip"
  },
  {
@@ -1170,6 +1182,7 @@
   ],
   "install_items": [
    "autopilots/autopilot-make-writing-human",
+   "autopilots/autopilot-judge",
    "ai-writing-detector",
    "avoid-ai-writing",
    "humanizer",
@@ -1181,13 +1194,14 @@
    "presenting-conference-talks",
    "pptx"
   ],
+  "judge": "autopilot-judge",
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/thesis-or-long-paper-workflow.zip",
-  "bytes": 821944,
-  "sha256": "a996a9a9cb71b7e15052829e401e8c021256333d2cc8285a6fd84fa0e0a84247",
+  "bytes": 834585,
+  "sha256": "6e6535fa5354bc206c544d735da7f6b73afcb7cb2eff27b017f44bdf2a2b89b0",
   "conductor_zip": "dist/flows/conductors/flow-thesis-or-long-paper.zip",
-  "conductor_sha256": "7cf33a28ed67a003a3f5d14d54d28855678889d712eef810cce1a8e9111ffa30",
+  "conductor_sha256": "1ed084d4cb4dfd6a90389ec60457242b254f91368a43c435a2e42cf742b45399",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/thesis-or-long-paper-workflow.zip"
  },
  {
@@ -1355,6 +1369,7 @@
    "autopilots/autopilot-validate-an-idea",
    "autopilots/autopilot-brand-kit",
    "autopilots/autopilot-content-week",
+   "autopilots/autopilot-judge",
    "interview-me",
    "before-you-build",
    "competitive-landscape",
@@ -1375,13 +1390,14 @@
    "launch",
    "startup-metrics-framework"
   ],
+  "judge": "autopilot-judge",
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/zero-to-launch-workflow.zip",
-  "bytes": 3406781,
-  "sha256": "a9e194960e34ecface9d5c2ea9fb48d3165e48cb21dfea8f255cba2c81dfb267",
+  "bytes": 3425673,
+  "sha256": "288539a34ef01ac429502ed41cea280144f85025aedf1cde3fa7710db24c2339",
   "conductor_zip": "dist/flows/conductors/flow-zero-to-launch.zip",
-  "conductor_sha256": "45b372601aa0622099e86a1d818b5ef3c6be20750750edf13021641999c16b2d",
+  "conductor_sha256": "d4b80eed1e76f2fe9f922033d1eed856b46d86572b44c0fd8682f1396b573d02",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/zero-to-launch-workflow.zip"
  }
 ]

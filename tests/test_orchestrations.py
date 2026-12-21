@@ -88,6 +88,58 @@ class Conductor(unittest.TestCase):
                 self.assertEqual((m.group(1), int(m.group(2)), int(m.group(3))), (sid, i, len(ids)))
 
 
+class JudgeAtGates(unittest.TestCase):
+    """Every stage gate runs the independent judge first. Older workflow files (no stage done_when) must keep working."""
+
+    def test_every_conductor_runs_the_judge_before_each_gate(self):
+        for slug in BUILT:
+            md = open(os.path.join(ROOT, "orchestrations", slug, "SKILL.md")).read()
+            self.assertIn("Judge every stage before its gate", md, slug)
+            self.assertIn("`autopilot-judge`", md, slug)
+            for must in ("separate subagent", "cant_check counts as a fail", "PASS only if every check passes", "at most 2 times", "stage-check.json", "self-check"):
+                self.assertIn(must, md, f"{slug}: {must}")
+            self.assertEqual(md.count("**Judge checks**"), len(DEFS[slug]["stages"]), f"{slug}: every stage lists its judge checks")
+            for s in DEFS[slug]["stages"]:
+                block = md.split(f"**{s['id']}: ")[1].split("\n\n")[0]
+                self.assertIn("**Judge checks**", block, f"{slug}.{s['id']}")
+                if s.get("gate"):
+                    self.assertIn("**Gate (after the judge has checked the stage):**", block)
+                    self.assertLess(block.index("**Judge checks**"), block.index("**Gate"), f"{slug}.{s['id']}: judge must come before the gate")
+                    self.assertIn(s["gate"]["ask"], block)
+            self.assertLess(len(md.encode()), 12 * 1024, f"{slug}: conductor too big")
+
+    def test_default_checks_are_objective_and_valid(self):
+        from autopilots import done_when_errors
+        for slug, d in DEFS.items():
+            for s in d["stages"]:
+                cs = O.stage_checks(d, s)
+                self.assertGreaterEqual(len(cs), 1)
+                self.assertEqual(done_when_errors({"done_when": cs}, f"{slug}.{s['id']}", lo=1), [])
+                for it in s["run"]:
+                    if "autopilot" in it: self.assertTrue(any(c["id"] == f"{it['autopilot']}-passed" for c in cs), f"{slug}.{s['id']}")
+                if s.get("saves"): self.assertTrue(any(c["id"] == "files-saved" for c in cs))
+
+    def test_stage_done_when_overrides_the_default_and_is_validated(self):
+        d = copy.deepcopy(DEFS["zero-to-launch"])
+        d["stages"][0]["done_when"] = [{"id": "notes-have-verdict", "check": "validation-notes.md contains a line starting 'Verdict:'.", "how_to_check": "grep -n '^Verdict:' validation-notes.md"}]
+        self.assertEqual(validate(d, SCHEMA, "w"), [])
+        self.assertEqual([c["id"] for c in O.stage_checks(d, d["stages"][0])], ["notes-have-verdict"])
+        d["stages"][0]["done_when"] = [{"id": "x"}]
+        self.assertTrue(validate(d, SCHEMA, "w"))
+        from autopilots import done_when_errors
+        self.assertTrue(done_when_errors({"done_when": [{"id": "ok-id", "check": "The page looks good to me.", "how_to_check": "open it"}]}, "s", lo=1))
+
+    def test_old_definitions_without_stage_done_when_still_validate(self):
+        for slug, d in DEFS.items():
+            self.assertEqual(validate(d, SCHEMA, slug), [], slug)
+
+    def test_bundle_and_install_items_carry_the_judge(self):
+        for slug, f in BUILT.items():
+            z = zipfile.ZipFile(os.path.join(ROOT, f["zip_file"])); self.assertIn(f"{slug}-workflow/autopilot-judge.zip", set(z.namelist()))
+            self.assertIn("autopilots/autopilot-judge", f["install_items"], slug)
+            self.assertIn("autopilot-judge", open(os.path.join(ROOT, "orchestrations", slug, "SKILL.md")).read().split("## Needs")[1])
+
+
 class Bundle(unittest.TestCase):
     def test_bundle_has_everything(self):
         for slug, f in BUILT.items():
