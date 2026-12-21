@@ -2,6 +2,61 @@
 
 ## 2026-12-21
 
+- ➕ entered final set: `alirezarezvani/claude-skills::competitive-intel`
+- ➖ left final set: `alirezarezvani/claude-skills::chief-ai-officer-advisor`
+
+## 2026-12-21
+
+- ➕ entered final set: `Vincentwei1021/video-shotcraft::video-shotcraft`
+- ➕ entered final set: `browser-use/video-use::video-use`
+- ➕ entered final set: `kajisho5/ffmpeg-skill::ffmpeg-skill`
+- ➕ entered final set: `latent-spaces/brag::brag`
+- ➕ entered final set: `zhouxiaoka/autoclip::autoclip`
+
+## 2026-12-21
+
+- 28 new skills found upstream
+- ➕ entered final set: `Jeffallan/claude-skills::devops-engineer`
+- ➕ entered final set: `JuneYaooo/rea-video::rea-video`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::analytical-method-validation`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::benchling-integration`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::flowkit`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::openpiv`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pybamm`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pycalphad`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pyhealth`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::treatment-plans`
+- ➕ entered final set: `addyosmani/agent-skills::deprecation-and-migration`
+- ➕ entered final set: `affaan-m/ECC::agent-self-evaluation`
+- ➕ entered final set: `alirezarezvani/claude-skills::chief-ai-officer-advisor`
+- ➕ entered final set: `alirezarezvani/claude-skills::interview`
+- ➕ entered final set: `anthropics/claude-plugins-official::skill-development`
+- ➕ entered final set: `arpitg1304/robotics-agent-skills::step-structured-programs`
+- ➕ entered final set: `browser-use/video-use::manim-video`
+- ➕ entered final set: `davila7/claude-code-templates::geopandas`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::design-system`
+- ➖ left final set: `Jeffallan/claude-skills::cloud-architect`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::13c-metabolic-flux`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::cantera`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::cellxgene-census`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::neuropixels-analysis`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::omero-integration`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::pennylane`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::simpy`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::uncertainty-and-units`
+- ➖ left final set: `addyosmani/agent-skills::browser-testing-with-devtools`
+- ➖ left final set: `affaan-m/ECC::continuous-learning-v2`
+- ➖ left final set: `affaan-m/ECC::council`
+- ➖ left final set: `alirezarezvani/claude-skills::andreessen`
+- ➖ left final set: `alirezarezvani/claude-skills::competitive-intel`
+- ➖ left final set: `anthropics/claude-plugins-official::agent-development`
+- ➖ left final set: `arpitg1304/robotics-agent-skills::code-as-policy`
+- ➖ left final set: `davila7/claude-code-templates::3d-web-experience`
+- ➖ left final set: `davila7/claude-code-templates::stable-baselines3`
+- ➖ left final set: `rshankras/claude-code-apple-skills::ui-review-tahoe`
+
+## 2026-12-21
+
 - 2 new skills found upstream
 - ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
 - ➕ entered final set: `Jeffallan/claude-skills::cloud-architect`

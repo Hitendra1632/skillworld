@@ -345,7 +345,7 @@ def main():
     # final set: cluster winners above the bar, capped per vertical
     CAP = {"engineering": 40, "design-frontend": 35, "marketing-growth": 25, "data-ai": 25, "science-research": 20,
            "product-strategy": 20, "seo-ai-search": 20, "devops-cloud": 15, "security": 15, "writing": 12,
-           "agents-skills": 15, "docs-office": 12, "productivity": 12, "gamedev": 10, "media": 15, "robotics": 10,
+           "agents-skills": 15, "docs-office": 12, "productivity": 12, "gamedev": 10, "media": 20, "robotics": 10,
            "mobile": 20, "education": 12, "finance-legal": 15, "career": 8}
     pins = set(cur.get("pin", []))
     for s in all_skills:

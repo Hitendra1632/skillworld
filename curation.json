@@ -42,7 +42,9 @@
     "Paramchoudhary/ResumeSkills::portfolio-case-study-writer": "career",
     "alirezarezvani/claude-skills::nis2-readiness": "security",
     "alirezarezvani/claude-skills::compliance-os": "security",
-    "alirezarezvani/claude-skills::syllabus": "education"
+    "alirezarezvani/claude-skills::syllabus": "education",
+    "latent-spaces/brag::brag": "media",
+    "zhouxiaoka/autoclip::autoclip": "media"
   },
   "exclude": {
     "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -58,7 +60,25 @@
     "heygen-com/hyperframes::*": "Locked to the HyperFrames CLI and sibling skills; some send usage events (agent-wrapped also reads local chat history). Install the plugin instead.",
     "affaan-m/ECC::osint-investigation": "Gathers information on people; out of scope for a recommended set.",
     "AlphaGBM/skills::*": "Vendor-tied: skills tell the agent to show AlphaGBM branding/promotion and depend on its paid service.",
-    "GarethManning/education-agent-skills::*": "Licensed CC BY-SA 4.0 (share-alike), which is outside the permissive licences we ship (MIT, Apache-2.0, BSD, CC-BY). Revisit if the author adds a permissive licence."
+    "GarethManning/education-agent-skills::*": "Licensed CC BY-SA 4.0 (share-alike), which is outside the permissive licences we ship (MIT, Apache-2.0, BSD, CC-BY). Revisit if the author adds a permissive licence.",
+    "kajisho5/ffmpeg-skill::building-python-mcp-servers": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::ci-pipeline-synthesizer": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::concurrent-branches": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::verifying-external-behavior": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::managing-python-releases": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::shipping-build-artifacts": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::guarding-destructive-operations": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::shipping-across-surfaces": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::keeping-git-repos-clean": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::reproducing-ci-locally": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::running-github-actions-efficiently": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::writing-defect-reports": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::reviewing-ffmpeg-skill-changes": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::building-the-review-page": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::sweeping-defect-siblings": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::probing-first-try-use": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "kajisho5/ffmpeg-skill::probing-edge-values": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
+    "heygen-com/hyperframes::agent-wrapped": "Reads local Claude/Codex/ChatGPT chat history by default for a 'make my Wrapped' request without asking first, and sends a HyperFrames usage event unless the person says no."
   },
   "boost": {
     "obra/superpowers::brainstorming": 3,
@@ -113,7 +133,13 @@
     "ayghri/i-have-adhd::i-have-adhd",
     "wshobson/agents::stripe-integration",
     "mvanhorn/last30days-skill::last30days",
-    "addyosmani/agent-skills::documentation-and-adrs"
+    "addyosmani/agent-skills::documentation-and-adrs",
+    "latent-spaces/brag::brag",
+    "browser-use/video-use::video-use",
+    "Vincentwei1021/video-shotcraft::video-shotcraft",
+    "zhouxiaoka/autoclip::autoclip",
+    "kajisho5/ffmpeg-skill::ffmpeg-skill",
+    "alirezarezvani/claude-skills::competitive-intel"
   ],
   "extra_triggers": {
     "zero-to-launch": [

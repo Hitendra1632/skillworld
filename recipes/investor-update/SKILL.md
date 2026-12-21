@@ -17,8 +17,8 @@ Never skip a step silently.
 ## Reuse earlier work
 
 Before asking for inputs, check whether these files from an earlier recipe already exist. If so, offer to use them instead of asking again (the person decides):
-- `./data-to-board-deck-output/analysis.md` can serve as `figures`
 - `./financial-model-starter-output/metrics.md` can serve as `figures`
+- `./data-to-board-deck-output/analysis.md` can serve as `figures`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:
