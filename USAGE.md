@@ -7,7 +7,6 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| customer-interview-kit.zip | 1 | 1 | 1 |
 | ab-test-readout.zip | 0 | 0 | 0 |
 | ad-creative-set.zip | 0 | 0 | 0 |
 | api-docs-from-code.zip | 0 | 0 | 0 |
@@ -17,6 +16,7 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | bug-to-fix-with-tests.zip | 0 | 0 | 0 |
 | case-study-from-transcript.zip | 0 | 0 | 0 |
 | choose-between-job-offers.zip | 0 | 0 | 0 |
+| cold-outreach-kit.zip | 0 | 0 | 0 |
 
 ## Top workflows
 

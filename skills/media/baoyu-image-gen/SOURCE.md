@@ -6,4 +6,4 @@ Vendored by skillworld from **[JimLiu/baoyu-skills](https://github.com/JimLiu/ba
 |---|---|---|---|---|---|---|
 | **80.9** | 17.3/25 | 9.5/10 | 15/15 | 22.0/30 | 15/15 | 2/5 |
 
-Rank 15 in Media, Video & Audio. Beat 0 similar skill(s).
+Rank 16 in Media, Video & Audio. Beat 0 similar skill(s).

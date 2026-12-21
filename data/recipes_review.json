@@ -1,1 +1,9 @@
-[]
+[
+ {
+  "slug": "fix-signup-to-first-use",
+  "kind": "fallback",
+  "step": "map",
+  "was": "analytics",
+  "now": "startup-metrics-framework"
+ }
+]
