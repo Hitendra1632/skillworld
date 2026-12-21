@@ -20,7 +20,7 @@
     },
     {
       "name": "free_time",
-      "ask": "How much time and energy do you have on a normal day this week, and what time do you finish classes or work? Say if weekends are different. Example: \"about 2 hours after classes, classes end at 3 pm, weekends 4 hours, tired by 9 pm\". Skip it and I will plan 30 minutes a day and mark that as a guess, written [to confirm] (a gap only you can fill).",
+      "ask": "How much time and energy do you have on a normal day this week, and what time do you finish classes or work? Say if weekends are different, and whether any daytime slot is free for calls or errands such as the post office or a shop. Example: \"about 2 hours after classes, classes end at 3 pm, weekends 4 hours, tired by 9 pm, can call or shop on a lunch break\". Skip it and I will plan 30 minutes a day and mark that as a guess, written [to confirm] (a gap only you can fill).",
       "required": false
     },
     {
@@ -47,7 +47,7 @@
       ],
       "produces": "what-matters.md",
       "checkpoint": false,
-      "how": "Follow the skill's SKILL.md; ask at most 2 plain questions, one at a time, none if inputs answer them: gift hand-over or post method first, then guest arrival time, then work hours. Turn weekdays into dates from today. Mark Christmas, Boxing Day, New Year, bank holidays [to confirm] (plus the next weekday if Christmas or Boxing Day is a weekend); one 'May be shut' line per such day. Top 3 from their signals only: quote marks only around words they typed, copied exactly; otherwise write 'you listed it' or 'you said it is overdue'. Never add feelings or reasons they did not give; label a guess '(my guess)' or leave it out. Head: 'Starter = first tiny job of the day. [to confirm] = a gap only you can fill.'"
+      "how": "Follow the skill's SKILL.md. Ask at most 2 plain questions, one at a time, none if inputs answer them. If time is evening-only, ask first when a daytime errand or call fits; record it under 'Time you have'. Then gift hand-over or post, guest arrival, work hours. Turn weekdays into dates; mark Christmas, Boxing Day, New Year, bank holidays [to confirm] with a 'May be shut' line. Use the person's own nouns ('reply to Priya', not 'invite'); never state unsaid facts (guests, school open): write [to confirm]. Top 3 from their signals; quote only typed words. Head: 'Starter = first tiny job of the day. [to confirm] = a gap only you can fill.'"
     },
     {
       "id": "break-down",
@@ -59,7 +59,7 @@
       ],
       "produces": "small-steps.md",
       "checkpoint": true,
-      "how": "Follow the skill's SKILL.md: small ordered steps only; no files, tests or tasks/ folders. Top line: 'Repeat as needed: do this block once for each topic or part you have left.' Per item: steps of 5 to 30 minutes, a 'done looks like' line, smallest first step marked. A guest or dated item is ready by the day before. Every gift, card or send item ends with a hand-over or post step. Never invent a by-date: use only dates the person gave, else write 'deadline [to confirm]'. Unknown count: 'How many are left: [to confirm]'."
+      "how": "Follow the skill's SKILL.md: small ordered steps only; no files, tests or tasks/ folders. Top line: 'Repeat as needed: do this block once for each topic or part you have left.' Per item: steps of 5 to 30 minutes, a 'done looks like' line, smallest first step marked. Use only places, people and routines the person named; write neutral steps like 'Give the form to the school (when open) [to confirm]'. For send or post items, step 1 is checking the last date to send; end with the hand-over or post step. Dated item ready the day before. By-dates only as given, else 'deadline [to confirm]'. Unknown count: 'How many are left: [to confirm]'."
     },
     {
       "id": "week-plan",
@@ -72,7 +72,7 @@
       ],
       "produces": "week-plan.md",
       "checkpoint": true,
-      "how": "Apply the skill's rules; never mention ADHD. Head: 'Written outline only: not added to any calendar'; if 30 min was assumed add 'This is a guess: tell me your real time and I will redo the week'. Budget = stated time, else 30, every day. Each day: starter under 10 min, then steps; an unfinished top-3 step always goes before any other. Unknown top-3 deadline: lookup on Day 1, submit by Day 3, never invent a date. Every gift or send item gets its hand-over or post step inside the 7 days, before its deadline; move other items out instead; posted gift by Day 2. Dated items finish a day early. Calls, visits, drop-offs only on days not 'may be shut'; if all are, the last day before the first shut day, [to confirm]. Bad day: 3 one-action steps under 10 min, no calls. Redo: overwrite week-plan.md, update what-matters.md. End: one-line result naming only what is scheduled and each item not, absolute folder, 'Your first job: <Day 1 starter>'."
+      "how": "Apply the skill's rules; never mention ADHD. Head: 'Written outline only: not added to any calendar'; if 30 min was assumed add 'This is a guess: tell me your real time and I will redo the week'. Each day: starter under 10 min, then steps; unfinished top-3 first. Calls, post-office and shop visits never go in an evening-only budget: use a stated daytime gap, else 'Needs daytime: <day> [to confirm]' outside the budget, naming the item at risk. A top-3 item with an unknown last date (e.g. last posting day): its date check is the Day 1 starter, before any packing; post it on the earliest daytime day. Dated items a day early. Bad day: 3 one-action steps, no calls. End week-plan.md with the one-line result, absolute folder, 'Your first job: <Day 1 starter>'. Final chat message: repeat result, folder, files and first job as the next action, then at most 3 urgent [to confirm] items; no Next-recipe line."
     }
   ],
   "fallbacks": {

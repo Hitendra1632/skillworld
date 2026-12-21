@@ -46,7 +46,7 @@
       ],
       "produces": "postmortem.md",
       "checkpoint": true,
-      "how": "Follow the skill. Third person; add no role, tool or severity. '14:09 checkout 500s' means errors first listed, never the start. Never write began, started or failed after for errors, or 'after <deploy>' on errors, unless the user gave the start. Summary: 'X was deployed at HH:MM. Errors are listed at HH:MM (start not known). Reports came N min after the deploy.' Impact: 'listed at HH:MM; start not known; ended HH:MM', never 'from'. Scan both for began|started|after near 'error' before showing. Cause unconfirmed. A note after the file must be true of it; if unsure, omit."
+      "how": "Follow the skill. Third person; add no role, tool or severity. Name only the user's own actors; if none given, go passive ('Priya in #infra was asked for help'), never 'On-call asked'. First-listed error time is not the start: write 'start not known', never began, started or 'after <deploy>' for errors. If cause is skipped, write only 'Cause not yet confirmed' and 'Whether <deploy> caused the errors is not confirmed'; never say what was tried. Scan for on-call|engineer|team|lead|owner|SRE|began|started. Gloss 'blameless' once in brackets."
     },
     {
       "id": "runbook",
