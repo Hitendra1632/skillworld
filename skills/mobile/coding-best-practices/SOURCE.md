@@ -1,6 +1,6 @@
 # coding-best-practices
 
-Vendored by skillworld from **[rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills/tree/main/skills/ios/coding-best-practices)** (license: MIT). Upstream owns this skill; changes belong there.
+Vendored by skillworld from **[rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills/tree/main/skills/macos/coding-best-practices)** (license: MIT). Upstream owns this skill; changes belong there.
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
