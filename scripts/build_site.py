@@ -353,6 +353,17 @@ def flow_card(f, root=""):
             f'<a class="btn" href="{root}workflows/{f["slug"]}/#get">Get this workflow</a></article>')
 
 
+HEALTH = {}  # slug -> counts, from data/autopilots_health.json (only reports people filed; empty if the file is missing)
+
+
+def health_line(slug):
+    """'Works X of Y reported runs' from the reports people filed, or an honest 'No reports yet'. Nothing is collected silently."""
+    h = HEALTH.get(slug) or {}
+    y = h.get("reported_runs", 0)
+    if not y: return '<p class="health">No reported runs yet</p>'
+    return f'<p class="health">Works {h.get("passes", 0)} of {y} reported run{"" if y == 1 else "s"}</p>'
+
+
 def autopilot_card(rc, root="", dup=False, today=""):
     chain = "".join(f'<span>{E(s["skill"])}</span>' for s in rc["steps"][:4]) + (f'<span class="more">+{len(rc["steps"]) - 4}</span>' if len(rc["steps"]) > 4 else "")
     outs = ", ".join(rc["outputs"][:4]) + ("…" if len(rc["outputs"]) > 4 else "")
@@ -360,7 +371,7 @@ def autopilot_card(rc, root="", dup=False, today=""):
     newb = '<span class="newb">New</span>' if today and is_new(rc, today) else ""
     return (f'<article class="rc" data-t="{E(text)}"{" data-dup=1" if dup else ""}><span class="aud" data-aud="{E(rc["audience"])}">{E(rc["audience"])}</span>{newb}<h3><a href="{root}autopilots/{rc["slug"]}/">{E(rc["title"])}</a></h3><p>{E(rc["one_liner"])}</p>'
             f'<div class="chain" aria-label="Steps">{chain}</div><p class="gets"><b>You get:</b> {E(outs)}</p>'
-            f'<div class="rmeta"><span>{len(rc["steps"])} steps</span><span>about {E(rc["time_estimate"])}</span><span>Free</span></div>'
+            f'<div class="rmeta"><span>{len(rc["steps"])} steps</span><span>about {E(rc["time_estimate"])}</span><span>Free</span></div>{health_line(rc["slug"])}'
             f'<a class="btn" href="{root}autopilots/{rc["slug"]}/#get">Get this autopilot</a></article>')
 
 
@@ -375,6 +386,8 @@ def main():
     meta = {m["repo"]: m for m in J("data/repo-meta.json")}
     packs = J("data/packs.json") if os.path.exists(os.path.join(ROOT, "data/packs.json")) else []
     autopilots = J("data/autopilots.json") if os.path.exists(os.path.join(ROOT, "data/autopilots.json")) else []
+    try: HEALTH.update(J("data/autopilots_health.json").get("autopilots", {}))
+    except (OSError, ValueError): pass
     flows = J("data/orchestrations.json") if os.path.exists(os.path.join(ROOT, "data/orchestrations.json")) else []
     today = summary["updated"][:10]
     FOOT = f"Updated {today} · {summary['skills']:,} skills scored from {summary['repos']} repos"
