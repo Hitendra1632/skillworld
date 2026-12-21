@@ -183,7 +183,7 @@
     ],
     "produces": "product-context.md",
     "checkpoint": true,
-    "how": "Write product-context.md directly in the output folder. Draft from the inputs only. Never mention codebases, .agents folders or skill defaults to the owner. At the top write '[to confirm] = only you can fill this in, later; nothing is needed now'; use it only where the owner gave nothing, and keep her own audience and price words, adding no age or detail. Show each skipped optional as one line ('Brand notes: skipped'). Ask about currency only if a price was given; keep price out of copy until known. Add the line 'What makes it different from other products: [to confirm] - from customer words in step 2'; invent none. In the plan, say that blank is filled after step 2."
+    "how": "Write product-context.md directly in the output folder, from the inputs only; never mention codebases, .agents folders or skill defaults. At the top: '[to confirm] = only you can fill this in, later; nothing is needed now'; use it only where she gave nothing. Keep her own audience and price words. In Product write only her product words: no reusable, washable, eco, natural or similar word unless she wrote it or a quote says it. Show each skipped optional as one line ('Brand notes: skipped'). Ask about currency only if a price was given. Add 'What makes it different from other products: [to confirm] - from customer words in step 2'. In the plan, say that blank is filled after step 2, and gloss checkpoint in brackets once: a point where I stop and show you the file."
    },
    {
     "id": "language",
@@ -210,7 +210,7 @@
     ],
     "produces": "ad-angles-and-copy.md",
     "checkpoint": true,
-    "how": "Mode 1; write the file directly from customer-language.md. Open with a 5-line summary (angle, source Q, strongest line) and 'Run today: one ad that uses no customer words'; never use the term 'no-quote' in chat. If asked, gloss: 'Use today = an ad built only from what you told me, so nobody has to agree first. After permission = ads that quote a customer; do not run until they say yes.' Limits in plain words: Meta cuts longer text with '...' (main text 125, headline 40, description 30); Google refuses it (headline 30, description 90); say what each field is and count by script. Angle titles keep the speaker's own words. Quote-derived lines: in quote marks, 'One customer says', or a question. Delete facts and buyer actions not in the inputs ('choose/set your', handmade, best-seller). Structure: 'Use today' first (built from owner-stated facts only, each titled by what its ad says, no Q numbers; if the only facts are audience words, write the ad as the audience line, say it is thin and a product fact would help; never turn the audience into a product purpose), then 'After permission'. Offer facts and 'Not X' headlines in at most 2 angles. End with a fixed two-line permission message: 'Hello, you wrote \"[their exact words]\". May we use those words in an [platforms she chose only] ad for our [product]? We would show them with your first name / with no name.' (owner deletes one option) and 'Reply yes or no.'"
+    "how": "Mode 1; write the file directly from customer-language.md. Open with a 5-line summary (angle, source Q, strongest line) and 'Run today: one ad that uses no customer words'; never say 'no-quote'. If asked, gloss: 'Use today = built only from what you told me; After permission = quotes a customer, do not run until they say yes.' Limits: Meta cuts longer text with '...' (main text 125, headline 40, description 30); Google refuses it (headline 30, description 90); count by script. Angle titles keep the speaker's words; quote-derived lines are in quote marks, 'One customer says', or a question. Delete facts, buyer actions and product-quality adjectives (reusable, washable, eco-friendly, handmade, best-seller) not in the inputs. 'Use today' first: owner-stated facts only, titled by what the ad says, no Q numbers; if only audience words exist, say it is thin and never turn the audience into a product purpose. Then 'After permission'. Offer facts in at most 2 angles. End with the two-line permission message: 'Hello, you wrote \"[their exact words]\". May we use those words in an [platforms she chose only] ad for our [product]? We would show them with your first name / with no name.' (owner deletes one option) and 'Reply yes or no.'"
    },
    {
     "id": "pictures",
@@ -222,7 +222,7 @@
     ],
     "produces": "image-briefs.md",
     "checkpoint": false,
-    "how": "Write briefs only (subject, setting, text on image, size, avoid); generate no images, call no service, ask for no keys. Give the size and exact word count (by script) of any picture text. For each angle with picture text give 'quote text (needs permission)', an exact fragment of the cited quote, and 'no-quote text' from the Use today headline; say which ad each pairs with. A Use today setting comes from owner-stated facts only (the product alone); a bed or book appears only in a picture paired with a quote that says it. A quote picture must show that quote (a person doing what it says, or its own words as the only text). If two angles would share subject and setting, say so in the Subject line or merge them. Write Avoid after Setting and fit it to it. If brand_notes was skipped write 'Palette: skipped, no colour named'. Keep palette and style in each brief."
+    "how": "Write briefs only (subject, setting, text on image, size, avoid); generate no images, call no service, ask for no keys. Do not paste image-briefs.md in chat: give one line (file path and how many briefs) and go straight to step 5. Give the size and exact word count (by script) of any picture text. For each angle with picture text give 'quote text (needs permission)', an exact fragment of the cited quote, and 'no-quote text' from the Use today headline; say which ad each pairs with. A Use today setting comes from owner-stated facts only (the product alone); a quote picture must show that quote. If two angles share subject and setting, say so or merge them. Write Avoid after Setting and fit it to it. If brand_notes was skipped write 'Palette: skipped, no colour named'. Keep palette and style in each brief."
    },
    {
     "id": "polish",
@@ -235,7 +235,7 @@
     ],
     "produces": "ad-set-final.md",
     "checkpoint": true,
-    "how": "(1) Re-scan every non-quote line against product-context.md; remove unsourced facts, purposes and buyer-action claims, naming each removal in Changed lines. (2) Tighten, keep each angle's source quote, recount characters. A description under 10 characters is dropped, not shortened; Use today main text must not repeat its headline word for word; mention any changed headline. ad-set-final.md has four parts in order: Do not publish until (the only list of open items: 'Must do' quote permission with Q numbers and how many people; 'If you do not know who wrote a review, that quote cannot be used, so its ad stays off'; 'Only if you want them'), Use today, After permission, permission message (same two-line template as step 3); then a three-line Changed lines note. Chat message line 1 is exactly 'Do not publish until' and its list; narration or headings only after. Then paste the Use today ads, the permission message and the three Changed lines; give the file path and offer the full file. 'Only if you want them': one line per skipped input, no example number ('Price: not decided. Say add price <number> when you know it.'). Close: one-line result that does not call the ad ready to run while pictures are only briefs, absolute folder path, open items only from Do not publish until (never name a [to confirm] item not in it), exactly one 'Next: take one clear photo of your product for the first picture, then send the permission message to the people behind the Q numbers used.' Promise no process the files do not hold. Then at most one 'Also useful: <recipe>, <reason in her terms>' line (brand-kit only if brand_notes was given); never start it with Next."
+    "how": "ad-set-final.md, four parts in order: Do not publish until (the only list of open items: 'Must do' quote permission with Q numbers and how many people; 'If you do not know who wrote a review, that quote cannot be used, so its ad stays off'; 'Only if you want them'), Use today, After permission, permission message (step 3 template); then a three-line Changed lines note. Re-scan every non-quote line against product-context.md and what she typed: list the descriptive words in each Use today line (reusable, handmade, natural, durable...), delete any she did not say, and name each deletion in Changed lines; also remove unsourced purposes and buyer-action claims. Then tighten, keep each angle's source quote, recount characters; drop a description under 10 characters; Use today main text must not repeat its headline. The step 5 chat message is a new message: line 1 is exactly 'Do not publish until' and its list, nothing above it (no step 4 recap, file dump or step number); put any step 4 note after the Close line. This overrides rule 4: show this summary, the full file only when asked. Paste the Use today ads, permission message and Changed lines; give the file path. 'Only if you want them': one line per skipped input, in chat too ('Price: not decided. Say add price <number> when you know it.'). Close: one-line result that does not call the ad ready while pictures are only briefs, absolute folder path, open items only from Do not publish until, exactly one line starting 'Next:' (never 'Next, you could run'): 'Next: take one clear photo of your product for the first picture, then send the permission message to the people behind the Q numbers used.' Then at most one 'Also useful: <recipe>, <reason>' line (brand-kit only if brand_notes was given), never starting with Next."
    }
   ],
   "skills": [
@@ -249,10 +249,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/ad-creative-set.zip",
-  "bytes": 194140,
-  "sha256": "22a49dc4f11f55b328b4640544e01e6158dd79e001b0d41cf3b7754b9d8a6ee7",
+  "bytes": 194124,
+  "sha256": "fe457b99082e5018177f2fc18d0455688ad9aacf5345f81fce2ef69e85a97c81",
   "conductor_zip": "dist/recipes/conductors/recipe-ad-creative-set.zip",
-  "conductor_sha256": "7a63446f26f92206181c4127a6a63187efcc0773aa0f01b992f39b5030061306",
+  "conductor_sha256": "d1aeb092620ad4ca9bcab04d36e74b7e872f164090858668b8a730ec81764b17",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative-set.zip"
  },
  {
@@ -432,7 +432,7 @@
     ],
     "produces": "store-listing.md",
     "checkpoint": true,
-    "how": "Write store-listing.md with character counts. State store limits once at the top as 'as I know them; check the store [to confirm]'; no other store rule as plain fact. Paste-ready text holds no [ADD] or [to confirm] except [ADD: app name] when unnamed (list under '## Gaps'; never invent). Use only the brief's features and words: 'reminds you', never 'never forget'; keywords add no unnamed feature and no near-synonyms. Subtitle repeats no title words. Rivals steer emphasis only, never named; Gaps: 'Because of <rival>, the listing stresses <user's words>'. Price only if given. Say 'what makes your app different', never 'differentiator'; if the brief is one sentence, ask what else the app does instead of an OK step. Description under 400 characters: flag it a short draft under Gaps. Before the checkpoint explain the keyword field once: a hidden Apple-only box (100 characters) where you type words people might search; nobody sees it, short or blank is fine, Google Play has none. Say the words are guesses to swap. No saved line refers to this chat."
+    "how": "Write store-listing.md with character counts. State store limits once at the top as 'as I know them; check the store [to confirm]'. Use only the brief's features and words ('reminds you', never 'never forget'); keywords add no unnamed feature. Subtitle repeats no title words. Rivals steer emphasis only and are never named; under '## Gaps' write 'Because of <rival>, the listing stresses <user's words>'. Price only if given. Unnamed app: [ADD: app name]. One-sentence brief: ask what else the app does. Description under 400 characters: flag as a short draft under Gaps. Before the checkpoint explain once: the keyword field is a hidden Apple-only box (100 characters) of guessed search words; short or blank is fine; Google Play has none. No saved line refers to this chat."
    },
    {
     "id": "screenshots",
@@ -447,7 +447,7 @@
     ],
     "produces": "screenshot-plan.md",
     "checkpoint": true,
-    "how": "Follow the skill's SKILL.md but write only a plan, opening with: 'This is a written plan; no images were made. Capture each screen from your app.' Never mention Next.js, editors or the conversation; never write a store limit as fact. List the screens you infer and ask once: 'Which of these does your app really have, and is there another?' Plan only confirmed ones; a notification counts as a screen only if the user says so. If the main benefit is not a screen (such as a reminder), ask once whether to show it, e.g. a lock-screen mock; if no, note under Gaps that no screenshot shows it. Per screen: 3 to 5 word caption promising no more than the brief, which screen to capture, the one idea it sells. Unconfirmed screen: [ADD: which screen, or drop this one], no caption. If a reorder repeats a screen, propose dropping or merging. No saved line says what the user said in chat."
+    "how": "Write only a plan, opening with: 'This is a written plan; no images were made. Capture each screen from your app.' List the screens you infer and ask once: 'Which of these does your app really have, and is there another?' Plan only confirmed screens; a notification counts only if the user says so. If the main benefit is not a screen (such as a reminder), ask once whether to show it, e.g. a lock-screen mock; if no, note under Gaps. Per screen: a 3 to 5 word caption, which screen to capture, and the one idea it sells. Captions and ideas restate only the brief or what the user confirmed; never add speed, ease, count or quality words (fast, seconds, easy, instantly, one tap) the user did not use. Check each idea line against the brief before saving. Unconfirmed screen: [ADD: which screen, or drop this one], no caption. No saved line refers to the chat or states a store limit."
    },
    {
     "id": "checklist",
@@ -462,7 +462,7 @@
     ],
     "produces": "launch-checklist.md",
     "checkpoint": true,
-    "how": "For a store app, not a website: no Product Hunt tactics. The verdict is the first heading, date line under it. Judge only on what was said: if readiness hinges on unknowns (build, privacy policy, age rating, accounts), write 'Cannot tell yet' and list them; never 'not ready'. Convert a relative date from today and get an OK before dating tasks. Label day ranges 'a suggested order, not a deadline'; note a holiday in the window, add no rest days. Explain any T-minus in one line. Include tasks: check the app name is free on the chosen store, app icon, support address, category. Gloss each store task in one line. Store rules, fees and review times [to confirm]. No instruction or tool text; no line addressed to 'me' (write 'once you know your date, replace the T-numbers'). End the file with the full folder path, files, ONE next action, at most 3 open items copied from the 'Cannot tell yet' list, plus 'N more in the checklist'. The ONE next action is one small step doable today, no payment; if no store was named, it is 'decide which store first'. Closing chat repeats that line and the open items word for word. Suggest website-legal-pages only if the privacy policy is unknown; never suggest re-running this recipe."
+    "how": "For a store app, no Product Hunt tactics. The verdict is the first heading, with a date line under it, e.g. 'Target date: Mon 15 Feb 2027 (about 8 weeks from <today>)'. If readiness hinges on unknowns (build, privacy policy, age rating, accounts), the verdict is 'Cannot tell yet' and each unknown is listed neutrally, e.g. 'Not stated: is the build finished?' then 'Once these are answered, the verdict can be set.' Never 'not ready'. Convert a relative date from today and get an OK in chat before dating tasks. Tasks: check the app name, app icon, support address, category. Gloss each in one neutral line saying what the task is, e.g. '(search each store to see whether your name is already taken)'; never state a rule on uniqueness, limits, fees or review times as fact; any gloss naming a store rule gets [to confirm]. Day ranges: 'a suggested order, not a deadline'; note a holiday, add no rest days; explain T-minus once. In the saved file never write I, me, you did not say, you approved or any mention of the chat. End the file with the full folder path, files, ONE next action (a small step doable today, no payment; 'decide which store first' if no store was named), at most 3 open items from the unknowns plus 'N more in the checklist'. Closing chat repeats the action and items word for word. Suggest website-legal-pages only if the privacy policy is unknown."
    }
   ],
   "skills": [
@@ -474,10 +474,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/app-store-launch-kit.zip",
-  "bytes": 5679262,
-  "sha256": "ea486df94aa8286e93e65323de196d193e6a3859a8aa1ec60a2c263d1e7aed88",
+  "bytes": 5679129,
+  "sha256": "7f2d0c4d51d2d8c56f4bad7323f2dec551dbca2a031e2f21f2c0c87d9c71d0a5",
   "conductor_zip": "dist/recipes/conductors/recipe-app-store-launch-kit.zip",
-  "conductor_sha256": "779ad6a5082043b58a7823c6b20b31f637d047f12c7ef5db5390840ce6a4bae9",
+  "conductor_sha256": "c768f9eaf6a095c705850018653cdaae2249196effd968996fc5243f0fc8f76c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-launch-kit.zip"
  },
  {
@@ -498,7 +498,7 @@
    },
    {
     "name": "options",
-    "ask": "For each option give: the name you use, price with its currency symbol, memory and storage (or size), guarantee, delivery time in days, returns, and anything extra you would have to buy. For example: 'Acer Aspire 3, \u00a3349, 8 GB memory, 256 GB storage, 1 yr guarantee, 3 days, 30-day returns, Office +\u00a360'. Add any yearly running costs. Leave out what you do not know; I will mark it unknown, not guess.",
+    "ask": "For each option give: the name you use, price with its currency symbol, memory and storage (or size), guarantee, delivery time in days, returns, and anything extra you would have to buy (say if there is nothing extra to buy, or I will mark extras UNKNOWN). For example: 'Acer Aspire 3, \u00a3349, 8 GB memory, 256 GB storage, 1 yr guarantee, 3 days, 30-day returns, Office +\u00a360'. Add any yearly running costs. Leave out what you do not know; I will mark it UNKNOWN, not guess.",
     "required": true
    },
    {
@@ -530,7 +530,7 @@
     ],
     "produces": "needs.md",
     "checkpoint": true,
-    "how": "Open with one line: 'Anything you do not tell me I mark UNKNOWN (not guessed), and each thing gets a share out of 100 for how much it counts.' Ask at most 3 questions, one thing each, best guess attached; skip what the inputs answer ('max', 'up to' is a hard limit). Ask what an odd number or phrase means first. If the inputs give no number of users or years to keep, one question goes to whichever drives the cost over the years; ask the use only if what_to_buy omits it. Never write a fact, a feeling ('anxious', 'worried') or 'firm' that the buyer did not type; quote exact words. needs.md: must-haves, nice-to-haves, limits, a table 'How much each thing counts (out of 100)' adding to 100 (never 'weights'; do not mention the matrix). Returns, delivery, guarantee and every share go under Assumed with the reason. A changed limit: ask 'what is the most you could stretch to?' with no figure; if vague, record both amounts and which options each allows. Unattended: mark 'not reviewed'."
+    "how": "Open with: 'Anything you do not tell me I mark UNKNOWN (not guessed), and each thing gets a share out of 100 for how much it counts.' Ask at most 3 questions, one thing each, best guess attached; skip what the inputs answer ('max', 'up to' is a hard limit). If years to keep or number of users is missing, ask that first. Quote the buyer's exact words; never add a feeling. needs.md: must-haves, nice-to-haves, limits, a table 'How much each thing counts (out of 100)' adding to 100. Put every inference (returns, delivery, guarantee, shares, whether extras count toward the limit) under Assumed with the reason. A changed limit: ask 'what is the most you could stretch to?' with no figure."
    },
    {
     "id": "matrix",
@@ -542,7 +542,7 @@
     ],
     "produces": "options-matrix.xlsx",
     "checkpoint": true,
-    "how": "List per option: price, extras, memory or size, guarantee, delivery time, returns; mark what the user did not type UNKNOWN; never copy a value between options. Apply needs.md limits first. Scores 1-10, weighted total by formula; cost score = 10 * lowest total / this total. Unknown cells empty, highlighted. 'Total as it stands' counts UNKNOWN as 0; 'Total up to' gives it the best score another option got. If no option has a value for a criterion (e.g. delivery), count it 0 in every total, never 10, and say 'Delivery is left out of these totals because nobody gave a time.' Convert only given delivery times to dates. Exception to 'show the full file': show in chat a table of every 1-10 score (cost, guarantee, returns, delivery) with both totals, the scale (e.g. 1 yr = 5, 2 yr = 8, 30 days = 8, 14 days = 5), one line explaining the two totals, and any assumed value; then ask 'Change any score, or say go?'. Say 'up to' only where another option has a value. Without openpyxl write options-matrix.csv, UTF-8 with BOM: one row per option; columns Option, Price, Extras, Guarantee, Delivery date, Returns, four scores, Total at 0, Total at best, Notes (quote cells with commas); UNKNOWN in blanks; no stacked blocks or blank rows."
+    "how": "Per option: price, extras, memory or size, guarantee, delivery, returns; UNKNOWN for anything not typed, never copied between options; extras UNKNOWN unless typed or said none. List in chat the options whose extras or delivery charge were not given. Apply needs.md limits first. Scores 1-10, weighted formula; cost = 10 * lowest total / this total. 'Total as it stands': UNKNOWN counts 0. 'Total up to': raise only the criteria left UNKNOWN to the best score anyone got; never change a score the buyer's own facts set. Recompute both totals from the stored scores and shares before showing; the same figure must appear in the file, the chat and second-opinion.md. Ask 'Change any score, or say go?'. No openpyxl: options-matrix.csv, UTF-8 BOM, one row per option."
    },
    {
     "id": "second-opinion",
@@ -554,7 +554,7 @@
     ],
     "produces": "second-opinion.md",
     "checkpoint": true,
-    "how": "Verdict in the first 3 lines, then argue the strongest case against the favourite from needs.md and the matrix; advisory only. Say in prices which option leads. If an option with unknown facts tops the sheet only in its best case, say 'The Dell at \u00a3189 looks best if its seller answers well; the Lenovo at \u00a3299 is the option with the most facts known so far'; add 'If you must buy before the answers come, the HP is the one with a known guarantee and returns.' Never call an option with UNKNOWN returns or guarantee 'safe' or 'safer'. Flip tests: list the sheet's scale; change one thing each, as something the buyer can look up; write 'gets ahead of' when the option scores lower now, 'stays ahead' only when it leads; two decimals everywhere. Gloss a weight flip ('if the guarantee counted for 27 parts out of 100 instead of 25'). Never guess holiday effects: 'ask whether the days are working days'. Used or refurbished: add seller questions (condition grade, battery health, returns, warranty, delivery date). Whether to wait: use what_to_buy. Never use 'weighting', 'dominates', 'tipping point' or 'unless'. Write 'Decide your real top amount (the most you could pay)' with no figure the buyer did not type. Ask what would change their answer; add it as a line. End the file: verdict, 2 or 3 checks, 'Check prices and reviews yourself before you pay; this does not look them up.' Final chat: how to open any .csv; first action = offer to write the seller message with the questions to the lowest-priced option with unknown facts; if asked 'what next?', give that action at once. No 'Next' line."
+    "how": "Verdict in the first 3 lines, then the strongest case against the favourite from needs.md and the matrix; advisory only; name options with prices. If an option with unknown facts leads only in its best case, say so and name the option with the most facts known; never call an option with UNKNOWN returns or guarantee 'safe'. Flip tests: one fact each, something the buyer can look up, never 'also'; 'gets ahead of' when it scores lower now; two decimals. Before saving, ask 'What would change your answer?' and write their exact words, or 'Not given'; no placeholder or blank line. Write 'Decide your real top amount (the most you could pay).' once, no label, no figure the buyer did not type. End the file: verdict, 2 or 3 checks, 'Check prices and reviews yourself before you pay; this does not look them up.' Final chat: how to open any .csv; offer to write the seller message (questions for each UNKNOWN fact) to the lowest-priced option with unknown facts. If the buyer says yes, or asks 'what next?', write it that same turn (greeting, option name, questions, request to reply in writing), append it to second-opinion.md as 'Seller message', and show it. No 'Next' line."
    }
   ],
   "skills": [
@@ -566,10 +566,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/big-purchase-decision.zip",
-  "bytes": 211614,
-  "sha256": "04ba37b91408dbd7d8219cddc6c41f50f26d256b5f03bb385769e9955f8a2ac0",
+  "bytes": 210486,
+  "sha256": "e0a492b1ad84c40fc2739c289878bc7ae4da5c01b724c902a975ffb0367a2077",
   "conductor_zip": "dist/recipes/conductors/recipe-big-purchase-decision.zip",
-  "conductor_sha256": "f9fda1e0a30f439ffe1b0f9972430a4080a475bbbbc10cd8ec66b0456b91bb14",
+  "conductor_sha256": "44d3b2ffe0384d79c0a23df905d3595aebd5ea2808f7e056cfb959c3c205a69b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/big-purchase-decision.zip"
  },
  {
@@ -643,7 +643,7 @@
     ],
     "produces": "brand-guide.md",
     "checkpoint": true,
-    "how": "Write brand-guide.md directly. Use only their words for who buys and the feel; hedged feel words: ask at the checkpoint. No business name given: ask once, never invent one. State ordering, sourcing or delivery only as they said it, same wording in every file; pickup day without time or place: ask once. Public lines name the business, never \"I\". Head your own voice lines \"Voice (suggested)\". Offer one tagline from their words, naming the words used and any connector added; explain \"tagline\" in its own short sentence with an example (for example: Sourdough for busy families). Once accepted, head it \"Tagline\", not \"proposed\". Paste the file; ask: does this sound like you?"
+    "how": "Use only their words. Never add how it is made or what it is made of (hand-poured, handmade, small-batch, soy) unless they said it. Business line and tagline: their words plus one connector; the tagline note lists only words they wrote; explain \"tagline\" with an example. Ordering and delivery as said, same wording in every file. No name: ask once. Public lines name the business, never \"I\"; own voice lines headed \"Voice (suggested)\". Paste the draft as it stands; hedged or under three feel words: \"Feel: cozy (you said maybe). Two more words needed\", never guess. After the answer, rewrite cleanly: no drafting notes, Words to use only theirs, accepted tagline headed \"Tagline\"; re-save, say what changed."
    },
    {
     "id": "theme",
@@ -713,10 +713,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/brand-kit.zip",
-  "bytes": 2855541,
-  "sha256": "c3fe029f07e295ad0008610ce9a8eae0365bb629e7ba0f217b14f249d904ccf7",
+  "bytes": 2855573,
+  "sha256": "b38978625c4bde1d99e0ca70ccc78a79e1c7f1defc3b3982aecd02edd0088aae",
   "conductor_zip": "dist/recipes/conductors/recipe-brand-kit.zip",
-  "conductor_sha256": "6814a6873dbfaad4f474efc8d5f0a5d6a77cf1ab2a612ff8a75c52c0f31e62bf",
+  "conductor_sha256": "319efc3eb227ca299b46c761639f1f232b197ed91d8bdf8572d98dd3c200ddb3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/brand-kit.zip"
  },
  {
@@ -854,8 +854,8 @@
    },
    {
     "name": "customer_details",
-    "ask": "Optional: should I write he, she or they for the customer, and do you want their job title shown (for example 'owner')? If you say nothing I will use their first name and no title. If you do not know what to put, say 'skip'.",
-    "required": false
+    "ask": "Required: the customer's full name and company exactly as they should appear (the transcript often has only a first name), for example \"Priya Nair of Corner Loaf\". Optional: he, she or they, and a job title such as 'owner'. If you do not know the surname or company, say \"unknown\" and I will leave a tag.",
+    "required": true
    },
    {
     "name": "what_you_did",
@@ -913,7 +913,7 @@
     ],
     "produces": "case-study-facts.md",
     "checkpoint": true,
-    "how": "Use only the transcript; no web search. In the plan, explain in one line each: skill (a helper I run for each step), checkpoint (I stop and show the whole file; you say when to go on), and tag (a short note in square brackets I leave where something is missing or not yet approved, for example [to confirm] or [quote pending approval]). Gloss at the top of the file only terms used in it. Quote word for word. List every number, even inside quotes, as the customer's own estimate, unchecked against records, no accusation. 'Not sure' is not approved. Ask whether the interviewer name is the user's. Add [how often: to confirm] only for recurring deliveries (weekly email) with no frequency given; for reminder texts or other event-triggered products add nothing. Quote what_you_did exactly; if it has no start date, tell the user to check their own invoices first. End with an approval checklist and an unchecked 'Customer has seen the whole case study and said yes'. If a reply both answers and approves, apply the answers, show the whole file and ask 'Approve this version?'. Read the skill's SKILL.md and follow it directly with the inputs given."
+    "how": "Use only the transcript; no web search. Gloss at the top only terms used in the file: skill, checkpoint, tag (a note in square brackets, such as [to confirm]). Quote word for word; list every number as the customer's own unchecked estimate. Take the customer's full name and company only from the transcript or the user's answers. If either is missing, write [CUSTOMER FULL NAME: to confirm] or [COMPANY: to confirm] in the file, headline and posts, and ask the user for it before the checkpoint. Never infer a surname or company name. A yes on name and company covers only values the user supplied. 'Not sure' is not approved. Ask whether the interviewer is the user. Add [how often: to confirm] only for recurring deliveries with no frequency. Quote what_you_did exactly; if it has no start date, say to check invoices. End with an approval checklist and an unchecked 'Customer has seen the whole case study and said yes'. If a reply answers and approves, show the whole file and ask 'Approve this version?'. Read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "draft",
@@ -927,7 +927,7 @@
     ],
     "produces": "case-study-draft.md",
     "checkpoint": false,
-    "how": "Up to 700 words, only from case-study-facts.md; never pad. Voice as asked; third person uses the interviewer name only if confirmed, else [YOUR NAME]. Solution only from the user's answer or the customer's words, else [what was set up: to confirm]; keep hedges, add nothing inside quotation marks. Name the customer, never 'they'; use the pronoun the user gave. The headline and any feeling or change sentence reuse their own words: no outcome verbs, motives or sentences about the conversation. Skip sensitive quotes. Use each quote once, unparaphrased; [CUSTOMER NAME] if naming is not approved. Challenge and Results each hold a real quote. Never drop a quote for containing a number: tag it [quote pending approval] on its own line, add [numbers pending approval] at section end, and keep numbers out of the headline. If a section is empty, quote the longest number-free sentence, tagged. End after Results with 'About' plus my_product word for word. Put 'Draft: not approved by the customer.' at the top. Do not paste the draft in chat. Read the skill's SKILL.md and follow it directly with the inputs given."
+    "how": "Up to 700 words, only from case-study-facts.md. Voice as asked; third person uses the interviewer name only if confirmed, else [YOUR NAME]. Solution only from the user's answer or the customer's words, else [what was set up: to confirm]. Name the customer, with the pronoun given, never 'they'; full name and company as in case-study-facts.md, tags kept. Skip sensitive quotes. Keep 2 or 3 strongest quotes, plus any quote that holds a number (tagged); the total may reach 4 or 5. Use each once, unparaphrased. Tag a number quote [quote pending approval] on its own line, [numbers pending approval] at section end; no numbers in the headline. Challenge and Results each hold a quote. Top line: 'Draft: not approved by the customer.' End with 'About' plus my_product word for word. Do not paste the draft in chat. Read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "edit",
@@ -940,12 +940,12 @@
     ],
     "produces": "case-study.md",
     "checkpoint": true,
-    "how": "Save the whole edited case study. Keep the 2 or 3 strongest quotes word for word against case-study-facts.md, preferring one on why they would recommend it. Drop only sensitive quotes; never drop a quote for containing a number, and any Removed reason must name a different cause. Tag number quotes [quote pending approval] on their own line and [numbers pending approval] once per section. Challenge and Results each keep a real quote; if fewer than two remain, ask at the checkpoint. Delete paraphrases and unsupported feeling or motive sentences; keep hedges. Top box: [how often] (recurring products only) and [role] (only if given). Save case-study-edit-notes.md (extra file; say so) under Removed, Changed (name or pronoun changes go here, using the user's pronoun) and Kept (quotes, one short reason each). Then write case-study-message-to-customer.md (extra file; say so): plain language, count the requests and say that number. Paste the case study below it without the 'Draft: not approved' box, with one line saying words in square brackets are for the customer to check or fill in. Ask them to approve each pending quote and number, to read the whole text, and to confirm being named as <full name> of <company> only if the user said they have not agreed. Never ask the customer for the user's own facts (start date, what was set up); tell the user to check their records first. Show it at the checkpoint. Read the skill's SKILL.md and follow it directly with the inputs given."
+    "how": "Save the whole edited case study. Keep the 2 or 3 strongest quotes word for word, plus any quote that holds a number (tagged); the total may reach 4 or 5. Removed may list only sensitive quotes; never remove a non-sensitive quote for length or repetition. Delete paraphrases and feeling or motive sentences; state no before-situation in your own words unless a kept quote supports it. Name and company as in case-study-facts.md; a tag stays and goes to the user as needing filling in. Save case-study-edit-notes.md (extra file; say so): Removed, Changed, and Kept naming every quote still in case-study.md, one per line. Then save case-study-message-to-customer.md (extra file; say so), plain language: open 'Thanks for talking with me', no date the user did not give. Count the [quote pending approval] tags in the pasted text (number quote included) and use that exact count; mention numbers only as a second line saying they are in those quotes. Paste the case study below without the 'Draft' box. Ask them to approve each pending quote and read it all. Never ask for the user's own facts. Show it at the checkpoint. Read the skill's SKILL.md and follow it directly with the inputs given."
    },
    {
     "id": "posts",
     "skill": "social",
-    "goal": "Write a post for LinkedIn and two short quote posts that point to the case study.",
+    "goal": "Write a post for LinkedIn and two short quote posts that point to the case study, and end by telling the person the real folder and the first thing to do.",
     "takes": [
      "case-study.md",
      "case-study-facts.md",
@@ -953,7 +953,7 @@
     ],
     "produces": "case-study-posts.md",
     "checkpoint": false,
-    "how": "Write only the posts; no calendar or plan. Start the file with 'Do not post until the customer has approved.' Use only quotes and numbers in case-study.md; leave out unapproved numbers and any quote containing one; a [quote pending approval] quote may be used with its tag. LinkedIn post, in the voice asked: lead with the strongest quote, then one factual sentence on what was set up, then one result sentence only if case-study.md has an approved result. Introduce each quote with one natural line, such as '<Full name> of <Company>, asked what she would tell another clinic:' (third person: swap 'me' in the question for the interviewer name). Use the customer's name and pronoun, never 'they'. Add no digit, role, present-tense claim, or restated pending quote; no sequence openers, motives or contrast phrasing; keep hedges and every [to confirm] or [pending] tag. If fewer than three post-eligible quotes exist, write one quote post, not two, and say why. After the posts add a section 'Notes for you (not part of the posts)': 'No approved result exists yet.' when true, then 'Next: 1) send the customer case-study-message-to-customer.md. 2) Look up the start date in your own invoices or records. 3) When the customer answers, tell me what they said and I will remove the brackets they have cleared from case-study.md and case-study-posts.md.' If fewer than three quotes are approved, add 'Not ready yet for repurpose-one-into-ten: come back once the customer has said yes to at least three quotes.' In the closing message run pwd, give the absolute folder, say to paste the case-study.md text into an email rather than attach a .md file, and make the Next list the first action. Read the skill's SKILL.md and follow it directly with the inputs given."
+    "how": "Write only the posts. Start the file with 'Do not post until the customer has approved.' Use only quotes in case-study.md; skip unapproved numbers; a [quote pending approval] quote may be used with its tag. LinkedIn post: strongest quote, one sentence on what was set up, a result sentence only if approved. Name and company as in case-study-facts.md, tags kept. Add no digits, roles or claims. Fewer than three eligible quotes: one quote post, say why. Then 'Notes for you (not part of the posts)' with: 'Next: 1) send the customer case-study-message-to-customer.md, pasted into an email. 2) Look up the start date in your invoices. 3) Tell me their answer.' If fewer than three quotes are approved, add 'Not ready for repurpose-one-into-ten yet.' End your closing message with exactly three parts in this order: one-line result; 'Folder:' plus the literal output of pwd run now (never a placeholder; claim pwd only if run); 'Do this first:' repeating Next item 1, then one sentence for item 2. Put open tags after these. Read the skill's SKILL.md and follow it directly with the inputs given."
    }
   ],
   "skills": [
@@ -966,10 +966,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/case-study-from-transcript.zip",
-  "bytes": 151532,
-  "sha256": "512fcaaa0de60af686b391b7070798c38151b08a8d26d9624dac9df28acd3203",
+  "bytes": 150489,
+  "sha256": "21579497592e9240b7c4ad677696fc5a966718e34353f0d0b88299b352ad437a",
   "conductor_zip": "dist/recipes/conductors/recipe-case-study-from-transcript.zip",
-  "conductor_sha256": "16821b54b214da03c90f90132e647a0ee13da1ca9226cc75f9ea2609dae57db2",
+  "conductor_sha256": "920a0524b6620bc82b07f17bbca397e6d84c74be3140947cf543f2ac5915fd94",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
  },
  {
@@ -985,7 +985,7 @@
   "inputs": [
    {
     "name": "offers",
-    "ask": "Paste the details of each offer (two or three is ideal): company and role, pay with the currency and whether it is per year or per month, bonus, shares, health or retirement benefits, time off, hours, location, commute time each way if the job needs one, how many weeks of notice you must give your current employer, the start date each company proposes, and anything promised in interviews, and your current pay in the same currency and period if you want it compared. One line per offer is fine. If you are unsure of a number, write \"not sure\" next to it; I will not guess it.",
+    "ask": "Paste the details of each offer (two or three is ideal): company name as you would write it, and role, pay with the currency and whether it is per year or per month, bonus, shares, health or retirement benefits, time off, hours, location, commute time each way if the job needs one, how many weeks of notice you must give your current employer, the start date each company proposes, and anything promised in interviews (for example promotion speed, team size, a raise), and your current pay in the same currency and period if you want it compared. One line per offer is fine. If you are unsure of a number, write \"not sure\" next to it; I will not guess it. Include each company's name as you would write it.",
     "required": true
    },
    {
@@ -1026,7 +1026,7 @@
     ],
     "produces": "priorities.md",
     "checkpoint": true,
-    "how": "Follow the skill's SKILL.md; this step wins on conflict. Say once with the plan: this will not check company claims, give tax, legal or market-pay advice, or send emails. Ask at most 4 questions, one at a time. Give a best guess only for weights; for cover-3-months give yes / no / not sure with no guess. Say 'weights (how much each counts out of 100, for example pay 40, growth 30)'. Legend: [confirmed] you typed it; [assumed] my guess; [to confirm] I need your answer. Record typed words only, keeping hedges ('maybe', 'I think'); a hedged 'do not care' stays [to confirm] and the factor keeps a small weight. Ask 'Anything you do not care about?' with no guess. Weights add to 100. If weights are guessed, ask once 'Which would you rather keep if you could not have both: X or Y?' on the most disputed pair; record 'would keep: X' with their exact words, move 10 points toward X and say the numbers are still my guesses. If they decline, say in the first line the lead rests on guessed weights. If my_situation was skipped, ask the cover question once. Record each deadline with its hedge; skipped: 'Deadline not given'."
+    "how": "Follow the skill's SKILL.md; this step wins on conflict. Say once: this will not check company claims, give tax, legal or market-pay advice, or send emails. Ask at most 4 questions, one at a time. Weights are out of 100 (for example pay 40, growth 30), add to 100, and are the only thing you may guess. Legend: [confirmed] you typed it; [assumed] my guess; [to confirm] I need your answer. Record typed words with their hedges; a hedged 'do not care' stays [to confirm] with a small weight. Ask 'Anything you do not care about?' with no guess. If my_situation was skipped, ask cover-3-months once (yes / no / not sure, no guess). If weights are guessed, ask once which of the most disputed pair they would keep, record 'would keep: X' in their words, move 10 points toward X and say the numbers are still my guesses; if they decline, say the lead rests on guessed weights. Record each deadline with its hedge; skipped: 'Deadline not given'."
    },
    {
     "id": "compare",
@@ -1038,7 +1038,7 @@
     ],
     "produces": "offer-comparison.md",
     "checkpoint": true,
-    "how": "Use priorities.md weights and legend. Show every calculation; never invent figures; [assumed] constants beside their use. Untyped fields: 'not stated'; missing period or currency: [to confirm], never copied from the other offer. Ask at most 2 clarifying questions, only for an implausible figure, a bare grant ('15k': options or money value) or commute (one way or return?). Show how each 1 to 5 mark is derived (for example pay: 3 within 5 percent, 4 for 5 to 15 percent more, as [assumed]); if pay currency or period is [to confirm], say once under the score table that pay marks assume the same unit. A mark other than 3 needs the person's own words on that factor, quoted; titles, company type and hedged promises are indirect and score 3, and say so. Write 'nothing typed' only after rechecking both offers and priorities.md. Write bonus and promises as typed with hedges; never add 'not in writing' unless typed. Rows: each start date; 'Your notice to your current employer'; 'vs your current pay' only if given. Gloss cliff, options, vesting in the options row. Totals within 0.1: 'too close to call'; else 'leads by X'. No recommendation. 'Ask each company': for every top-weighted or goal-linked factor, one question that company can answer, even if pay units are missing, including whether the role serves every part of their stated goal; missing pay units go under 'Check your own offer letter'."
+    "how": "Use priorities.md weights and legend. Company names exactly as typed, the word alone (Tidewater); add no Inc, Labs or sector. Every table cell, growth description and quoted phrase must come from the pasted offers: never add promotion speed, team size, review timing, promised raises or funding events. Untyped benefit (shares, bonus, health, retirement): 'not stated', never 'none' unless typed; keep their hedges (maybe, up to). No growth details: say 'not stated', mark Growth 3 for both, ask once 'Anything promised about promotion or team size?'. A mark other than 3 needs their words on that factor, quoted verbatim; hedged words keep 3. Show typed numbers. Missing pay unit or currency: [to confirm]. Ask at most 2 questions (implausible figure, bare grant, commute direction). Rows: start dates, 'Your notice to your current employer', 'vs your current pay' if given. Within 0.1: 'too close to call'; else 'leads by X'. No recommendation. End 'Ask each company': one question per top-weighted factor; for facts the person never mentioned, a plain open question, no quotation marks, never as if promised."
    },
    {
     "id": "stress-test",
@@ -1051,7 +1051,7 @@
     ],
     "produces": "stress-test.md",
     "checkpoint": true,
-    "how": "Open with the legend. Name the favourite first (leads by 0.1 or more, else 'none: too close to call'). Advisory; use the skill's divergent then convergent thinking. Produce: favourite, strongest case against (quote the risk the person volunteered and say what it would mean for them), assumptions, what would change the answer, wait-or-decide. Two tests, one plain sentence each: shift 10 points of weight between two factors (reason from their words), then score the favourite's indirect factor 1 and the other offer's 5; try the other offer's change alone first. State flips exactly, naming each mark changed and that the test set it, not the person (for example 'flips only if A's growth is really 1 and B's is 5'); never 'flips if growth proves real'. If weights were guessed, say the lead rests on them. For anything not asked, 'you have not said', never 'you have not checked'. Do not call a company small or large unless said. Deadline: if companies differ, show both and ask which binds; count days for written answers and note weekends or holidays. If skipped, do not ask again; write 'Deadline not given. If either company can give a few extra days, ask for them to get the written answers above.' Never write an instruction to yourself or a [placeholder] in the file. If the deadline changes after approval, redo only affected steps. End: 'Advice to think with, not a decision for you.'"
+    "how": "Open with the legend. Name the favourite first (leads by 0.1 or more, else 'none: too close to call'). Advisory. Produce: favourite, strongest case against (quote the risk the person volunteered and what it would mean for them), assumptions, what would change the answer, wait-or-decide. Assumptions may only name promises or facts present in the offers input; anything else is a plain open question, with no quotation marks. Two tests, one plain sentence each. Test 1: shift 10 points of weight between two factors, reasoning from their words. Test 2 uses only factors with no typed words; if none, say so in one line and skip. Otherwise set the favourite's top such factor to 1 and the OTHER offer's to 5; say the test set it, not the person. Every quoted phrase verbatim from the person's typing; name no company type or size. If weights were guessed, say the lead rests on them. Deadline: if companies differ, show both and ask which binds; count days for written answers and note weekends. If skipped: 'Deadline not given. If either company can give a few extra days, ask for them to get the written answers above.' No placeholders. End: 'Advice to think with, not a decision for you.'"
    },
    {
     "id": "memo",
@@ -1065,7 +1065,7 @@
     ],
     "produces": "decision-memo.docx",
     "checkpoint": false,
-    "how": "One voice, first person ('my notice'); 'not yet known' for gaps; no bracket tags; never 'the assistant', 'I lean' or 'I choose' unless typed; never 'not checked'. Use only facts in the files, keeping hedges; every Main risk and Next step line traces to a file line. Copy dates from stress-test.md; if none, write 'no answer date set yet' and make Next step: ask each company whether it can wait a few days. Open with the exact flip condition from stress-test.md, then 'leads by X' ('too close to call' only within 0.1) and, if weights were guessed, 'the weights are rough guesses I accepted, not numbers I set'. Table figures exactly as in offer-comparison.md, with each start date and my notice. Each Main risk ends 'which could mean ...' (for example 'if Pixelhive struggles and I have under 3 months of cover, I could be without pay'); if pay units are unconfirmed, the first risk says the score assumes they match. Exactly 3 questions, each one question mark and no 'and', each to one named company: one per offer on the top-weighted factor (covering every part of the stated goal), then the biggest unknown figure. Gloss weighted score, options, vesting, cliff. Body 10 pt+, table 9 pt+; if fit cannot be checked say so once and keep under 350 words. No docx tooling: raw WordprocessingML or decision-memo.pdf; say which. Final reply: first line the one-line result, then folder path, 3 lines of summary (do not paste the memo), Next step naming the three questions in a few words each with the company, 'Still open' in plain words, then one offer only: 'I can draft the emails to both companies from the three questions.' Offer make-writing-human only once the emails exist. If asked what to do next, restate Next step in other words; add no other recipe or offer."
+    "how": "One voice, first person ('my notice'); 'not yet known' for gaps; no bracket tags; never 'I lean' or 'I choose' unless typed. Company names exactly as typed, the word alone; add no Inc, Labs or sector. Use only facts in the files, keeping hedges (maybe, up to); 'not stated' stays 'not stated', never 'none'. Open with the flip sentence copied word for word from stress-test.md, then 'leads by X' ('too close to call' only within 0.1) and, if weights were guessed, 'the weights are rough guesses I accepted, not numbers I set'. Table figures exactly as in offer-comparison.md, with each start date and my notice. Each Main risk uses only the risk the person volunteered (verbatim) or a figure gap, never a growth claim from the comparison file, and ends 'which could mean ...'. Dates from stress-test.md; if none, 'no answer date set yet' and Next step: ask each company whether it can wait a few days. Exactly 3 questions, one question mark each, no 'and', each to one named company: one per offer on its top-weighted factor, then the biggest unknown figure. Before saving, check every table cell, risk and quoted phrase against the typed offers input; delete or replace with 'not stated' anything not typed. Body 10 pt+, table 9 pt+; if fit cannot be checked say so once and keep under 350 words. No docx tooling: raw WordprocessingML or decision-memo.pdf; say which. Final reply: first line the one-line result, then folder path, 3 lines of summary (do not paste the memo), Next step naming the three questions in a few words each with the company, 'Still open' in plain words, then one offer only: 'I can draft the emails to both companies from the three questions.' Add no other recipe or offer."
    }
   ],
   "skills": [
@@ -1078,10 +1078,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/choose-between-job-offers.zip",
-  "bytes": 220290,
-  "sha256": "f1eda0d4887b7850ed3ecdcfd155db4edd03e97312a339ea16cf7830fcf31458",
+  "bytes": 219661,
+  "sha256": "3add4f96025c8368850f1c3404b1958f0719dae2ade44ee9c1adf92695a2f12b",
   "conductor_zip": "dist/recipes/conductors/recipe-choose-between-job-offers.zip",
-  "conductor_sha256": "ab1a83f791f4a28c6c70311a297b78b7e4cf7cf582e325f5224410ac45a81915",
+  "conductor_sha256": "bf5090098cf42898f5042ab8df5cbecb7607cdb85e8a9aadd1e6432ba7a8e08a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/choose-between-job-offers.zip"
  },
  {
@@ -1194,12 +1194,12 @@
     ],
     "produces": "hook-offer.md",
     "checkpoint": true,
-    "how": "File states current choices only, never what the person said or agreed to. Give 3 numbered low-risk first steps differing in what the buyer does, in plain words (say 'files from their accounting or till system', never 'exported'); recommend one as a guess. If existing_item is blank, options need nothing prepared; write 'Leave-behind: none' without asking and never list it as open. If given, ask separately: agree with option N? send it after every reply? Say the written reply to each person who answers is unpaid; ask if accepted. 'Just do it' is not a yes: re-ask once. No time line unless typed. No 'free', scarcity, guarantee."
+    "how": "Current choices only, never what the person said. Give 3 numbered low-risk first steps differing in what the buyer does; recommend one as a guess. No existing_item: options need nothing prepared; write 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Say the written reply is unpaid; ask if accepted ('just do it' is not a yes; re-ask once). No time line unless typed; no 'free', scarcity, guarantee. End with 'Facts the emails may use': at least 3 distinct facts, each a future step after their reply ('once they reply, you send ...'), never a finished action."
    },
    {
     "id": "emails",
     "skill": "copywriting",
-    "goal": "Write Email 1 on day 1 and three short follow-ups on days 4, 8 and 12 (a sequence: emails sent a few days apart to the same person) that stay polite and specific.",
+    "goal": "Write Email 1 on day 1 and up to three short follow-ups on days 4, 8 and 12 (a sequence: emails sent a few days apart to the same person), each adding something new, polite and specific.",
     "takes": [
      "buyer-profile.md",
      "hook-offer.md",
@@ -1210,7 +1210,7 @@
     ],
     "produces": "email-sequence.md",
     "checkpoint": true,
-    "how": "Drafts only: days 1, 4, 8, 12 labelled; top line 'Drafts only. Nothing sent.'; then a 'Plain words' block at the top glossing the opt-out line and [POSTAL ADDRESS] (any mailing address you will share). Before showing the file, quote in chat the exact last sentence of every email as the opt-out line. Only the person's words: no freelance, hands-on, experienced; proof as stated; name only in the signature. Email 1 under 100 words, two subject lines naming no unconfirmed problem. Each follow-up adds one new fact from hook-offer, else stop at Email 1 plus two follow-ups. No booking, signing, 'stays with you', 'owe nothing'; 'unpaid' only if hook-offer says it. Price only if typed. No [to confirm]. Blank proof: chat only."
+    "how": "Drafts only: days 1, 4, 8, 12 labelled; top line 'Drafts only. Nothing sent.'; 'Plain words' block glossing the opt-out line and [POSTAL ADDRESS]. Before showing the file, quote in chat each email's exact last sentence as the opt-out line. Only the person's words: no freelance, hands-on, experienced; name only in the signature. Email 1 under 100 words, two subject lines naming no unconfirmed problem. A follow-up uses only a hook-offer fact not yet used, and never says work is done or based on answers not yet given (say what you WILL do once they reply). First list in chat which fact each follow-up adds; with fewer than 3 unused facts, write only that many follow-ups and say so. No booking, signing, 'owe nothing'; 'unpaid' only if hook-offer says it. Price only if typed. Blank proof: chat only."
    },
    {
     "id": "call",
@@ -1240,10 +1240,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/cold-outreach-kit.zip",
-  "bytes": 142911,
-  "sha256": "fcc145b4592c018e56b0efae9e414031c51a903d897018336f9f3de848f1c4df",
+  "bytes": 143001,
+  "sha256": "8eae5a7acb11a3293a9d1adf77f6f27f1694c6183a0368ab135ca8fb2fd74807",
   "conductor_zip": "dist/recipes/conductors/recipe-cold-outreach-kit.zip",
-  "conductor_sha256": "e00a485c30de42ad58d5f8b89aa9be86f63c2ce9ec4e84cf866b22a7cd84ba5c",
+  "conductor_sha256": "8bf914b7b2dc34f1dbbb6e8a4562381d1c871432df817c25ad9a07f2ec7c0584",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
  },
  {
@@ -1440,7 +1440,7 @@
   "next": [
    {
     "recipe": "seo-article-from-keyword",
-    "why": "Recommend first if you gave no facts of your own, article.md is under 600 words, or it has more than three needed blanks: it asks questions that draw out your experience to deepen the article before repurposing.",
+    "why": "Recommend first if you gave no facts of your own, article.md is under 600 words, or it has more than three needed blanks: it asks questions that draw out your experience to deepen the article before repurposing. (The list of next recipes is for choosing from: name only the first one whose rule fits, as one line, never several.)",
     "feeds": {
      "article.md": "extra_material"
     }
@@ -1475,7 +1475,7 @@
     ],
     "produces": "content-plan.md",
     "checkpoint": true,
-    "how": "Save in ./content-week-output/ unless told otherwise. Collect topic_and_audience and your_facts first; blank or 'none' facts: ask once, 'Even three sentences from your own experience help. Any?' Plan Monday to Sunday, one piece or rest day each, one line on the goal. Name posts by topic; use her nouns (pots, not containers). Skipped inputs read 'you did not say', never 'you have none'. Sign-up goal: ask signup_page once if blank; if none, 'make a sign-up page' first in Must fill (suggest lead-magnet-and-signup-page, a free download people swap their email for); else add [link: your sign-up page] to the article close, one Instagram post, the newsletter. No list or email_tool: plan a blog note, not a newsletter. Gloss meta description once. Never retitle. After a change show only changed rows; ask 'OK to continue?'."
+    "how": "Save in ./content-week-output/ unless told otherwise. Ask for topic_and_audience and your_facts first; if facts are blank or 'none', ask once for three sentences of experience. Plan Monday to Sunday, one piece or rest day each, one line on the goal. Name posts by topic, in her nouns; skipped inputs read 'you did not say'. Sign-up goal: no page means 'make a sign-up page' first in Must fill (suggest lead-magnet-and-signup-page); else add [link: your sign-up page] to the article close, one Instagram post and the newsletter. No list or email_tool: plan a blog note. Never retitle. After a change, re-read content-plan.md from disk, then show only the rows that differ from the version she last saw, exactly as saved, and say in one line what moved (for example: Newsletter moved Thu to Wed, so Post 2 moved Wed to Thu). If a swap moves another piece, name it. Never print a row that did not change. Ask 'OK to continue?'."
    },
    {
     "id": "brief",
@@ -1555,7 +1555,7 @@
     ],
     "produces": "image-briefs.md",
     "checkpoint": false,
-    "how": "Check the tool list for an image tool before saying none is connected; if none, one line: these are text descriptions; if one exists, ask once whether to generate (may use credits). Describe only objects named in article.md; each graphic matches its own post's words. List 'Must fill before publishing' (every [link], each [to confirm] the article needs, sign-up page) and 'Optional' (handle, post times), one line each; say where to find an answer only if she has facts to look in; repeat in chat. Last line 'Do this first:' no facts: run seo-article-from-keyword; facts: fill Must fill; make the sign-up page only if sign-ups are the goal and she has none. Ending: full folder path, same needed/optional counts as the draft checkpoint, ONE next step by the rule in next; others only if asked."
+    "how": "No image tool in the tool list: say in one line these are text descriptions; else ask once whether to generate (may use credits). Describe only objects in article.md; each graphic matches its own post. File ends with 'Must fill before publishing', 'Optional', then 'Do this first:' (no facts: seo-article-from-keyword; else fill Must fill). In chat give the absolute folder path from pwd, the draft's needed/optional counts, then exactly one line \"Next: <recipe>\", the first rule in next that fits. Print no other options."
    }
   ],
   "skills": [
@@ -1571,10 +1571,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/content-week.zip",
-  "bytes": 432437,
-  "sha256": "7c4c9cb56358cbd951e48d918bbdc2901da3df8fd2193336d19c37318bf91f44",
+  "bytes": 432382,
+  "sha256": "b6dde7771efcd976fc299d94dd5a0e4cee42cce318169d6d96d641fa777128a1",
   "conductor_zip": "dist/recipes/conductors/recipe-content-week.zip",
-  "conductor_sha256": "c36625afdd693d3ed706ce5c2230cf2e84934ca2d1df102cfa28ce9482e1c32d",
+  "conductor_sha256": "f79d30bfaf73f799a1c48b1e38e6b6b71c736538ba3db78f0f1333b71e631975",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
  },
  {
@@ -1751,7 +1751,7 @@
     ],
     "produces": "interview-script.md",
     "checkpoint": true,
-    "how": "Write interview-script.md: 8 to 10 numbered questions, the last 'anything I should have asked?'. One ask each; no pitching, leading wording or example answers; use only the user's own nouns. Past event: yes/no, then 'If yes: tell me about the last time'. Tag every question whose topic is not in the user's words (shopping, spending, switching tools) '[added by me: keep or cut?]'. Opening: why you call, no right answers, not selling, then '[recording question: to confirm]'. Doubt: mark the 2 questions that test it, or write 'You skipped your biggest doubt, so no question is marked.' Checkpoint: blanks in [square brackets] are filled after step 4. Ask 'Keep question N? yes / cut' per tag; no answer means keep, say so once. Apply answers, then remove every tag from the saved file. Recording: 'Will you record calls? Ask permission at the start of each call. Not sure: skip recording and write notes by hand for the first 3 calls.' No or not sure deletes the recording line. Never claim no question is leading; say you aimed to avoid it. In the plan, call the steps 'call script', 'invite message', 'notes sheet', 'written backup'; name no skills and no 'Next I will...'. Length question: N questions at about 2 minutes each."
+    "how": "Write interview-script.md: 8 to 10 numbered questions, the last 'anything I should have asked?'; one ask each, no pitching, leading wording or example answers. Past event: yes/no, then 'If yes: tell me about the last time'. Opening: why you call, no right answers, not selling, '[recording question: to confirm]'. Self-check before the checkpoint: compare each question's topic with the nouns and facts in product_idea, who_to_talk_to and biggest_doubt; tag '[added by me: keep or cut?]' every topic not there (changes, cancellations, pricing, tools, volume, frequency), however natural. Only opening-pattern, where-it-came-in, who-else and anything-else need no tag. Mark the 2 doubt-testing questions, or say the doubt was skipped. Checkpoint: ask 'Keep question N? yes / cut' per tag; no answer keeps, say so once; apply answers, strip all tags. Ask 'Will you record calls? Ask permission each call.'; no or unsure deletes the recording line. In chat never claim you used only the user's words or that nothing is leading. Plan names: call script, invite message, notes sheet, written backup. Length: N questions at about 2 minutes each."
    },
    {
     "id": "invite",
@@ -1803,10 +1803,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/customer-interview-kit.zip",
-  "bytes": 88591,
-  "sha256": "8fca0215e50f2fa14ec43a18290e168bce376d17d1c59e02bf217c623efceba6",
+  "bytes": 88499,
+  "sha256": "bbfea9f6795407da706ffa9fc64be5c3841b99911e786fbc15637e37498e7cc3",
   "conductor_zip": "dist/recipes/conductors/recipe-customer-interview-kit.zip",
-  "conductor_sha256": "99a3d4ace62e1a7a71c463fa3940236787d64bd4bd856254befb5fd9b470e5aa",
+  "conductor_sha256": "c1a5296b257107132cb449236ac32e206032984458e482f411e0a80bd35aa866",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
  },
  {
@@ -1940,12 +1940,12 @@
   "inputs": [
    {
     "name": "screen",
-    "ask": "Describe the page from top to bottom, or paste its HTML. For each part give the exact text, the size in px, the text colour and the background colour, as far as you know them: (1) heading, (2) the line under it, (3) each card or section with its button text, button colour, the colour of the text inside the button, and its font-weight (400 = regular, 700 = bold; Inspect shows the number), (4) footer, (5) the width in px of each card and of the box that holds the cards. Also give the page background and each card's background colour; I will not assume white. If you give several numbers together, such as padding 20 / 32 / 20, say what each number is for. Example: 'Heading: Pick your plan, 44px bold, #111111 on white.' Write 'I do not know' for anything you cannot tell. If two of your answers do not match, I will repeat both and ask which is right. For a short first pass the three lookups that matter most are: footer size and colour, button colour with its text colour, and card width. To look up a detail in a minute: right-click the element in your browser, choose Inspect, and read it in the Styles panel. You can answer one part at a time.",
+    "ask": "Describe the page from top to bottom, or paste its HTML. For each part give the exact text, the size in px, the text colour and the background colour, as far as you know them: (1) heading, (2) the line under it, (3) each card or section with its button text, button colour, the colour of the text inside the button, and its font-weight (400 = regular, 700 = bold; Inspect shows the number), (4) footer, (5) the width in px of each card and of the box that holds the cards. Also give the page background and each card's background colour; I will not assume white. If a number sits beside a name or title (such as 'Wheel Night 45'), say what it is (price, minutes, spots) or write 'I do not know'; I will not call it a price myself. If you give several numbers together, such as padding 20 / 32 / 20, say what each number is for. Example: 'Heading: Pick your plan, 44px bold, #111111 on white.' Write 'I do not know' for anything you cannot tell. If two of your answers do not match, I will repeat both and ask which is right. For a short first pass the three lookups that matter most are: footer size and colour, button colour with its text colour, and card width. To look up a detail in a minute: right-click the element in your browser, choose Inspect, and read it in the Styles panel. You can answer one part at a time.",
     "required": true
    },
    {
     "name": "audience",
-    "ask": "Who visits this page? Example: freelancers comparing paid plans.",
+    "ask": "Who visits this page? Example: freelancers comparing paid plans. I repeat your words and add nothing.",
     "required": true
    },
    {
@@ -1994,7 +1994,7 @@
     ],
     "produces": "critique-report.md",
     "checkpoint": true,
-    "how": "Written review only; these notes override the skill's own flow (sub-agents, detector, browser, render, closing questions). Start 'Review from your description only; nothing was rendered. Your page is not changed, plans and prices are not chosen, colours are computed by hand.' Key: P0 blocks the main action, P1 serious, P2 moderate, P3 minor; n/a, [inferred], [assumed], [to confirm]. Terms line: contrast ratio (how strongly text stands out: 1:1 none, 21:1 black on white, 4.5:1 usual minimum); font weight (400 regular, 700 bold). Gloss the first ratio used in plain words. If asked what a term means and the page gave no number, say 'your page gave no number, so the general scale is 400 regular, 700 bold'; never turn 'bold' into a number. Gate: if the screen answer states fewer than 3 px or colour values, say once in the plan message that the fix list will probably be empty and offer a 2-minute Inspect pause (footer size and colour, button colours, card width). If declined, run, keep the fix list short, and end with a 'bring these 3 to 5 numbers' checklist. Ids F1, F2 by severity, then page order; name the rule by what the finding is about (a repeated button label is Rule 2 or 4; width or overflow is Rule 6 or n/a, not 8). A text on an unstated fill: [background not stated], never 'on white'; a finding resting on an assumed fill is at most P2 and [assumed]. Visitor feelings (washed out, confusing) are [inferred], in chat too; a finding with only inferred harm carries [inferred] in its title, and its rule scores n/a. Say 'heavier', 'darker', 'faintest', 'only' only after checking every number, and about a button only with a stated weight. The goal read from the user's words ('sign up') is stated as given; any extension ('any plan counts', 'no primary button') is [assumed] in every file and listed in Open points, or confirmed in one chat question before the plan. What works lists only things the user stated, quoted, with no verdict ('names the action', 'matches your goal'); if none, write 'nothing stated to judge yet'. Call options visible only once widths are answered; Rule 6 is n/a until then. Contradicting answers (footer 'same grey as the page' but page colour differs): repeat both and ask; mark dependent values [inferred] until answered. Multi-number values: ask what each part is for. Details the user already answered 'I do not know' or 'skip' go once on a single 'Not stated' line, not in Questions. Any detail still asked (width conflict first, button weight, button inside colour) gets the Inspect tip (right-click, Inspect, read font-weight, text colour, background). If the user knows no sizes or colours, drop sub-questions they cannot answer. Money exactly as given ('12 / 29 / 79'); currency, period and plan mapping under Questions [to confirm]. Contrast: one decimal; within 0.05 below a limit (4.48 against 4.5) two decimals and 'just under the limit'. Pass or Issue only on stated details; 'Rules checked: X of 10 (the rest could not be judged from the description)'. Rules: 1 Shows what is happening, 2 Words match the visitor's, 3 Easy to undo or leave, 4 Consistent look and behaviour, 5 Prevents mistakes, 6 Options visible, 7 Shortcuts for expert visitors, 8 Clean, readable design, 9 Clear help after an error, 10 Help is available. Call the aim 'goal' in every file. If the goal changes after plan approval, restate it in one line and say which rules lose a target. No contrast phrasing ('not X, it's Y', 'rather than', 'instead of')."
+    "how": "Review from the description only; nothing was rendered. Override the skill's flow (no sub-agents, browser or closing questions). Key: P0 blocks the goal, P1 serious, P2 moderate, P3 minor; tags [inferred], [assumed], [to confirm]. Ids F1, F2 by severity. Text on an unstated fill is [background not stated]; contrast to one decimal. Judge only stated details; write 'Rules checked: X of 10'. A bare number beside a name or title (such as Wheel Night 45) is not called a price, fee or cost in chat or any file until the user says so: write 'the numbers 45 / 60 / 38 beside the card titles' and list 'what the numbers mean (price, minutes, spots), currency, period' under Questions [to confirm]. Audience in the user's exact words."
    },
    {
     "id": "audit",
@@ -2021,7 +2021,7 @@
     ],
     "produces": "ui-copy-fixes.md",
     "checkpoint": false,
-    "how": "Edit only what is weak; these notes override the skill's own flow (sub-agents, waiting for a direction). List each line that should change as before, after and a one-line reason. Invent no features, claims or numbers. Prices exactly as given ('12 / 29 / 79'), no currency symbol, 'per month' or plan mapping unless stated; otherwise 'price not mapped to a plan [to confirm]'. A plan named Free gets no price [to confirm whether Free has a price]. An unconfirmable claim (for example 'Most popular') keeps its wording in After, with [to confirm] in Reason. A rewritten heading must not repeat the line under it. Do not call text a link unless the user said so. A new button label must not start with the heading's first word, the primary button's first word, or repeat another label's first word without a note. New labels are [assumed]. Button rules follow the goal as stated; keep any [assumed] extension from critique-report.md marked [assumed] here. Left alone: list a line with 'not changed' and no verdict on it, neither praise nor 'weak enough'; with nothing stated to judge, write 'nothing stated to judge'. A repeated or generic label whose only cause is an [inferred] finding goes here with [to confirm]. Quote the finding id. Match the stated feel without new claims. No internal labels such as 'Situation' or 'Diagnosis'; no contrast phrasing."
+    "how": "Change only what is weak; override the skill's flow (no sub-agents, no waiting). Per change: before, after, one-line reason. Invent no features, claims or numbers. Write 'your own words' only for a word found verbatim in the user's messages; check each quoted word. Otherwise write 'my suggestion [assumed]'. Prefer the user's word for the offering (such as 'classes') and name the user word each new label comes from. Numbers beside titles go under Left alone as 'meaning [to confirm]', never prices. New labels are [assumed]; none repeats another label's first word."
    },
    {
     "id": "fixes",
@@ -2049,10 +2049,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/design-critique-fix-list.zip",
-  "bytes": 2323555,
-  "sha256": "159e1cfe8af354d719c23b6411e72f418d14de3dc18df62d30675ebefbc21825",
+  "bytes": 2320209,
+  "sha256": "07e596a33779bd929dd07b937506bff4aaeee60f1cdcac2cd6a7a8cdf569e704",
   "conductor_zip": "dist/recipes/conductors/recipe-design-critique-fix-list.zip",
-  "conductor_sha256": "af281e68fa0626b452e0e3276172be8333b7617a2d347583b212acda1000468f",
+  "conductor_sha256": "92c2e204ab97690083b91b56ee027330ede0665b6efd00f29cc541cd3d345dc6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
  },
  {
@@ -2131,7 +2131,7 @@
     ],
     "produces": "assumptions.md",
     "checkpoint": true,
-    "how": "Three cases (cautious / middle / hopeful), 12 months: new customers and growth -/+25%, churn +/-25%. Follow-ups, one at a time, only for what is missing: if bills may cover an existing business too, 'is this for the new place alone?' before building; own pay; marketing; sales-linked costs (if 'no idea', suggest last month's supplier invoices or asking the accountant whether the bills include stock, and mark it the row to bring back); day-one customers or currency. Quote the owner's words exactly; 'owner (rough)' unless a plain figure. A skipped input is 'not given [to confirm]', never a stated fact; unsure own pay is 'not sure [to confirm]'. Defaults (growth 0%, sales-linked costs 0%): 'assumed by me [to confirm]'. Gaps: tax, walk-ins. End with the 2 or 3 rows that change the answer most and one line listing what to bring back. If an input changes, save v1/ and redo. Save in ./financial-model-starter-output/."
+    "how": "Cases: cautious/middle/hopeful, 12 months; new customers -/+25%, churn +/-25%. Ask missing items one at a time (new place alone, own pay, marketing, sales-linked costs). Source column: only a verbatim fragment from the owner's messages in quote marks, their spelling and numbers; a summary has no quote marks. Never add a number, range or word they did not type. Changed input: 'first said X, changed to Y after seeing the plan', the two figures given only. Skipped: 'not given [to confirm]'. End with the 2 or 3 rows that matter most and what to bring back. Before saving, re-check each quote against the chat; delete any inexact. Save in ./financial-model-starter-output/."
    },
    {
     "id": "projections",
@@ -2179,10 +2179,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/financial-model-starter.zip",
-  "bytes": 200736,
-  "sha256": "1abbfea0206bb99b80f665e7a4651d18f31f136a3d7bb1d0e597f56b5e0c9eeb",
+  "bytes": 200488,
+  "sha256": "2dbb5bf128efb593b47ef036be838086a57a21d507af439e3a38a0a8f779245b",
   "conductor_zip": "dist/recipes/conductors/recipe-financial-model-starter.zip",
-  "conductor_sha256": "981a6ae5735790dab516ab6666dca304ea785b71587c0cd3ffb4685a11bb9253",
+  "conductor_sha256": "a38eb87f10c4bc9d0cb142571d4d0f9ef41e6674d711f3ef387f44f7577f132f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
  },
  {
@@ -2243,7 +2243,7 @@
     ],
     "produces": "dropoff-map.md",
     "checkpoint": false,
-    "how": "From their numbers and words only; tag gaps and guesses [to confirm]. One quote is one person; never say they felt something. Use their exact word for the main action (if hedged, reuse it, tag [to confirm]). Name the counts in plain words, never letters: 'sign-ups', 'added a first <action>', 'back a week later' (assumed: opened the app again 7+ days after sign-up [to confirm]). The chat summary lists the counts, caveats and baseline ('your starting number to compare against later'). No numbers: a 3-count plan."
+    "how": "Use their numbers and words only; tag gaps and guesses [to confirm]. One quote is one person; never say they felt something. Use their exact word for the main action; if hedged (\"i guess\", \"maybe\"), put [to confirm] right after the action word in the counts table and the \"What you told me\" line. Name counts in plain words, not letters: 'sign-ups', 'added a first <action>', 'back a week later' (assumed: opened the app 7+ days after sign-up [to confirm]). Chat summary: counts, caveats, baseline ('your starting number to compare against later'). No numbers: a 3-count plan."
    },
    {
     "id": "flow",
@@ -2256,7 +2256,7 @@
     ],
     "produces": "first-use-flow.md",
     "checkpoint": true,
-    "how": "Aim at the likely biggest drop. Use their own nouns and action (meal stays meal); add no time words (tonight, tomorrow), daily habit or targets (under two minutes) unless given, else [ADD: confirm]. Name the one action that is the first win and reuse it; gloss it in file and plan message: 'the first moment it is useful: <their action>'. Gloss 'no-code stand-in' as 'a way to do this by hand until the product changes'. 3 to 5 steps; say what stays and changes. Unmentioned things (welcome email): 'if you send one [ADD: confirm]'. Tag product claims [ADD: confirm]. Pause for OK."
+    "how": "Aim at the likely biggest drop. Use their nouns and action; add no time words, daily habit or targets unless given, else [ADD: confirm]. Name the one first-win action, glossed once: 'the first moment it is useful: <their action>'. 3 to 5 steps; say what stays and changes. Tag product claims and unmentioned things (welcome email) [ADD: confirm]. The by-hand stand-in ('a way to do this by hand until the product changes') may use only messages and links they already have; never invent services such as booking for someone. Pause for OK."
    },
    {
     "id": "winback",
@@ -2269,7 +2269,7 @@
     ],
     "produces": "win-back-messages.md",
     "checkpoint": true,
-    "how": "3 short messages from the skill's re-engagement advice only; no cancel-flow or discount parts. Use their words for the action and product. [ADD: confirm] on timing, links, sender, product behaviour, and any subject line or sign-off implying 'all it takes', account closure or a last email. No invented offers, numbers or proof. Turn a quote into a question. Group: 'signed up [ADD: N] days ago and not yet at the first win'. Flag unknown email permission first. Each message: one plain ask and a closing line letting them say stop (unsubscribe line), glossed once."
+    "how": "3 short messages from the skill's re-engagement advice; no cancel-flow or discount parts. Group: 'signed up [ADD: N] days ago, not yet at the first win'. Describe only what exists today in their own words; phrase any proposed flow change as a question or tag that sentence [ADD: confirm built]. Never offer to do work for the reader (book, set up, call, send a sample) unless they gave that offer; the only asks are a reply with a reason, or a link. No invented offers, numbers or proof. [ADD: confirm] timing, links, sender. Avoid 'all it takes', account-closure or last-email wording. Flag unknown email permission first. End each with a stop line (unsubscribe), glossed once."
    },
    {
     "id": "test",
@@ -2296,10 +2296,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/fix-signup-to-first-use.zip",
-  "bytes": 90154,
-  "sha256": "5b2b628997ff83c75d4d477861d954f92ecbb48ab13296d99ed9def3fcc15960",
+  "bytes": 90286,
+  "sha256": "16cf4674b6acd1a534c39d1390efc11867127db86cdf54994ec9f7d3e64b30f9",
   "conductor_zip": "dist/recipes/conductors/recipe-fix-signup-to-first-use.zip",
-  "conductor_sha256": "b2473a934f27cbd619142633695473fbfc84756a5afeea6a466fc91f1cae35d9",
+  "conductor_sha256": "69914c77eb21d3322cb54e1f82400dc21d56ef6245c825d751544a3e1b2993d9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fix-signup-to-first-use.zip"
  },
  {
@@ -2359,7 +2359,7 @@
     ],
     "produces": "postmortem.md",
     "checkpoint": true,
-    "how": "Follow the skill. Third person; no 'you', 'the user' or revision notes (sourcing goes in chat). Only the user's facts, in the user's nouns ('people', not 'customers'); no added role, mechanism, tool, severity or source name. Put nothing in quotes the user did not write. Impact skipped: Duration [to confirm], no 'about N hours'. Keep who did what to whom ('Priya was asked for help'). Open questions only from gaps in the inputs (not time zone, not named people). Theories: only named. Cause: not yet confirmed; no 5 Whys. Gloss 'rolled back'."
+    "how": "Follow the skill. Third person; no 'you' or revision notes. Use only the user's facts and nouns ('people', not 'customers'); add no role, tool or severity. Quote nothing the user did not write. Impact skipped: Duration [to confirm]. Keep who did what to whom. Open questions only from input gaps. Cause: not yet confirmed; no 5 Whys. Gloss 'rolled back'. On a change request, edit the saved file in place, re-show all of it, and re-read it to restore any lost section. Save no copies."
    },
    {
     "id": "runbook",
@@ -2371,12 +2371,12 @@
     ],
     "produces": "runbook.md",
     "checkpoint": true,
-    "how": "Follow the skill. Numbered checklist, how to spot it, first checks, fixes. Commands, dashboards, thresholds only from the inputs, else [ADD]. Checklist steps only for fixes followed by recovery; a fix that did not help goes under 'Did not help last time', never in the numbered list. Escalate lists each named person or channel once as 'Name (was asked for help last time)'; no role, no [ADD]. Say 'reports came N min after the deploy', never 'first sign' or 'it started'. Do not say whether a runbook existed unless given. No invented teams or status pages."
+    "how": "Follow the skill. Sections: how to spot it, first checks, numbered fixes. Commands, dashboards, thresholds only from the inputs, else [ADD]. Number only fixes followed by recovery; one that did not help goes under 'Did not help last time'. Escalate: each named person or channel once as 'Name (was asked for help last time)'; no role. Say 'reports came N min after the deploy'. Say nothing about a prior runbook unless given. No invented teams. On a change request, edit in place and re-show all of it. Save no copies."
    },
    {
     "id": "actions",
     "skill": "documentation-and-adrs",
-    "goal": "Turn the postmortem's open questions and [to confirm] items into a short list of follow-up actions, and note which docs need updating.",
+    "goal": "Turn the postmortem's open questions and [to confirm] items into a short list of follow-up actions, note which docs need updating, and end with the one action to do first.",
     "takes": [
      "postmortem.md",
      "runbook.md",
@@ -2384,7 +2384,7 @@
     ],
     "produces": "action-items.md",
     "checkpoint": true,
-    "how": "Follow the skill. Open with one verdict line, e.g. 'Cause not yet confirmed; action 1 looks for it, the other 3 fill gaps.' Then a table: action, why, owner [to confirm], due date [to confirm]. Rows only from the postmortem's Open questions and [to confirm] items; none for a skipped input or a person's role. Invent no owners, dates, tickets or documents; do not guess which fix worked. End with one next action naming only what the inputs named, the one most likely to settle the cause. Repeat it in closing."
+    "how": "Follow the skill. One verdict line first, e.g. 'Cause not yet confirmed; action 1 looks for it.' Table: action, why, owner [to confirm], due [to confirm]; rows only from the postmortem's open questions and [to confirm] items. Invent no owners, dates or tickets. End the file with 'Next action:' naming only what the inputs named. Closing order: result line, folder, files, still open, then 'Do this first: <Next action, word for word>'. Related recipes follow in one line, never replace it."
    }
   ],
   "skills": [
@@ -2396,10 +2396,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/incident-postmortem-kit.zip",
-  "bytes": 36173,
-  "sha256": "5f2c1dba990131e07e403771c027dd4f68afcecbc3c92138002c222814d03457",
+  "bytes": 36127,
+  "sha256": "2fbc794f0e98d05fcf7fb31141760a609a9fd0f3cf15003419e3bae5071a6818",
   "conductor_zip": "dist/recipes/conductors/recipe-incident-postmortem-kit.zip",
-  "conductor_sha256": "03deb9996c3578fcad5054e3910ecae4191db0abfc01f8944efbc6813fe88346",
+  "conductor_sha256": "a50e0872666b2ef5c74e1eea9da2912890b69b8223eb06f9eab8496752cfa605",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/incident-postmortem-kit.zip"
  },
  {
@@ -2458,7 +2458,7 @@
     ],
     "produces": "architecture.md",
     "checkpoint": true,
-    "how": "Save in the folder the person names (state the full path), else ./inherit-a-codebase-output/. Write architecture.md for the next reader: no \"you\"; first line \"Part covered, as given by the person: ...\". The plan starts with the total line count (wc -l, a line counter) and a Will not do list (run code, change the project, review outside the named part, check live settings), then three headings only: Open in full, Open in part (line ranges), Search only. Each file sits under exactly one; a test file you view moves to Open in part. Read listed files to the end in chunks of about 250 lines; never write \"in full\" if any line was cut; if you cannot finish one, stop and ask. Git: if the first command fails, quote the error once, stop, and write that the rest was not tried. State only what files show (\"CLAUDE.md is named in .gitignore line 5; whether git tracks it [to confirm]\"). Data flow: at most 5 sentences, grouping scripts with the same job; downstream readers found by search go in Where things live as [to confirm: not opened]. Never write \"only\" without a search. Test command [not run]. Keep the file near 120 lines, one table row per script. In chat, name 3 things to check (part covered, files opened, run order), then ask which to re-check; ask nothing else. Gloss [to confirm] (not yet checked) and [not run]."
+    "how": "Save in the folder named (full path), else ./inherit-a-codebase-output/. Write for the next reader: no \"you\"; first line \"Part covered, as given by the person: ...\". Plan first: total line count (wc -l), a Will not do list, then headings Open in full, Open in part (line ranges), Search only. If the person asked how the scripts get run, list the top-level docs that give a run order (CLAUDE.md, README, Makefile) under Open in full, so the guide can say whether they match. Read listed files to the end in ~250-line chunks; never write \"in full\" if any line was cut. State only what files show, else [to confirm]. For a workflow file opened in full add a Runtime line: interpreter version, trigger, permissions, secrets passed. Run order: copy every step name, in order. Data flow: at most 5 sentences. Test command [not run]. If the first git command fails, quote the error once and note the rest was not tried. In chat, name 3 things to check (part covered, files opened, run order)."
    },
    {
     "id": "risks",
@@ -2470,7 +2470,7 @@
     ],
     "produces": "risk-list.md",
     "checkpoint": false,
-    "how": "Read-only: run no scripts, change no files. Run the test command only if the approved plan named it and the person said yes; else write [tests not run] and give the command. Use security-audit's SKILL.md as a checklist, not its scripts. State the threat model you assume. Read the whole CI workflow and every script that handles untrusted text; if one is too large, say so in the first paragraph. Number findings under Confirmed (\"the code does X at line N\") and To confirm (attacker reach, or \"can\", \"could\", \"may\"). Re-read every cited line; add the workflow step name. A headline must match its evidence (\"printed but exit status stays 0\", not \"hidden\"). A word like only, never, always needs a search of all files; else write \"mostly\" or name the part (\"in the skill-scope patterns\"); if one rule has several scopes, say so. A default of the CI tool (a later step skipped after a failure) is not Confirmed; put it in To confirm or leave it out. Write \"not opened\" only if no line was viewed. Reuse architecture.md's git results. Working safeguards go under \"What is already good\". End with a count line."
+    "how": "Read-only: run no scripts, change no files. Run the test command only if the approved plan named it and the person said yes; else write [tests not run]. Use security-audit's SKILL.md as a checklist; state the threat model assumed. Read the whole CI workflow and every script handling untrusted text. Number findings under Confirmed (\"the code does X at line N\", with workflow step name) and To confirm (attacker reach, or \"can\", \"could\", \"may\"). Re-open each cited range; if the quoted code is not on those lines, fix the number, or move the item to To confirm. For any claim about what a tool or git flag does (for example --filter, --depth, continue-on-error defaults), write it as To confirm with [to confirm], or leave it out. Do not state tool behaviour you did not see in the files, and do not put a Confirmed-style assertion inside a To confirm item. \"Only/never/always\" needs a search of all files, else \"mostly\". Reuse architecture.md's git results. Working safeguards go under \"What is already good\". End with a count line."
    },
    {
     "id": "ideas",
@@ -2496,7 +2496,7 @@
     ],
     "produces": "onboarding-guide.md",
     "checkpoint": false,
-    "how": "Write in one pass from the three files, following doc-coauthoring's SKILL.md without its interactive stages. Carry over every [to confirm]; add no new facts. Paths relative to the project root; say to share the three files with this guide. Where things live covers every top-level folder architecture.md names and the top-level files the scripts read, saying what each is for. How it flows copies architecture.md's Data flow. Quote the documented run order verbatim, name the file, say whether it matches. Runtime version and setup command only if earlier files state them, else [to confirm]. Carry over every precondition architecture.md gives for a command (for example \"after python3 scripts/recipes.py\") and say whether it writes files. Link risk-list.md; top 3 risks. First tasks: finishable alone, team decisions marked, none using a tool that failed in this session. No contrast phrasing. The guide ends at First tasks. Final chat in order: Result (count plus top Confirmed headline, no severity words unless risk-list.md ranks it); folder; 4 files; at most 3 open items; one next action the person can do alone (if none, say no solo task is possible until that tool works); one next-recipe offer. Gloss in brackets at first use every technical word (exit status: the number a program returns, 0 meaning success; symlink; ZIP folder prefix; tracked by git; function name: a named piece of code), or reword."
+    "how": "Write in one pass from the three files, following doc-coauthoring's SKILL.md without its interactive stages. Carry over every [to confirm]; add no new facts. Paths relative to the project root; say to share the three files with this guide. Where things live covers every top-level folder architecture.md names and the top-level files the scripts read. How it flows copies Data flow. How to run it: copy the architecture.md Run order section line for line (every step name, in order, none dropped, no \"then ...\" shortening). If the plan did not list the project's own run-order doc (CLAUDE.md, README, Makefile), say in the plan that you will open that one file in full to compare, or say the match was not checked; name the file and say whether it matches. Runtime version and setup command: from architecture.md's Runtime line, else [to confirm]. Say whether each command writes files and carry over its preconditions. Link risk-list.md; top 3 risks. First tasks: finishable alone, team decisions marked, none using a tool that failed. The guide ends at First tasks. Final chat in order: Result (count plus top Confirmed headline); folder; 4 files; at most 3 open items; one solo next action (if none, say so); one next-recipe offer."
    }
   ],
   "skills": [
@@ -2509,10 +2509,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/inherit-a-codebase.zip",
-  "bytes": 660093,
-  "sha256": "7de0e491f347c1d36938e9480710cd4ed8907333cf691e9681faaa48d68ceba6",
+  "bytes": 659498,
+  "sha256": "8b5458f503b4029ca3c91371923800845e45bf8cd3477193775bb705d9794d1b",
   "conductor_zip": "dist/recipes/conductors/recipe-inherit-a-codebase.zip",
-  "conductor_sha256": "7b0815001ad8b947fd2f7e1b16b2b65e64e0d1c9d23d2b83cfeb305663d95eca",
+  "conductor_sha256": "35a3792c9a2f543d89809eed3832402543009731022ede5a3fb5104bfd2d0ea0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
  },
  {
@@ -2835,7 +2835,7 @@
     ],
     "produces": "competitors.md",
     "checkpoint": false,
-    "how": "Search the web first (load the tool if deferred); cite sources. Copy names exactly as typed, lowercase too (top note: 'names as you typed them; check the spelling'). An unconfirmed name: retry once with the product name plus 'app', then [to confirm]. Never add a type or possession the person did not type. No names given: write no 'Name 1' rows; ask once 'Name any app you or a friend tried and quit (skip is fine)'. Still none: one web search for well-known <category> apps, listed under 'Found by search, not named by you' with sources, unconfirmed details [to confirm]; if that fails, write only the heading, a line that no names were given, and the Possible difference. Differences read 'Possible difference, to confirm'; no quality claims; platform only as given; how alternatives handle the key behaviour: [to confirm]. No positioning map. If you cannot search, say the real reason, never the run setup. Chat: one line on what the file holds and its full path (./launch-a-product-output/<file>); offer 'say show me <file>'; do not paste it."
+    "how": "Before saying you cannot look things up, call ToolSearch for web search or fetch, then try competitor-profiling, then competitive-intel. No names given: search the category once (product kind plus audience), list at most 3 results with source links, each 'found by search, to confirm', and say in the file that a search ran. Only if all three fail say 'I can't look things up here', naming what you tried; ask once for one line per name, filed under 'You said'. Names exactly as typed. Differences: 'Possible difference, to confirm'. Chat: one line, full path; offer 'say show me <file>'."
    },
    {
     "id": "positioning",
@@ -2901,7 +2901,7 @@
     ],
     "produces": "pitch-deck.pptx",
     "checkpoint": true,
-    "how": "Ask first who will see it. A vague answer ('mostly', 'idk'): name the assumption in one line ('I will build it for friends; say if investors will see it') and carry on. At most 8 slides (6 if inputs are thin), from positioning, competitors, concept and launch-plan only; the promise sentence appears on one slide only. Investors get a 'Still to fill in' slide (market size, business model, the ask); others drop it and put 'Not in this deck: market size, business model, the ask' in the closing note. Slides carry no process notes ([to confirm], spelling notes, harness labels like SIMULATED); those go in the closing note. Unchecked competitor details: one slide of names and one possible difference, or drop it. Quote the maker's words; no maker motive or 'I think...' they did not say. Undecided price: 'not decided'. Re-check for a slide-file builder once; if none, ask 'Shall I try installing one? (yes or no)' without naming libraries; else write pitch-deck.md with first line 'Outline only: paste into Keynote or PowerPoint.' Checkpoint: paste the whole file. A late change touching earlier files: update every file that states the old value, show the diffs, wait for a yes before closing. Finish with: one plain sentence on what they can do now (no list of file types, no word like 'empty'); the real folder path; in chat, the landing headline, the first line of each post and the 'Notes for you' lines, then ask them to say 'show me <file>' before pasting anything public; the 'Not in this deck' line if it applies; a line that dates are suggestions if no timeline was given; only blockers that really stop a launch, at most 3 (a sign-up tool and TestFlight may share a line; mention TestFlight or iPhone only if they did); 'Platform: Open question' unless given; the one best next action, offering 'Tell me X and Y here and I will update all the files'; then tags: [to confirm] check this fact, [ADD] you fill this in, [link]/[date] paste your own, [feature status at posting time: to confirm] check what works on the day."
+    "how": "Ask who will see it; if vague, state your assumption in one line and go on. At most 8 slides (6 if thin) from positioning, competitors, concept, launch-plan; promise on one slide; no process notes on slides. Investors get 'Still to fill in' (market size, business model, the ask); others get 'Not in this deck: ...' in the closing note. Undecided price: 'not decided'. No slide builder: write pitch-deck.md, first line 'Outline only: paste into Keynote or PowerPoint.' Checkpoint: paste the whole file; a late change updates every file, shows diffs, waits for a yes. Finish in this order: (1) one plain sentence on what they can do now, naming no next action; (2) folder path; (3) landing headline, first line of each post, 'Notes for you' lines; ask them to say 'show me <file>' before posting; (4) at most 3 real blockers; (5) the one best next action, one sentence naming the single concrete thing, ending 'Tell me X and Y here and I will update all the files'; (6) one line suggesting customer-interview-kit and pricing-page; (7) tags: [to confirm] check this fact, [ADD] you fill this in, [link]/[date] paste your own, [feature status at posting time: to confirm] check what works on the day."
    }
   ],
   "skills": [
@@ -2917,10 +2917,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/launch-a-product.zip",
-  "bytes": 356101,
-  "sha256": "89fe9a4ff029e581ea9dd938134a956aa85390513ec22772aa36fe8595f6e71d",
+  "bytes": 354807,
+  "sha256": "b7ef2aa5da159e40412892f6355c8fda76618d686d3e9df7543b25ef8ea4e7e2",
   "conductor_zip": "dist/recipes/conductors/recipe-launch-a-product.zip",
-  "conductor_sha256": "94d85af3b1149447b70dff0fb1e7c4c7b046ca5b3dbd56ef4a9a09b5e813556b",
+  "conductor_sha256": "d634fe31d9a65d09ef621ba408a86d17413a898f9ee6bd264955533176ded1a9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
  },
  {
@@ -3166,8 +3166,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/make-writing-human.zip",
-  "bytes": 415943,
-  "sha256": "60989f1441f8de679b22dfce906e925e08b3e7929d51e83254b302965f2c4743",
+  "bytes": 416846,
+  "sha256": "937e2fc7ebc292306a4cd42cc893c830c10ea228dca8264f5ac5871e1af5575a",
   "conductor_zip": "dist/recipes/conductors/recipe-make-writing-human.zip",
   "conductor_sha256": "ccb18e3465de741669890262fa1a4f973c78296c0a86959ee8b82e572a455064",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-writing-human.zip"
@@ -3235,7 +3235,7 @@
     ],
     "produces": "data-issues.md",
     "checkpoint": true,
-    "how": "Do not change the data. Use pandas if installed, otherwise plain Python. If the person only describes the file, ls the folder and offer matching names; never name a file you have not listed. Restate the question in one line and ask only what is missing (money or items; shop or product). data-issues.md opens with '[to confirm] means I am guessing; please say yes or no.' Then a table of at most 8 rows, one short sentence per cell: number, issue, rows (row numbers, never \"all\"; mention odd formats such as $-12.00), proposed fix. Merge small tidy-ups (dates, spelling, decimals) into one row. Gloss header, CSV and double entry on first use. Show the full file in chat. Compare rows ignoring the date; a repeat on another day (for example 3 and 4 March) is one line: \"a repeated-looking row on a different day\". Call a negative or blank amount by what it is, never a return or a sale unless the person said so. For each judgement item (repeat, date reading, left-out row) work out whether the top shop or product changes and say so in its fix cell (\"with this, Latte stays first; without it, Espresso wins\"). Put answer-changing items first. If a date reads two ways and only one fits the other dates, propose it and keep the row in the totals. Approved choices: copy their words exactly in quotation marks; when one reply covers several items write one line (All items: \"ok go with yours\"), never split it; \"(awaiting approval)\" until they answer. If they reject a fix, state its effect in one sentence; \"keep both\" is final, so ask one combined \"OK to continue?\". Use only the time period they named; otherwise \"in this file (1 to 7 March 2026)\". No code files in the folder."
+    "how": "Do not change the data. Use pandas if installed, else plain Python. If the person only describes the file, ls the folder and offer only names you listed. Restate the question in one line; ask only what is missing (money or items; shop or product). data-issues.md opens '[to confirm] means I am guessing; please say yes or no.' Then a table of at most 8 rows: number, issue, rows (numbers, never \"all\"), proposed fix; judgement items first. In each judgement fix cell say whether the top shop or product changes. For a blank amount give the break-even figure labelled with the scenario it assumes (for example 'over $117.00 at these totals; over $81.00 if 03/02/2026 is 3 February'), so the report can copy it intact. Name negatives and blanks by what they are, never as a return or sale unless the person said so. Compare rows ignoring the date; a repeat on another day is \"a repeated-looking row on a different day\". If a date reads two ways and only one fits the other dates, propose it and keep the row. Approved choices block: quote only words pasted verbatim from the reply; for a mixed reply, one line for the changed item plus `All other items: \"<exact words>\"`. Hedged approval: keep the hedge and ask one \"Is that a yes to items <list>?\". Write \"(awaiting approval)\" until they answer. If they reject a fix, state its effect in one sentence; \"keep both\" is final, so ask one combined \"OK to continue?\". Use only the time period they named, else \"in this file (1 to 7 March 2026)\"."
    },
    {
     "id": "clean",
@@ -3274,7 +3274,7 @@
     ],
     "produces": "report.md",
     "checkpoint": false,
-    "how": "Write the report in one pass from the files named; skip the skill's interactive stages. About 25 lines, one screen when printed. Line 1: the answer in two short sentences, one for the shop and one for the product, each with a clause for every judgement item that can change that winner (a repeated-looking row, a date reading, a blank amount that could pass the leader), for example \"Latte earns the most ($157.50) if 03/02/2026 is 2 March; otherwise Espresso.\" Then what to fix at the source as direct instructions that name the effect (\"check 03/02/2026: if it is 3 February, Espresso leads\"), then left-out rows in one short sentence each with the effect on the ranking. At most one table per question; skip scenarios the person already ruled out. Take figures from cleaned-data.csv. If summary.xlsx exists, list its expected totals and say it was not recalculated here; if not, write one line: \"No Excel file was built here; the totals above come from cleaned-data.csv.\" Never tell the person to open a file not in the folder. Call a negative or blank row by what it is; for a blank amount say the amount is unknown and what it would take to change the ranking; no 'unlikely'. Use the person's own wording for the time period. No contrast phrasing. End the file with: 'Draft for you to check before using for decisions.' In the chat closing, list 'Decided by you' and 'Still unknown (changes the answer)' separately, only genuinely unknown items under the second, and mention [ADD] only if one exists. Give the one next action first (find the missing fact, then re-run steps 2 to 4), then the related recipe."
+    "how": "Write in one pass from the named files; skip the skill's interactive stages. About 25 lines. Line 1: two short sentences, one for the shop and one for the product, each with a clause for every judgement item that can change that winner, for example \"Latte earns the most ($157.50) if 03/02/2026 is 2 March; otherwise Espresso.\" Every 'would need to be over $X' figure must come from the totals printed in the same sentence, or name its scenario (for example 'over $117.00 at these totals; over $81.00 if 03/02/2026 is 3 February'). Never put a closest-case threshold beside a headline figure from another case. Then fix-at-source instructions naming the effect, then left-out rows, one short sentence each with its effect. Use the person's own wording for the time period. No contrast phrasing. Never tell the person to open a file not in the folder. Take figures from cleaned-data.csv; if summary.xlsx exists list its totals and say it was not recalculated here, else write \"No Excel file was built here; the totals above come from cleaned-data.csv.\" For a blank amount say it is unknown, never 'unlikely'. End the file with: 'Draft for you to check before using for decisions.' In the chat closing, list 'Decided by you' and 'Still unknown (changes the answer)' separately, then one next action (find the missing fact, re-run steps 2 to 4), then the related recipe."
    }
   ],
   "skills": [
@@ -3286,10 +3286,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/messy-spreadsheet-to-report.zip",
-  "bytes": 218258,
-  "sha256": "a3efdf9247eefa8e997c20fadbc510d97128f9c2366f8f3df7cbf490e5b4258a",
+  "bytes": 217823,
+  "sha256": "121421cd6fb017fb2450c79262a8a7744fa74e9579fcd27ede04d9b98bf16f25",
   "conductor_zip": "dist/recipes/conductors/recipe-messy-spreadsheet-to-report.zip",
-  "conductor_sha256": "5ef217a08a93f084651bc2fc87e26dbca3c12bb99422b169584133292c0ab292",
+  "conductor_sha256": "25e455496518fd0cdaa477339350b29610db9e6724dac8df5eb59e9d0e375f29",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/messy-spreadsheet-to-report.zip"
  },
  {
@@ -3309,7 +3309,7 @@
    },
    {
     "name": "fixed_dates",
-    "ask": "Is anything fixed in time this week, like a deadline, an appointment, or work or classes at set times? Example: \"dentist Wednesday 5 pm, rent due Friday, cafe shift Tue and Thu 4 to 9 pm\". Include the start and end times of any shift. You can paste a message with dates in it (a rota, an email) and I will pick out the dates. If you are not sure of a date, say \"not sure\" and I will ask you to check it first. Skip it if nothing is fixed; I will ask one or two quick things instead.",
+    "ask": "Is anything fixed in time this week, like a deadline, an appointment, a bill or renewal, a birthday or gift with a date, or work or classes at set times? Example: \"dentist Wednesday 5 pm, rent due Friday, cafe shift Tue and Thu 4 to 9 pm\". Include the start and end times of any shift. You can paste a message with dates in it (a rota, an email) and I will pick out the dates. If you are not sure of a date, say \"not sure\" and I will ask you to check it first. Skip it if nothing is fixed; I will ask one or two quick things instead.",
     "required": false
    },
    {
@@ -3347,7 +3347,7 @@
     ],
     "produces": "what-matters.md",
     "checkpoint": false,
-    "how": "Follow the skill's SKILL.md; ask at most 2 questions, one at a time, in plain words; none if the inputs answer them. Use input wording and examples as written. If hours are missing ask first: 'Do you have work or classes at set times this week? If yes, which days and hours?' Never assume a job; ask missing facts open, no guess. Never ask them to look something up now: mark it [to confirm]. Quote only their exact words; top 3 only from their signals. Write what-matters.md: the list, dates, time per day, top 3, their hints. Invent nothing. Head: 'Starter = the first tiny job of the day. [to confirm] = a gap only you can fill. .md = plain text any notes app opens.' Say that once in chat, with 'checkpoint = a pause where you read the whole file and change anything'."
+    "how": "Follow the skill's SKILL.md; ask at most 2 plain questions, one at a time, none if inputs answer them. If hours are missing ask: 'Do you have work or classes at set times this week? If yes, which days and hours?' Never assume a job; mark gaps [to confirm]. Quote marks only around text copied letter for letter from their messages; else write the signal unquoted (Car insurance: you said it runs out soon). Never write 'your words' for a paraphrase or add a feeling (panicking, worried) they did not state. Top 3 only from their signals. Head: 'Starter = the first tiny job of the day. [to confirm] = a gap only you can fill. .md = plain text any notes app opens.' Say that once in chat, with 'checkpoint = a pause where you read the whole file and change anything'."
    },
    {
     "id": "break-down",
@@ -3359,12 +3359,12 @@
     ],
     "produces": "small-steps.md",
     "checkpoint": true,
-    "how": "Follow the skill's SKILL.md, keeping only small, ordered steps; skip files, tests and tasks/ folders. Top line: 'Repeat as needed: do this block once for each topic or part you have left.' Per item: steps of 5 to 30 minutes, a 'done looks like' line, the smallest first step marked. Use their words for the parts; write topics or parts, never chapters or sections. Invent no counts; for an unknown count write 'You said X. How many are left: [to confirm]'. Say 'if you have' for things that may not exist. Offer the top-3-only view once, and only after they say it is a lot. Write small-steps.md only."
+    "how": "Follow the skill's SKILL.md: small ordered steps only; no files, tests or tasks/ folders. Top line: 'Repeat as needed: do this block once for each topic or part you have left.' Per item: steps of 5 to 30 minutes, a 'done looks like' line, smallest first step marked. Use their words for parts, never chapters or sections. Quote marks only around text copied letter for letter from their messages; never write 'your words' for a paraphrase or add a feeling they did not state. Unknown count: 'You said X. How many are left: [to confirm]'. Say 'if you have' for things that may not exist. Offer the top-3-only view once, only after they say it is a lot."
    },
    {
     "id": "week-plan",
     "skill": "i-have-adhd",
-    "goal": "Lay the steps across the week with an easy starter task each day, plus a gentle plan for a bad day.",
+    "goal": "Lay the steps across the week, top-3 send/buy/reply steps by day 2, with an easy starter each day, plus a gentle plan for a bad day.",
     "takes": [
      "what-matters.md",
      "small-steps.md",
@@ -3372,7 +3372,7 @@
     ],
     "produces": "week-plan.md",
     "checkpoint": true,
-    "how": "Apply the skill's rules to this file only; never mention ADHD. One-line summary; if 30 min a day was assumed, add 'This is a guess: tell me your real time and I will redo the week'. Reuse small-steps.md minutes and [to confirm] tags; unknown content is a 'decide what to ask' step, never a send. Label days Day 1, Day 2 or weekdays, never 'today'. Top priority first; cost-of-delay items on day 1; an unsure top-3 date's check is day 1's starter. The step cap never drops a top-3 item. Each day: starter under 10 min, then steps. Not planned items get no step anywhere, bad day included; reason in their words, else 'did not fit'. Bad day: 3 one-action steps under 10 min, no calls or sends, smallest first step only, 'if you have' for notes. No choices. Head: 'Written outline only: not added to any calendar'. Chat ending replaces the generic summary: Check these first (max 3, copied), the file's first line as next action, one folder path; no Result, Files or Still open list."
+    "how": "Apply the skill's rules; never mention ADHD. Head: 'Written outline only: not added to any calendar'. If 30 min a day was assumed add 'This is a guess: tell me your real time and I will redo the week'. Budget = stated time, else 30 min. Reuse small-steps.md minutes and [to confirm] tags. Label Day 1, Day 2; each day a starter under 10 min, then steps. Before saving, list each top-3 item and the day of its send/buy/reply step; if its date is unknown or soon and that step is after Day 2, move it to Day 1 or 2 (short steps first, long ones later, within budget). Bad day: 3 one-action steps under 10 min, no calls, sends or choices. Add no feeling they did not state."
    }
   ],
   "skills": [
@@ -3384,10 +3384,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/plan-my-week.zip",
-  "bytes": 32075,
-  "sha256": "8c20e4b00e26c3ffbb9e62c0028d0604070b98af422be2b0465259b77db8f473",
+  "bytes": 31926,
+  "sha256": "37a94af60a2d8b240f03102ae7d45b446680f3ce28e1f9b0e01eac31f4afdb22",
   "conductor_zip": "dist/recipes/conductors/recipe-plan-my-week.zip",
-  "conductor_sha256": "6545458b14d20d3267fd35fa5f6ed3059a741d358d541ec3872d4a4533fece35",
+  "conductor_sha256": "d549954a78865b96e9bc04bfc4c93a80d3639208985f349b4427a3ec9ac21208",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/plan-my-week.zip"
  },
  {
@@ -3537,7 +3537,7 @@
    },
    {
     "name": "project_facts",
-    "ask": "Tell me what you remember about this project, in any order and in your own words. Useful things: the company or app name, roughly how long it took (a month or a year is fine), what was going wrong, who you worked with, what you did yourself, what you tried, and what changed afterwards. Numbers help; if you are not sure of one, say \"not sure\" and give your best guess. Say \"skip\" for anything you do not remember.",
+    "ask": "Tell me what you remember about this project, in any order and in your own words. Useful things: the company or app name, your job title during this project (it may differ from your current job), how long the project took (a month or a year is fine), what was going wrong, who you worked with, what you did yourself, what you tried, and what changed afterwards. Numbers help; if you are not sure of one, say \"not sure\" and give your best guess. Say \"skip\" for anything you do not remember.",
     "required": true
    },
    {
@@ -3583,7 +3583,7 @@
     ],
     "produces": "case-study.md",
     "checkpoint": true,
-    "how": "Role line on its own line, in their words. Use only their nouns and verbs: no intensifier, frequency word, place, plural or count they did not give; mark unknowns [ADD]. Timeline only from a stated project length; if none, [ADD] and do not say you have a question. [ADD: confirm] on estimated figures. Image spots: [IMAGE: what to show]. Quote the saved [ADD] count. With under 4 facts, state each once and mark the rest [ADD]; never repeat a sentence across sections. Over 5 blanks, offer once the top 3 as separate short questions: goal (one line is enough), result detail, process detail. No contrast phrasing."
+    "how": "Role line on its own line: only the job they held during this project, in their words; if they gave only their current job, write Role: [ADD: your job title during this project], never 'I was in <current job>'. Use only their nouns and verbs, title too: no intensifier, plural, count or time span they did not give (keep 'early' or 'first month', never weeks or days); else [ADD: how early they cancelled]. [ADD: confirm] on estimates (explain once in chat: a figure from your guess, check it or give the real one). Image spots: [IMAGE: what to show]. Over 5 blanks, offer once the top 3 as short questions: role during project, goal, result detail. No contrast phrasing."
    },
    {
     "id": "voice",
@@ -3607,7 +3607,7 @@
     ],
     "produces": "portfolio-page-plan.md",
     "checkpoint": false,
-    "how": "One-page plan for the target role; no code. The file has no glossary; in chat before it, gloss on first use: hero (top block of the page), card (tile on the work grid), tag (tile label), [to confirm] (I reworded this: pick mine or yours). Cover every section of case-study-final.md; mark blanks; Open items asks about photos; no-photo option per visual. Cite the user's exact words; add no 'looked at', 'researched', 'then', 'former', 'best work' or 'failed'. Reworded card line, tag or goal: [to confirm] plus one alternative in their words. Read time: words minus '---', 200 a minute. If blanks are filled later, update case-study.md, case-study-final.md, then this plan, and say all three changed. End in five lines, no 'Still open' list: result; folder; 'Do this first:' name who to ask (a teammate they named, a dashboard or a report) for counts, such as how many started and finished, in the weeks before and after; if none of the top 3 was answered, ask the goal once as one line; 'Not yet done: N blanks, N to confirm'; the next recipe, for after the blanks are filled."
+    "how": "One-page plan for the target role; no code. In chat first, gloss hero (top block), card (work-grid tile), tag (tile label), [to confirm] (I reworded this: pick mine or yours). Cover every section; mark blanks; Open items asks about photos; no-photo option per visual. Cite their exact words; no Role claim unless filled; never add 'looked at', 'researched', 'then', 'former', 'best work', 'failed'. Reworded line, tag or goal: [to confirm] plus one alternative in their words. Read time: words minus '---', 200 a minute. After saving, when the person answers any blank or the goal, never defer or ask permission: write their words into all three files at once (grammar only; 'fix stuff faster' becomes 'I wanted to fix stuff faster'), remove that blank and its [to confirm], recount, reply 'Updated all three files: <what changed>. Not yet done: N blanks, N to confirm.' Loose or short answers still count. First summary ends in five lines: result; folder; 'Do this first:' who to ask for before and after counts; the goal question once if unanswered; 'Not yet done: N blanks, N to confirm'; next recipe."
    }
   ],
   "skills": [
@@ -3619,10 +3619,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/portfolio-case-study.zip",
-  "bytes": 291319,
-  "sha256": "346ffa1ca81ae36f08adbfe2ac8e8a673b8f4b669855ff3e1fb0169560eeb1f3",
+  "bytes": 291479,
+  "sha256": "1219054810f3e72c7042aa6909b8ebfea9d6ae01f246cddedfbc9c48212b5bf2",
   "conductor_zip": "dist/recipes/conductors/recipe-portfolio-case-study.zip",
-  "conductor_sha256": "508b4e4734eb47c2ce8c6a813229a48b3a912354b9ddd85179a8138a95741095",
+  "conductor_sha256": "0b092721beb7948d3708fa7a668508bc6bbc80d1d117fbf18efa10647f51f629",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study.zip"
  },
  {
@@ -3685,7 +3685,7 @@
     ],
     "produces": "review.md",
     "checkpoint": true,
-    "how": "Probe only on a copy, say so, edit nothing. Name the folder and diff you reviewed and where each came from; cite no file the person did not name unless you say you found it. Legend first (Critical blocks merge, Required must fix, Suggestion optional, Nit style). Label findings, cite new-file lines. Run tests once, state the result in words. Quote only typed words, hedges kept beside them; inferences go under 'My reading, [to confirm]', never adding who gets an alert. Report each case the goal names, even when fine. If a value may be missing, ask in plain words with an example ('no qty key at all, or qty set to nothing?') and use the answer. A finding resting on an unconfirmed memory is 'Required [to confirm]'. Say once that [to confirm] marks a detail I could not check. Ticket ID only: ask once for its text. End with a verdict; stop for approval unless pre-approved."
+    "how": "Edit nothing; probe only on a copy. Name the folder and diff reviewed and where each came from. Legend first (Critical, Required, Suggestion, Nit); cite new-file lines. Run tests once, state the result in words. Quote only character for character, hedges inside; otherwise paraphrase and name the source. Write 'pasted' only if a paste happened. Add a 'Hedged by the user' line copying any hedge on the ticket ID or a number; later steps must copy it. 'Cases the goal names' lists only cases the goal text names. Inferences go under 'My reading, [to confirm]'. Ticket ID only: ask once for its text. End with a verdict; stop for approval."
    },
    {
     "id": "cleanup",
@@ -3711,7 +3711,7 @@
     ],
     "produces": "pr-description.md",
     "checkpoint": false,
-    "how": "Write pr-description.md only, using the skill's template. Open the Summary with the ticket ID as given (for example CAFE-31), say if its text was unavailable, and carry goal hedges unchanged; hedged numbers stay [to confirm]. Give Blast radius and Door one-sentence glosses (Door: whether reverting undoes the merge). Write each as 'not checked [to confirm]' unless callers, stored data and diff were checked; never small, medium or large without a search. Call code new only if the diff shows it. Evidence: the final tests by what each checks; never drafts or 'failed before'. No pseudo-code. How to check: test command from the repository root, expected result, no personal paths. No PR, no push. No contrast phrasing. End the file and the chat with the full folder path once, as it exists, edited files by full path, and next action: run git diff, commit, paste pr-description.md into the PR (apply the copy first if the real project was not edited). Offer another recipe only with one reason fitting this run's decisions, never for a finding left alone."
+    "how": "Write pr-description.md only, from the skill's template; Summary in plain sentences, no fenced block. Copy the ticket ID with the user's hedge from review.md's 'Hedged by the user' line, e.g. SHOP-12 [to confirm: you said \"i think\"]; never write a hedged ID bare in Summary, Evidence or title. Door and Blast radius get one plain sentence each and end with [to confirm] unless callers, stored data and a real diff were all checked; never state 'two-way' or 'stores no data' as fact otherwise. Write: Door: probably two-way (a revert should undo it) [to confirm: callers and stored data not checked]. Evidence: final tests by what each checks. How to check: test command from the repo root, no personal paths. No PR, no push. End with 'Where things are': Folder; Edited files (full paths); Next: run git diff, commit, paste this file into the PR (apply the copy first if the real project was not edited)."
    }
   ],
   "skills": [
@@ -3723,10 +3723,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/pr-review-and-cleanup.zip",
-  "bytes": 47225,
-  "sha256": "9635070f48cbc2c8f0af7cac34316ecb265de9bf5cab7a7c9a5585a969eaec8d",
+  "bytes": 46831,
+  "sha256": "5f6a71c21d38e74cb232f1dcabbc9fa57072aae901638da952cb33d219ee088a",
   "conductor_zip": "dist/recipes/conductors/recipe-pr-review-and-cleanup.zip",
-  "conductor_sha256": "56b67194ebed7a4b6580c8258bd332a8d764ec0a2778312d75ad71a43814d041",
+  "conductor_sha256": "73372f501a3955cfafbc8037db24e78339101f454a6e1ec8a7e726ca972a9a85",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pr-review-and-cleanup.zip"
  },
  {
@@ -3891,7 +3891,7 @@
   "inputs": [
    {
     "name": "project_path",
-    "ask": "Reply with the folder first; it is the only required answer. Which folder on this computer holds your web app's code? Example: /Users/you/work/my-app. It must be code you own or are allowed to review. If I cannot open the folder, I will ask you to paste the main files instead. Note: I only read code; I cannot see your host or database, and a clean result does not mean safe.",
+    "ask": "Reply with the folder first; it is the only required answer. Which folder on this computer holds your web app's code? Example: /Users/you/work/my-app. It must be code you own or are allowed to review. If I cannot open the folder, I will ask you to paste the main files instead and save the results in the folder we are working in. Note: I only read code; I cannot see your host or database, and a clean result does not mean safe.",
     "required": true
    },
    {
@@ -3937,7 +3937,7 @@
     ],
     "produces": "security-findings.md",
     "checkpoint": true,
-    "how": "Read-only: never run the app or probe live sites. Follow the skill's SKILL.md in guidance mode. Title the file with the folder name; name the app type only in the [to confirm] app line. Number findings F1, F2... each with file, line and a harm example the code supports; name what could be stolen only if the code shows where it is kept. Gloss each term once in one plain sentence about their app (SQL injection, route, environment variable). Under Not checked, name missing required files (db.js, package.json) and ask for them once at the checkpoint."
+    "how": "Read-only: never run the app or probe live sites. Follow the skill's SKILL.md in guidance mode. Number findings F1, F2... each with file, line and a harm example the code supports. Gloss each term once. Name missing files under Not checked. If project_path cannot be opened and code is pasted, save to ./pre-launch-security-check-output/, run pwd, and print that real absolute path in the plan and ending. Never write placeholder paths like /Users/you; if nothing can be written, say so and paste each file in full."
    },
    {
     "id": "fixes",
@@ -3950,7 +3950,7 @@
     ],
     "produces": "fix-list.md",
     "checkpoint": true,
-    "how": "Follow the skill's SKILL.md. Order fixes most to least harmful, citing finding ids. Each: exact file and line, a plain what-could-go-wrong example, a short change covering every route its finding lists, and its [to confirm]. When two fixes touch one line (login query, password hashing), say which goes first and show the final form once. Gloss in brackets (route, operator precedence). Never invent numbers, columns or roles. Do not edit files; applying a fix is a separate step."
+    "how": "Follow the skill's SKILL.md. Order fixes most to least harmful, citing finding ids. Each: file and line, a plain what-could-go-wrong example, the minimal change covering every route its finding lists, and its [to confirm]. Snippets must not add settings, numbers or behaviours the original code lacks (token lifetime, bcrypt cost, rate-limit counts): leave them out or use a named placeholder marked [to confirm: your choice]. Give no minutes or hours. If two fixes touch one line, say which goes first and show the final form once. Do not edit files."
    },
    {
     "id": "checklist",
@@ -3964,7 +3964,7 @@
     ],
     "produces": "prelaunch-checklist.md",
     "checkpoint": true,
-    "how": "Follow the skill's SKILL.md. Open with ready or not yet; the blocker list names every Must do item with its harm. Tick-box items tied to a fix number, keeping its [to confirm]; [ADD] if host or domain unknown. Each test fails before the fix and passes after, with full steps: log in with curl, send the token as -H \"Authorization: Bearer <token>\", make two accounts via the register route; never a live site; no invented counts. If the data has no route to create it, 'ask me to run it on a test copy'; missing file: 'cannot run until <file> exists'. npm audit: [not run] without a terminal. End with one next action, once: 'add <missing files>, then say apply fix 1', or 'apply fix 1', or 'later' with the plan's exact folder path."
+    "how": "Follow the skill's SKILL.md. Open with ready or not yet; list each Must do item with its harm. Tick-box items tied to a fix number, keeping its [to confirm]; [ADD] if host or domain unknown. Each test gives starting state and exact result before and after, possible with the fix-list code; if fixes share code, test the later with only earlier fixes applied. Use curl with -H \"Authorization: Bearer <token>\", two accounts via register; never a live site. No route to create data: 'ask me to run it on a test copy'. npm audit: [not run] without a terminal. Add no numbers or settings the fix list lacks; give no minutes or hours. End with one next action and 'Folder: <real absolute path>'."
    }
   ],
   "skills": [
@@ -3976,10 +3976,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/pre-launch-security-check.zip",
-  "bytes": 671619,
-  "sha256": "38c32b7bf3165f857596f19997b528dc4a9fd2dbd29ae0a3b0e4faca7e4f0657",
+  "bytes": 671663,
+  "sha256": "d3845f1caf825d1ff89e501242fcad2ac442b108d5ad746f820e0380ee6798ad",
   "conductor_zip": "dist/recipes/conductors/recipe-pre-launch-security-check.zip",
-  "conductor_sha256": "7638644d0e843936252a9596c9aee5ee8d53dd1217ec5b8105e3b9f95b2f54fc",
+  "conductor_sha256": "eb667d0a8405cb51fbbcc5475d63060ff0d5c59e346c08b480fb6e02ea354f61",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pre-launch-security-check.zip"
  },
  {
@@ -4047,7 +4047,7 @@
     ],
     "produces": "pricing-plan.md",
     "checkpoint": true,
-    "how": "Write pricing-plan.md directly; no web search. Use only competitor prices given; mark others [to confirm]. Label prices 'starting price, not final'. 'What decides the plan' is your choice, so label it assumption; say plainly 'each plan covers a size range and everyone in it pays the same', with an example. If customer sizes are unknown, ask once roughly how big they are before setting edges (edges are assumptions). No price given: say 'I have no basis for a number', give one start and how to move it ('if most say yes without hesitating, go higher'), labelled assumption. One price given: the other is a stated rule ('about twice Starter'). Free customers: their words only; a hedge stays [to confirm], say once 'say yes or no and I will remove it'. Invent no limits or features."
+    "how": "Write pricing-plan.md directly; no web search. Use only given competitor prices; others [to confirm]. Label prices 'starting price, not final'. Name the plan basis in plain words (\"what decides which plan a studio is on\"); each plan covers a size range, all in it pay the same, with an example. In 'What you charge for' and 'Why these numbers' give only reasons from the person's own words, quoted; never write 'your brief says...' unless it did. No price basis: write only 'I have no basis for a number; this is a starting guess to test'; cite no rules of thumb or market ranges. Unknown customer sizes: ask once. Hedged facts ('i think', 'like 10') stay [to confirm: you said \"i think\"] until an outright yes or no; list each under Open, never 'Nothing open'. Invent no limits."
    },
    {
     "id": "guarantee",
@@ -4072,7 +4072,7 @@
     ],
     "produces": "pricing-page-copy.md",
     "checkpoint": true,
-    "how": "Write pricing-page-copy.md in one pass: page text and one plain situation line only; put notes and the SKILL.md read/skipped list in chat, not the file. Drop [to confirm] on decisions settled in steps 1 and 2. Use only facts from the files and brief; feature lines use the person's own verbs; no invented counts, testimonials or results. Where proof is missing write [NEED: ...] and explain it once ('a real quote or number goes here'). One flag per claim, beside it; plans differing only by size share one feature list. Keep an unconfirmed price basis or billing period out of the headline. Same plan names as pricing-plan.md. Plain buttons ('Choose Starter'); no contact button or testimonial block unless inputs call for one. End with one line on how to pick a plan. Checkpoint: at most 5 open decisions, each once. If wording changes, re-show every changed file in full."
+    "how": "Write pricing-page-copy.md in one pass: page text and one plain situation line only; put notes and the SKILL.md read/skipped list in chat. Drop a [to confirm] flag only when the person gave an outright yes or no on it. Copy every flag still listed under Open in pricing-plan.md and guarantee.md (hedged sizes such as \"like 10\", \"i think\") onto the same claim here; before saving, check each Open item appears as a flag in the file. Use only facts from the files and brief; feature lines use the person's own verbs; no invented counts, testimonials or results. Missing proof: [NEED: ...], explained once. One flag per claim, beside it; plans differing only by size share one feature list. Keep an unconfirmed price basis or billing period out of the headline. Same plan names as pricing-plan.md. Plain buttons ('Choose Starter'). End with one line on how to pick a plan. Checkpoint: at most 5 open decisions, each once. If wording changes, re-show every changed file in full."
    },
    {
     "id": "test",
@@ -4085,7 +4085,7 @@
     ],
     "produces": "price-test-plan.md",
     "checkpoint": false,
-    "how": "Write price-test-plan.md in plain English: one question, the versions, what to count, how many people, when to stop. If traffic is given, ask first whether sign-ups are paid or free; state the assumed rate and the size of change in plain words (e.g. 'if 3 in 100 visitors sign up and you want to notice 4.5 in 100'); say which figures are guesses. If traffic is blank, too low, or customers are few: name no counts; say only that a page test needs far more visitors than you have; 'stop after 10 to 15 conversations'. Find those owners by asking current customers who they know, or in a community the person is in; ask each how big they are so the size ranges can be checked. Show each person one set of prices; ask 'would you choose a plan today: yes, maybe or no?' first, the expected price after. This shows direction, not proof. Never invent a second price. Use the same direction word in the file and in chat. Leave out any 'clean version' section; offer it in chat only. Final chat message, about 8 lines: one result line (guesses named; hedged items stay hedged), folder path, one first action ('write 10 names tonight'), one decision (the biggest guess, not the refund), open [to confirm] items listed once. Show the file once, no second dump. Then customer-interview-kit and competitor-teardown; say which fixes the weakest guess first. Name the parts of SKILL.md read and skipped."
+    "how": "Write price-test-plan.md in plain English: one question, the versions, what to count, how many people, when to stop. If traffic is given, first ask whether sign-ups are paid or free; state the assumed rate and size of change in plain words (e.g. 'if 3 in 100 visitors sign up and you want to notice 4.5 in 100'); say which figures are guesses. If traffic is blank, too low, or customers are few: name no counts; say a page test needs far more visitors than you have; 'stop after 10 to 15 conversations' with owners found via current customers or a community; ask each their size. Show each person one set of prices; ask 'would you choose a plan today: yes, maybe or no?' first, the expected price after. Direction, not proof. Never invent a second price. Same direction word in file and chat. No 'clean version' section; offer it in chat only. Show the file once. Final chat message, all in that one message, exactly: 'Result: <one line, guesses named, hedged items still hedged> / Folder: <path> / Files: <list> / Open: <each [to confirm] once> / First thing to do: <one concrete action, e.g. write 10 names of owners tonight> / One decision: <the biggest guess, not the refund> / Next recipes: customer-interview-kit and competitor-teardown, saying which fixes the weakest guess first'. Do not wait to be asked; if the first action and decision are not in this message, the run has failed. Name the SKILL.md parts read and skipped."
    }
   ],
   "skills": [
@@ -4098,10 +4098,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/pricing-page.zip",
-  "bytes": 121809,
-  "sha256": "7a8fe45fdb915cd206b58a478d853409f20414cd4097d7c4cc355e1a92e59d25",
+  "bytes": 121947,
+  "sha256": "d73e78357725b7fc68bd083ea597497776b4de2b0304991b821ec2537307771a",
   "conductor_zip": "dist/recipes/conductors/recipe-pricing-page.zip",
-  "conductor_sha256": "5a0b1bab6129f8de7b1777ec04e45ac1f266417ae9dc7e2af036a1048e1ec002",
+  "conductor_sha256": "b4180a1ac0e01010484761496d02e9bfb3c19081fb6fd32c62d19ba543f7b280",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
  },
  {
@@ -4182,7 +4182,7 @@
     ],
     "produces": "posts-draft.md",
     "checkpoint": true,
-    "how": "Say once: 'I only write files into one folder. Nothing is posted, sent or scheduled.' Ask at most 2 questions, none about formats if newsletter only. Start with a table titled 'Part of your piece'. Write only formats that fit where she posts; title each piece with a platform she listed and gloss any carousel or quote post in its heading; scripts '(optional)', with 'Words to say:' first. Source under about 300 words and already sent: say its real word count and offer the pointer plus at most two notes, each making sense alone and naming the subject. Never split the source into consecutive chunks that reprint it; no numbered list unless it has four or more separate steps. Copy the source's verbs, tenses, hedges ('mostly') and connectives exactly; no why-it-worked lines, contrast phrasing or advice-as-commands. After a requested change, say what changed and ask 'Fine to go on?'."
+    "how": "Say once: 'I only write files into one folder. Nothing is posted, sent or scheduled.' Ask at most 2 questions. Start with a table 'Part of your piece': Post, Part used, Source sentences reused (name every one, or 'none'; at most 1 per post). Write in new words; open with a question or the strongest figure and vary the order; a post may merge two points. The carousel, numbered series and video scripts count as posts: compare each picture, slide or message line by line with the source. A line that keeps a source sentence's verb phrase with a word or two changed (for example dropping 'I') is reused. A carousel listing the source's points in the source's order is a slice: reorder, merge two, or open with the strongest figure. Use only facts from the source, voice_sample or her answers; delete claims about her readers unless the source states them. Never promise later posts. Fewer than four separable ideas: write fewer, say so. Title each piece with a platform she listed; gloss carousel and quote post. Sent source under about 300 words: say its word count, offer the pointer plus at most two notes. After a change, say what changed and ask 'Fine to go on?'."
    },
    {
     "id": "newsletter",
@@ -4196,7 +4196,7 @@
     ],
     "produces": "newsletter-section.md",
     "checkpoint": false,
-    "how": "Piece 9 is the section; piece 10 the subject lines or headings. Source already in her newsletter and under about 300 words: piece 9 is a pointer, not a retelling: one or two quoted source sentences, at most about 60 words in all, plus one reason to read it in the source's own words (no season, place or time words the source lacks). Point back with the link, else write 'It was in an earlier issue [ADD: link to find it]'; 'last issue' only if she said so. If it goes inside her usual issue, write three section headings, not subject lines (a subject line belongs to a separate send), and mark '[to confirm: inside an issue on another topic, or as its own email?]'. Headings keep the source's verbs and repeat neither its title nor the quoted line. Never mention a blurb unless she named a profile. Otherwise piece 9 is 150 to 250 words (100 to 250 if the source is under about 500); recount after the final edit. Copy the source's verbs, tenses and connectives exactly; no contrast phrasing or staccato fragments; match voice_sample."
+    "how": "Piece 9 is the section; piece 10 the subject lines, or three section headings if it goes inside her usual issue (then mark '[to confirm: inside an issue on another topic, or as its own email?]'). Source already sent and under about 300 words: piece 9 is a pointer of at most 60 words: one or two quoted source sentences plus one reason to read it in the source's own words; point back with the link, else '[ADD: link to find it]'. Otherwise piece 9 is 150 to 250 words; recount after the final edit. Never promise future posts, a series or a follow-up; state only facts from the source, voice_sample or her answers. Keep the source's verbs and connectives; match voice_sample."
    },
    {
     "id": "graphics",
@@ -4227,7 +4227,7 @@
     ],
     "produces": "ten-pieces.md",
     "checkpoint": true,
-    "how": "Number the pieces and edit in her voice (voice_sample, source_piece). Replace contrast lines and runs of short fragments with a plain statement in the source's words, or delete them; remove why-it-worked lines; keep 'mostly' and the source's connectives. Never change meaning or add facts. Say 'tightened' only for named pieces actually changed. Fewer than ten: renumber 1 to N. Dates as she gave them; if she gave a weekday only and is unsure which, keep her words ('Thursday, not sure which') and mark the date [to confirm]. Table: Day 1 is her next send day; no two for one platform on consecutive days; piece 10 on piece 9's day; the 'Where' column carries piece 9's [to confirm] about inside an issue or its own email. Volume number: order only that many, the rest under 'Saved for later issues'. Newsletter only, source under about 300 words and already sent: one table row (the pointer); everything else under 'Saved for later issues' (written, not scheduled) with 'Paste one into a later issue, a few weeks on, as a reminder.' If every saved piece only re-quotes the sent article, say so and recommend sending only the pointer. Stop message before the file, three lines: 'You get N pieces, not ten: 1 to send on <day>, the rest saved.' / 'The pointer is X words and repeats an issue you already sent; the three headings are only choices for it.' / 'The table is at the top of the file.' Print the '[square brackets]' top line only if the file has a bracket. After the file ask 'Is this fine, or do you want any piece changed?'. Closing: say if wording is unchanged; files in order (ten-pieces.md first), graphic-briefs.md is instructions only; folder path (actually run pwd and print its output); gloss on first use [square brackets] (something I could not know), Saved for later issues, quote post, cover image, carousel, 'link in bio'; list each [to confirm] she can answer (never colours and fonts for newsletter only); end with one next action (send the pointer on its day). Suggest seo-article-from-keyword only if she has a website or blog, content-week only if she posts regularly, make-writing-human only if she gave a voice sample and the pieces sound stiff; otherwise say nothing about recipes."
+    "how": "Number the pieces and edit in her voice. Replace contrast lines and runs of short fragments with a plain statement in the source's words, or delete them; remove why-it-worked lines; never add facts; say 'tightened' only for pieces changed. Delete future-tense promises. Final check, run again on ten-pieces.md after tightening: for every post, carousel picture, series message and quote, list the source sentences it matches with a word or two changed. If more than one, rewrite in new words or cut it. Then correct the 'Part of your piece' table in posts-draft.md so its counts match the final text; do not say the check passed until it does. If you removed a claim not in the source, say so in the stop message before the file. Copy each changed piece back into posts-draft.md and newsletter-section.md, else say only ten-pieces.md is final. Table: Day 1 is her next send day; no two for one platform on consecutive days; piece 10 on piece 9's day; 'Where' carries piece 9's [to confirm]. Weekday-only dates stay as given, marked [to confirm]. Volume number: order only that many, rest under 'Saved for later issues'. Newsletter only with a sent source under about 300 words: one row (the pointer), rest saved; if saved pieces only re-quote the article, recommend sending only the pointer. Stop message before the file: 'You get N pieces, not ten: 1 to send on <day>, the rest saved.' Then ask 'Is this fine, or do you want any piece changed?'. Closing: files in order (ten-pieces.md first), graphic-briefs.md is instructions only, folder path (run pwd), each [to confirm] she can answer; gloss square brackets, carousel, quote post; end with one next action (send the pointer on its day). Suggest seo-article-from-keyword only if she has a website; content-week only if she said she posts regularly. Never state how often she posts unless she told you."
    }
   ],
   "skills": [
@@ -4240,10 +4240,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/repurpose-one-into-ten.zip",
-  "bytes": 144124,
-  "sha256": "d847c258f4ed6d3699f7d86482c04685bb86a49365c86403992c67fe40121f75",
+  "bytes": 143688,
+  "sha256": "ddf1307f5e130cb62ea82901991ed3e313aaaf0b57dc496a4fdcd8299a53f569",
   "conductor_zip": "dist/recipes/conductors/recipe-repurpose-one-into-ten.zip",
-  "conductor_sha256": "9e4204088d19ab246aca0639a202489b10f990542051675db58695197d738333",
+  "conductor_sha256": "180e799ab4ff07beaaa09aedfae5c1c161f60efa77d403c1e91be11e5cf6d10a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
  },
  {
@@ -4316,7 +4316,7 @@
     ],
     "produces": "sources.md",
     "checkpoint": false,
-    "how": "Needs internet; if offline, label every source SIMULATED, stop at the step-2 checkpoint and ask for real sources. In the plan, state assumptions (review type, place, talk length, venue) and which came from skipped answers; never assume a country, programme or law. Gloss once in plain words: narrative review = I read what published studies found and summarise it in plain sentences, with no formal search protocol; checkpoint = a point where I stop and show you the file; OpenAlex, ERIC, Crossref = free databases of papers. If they change an assumption later, restate it and name the steps it touches. Run 3+ queries: their exact words; outcome and group; before-and-after (OpenAlex or Crossref, plus ERIC: https://api.ies.ed.gov/eric/?search=<terms>&format=json&rows=20). List every relevant study, nulls included: every direction the abstract states, counts, who got the intervention (abstract's wording or 'abstract does not say'), how the outcome was measured. Print abstracts in full; for each missing one try Crossref, then ERIC, and log which. Fetch authors from Crossref. Journal only if stated, else [to confirm]. Never invent a citation; name every lookup not done."
+    "how": "Needs internet; if offline, label every source SIMULATED, stop at the step-2 checkpoint and ask for real sources. State assumptions (review type, place, talk length, venue) and which came from skipped answers; never assume a country, programme or law. Gloss once in plain words: narrative review = I read what published studies found and summarise it in plain sentences, with no formal search protocol; checkpoint = a point where I stop and show you the file; OpenAlex, ERIC, Crossref = free databases of papers. Run 3+ queries: their exact words; outcome and group; before-and-after (OpenAlex or Crossref, plus ERIC: https://api.ies.ed.gov/eric/?search=<terms>&format=json&rows=20). List every relevant study, nulls included: every direction the abstract states, counts, who got the intervention (abstract's wording or 'abstract does not say'), how the outcome was measured. Print abstracts in full. Run Crossref by DOI for every record to get authors and journal; write [to confirm] only if Crossref returns none. For every record with no abstract, run Crossref first, then the ERIC title search (https://api.ies.ed.gov/eric/?search=title:<title>&format=json&rows=5), and log the result of each. 'Lookups not done' may name only lookups that returned nothing, never ones skipped. Never invent a citation."
    },
    {
     "id": "review",
@@ -4329,7 +4329,7 @@
     ],
     "produces": "literature-review.md",
     "checkpoint": true,
-    "how": "Use only found or pasted sources; cite each study in sources.md that bears on the outcome, or say why not. Open with 'Words in this review': only terms the file uses, plus 'abstract' (candidates: percentage points, 95% CI, statistically significant, low certainty, odds, exposure measure, difference-in-differences). Say 'result', never 'main estimate'. After a percentage-point result add one plain size sentence (1 point is about 1 extra day in 100); neutral example 20 to 30 on a 0 to 100 scale, never draft numbers. A one-line study summary carries every direction its abstract states ('no change on the first measure, small rise on a second'), never a bare 'no improvement'; reuse that wording everywhere. Headline count: only studies whose abstract says every pupil got or ate meals, attendance an outcome. 'Can offer', 'eligible', 'universal' with no statement of who got meals goes on a does-not-say line; slides match. Other lines, each with a reason: partial-week or targeted, parent- or self-reported, no comparison, breakfast, policy cut back. If the count is 0 add: 'None of the studies I could read says every pupil got the meals, so I cannot count studies of that.' Mark own inferences [to confirm]; never infer their setting or design, or liken it to published designs unless they gave a comparison group. Quote the draft exactly; address 'you'; no contrast words. File: review, references, limits in two sentences, no open questions. Checkpoint: ask one question: 'Keep your claim as it is, or make it less sure? (If less sure, I would add \"maybe\" after \"I think\".)' and say the slides will not quote study counts unless asked. Record the answer in their exact words; paste changed paragraphs."
+    "how": "Use only found or pasted sources; cite each study in sources.md that bears on the outcome, or say why not. Write the file first. Then add 'Words in this review' at the top: search the body for each candidate (percentage points, 95% CI, statistically significant, low certainty, odds, exposure measure, difference-in-differences) and gloss only those the body uses, plus 'abstract'. Never gloss a term the body lacks; always gloss one it uses, low certainty included. If a gloss will not fit one line, write a short worked example in the file (20 to 30 on a 0 to 100 scale, never draft numbers). Say 'result', never 'main estimate'. After a percentage-point result add one plain size sentence (1 point is about 1 extra day in 100). Each one-line study summary carries every direction its abstract states and any limiting clause (for example 'no change on the first measure, small rise on a second, small negative result on a third; the authors call the effects too small to be meaningful'), never a bare 'no improvement'. Keep that exact line as the study's wording and paste it word for word into every later file. Headline count: only studies whose abstract says every pupil got or ate meals, attendance an outcome. 'Can offer', 'eligible', 'universal' with no statement of who got meals goes on a does-not-say line; slides match. Other lines, each with a reason: partial-week or targeted, parent- or self-reported, no comparison, breakfast, policy cut back. If the count is 0 add: 'None of the studies I could read says every pupil got the meals, so I cannot count studies of that.' Mark own inferences [to confirm]; never infer their setting or design, or liken it to published designs unless they gave a comparison group. Quote the draft exactly; address 'you'; no contrast words. File: review, references, limits in two sentences, no open questions. Checkpoint: ask one question: 'Keep your claim as it is, or make it less sure? (If less sure, I would add \"maybe\" after \"I think\".)' and say the slides will not quote study counts unless asked. Record the answer in their exact words; paste changed paragraphs."
    },
    {
     "id": "polish",
@@ -4353,7 +4353,7 @@
     ],
     "produces": "critique.md",
     "checkpoint": true,
-    "how": "Qualitative developmental feedback only, no scores. Say in chat, in plain words, which of the skill's checks you did not run; keep script names out of critique.md. Quote polished-draft.md only; label any quote from the original draft as the original. 'Check against your original': one table of every difference between polished-draft.md and the pasted draft or chat answers (original words / polished words); flag every dropped hedge or word and every added word (by, them, the); 'adds nothing' only if empty. Copy the tag counts from the step-3 line; if none, rerun grep -o. 'What to keep': hedges and sentence clarity only, never praise the design. State gaps as what is missing (a unit, a count, a source, who a pronoun like 'they' refers to); never quote sentences as faults. Include a short claim-evidence map and a row saying the review found studies pointing different ways (its counts, any [to confirm] study) that the draft does not cite; copy the review's wording for each study, never shortening a mixed result. Address 'you'; no contrast words. Checkpoint: ask 'Want to change the polished draft because of this feedback before I make the slides? Say what, or say go ahead.' If they ask, update polished-draft.md and paste the changed lines. If unattended, state it was auto-approved."
+    "how": "Qualitative developmental feedback only, no scores. Say in chat, in plain words, which of the skill's checks you did not run; keep script names out of critique.md. Quote polished-draft.md only; label any quote from the original draft as the original. 'Check against your original': one table of every difference between polished-draft.md and the pasted draft or chat answers (original words / polished words); flag every dropped hedge or word and every added word (by, them, the); 'adds nothing' only if empty. Copy the tag counts from the step-3 line; if none, rerun grep -o. 'What to keep': hedges and sentence clarity only, never praise the design. State gaps as what is missing (a unit, a count, a source, who a pronoun like 'they' refers to); never quote sentences as faults. Include a short claim-evidence map and a row saying the review found studies pointing different ways (its counts, any [to confirm] study) that the draft does not cite. Paste each study's one-line summary from literature-review.md word for word, including any negative or limiting clause; never turn 'would suggest a channel' into 'reports a channel'. Before finishing, compare every study line in critique.md against the review; any shorter line is a defect and must be fixed. Address 'you'; no contrast words. Checkpoint: ask 'Want to change the polished draft because of this feedback before I make the slides? Say what, or say go ahead.' If they ask, update polished-draft.md and paste the changed lines. If unattended, state it was auto-approved."
    },
    {
     "id": "talk",
@@ -4366,7 +4366,7 @@
     ],
     "produces": "talk-slides.pptx",
     "checkpoint": false,
-    "how": "Adapt this skill, written for machine-learning venues, to the person's field; say in one plain sentence what you used. Use talk_minutes, else 8 minutes, and say which. Test from an empty folder (not one holding a skill named pptx): python3 -c \"import pptx; pptx.Presentation()\"; then build talk-slides.pptx. If it fails, write talk-slides.md (first line 'SIMULATED slides outline, replaces talk-slides.pptx because python-pptx is unavailable'; per slide a title, bullets, 2 to 3 sentences of notes) and say: 'Paste each slide's title, bullets and notes into PowerPoint or Google Slides; if you use Python I can rebuild the file after pip install python-pptx.' Build only slides with content from their own sentences; drop any that repeat one already used; for a draft under about 300 words call it an outline to fill in, and say how long it runs (about 130 words a minute), do not stretch. Titles state the point and keep every hedge. [ADD: title] goes in slide 1's title line, the topic in a body line of slide 1; other [ADD] in slide bodies. Notes use only sentences from polished-draft.md plus 'Published studies report...', no conclusions. Review content only in notes or one 'Related studies' slide, no counts unless approved at step 2, labels matching literature-review.md. No contrast words. Reply of about ten lines: result, the literature finding in one plain sentence (what a count of 0 means for their claim), folder, one line naming all files, open decisions, one next action; then assumptions in their hedged words and scripts not run. Do not repeat the tag legend. Offer make-writing-human only if the draft is over about 300 words. Next action, draft under about 300 words: 'If you have attendance figures, write the number and what it is a number of. If you do not, say so and I will mark the claim as not yet backed by your own data.' Otherwise: fill [ADD], then add citations from literature-review.md."
+    "how": "Adapt this skill, written for machine-learning venues, to the person's field; say in one plain sentence what you used. Use talk_minutes, else 8 minutes, and say which. Test from an empty folder (not one holding a skill named pptx): python3 -c \"import pptx; pptx.Presentation()\"; then build talk-slides.pptx. If it fails, write talk-slides.md (first line 'SIMULATED slides outline, replaces talk-slides.pptx because python-pptx is unavailable'; per slide a title, bullets, 2 to 3 sentences of notes) and say: 'Paste each slide's title, bullets and notes into PowerPoint or Google Slides; if you use Python I can rebuild the file after pip install python-pptx.' Build only slides with content from their own sentences; drop any that repeat one already used; for a draft under about 300 words call it an outline to fill in, and say how long it runs (about 130 words a minute), do not stretch. Titles state the point and keep every hedge. [ADD: title] goes in slide 1's title line, the topic in a body line of slide 1; other [ADD] in slide bodies. Notes use only sentences from polished-draft.md plus 'Published studies report...', no conclusions. Review content only in notes or one 'Related studies' slide, no counts unless approved at step 2; paste each study's line from literature-review.md word for word, negative and limiting clauses included, and check each slide line against the review before saving. No contrast words. Reply of about ten lines: result, the literature finding in one plain sentence (what a count of 0 means for their claim), folder, one line naming all files, open decisions, one next action; then assumptions in their hedged words and scripts not run. Do not repeat the tag legend. Offer make-writing-human only if the draft is over about 300 words. Next action, draft under about 300 words: 'If you have attendance figures, write the number and what it is a number of. If you do not, say so and I will mark the claim as not yet backed by your own data.' Otherwise: fill [ADD], then add citations from literature-review.md."
    }
   ],
   "skills": [
@@ -4380,10 +4380,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/research-paper.zip",
-  "bytes": 269115,
-  "sha256": "c993941e792b49fbdd69572cd92f4cb1e81a9ee58b274f3bb5440b7fc15802f9",
+  "bytes": 270009,
+  "sha256": "34618dd1b0a12349a6df05b328520e0ef285dd3538476632aa0cf7b749fbf162",
   "conductor_zip": "dist/recipes/conductors/recipe-research-paper.zip",
-  "conductor_sha256": "f3279df0a06f02f95320806c949bf2dd5b6416a2d27b8aec4b56a296db3f5d38",
+  "conductor_sha256": "c8e2fc8704061c83a4ee3d9576bb712038423d1b2c2a655122e0ab8c27aa3485",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
  },
  {
@@ -4599,7 +4599,7 @@
     ],
     "produces": "article.md",
     "checkpoint": true,
-    "how": "Follow the copy-editing SKILL.md. Save the full edit as article.md and write no other files. Search phrase word for word in the H1 and first sentence. Remove repeats. Change no claim strength or hedge; add no facts, props, tools or example figures. Re-check sums; where arithmetic contradicts a claim, use a neutral [ADD: ...]. Say exactly what you changed, or 'the draft was already plain'. Below the brief's minimum, say once here, from the real count: 'about 120 words is the next mark'; do not say it elsewhere. Checkpoint: 'This is not ready to publish until the [ADD] gaps are filled'. A gap left as 'later' or 'skip it for now' is asked about once here, deletion offered once (never call the page short), then never mentioned again, including in the final reply. Put sums notes, what each placeholder needs and the recounted prose count after a '---' line under 'Edit notes'. Say when first showing article.md and in the file list: 'Delete everything from the --- line down before you publish.'"
+    "how": "Follow the copy-editing SKILL.md. Save the full edit as article.md and write no other files. Search phrase word for word in the H1 and first sentence. Remove repeats. Change no claim strength or hedge; add no facts, props, tools or example figures. Re-check sums; where arithmetic contradicts a claim, use a neutral [ADD: ...]. Say exactly what you changed, or 'the draft was already plain'. Below the brief's minimum, say once here, from the real count: 'about 120 words is the next mark'. Checkpoint: 'This is not ready to publish until the [ADD] gaps are filled'. A gap left as 'later', 'skip it for now' or 'leave it' is asked about once here, deletion offered once (never call the page short), then never mentioned again after this step; this overrides the result-line template and the generic step 6 summary. Put sums notes, what each placeholder needs and the recounted prose count after a '---' line under 'Edit notes'. Say when first showing article.md and in the file list: 'Delete everything from the --- line down before you publish.'"
    },
    {
     "id": "schema",
@@ -4612,7 +4612,7 @@
     ],
     "produces": "article-schema.json",
     "checkpoint": false,
-    "how": "Generate only; run no detection scripts and fetch no pages. Before writing author, ask: a business name (type Organization) or a personal name (type Person)? Write Article JSON-LD as article-schema.json with [ADD: ...] for author, dates and page URL. Explain: 'Whoever builds your site pastes this into the page head (the hidden part of a web page). You do not need to do anything with it now.' Do not mention script tags or ld+json. If website_url was skipped or a social page, first say: 'You have no website yet.' Description: one standalone sentence naming the subject, only the person's own qualifiers, never starting with 'it'. Ignore the Edit notes block. Result line: 'unfinished: one gap in the article, plus author, dates and address for the page data'. End with the file action first, also as the answer to 'what next': give article.md (minus the Edit notes) and article-schema.json to whoever builds your site, and delete everything from the --- line down before publishing. If article.md has at least 250 words of prose and no [ADD], suggest repurpose-one-into-ten. Otherwise mention no recipe and name no declined gap; for a very thin page add: 'To make this page stronger, tell me one recent job or what you check first.'"
+    "how": "Generate only; run no detection scripts and fetch no pages. Before writing author, ask: a business name (type Organization) or a personal name (type Person)? Write Article JSON-LD as article-schema.json with [ADD: ...] for author, dates and page URL. Explain: 'Whoever builds your site pastes this into the page head (the hidden part of a web page). You do not need to do anything with it now.' Do not mention script tags or ld+json. If website_url was skipped or a social page, first say: 'You have no website yet.' Description: one standalone sentence naming the subject, only the person's own qualifiers, never starting with 'it'. Ignore the Edit notes block. Result line says only: 'unfinished: the author, dates and page address in the page data'. Use 'one gap in the article, plus ...' only if the person chose to fill a gap and it is still open. A gap left as later/skip/leave it: do not count, name, quote or list it anywhere in the final reply, including under Still open; the person was told at edit. End with the file action first, also as the answer to 'what next': give article.md (minus the Edit notes) and article-schema.json to whoever builds your site, and delete everything from the --- line down before publishing. If article.md has at least 250 words of prose and no [ADD], suggest repurpose-one-into-ten; otherwise mention no recipe. For a very thin page add: 'To make this page stronger, tell me one recent job or what you check first.'"
    }
   ],
   "skills": [
@@ -4625,10 +4625,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/seo-article-from-keyword.zip",
-  "bytes": 89893,
-  "sha256": "775e2b1f8142cdacf8236613f03b41b5fc650a7e470f5223f1adcd7f2caa4482",
+  "bytes": 90160,
+  "sha256": "628ba432db56e286d094591e19d2fca561c6a088d1d3088401efdba8066bec8c",
   "conductor_zip": "dist/recipes/conductors/recipe-seo-article-from-keyword.zip",
-  "conductor_sha256": "3c5eab048e0823a785ce286710307c07eb231b28d1d5210a193f940adc2c479b",
+  "conductor_sha256": "e011924c35a12334b2465b369bd80a31aa246a08c96ef562879578a1433c69c8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-article-from-keyword.zip"
  },
  {
@@ -4686,7 +4686,7 @@
    {
     "id": "audit",
     "skill": "seo-audit",
-    "goal": "Find why the site lost traffic or is not ranking. 'Do this first': if a move happened, type three old page addresses and see whether each lands on the right new page (a redirect is a rule that sends an old address to the new one). 'Do this second': Search Console, unless search_console is a plain yes ('yes i think' is not sure): sign in with the Google account you or your helper would have used; if your shop is listed at search.google.com/search-console you have it; else Google asks you to prove the site is yours (e.g. adding a small code, or confirming through your domain account [to confirm on Google's page]); choose the whole web address, ask the helper first. Reports stay empty for days.",
+    "goal": "Find why the site lost traffic or is not ranking. 'Do this first' is exactly one action, never a choice. If what_changed names a move, redesign or new address, it is the old-address test: type three old page addresses and see whether each lands on the right new page (a redirect sends an old address to the new one). Otherwise it is the Search Console check, unless search_console is a plain yes ('yes i think' is not sure): sign in with the Google account you or your helper would have used; if your shop is listed at search.google.com/search-console you have it; else Google asks you to prove the site is yours [to confirm on Google's page]; choose the whole web address, ask the helper first. Reports stay empty for days. The other action goes under 'Do this second'; the old-address test goes under 'If you learn something was moved'.",
     "takes": [
      "website_url",
      "what_changed",
@@ -4695,7 +4695,7 @@
     ],
     "produces": "audit.md",
     "checkpoint": true,
-    "how": "Ask the inputs word for word; never echo /admin, /wp-admin or /login addresses. Under 'What you told me' restate what she said in her first message and ask only for what is missing (when, who); skipped is 'not answered', never 'not sure'. If the fetch fails, retry with and without www and https, ask 'Does it open in your browser?', then ask her to paste the address before saying could not open. Quote her exactly; no 'common' or 'likely' causes; no data: 'Questions to ask whoever did the move' [to confirm]. Say 'whether Google can find and list your pages', never crawling or indexing. Helper message is 'not sent'. Table 'Pages used by later steps' from key_pages."
+    "how": "Ask the inputs word for word; never echo /admin, /wp-admin or /login addresses. 'What you told me' restates her first message; skipped is 'not answered'. If the fetch fails, retry with and without www and https, then ask for the address; still failing, write 'I could not open it from here, so I cannot say whether Google can find and list your pages.' If what_changed is skipped, 'Do this first' is the Search Console check, no 'if'. Table 'Pages used by later steps' from key_pages."
    },
    {
     "id": "technical",
@@ -4742,7 +4742,7 @@
     ],
     "produces": "sitemap-notes.md",
     "checkpoint": false,
-    "how": "Fetch /robots.txt and /sitemap.xml yourself, with the audit's retry; say 'could not open' only if every attempt failed, and list only attempts made. Gloss lastmod once (the date a page last changed, e.g. 2026-03-01); no rules of thumb, numeric limits, platform defaults or unsourced menu paths. If the site could not be opened, say nothing here is measured: act on audit.md first, then technical.md. Final message: the one thing to do today (audit.md 'Do this first'), then 'Open audit.md first'. End with one next-action sentence, no recipe slug, no separate Next line: if the audit names a keyword, offer one article from it; else if what_changed names a helper, 'When your helper replies, send me the old page list and we update audit.md.'; else 'Tell me whether your shop is listed in Search Console and which product you want to sell, and we update audit.md.'"
+    "how": "Fetch /robots.txt and /sitemap.xml yourself, with the audit's retry; say 'could not open' only if every attempt failed. Gloss lastmod once (the date a page last changed, e.g. 2026-03-01). If the site could not be opened, say nothing here is measured. Final message: run pwd, print the absolute path of seo-site-audit-output/, then 'Open audit.md first'. End with one sentence naming audit.md 'Do this first', no 'if'. If asked 'what do I do first?', repeat it verbatim, do not re-list steps. Article offer only if the audit names a keyword."
    }
   ],
   "skills": [
@@ -4756,10 +4756,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/seo-site-audit.zip",
-  "bytes": 93576,
-  "sha256": "f20168eefb2c511253898ec860fea39c02f212752b4babc9b64bd79407717a6f",
+  "bytes": 93342,
+  "sha256": "499ad2efd499c78b1aa6d97c9dbee6475a9fea9c6205468c8c7a0de10ac88906",
   "conductor_zip": "dist/recipes/conductors/recipe-seo-site-audit.zip",
-  "conductor_sha256": "9f704eed8396b820610cb736ccf05750cfe01ef2251f6b5187818550f6585601",
+  "conductor_sha256": "a95cd1e538b636c9ccd9707dd1143be32c97be807827acf81c54e1b5cb2d6cca",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
  },
  {
@@ -4779,7 +4779,7 @@
    },
    {
     "name": "project_path",
-    "ask": "Where is the project on your computer (the folder path, like ~/code/myapp)? A GitHub web link will not work. If you only have the link, clone it first, or say \"no local copy\".",
+    "ask": "Where is the project on your computer (the folder path, like ~/code/myapp)? Is it a git repository, meaning does it have a .git folder? If you are not sure, say so and I will check; if it has none, I will tell you how to start one. A GitHub web link will not work. If you only have the link, clone it first, or say \"no local copy\".",
     "required": true
    },
    {
@@ -4819,7 +4819,7 @@
     ],
     "produces": "spec.md",
     "checkpoint": true,
-    "how": "Follow to-spec (spec kept in a file, no tracker). URL or missing project_path: ask for a local folder, never download. Read the project first; if it has one entry point tests can call, do not ask, say \"Tests will call the program through <it>, as the existing test does.\" Max 3 questions, one at a time, only for choices that change what is printed or done (output shape, empty case, flag name), each with a short gloss. Settle a hedge by reading the project (\"from reading <file>\"). Anything else the person did not say, including Out of Scope items, is [assumed]. Print \"I assumed these\" as a numbered list, one short line each; ask \"ok to accept all, or give numbers to change\". Retag (confirmed) only approved lines. Print the whole spec."
+    "how": "Follow to-spec (file, no tracker). No local project_path: ask for a folder. Read the project first; settle hedges \"from reading <file>\". Max 3 questions, one at a time, only for choices that change output. Print \"I assumed these\" as a numbered list. Every story and decision must trace to the person's words or a numbered line there; add no help text, flags or messages not listed. Tag (confirmed) only with a source (\"you said\" or \"assumed #N, accepted\"); else [assumed]. Ask \"ok to accept all, or give numbers to change\". Print the whole spec."
    },
    {
     "id": "plan",
@@ -4843,7 +4843,7 @@
     ],
     "produces": "code-and-tests.md",
     "checkpoint": false,
-    "how": "Name the project files that will change and suggest a new git branch. Run baseline tests first (baseline-run.log). Follow plan.md task order; if you change it, amend plan.md. If test_command is blank, detect the runner and state it; if none, ask once. Red run: print only \"N of M new tests failed, which proves they can catch the missing feature; <name> passed already because <reason>\" and the failing names; save the full log. After green, print the git diff command and name the branch and commit commands without running them. code-and-tests.md lists changed paths, results and commands."
+    "how": "List the project folder first and say whether .git exists. No .git: before any edit copy each file to change into originals/ in the output folder, and say so. With .git: suggest a new branch. Run baseline tests (baseline-run.log). Follow plan.md order; amend it if changed. Blank test_command: detect the runner, state it; none, ask once. Red run: print only \"N of M new tests failed, proving they can catch the missing feature; <name> passed already because <reason>\" and failing names; save the log. After green, name the diff and branch commands unrun, or point to originals/. code-and-tests.md lists paths, results, commands, backup folder."
    },
    {
     "id": "review",
@@ -4875,11 +4875,12 @@
     "goal": "Prepare the launch checklist and rollback plan.",
     "takes": [
      "spec.md",
-     "review.md"
+     "review.md",
+     "code-and-tests.md"
     ],
     "produces": "launch-checklist.md",
     "checkpoint": false,
-    "how": "Use only spec.md, review.md and saved logs; code facts \"from reading <file>\". List only checks that apply: for a command-line change write one line (\"No server, database, screen or network code is touched, from reading <file>\") instead of one N/A per web item. Omit Rollout and Release notes when no source speaks of them. List the folder to see whether .git exists and state it. Rollback names every changed file. Invent no rollout steps, owners or dates. No contrast phrasing. Final summary: changed files; one total of [to confirm] items, each in words, marking which block merging (or one line saying none); then branch, commit, push, open the PR with pr-description.md (name the commands), who answers open items. If asked what next, answer in at most four numbered steps without restating the file list."
+    "how": "Use only spec.md, review.md, code-and-tests.md and saved logs; code facts \"from reading <file>\". Command-line change: one line (\"No server, database, screen or network code is touched, from reading <file>\") instead of N/A web items. Omit Rollout and Release notes when no source speaks of them. State whether .git exists. Rollback names every changed file and a way back that exists: \"git revert\" with git, else the originals/ copies; never \"restore earlier text\" without a copy. Invent no rollout steps, owners or dates. No contrast phrasing. Final summary: changed files; one total of [to confirm] items, each in words, marking which block merging (or one line saying none); then branch, commit, push, open the PR with pr-description.md (name the commands), who answers open items. If asked what next, at most four numbered steps, no file list."
    }
   ],
   "skills": [
@@ -4894,10 +4895,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/recipes/ship-a-feature.zip",
-  "bytes": 84271,
-  "sha256": "6a044d4a45073b8dcbd91e10eb6df4e1ce0ac8ad5fb7db8ee955b44bdd83dccd",
+  "bytes": 84339,
+  "sha256": "f3dbfe4422e4f10b0bbe0b75870b7db8f7b78043fab9235e8cdaaed90c3c86df",
   "conductor_zip": "dist/recipes/conductors/recipe-ship-a-feature.zip",
-  "conductor_sha256": "31e1e0a13440a34e7c984ea4ab00393cc15d6483bee9224764a042953857c207",
+  "conductor_sha256": "8c1a6addc00a8a8142c6aadd122292a7511aecf99a49a6740c1a93bad1f6c819",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-feature.zip"
  },
  {
@@ -5350,7 +5351,7 @@
     ],
     "produces": "data-map.md",
     "checkpoint": false,
-    "how": "Use the skill only to organise; skip its document-type questions. No web access. Columns: collected, why, who else receives it, how long kept. List only what was named: no usual extras, no Payment row. Form without fields: fields [ADD]. Who else: [ADD] unless linked to a service; 'comes only to me' is [to confirm]. Hedge, or service with no purpose: [to confirm]. Add one open item, no rows: 'Anything else you collect (for example an email address, payment details, a newsletter signup or a contact form): [to confirm]'."
+    "how": "Organise only; skip the skill's document-type questions; no web. Columns: collected, why, who else receives it, how long kept. Only what was named; no Payment row. Write purposes and names in the person's own words; never add care schedule, watering or tracking unless said; part-given purpose: as said, or [to confirm]. Form without fields: [ADD]. Who else: [ADD] unless linked to a service; 'only to me': [to confirm]. Hedge, or service with no purpose: [to confirm]. One open item, no rows: 'Anything else you collect (email, payment details, newsletter, contact form): [to confirm]'."
    },
    {
     "id": "policy",
@@ -5364,7 +5365,7 @@
     ],
     "produces": "privacy-policy-draft.md",
     "checkpoint": true,
-    "how": "Follow the skill; skip web research and its 3-part output. Markers: only [ADD] and [to confirm]. Start 'Draft only, not legal advice; have a lawyer review before you publish.' Every sentence traces to data-map.md; carry its [to confirm]. Write 'we collect X', never 'only X' or a flat 'no one else'; keep the 'anything else you collect' point. Gloss terms in the sentence. Rights line: 'Your rights (what the law may let you ask us to do with your information, such as see it or delete it): contact us at <email>. Which of these rights apply to you depends on where you live: [to confirm].' No cookie text. End: 'Last updated: [ADD date you publish]'."
+    "how": "Follow the skill; skip web research and its 3-part output. Markers: only [ADD], [to confirm]. Start 'Draft only, not legal advice; have a lawyer review before you publish.' Every sentence traces to data-map.md in the person's own words: before showing, check each 'to show/to send' phrase and remove any word they did not use. Write 'we collect X', never 'only X' or a flat 'no one else'; keep the 'anything else you collect' point. Gloss terms. Rights: 'Your rights (what the law may let you ask us to do with your information, such as see it or delete it): contact us at <email>. Which apply depends on where you live: [to confirm].' No cookie text. End 'Last updated: [ADD date you publish]'."
    },
    {
     "id": "summary",
@@ -5389,7 +5390,7 @@
     ],
     "produces": "lawyer-checklist.md",
     "checkpoint": true,
-    "how": "Use only the skill's legal-review and before-you-publish parts. Open with a verdict: N open points, numbered: every [ADD] and [to confirm], including 'anything else you collect' and rights ('Last updated' not counted). Lawyer questions first (withheld address; 'which laws apply?'; anything else collected; cookies only if analytics or ads were named). Then one to-do per point, plus 'Last updated: fill in the date you publish'. Rights: 'Which rights customers have depends on where they live; leave this for the lawyer.' Where-to-look only from the answers, else 'check your site or shop settings, or ask whoever built it'. Closing message: group points as Answer now, Find out then tell me, Leave for the lawyer; repeat if asked what next. Last line: 'Next: answer the open points here and I will update the files, then send the folder to a lawyer. Do not publish before then.'"
+    "how": "Use only the skill's legal-review and before-you-publish parts. Open 'N open points' (each [ADD], [to confirm]; not 'Last updated'). Lawyer questions first: withheld address, which laws apply, anything else collected, cookies only if analytics or ads named. Then one to-do per point, plus 'Last updated: fill in the date you publish'; where to look only from answers, else 'ask whoever built it'. Rights: leave for the lawyer. Close: full absolute path of the output folder (resolve it), points grouped Answer now / Find out then tell me / Leave for the lawyer, then last line: 'Next: answer the open points here and I will update the files, then send the folder to a lawyer. Do not publish before then.' Related recipes only after it."
    }
   ],
   "skills": [
@@ -5401,10 +5402,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/recipes/website-legal-pages.zip",
-  "bytes": 45300,
-  "sha256": "bfc90fade6f419ec6e8832d7ce124836e27fa3c00bc9271bc05bfb2b584581b2",
+  "bytes": 45263,
+  "sha256": "5b878e2e449385ba4d89b15cffac01fe441e22cc48702820c74678857ab15364",
   "conductor_zip": "dist/recipes/conductors/recipe-website-legal-pages.zip",
-  "conductor_sha256": "33b52d64bc48e3c2d2fca319ca3ee756048a87d947779246039e74919116d704",
+  "conductor_sha256": "c064f503a055ab921f47100f77ae6d61f1e1e6b9d6bbdf08f065444947f70fd5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/website-legal-pages.zip"
  },
  {
