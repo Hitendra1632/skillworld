@@ -11,6 +11,18 @@ Turn one search phrase and your own real experience into a brief, a finished art
 3. **copy-editing** (coreyhaines31): Tighten the article, fix clarity and remove machine-sounding phrases.
 4. **seo-schema** (AgriciDaniel): Generate the hidden page data (Article details that search engines read) for the page.
 
+## Done when
+
+Every check must hold before the job counts as done:
+
+- `files-exist`: All four output files exist and are non-empty: article-brief.md, article-draft.md, article.md and article-schema.json. Check it by: Run ls -l on the output folder (or test -s for each file) and confirm all four names are present with size above 0.
+- `title-description-limits`: The brief gives a title of 60 characters or fewer and a meta description of 155 characters or fewer. Check it by: Open article-brief.md, copy the title and the description lines, and count their characters with python3 len(); confirm 60 or fewer and 155 or fewer.
+- `keyword-in-h1-and-first-sentence`: The exact keyword the user gave appears word for word in the H1 and in the first sentence of article.md. Check it by: Take the keyword from the user's inputs; grep -i -F it in the first '# ' heading line and in the first prose sentence of article.md, above any '---' line.
+- `no-unmarked-gaps`: Every missing fact in article.md is marked as [ADD: ...] and no bare placeholder such as TODO, TBD, XXX or '[to confirm]' remains. Check it by: grep -n -E 'TODO|TBD|XXX|\[to confirm\]|\[ADD\]' article.md and confirm no match; every bracketed gap must use the form [ADD: text].
+- `numbers-match-inputs`: Every price, duration and count in article.md appears in the user's my_experience or extra_material, with the currency the user gave, and no invented statistic, quote or percentage is present. Check it by: Extract all digits and currency amounts from article.md above the '---' line with grep -o -E; confirm each one appears in the user's inputs; fail on any figure or percentage not in them.
+- `edit-notes-separated`: article.md has a '---' line followed by an 'Edit notes' section, and the article text above the line contains no edit notes. Check it by: grep -n '^---$' article.md and grep -n 'Edit notes' article.md; confirm the Edit notes heading comes after the '---' line and not before.
+- `schema-valid-json`: article-schema.json parses as JSON with @type Article, a headline matching the article H1, and [ADD: ...] placeholders for author, dates and page URL. Check it by: Run python3 -c "import json;d=json.load(open('article-schema.json'));print(d['@type'],d['headline'])"; confirm @type is Article, the headline equals the H1 of article.md, and grep -c 'ADD:' article-schema.json is at least 3.
+
 ## Try it
 
 > Run the seo-article-from-keyword autopilot. My keyword is: <search phrase>. My business: <one sentence>.

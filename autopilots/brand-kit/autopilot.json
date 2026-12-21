@@ -113,6 +113,56 @@
     }
   ],
   "fallbacks": {},
+  "done_when": [
+    {
+      "id": "outputs-exist",
+      "check": "All five output files exist and are non-empty: brand-guide.md, theme-choice.md, visual-rules.md, banner-brief.md and poster.pdf (or poster.md only if no PDF could be made).",
+      "how_to_check": "Run ls -l on the output folder and confirm each file has size above 0.",
+      "kind": "file"
+    },
+    {
+      "id": "no-unmarked-placeholders",
+      "check": "No output contains a bracketed placeholder other than [to confirm] for half-given details, and every [to confirm] sits on a line about a detail the user half-gave.",
+      "how_to_check": "Run grep -n '\\[' on the .md files and pdftotext poster.pdf - | grep -n '\\['; each hit must be [to confirm] tied to a half-given input.",
+      "kind": "content"
+    },
+    {
+      "id": "no-invented-facts",
+      "check": "Every price, pickup day, time, place, handle, phone number and made-from claim in the outputs appears in the user's inputs.",
+      "how_to_check": "Extract each such item from the output files and grep for it in the user's input text; any item with no match fails.",
+      "kind": "match"
+    },
+    {
+      "id": "theme-hex-and-fonts",
+      "check": "theme-choice.md lists at least 3 hex codes (# followed by 6 hex digits) and has a 'Heading font' line and a 'Body font' line.",
+      "how_to_check": "grep -E -c '#[0-9A-Fa-f]{6}' theme-choice.md (at least 3) and grep -n -E 'Heading font|Body font' theme-choice.md (both present).",
+      "kind": "format"
+    },
+    {
+      "id": "accent-limit-and-contrast",
+      "check": "visual-rules.md states at most 3 accent colours per piece and names which accent colours are too light for text (contrast below 4.5 to 1).",
+      "how_to_check": "grep -n -i -E 'accent|4\\.5' visual-rules.md; open it and confirm the 3-accent limit and the too-light list are both written.",
+      "kind": "content"
+    },
+    {
+      "id": "banner-colours-from-theme",
+      "check": "Every hex code in banner-brief.md also appears in theme-choice.md.",
+      "how_to_check": "Collect hex codes with grep -o -E '#[0-9A-Fa-f]{6}' from both files and confirm the banner set is a subset of the theme set.",
+      "kind": "match"
+    },
+    {
+      "id": "poster-format-and-sizes",
+      "check": "poster.pdf is a single page of A4 (or Letter if the user said letter), its name line is at least 54 pt and every other text line at least 20 pt.",
+      "how_to_check": "Run pdfinfo poster.pdf for page count and size; run pdftotext -bbox or a PDF text-size dump (for example python3 with pdfplumber) and check font sizes.",
+      "kind": "format"
+    },
+    {
+      "id": "poster-text-matches-brand",
+      "check": "Every text line in poster.pdf appears in brand-guide.md or the user's inputs, with the same ordering wording.",
+      "how_to_check": "Run pdftotext poster.pdf - and grep each line in brand-guide.md and the input text.",
+      "kind": "match"
+    }
+  ],
   "first_prompt": "Run the brand-kit autopilot for: <my business>",
   "version": "1.0.0",
   "category": "design-and-brand",

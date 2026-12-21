@@ -43,6 +43,19 @@ Never skip a step silently.
 - Step `break-down`: if `planning-and-task-breakdown` is unavailable, use `doc-coauthoring`.
 - Step `week-plan`: if `i-have-adhd` is unavailable, use `doc-coauthoring`.
 
+## Done when
+
+The job is finished only when every check below holds. These are the checks the independent judge uses at the end, so work towards them as you go and do not call the job done early:
+
+- `three-files-exist`: All three output files exist in the output folder and are non-empty: what-matters.md, small-steps.md, week-plan.md. Check it by: Run ls -l in the output folder and confirm each of the three files is listed with size above 0.
+- `top-three-named`: what-matters.md names exactly 3 top priorities for the week, each taken from an item in the user's todo_list. Check it by: Open what-matters.md, count the items under the top-3 heading (expect 3), and match each to a todo_list item in the user's inputs.
+- `step-length-and-finish`: Every step in small-steps.md has a time of 5 to 30 minutes and every item has a 'done looks like' line. Check it by: Open small-steps.md, list each step's minutes with grep, confirm all fall between 5 and 30, and confirm each todo item has one 'done looks like' line.
+- `no-invented-facts`: Every place, person, date and routine in the three files comes from the user's inputs; anything unstated is marked [to confirm]. Check it by: Compare each named place, person and date in the files against the user's inputs; grep for unmarked guesses (for example school, guest or shop-opening assumptions with no [to confirm]).
+- `fixed-dates-correct`: Every fixed date or time the user gave (deadline, appointment, shift, arrival) appears in week-plan.md on the correct weekday and date, and dated items are scheduled the day before. Check it by: Open week-plan.md and the user's fixed_dates input, and check each given date and time appears on the matching day, with its prep step the day earlier.
+- `daily-starter-and-budget`: Each day in week-plan.md has a starter under 10 minutes listed first, and each day's total minutes does not exceed the user's stated free time (30 minutes a day if none was given, marked as a guess). Check it by: Open week-plan.md, read each day's starter minutes (expect under 10) and add the day's step minutes; compare the total with the free_time input.
+- `bad-day-plan`: week-plan.md has a bad-day plan of exactly 3 one-action steps, with no phone calls in it. Check it by: Open week-plan.md, find the bad-day section, count its steps (expect 3) and grep for call or phone (expect none).
+- `first-job-line`: The last lines of week-plan.md give a one-line result, the absolute output folder path, and 'Your first job:' matching the Day 1 starter. Check it by: Run tail on week-plan.md, confirm the three lines exist, the folder path starts with /, and the first-job text equals the Day 1 starter.
+
 ## Output
 
 - `what-matters.md`

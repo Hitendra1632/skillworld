@@ -143,5 +143,55 @@
     "prd.md": "feature_request"
    }
   }
+ ],
+ "done_when": [
+  {
+   "id": "four-files-exist",
+   "kind": "file",
+   "check": "All four output files (idea-brief.md, prd.md, user-stories.md, rice-priorities.md) exist in the output folder and none is empty.",
+   "how_to_check": "Run ls -l on the output folder and wc -c on each of the four files; every file must be present with size above 0."
+  },
+  {
+   "id": "no-unmarked-gaps",
+   "kind": "content",
+   "check": "In prd.md, every success target is marked [to confirm] and every number that is not in the user's known_numbers is [unknown: measure first]; no bare invented figure appears.",
+   "how_to_check": "grep -n 'Target' prd.md and confirm each target line contains [to confirm]; list every digit sequence in prd.md with grep -noE '[0-9]+(\\.[0-9]+)?%?' and confirm each appears in the user's inputs or sits next to [unknown: measure first]."
+  },
+  {
+   "id": "prd-sections-and-questions",
+   "kind": "count",
+   "check": "prd.md has every section of the One-Page PRD (problem, solution, why now, success measures, scope, open questions), Status 'Draft', and 3 to 5 open questions.",
+   "how_to_check": "grep -n -iE '^#+ ' prd.md to list the headings and confirm each section is present; grep -n 'Status' prd.md shows Draft; count the numbered or bulleted items under the Open questions heading and confirm the count is 3 to 5."
+  },
+  {
+   "id": "scope-traces-to-input",
+   "kind": "match",
+   "check": "Every Scope 'In' item in prd.md has a source note that is either a verbatim fragment of the user's inputs or the exact text 'Source: your idea'.",
+   "how_to_check": "Extract each quoted Source fragment from the Scope section of prd.md and run grep -F on it against the user's input text; every fragment must match, and any item without a match must read 'Source: your idea'."
+  },
+  {
+   "id": "stories-format-and-trace",
+   "kind": "format",
+   "check": "Every story in user-stories.md is a single line of the form 'As a ..., I want ..., so that ...' with a source note, and the file has the sections Problem, Solution, Behind the scenes, User Stories, Not requested [to confirm] and Out of Scope.",
+   "how_to_check": "grep -n -E '^[-*0-9. ]*As a .+, I want .+, so that .+' user-stories.md and compare its count to the number of story lines; confirm each has a source note; grep -n -iE 'Problem|Solution|Behind the scenes|Not requested|Out of Scope' user-stories.md to confirm all sections."
+  },
+  {
+   "id": "rice-table-valid",
+   "kind": "test",
+   "check": "rice-priorities.md has one row per feature in User Stories with columns rank, feature, story no., reach, impact, confidence, effort, score, depends on, and each score equals reach x impact x confidence / effort.",
+   "how_to_check": "Run a short python3 script that parses the table in rice-priorities.md, recomputes reach*impact*confidence/effort for each row and compares it to the score column (rounded), and checks that rows are sorted by score descending with no feature ranked above one it depends on."
+  },
+  {
+   "id": "rice-no-invented-numbers",
+   "kind": "content",
+   "check": "If known_numbers was empty or 'none', reach, impact and confidence in rice-priorities.md are all whole numbers from 1 to 3, confidence is at most 2, and every effort figure is labelled 'my guess; check with your engineers'.",
+   "how_to_check": "Open rice-priorities.md; with python3 confirm each reach, impact and confidence cell is in {1,2,3} and confidence <= 2 (when no known_numbers), and grep -c 'my guess; check with your engineers' is at least 1 with the label next to the effort column."
+  },
+  {
+   "id": "rice-ends-with-build-list",
+   "kind": "content",
+   "check": "rice-priorities.md ends with a 'build first / later / not now' list, no open question is filed under 'Not now', and the file never mentions 'autopilot', 'run' as a tool run, or tooling.",
+   "how_to_check": "grep -n -iE 'build first|later|not now' rice-priorities.md and confirm all three headings exist after the table; confirm the Not now items are not open questions; grep -n -iE 'autopilot|skill|script|tool' rice-priorities.md returns nothing."
+  }
  ]
 }

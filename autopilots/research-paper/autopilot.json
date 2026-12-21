@@ -107,6 +107,56 @@
     }
   ],
   "fallbacks": {},
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "sources.md, literature-review.md, polished-draft.md and critique.md all exist and are not empty, and the slides exist as talk-slides.pptx or, if python-pptx was unavailable, talk-slides.md.",
+      "how_to_check": "List the output folder and check each file is over 0 bytes (ls -l); for slides accept talk-slides.pptx, or talk-slides.md whose first line starts 'SIMULATED slides outline'.",
+      "kind": "file"
+    },
+    {
+      "id": "sources-queries-and-count",
+      "check": "sources.md lists at least 3 distinct search queries and every relevant study found, and each study entry shows its abstract (or a logged lookup result when none exists).",
+      "how_to_check": "Open sources.md; count the listed queries (3 or more) and confirm every study entry has an abstract or a logged Crossref and ERIC result for the missing one.",
+      "kind": "count"
+    },
+    {
+      "id": "no-invented-citations",
+      "check": "Every study cited in literature-review.md, polished-draft.md, critique.md and the slides appears in sources.md or in the user's pasted draft, and offline runs label every source SIMULATED.",
+      "how_to_check": "Extract author, year and title of each cited study from the other files and grep for it in sources.md and the input draft; any unmatched citation fails. If sources.md has no live results, grep it for SIMULATED.",
+      "kind": "content"
+    },
+    {
+      "id": "unmarked-gaps",
+      "check": "In polished-draft.md every missing fact, number, title or citation is marked [ADD], [to confirm] or [TO FILL], and the tag counts quoted in critique.md equal the real counts.",
+      "how_to_check": "Run grep -o '\\[ADD' , grep -o '\\[to confirm' and grep -o '\\[TO FILL' on polished-draft.md and compare the counts with the counts line in critique.md.",
+      "kind": "match"
+    },
+    {
+      "id": "draft-numbers-match-inputs",
+      "check": "Every number in polished-draft.md and in the slides appears in the user's draft or answers, or in sources.md for study results; none is new.",
+      "how_to_check": "Extract all numbers from polished-draft.md and the slides; each must be found in the user's inputs (topic, draft, answers) or in literature-review.md. Any unmatched number fails.",
+      "kind": "match"
+    },
+    {
+      "id": "study-lines-verbatim",
+      "check": "Each study's one-line summary in critique.md and the slides is word for word identical to its line in literature-review.md, including any negative or limiting clause.",
+      "how_to_check": "For each study line in critique.md and the slides, grep the exact line in literature-review.md; a shorter or reworded line fails.",
+      "kind": "match"
+    },
+    {
+      "id": "critique-check-table",
+      "check": "critique.md has a 'Check against your original' table listing every difference between polished-draft.md and the user's pasted draft, and contains no numeric scores.",
+      "how_to_check": "Open critique.md; confirm the table heading exists, diff polished-draft.md against the input draft and confirm each difference is a row, and grep for 'score' or 'x/10' ratings (none allowed).",
+      "kind": "content"
+    },
+    {
+      "id": "slides-fit-and-hedge",
+      "check": "The slides have content only from polished-draft.md, and if a talk_minutes answer was given the slide count and notes length fit it at about 130 words a minute (8 minutes if skipped).",
+      "how_to_check": "Count slides and notes words (python-pptx or the talk-slides.md text), compare with talk_minutes times 130 (default 8 times 130); grep slide titles for the hedges ('i think', 'maybe') present in the draft.",
+      "kind": "length"
+    }
+  ],
   "first_prompt": "Run the research-paper autopilot for the topic: <my topic>",
   "version": "1.0.0",
   "category": "study-and-teach",

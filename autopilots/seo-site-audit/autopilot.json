@@ -116,5 +116,55 @@
       "autopilot": "seo-article-from-keyword",
       "why": "Only if audit.md names a keyword you want to rank for: write one article from your own real experience. Otherwise do not mention it."
     }
+  ],
+  "done_when": [
+    {
+      "id": "outputs-exist",
+      "check": "All five files audit.md, technical.md, content-briefs.md, schema-fixes.md and sitemap-notes.md exist in seo-site-audit-output/ and none is empty.",
+      "how_to_check": "Run ls -l seo-site-audit-output/ and confirm all five names are listed with size above 0.",
+      "kind": "file"
+    },
+    {
+      "id": "do-this-first-single",
+      "check": "audit.md has a 'Do this first' section containing exactly one action, with no 'or' choice and no second action.",
+      "how_to_check": "Open audit.md, find the 'Do this first' heading and count the actions under it (must be 1); grep -n -i ' or ' within that section.",
+      "kind": "count"
+    },
+    {
+      "id": "audit-restates-inputs",
+      "check": "audit.md has a 'What you told me' section that restates the user's website_url, and writes 'not answered' for every skipped input.",
+      "how_to_check": "Open audit.md and compare the section line by line with the user's inputs; grep -c 'not answered'.",
+      "kind": "match"
+    },
+    {
+      "id": "no-admin-addresses",
+      "check": "No output file contains /admin, /wp-admin or /login addresses, and no password or credential appears.",
+      "how_to_check": "grep -n -i -E '/admin|/wp-admin|/login|password' audit.md technical.md content-briefs.md schema-fixes.md sitemap-notes.md must return nothing that echoes a user address.",
+      "kind": "content"
+    },
+    {
+      "id": "briefs-match-audit-pages",
+      "check": "content-briefs.md covers exactly the pages listed under 'Pages used by later steps' in audit.md and uses no other page or keyword.",
+      "how_to_check": "Extract page names from the audit.md table and from the content-briefs.md headings and diff the two lists.",
+      "kind": "match"
+    },
+    {
+      "id": "unverified-marked",
+      "check": "Every search volume, word count, menu path and Google-page instruction is marked [to confirm], and schema-fixes.md has no bare placeholder price: each unfilled value is written as REPLACE_ and preceded by 'Do not paste until every REPLACE_ value is filled in.'",
+      "how_to_check": "grep -n -E '[0-9]+ ?(searches|words)' content-briefs.md and check each hit carries [to confirm]; grep -c 'REPLACE_' schema-fixes.md and grep -c 'Do not paste until every REPLACE_' schema-fixes.md (the second count must be at least the number of JSON-LD blocks).",
+      "kind": "content"
+    },
+    {
+      "id": "schema-json-valid",
+      "check": "Every JSON-LD block in schema-fixes.md parses as valid JSON.",
+      "how_to_check": "Extract each fenced json block from schema-fixes.md and run python3 -c 'import json,sys; json.load(sys.stdin)' on it; all must exit 0.",
+      "kind": "format"
+    },
+    {
+      "id": "unopenable-site-honest",
+      "check": "If the site could not be opened, the files say so (audit.md contains 'I could not open it from here', technical.md has at most 8 'Check yourself' lines, schema-fixes.md says it is a blank form, sitemap-notes.md says nothing here is measured); otherwise no file contains those phrases.",
+      "how_to_check": "grep -n -i 'could not open it from here|blank form|nothing here is measured' across the outputs and count lines under 'Check yourself' in technical.md.",
+      "kind": "content"
+    }
   ]
 }

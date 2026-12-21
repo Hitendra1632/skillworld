@@ -55,6 +55,19 @@ Before asking for inputs, check whether these files from an earlier autopilot al
 - Step `polish`: if `copy-editing` is unavailable, use `content-humanizer` or `humanizer`.
 - Step `graphics`: if `image` is unavailable, use `banner-design`.
 
+## Done when
+
+The job is finished only when every check below holds. These are the checks the independent judge uses at the end, so work towards them as you go and do not call the job done early:
+
+- `all-files-exist`: All four output files exist and are non-empty: posts-draft.md, newsletter-section.md, graphic-briefs.md and ten-pieces.md. Check it by: Run ls -l in /repurpose-one-into-ten-output/ and confirm each of the four files has size greater than 0.
+- `pieces-numbered`: ten-pieces.md numbers its pieces 1 to 10 with no gaps, or, if the user gave a volume N, orders exactly N pieces and lists the rest under 'Saved for later issues'. Check it by: Run grep -nE '^(#+ *)?(Piece )?[0-9]+[.:)]' ten-pieces.md, count distinct numbers, and compare with ten or with the volume input.
+- `no-unmarked-gaps`: Every unanswered question or unknown fact in ten-pieces.md is marked in square brackets as [to confirm: ...] or [ADD: ...]; no bare placeholders such as TBD, XXX or <link> remain. Check it by: Run grep -nE 'TBD|XXX|<[a-z ]+>|\?\?\?' ten-pieces.md and confirm no hits; list the bracketed markers with grep -o '\[[^]]*\]'.
+- `no-invented-facts`: Every number, count, name and outcome stated in ten-pieces.md also appears in the source_piece (a single customer stays 'a customer'; no 'nobody', 'always' or 'fixed it' unless the source says so). Check it by: Extract digits and nouns with grep -oE '[0-9][0-9,.%]*' ten-pieces.md and grep -inE 'nobody|no one|always|fixed|worked' ten-pieces.md, then search each in the pasted source_piece.
+- `no-copied-runs`: No run of 4 or more consecutive words in ten-pieces.md is copied verbatim from the source_piece, except sentences deliberately quoted in the newsletter pointer. Check it by: Run a script that slides a 4-word window over ten-pieces.md and checks each window against the lowercased source_piece text; list matches and confirm any are inside quotation marks.
+- `pointer-length-timing`: If the source was a sent newsletter under about 300 words, piece 9 is at most 60 words and contains no 'my last issue', 'last week' or 'recently' unless the user gave that timing. Check it by: Run wc -w on piece 9's text and grep -inE 'my last issue|last week|recently' on it; compare any timing words with the inputs.
+- `schedule-matches-inputs`: The schedule table in ten-pieces.md starts Day 1 on the send_rhythm day the user gave, places piece 10 on piece 9's day, and never puts two pieces for one platform on consecutive days; every piece is for a platform named in the platforms input. Check it by: Open ten-pieces.md, read the table, compare Day 1 with the send_rhythm input, and compare each platform name with the platforms input.
+- `graphics-conditional`: If the user posts newsletter only, graphic-briefs.md contains the line 'No pictures needed for a newsletter-only plan.' (or one cover brief if she sends a separate issue); otherwise it is titled 'Instructions for making the pictures yourself' and briefs only a carousel, quote post and cover image. Check it by: Run grep -n 'No pictures needed' and grep -n 'Instructions for making the pictures yourself' graphic-briefs.md and compare with the platforms input; confirm no image files exist in the folder with ls.
+
 ## Output
 
 - `posts-draft.md`

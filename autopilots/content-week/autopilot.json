@@ -198,5 +198,55 @@
         "article.md": "source_piece"
       }
     }
+  ],
+  "done_when": [
+    {
+      "id": "all-outputs-exist",
+      "check": "All seven output files exist and are non-empty in ./content-week-output/.",
+      "how_to_check": "Run ls -l content-week-output/ and confirm content-plan.md, article-brief.md, article-draft.md, article.md, social-posts.md, newsletter.md and image-briefs.md each have size > 0.",
+      "kind": "file"
+    },
+    {
+      "id": "plan-seven-days",
+      "check": "content-plan.md lists exactly seven days, Monday to Sunday, each with one piece or a rest day.",
+      "how_to_check": "Open content-plan.md and count the day headings or rows; grep -ciE '^(#+ |\\| ?)?(monday|tuesday|wednesday|thursday|friday|saturday|sunday)' should find 7 distinct days.",
+      "kind": "count"
+    },
+    {
+      "id": "article-word-count",
+      "check": "article.md word count is within 10% of the target word count stated in article-brief.md.",
+      "how_to_check": "Read the target in article-brief.md, run wc -w on article.md body below the copy-ready block, and compute the percent difference.",
+      "kind": "length"
+    },
+    {
+      "id": "social-five-posts",
+      "check": "social-posts.md contains exactly five numbered posts, and Post 1 is a single question sentence.",
+      "how_to_check": "grep -ciE '^#+ *post [1-5]' social-posts.md returns 5; open Post 1 and confirm it is one sentence ending in '?'.",
+      "kind": "count"
+    },
+    {
+      "id": "newsletter-length",
+      "check": "newsletter.md body has 3 to 5 sentences and exactly one [link: ...] article-address placeholder.",
+      "how_to_check": "Open newsletter.md, count sentences in the body excluding greeting and sign-off, and run grep -o '\\[link:' newsletter.md | wc -l.",
+      "kind": "length"
+    },
+    {
+      "id": "no-invented-numbers",
+      "check": "Every number, length or duration in article.md, social-posts.md, newsletter.md and image-briefs.md appears in your_facts or the input topic, or sits in a [to confirm: ...] marker.",
+      "how_to_check": "Run grep -noE '[0-9]+' on each output file and compare each hit with the user's inputs; any number absent from the inputs and not inside a [to confirm] marker fails.",
+      "kind": "match"
+    },
+    {
+      "id": "hedges-and-markers-kept",
+      "check": "Every figure the user hedged (I think, about, roughly) keeps the hedge or an own-line [to confirm: ...] marker in article.md, social-posts.md and newsletter.md, and no marker was removed between article-draft.md and article.md.",
+      "how_to_check": "grep -c '\\[to confirm' article-draft.md and article.md and compare counts (article.md >= draft); grep the user's hedged figures in each output and confirm the hedge or marker is adjacent.",
+      "kind": "content"
+    },
+    {
+      "id": "must-fill-ends-image-briefs",
+      "check": "image-briefs.md ends with the sections 'Must fill before publishing', 'Optional' and 'Do this first', and the 'Do this first' action equals the first 'Must fill' item.",
+      "how_to_check": "Open image-briefs.md, grep -n 'Must fill before publishing\\|Optional\\|Do this first' to confirm order at the end, and compare the first Must fill item with the Do this first line.",
+      "kind": "format"
+    }
   ]
 }

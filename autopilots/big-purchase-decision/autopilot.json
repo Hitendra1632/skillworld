@@ -82,5 +82,55 @@
   "difficulty": "starter",
   "related": [],
   "featured": false,
-  "added": "2026-12-20"
+  "added": "2026-12-20",
+  "done_when": [
+    {
+      "id": "three-files-exist",
+      "check": "All three outputs exist and are non-empty: needs.md, options-matrix.xlsx (or options-matrix.csv when openpyxl is missing) and second-opinion.md.",
+      "how_to_check": "ls -l the output folder; each file size > 0. Open the xlsx with python3 openpyxl (or read the .csv, which must start with a UTF-8 BOM).",
+      "kind": "file"
+    },
+    {
+      "id": "needs-shares-100",
+      "check": "needs.md lists criteria with percentage shares that add up to exactly 100, and each criterion has one scale line.",
+      "how_to_check": "grep the share numbers in needs.md, sum them with python3 and confirm the sum is 100; count scale lines equals count of criteria.",
+      "kind": "count"
+    },
+    {
+      "id": "needs-why-quotes-typed",
+      "check": "Every quoted phrase in the Why column of needs.md appears word for word in the user's inputs, or the cell reads 'Proposed by me, you said fine' or 'Proposed by me, not yet answered'.",
+      "how_to_check": "Extract each quoted phrase from needs.md and grep it in the user's inputs (what_to_buy, budget_and_limits); any quote with no match fails.",
+      "kind": "match"
+    },
+    {
+      "id": "matrix-one-row-per-option",
+      "check": "The matrix has exactly one row per option the user gave, and every field the user did not type is marked UNKNOWN, not guessed.",
+      "how_to_check": "Count option names in the user's options input and rows in the matrix with python3; for each row compare price, memory, guarantee, delivery and returns against the input and confirm blanks read UNKNOWN.",
+      "kind": "match"
+    },
+    {
+      "id": "matrix-numbers-match-inputs",
+      "check": "Each option's price and extras in the matrix equal the figures the user typed, and each total cost equals price plus known extras plus yearly running costs times the years given.",
+      "how_to_check": "Recompute each total with python3 from the user's inputs and compare with the matrix cells (values or formulas recalculated); every difference fails.",
+      "kind": "match"
+    },
+    {
+      "id": "scores-follow-scales",
+      "check": "Every score is an integer or one-decimal value from 1 to 10, cost scores follow 10 times the lowest fully known total divided by this total (UNKNOWN extras score 0 now), and options over the hard limit read 'over your limit' with no up-to score.",
+      "how_to_check": "Read score cells with openpyxl; assert 1 <= score <= 10, recompute the cost score by the formula and compare, and grep 'over your limit' for each option whose price exceeds the stated limit.",
+      "kind": "match"
+    },
+    {
+      "id": "second-opinion-verdict-top",
+      "check": "second-opinion.md gives a verdict within its first 3 lines and ends with the sentence 'Check prices and reviews yourself before you pay; this does not look them up.'",
+      "how_to_check": "head -3 second-opinion.md shows a verdict naming one option; tail -3 contains the exact closing sentence.",
+      "kind": "content"
+    },
+    {
+      "id": "no-unknown-called-safe",
+      "check": "second-opinion.md never calls an UNKNOWN 'safe', and each option with UNKNOWNs has a line of the form 'scores X now, up to Y only if ...' whose X matches the matrix.",
+      "how_to_check": "grep -i -n 'safe' second-opinion.md near UNKNOWN mentions (none allowed); grep 'up to' per UNKNOWN option and compare X with the matrix score via python3.",
+      "kind": "content"
+    }
+  ]
 }

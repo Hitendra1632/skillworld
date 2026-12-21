@@ -22,7 +22,8 @@ class Definitions(unittest.TestCase):
         self.assertGreaterEqual(len(DEFS), 12)
         for slug, d in DEFS.items():
             e = RC.expand(d, LIB)
-            self.assertEqual(RC.validate(e, SCHEMA, slug) + RC.handoffs(e), [], slug)
+            errs = RC.validate(e, SCHEMA, slug) + RC.handoffs(e)
+            self.assertEqual(errs, [], slug)
             self.assertEqual(d["slug"], slug)
 
     def test_every_autopilot_has_an_example_and_metadata(self):
@@ -38,6 +39,88 @@ class Definitions(unittest.TestCase):
         for slug, d in DEFS.items():
             for x in d.get("related", []) + d.get("before", []) + [n["autopilot"] for n in d.get("next", [])]:
                 self.assertIn(x, DEFS, f"{slug}: unknown autopilot '{x}'")
+
+
+def good_checks():
+    return [{"id": "report-saved", "check": "The file report.md exists and is not empty.", "how_to_check": "ls -l report.md"},
+            {"id": "no-open-markers", "check": "No [to confirm] marker is left unmarked in report.md.", "how_to_check": "grep -c '\\[to confirm\\]' report.md", "kind": "content"},
+            {"id": "word-count", "check": "report.md has between 300 and 600 words.", "how_to_check": "wc -w report.md"}]
+
+
+class DoneWhen(unittest.TestCase):
+    """Part 2: every autopilot carries 3-8 objective, checkable done_when checks."""
+
+    def test_schema_requires_done_when(self):
+        self.assertIn("done_when", SCHEMA["required"])
+        dw = SCHEMA["properties"]["done_when"]
+        self.assertEqual((dw["minItems"], dw["maxItems"]), (3, 8))
+        self.assertEqual(set(dw["items"]["required"]), {"id", "check", "how_to_check"})
+
+    def test_every_autopilot_has_valid_done_when(self):
+        for slug, d in DEFS.items(): self.assertEqual(RC.done_when_errors(d, slug), [], slug)
+
+    def test_valid_checks_pass(self):
+        self.assertEqual(RC.done_when_errors({"done_when": good_checks()}), [])
+        self.assertEqual(RC.validate({"done_when": good_checks()}, {"type": "object", "properties": {"done_when": SCHEMA["properties"]["done_when"]}}), [])
+
+    def test_missing_is_caught(self):
+        self.assertTrue(any("missing 'done_when'" in e for e in RC.done_when_errors({})))
+        d = copy.deepcopy(next(iter(DEFS.values()))); d.pop("done_when", None)
+        self.assertTrue(any("done_when" in e for e in RC.validate(d, SCHEMA)))
+
+    def test_count_must_be_3_to_8(self):
+        for n in (0, 1, 2, 9):
+            checks = [dict(good_checks()[0], id=f"check-{i}") for i in range(n)]
+            self.assertTrue(any("3-8" in e for e in RC.done_when_errors({"done_when": checks})), n)
+        for n in (3, 8):
+            checks = [dict(good_checks()[0], id=f"check-{i}") for i in range(n)]
+            self.assertEqual(RC.done_when_errors({"done_when": checks}), [], n)
+        too_many = [dict(good_checks()[0], id=f"check-{i}") for i in range(9)]
+        self.assertTrue(any("at most 8" in e for e in RC.validate({"done_when": too_many}, {"type": "object", "properties": {"done_when": SCHEMA["properties"]["done_when"]}})))
+
+    def test_duplicate_ids_are_caught(self):
+        c = good_checks(); c[1]["id"] = c[0]["id"]
+        self.assertTrue(any("duplicate id" in e for e in RC.done_when_errors({"done_when": c})))
+
+    def test_bad_id_is_caught(self):
+        c = good_checks(); c[0]["id"] = "Not Kebab"
+        self.assertTrue(any("kebab" in e for e in RC.done_when_errors({"done_when": c})))
+
+    def test_empty_strings_are_caught(self):
+        for k in ("id", "check", "how_to_check"):
+            c = good_checks(); c[0][k] = "   "
+            self.assertTrue(any(f"'{k}'" in e for e in RC.done_when_errors({"done_when": c})), k)
+            c = good_checks(); c[0].pop(k)
+            self.assertTrue(any(f"'{k}'" in e for e in RC.done_when_errors({"done_when": c})), k)
+
+    def test_vague_phrases_are_rejected(self):
+        for bad in ("The result looks good to a reader.", "The copy is HIGH QUALITY overall.", "The summary reads well and is polished.", "Output looks   good."):
+            c = good_checks(); c[0]["check"] = bad
+            self.assertTrue(any("vague" in e for e in RC.done_when_errors({"done_when": c})), bad)
+        c = good_checks(); c[0]["check"] = "No placeholder text like 'lorem ipsum' remains in report.md."
+        self.assertEqual(RC.done_when_errors({"done_when": c}), [])
+
+    def test_conductor_and_readme_show_done_when(self):
+        r = RC.expand(copy.deepcopy(next(iter(DEFS.values()))), LIB); r["done_when"] = good_checks()
+        steps = r["steps"]; names = list(dict.fromkeys(s["skill"] for s in steps))
+        md = RC.conductor(r, steps, names)
+        self.assertIn("## Done when", md); self.assertIn("`no-open-markers`", md); self.assertIn("Check it by: wc -w report.md", md)
+        self.assertLess(md.index("## Done when"), md.index("## Output"))
+        rd = RC.readme(r, steps, {n: "x" for n in names})
+        self.assertIn("## Done when", rd); self.assertIn("`report-saved`", rd)
+        r.pop("done_when")
+        self.assertNotIn("## Done when", RC.conductor(r, steps, names))
+
+    def test_no_downgrade_switch_remains(self):
+        self.assertFalse(hasattr(RC, "ALLOW_MISSING_ENV")); self.assertFalse(hasattr(RC, "allow_missing_done_when"))
+
+    def test_filenames_containing_a_vague_word_are_fine(self):
+        c = good_checks(); c[0]["check"] = "polished-draft.md exists and is over 0 bytes."
+        self.assertEqual(RC.done_when_errors({"done_when": c}), [])
+
+    def test_split_separates_done_when_errors(self):
+        dw, rest = RC.split_done_when(["a: missing 'done_when'", "b: too short", "x.done_when[0]: bad"])
+        self.assertEqual((len(dw), rest), (2, ["b: too short"]))
 
 
 class Checks(unittest.TestCase):

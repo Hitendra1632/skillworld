@@ -10,6 +10,7 @@ For each valid autopilot this writes:
 
 An autopilot whose step has left the final set switches to the first valid fallback. If none is valid the autopilot is
 dropped from this build with a warning; the run does not fail (same approach as packs.py).
+Every autopilot must carry "done_when": 3-8 objective, checkable conditions (see done_when_errors). Without them the build fails.
 Usage: python3 scripts/autopilots.py
 """
 import hashlib, json, os, re, sys, zipfile
@@ -38,6 +39,7 @@ def validate(obj, schema, path="autopilot"):
             if k in obj: errs += validate(obj[k], sub, f"{path}.{k}")
     if t == "array":
         if len(obj) < schema.get("minItems", 0): errs.append(f"{path}: needs at least {schema['minItems']} items")
+        if "maxItems" in schema and len(obj) > schema["maxItems"]: errs.append(f"{path}: needs at most {schema['maxItems']} items")
         for i, x in enumerate(obj):
             if "items" in schema: errs += validate(x, schema["items"], f"{path}[{i}]")
     if t == "string":
@@ -47,6 +49,56 @@ def validate(obj, schema, path="autopilot"):
             import re
             if not re.match(schema["pattern"], obj): errs.append(f"{path}: bad format")
     return errs
+
+
+# Taste words are not checks. A check must be true or false when someone opens the file or runs a command.
+VAGUE = ["looks good", "look good", "looks great", "looks right", "looks fine", "looks nice", "high quality", "high-quality", "good quality",
+         "good enough", "well written", "well-written", "well made", "feels right", "seems fine", "seems good", "reads well", "reads nicely",
+         "is good", "are good", "is great", "is nice", "user is happy", "is satisfied", "polished", "engaging", "compelling", "visually appealing"]
+KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+def done_when_errors(r, path="autopilot"):
+    """Everything wrong with r['done_when'], in one list. Empty list = valid. Covers presence, 3-8 items, kebab ids that are unique,
+    non-empty strings and vague wording in the check text."""
+    dw = r.get("done_when")
+    if dw is None: return [f"{path}: missing 'done_when' (3-8 objective checks are required)"]
+    if not isinstance(dw, list): return [f"{path}.done_when: expected array"]
+    errs = []
+    if not 3 <= len(dw) <= 8: errs.append(f"{path}.done_when: needs 3-8 checks, has {len(dw)}")
+    seen = set()
+    for i, c in enumerate(dw):
+        w = f"{path}.done_when[{i}]"
+        if not isinstance(c, dict): errs.append(f"{w}: expected object with id, check, how_to_check"); continue
+        for k in ("id", "check", "how_to_check"):
+            v = c.get(k)
+            if not isinstance(v, str) or not v.strip(): errs.append(f"{w}: '{k}' must be a non-empty string")
+        cid = c.get("id")
+        if isinstance(cid, str) and cid.strip():
+            if not KEBAB.match(cid): errs.append(f"{w}: id '{cid}' must be kebab-case")
+            if cid in seen: errs.append(f"{w}: duplicate id '{cid}'")
+            seen.add(cid)
+        text = c.get("check")
+        if isinstance(text, str):
+            low = " ".join(text.lower().split())
+            for ph in VAGUE:
+                if re.search(r"(?<![a-z\-_./])" + re.escape(ph) + r"(?![a-z\-_])", low): errs.append(f"{w}: check is vague ('{ph}'); say what a tool can verify"); break
+        if "kind" in c and not (isinstance(c["kind"], str) and KEBAB.match(c["kind"])): errs.append(f"{w}: kind must be kebab-case text")
+    return errs
+
+
+def split_done_when(errs):
+    """(done_when problems, everything else). Schema errors and the stricter done_when_errors both land in the first list."""
+    dw = [e for e in errs if "done_when" in e]
+    return dw, [e for e in errs if "done_when" not in e]
+
+
+def done_when_lines(r):
+    """Markdown bullets for the 'Done when' section; skips malformed items."""
+    out = []
+    for c in r.get("done_when") or []:
+        if isinstance(c, dict) and all(isinstance(c.get(k), str) and c.get(k).strip() for k in ("id", "check", "how_to_check")):
+            out.append(f"- `{c['id']}`: {c['check'].strip()} Check it by: {c['how_to_check'].strip()}")
+    return out
 
 
 def normalize(r):
@@ -97,6 +149,11 @@ def conductor(r, steps, names, incoming=(), nexts=()):
     if r["slug"] in HEALTH_LEGAL_FIN:
         note = ("\n## Important\n\nThe result includes %s material. Say clearly in the final summary that it is a draft "
                 "for a qualified professional to review, not advice.\n" % SENSITIVE[r["slug"]])
+    dwl = done_when_lines(r)
+    done = ""
+    if dwl:
+        done = ("## Done when\n\nThe job is finished only when every check below holds. These are the checks the independent judge uses at the end, "
+                "so work towards them as you go and do not call the job done early:\n\n" + "\n".join(dwl) + "\n\n")
     reuse = ""
     if incoming:
         reuse = "\n## Reuse earlier work\n\nBefore asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):\n" + "\n".join(
@@ -145,7 +202,7 @@ Never skip a step silently.
 
 {chr(10).join('- Step `%s`: if `%s` is unavailable, use %s.' % (k, next(s['skill'] for s in steps if s['id'] == k), ' or '.join('`%s`' % x for x in v)) for k, v in r['fallbacks'].items() if any(s['id'] == k for s in steps)) or '- None for this autopilot.'}
 
-## Output
+{done}## Output
 
 {chr(10).join('- `%s`' % o for o in r['outputs'])}
 {nxt}{note}
@@ -155,7 +212,9 @@ Skills used keep their own licences; see the credits at https://hitendra1632.git
 
 def readme(r, steps, authors):
     rows = "\n".join(f"{i}. **{s['skill']}** ({authors[s['skill']]}): {s['goal']}" for i, s in enumerate(steps, 1))
-    return f"# {r['title']}\n\n{r['one_liner']}\n\n**For:** {r['audience']} · **Time:** {r['time_estimate']} · **Needs:** {', '.join(r['needs'])}\n\n## Steps\n\n{rows}\n\n## Try it\n\n> {r['first_prompt']}\n"
+    dwl = done_when_lines(r)
+    done = ("## Done when\n\nEvery check must hold before the job counts as done:\n\n" + "\n".join(dwl) + "\n\n") if dwl else ""
+    return f"# {r['title']}\n\n{r['one_liner']}\n\n**For:** {r['audience']} · **Time:** {r['time_estimate']} · **Needs:** {', '.join(r['needs'])}\n\n## Steps\n\n{rows}\n\n{done}## Try it\n\n> {r['first_prompt']}\n"
 
 
 def graph_errors(defs):
@@ -214,6 +273,8 @@ def main():
     for slug in SLUGS:
         r = ALL[slug]
         errs = [f"unknown step library id '{x['__missing__']}'" for x in r["steps"] if "__missing__" in x] or (validate(r, schema) + handoffs(r))
+        dw_errs, errs = split_done_when([e for e in errs if e != "autopilot: missing 'done_when'"] + [e for e in done_when_errors(r, "autopilot") if e not in errs])
+        errs += dw_errs
         if r["slug"] != slug: errs.append("slug does not match folder")
         if errs:
             problems += 1; print(f"ERROR autopilot {slug}: " + "; ".join(errs)); continue
@@ -263,6 +324,7 @@ def main():
         ex = os.path.join(ROOT, "autopilots", slug, "examples")
         out.append({**{k: r[k] for k in ("slug", "title", "one_liner", "audience", "time_estimate", "needs", "inputs", "outputs", "first_prompt", "version")},
                     **{k: r.get(k) for k in ("category", "difficulty", "related", "featured", "also_in", "before", "next", "feeds", "added") if r.get(k) is not None},
+                    "done_when": r.get("done_when") or [],
                     "steps": steps, "skills": names, "fallbacks_used": used_fb,
                     "has_example": os.path.isdir(ex) and bool(os.listdir(ex)),
                     "sensitive": r["slug"] in HEALTH_LEGAL_FIN,

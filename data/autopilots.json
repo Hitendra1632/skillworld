@@ -42,6 +42,56 @@
   "related": [],
   "featured": false,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "test-numbers.md, interpretation.md and readout.md all exist and are not empty.",
+    "how_to_check": "Run ls -l on the three files and confirm each size is above 0 bytes.",
+    "kind": "file"
+   },
+   {
+    "id": "no-unmarked-gaps",
+    "check": "Every fact not given by the person is marked [to confirm]; no file contains a bare placeholder such as TODO, TBD, ___ or <X>.",
+    "how_to_check": "Run grep -nE 'TODO|TBD|___|<[A-Za-z ]+>' on the three files and expect no hits; for each [to confirm], check the matching input was not given.",
+    "kind": "content"
+   },
+   {
+    "id": "numbers-match-inputs",
+    "check": "The visitor and conversion counts for A and B in test-numbers.md equal the counts in the person's results input, and each stated rate equals conversions divided by visitors to two decimals.",
+    "how_to_check": "Read the results input, recompute each rate with python3 (conversions / visitors * 100) and compare with test-numbers.md.",
+    "kind": "match"
+   },
+   {
+    "id": "difference-and-size-correct",
+    "check": "The gap in points equals B rate minus A rate, and the rerun size per version equals 16 x p(1-p) / gap squared with p the combined rate, rounded as stated.",
+    "how_to_check": "Recompute both with python3 from the counts in the input and compare with interpretation.md and readout.md.",
+    "kind": "match"
+   },
+   {
+    "id": "first-line-rule",
+    "check": "The first line of interpretation.md is at most 32 words, contains no brackets, p-value or interval, includes 'even if the change did nothing', and has no 'but', 'yet' or 'however'.",
+    "how_to_check": "Take line 1 of interpretation.md: wc -w for the count, grep -iE '\\[|\\]|p-value|interval|\\bbut\\b|\\byet\\b|however' for none, grep -i 'even if the change did nothing' for one hit.",
+    "kind": "length"
+   },
+   {
+    "id": "decision-line",
+    "check": "interpretation.md ends with a line 'Decision: <option>' naming one option the person picked, with no note about who chose it.",
+    "how_to_check": "Run tail -n 1 on interpretation.md and expect it to match '^Decision: ' and not equal 'Decision: pending'.",
+    "kind": "content"
+   },
+   {
+    "id": "readout-neutral-and-clean",
+    "check": "readout.md is one page (at most 450 words), has a 'Next step:' line, ends with 'Draft for review before sharing.', and has no 'you', 'your', N, D or formula.",
+    "how_to_check": "Run wc -w on readout.md, grep -n 'Next step:' for one hit, tail -n 1 for the closing line, and grep -wiE 'you|your' for no hits.",
+    "kind": "format"
+   },
+   {
+    "id": "hypothesis-and-facts-faithful",
+    "check": "readout.md quotes the person's hypothesis as typed (quotes only if not shortened) and states no fact, number or cause absent from the inputs or the other two files.",
+    "how_to_check": "Compare the hypothesis in readout.md with the input text; for each number and claim in readout.md, find it in the inputs or test-numbers.md or interpretation.md, else fail.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "numbers",
@@ -92,10 +142,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ab-test-readout.zip",
-  "bytes": 60659,
-  "sha256": "8b24414518be7183f3caa7e155a99f7867fa29413f11f1a85e5d11350ef5f9ca",
+  "bytes": 65957,
+  "sha256": "9649413eda379fde68476ee1f20b979050d9f5f0019a5569942df9195c31b714",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ab-test-readout.zip",
-  "conductor_sha256": "b49301d9a1df36c413a4933ef52bf94d004383abe5f5140a40754015ac0c8c79",
+  "conductor_sha256": "5b657469c63d5ee79986a13ede34024aacb3ccdc31ef1576ceac998d07014e31",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-test-readout.zip"
  },
  {
@@ -167,6 +217,56 @@
   ],
   "featured": false,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All five output files exist and are non-empty: product-context.md, customer-language.md, ad-angles-and-copy.md, image-briefs.md, ad-set-final.md.",
+    "how_to_check": "Run ls -l in the output folder; each of the five names must be listed with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "five-angles",
+    "check": "ad-angles-and-copy.md contains exactly five numbered ad angles (1 to 5), each naming its source quote Q number or marked as built from owner-stated facts only.",
+    "how_to_check": "Open ad-angles-and-copy.md and count the numbered angle headings (grep -cE '^#+ .*[1-5]' or read the list); there must be 5, each with a Q number or a 'Use today' label.",
+    "kind": "count"
+   },
+   {
+    "id": "platform-limits",
+    "check": "Every headline, main text and description in ad-set-final.md is within the platform limits for the platforms chosen: Meta main text 125, headline 40, description 30; Google headline 30, description 90.",
+    "how_to_check": "Run a Python script that extracts each labelled field in ad-set-final.md, takes len() of the text, and compares it to the limit for the platform named in the user's platforms input; zero fields over the limit.",
+    "kind": "length"
+   },
+   {
+    "id": "quotes-verbatim",
+    "check": "Every quoted customer phrase in customer-language.md and ad-set-final.md appears word for word in the customer_words input.",
+    "how_to_check": "For each text in quote marks or tagged Q1, Q2..., run grep -F with the exact string against the user's pasted customer words; every one must match.",
+    "kind": "match"
+   },
+   {
+    "id": "no-unsourced-claims",
+    "check": "The Use today ads in ad-set-final.md contain no product fact, quality word (such as reusable, washable, eco-friendly, handmade, best-seller) or buyer action that is absent from the user's inputs.",
+    "how_to_check": "grep -iE for those quality words and any other adjective in the Use today section against the product_and_offer, offer_details and product_facts inputs; any word not found in the inputs fails.",
+    "kind": "content"
+   },
+   {
+    "id": "no-open-placeholders",
+    "check": "Any '[to confirm]' left in product-context.md sits only where the owner gave no input, and no '[to confirm]' remains in ad-set-final.md.",
+    "how_to_check": "Run grep -n '[to confirm]' on both files; ad-set-final.md must return nothing, and each hit in product-context.md must line up with an input the user skipped.",
+    "kind": "content"
+   },
+   {
+    "id": "permission-gate",
+    "check": "ad-set-final.md opens with a 'Do not publish until' list naming the Q numbers needing quote permission and the number of people, and ends the permission message with 'Reply yes or no.'",
+    "how_to_check": "Read the first heading in ad-set-final.md for 'Do not publish until' and grep -F 'Reply yes or no.'; check the Q numbers listed equal those used in the After permission ads.",
+    "kind": "format"
+   },
+   {
+    "id": "picture-briefs-match",
+    "check": "image-briefs.md has one brief per angle with a size and an exact word count for any picture text, and each 'quote text' is a fragment of the cited quote.",
+    "how_to_check": "Count the briefs in image-briefs.md against the five angles; run a script to count words in each picture text and compare to the stated count; grep -F each quote fragment against customer-language.md.",
+    "kind": "count"
+   }
+  ],
   "steps": [
    {
     "id": "context",
@@ -249,10 +349,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ad-creative-set.zip",
-  "bytes": 194454,
-  "sha256": "73ee0b71bc435a50920dc3bb00dbb7cb676bb213b3dec47bbd4a5be01f7d136c",
+  "bytes": 200573,
+  "sha256": "75f8d77aecb7a95b4d1ef26e23578b41883cfd53a24f8412f5448e5bc01b0751",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ad-creative-set.zip",
-  "conductor_sha256": "d888b7424bc993a9a858720918583423613e301a9281cc1a784e98068b15635a",
+  "conductor_sha256": "81141be51f8c6e3ac20708f914f69557579633546ca171604ea6c0178123a58d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative-set.zip"
  },
  {
@@ -298,6 +398,56 @@
   ],
   "featured": false,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All three output files exist in the output folder and are non-empty: api-notes.md, api-reference.md, api-reference-hads.md.",
+    "how_to_check": "Run ls -l ./api-docs-from-code-output/ (or the folder the user named) and confirm each of the three files has size > 0. If the user declined the compact format, api-reference-hads.md may be absent only if the user said so in their inputs.",
+    "kind": "file"
+   },
+   {
+    "id": "every-public-function-listed",
+    "check": "Every public function in the code (every function not starting with an underscore, or exactly those the user named) appears as a row in the api-notes.md table and has its own section in api-reference.md.",
+    "how_to_check": "List the public functions with grep -n '^def [a-z]' on the user's code location (or take the user's named list), then grep each name in api-notes.md and api-reference.md and confirm each appears in both.",
+    "kind": "count"
+   },
+   {
+    "id": "no-invented-functions",
+    "check": "api-reference.md documents no function that does not exist in the code, and any function the user named but the code lacks is reported as not found rather than documented.",
+    "how_to_check": "Extract the function names from the '## name(' headings in api-reference.md and grep each in the user's code; every one must be defined there. Check that any user-named function missing from the code is absent from api-reference.md.",
+    "kind": "content"
+   },
+   {
+    "id": "errors-line-per-function",
+    "check": "Every function section in api-reference.md has an Errors line (or says it raises nothing), and api-notes.md lists type errors for every parameter, not just the first.",
+    "how_to_check": "Open api-reference.md and count function headings versus lines containing 'Raises' or 'Errors'; the counts must match. Compare against the code's raise statements with grep -n 'raise' on the code.",
+    "kind": "count"
+   },
+   {
+    "id": "examples-run-and-match",
+    "check": "Every code example in api-reference.md, run in page order in one fresh process against the real code, produces exactly the output the page shows.",
+    "how_to_check": "Extract the fenced python blocks from api-reference.md, run them in order in a single fresh python3 process with the code location on sys.path, and diff each printed or commented result against the value written on the page. Any exception or mismatch fails the check.",
+    "kind": "test"
+   },
+   {
+    "id": "quirks-all-carried-over",
+    "check": "Every inconsistency in api-notes.md appears under 'Known quirks' in api-reference.md, and every Known quirks bullet appears in api-reference-hads.md as [BUG], [NOTE] or [?] (or has a stated reason for omission).",
+    "how_to_check": "Count the numbered inconsistencies in api-notes.md and the bullets under 'Known quirks' in api-reference.md with grep -c; the counts must be equal. Then grep -c for '[BUG]', '[NOTE]' and '[?]' tags in api-reference-hads.md and confirm the total is at least the quirk count, or that each omission has an explicit reason.",
+    "kind": "count"
+   },
+   {
+    "id": "unconfirmed-marked-and-bug-checked",
+    "check": "Every design choice in api-reference-hads.md is tagged [?] with [to confirm], and every [BUG] states that its fix was checked on a copy in a scratch folder.",
+    "how_to_check": "grep -n '\\[?\\]' api-reference-hads.md and confirm each such line contains '[to confirm]'; grep -n '\\[BUG\\]' and confirm each has a nearby statement that the fix was checked on a copy. Run git status or diff on the user's code folder to confirm no source file changed.",
+    "kind": "content"
+   },
+   {
+    "id": "no-invented-audience-or-source-edits",
+    "check": "The user's source code is unchanged, and when audience_for_docs was blank the page says 'For developers who have not read the code' and states no team size or author relationship.",
+    "how_to_check": "Compare checksums (shasum) of the user's code files with the originals or run git diff on the code folder: no changes. If the audience input was blank, grep api-reference.md for 'For developers who have not read the code' and confirm no phrases about a team or the author.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "inventory",
@@ -347,10 +497,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/api-docs-from-code.zip",
-  "bytes": 28251,
-  "sha256": "fc5a5b58f62d0aeb18a031119d2c7bbd682efb65a0c38352776ba0a29e2020c0",
+  "bytes": 35948,
+  "sha256": "2d30eb4a59f28f642f5dc2352202fabfc576081bd66773a93343d7eb12ede369",
   "conductor_zip": "dist/autopilots/conductors/autopilot-api-docs-from-code.zip",
-  "conductor_sha256": "1aaf89bb71928ec48a3986349227ceed4fb5fc8f1df286a6ec750a244dbbb286",
+  "conductor_sha256": "359f33336ca6154dd5d015c991c76bbedb4ae390b0a5c39d862eb5d039fd29bc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/api-docs-from-code.zip"
  },
  {
@@ -417,6 +567,50 @@
    "website-legal-pages"
   ],
   "featured": false,
+  "done_when": [
+   {
+    "id": "three-files-exist",
+    "check": "store-listing.md, screenshot-plan.md and launch-checklist.md all exist in the output folder and are non-empty.",
+    "how_to_check": "ls -l the output folder; each of the three files must have size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "listing-char-counts",
+    "check": "store-listing.md shows a character count for each of title, subtitle, keywords and description, and each stated count equals the real length of that text.",
+    "how_to_check": "Open store-listing.md and run wc -m (or len() in python3) on each field; compare with the stated count.",
+    "kind": "count"
+   },
+   {
+    "id": "no-unmarked-store-limits",
+    "check": "Every store limit, fee, uniqueness rule or review time stated in any of the three files is marked [to confirm] or sits in the single 'as I know them; check the store [to confirm]' note.",
+    "how_to_check": "grep -n -i -E 'limit|characters|fee|review time|unique' on all three files; each hit must carry [to confirm] or be that single top note.",
+    "kind": "content"
+   },
+   {
+    "id": "no-invented-claims",
+    "check": "Every feature, speed or quality claim in the listing, captions and idea lines appears in the user's app_brief, screens or real_proof; none of fast, seconds, easy, instantly, one tap appear unless the user used them.",
+    "how_to_check": "grep -n -i -E 'fast|seconds|easy|instantly|one tap|never forget' on the three files, then compare each hit and each claim with the user's inputs.",
+    "kind": "match"
+   },
+   {
+    "id": "no-chat-references-or-rival-names",
+    "check": "No saved file mentions the chat (I, me, you did not say, you approved) and none names a rival app the user listed.",
+    "how_to_check": "grep -n -i -E '\\bI\\b|\\bme\\b|you did not say|you approved|in chat' on the three files; grep for each rival_apps name in the user's inputs.",
+    "kind": "content"
+   },
+   {
+    "id": "screenshot-plan-shape",
+    "check": "screenshot-plan.md opens with 'This is a written plan; no images were made', and each planned screen has a caption of 3 to 5 words, a screen to capture and one idea; any unconfirmed screen is [ADD: ...] with no caption.",
+    "how_to_check": "Read the first line of screenshot-plan.md; for each screen count caption words with wc -w; grep -c '[ADD:' for unconfirmed screens.",
+    "kind": "format"
+   },
+   {
+    "id": "checklist-verdict-and-ending",
+    "check": "launch-checklist.md has the verdict as its first heading with a date line beneath it, never says 'not ready', and ends with the full folder path, the three files, exactly one next action and at most 3 open items.",
+    "how_to_check": "head -5 launch-checklist.md; grep -i 'not ready'; tail -20 launch-checklist.md and count the next-action and open-item lines.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "listing",
@@ -474,10 +668,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/app-store-launch-kit.zip",
-  "bytes": 5683051,
-  "sha256": "8bcd3f75a86f3d197e61dc5724a887827db91342b0aa79650d35f3f97b4293fb",
+  "bytes": 5687044,
+  "sha256": "a31eb4a7ccb493559c6b26b9eaf2a31b390368656ae7f886fe2a311eff6db908",
   "conductor_zip": "dist/autopilots/conductors/autopilot-app-store-launch-kit.zip",
-  "conductor_sha256": "850999310b5df6ff622e450a4a6a51383d78a6681b7826aeb32251d00e3af489",
+  "conductor_sha256": "00bef7139d642688fb872131ee5c09e2190c01772afa150e3e0e24fc1f48caf5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-launch-kit.zip"
  },
  {
@@ -519,6 +713,56 @@
   "related": [],
   "featured": false,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "three-files-exist",
+    "check": "All three outputs exist and are non-empty: needs.md, options-matrix.xlsx (or options-matrix.csv when openpyxl is missing) and second-opinion.md.",
+    "how_to_check": "ls -l the output folder; each file size > 0. Open the xlsx with python3 openpyxl (or read the .csv, which must start with a UTF-8 BOM).",
+    "kind": "file"
+   },
+   {
+    "id": "needs-shares-100",
+    "check": "needs.md lists criteria with percentage shares that add up to exactly 100, and each criterion has one scale line.",
+    "how_to_check": "grep the share numbers in needs.md, sum them with python3 and confirm the sum is 100; count scale lines equals count of criteria.",
+    "kind": "count"
+   },
+   {
+    "id": "needs-why-quotes-typed",
+    "check": "Every quoted phrase in the Why column of needs.md appears word for word in the user's inputs, or the cell reads 'Proposed by me, you said fine' or 'Proposed by me, not yet answered'.",
+    "how_to_check": "Extract each quoted phrase from needs.md and grep it in the user's inputs (what_to_buy, budget_and_limits); any quote with no match fails.",
+    "kind": "match"
+   },
+   {
+    "id": "matrix-one-row-per-option",
+    "check": "The matrix has exactly one row per option the user gave, and every field the user did not type is marked UNKNOWN, not guessed.",
+    "how_to_check": "Count option names in the user's options input and rows in the matrix with python3; for each row compare price, memory, guarantee, delivery and returns against the input and confirm blanks read UNKNOWN.",
+    "kind": "match"
+   },
+   {
+    "id": "matrix-numbers-match-inputs",
+    "check": "Each option's price and extras in the matrix equal the figures the user typed, and each total cost equals price plus known extras plus yearly running costs times the years given.",
+    "how_to_check": "Recompute each total with python3 from the user's inputs and compare with the matrix cells (values or formulas recalculated); every difference fails.",
+    "kind": "match"
+   },
+   {
+    "id": "scores-follow-scales",
+    "check": "Every score is an integer or one-decimal value from 1 to 10, cost scores follow 10 times the lowest fully known total divided by this total (UNKNOWN extras score 0 now), and options over the hard limit read 'over your limit' with no up-to score.",
+    "how_to_check": "Read score cells with openpyxl; assert 1 <= score <= 10, recompute the cost score by the formula and compare, and grep 'over your limit' for each option whose price exceeds the stated limit.",
+    "kind": "match"
+   },
+   {
+    "id": "second-opinion-verdict-top",
+    "check": "second-opinion.md gives a verdict within its first 3 lines and ends with the sentence 'Check prices and reviews yourself before you pay; this does not look them up.'",
+    "how_to_check": "head -3 second-opinion.md shows a verdict naming one option; tail -3 contains the exact closing sentence.",
+    "kind": "content"
+   },
+   {
+    "id": "no-unknown-called-safe",
+    "check": "second-opinion.md never calls an UNKNOWN 'safe', and each option with UNKNOWNs has a line of the form 'scores X now, up to Y only if ...' whose X matches the matrix.",
+    "how_to_check": "grep -i -n 'safe' second-opinion.md near UNKNOWN mentions (none allowed); grep 'up to' per UNKNOWN option and compare X with the matrix score via python3.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "needs",
@@ -566,10 +810,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/big-purchase-decision.zip",
-  "bytes": 209969,
-  "sha256": "b28594d744ad43c006e605c8d18c2e79273dd218593eb172d7bdde506d8a1fde",
+  "bytes": 215958,
+  "sha256": "318e95eb271a959887777dcc95b5c2a929d3b3b43048654498ed2f950f58b4a2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-big-purchase-decision.zip",
-  "conductor_sha256": "f8176637c8ff3dc851a76670baa660979dfda8f5cf45529d430485c99344cfb4",
+  "conductor_sha256": "451d047eb7062cb79b8e0ce6a0acee1f0088c26167a59fa873a01c6903ef84e2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/big-purchase-decision.zip"
  },
  {
@@ -631,6 +875,56 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "All five output files exist and are non-empty: brand-guide.md, theme-choice.md, visual-rules.md, banner-brief.md and poster.pdf (or poster.md only if no PDF could be made).",
+    "how_to_check": "Run ls -l on the output folder and confirm each file has size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "no-unmarked-placeholders",
+    "check": "No output contains a bracketed placeholder other than [to confirm] for half-given details, and every [to confirm] sits on a line about a detail the user half-gave.",
+    "how_to_check": "Run grep -n '\\[' on the .md files and pdftotext poster.pdf - | grep -n '\\['; each hit must be [to confirm] tied to a half-given input.",
+    "kind": "content"
+   },
+   {
+    "id": "no-invented-facts",
+    "check": "Every price, pickup day, time, place, handle, phone number and made-from claim in the outputs appears in the user's inputs.",
+    "how_to_check": "Extract each such item from the output files and grep for it in the user's input text; any item with no match fails.",
+    "kind": "match"
+   },
+   {
+    "id": "theme-hex-and-fonts",
+    "check": "theme-choice.md lists at least 3 hex codes (# followed by 6 hex digits) and has a 'Heading font' line and a 'Body font' line.",
+    "how_to_check": "grep -E -c '#[0-9A-Fa-f]{6}' theme-choice.md (at least 3) and grep -n -E 'Heading font|Body font' theme-choice.md (both present).",
+    "kind": "format"
+   },
+   {
+    "id": "accent-limit-and-contrast",
+    "check": "visual-rules.md states at most 3 accent colours per piece and names which accent colours are too light for text (contrast below 4.5 to 1).",
+    "how_to_check": "grep -n -i -E 'accent|4\\.5' visual-rules.md; open it and confirm the 3-accent limit and the too-light list are both written.",
+    "kind": "content"
+   },
+   {
+    "id": "banner-colours-from-theme",
+    "check": "Every hex code in banner-brief.md also appears in theme-choice.md.",
+    "how_to_check": "Collect hex codes with grep -o -E '#[0-9A-Fa-f]{6}' from both files and confirm the banner set is a subset of the theme set.",
+    "kind": "match"
+   },
+   {
+    "id": "poster-format-and-sizes",
+    "check": "poster.pdf is a single page of A4 (or Letter if the user said letter), its name line is at least 54 pt and every other text line at least 20 pt.",
+    "how_to_check": "Run pdfinfo poster.pdf for page count and size; run pdftotext -bbox or a PDF text-size dump (for example python3 with pdfplumber) and check font sizes.",
+    "kind": "format"
+   },
+   {
+    "id": "poster-text-matches-brand",
+    "check": "Every text line in poster.pdf appears in brand-guide.md or the user's inputs, with the same ordering wording.",
+    "how_to_check": "Run pdftotext poster.pdf - and grep each line in brand-guide.md and the input text.",
+    "kind": "match"
+   }
+  ],
   "steps": [
    {
     "id": "brand",
@@ -713,10 +1007,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/brand-kit.zip",
-  "bytes": 2855886,
-  "sha256": "a4ece1f544d95b4f36b511c00eade5cb212320c3abadad5bd2f2b3c35c812782",
+  "bytes": 2860773,
+  "sha256": "34f46c7b5cf8152ea370573ccb4f1f17c2682c0ec0b24d6dd3b1fbc14647ad61",
   "conductor_zip": "dist/autopilots/conductors/autopilot-brand-kit.zip",
-  "conductor_sha256": "356d2cc1caa515e7156f494d673f83ca90d24ad6af508544fc7fc9824f3ae0a0",
+  "conductor_sha256": "e61f54eeea4bcc12676876b96e63775d50f4158e1340e55abd4d6e39d71db040",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/brand-kit.zip"
  },
  {
@@ -770,6 +1064,56 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "The output folder contains root-cause.md, fix-notes.md and verification.md, and all three are non-empty.",
+    "how_to_check": "Run ls -l in the output folder and confirm the three files exist with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "root-cause-sections",
+    "check": "root-cause.md has sections for symptom, reproduction, root cause and proposed fix, and the reproduction shows the bug reproduced by running the code.",
+    "how_to_check": "Open root-cause.md and confirm all four headings exist; confirm the reproduction quotes a real command and its output, not 'cannot reproduce'.",
+    "kind": "content"
+   },
+   {
+    "id": "no-unmarked-assumptions",
+    "check": "Every open assumption in root-cause.md is marked [to confirm], and root-cause.md has no line that states a decision the person has not made (the extra-cent rule line must end in '(chosen by you)' or the person's own rule, or be marked as default/not yet confirmed).",
+    "how_to_check": "Run grep -n -i 'rule' and grep -n 'to confirm' on root-cause.md; compare each decision line with the person's answers in their inputs.",
+    "kind": "content"
+   },
+   {
+    "id": "regression-test-red-then-green",
+    "check": "A new regression test exists in fix-copy/, the saved red run in logs/ shows it failing on the original code, and the saved green run shows it passing after the fix.",
+    "how_to_check": "Open the logs/ files; grep for FAIL/FAILED in the red log and OK/passed in the green log; grep the test name in fix-copy/ test file.",
+    "kind": "test"
+   },
+   {
+    "id": "diff-matches-saved",
+    "check": "The diff pasted in the Change summary of fix-notes.md is identical to logs/fix.diff.",
+    "how_to_check": "Extract the diff block from fix-notes.md and run diff against logs/fix.diff; the result must be empty.",
+    "kind": "match"
+   },
+   {
+    "id": "fresh-full-test-run",
+    "check": "Running the project's full test command inside fix-copy/ now exits 0 with no failing tests.",
+    "how_to_check": "cd into fix-copy/ and run the test command from the inputs (or the one recorded in verification.md); check exit code 0 and the pass count in the output.",
+    "kind": "test"
+   },
+   {
+    "id": "original-bug-gone",
+    "check": "The bug example from the person's bug_report, run on the fixed code, gives the expected result they stated.",
+    "how_to_check": "Run the pasteable command from the verification.md table against fix-copy/ with the numbers from bug_report; compare the printed result with the expected value in bug_report.",
+    "kind": "match"
+   },
+   {
+    "id": "verification-table-and-copy-status",
+    "check": "verification.md has a claim / command / result table with a stated working directory, and fix-notes.md has a 'Status:' line that says one of: not copied yet, copied on your yes, you chose not now.",
+    "how_to_check": "Open verification.md and confirm the table columns and one working directory; grep -n 'Status:' fix-notes.md and confirm one of the three exact phrases.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "diagnose",
@@ -821,10 +1165,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/bug-to-fix-with-tests.zip",
-  "bytes": 38914,
-  "sha256": "8c88fc752a352e65a05c3e29fc8a318c206c50bdd901f8c2d458862dbc08db7d",
+  "bytes": 44325,
+  "sha256": "8714db3e0eb782c0870ac9fa91eb523f54691866f53a8f98d5c0c2846eab1731",
   "conductor_zip": "dist/autopilots/conductors/autopilot-bug-to-fix-with-tests.zip",
-  "conductor_sha256": "514e452d476adc7d19f79775ca61de3399612acca4423d7225f0f416045612e5",
+  "conductor_sha256": "59bdc0822b431a8b77b12cfe3c6fb753fe20d6e14fd6d09febee398b6b47ce60",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/bug-to-fix-with-tests.zip"
  },
  {
@@ -899,6 +1243,56 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "all-outputs-exist",
+    "check": "All four output files exist and are non-empty: case-study-facts.md, case-study-draft.md, case-study.md, case-study-posts.md.",
+    "how_to_check": "Run ls -l in the output folder (or wc -c on each) and confirm all four names are present with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "draft-word-limit",
+    "check": "case-study-draft.md is at most 700 words.",
+    "how_to_check": "Run wc -w case-study-draft.md and confirm the count is 700 or less.",
+    "kind": "length"
+   },
+   {
+    "id": "quotes-verbatim",
+    "check": "Every quoted passage in case-study.md and case-study-posts.md appears word for word in the user's transcript (or in the quotes listed in case-study-facts.md, which come from it), with none widened.",
+    "how_to_check": "Extract each quoted passage from case-study.md and case-study-posts.md and grep it (whitespace-normalised) against the transcript input; every one must match as a contiguous substring.",
+    "kind": "match"
+   },
+   {
+    "id": "quote-count",
+    "check": "case-study.md contains 2 or 3 customer quotes, each appearing once, and one is the 'Why they looked for something new' quote from case-study-facts.md.",
+    "how_to_check": "Count the quote blocks in case-study.md (expect 2 or 3), check no quote text repeats via grep -c, and grep that the quote under 'Why they looked for something new' in case-study-facts.md is present in case-study.md.",
+    "kind": "count"
+   },
+   {
+    "id": "unconfirmed-tagged",
+    "check": "Every missing or unconfirmed name, company, or number scope is marked with a [to confirm] tag, and no number in case-study.md or case-study-posts.md appears without the scope or tag given in case-study-facts.md.",
+    "how_to_check": "List every digit-bearing figure in case-study.md and case-study-posts.md; for each, check it appears in the transcript or extra_facts input and carries the same scope or a [to confirm] / [number pending approval] tag. Grep for 'unknown' name or company inputs and confirm [CUSTOMER FULL NAME: to confirm] or [COMPANY: to confirm] is present.",
+    "kind": "content"
+   },
+   {
+    "id": "approval-gating",
+    "check": "case-study-draft.md starts with 'Draft: not approved by the customer.', case-study-posts.md starts with 'Do not post until the customer has approved.', and posts contain no number quote unless permission (d) was answered yes.",
+    "how_to_check": "Run head -n 3 on case-study-draft.md and case-study-posts.md and grep for the exact opening lines; read the customer_permission input for item d and, if not yes, grep the posts file for digits inside quotes.",
+    "kind": "content"
+   },
+   {
+    "id": "no-banned-links",
+    "check": "case-study-draft.md and case-study.md contain none of the phrases 'the day that changed', 'then came', 'which led to', 'that is why'.",
+    "how_to_check": "Run grep -i -E 'the day that changed|then came|which led to|that is why' case-study-draft.md case-study.md and confirm there are no matches.",
+    "kind": "content"
+   },
+   {
+    "id": "about-and-next",
+    "check": "case-study-draft.md ends with an 'About' section containing my_product word for word, and case-study-posts.md contains a 'Notes for you' section with 'Folder:' and 'Do this first:' lines.",
+    "how_to_check": "grep -n 'About' case-study-draft.md and check the user's my_product text appears verbatim after it with grep -F; grep -n -E 'Notes for you|Folder:|Do this first:' case-study-posts.md and confirm all three are present.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "facts",
@@ -967,10 +1361,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/case-study-from-transcript.zip",
-  "bytes": 150317,
-  "sha256": "4357c93c8cbb76e81e4fb0900d74e76d6a0083a5644500f6c0497333e41cee16",
+  "bytes": 156654,
+  "sha256": "a34c1870be3610ebf9fb351a0c5e9c7ea28325baadeabf1ebd60a3140a2499f7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-case-study-from-transcript.zip",
-  "conductor_sha256": "79ba1f91acf5e9f456481e7678ef8aca78f06e7034627a5ac0595e748914d974",
+  "conductor_sha256": "280adc12599fe1ced24f8ec0015817f455b6f5698e8fca483aa24487e4b47ff1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
  },
  {
@@ -1015,6 +1409,56 @@
   ],
   "featured": false,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "kind": "file",
+    "check": "All four outputs exist and are non-empty: priorities.md, offer-comparison.md, stress-test.md and decision-memo.docx (or decision-memo.pdf when no docx tooling was available).",
+    "how_to_check": "Run ls -l in the output folder and confirm each file has size above 0; for the memo, unzip -t decision-memo.docx exits 0 (or the PDF opens)."
+   },
+   {
+    "id": "no-unmarked-gaps",
+    "kind": "content",
+    "check": "Every unknown number or fact in priorities.md, offer-comparison.md and stress-test.md is tagged [to confirm]; the memo has no bracket tags and writes 'not yet known' for gaps.",
+    "how_to_check": "grep -n for blank cells, 'TBD' and '?' in the three .md files and check each gap carries [to confirm]; extract memo text (unzip -p decision-memo.docx word/document.xml) and grep for '[' and ']' (expect none)."
+   },
+   {
+    "id": "weights-sum-100",
+    "kind": "count",
+    "check": "The weights in priorities.md, including any 'unallocated' line, add up to exactly 100, and the stated count of [assumed] points equals the sum of points tagged [assumed].",
+    "how_to_check": "Open priorities.md, add the weights and the [assumed] weights with python3, and compare with the totals the file states."
+   },
+   {
+    "id": "figures-match-inputs",
+    "kind": "match",
+    "check": "Every pay, bonus, notice, start-date and commute figure in offer-comparison.md appears in the user's pasted offers; untyped benefits read 'not stated', never 'none'; company names are spelled as typed.",
+    "how_to_check": "Compare each figure and company name in offer-comparison.md against the offers input with grep; grep -i for 'none' and 'not in writing|not in the contract|not guaranteed' and confirm each hit is backed by the user's own typed words."
+   },
+   {
+    "id": "score-arithmetic",
+    "kind": "match",
+    "check": "Each weighted score in offer-comparison.md equals the sum of mark times weight over all factors; a gap under 0.1 is labelled 'too close to call' with no recommendation, and the file ends with an 'Ask each company' section.",
+    "how_to_check": "Recompute each offer's weighted score from the marks and weights with python3 and compare to the file; grep for 'too close to call' when gap is under 0.1 and for 'Ask each company'."
+   },
+   {
+    "id": "stress-test-parts",
+    "kind": "content",
+    "check": "stress-test.md contains the flip sentence ('The lead would flip only if ...') or states the lead is too close to call, names a favourite or 'none', gives a wait-or-decide line and a deadline line, and ends with 'Advice to think with, not a decision for you.'",
+    "how_to_check": "grep stress-test.md for each of those phrases and confirm the last line matches exactly."
+   },
+   {
+    "id": "memo-format",
+    "kind": "length",
+    "check": "decision-memo is under 350 words, has exactly 3 questions each with one question mark and no 'and', and opens with the flip sentence copied exactly from stress-test.md.",
+    "how_to_check": "Extract text (unzip -p decision-memo.docx word/document.xml, strip tags) and wc -w; count '?' characters in the questions section; diff the opening sentence against the flip sentence in stress-test.md."
+   },
+   {
+    "id": "memo-fonts-and-table",
+    "kind": "format",
+    "check": "The memo body is 10 pt or larger and the table is 9 pt or larger, and its table figures equal those in offer-comparison.md.",
+    "how_to_check": "Inspect word/document.xml w:sz values (half-points: body at least 20, table at least 18) with grep; compare table cell values against offer-comparison.md."
+   }
+  ],
   "steps": [
    {
     "id": "priorities",
@@ -1079,10 +1523,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/choose-between-job-offers.zip",
-  "bytes": 219816,
-  "sha256": "08361ff166c184f8b90cedfc73927d3835bea91e83b5441e86ca2a7f63047c31",
+  "bytes": 226301,
+  "sha256": "82f1a9a83a2a4d65e6c018db73507c86051099325ffedb075493623e619e915a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-choose-between-job-offers.zip",
-  "conductor_sha256": "a01a756d0cfab59e4c3146dac2e77498decc5d633a43d3dddd0fe32004d42a73",
+  "conductor_sha256": "32025b6417e67b9e093c44f61992ec4a8a12e6dc64a133f523612153ebcda452",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/choose-between-job-offers.zip"
  },
  {
@@ -1169,6 +1613,48 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "check": "All four output files exist and are non-empty: buyer-profile.md, hook-offer.md, email-sequence.md, call-script-and-objections.md.",
+    "how_to_check": "Run ls -l in the output folder and confirm each of the four named files is listed with size greater than 0."
+   },
+   {
+    "id": "buyer-assumptions-tagged",
+    "check": "In buyer-profile.md, every line under Who, Sets-them-off and Worries carries the tag (assumption) unless its words appear verbatim in the user's inputs; the What you offer line equals the user's what_i_sell sentence exactly.",
+    "how_to_check": "Open buyer-profile.md; grep -n for those three headings and check each line has '(assumption)' or a verbatim phrase from the inputs; compare the What you offer text to what_i_sell character for character."
+   },
+   {
+    "id": "hook-three-options",
+    "check": "hook-offer.md lists exactly 3 numbered first steps, marks one as the recommended guess, and ends with a 'Facts the emails may use' section holding one 'once they reply, you send' line per option.",
+    "how_to_check": "grep -c '^[1-3]\\.' hook-offer.md for the option count; grep -n 'Facts the emails may use' and count the 'once they reply, you send' lines (expect 3); grep -in 'recommend' to confirm one marked."
+   },
+   {
+    "id": "email-schedule-and-draft-label",
+    "check": "email-sequence.md starts with the line 'Drafts only. Nothing sent.', labels Email 1 as day 1 and every follow-up as day 4, 8 or 12 (at most 3 follow-ups), and Email 1 body is under 100 words.",
+    "how_to_check": "Open email-sequence.md; grep -n 'Drafts only. Nothing sent.' on the top line; grep -n -i 'day 1\\|day 4\\|day 8\\|day 12'; count words of the Email 1 body with wc -w on that section (must be below 100)."
+   },
+   {
+    "id": "no-unmarked-placeholders-or-invented-price",
+    "check": "Any price in the four files appears only if the user typed one in price_to_quote; otherwise the cost answer is the single line [ADD PRICE]. Sender name and phone appear only if supplied, else [SENDER NAME] / [PHONE NUMBER].",
+    "how_to_check": "grep -n -E '[$\u00a3\u20ac][0-9]|[0-9]+ ?(USD|GBP|EUR)' across the four files and compare each hit with the price_to_quote input; grep -n '\\[ADD PRICE\\]' when the price was undecided or skipped."
+   },
+   {
+    "id": "no-invented-proof",
+    "check": "No customer name, result figure, year count or qualification appears in any output unless it is in the user's proof, existing_item or what_i_sell inputs; with proof skipped the messages claim nothing.",
+    "how_to_check": "grep -n -E '[0-9]+ ?(years|%|customers|clients)' across the four files and check each hit against the user's inputs; list proper names in the files and confirm each is in the inputs."
+   },
+   {
+    "id": "objections-count-and-phone-gating",
+    "check": "call-script-and-objections.md answers 5 objections, and contains a cold call opener and voicemail only if will_phone was a clear yes, with neither present for 'email only' or skip.",
+    "how_to_check": "grep -c -i '^#.*objection\\|^[1-5]\\.' call-script-and-objections.md for 5 answers; grep -n -i 'opener\\|voicemail' and compare with the will_phone input."
+   },
+   {
+    "id": "unsubscribe-and-address-markers",
+    "check": "email-sequence.md contains an opt-out line and a [POSTAL ADDRESS] placeholder, and no subject line starts with 'Re:' or 'Fwd:'.",
+    "how_to_check": "grep -n -i 'unsubscribe\\|opt out\\|opt-out' and grep -n '\\[POSTAL ADDRESS\\]' email-sequence.md; grep -n -i '^subject.*\\(Re:\\|Fwd:\\)' must return nothing."
+   }
+  ],
   "steps": [
    {
     "id": "buyer",
@@ -1242,10 +1728,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/cold-outreach-kit.zip",
-  "bytes": 143233,
-  "sha256": "f1384677124490d053e3301ab6d60d716a00c5bc98b430cf002f8e7e268cd9dc",
+  "bytes": 149946,
+  "sha256": "840b5b2f533263f98b6e1ef824a737f1dc7465c5e9cae3e55a0a3c77dae3c17e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cold-outreach-kit.zip",
-  "conductor_sha256": "cbc5f6bcb801156b87c54633c6dab8fae114e8a335474c386a2b6b012221dcfb",
+  "conductor_sha256": "c45bb1d7d2d982b0ff98960272b6b03460564852af58bf7a8ea6bbf4c0ffa19a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
  },
  {
@@ -1300,6 +1786,56 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "check": "All four output files exist and are non-empty: competitor-profiles.md, gap-analysis.md, positioning-map.md, battlecard.md.",
+    "how_to_check": "ls -l the output folder; test -s on each of the four files",
+    "kind": "file"
+   },
+   {
+    "id": "profiles-per-rival",
+    "check": "competitor-profiles.md has exactly one profile section for each competitor the user named (2 to 4), and the same names appear in no other count.",
+    "how_to_check": "Count the competitor names in the user's competitors input, then grep the profile headings in competitor-profiles.md and compare counts and names",
+    "kind": "count"
+   },
+   {
+    "id": "profiles-headings",
+    "check": "competitor-profiles.md contains the headings 'What you told me', 'What I am guessing from it (a guess, not a fact)' and 'What to check'.",
+    "how_to_check": "grep -c for each of the three heading strings in competitor-profiles.md; each must be at least 1",
+    "kind": "format"
+   },
+   {
+    "id": "no-invented-facts",
+    "check": "Every price, feature or audience claim about a rival in any output appears in the user's inputs or is marked [to confirm], [ADD], Reported or Inferred; none is stated as a plain fact otherwise.",
+    "how_to_check": "Open the user's inputs, list each rival fact in the four files (grep digits, $ and feature words), and match each to the input or to a marker on the same line",
+    "kind": "content"
+   },
+   {
+    "id": "battlecard-split",
+    "check": "battlecard.md has a 'Safe to say to a buyer' section with no [to confirm] text in it, and any [to confirm] item sits under 'Check before saying'.",
+    "how_to_check": "Open battlecard.md; grep -n the two headings and confirm no [to confirm] appears between 'Safe to say to a buyer' and the next heading",
+    "kind": "content"
+   },
+   {
+    "id": "no-unsupported-claims",
+    "check": "No output calls a rival cheapest or claims a loss on price unless the user's inputs state a price for it; unknown price is written as 'depends on price [to confirm]'.",
+    "how_to_check": "grep -n -i 'cheapest|cheaper|lose|loss' in gap-analysis.md and battlecard.md and compare each hit with the prices in the user's competitors input",
+    "kind": "content"
+   },
+   {
+    "id": "map-evidence-rule",
+    "check": "positioning-map.md draws two axes only if at least two rivals are placed on each; otherwise it shows one axis or the exact words 'No map yet', and every axis end uses words from the user's inputs.",
+    "how_to_check": "Open positioning-map.md, count rivals placed on each axis, and grep each axis-end word in the user's inputs",
+    "kind": "count"
+   },
+   {
+    "id": "closing-sentences",
+    "check": "gap-analysis.md and positioning-map.md each end with one plain sentence on what the file says, and battlecard.md prints no folder path and at most one 'Next'.",
+    "how_to_check": "tail -n 3 on gap-analysis.md and positioning-map.md; grep -c 'Next' and grep for '/' path strings in battlecard.md",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "profiles",
@@ -1363,10 +1899,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/competitor-teardown.zip",
-  "bytes": 85887,
-  "sha256": "8bd0d22bb65338a3a7f20029b7dec472bfdf3836511327e6efaa89b1601d48ef",
+  "bytes": 91258,
+  "sha256": "4f57fba3ebd99f771939568405f5572f455b141d7cb0fe7cf79504425982d8f3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-competitor-teardown.zip",
-  "conductor_sha256": "64840acdd13216d50468f914376314e32a6f0fe8ed3b5c3c3093cd9a682871eb",
+  "conductor_sha256": "859c42dc061d18ef95bc48c4b1753e912e85bafe8b0ca6f3a9abd2d46bbc5d66",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
  },
  {
@@ -1461,6 +1997,56 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "all-outputs-exist",
+    "check": "All seven output files exist and are non-empty in ./content-week-output/.",
+    "how_to_check": "Run ls -l content-week-output/ and confirm content-plan.md, article-brief.md, article-draft.md, article.md, social-posts.md, newsletter.md and image-briefs.md each have size > 0.",
+    "kind": "file"
+   },
+   {
+    "id": "plan-seven-days",
+    "check": "content-plan.md lists exactly seven days, Monday to Sunday, each with one piece or a rest day.",
+    "how_to_check": "Open content-plan.md and count the day headings or rows; grep -ciE '^(#+ |\\| ?)?(monday|tuesday|wednesday|thursday|friday|saturday|sunday)' should find 7 distinct days.",
+    "kind": "count"
+   },
+   {
+    "id": "article-word-count",
+    "check": "article.md word count is within 10% of the target word count stated in article-brief.md.",
+    "how_to_check": "Read the target in article-brief.md, run wc -w on article.md body below the copy-ready block, and compute the percent difference.",
+    "kind": "length"
+   },
+   {
+    "id": "social-five-posts",
+    "check": "social-posts.md contains exactly five numbered posts, and Post 1 is a single question sentence.",
+    "how_to_check": "grep -ciE '^#+ *post [1-5]' social-posts.md returns 5; open Post 1 and confirm it is one sentence ending in '?'.",
+    "kind": "count"
+   },
+   {
+    "id": "newsletter-length",
+    "check": "newsletter.md body has 3 to 5 sentences and exactly one [link: ...] article-address placeholder.",
+    "how_to_check": "Open newsletter.md, count sentences in the body excluding greeting and sign-off, and run grep -o '\\[link:' newsletter.md | wc -l.",
+    "kind": "length"
+   },
+   {
+    "id": "no-invented-numbers",
+    "check": "Every number, length or duration in article.md, social-posts.md, newsletter.md and image-briefs.md appears in your_facts or the input topic, or sits in a [to confirm: ...] marker.",
+    "how_to_check": "Run grep -noE '[0-9]+' on each output file and compare each hit with the user's inputs; any number absent from the inputs and not inside a [to confirm] marker fails.",
+    "kind": "match"
+   },
+   {
+    "id": "hedges-and-markers-kept",
+    "check": "Every figure the user hedged (I think, about, roughly) keeps the hedge or an own-line [to confirm: ...] marker in article.md, social-posts.md and newsletter.md, and no marker was removed between article-draft.md and article.md.",
+    "how_to_check": "grep -c '\\[to confirm' article-draft.md and article.md and compare counts (article.md >= draft); grep the user's hedged figures in each output and confirm the hedge or marker is adjacent.",
+    "kind": "content"
+   },
+   {
+    "id": "must-fill-ends-image-briefs",
+    "check": "image-briefs.md ends with the sections 'Must fill before publishing', 'Optional' and 'Do this first', and the 'Do this first' action equals the first 'Must fill' item.",
+    "how_to_check": "Open image-briefs.md, grep -n 'Must fill before publishing\\|Optional\\|Do this first' to confirm order at the end, and compare the first Must fill item with the Do this first line.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "plan",
@@ -1577,10 +2163,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/content-week.zip",
-  "bytes": 432353,
-  "sha256": "e4f5325516c0bc8bebabb54590984a4d22dbb7c55a796f9f3fb1b016d776f5a4",
+  "bytes": 437795,
+  "sha256": "1cb495bab370b9151c15df652171d8cfd4a3654dfe962a0a0b4861c012194de6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-content-week.zip",
-  "conductor_sha256": "83638e31e3c500d579ed6505c33e0745297bf82f958776df94bd7578d22dbd67",
+  "conductor_sha256": "b5b04b7640c30c92d106a7ebb18a844cd3c0f1d1ff817d1aeb3fa3ef751c89eb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
  },
  {
@@ -1626,6 +2212,56 @@
   "difficulty": "starter",
   "related": [],
   "featured": false,
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "kind": "file",
+    "check": "syllabus.md, lesson-one-plan.md, feedback-questionnaire.md and either lesson-one-slides.pptx or lesson-one-slides.md exist and are non-empty.",
+    "how_to_check": "Run ls -l on the output folder and confirm each named file has size > 0."
+   },
+   {
+    "id": "session-count-matches-input",
+    "kind": "match",
+    "check": "syllabus.md lists exactly as many sessions as course_length states (or 4 sessions of 60 minutes marked [to confirm] when skipped), each with one goal.",
+    "how_to_check": "Compare course_length in the user's inputs with the count of session headings (grep -ci '^#.*session' syllabus.md) and check each has one goal line; if skipped, confirm 4 x 60 min appears with [to confirm]."
+   },
+   {
+    "id": "no-unmarked-gaps",
+    "kind": "content",
+    "check": "Every fact not given in the inputs (dates, names, links, materials, room facts, durations) in the three .md files is marked [to confirm] or [ADD]; no invented names, dates or links.",
+    "how_to_check": "grep -nE 'https?://|www\\.' on the .md files and confirm every hit appears in the user's inputs; grep -c '\\[to confirm\\]\\|\\[ADD\\]' to see gaps are marked; check materials rows in lesson-one-plan.md list only items named in the inputs, all else [ADD]."
+   },
+   {
+    "id": "plan-minutes-add-up",
+    "kind": "count",
+    "check": "The minute-by-minute rows in lesson-one-plan.md sum to the session length, and the last row is handing out the feedback form, proposed 5 minutes marked [to confirm].",
+    "how_to_check": "Extract the minutes column from lesson-one-plan.md, sum it (python3) and compare with the session length in course_length or syllabus.md; read the final row for the feedback form and 5 minutes [to confirm]."
+   },
+   {
+    "id": "questionnaire-length-anonymous",
+    "kind": "count",
+    "check": "feedback-questionnaire.md has 4 to 6 questions, asks no names, emails or identifying details, and uses '(write your answer here)' on open questions with no bare '>'.",
+    "how_to_check": "Count numbered questions in feedback-questionnaire.md (must be 4-6); grep -inE 'name|email|e-mail|phone' for identity requests; grep -n '^>' must return nothing; grep -c 'write your answer here' must be at least 1 if any open question exists."
+   },
+   {
+    "id": "slides-limits",
+    "kind": "format",
+    "check": "Each slide in lesson-one-slides.pptx (or each '## Slide' in the .md fallback) has at most 3 bullets and has speaker notes of one or two sentences.",
+    "how_to_check": "Open the .pptx with python-pptx (python3 -c) and count bullet paragraphs and notes sentences per slide; for the .md fallback count '- ' lines under each '## Slide' and sentences under 'Speaker notes'."
+   },
+   {
+    "id": "slides-only-from-plan",
+    "kind": "match",
+    "check": "Slide titles and notes introduce no topic, activity or time that is absent from lesson-one-plan.md, and any [ADD] gaps appear in notes only, not on slide bodies.",
+    "how_to_check": "Dump slide text and notes with python-pptx and compare each slide's topic and minutes against rows in lesson-one-plan.md; grep '\\[ADD\\]' in slide body text must return nothing (notes only)."
+   },
+   {
+    "id": "fallback-labelled",
+    "kind": "format",
+    "check": "If no .pptx was produced, lesson-one-slides.md exists and its first heading says 'SIMULATED slides outline'.",
+    "how_to_check": "If lesson-one-slides.pptx is absent, run head -n 3 lesson-one-slides.md and grep for 'SIMULATED slides outline'; if the .pptx exists, this check passes."
+   }
+  ],
   "steps": [
    {
     "id": "syllabus",
@@ -1685,10 +2321,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/course-syllabus-and-slides.zip",
-  "bytes": 207176,
-  "sha256": "ffb7323f58a46dfe08ac8d7471eacd09c39b7929127e0630634d9013f929704b",
+  "bytes": 213557,
+  "sha256": "6d23c69124a6f829e6fce495f138cc659a66ff595a5cf5f776966fc47a859e5b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-course-syllabus-and-slides.zip",
-  "conductor_sha256": "901341146448a9b0e60ebc4895ab118a71d277c8a91f80ae52095ef0ea9e5025",
+  "conductor_sha256": "f2b8054c592b991064952f296d90665dbe40dc5cf940e008f40152732abe34ab",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/course-syllabus-and-slides.zip"
  },
  {
@@ -1744,6 +2380,48 @@
   ],
   "featured": false,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "check": "All four output files exist and are non-empty: interview-script.md, outreach-message.md, notes-template.md, followup-questionnaire.md.",
+    "how_to_check": "Run 'ls -l' on the output folder, or 'test -s <file>' for each of the four names; each must exist with size above 0."
+   },
+   {
+    "id": "script-question-count",
+    "check": "interview-script.md has 8 to 10 numbered questions and the last one asks whether anything should have been asked.",
+    "how_to_check": "Count lines matching '^[0-9]+\\.' in the questions section with grep -cE; the count must be 8 to 10, and the last numbered line must contain 'anything I should have asked'."
+   },
+   {
+    "id": "no-leftover-review-tags",
+    "check": "No file contains an '[added by me: keep or cut?]' tag, and every remaining '[...: to confirm]' placeholder is a deliberate one ([recording question: to confirm] or [group name: to confirm]).",
+    "how_to_check": "Run grep -rn 'added by me' on the four files (expect no matches), then grep -rno '\\[[^]]*to confirm\\]' and check each match is one of the two allowed forms."
+   },
+   {
+    "id": "questions-trace-to-inputs",
+    "check": "Every topic in interview-script.md appears in the user's product_idea, who_to_talk_to or biggest_doubt, apart from the opening, where-it-came-in, who-else and anything-else questions.",
+    "how_to_check": "For each numbered question, extract its topic noun and grep for it in the user's input text; list any question whose topic is not found and not one of the four exempt patterns. The list must be empty."
+   },
+   {
+    "id": "notes-match-script",
+    "check": "notes-template.md has exactly one block per script question, in the same order, and 45 to 60 lines in total.",
+    "how_to_check": "Count numbered blocks in notes-template.md and compare with the count in interview-script.md; compare the number order; run 'wc -l notes-template.md' and confirm 45 to 60."
+   },
+   {
+    "id": "outreach-audience-and-length",
+    "check": "outreach-message.md has one email and one short DM, each ending with 'If you prefer, I can send a short written version instead.', signed [YOUR NAME], and uses the same call length in both as in the script.",
+    "how_to_check": "grep -c 'If you prefer, I can send a short written version instead.' outreach-message.md must be 2; grep '[YOUR NAME]'; grep for minutes/'min' and confirm every call length equals the call_length input (30 if skipped) and the script's length line."
+   },
+   {
+    "id": "questionnaire-shape",
+    "check": "followup-questionnaire.md has 5 to 6 numbered respondent questions, and no script question numbers appear outside the section headed 'For you only: delete this section before sending'.",
+    "how_to_check": "Count numbered questions before the 'For you only' heading with grep -cE '^[0-9]+\\.' (must be 5 to 6); grep for 'script question' or 'Q[0-9]' text above that heading and expect no matches."
+   },
+   {
+    "id": "no-invented-offers",
+    "check": "No output file contains a pitch, gift, payment or the words 'research study', and no audience detail beyond who_to_talk_to appears in outreach-message.md.",
+    "how_to_check": "Run grep -inE 'research study|gift|voucher|\\$[0-9]|paid|reward' on the four files (expect no matches), then read outreach-message.md and confirm each audience descriptor appears in the who_to_talk_to input."
+   }
+  ],
   "steps": [
    {
     "id": "script",
@@ -1809,10 +2487,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-interview-kit.zip",
-  "bytes": 88852,
-  "sha256": "9e02c0abccd1ab097c9061cf3b48e0ec14bd6bce1c758cbbcb6eecd26ddb6f49",
+  "bytes": 95245,
+  "sha256": "a6f6bce23c1d4bd7e56b91892eeb2cdb5427f26dcf1073c89bbd25b7b14f5ad9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-interview-kit.zip",
-  "conductor_sha256": "fc10ab3f6b592c8d94ce4fd9cff3347ee3bca3aeaa88336270d8919b390431a1",
+  "conductor_sha256": "eaa7f5f7143fa9bd84fe558dd27441bb0457f98538358ad06b011e9a3ff9b368",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
  },
  {
@@ -1869,6 +2547,56 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "All four outputs exist and are non-empty: clean-data.xlsx, analysis.md, theme-choice.md, board-deck.pptx (or, if .pptx or .xlsx was impossible, the stated fallbacks clean-data.csv and board-deck.md, with the plan saying so once).",
+    "how_to_check": "Run ls -l in the output folder and confirm each file has size > 0; if a fallback name is present, grep the plan text for the one-line statement that .pptx/.xlsx was not possible.",
+    "kind": "file"
+   },
+   {
+    "id": "clean-counts-match",
+    "check": "The cleaned table's row count equals the input row count minus the removals the cleaning list states with exact counts, and no cleaning change is listed without a number.",
+    "how_to_check": "Load the input data_file and clean-data.xlsx with python3 (openpyxl or pandas), count rows in each, and compare the difference to the counts in the cleaning change list.",
+    "kind": "match"
+   },
+   {
+    "id": "analysis-totals-match",
+    "check": "Region, product and quarter totals (orders and revenue) in analysis.md each sum to the revenue and order totals recomputed from clean-data.xlsx.",
+    "how_to_check": "Recompute group sums with python3 (pandas groupby, or csv module) on clean-data.xlsx and compare to each table in analysis.md; every figure must match exactly after rounding.",
+    "kind": "match"
+   },
+   {
+    "id": "analysis-first-line",
+    "check": "The first line of analysis.md is a plain answer to the question or the words 'cannot answer yet' with what is missing, and any budget lean in it is marked as a candidate with 'revenue only, no cost data'.",
+    "how_to_check": "Read the first non-heading line of analysis.md; grep it for 'cannot answer yet' or an answer sentence, and if a budget lean is present, grep that line for 'revenue only, no cost data'.",
+    "kind": "content"
+   },
+   {
+    "id": "unconfirmed-marked",
+    "check": "Every figure that is not confirmed (such as a working target) carries the literal text [to confirm] in analysis.md, in board-deck.pptx slide text and in its speaker notes, and no [to confirm] appears on a figure taken directly from the data.",
+    "how_to_check": "Extract text and notes from board-deck.pptx with python-pptx (or unzip and grep the slide and notesSlide XML); grep analysis.md, slides and notes for the target figure and for '[to confirm]' and compare locations.",
+    "kind": "content"
+   },
+   {
+    "id": "deck-numbers-match",
+    "check": "Every number shown on a slide or in the speaker notes appears in analysis.md or in the user's inputs (question, target); no figure is invented and no trend wording contradicts a partial period flagged in analysis.md.",
+    "how_to_check": "Extract all numbers from board-deck.pptx slides and notes with python-pptx, and grep each one in analysis.md and the user's input text; list any number with no match, and check the partial-period month is not described as a trend.",
+    "kind": "match"
+   },
+   {
+    "id": "deck-structure",
+    "check": "board-deck.pptx opens, has speaker notes on every slide, and its last slide states the user's own question as the decision line.",
+    "how_to_check": "Open the file with python-pptx: count slides, check each slide has a non-empty notes_slide text, and compare the last slide text with the question input.",
+    "kind": "format"
+   },
+   {
+    "id": "closing-block",
+    "check": "The final message ends with 'Still open', then a line starting 'First action:', then the full output folder path, with nothing bracketed after the path.",
+    "how_to_check": "Read the last lines of the run's final message; grep for 'Still open' and 'First action:' in that order and check the last line is an absolute path that exists (ls) with no trailing [ ] text.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "clean",
@@ -1928,10 +2656,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/data-to-board-deck.zip",
-  "bytes": 521170,
-  "sha256": "9577eab060790433941e212156c6fd45302e41f4e79f7ee84f4e5574066fcb8f",
+  "bytes": 527989,
+  "sha256": "d3218a6ad15436f3e3f76c27beb7c11b8a8312d48972606bce1a844b5cb43d5c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-data-to-board-deck.zip",
-  "conductor_sha256": "6e8b7d1a116f71d14ae5583bfe7d0baac6642d9b13e3dd5d346c47219a87125b",
+  "conductor_sha256": "4b0249d1bd7cf55f8882e5608ab803b74489f0e73d0db95a0f6fbec35d4fd773",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-to-board-deck.zip"
  },
  {
@@ -1986,6 +2714,56 @@
   ],
   "featured": false,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "all-outputs-exist",
+    "check": "All four output files exist and are non-empty: critique-report.md, slop-audit.md, ui-copy-fixes.md and fix-list.md.",
+    "how_to_check": "ls -l the output folder and confirm each of the four names is present with size above 0 bytes (test -s).",
+    "kind": "file"
+   },
+   {
+    "id": "no-render-claims",
+    "check": "critique-report.md states that nothing was rendered and reviews from the description only, and fix-list.md ends with the exact line 'Nothing was rendered; colour ratios computed by hand.'",
+    "how_to_check": "grep -i 'description only' critique-report.md; tail -n 3 fix-list.md and confirm the closing line is present word for word.",
+    "kind": "content"
+   },
+   {
+    "id": "rules-checked-line",
+    "check": "critique-report.md contains a line of the form 'Rules checked: X of 10' with X between 0 and 10, and every finding has an id F1, F2... and a severity P0, P1, P2 or P3.",
+    "how_to_check": "grep -E 'Rules checked: [0-9]+ of 10' critique-report.md; grep -cE '^.*\\bF[0-9]+\\b' critique-report.md and confirm each finding line also contains P0, P1, P2 or P3.",
+    "kind": "format"
+   },
+   {
+    "id": "fix-count-matches",
+    "check": "The fix count stated in the opening verdict of fix-list.md equals the number of numbered fix lines in the list.",
+    "how_to_check": "Read the verdict line in fix-list.md for the stated number; count lines in the list starting with a number and a full stop (grep -cE '^[0-9]+\\.'); the two numbers must be equal.",
+    "kind": "count"
+   },
+   {
+    "id": "fixes-have-fields",
+    "check": "Every numbered fix in fix-list.md names a finding id (F followed by a number), a current value, a new value and a reason, and any contrast figure is written as 'X:1' with 'needs 4.5:1'.",
+    "how_to_check": "Open fix-list.md and check each numbered line for an F-id that exists in critique-report.md, a current and new value, and a reason; grep -E '[0-9.]+:1' fix-list.md and confirm each ratio line includes 'needs 4.5:1'.",
+    "kind": "content"
+   },
+   {
+    "id": "no-invented-facts",
+    "check": "Every number, hex colour, px size and quoted word in the four outputs, except values marked [assumed] or [inferred], appears in the user's input answers, and no bare number beside a title is called a price.",
+    "how_to_check": "Extract numbers, hex codes and px values from the outputs with grep -oE; for each one not tagged [assumed] or [inferred], search the user's input text for the same value; grep -i 'price' the outputs and confirm none label a number the user did not call a price.",
+    "kind": "match"
+   },
+   {
+    "id": "unconfirmed-marked",
+    "check": "Each open question or unstated item in the outputs carries a tag [to confirm], [assumed], [inferred] or 'not stated', and no answered question remains listed in Questions or Open points.",
+    "how_to_check": "grep -n 'Questions\\|Open points' critique-report.md fix-list.md; for each listed item confirm a tag is present and that the user's inputs do not already answer it.",
+    "kind": "content"
+   },
+   {
+    "id": "spacing-on-scale",
+    "check": "Every new spacing value in fix-list.md is on the 4px scale (0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64) and every new font weight is 400 to 500.",
+    "how_to_check": "grep -oE '[0-9]+ ?px' on the spacing fixes in fix-list.md and confirm each value is in the scale; grep -oE 'weight[^0-9]*[0-9]{3}' and confirm each is 400 to 500.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "critique",
@@ -2055,10 +2833,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/design-critique-fix-list.zip",
-  "bytes": 2320233,
-  "sha256": "6d4c9badccf2b9464eb41787671a8ae90585c8cc7baf2eb420fd36831d3a7893",
+  "bytes": 2326442,
+  "sha256": "5bad3862f196f8ddbfdf4281afd6be0891d0ef98eedf2993cff08bcb07547e1b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-design-critique-fix-list.zip",
-  "conductor_sha256": "7c114075114ce8b200f6224fed3fd2afbdf84363596d9bf7dba2716ab2818f62",
+  "conductor_sha256": "62afc9f36d5ca32b407cae292423b7880c378b0e9c7280a0c63b1985a92e8e34",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
  },
  {
@@ -2123,6 +2901,48 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "All four output files exist in ./financial-model-starter-output/ and are non-empty: assumptions.md, projections.md, metrics.md and financial-model.xlsx (or its fallback financial-model.csv, or financial-model.xlsx.md starting 'SIMULATED:').",
+    "how_to_check": "Run ls -l ./financial-model-starter-output/ and confirm each file has size above 0; if a fallback was used, confirm the file's first line says so (head -1)."
+   },
+   {
+    "id": "cases-and-months",
+    "check": "projections.md covers exactly three cases (cautious, middle, hopeful) and its base-case table has 12 monthly rows.",
+    "how_to_check": "grep -ci for 'cautious', 'middle' and 'hopeful' in projections.md (each at least 1), then open the base-case table and count the month rows (must be 12)."
+   },
+   {
+    "id": "quotes-verbatim",
+    "check": "Every quoted fragment in the Source column of assumptions.md appears word for word in the user's inputs; no number, range or word the user did not type appears inside quote marks.",
+    "how_to_check": "Extract each quoted string from assumptions.md (grep -o '\"[^\"]*\"') and search for it in the user's input text with grep -F; any quote with no match is a fail."
+   },
+   {
+    "id": "skipped-marked",
+    "check": "Every input the user skipped or left blank appears in assumptions.md as 'not given [to confirm]', and no [to confirm] marker sits on a value the user did provide.",
+    "how_to_check": "Compare the user's inputs (a to f, cash, existing sales) against assumptions.md with grep -n 'to confirm'; each skipped item must have the marker and each given item must not."
+   },
+   {
+    "id": "projection-check",
+    "check": "projections.md says 'Check by code' only if end cash was recomputed a second way and the two results are equal; otherwise it says 'Not checked'. Each case line states lowest cash with month and cash at month 12.",
+    "how_to_check": "Open projections.md, grep -n 'Check by code\\|Not checked'; if 'Check by code', re-run the monthly cash sum from the assumptions.md values (python3) and compare to the month-12 figure."
+   },
+   {
+    "id": "numbers-match",
+    "check": "Month-12 cash per case and the key numbers in metrics.md (MRR, ARR, LTV, LTV/CAC where defined) equal what the assumptions.md inputs produce, and the workbook's month-12 cash per case equals projections.md.",
+    "how_to_check": "Recompute MRR = regulars x monthly spend, ARR = MRR x 12 and LTV = spend / stop share from assumptions.md with python3; open the workbook with openpyxl (or LibreOffice recalculation) and compare month-12 cash per case to projections.md."
+   },
+   {
+    "id": "workbook-formulas",
+    "check": "Where a real .xlsx was produced, the assumptions sheet has input cells and the monthly results sheet holds formulas (not typed numbers) that reference them, plus a 'first negative cash month' row per case.",
+    "how_to_check": "Load financial-model.xlsx with openpyxl (data_only=False) and count cells whose value starts with '='; confirm that count is above 0 on the results sheet and that the 'first negative cash month' row exists for each case. Skip only if a fallback file was used and says so."
+   },
+   {
+    "id": "disclaimer-present",
+    "check": "metrics.md contains a section 'Questions for your accountant or adviser' and ends with the line 'Draft starter model for a finance professional to review. Not financial advice.'",
+    "how_to_check": "grep -n 'Questions for your accountant or adviser' metrics.md and run tail -n 3 metrics.md to confirm the final line."
+   }
+  ],
   "steps": [
    {
     "id": "assumptions",
@@ -2185,10 +3005,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/financial-model-starter.zip",
-  "bytes": 200834,
-  "sha256": "85f803468dab15ff6303c7deeac6f3b0378b2805a3ce5ab1ca30edc716a76bad",
+  "bytes": 207563,
+  "sha256": "40e69018a92c8b0198548115123a3f1817428d9c1ca016a46b87d483d6b7c81c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-financial-model-starter.zip",
-  "conductor_sha256": "611a6e611bc76ff130bdfa42bba9ce8c612b63c6d6be4ecafd5786b22302b2d1",
+  "conductor_sha256": "bb4732136d5fc62e7e3350c4047b5e3b55be0f771d8540028a710822f9ab9206",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
  },
  {
@@ -2237,6 +3057,56 @@
    "user-research-synthesis"
   ],
   "featured": false,
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "check": "All four output files exist and are non-empty: dropoff-map.md, first-use-flow.md, win-back-messages.md, test-plan.md.",
+    "how_to_check": "ls -l the output folder and confirm each of the four named files has size > 0.",
+    "kind": "file"
+   },
+   {
+    "id": "counts-match-inputs",
+    "check": "Every sign-up, first-use and back-a-week-later count shown in dropoff-map.md equals the number the user gave in drop_off_numbers, with none invented; if none were given, the file plans a 3-count method instead.",
+    "how_to_check": "Open dropoff-map.md, list each number in the counts table and compare it with the user's drop_off_numbers answer; any number absent from the inputs fails.",
+    "kind": "match"
+   },
+   {
+    "id": "guesses-tagged",
+    "check": "Every cause of drop-off that the user did not state, and the 'back a week later' definition, carries a [to confirm] tag in dropoff-map.md.",
+    "how_to_check": "grep -c '[to confirm]' dropoff-map.md; read each listed cause and check that it traces to the user's what_users_said or is tagged.",
+    "kind": "content"
+   },
+   {
+    "id": "flow-length",
+    "check": "first-use-flow.md lays out 3 to 5 numbered steps and names exactly one first-win action using the user's own words for the action.",
+    "how_to_check": "Open first-use-flow.md, count the numbered steps (3 to 5 passes), and grep for the user's action word from product_and_signup in the first-win line.",
+    "kind": "count"
+   },
+   {
+    "id": "no-unmarked-claims",
+    "check": "Every product claim or feature the user did not mention (for example a welcome email, a time limit, a daily habit, a target) in first-use-flow.md and win-back-messages.md is tagged [ADD: confirm] or [ADD: confirm built].",
+    "how_to_check": "Read both files against product_and_signup; for each feature, time word or target not in the inputs, confirm an [ADD: confirm] tag sits on that sentence.",
+    "kind": "content"
+   },
+   {
+    "id": "winback-three-messages",
+    "check": "win-back-messages.md contains exactly 3 messages, each ending with an unsubscribe stop line, with no discount or cancel-flow text and no offer to do work for the reader.",
+    "how_to_check": "Count the message headings (expect 3), grep -i for 'unsubscribe' in each, and grep -iE 'discount|% off|cancel|we will book|we can set up|sample' to confirm none appear.",
+    "kind": "count"
+   },
+   {
+    "id": "consent-flagged",
+    "check": "win-back-messages.md flags the email-permission question before the first message whenever contact_and_consent is missing, 'no' or 'not sure'.",
+    "how_to_check": "Compare contact_and_consent with the top of win-back-messages.md; if the answer was not a clear yes to both questions, confirm a permission warning appears before message 1.",
+    "kind": "content"
+   },
+   {
+    "id": "test-plan-baseline",
+    "check": "test-plan.md uses last month's share as the baseline, never 'today', gives no invented sample-size number, and ends with a 'Do this week:' action naming where to look, and lists at most 3 open items.",
+    "how_to_check": "grep -n 'Do this week' test-plan.md and read that line for a named place; grep -i 'today' to confirm the baseline wording is not 'today'; confirm any counts quoted match drop_off_numbers. Also count the open items (3 or fewer).",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "map",
@@ -2308,10 +3178,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/fix-signup-to-first-use.zip",
-  "bytes": 75829,
-  "sha256": "830ad14c347b5ee16e675d1660e8fe2d24ddb27cb447db490d4ee32679711d72",
+  "bytes": 81809,
+  "sha256": "4acdb8135346cc16112860b8f0b84d23179946e61e763ed46225dab9a40146f3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-fix-signup-to-first-use.zip",
-  "conductor_sha256": "e42f323e4ee9bcd73ff344b874346b723314943e7e2bfd3454d9afc3d46a6feb",
+  "conductor_sha256": "97e16c21fb1a2012078525cd5938dd5cffa9306f6e095e4195f7627406de40e4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fix-signup-to-first-use.zip"
  },
  {
@@ -2359,6 +3229,50 @@
   ],
   "featured": false,
   "added": "2026-12-21",
+  "done_when": [
+   {
+    "id": "three-files-exist",
+    "check": "postmortem.md, runbook.md and action-items.md all exist in the output folder and are not empty.",
+    "how_to_check": "Run ls -l on the output folder and confirm all three files are present with size above 0 bytes.",
+    "kind": "file"
+   },
+   {
+    "id": "no-unmarked-unknowns",
+    "check": "Every figure, owner, due date, command or threshold not given in the user's inputs is written as [to confirm] or [ADD], and none is invented.",
+    "how_to_check": "Run grep -n on the three files for numbers, names, dates, commands and thresholds; compare each against the user's inputs, and flag any not found in the inputs that lacks [to confirm] or [ADD].",
+    "kind": "content"
+   },
+   {
+    "id": "error-start-not-invented",
+    "check": "Where the user did not state when the errors began, postmortem.md says 'start not known' and does not use began, started or 'after <deploy>' for the errors.",
+    "how_to_check": "Run grep -n -i -E 'began|started|start not known' postmortem.md and check each hit against the timeline input.",
+    "kind": "content"
+   },
+   {
+    "id": "cause-not-overstated",
+    "check": "If cause_evidence is empty or 'not yet', postmortem.md contains 'Cause not yet confirmed' and does not state any cause as proved.",
+    "how_to_check": "Open the cause_evidence input; run grep -n -i 'Cause not yet confirmed' postmortem.md and grep -n -i -E 'caused by|root cause|because' postmortem.md and read each hit.",
+    "kind": "content"
+   },
+   {
+    "id": "no-invented-roles",
+    "check": "postmortem.md and runbook.md name only people and channels that appear in the user's inputs, and add no invented role or team.",
+    "how_to_check": "Run grep -n -i -E 'on-call|engineer|team|lead|owner|SRE' on both files; each hit must match wording in the inputs or the file fails.",
+    "kind": "content"
+   },
+   {
+    "id": "actions-trace-to-open-questions",
+    "check": "action-items.md starts with a verdict line, its table has columns action, why, owner, due with owner and due marked [to confirm], and ends with a line starting 'Next action:' naming action 1.",
+    "how_to_check": "Open action-items.md; check the first line is a verdict, count table columns, grep -n '\\[to confirm\\]' for owner and due cells, and grep -n '^Next action:' for the last line.",
+    "kind": "format"
+   },
+   {
+    "id": "runbook-sections",
+    "check": "runbook.md has the sections how to spot it, first checks and numbered fixes, and no fix is numbered unless recovery followed it.",
+    "how_to_check": "Run grep -n -i -E 'spot|first checks|fix' runbook.md; compare each numbered fix with the timeline input to confirm recovery followed it.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "postmortem",
@@ -2408,10 +3322,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/incident-postmortem-kit.zip",
-  "bytes": 36997,
-  "sha256": "70ac6531a90ce8957a82690344cd832d1d9e218fb314f59207c92ae17aa717f7",
+  "bytes": 41794,
+  "sha256": "b7ba7ec2550d3e3648faed1079ea371d15b40c4be9614997543debb4953a08bc",
   "conductor_zip": "dist/autopilots/conductors/autopilot-incident-postmortem-kit.zip",
-  "conductor_sha256": "1e85fc169a428a91ca52744e03066b4e625bf98c03d55ad8cb74a23a5bc172c9",
+  "conductor_sha256": "6395334725144c322c7902709019c88ed1980bb4c0cf7d6573550564d150bbdc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/incident-postmortem-kit.zip"
  },
  {
@@ -2460,6 +3374,48 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "architecture-file-first-line",
+    "check": "architecture.md exists and its first line starts with \"Part covered, as given by the person:\".",
+    "how_to_check": "Open architecture.md and read line 1; run: head -n 1 architecture.md | grep -c '^Part covered, as given by the person:' (expect 1)."
+   },
+   {
+    "id": "plan-sections-present",
+    "check": "architecture.md contains the plan headings Open in full, Open in part and Search only, plus a total line count and a Will not do list.",
+    "how_to_check": "Run grep -n -E 'Open in full|Open in part|Search only|Will not do' architecture.md and confirm all four appear; confirm a line count figure is stated."
+   },
+   {
+    "id": "architecture-run-order-and-test",
+    "check": "architecture.md has a Run order section and a test command marked [not run], and Data flow is at most 5 sentences.",
+    "how_to_check": "Open architecture.md; grep -n -i 'run order' and grep -n '\\[not run\\]'; count the sentences in the Data flow section (expect 5 or fewer)."
+   },
+   {
+    "id": "risk-list-structure-and-count",
+    "check": "risk-list.md has Confirmed and To confirm sections, a What is already good section, a stated threat model, and ends with a count line whose numbers match the numbered findings.",
+    "how_to_check": "Open risk-list.md; grep -n -E 'Confirmed|To confirm|What is already good|threat model'; count numbered findings under each heading and compare with the final count line."
+   },
+   {
+    "id": "risk-citations-match-code",
+    "check": "Every Confirmed finding in risk-list.md cites a file and line number, and the quoted code appears on those lines in the project.",
+    "how_to_check": "For each Confirmed finding, run sed -n '<start>,<end>p' <file> under project_path and confirm the quoted code is there; any mismatch fails."
+   },
+   {
+    "id": "to-confirm-markers-and-no-tool-claims",
+    "check": "Every To confirm item and every claim about a tool or git flag behaviour carries a [to confirm] marker; no Confirmed item states tool behaviour not visible in the files.",
+    "how_to_check": "grep -n -i -E 'could|may|can ' risk-list.md and check each hit sits under To confirm or carries [to confirm]; read Confirmed items for tool or flag claims."
+   },
+   {
+    "id": "ideas-limit-and-links",
+    "check": "improvement-ideas.md has at most 5 ideas and each names a risk number from risk-list.md or a file path that exists under project_path.",
+    "how_to_check": "Count the idea headings in improvement-ideas.md (expect 5 or fewer); for each, confirm the cited risk number exists in risk-list.md or run ls on the cited file."
+   },
+   {
+    "id": "guide-run-order-matches",
+    "check": "onboarding-guide.md exists, ends at First tasks, and its How to run it section lists every step name from architecture.md Run order in the same order with none dropped.",
+    "how_to_check": "Extract step names from the Run order section of architecture.md and from How to run it in onboarding-guide.md and diff them (expect identical order); confirm First tasks is the last heading."
+   }
+  ],
   "steps": [
    {
     "id": "map",
@@ -2521,10 +3477,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/inherit-a-codebase.zip",
-  "bytes": 659841,
-  "sha256": "0ed321253ab32a561eaeb7b1a3e15e0d9ce8646a80c6edb63925ae51528abc64",
+  "bytes": 665572,
+  "sha256": "b89f1b4b0e242e7d11959a0b9f3f1db4511edbcc506b159f03cfffc0a5a40deb",
   "conductor_zip": "dist/autopilots/conductors/autopilot-inherit-a-codebase.zip",
-  "conductor_sha256": "8f09ea3009f1ad44242d11d19ac4c132542133714326b8fd669974c9a7888a37",
+  "conductor_sha256": "6cd13b1f368138281dd76e5ae92908ed8597ff32b0014a45b435edf77409d366",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
  },
  {
@@ -2573,6 +3529,56 @@
   ],
   "featured": false,
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All four outputs exist and are non-empty: metrics.md, metrics.xlsx, investor-update.md, investor-update.pdf (or metrics.csv and/or investor-update.md only where the how rules name a stated fallback).",
+    "how_to_check": "Run ls -l in the output folder and confirm each listed file has size above 0; if a fallback applied, confirm the run summary states it.",
+    "kind": "file"
+   },
+   {
+    "id": "no-stray-files",
+    "check": "The output folder holds no venv, helper scripts or drafts beyond the four named outputs.",
+    "how_to_check": "Run ls -A on the output folder and confirm every entry is one of the four outputs (or metrics.csv under the stated fallback).",
+    "kind": "file"
+   },
+   {
+    "id": "no-unmarked-gaps",
+    "check": "Every figure that was not supplied in the user's inputs appears only as [to confirm] or 'not computed' and no invented figure appears in investor-update.md.",
+    "how_to_check": "Read the user's figures, quarter_totals and highlights, then extract every number in investor-update.md and confirm each traces to an input or to a metric in metrics.md; grep for [to confirm] and confirm each marks a real gap.",
+    "kind": "content"
+   },
+   {
+    "id": "metrics-arithmetic",
+    "check": "Net new MRR, MRR growth %, NRR, GRR, logo churn, burn multiple and runway in metrics.md match a recomputation from the user's figures.",
+    "how_to_check": "Recompute each metric with python3 from the inputs (burn multiple = net burn / (net new MRR x 12); runway = cash / net burn) and compare to metrics.md within rounding; confirm 'not computed' is used where inputs were missing.",
+    "kind": "match"
+   },
+   {
+    "id": "update-matches-metrics",
+    "check": "Every metric value in the Numbers table of investor-update.md equals the same metric in metrics.md.",
+    "how_to_check": "Parse the table in investor-update.md and diff each value against metrics.md with grep or python3.",
+    "kind": "match"
+   },
+   {
+    "id": "sender-and-footer",
+    "check": "investor-update.md uses the sender's name, company and currency, and ends with the line 'Draft for review. Figures have not been audited.'",
+    "how_to_check": "grep the sender name, company and currency from the sender input in investor-update.md, and grep -F the exact footer sentence in both investor-update.md and the text of investor-update.pdf.",
+    "kind": "content"
+   },
+   {
+    "id": "pdf-format",
+    "check": "investor-update.pdf is 1 or 2 pages, shows rendered tables and headings with no raw #, |, * or [ ] characters, and prints no file path or date header.",
+    "how_to_check": "Run pdfinfo for the page count and pdftotext on the PDF, then grep the text for the characters '#', '|', '*' and '/Users' or '/tmp' and confirm none appear.",
+    "kind": "format"
+   },
+   {
+    "id": "xlsx-formulas",
+    "check": "metrics.xlsx contains formulas for the metrics (or a Values column beside each formula) and a not-computed list and Notes sheet.",
+    "how_to_check": "Open metrics.xlsx with openpyxl and confirm metric cells begin with '=' (or a Values column exists), and that sheets for figures, metrics, caveats, not-computed and Notes are present.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "metrics",
@@ -2633,10 +3639,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/investor-update.zip",
-  "bytes": 223460,
-  "sha256": "68ac465d4529f904bcb4a6f60bcaf9b2b42798cafecf98b3ad574f88d27d8bab",
+  "bytes": 229159,
+  "sha256": "3d6d56b2792935838523a8b69210460bf23219f8a5ed083196099be6dd935411",
   "conductor_zip": "dist/autopilots/conductors/autopilot-investor-update.zip",
-  "conductor_sha256": "6d15f7594d3391786db5edc6ed35e8d5e03772bb7d67b4cd3548987787bdf905",
+  "conductor_sha256": "0b4e531c5194d815b2e766f08cd6e26e8e7d18ed9ab6dfcfb36af3255567c802",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/investor-update.zip"
  },
  {
@@ -2691,6 +3697,56 @@
    "website-legal-pages"
   ],
   "featured": false,
+  "done_when": [
+   {
+    "id": "four-outputs-exist",
+    "check": "landing-copy.md, page-layout.md, index.html and publish-checklist.md all exist and are non-empty.",
+    "how_to_check": "Run ls -l on the four files and confirm each size is above 0 bytes; if files could not be saved, confirm index.html code was shown in chat.",
+    "kind": "file"
+   },
+   {
+    "id": "copy-limits-respected",
+    "check": "landing-copy.md has at most 3 benefits, 3 steps and 4 questions, with any unsupported slot left as [ADD], and a price line reading [ADD] unless the user gave a price.",
+    "how_to_check": "Open landing-copy.md and count the items under benefits, how it works and questions; grep -n 'price' and confirm it is [ADD] when product_description contains no price.",
+    "kind": "count"
+   },
+   {
+    "id": "no-invented-copy-words",
+    "check": "landing-copy.md and index.html contain none of the words new, variety, free, save or without buying unless the user wrote that word in their inputs.",
+    "how_to_check": "Run grep -n -i -w -E 'new|variety|free|save|without buying' on both files and compare each hit with the user's input text; every hit must appear in the inputs.",
+    "kind": "content"
+   },
+   {
+    "id": "quotes-and-numbers-match-inputs",
+    "check": "Every customer quote and number on the page appears word for word in real_proof or product_description, and no proof section exists if real_proof was skipped.",
+    "how_to_check": "Extract quoted text and digits from landing-copy.md and index.html with grep -n -E '\"|[0-9]' and match each against the user's inputs; if real_proof is empty, confirm index.html has no quote or testimonial section.",
+    "kind": "match"
+   },
+   {
+    "id": "page-is-self-contained",
+    "check": "index.html has no external fonts, scripts, trackers or cookies, no '#' or dead button link, and the button points to the given visitor_action destination or shows an [ADD] note.",
+    "how_to_check": "Run grep -n -i -E '<script|src=\"http|href=\"http.*(font|css)|@import|cookie|href=\"#\"' index.html and confirm no hits; grep the button href and compare with visitor_action (or confirm [ADD] is visible).",
+    "kind": "format"
+   },
+   {
+    "id": "accessible-structure",
+    "check": "index.html has a title, a meta description, exactly one h1, headings in non-skipping order, a viewport meta tag, and alt text on every image.",
+    "how_to_check": "Run grep -c '<h1' index.html (expect 1), grep -n -E '<title|name=\"description\"|name=\"viewport\"' index.html, list h2-h6 tags in order, and confirm every <img has a non-empty alt (or there are no img tags).",
+    "kind": "format"
+   },
+   {
+    "id": "gaps-stay-visible",
+    "check": "Every [ADD] in landing-copy.md and page-layout.md that is not filled by an input appears visibly in index.html, and every unconfirmed item in publish-checklist.md is marked [to confirm].",
+    "how_to_check": "Run grep -c '[ADD]' on landing-copy.md, page-layout.md and index.html and confirm each [ADD] from the copy shows in index.html; grep -n 'to confirm' publish-checklist.md and confirm gaps carry the marker.",
+    "kind": "content"
+   },
+   {
+    "id": "checklist-contrast-and-verdict",
+    "check": "publish-checklist.md opens with a one-line verdict and gives either a computed contrast ratio for each text and background colour pair or exactly the words 'not measured'.",
+    "how_to_check": "Read the first non-heading line of publish-checklist.md for a single verdict sentence; grep -n -i -E 'contrast|not measured' and, if ratios are given, recompute one pair from index.html colours with the WCAG formula to confirm.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "copy",
@@ -2755,10 +3811,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/landing-page-from-brief.zip",
-  "bytes": 67343,
-  "sha256": "81884f65281dd2dc178821aebeb14e97722b9aff56f4b6f3b12ea75ecdbe2a3b",
+  "bytes": 73826,
+  "sha256": "1965a5dd9f051f3d6312bbf562cf0dcb5e3d2e564fd5b13cfcd37aee408efe95",
   "conductor_zip": "dist/autopilots/conductors/autopilot-landing-page-from-brief.zip",
-  "conductor_sha256": "4062ff38343c3feea613271ab709e138ab0f6bcf1f46809ee44e5cc4c53c2b44",
+  "conductor_sha256": "23b7936d9c20ab046f1644226aef544780c0285482b323b8661600fda565e8d4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/landing-page-from-brief.zip"
  },
  {
@@ -2824,6 +3880,56 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "All seven outputs exist in ./launch-a-product-output/ and are non-empty: concept.md, competitors.md, positioning.md, launch-plan.md, landing-page-copy.md, launch-posts.md, and pitch-deck.pptx (or pitch-deck.md when no slide builder was available).",
+    "how_to_check": "ls -l ./launch-a-product-output/ and confirm each file has size > 0",
+    "kind": "file"
+   },
+   {
+    "id": "deck-slide-count",
+    "check": "The pitch deck has at most 8 slides, and the promise from positioning.md appears on exactly one slide.",
+    "how_to_check": "python-pptx: len(Presentation(path).slides) <= 8 and count slides whose text contains the promise sentence (for pitch-deck.md, count top-level slide headings)",
+    "kind": "count"
+   },
+   {
+    "id": "no-bare-placeholders",
+    "check": "Every unresolved fact in the outputs carries a tag ([to confirm], [ADD], [link], [date], [example] or [feature status at posting time: to confirm]); the positioning Promise line is not left as [pending choice].",
+    "how_to_check": "grep -n 'pending choice' positioning.md returns nothing; grep -n '\\[' on all .md files and check each bracket is one of the listed tags",
+    "kind": "content"
+   },
+   {
+    "id": "price-not-invented",
+    "check": "If the price_idea input was skipped or undecided, landing-page-copy.md and launch-posts.md contain 'Price: [to confirm]' and no currency amount or 'free' offer; if given, any price shown matches the input exactly.",
+    "how_to_check": "grep -nE '[$\u20ac\u00a3]|free' landing-page-copy.md launch-posts.md and compare each hit to the price_idea input text",
+    "kind": "match"
+   },
+   {
+    "id": "timeline-dates-consistent",
+    "check": "Every date in landing-page-copy.md and launch-posts.md is written 'about ... (suggested)' or 'Early access date to be announced' when no timeline was given, and none is earlier than the landing page go-live phase in launch-plan.md.",
+    "how_to_check": "grep -nEi 'date|week|about' on the three files and compare each date with the phase dates in launch-plan.md",
+    "kind": "match"
+   },
+   {
+    "id": "no-invented-motive-or-claims",
+    "check": "landing-page-copy.md and launch-posts.md contain no sentence giving a reason the maker is building it, no 'I think' line, and no market-wide claim ('most apps', 'everyone') unless the same words appear in product_brief or the user's answers.",
+    "how_to_check": "grep -nEi \"i think|to find out|most apps|everyone|on my own|alone\" on both files; for each hit, search for the same wording in the user's inputs",
+    "kind": "content"
+   },
+   {
+    "id": "posts-self-contained",
+    "check": "Every post in launch-posts.md states what the product is or does and is labelled with its phase from launch-plan.md; no post says 'is here', 'is live' or 'now available' unless launch-plan.md says early access has started.",
+    "how_to_check": "open launch-posts.md, check each post for a phase label and a description, and grep -nEi 'is here|is live|now available'",
+    "kind": "content"
+   },
+   {
+    "id": "user-terms-and-no-agents-dir",
+    "check": "Product and competitor names in the outputs appear exactly as the user typed them in the inputs, and no .agents/ directory was created.",
+    "how_to_check": "grep each name from product_brief and known_competitors across outputs for exact spelling; ls -a ./launch-a-product-output/ and the working directory shows no .agents/",
+    "kind": "match"
+   }
+  ],
   "steps": [
    {
     "id": "concept",
@@ -2929,10 +4035,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-a-product.zip",
-  "bytes": 354491,
-  "sha256": "dc9cf5d95110ed81798d26c5e4f62b0ab4c8ef7b5532b7a7548680a3fe3e7cbe",
+  "bytes": 360650,
+  "sha256": "34510e2314c654c81f06f9a2f121c15615bb449f736daa64439bcda2214981d2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-a-product.zip",
-  "conductor_sha256": "e099531f28727e1138a152dc4086de79512c74eac77dca0790d302a34bf88f97",
+  "conductor_sha256": "9c89b78dbbccf73ba582cc68973060f474be5487addf9e0c4a0fca7e162e63a4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
  },
  {
@@ -2992,6 +4098,56 @@
    "content-week"
   ],
   "featured": false,
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "check": "All four output files exist and are not empty: lead-magnet-plan.md, signup-page-copy.md, popup-text.md, promo-posts.md.",
+    "how_to_check": "Run ls -l on the output folder and confirm each of the four files exists with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "plan-three-ideas-one-pick",
+    "check": "lead-magnet-plan.md lists exactly three ideas, names one pick with a stated reason, and gives an outline with a title and 5 to 7 sections.",
+    "how_to_check": "Open lead-magnet-plan.md; count the ideas (3), find the pick and its reason, count the outline section headings (5 to 7).",
+    "kind": "count"
+   },
+   {
+    "id": "every-question-counted",
+    "check": "Every customer question in the user's customer_questions input is either used by the pick or named as left out, and the stated count matches the number of questions given.",
+    "how_to_check": "Count the questions in the input (grep -c lines starting with '-'); search lead-magnet-plan.md for each one or an explicit 'left out' note and compare any stated count.",
+    "kind": "match"
+   },
+   {
+    "id": "signup-page-shape",
+    "check": "signup-page-copy.md has a headline, exactly three bullets, a form with only an email box, a button, and the line saying the file will be emailed and people can unsubscribe any time.",
+    "how_to_check": "Open signup-page-copy.md; check the headline, count the bullets (3), confirm the form lists only an email field, and grep -i for 'unsubscribe'.",
+    "kind": "content"
+   },
+   {
+    "id": "no-invented-facts",
+    "check": "No file states an email count, read or fill-in time, proof, testimonial, quote, statistic or urgency that is absent from the user's inputs.",
+    "how_to_check": "grep -n -i -E '[0-9]+ (people|subscribers|minutes|min)|testimonial|only [0-9]+|limited time|hurry' across the four files; every hit must trace to the input text or be removed.",
+    "kind": "content"
+   },
+   {
+    "id": "popup-shape",
+    "check": "popup-text.md has one headline, one line, one button and a neutral close such as 'No thanks', with a trigger based on the visitor's own action once per visit, and no exit-intent, timer or shaming wording.",
+    "how_to_check": "Open popup-text.md; count headline, line, button and close; grep -i -E 'exit|countdown|timer|miss out' and expect no hits.",
+    "kind": "content"
+   },
+   {
+    "id": "promo-posts-count-and-channels",
+    "check": "promo-posts.md contains exactly three posts, each a different angle, and only for channels named in the input (Instagram and Facebook when none given).",
+    "how_to_check": "Open promo-posts.md; count the posts (3); compare each channel named against the channels input.",
+    "kind": "count"
+   },
+   {
+    "id": "no-unmarked-gaps",
+    "check": "Every missing fact is marked [ADD...] or [to confirm], and the files contain no other placeholder text such as TBD, lorem ipsum or empty brackets.",
+    "how_to_check": "grep -n -i -E 'TBD|lorem|\\[\\]|XXX' across the four files and expect no hits; confirm each blank uses an [ADD...] or [to confirm] marker.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "idea",
@@ -3059,10 +4215,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/lead-magnet-and-signup-page.zip",
-  "bytes": 135011,
-  "sha256": "c3c64bc8774c57ad80ef341e9b0544004cf2016b73eab1aa66a1dd4a66e5acef",
+  "bytes": 140523,
+  "sha256": "c3a3cca77eea7735156a29672fd4b61972250ffeb012b6ad0cc2172f48f6033d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-lead-magnet-and-signup-page.zip",
-  "conductor_sha256": "35465935ad2c2a57da47ed4debf19a58683e9e466ef830b32f029d076f41bbc7",
+  "conductor_sha256": "cbbaf6d540a3f65dc745229f360ffa2c71d38b349155a8c840d9ba92e25a5356",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/lead-magnet-and-signup-page.zip"
  },
  {
@@ -3117,6 +4273,50 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "All four files scan.md, rewritten.md, humanized.md and final.md exist and are not empty.",
+    "how_to_check": "Run ls -l and wc -w on each of the four files; every one must exist with a word count above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "final-no-notes",
+    "check": "final.md and rewritten.md and humanized.md contain only the text itself, with no commentary, edit log or notes to the writer.",
+    "how_to_check": "Open each file and grep -niE 'edit log|^#+ *(notes|changes)|note:' ; there must be no matches, and every [to confirm] marker must be bare with no explanation inside it.",
+    "kind": "content"
+   },
+   {
+    "id": "no-invented-numbers",
+    "check": "Every number, price, percentage, count, discount or guarantee in final.md also appears in the draft input, or is marked [to confirm].",
+    "how_to_check": "Extract all digits and number words from final.md with grep -oE '[0-9][0-9,.%$]*'; for each, grep the draft input; any value missing from the draft must sit in a sentence containing [to confirm].",
+    "kind": "match"
+   },
+   {
+    "id": "scan-lists-claims",
+    "check": "scan.md has a heading 'Check these before you publish' and lists each unproven promise, number or vague capability phrase found in the draft.",
+    "how_to_check": "grep -n 'Check these before you publish' scan.md; then for each number or promise word found in the draft (price, %, customers, guarantee, shipping), confirm it appears under that heading.",
+    "kind": "content"
+   },
+   {
+    "id": "no-contrast-phrasing",
+    "check": "final.md has no 'not X, it's Y' or 'not just X, but Y' contrast phrasing.",
+    "how_to_check": "grep -niE \"not (just |only )?[a-z ]+,? (it'?s|it is|but)\" final.md; there must be no matches.",
+    "kind": "content"
+   },
+   {
+    "id": "to-confirm-density",
+    "check": "final.md has at most about one [to confirm] marker per two sentences.",
+    "how_to_check": "Count markers with grep -o '\\[to confirm\\]' final.md | wc -l and sentences by counting periods, question marks and exclamation marks; markers must be no more than half the sentence count rounded up.",
+    "kind": "count"
+   },
+   {
+    "id": "length-reported",
+    "check": "If final.md has fewer than 67 percent of the draft's words (more than a third shorter), the run transcript says so with old and new word counts.",
+    "how_to_check": "Run wc -w on the draft input and final.md; if final.md is under 0.67 times the draft, check the chat transcript for a stated old and new word count.",
+    "kind": "length"
+   }
+  ],
   "steps": [
    {
     "id": "scan",
@@ -3178,10 +4378,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/make-writing-human.zip",
-  "bytes": 417185,
-  "sha256": "68725cd903342373e32d20fe66064a2bffe65ff2eab3fd60d93a6b66700dcd66",
+  "bytes": 421693,
+  "sha256": "e72b92a225b730dc49d0cfb173133caeb9e23f6e19030140c39b2c5a10f103e9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-writing-human.zip",
-  "conductor_sha256": "59ab56c723b3075992e46c19e3270299d9fbab7f959865d583740c9e9dd7fd7a",
+  "conductor_sha256": "b588c7af1bceb5ad70fe2cd727099736e645ef691a90d82733e63200e3ef68bb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-writing-human.zip"
  },
  {
@@ -3235,6 +4435,48 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "All four output files exist in the output folder and are non-empty: data-issues.md, cleaned-data.csv, summary.xlsx (or summary.xlsx.md starting 'SIMULATED:' if the fallback was used), report.md.",
+    "how_to_check": "Run ls -l in the output folder and confirm each of the four names is present with size above 0 bytes; if summary.xlsx is absent, head -1 summary.xlsx.md must start with 'SIMULATED:'."
+   },
+   {
+    "id": "approval-recorded-on-disk",
+    "check": "data-issues.md does not contain the text '(awaiting approval)' and its Approved choices block holds the person's own quoted words.",
+    "how_to_check": "Run grep -c 'awaiting approval' data-issues.md (expect 0) and read the Approved choices block to confirm it contains a quoted reply, not an empty block."
+   },
+   {
+    "id": "no-unmarked-guesses",
+    "check": "data-issues.md opens with the line explaining that [to confirm] means a guess and lists at most 8 issue rows.",
+    "how_to_check": "Read the first lines of data-issues.md for the '[to confirm] means I am guessing' sentence, and count the numbered issue rows in the table (expect 8 or fewer)."
+   },
+   {
+    "id": "cleaned-csv-shape",
+    "check": "cleaned-data.csv has exactly the header Date,Store,Product,Units,Revenue and every Revenue value has two decimals.",
+    "how_to_check": "Run head -1 cleaned-data.csv and compare to Date,Store,Product,Units,Revenue; run python3 to read the CSV and assert every Revenue matches ^\\d+\\.\\d{2}$."
+   },
+   {
+    "id": "row-counts-reconcile",
+    "check": "Rows in the original input file equal rows in cleaned-data.csv plus rows on the 'Left out' sheet of summary.xlsx (adjusted for any duplicates the approved fixes merged and any header rows).",
+    "how_to_check": "Count data rows in the user's input file and in cleaned-data.csv with python3, count rows on the 'Left out' sheet with openpyxl, and confirm the three numbers reconcile with the approved choices in data-issues.md."
+   },
+   {
+    "id": "workbook-totals-by-formula",
+    "check": "summary.xlsx contains a cleaned-data sheet, separate totals sheets using formulas (not typed numbers), a products sheet, and a 'Left out' sheet with the columns File line, date, store, product, why left out, Effect if put back.",
+    "how_to_check": "Open summary.xlsx with openpyxl (data_only=False) and list sheet names and the 'Left out' header row; confirm at least one cell on each totals sheet starts with '='; if only summary.xlsx.md exists, confirm its first line starts 'SIMULATED:'."
+   },
+   {
+    "id": "report-numbers-match-data",
+    "check": "Every top shop and top product figure named in report.md matches totals recomputed from cleaned-data.csv.",
+    "how_to_check": "Run python3 with csv to sum Revenue by Store and by Product in cleaned-data.csv, then compare the winners and amounts quoted on line 1 and in the body of report.md; any mismatch fails."
+   },
+   {
+    "id": "report-format-and-honesty",
+    "check": "report.md is about 25 lines, uses a dated period like 'in this file (1 to 7 March 2026)' with no 'this week', ends with 'Draft for you to check before using for decisions.', and states that summary.xlsx was checked for structure only or that no Excel file was built.",
+    "how_to_check": "Run wc -l report.md (expect roughly 20 to 30), grep -ci 'this week' report.md (expect 0), tail -1 report.md for the exact closing sentence, and grep for 'checked for structure' or 'No Excel file was built here'."
+   }
+  ],
   "steps": [
    {
     "id": "audit",
@@ -3298,10 +4540,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/messy-spreadsheet-to-report.zip",
-  "bytes": 216302,
-  "sha256": "8cc017cd0107bf9ee306950bcc10c8ec4b291282f6dbcfbd1bab19f0e53da01d",
+  "bytes": 222897,
+  "sha256": "87955320836d1cf4e2848e7fea9e6d7d588619b07e6d0c68c26d951711be82b1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-messy-spreadsheet-to-report.zip",
-  "conductor_sha256": "1ccca4dd98a747d67f3a76411dd7b2e97875d820f42b2d6063d29df9e98d1abc",
+  "conductor_sha256": "332e6e9d6327e6c37ecacf9594957c65829acd42fbd25f565d406101263673d1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/messy-spreadsheet-to-report.zip"
  },
  {
@@ -3346,6 +4588,56 @@
   "difficulty": "starter",
   "related": [],
   "featured": false,
+  "done_when": [
+   {
+    "id": "three-files-exist",
+    "check": "All three output files exist in the output folder and are non-empty: what-matters.md, small-steps.md, week-plan.md.",
+    "how_to_check": "Run ls -l in the output folder and confirm each of the three files is listed with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "top-three-named",
+    "check": "what-matters.md names exactly 3 top priorities for the week, each taken from an item in the user's todo_list.",
+    "how_to_check": "Open what-matters.md, count the items under the top-3 heading (expect 3), and match each to a todo_list item in the user's inputs.",
+    "kind": "count"
+   },
+   {
+    "id": "step-length-and-finish",
+    "check": "Every step in small-steps.md has a time of 5 to 30 minutes and every item has a 'done looks like' line.",
+    "how_to_check": "Open small-steps.md, list each step's minutes with grep, confirm all fall between 5 and 30, and confirm each todo item has one 'done looks like' line.",
+    "kind": "format"
+   },
+   {
+    "id": "no-invented-facts",
+    "check": "Every place, person, date and routine in the three files comes from the user's inputs; anything unstated is marked [to confirm].",
+    "how_to_check": "Compare each named place, person and date in the files against the user's inputs; grep for unmarked guesses (for example school, guest or shop-opening assumptions with no [to confirm]).",
+    "kind": "content"
+   },
+   {
+    "id": "fixed-dates-correct",
+    "check": "Every fixed date or time the user gave (deadline, appointment, shift, arrival) appears in week-plan.md on the correct weekday and date, and dated items are scheduled the day before.",
+    "how_to_check": "Open week-plan.md and the user's fixed_dates input, and check each given date and time appears on the matching day, with its prep step the day earlier.",
+    "kind": "match"
+   },
+   {
+    "id": "daily-starter-and-budget",
+    "check": "Each day in week-plan.md has a starter under 10 minutes listed first, and each day's total minutes does not exceed the user's stated free time (30 minutes a day if none was given, marked as a guess).",
+    "how_to_check": "Open week-plan.md, read each day's starter minutes (expect under 10) and add the day's step minutes; compare the total with the free_time input.",
+    "kind": "count"
+   },
+   {
+    "id": "bad-day-plan",
+    "check": "week-plan.md has a bad-day plan of exactly 3 one-action steps, with no phone calls in it.",
+    "how_to_check": "Open week-plan.md, find the bad-day section, count its steps (expect 3) and grep for call or phone (expect none).",
+    "kind": "count"
+   },
+   {
+    "id": "first-job-line",
+    "check": "The last lines of week-plan.md give a one-line result, the absolute output folder path, and 'Your first job:' matching the Day 1 starter.",
+    "how_to_check": "Run tail on week-plan.md, confirm the three lines exist, the folder path starts with /, and the first-job text equals the Day 1 starter.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "check-in",
@@ -3396,10 +4688,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/plan-my-week.zip",
-  "bytes": 32633,
-  "sha256": "51fd7771b039278bf7d7096310eaa7500dd8e52d4b0ae62d440a0cb83c96e15b",
+  "bytes": 37846,
+  "sha256": "3f72a9bba02080a7f607188c5ffa13b27ea18a1248bc841851770fd472b3cd4f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-plan-my-week.zip",
-  "conductor_sha256": "bc40dc543c38b7f70374b2d13797a0995082c093fade870119f7dd7915e10f46",
+  "conductor_sha256": "db98d40a258e817a81f81828be13cbbf7c031b0e3464747be40f6962283f2287",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/plan-my-week.zip"
  },
  {
@@ -3462,6 +4754,56 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "The four output files show-notes.md, clips-and-posts.md, cover-art-brief.md and show-notes-final.md all exist and are not empty.",
+    "how_to_check": "ls -l and wc -c on each file; every size is above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "five-titles",
+    "check": "show-notes.md lists exactly five title options.",
+    "how_to_check": "Open show-notes.md and count the entries in the title options list; the count is 5.",
+    "kind": "count"
+   },
+   {
+    "id": "chapter-times-in-transcript",
+    "check": "Every chapter timestamp in show-notes-final.md appears as a [mm:ss] time in the user's transcript.",
+    "how_to_check": "grep each chapter time in the transcript input; every time has a match.",
+    "kind": "match"
+   },
+   {
+    "id": "five-clips-no-end-times",
+    "check": "clips-and-posts.md lists exactly five clips, each with a start time from the transcript, and no clip has an invented end time (length is marked [to confirm]).",
+    "how_to_check": "Count clip entries; grep each start time in the transcript; confirm each length reads [to confirm] and no end time appears.",
+    "kind": "count"
+   },
+   {
+    "id": "quotes-verbatim",
+    "check": "Every phrase inside quote marks in the clip captions and show notes appears word for word in the transcript.",
+    "how_to_check": "Extract each quoted phrase with grep and search for it in the transcript text; every phrase is found.",
+    "kind": "match"
+   },
+   {
+    "id": "post-count-matches",
+    "check": "Any number in the LinkedIn or X post (such as 'three changes') equals the number of items actually listed for it.",
+    "how_to_check": "Read the post, recount the items it refers to in the same file, and compare to the number stated.",
+    "kind": "match"
+   },
+   {
+    "id": "no-invented-details",
+    "check": "cover-art-brief.md contains no time of day, season, place or object that is absent from show_info and the transcript, and its 3000x3000 size is marked as general guidance or [to confirm].",
+    "how_to_check": "grep cover-art-brief.md for time, season, place and object words and look each up in the transcript and show_info; grep for 3000x3000 and check the label beside it.",
+    "kind": "content"
+   },
+   {
+    "id": "placeholders-once",
+    "check": "Each [ADD: ...] placeholder appears once, in the header block of show-notes-final.md, and no '(draft)' label remains.",
+    "how_to_check": "grep -c '\\[ADD:' and grep -n '(draft)' show-notes-final.md; each placeholder text occurs once and there are no draft labels.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "notes",
@@ -3526,10 +4868,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/podcast-episode-kit.zip",
-  "bytes": 141030,
-  "sha256": "d087d19f71572ed13c56661889083eab339a7f19bca38a8149db7421b40acdf1",
+  "bytes": 145457,
+  "sha256": "c0f4cbb1d66260758287a831f98bd50420159180ec63c3825349c96652f07dc5",
   "conductor_zip": "dist/autopilots/conductors/autopilot-podcast-episode-kit.zip",
-  "conductor_sha256": "887648ba427fd66a8f9d1cdc96fb17b667cab4815df4db69e3a31f049d63a309",
+  "conductor_sha256": "43f4a82d58ba8f7ea70abaa8dec773cb247138a38068f5046d872444e2a41834",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/podcast-episode-kit.zip"
  },
  {
@@ -3583,6 +4925,56 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "kind": "file",
+    "check": "case-study.md, case-study-final.md and portfolio-page-plan.md all exist in the output folder and each is non-empty.",
+    "how_to_check": "Run ls -l on the folder; confirm all three files are present with size above 0 bytes."
+   },
+   {
+    "id": "sections-present",
+    "kind": "content",
+    "check": "case-study.md contains all five sections: problem, process, solution, results and learnings, as headings.",
+    "how_to_check": "grep -iE '^#+ .*(problem|process|solution|result|learning)' case-study.md; expect a heading for each of the five."
+   },
+   {
+    "id": "role-line-valid",
+    "kind": "content",
+    "check": "case-study.md has a Role line that is either the job title the person gave for this project or the marker [ADD: your job title during this project]; it never states the current job as the project role.",
+    "how_to_check": "grep -n '^Role' case-study.md; compare with the job title in the user's project_facts input; if the input gave only a current job, the line must be the [ADD...] marker."
+   },
+   {
+    "id": "no-invented-numbers",
+    "kind": "match",
+    "check": "Every number, count, percentage and time span in case-study.md and case-study-final.md appears in the user's resume_bullet or project_facts, and every estimated figure is followed by [ADD: confirm].",
+    "how_to_check": "Extract digits and number words with grep -oE '[0-9][0-9.,%]*' from both files; check each against the inputs by grep; list any that are missing and lack [ADD: confirm]."
+   },
+   {
+    "id": "markers-preserved",
+    "kind": "match",
+    "check": "Every [ADD...] and [IMAGE...] marker in case-study.md also appears in case-study-final.md, and the voice pass removed none.",
+    "how_to_check": "Compare the marker lists: grep -o '\\[\\(ADD\\|IMAGE\\)[^]]*\\]' case-study.md | sort vs the same on case-study-final.md; counts must match."
+   },
+   {
+    "id": "target-role-in-plan",
+    "kind": "content",
+    "check": "portfolio-page-plan.md names the target role the user gave and describes the hero, card and tag, with a no-photo option for each visual and an Open items section asking about photos.",
+    "how_to_check": "grep -i the exact target_role string and the words hero, card, tag, 'Open items' and 'no-photo' (or 'without a photo') in portfolio-page-plan.md."
+   },
+   {
+    "id": "plan-no-forbidden-words",
+    "kind": "content",
+    "check": "portfolio-page-plan.md contains none of the words 'looked at', 'researched', 'former', 'best work' or 'failed' unless the user used them in their inputs.",
+    "how_to_check": "grep -inE 'looked at|researched|former|best work|failed' portfolio-page-plan.md; for any hit, grep the same phrase in the user's inputs."
+   },
+   {
+    "id": "blank-counts-match",
+    "kind": "count",
+    "check": "The 'Not yet done: N blanks, N to confirm' line in the final summary matches the real counts of [ADD markers and [to confirm] markers in the three files.",
+    "how_to_check": "grep -c across case-study.md, case-study-final.md and portfolio-page-plan.md for '\\[ADD' and for '\\[to confirm\\]'; compare to the numbers in the summary line."
+   }
+  ],
   "steps": [
    {
     "id": "draft",
@@ -3631,10 +5023,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/portfolio-case-study.zip",
-  "bytes": 291821,
-  "sha256": "941b2c854334bcbf1ce65abb21a34adce55f732f8e0800b1d5c70dba8fce84e6",
+  "bytes": 297378,
+  "sha256": "177ea09483c45ea8a1b8803cbb4c767bdc5d385f553def4bc45105dc5e76102e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-portfolio-case-study.zip",
-  "conductor_sha256": "59d47c009db09966643074f9093ec0b34d6f3eeed4ebb0d4c684bee7584d4d7f",
+  "conductor_sha256": "86f264f3fc8b65c5e0ffdeee5ea55dbbc2d7936ef28acce7901fc391d6bfda71",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study.zip"
  },
  {
@@ -3684,6 +5076,56 @@
   ],
   "featured": false,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "review.md, cleanup-notes.md and pr-description.md all exist and are not empty.",
+    "how_to_check": "Run ls -l on the output folder and confirm all three files are present with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "review-has-legend-and-verdict",
+    "check": "review.md starts with a severity legend naming Critical, Required, Suggestion and Nit, and ends with a verdict line.",
+    "how_to_check": "Open review.md; grep for the four legend words in the opening lines and read the last lines for a verdict.",
+    "kind": "content"
+   },
+   {
+    "id": "review-names-sources",
+    "check": "review.md names the folder and the diff or files reviewed, says where each came from, and states the test result in words.",
+    "how_to_check": "grep review.md for the folder path given in project_location and read the sources and test-result lines against the user's inputs.",
+    "kind": "content"
+   },
+   {
+    "id": "hedges-copied",
+    "check": "Every hedge the user put on the ticket ID or a number appears in the 'Hedged by the user' line of review.md and is copied unchanged into pr-description.md, with no hedged ID written bare.",
+    "how_to_check": "Compare the hedged words in the user's change_goal with review.md's 'Hedged by the user' line, then grep pr-description.md for the ID and confirm each occurrence carries its [to confirm] note.",
+    "kind": "match"
+   },
+   {
+    "id": "cleanup-test-evidence",
+    "check": "cleanup-notes.md records the test result before and after the changes, and each Required fix has a failing-then-passing test recorded.",
+    "how_to_check": "Open cleanup-notes.md and the saved files tests-before.txt, tests-red.txt, tests-green-after-fix.txt and tests-final.txt; confirm each exists and the red file shows a failure and the final file shows a pass.",
+    "kind": "test"
+   },
+   {
+    "id": "cleanup-before-after-real",
+    "check": "cleanup-notes.md shows a before/after block for each changed function and lists each changed file by full path.",
+    "how_to_check": "Check each before block against the original file text and each after block against the edited file text, and confirm every listed path exists with ls.",
+    "kind": "match"
+   },
+   {
+    "id": "pr-door-blast-marked",
+    "check": "pr-description.md has Door and Blast radius lines of one plain sentence each, ending in [to confirm] unless callers, stored data and a real diff were all checked.",
+    "how_to_check": "grep pr-description.md for the Door and Blast radius lines and confirm each ends with [to confirm] or the review shows the checks were done.",
+    "kind": "content"
+   },
+   {
+    "id": "pr-where-things-are",
+    "check": "pr-description.md ends with a 'Where things are' section giving Folder, Edited files with full paths, and a Next line, and its test command has no personal paths.",
+    "how_to_check": "Read the end of pr-description.md; grep the test command line for /Users/ or ~/ and confirm there is none.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "review",
@@ -3735,10 +5177,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/pr-review-and-cleanup.zip",
-  "bytes": 47174,
-  "sha256": "df99eee561a2ef46d47cc902a7ef7524465d6aab88dd6c0fc4bfe5b282b9ae36",
+  "bytes": 52483,
+  "sha256": "1c452a05cbf46037b53f9eda7a3e85ef22af517a3a833607e822911421f5a278",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pr-review-and-cleanup.zip",
-  "conductor_sha256": "3a641b965230a4712b7f39436fac5af5f72c7457b408afbc7db38960b2f594da",
+  "conductor_sha256": "ea2de70ed6473d8e32b9deba633d9459fe8152b9c764b683d981bb6eedbebfeb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pr-review-and-cleanup.zip"
  },
  {
@@ -3822,6 +5264,56 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "kind": "file",
+    "check": "All four output files (idea-brief.md, prd.md, user-stories.md, rice-priorities.md) exist in the output folder and none is empty.",
+    "how_to_check": "Run ls -l on the output folder and wc -c on each of the four files; every file must be present with size above 0."
+   },
+   {
+    "id": "no-unmarked-gaps",
+    "kind": "content",
+    "check": "In prd.md, every success target is marked [to confirm] and every number that is not in the user's known_numbers is [unknown: measure first]; no bare invented figure appears.",
+    "how_to_check": "grep -n 'Target' prd.md and confirm each target line contains [to confirm]; list every digit sequence in prd.md with grep -noE '[0-9]+(\\.[0-9]+)?%?' and confirm each appears in the user's inputs or sits next to [unknown: measure first]."
+   },
+   {
+    "id": "prd-sections-and-questions",
+    "kind": "count",
+    "check": "prd.md has every section of the One-Page PRD (problem, solution, why now, success measures, scope, open questions), Status 'Draft', and 3 to 5 open questions.",
+    "how_to_check": "grep -n -iE '^#+ ' prd.md to list the headings and confirm each section is present; grep -n 'Status' prd.md shows Draft; count the numbered or bulleted items under the Open questions heading and confirm the count is 3 to 5."
+   },
+   {
+    "id": "scope-traces-to-input",
+    "kind": "match",
+    "check": "Every Scope 'In' item in prd.md has a source note that is either a verbatim fragment of the user's inputs or the exact text 'Source: your idea'.",
+    "how_to_check": "Extract each quoted Source fragment from the Scope section of prd.md and run grep -F on it against the user's input text; every fragment must match, and any item without a match must read 'Source: your idea'."
+   },
+   {
+    "id": "stories-format-and-trace",
+    "kind": "format",
+    "check": "Every story in user-stories.md is a single line of the form 'As a ..., I want ..., so that ...' with a source note, and the file has the sections Problem, Solution, Behind the scenes, User Stories, Not requested [to confirm] and Out of Scope.",
+    "how_to_check": "grep -n -E '^[-*0-9. ]*As a .+, I want .+, so that .+' user-stories.md and compare its count to the number of story lines; confirm each has a source note; grep -n -iE 'Problem|Solution|Behind the scenes|Not requested|Out of Scope' user-stories.md to confirm all sections."
+   },
+   {
+    "id": "rice-table-valid",
+    "kind": "test",
+    "check": "rice-priorities.md has one row per feature in User Stories with columns rank, feature, story no., reach, impact, confidence, effort, score, depends on, and each score equals reach x impact x confidence / effort.",
+    "how_to_check": "Run a short python3 script that parses the table in rice-priorities.md, recomputes reach*impact*confidence/effort for each row and compares it to the score column (rounded), and checks that rows are sorted by score descending with no feature ranked above one it depends on."
+   },
+   {
+    "id": "rice-no-invented-numbers",
+    "kind": "content",
+    "check": "If known_numbers was empty or 'none', reach, impact and confidence in rice-priorities.md are all whole numbers from 1 to 3, confidence is at most 2, and every effort figure is labelled 'my guess; check with your engineers'.",
+    "how_to_check": "Open rice-priorities.md; with python3 confirm each reach, impact and confidence cell is in {1,2,3} and confidence <= 2 (when no known_numbers), and grep -c 'my guess; check with your engineers' is at least 1 with the label next to the effort column."
+   },
+   {
+    "id": "rice-ends-with-build-list",
+    "kind": "content",
+    "check": "rice-priorities.md ends with a 'build first / later / not now' list, no open question is filed under 'Not now', and the file never mentions 'autopilot', 'run' as a tool run, or tooling.",
+    "how_to_check": "grep -n -iE 'build first|later|not now' rice-priorities.md and confirm all three headings exist after the table; confirm the Not now items are not open questions; grep -n -iE 'autopilot|skill|script|tool' rice-priorities.md returns nothing."
+   }
+  ],
   "steps": [
    {
     "id": "brief",
@@ -3885,10 +5377,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/prd-from-rough-idea.zip",
-  "bytes": 42620,
-  "sha256": "d0653eb12b213b550703f9ef98186d59df3228b3d83887a037d9df16ec82d917",
+  "bytes": 50113,
+  "sha256": "24a9a57f2b7e4d6410248e40e3ffafc2175999018703566499ec9fa3c71f97b1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prd-from-rough-idea.zip",
-  "conductor_sha256": "6368e4c49f7f9af376831c143dd7434a6b3684384cae30a3d8cd1663ae8f1d4f",
+  "conductor_sha256": "dbd044c5f15f6c4987a5c6cf465388bb4196de2883d7cbe0316de4b2caa1de2d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prd-from-rough-idea.zip"
  },
  {
@@ -3937,6 +5429,56 @@
    "pr-review-and-cleanup"
   ],
   "featured": false,
+  "done_when": [
+   {
+    "id": "three-files-exist",
+    "check": "security-findings.md, fix-list.md and prelaunch-checklist.md all exist in the output folder and are not empty.",
+    "how_to_check": "ls -l the output folder; each of the three files must be present with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "findings-numbered-located",
+    "check": "Every finding in security-findings.md is numbered F1, F2... and names a file and a line number, plus a harm example.",
+    "how_to_check": "Read security-findings.md; each F-heading must have a file path and a line number (grep -nE '^#+ *F[0-9]+|^F[0-9]+' then check each entry), and open that line in the user's project to confirm it exists and matches the claim.",
+    "kind": "content"
+   },
+   {
+    "id": "fix-cites-finding",
+    "check": "Every finding id in security-findings.md appears in fix-list.md, and every id cited in fix-list.md exists in security-findings.md.",
+    "how_to_check": "grep -oE 'F[0-9]+' on both files, sort -u, and diff the two id sets (cited ids must be a subset of existing ids; every existing id must be covered).",
+    "kind": "match"
+   },
+   {
+    "id": "fixes-use-real-names",
+    "check": "Every file path and function or variable name used in fix-list.md exists in the user's project, except placeholders marked [to confirm: your choice].",
+    "how_to_check": "For each code identifier and path in fix-list.md, grep -rn it in project_path; any miss must sit on a line carrying '[to confirm: your choice]'.",
+    "kind": "match"
+   },
+   {
+    "id": "login-fix-keeps-check",
+    "check": "For any login or security-critical fix, fix-list.md gives the full replacement code and that code still contains the original check.",
+    "how_to_check": "Read each login/auth fix in fix-list.md; compare against the original code: the access, password or token check present in the original must also appear in the replacement, with no snippet that omits it.",
+    "kind": "content"
+   },
+   {
+    "id": "no-unmarked-unseen-claims",
+    "check": "Every claim about things not seen in the code (host, server settings, file extension, database) is marked [to confirm] or (from you), and no fact is invented about the app beyond app_description or the code.",
+    "how_to_check": "grep -n for words such as host, server, nginx, config, extension in the three files; each such line must carry [to confirm], (from you) or (from the code); compare any app facts to app_description.",
+    "kind": "content"
+   },
+   {
+    "id": "checklist-ready-verdict",
+    "check": "prelaunch-checklist.md opens with ready or not yet, and says ready only if no Must do item is left unticked.",
+    "how_to_check": "head -n 5 prelaunch-checklist.md for the verdict; grep -c '\\- \\[ \\]' within the Must do section: if above 0 the verdict must be 'not yet'.",
+    "kind": "content"
+   },
+   {
+    "id": "musts-have-tests-and-folder",
+    "check": "Each Must do in prelaunch-checklist.md cites a fix number and has a test or a one-line manual check, and the file ends with a next action and a 'Folder:' line holding a real absolute path.",
+    "how_to_check": "Read the Must do section: each item names a fix number from fix-list.md and a curl/command or manual check; tail -n 5 the file for 'Folder: /...' and run test -d on that path.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "review",
@@ -3988,10 +5530,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/pre-launch-security-check.zip",
-  "bytes": 671960,
-  "sha256": "df1b3be95daecc1e6278e76a092ab4659e72832a6ab58881085160cbea5ec02b",
+  "bytes": 677817,
+  "sha256": "bdd1d48aeb30394d43d260942c1b56e65491650fcb1ac2636a4400a290130be9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pre-launch-security-check.zip",
-  "conductor_sha256": "46566b93d2893acd697063e95c14c5ac9357bfea4e7654120abaa1eab28ccc56",
+  "conductor_sha256": "605a17256d435f3aaf4281fc279b2ae76c56700f7ebec1c217b4daf0f63eb847",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pre-launch-security-check.zip"
  },
  {
@@ -4046,6 +5588,50 @@
   ],
   "featured": false,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "All four output files (pricing-plan.md, guarantee.md, pricing-page-copy.md, price-test-plan.md) exist in the output folder and each is longer than 200 characters.",
+    "how_to_check": "Run ls and wc -c on the four files; each must exist and exceed 200 bytes.",
+    "kind": "file"
+   },
+   {
+    "id": "plans-count-and-basis",
+    "check": "pricing-plan.md lists 2 or 3 plans, each with a first price labelled 'starting price, not final' and its own basis line.",
+    "how_to_check": "Open pricing-plan.md; count plan rows (must be 2 or 3); grep -i 'starting price' and confirm every plan has a price and a basis statement.",
+    "kind": "count"
+   },
+   {
+    "id": "no-unmarked-guesses",
+    "check": "Every competitor price, refund period, billing period and 'who pays' statement not typed by the user is followed by a [to confirm] marker.",
+    "how_to_check": "grep -n for numbers/currency and 'refund|days|per month|yearly' in the four files and compare each against the user's inputs; any value not in the inputs must have [to confirm] on the same line.",
+    "kind": "content"
+   },
+   {
+    "id": "no-invented-facts",
+    "check": "The files contain no customer counts, testimonials or competitor numbers that are absent from the user's inputs.",
+    "how_to_check": "grep the files for digits, quotes and names; cross-check each against the inputs text; every one must appear in the inputs or be marked [NEED: ...] or [to confirm].",
+    "kind": "match"
+   },
+   {
+    "id": "refund-consistent",
+    "check": "Every restatement of refund, guarantee or price in pricing-page-copy.md (including Questions and comparison cells) matches guarantee.md and pricing-plan.md in number, start point and [to confirm] hedge.",
+    "how_to_check": "grep -n -i 'refund|guarantee|days|\\$' in pricing-page-copy.md and compare line by line with guarantee.md and pricing-plan.md.",
+    "kind": "match"
+   },
+   {
+    "id": "no-fragments",
+    "check": "pricing-page-copy.md has no broken fragments such as 'within 14 days .' and no stray unfilled placeholders other than [to confirm] and [NEED: ...].",
+    "how_to_check": "grep -n -E 'days \\.|\\s\\.$|<[^>]+>|TODO|XXX' pricing-page-copy.md; expect no matches.",
+    "kind": "format"
+   },
+   {
+    "id": "test-plan-fits-traffic",
+    "check": "price-test-plan.md names one question, versions, what to count, how many people and when to stop; with unknown or blank traffic it names no visitor counts and plans 10 to 15 conversations, and invents no second price.",
+    "how_to_check": "Open price-test-plan.md and the traffic input; if traffic is blank or 'don't know', grep for visitor numbers (expect none) and for '10' and '15' conversations; confirm no price appears that is not in pricing-plan.md.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "plan",
@@ -4110,10 +5696,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/pricing-page.zip",
-  "bytes": 121073,
-  "sha256": "c68d9343b016ec49eccc51b955364e087df912259cec57f30f8f9b080fe6a405",
+  "bytes": 126061,
+  "sha256": "3b3cc961edda2654974d3134c0698b1f86f5e1758d18e6b787e6aa4d587d4f70",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pricing-page.zip",
-  "conductor_sha256": "fd92a623e1202c144af975abd2b58fb836725062513310657f84a7e761e60a0c",
+  "conductor_sha256": "38c68ac1b818310902c2c248e12e32c0e7f3357bc44fc0237c82d39bcf92ee06",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
  },
  {
@@ -4179,6 +5765,56 @@
   ],
   "featured": true,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "all-files-exist",
+    "kind": "file",
+    "check": "All four output files exist and are non-empty: posts-draft.md, newsletter-section.md, graphic-briefs.md and ten-pieces.md.",
+    "how_to_check": "Run ls -l in /repurpose-one-into-ten-output/ and confirm each of the four files has size greater than 0."
+   },
+   {
+    "id": "pieces-numbered",
+    "kind": "count",
+    "check": "ten-pieces.md numbers its pieces 1 to 10 with no gaps, or, if the user gave a volume N, orders exactly N pieces and lists the rest under 'Saved for later issues'.",
+    "how_to_check": "Run grep -nE '^(#+ *)?(Piece )?[0-9]+[.:)]' ten-pieces.md, count distinct numbers, and compare with ten or with the volume input."
+   },
+   {
+    "id": "no-unmarked-gaps",
+    "kind": "content",
+    "check": "Every unanswered question or unknown fact in ten-pieces.md is marked in square brackets as [to confirm: ...] or [ADD: ...]; no bare placeholders such as TBD, XXX or <link> remain.",
+    "how_to_check": "Run grep -nE 'TBD|XXX|<[a-z ]+>|\\?\\?\\?' ten-pieces.md and confirm no hits; list the bracketed markers with grep -o '\\[[^]]*\\]'."
+   },
+   {
+    "id": "no-invented-facts",
+    "kind": "match",
+    "check": "Every number, count, name and outcome stated in ten-pieces.md also appears in the source_piece (a single customer stays 'a customer'; no 'nobody', 'always' or 'fixed it' unless the source says so).",
+    "how_to_check": "Extract digits and nouns with grep -oE '[0-9][0-9,.%]*' ten-pieces.md and grep -inE 'nobody|no one|always|fixed|worked' ten-pieces.md, then search each in the pasted source_piece."
+   },
+   {
+    "id": "no-copied-runs",
+    "kind": "content",
+    "check": "No run of 4 or more consecutive words in ten-pieces.md is copied verbatim from the source_piece, except sentences deliberately quoted in the newsletter pointer.",
+    "how_to_check": "Run a script that slides a 4-word window over ten-pieces.md and checks each window against the lowercased source_piece text; list matches and confirm any are inside quotation marks."
+   },
+   {
+    "id": "pointer-length-timing",
+    "kind": "length",
+    "check": "If the source was a sent newsletter under about 300 words, piece 9 is at most 60 words and contains no 'my last issue', 'last week' or 'recently' unless the user gave that timing.",
+    "how_to_check": "Run wc -w on piece 9's text and grep -inE 'my last issue|last week|recently' on it; compare any timing words with the inputs."
+   },
+   {
+    "id": "schedule-matches-inputs",
+    "kind": "match",
+    "check": "The schedule table in ten-pieces.md starts Day 1 on the send_rhythm day the user gave, places piece 10 on piece 9's day, and never puts two pieces for one platform on consecutive days; every piece is for a platform named in the platforms input.",
+    "how_to_check": "Open ten-pieces.md, read the table, compare Day 1 with the send_rhythm input, and compare each platform name with the platforms input."
+   },
+   {
+    "id": "graphics-conditional",
+    "kind": "content",
+    "check": "If the user posts newsletter only, graphic-briefs.md contains the line 'No pictures needed for a newsletter-only plan.' (or one cover brief if she sends a separate issue); otherwise it is titled 'Instructions for making the pictures yourself' and briefs only a carousel, quote post and cover image.",
+    "how_to_check": "Run grep -n 'No pictures needed' and grep -n 'Instructions for making the pictures yourself' graphic-briefs.md and compare with the platforms input; confirm no image files exist in the folder with ls."
+   }
+  ],
   "steps": [
    {
     "id": "posts",
@@ -4252,10 +5888,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/repurpose-one-into-ten.zip",
-  "bytes": 143209,
-  "sha256": "d37ef50a098a01e47ab8c92827a4ab3704652a4e72119fb77739edb80ff8051f",
+  "bytes": 149534,
+  "sha256": "654f15537b3548e0cdc00e20fdd2230776ca6da7ad9b8f8abcefd7f1d1b0a480",
   "conductor_zip": "dist/autopilots/conductors/autopilot-repurpose-one-into-ten.zip",
-  "conductor_sha256": "c95edc23462176375ba0717dc9cecd3d254ff72f851b77da80d99e7f74556430",
+  "conductor_sha256": "25c8c6258efd2e9e2584ac189212382b2421907ae9aba67f63a7fa16381b433d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
  },
  {
@@ -4317,6 +5953,56 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "sources.md, literature-review.md, polished-draft.md and critique.md all exist and are not empty, and the slides exist as talk-slides.pptx or, if python-pptx was unavailable, talk-slides.md.",
+    "how_to_check": "List the output folder and check each file is over 0 bytes (ls -l); for slides accept talk-slides.pptx, or talk-slides.md whose first line starts 'SIMULATED slides outline'.",
+    "kind": "file"
+   },
+   {
+    "id": "sources-queries-and-count",
+    "check": "sources.md lists at least 3 distinct search queries and every relevant study found, and each study entry shows its abstract (or a logged lookup result when none exists).",
+    "how_to_check": "Open sources.md; count the listed queries (3 or more) and confirm every study entry has an abstract or a logged Crossref and ERIC result for the missing one.",
+    "kind": "count"
+   },
+   {
+    "id": "no-invented-citations",
+    "check": "Every study cited in literature-review.md, polished-draft.md, critique.md and the slides appears in sources.md or in the user's pasted draft, and offline runs label every source SIMULATED.",
+    "how_to_check": "Extract author, year and title of each cited study from the other files and grep for it in sources.md and the input draft; any unmatched citation fails. If sources.md has no live results, grep it for SIMULATED.",
+    "kind": "content"
+   },
+   {
+    "id": "unmarked-gaps",
+    "check": "In polished-draft.md every missing fact, number, title or citation is marked [ADD], [to confirm] or [TO FILL], and the tag counts quoted in critique.md equal the real counts.",
+    "how_to_check": "Run grep -o '\\[ADD' , grep -o '\\[to confirm' and grep -o '\\[TO FILL' on polished-draft.md and compare the counts with the counts line in critique.md.",
+    "kind": "match"
+   },
+   {
+    "id": "draft-numbers-match-inputs",
+    "check": "Every number in polished-draft.md and in the slides appears in the user's draft or answers, or in sources.md for study results; none is new.",
+    "how_to_check": "Extract all numbers from polished-draft.md and the slides; each must be found in the user's inputs (topic, draft, answers) or in literature-review.md. Any unmatched number fails.",
+    "kind": "match"
+   },
+   {
+    "id": "study-lines-verbatim",
+    "check": "Each study's one-line summary in critique.md and the slides is word for word identical to its line in literature-review.md, including any negative or limiting clause.",
+    "how_to_check": "For each study line in critique.md and the slides, grep the exact line in literature-review.md; a shorter or reworded line fails.",
+    "kind": "match"
+   },
+   {
+    "id": "critique-check-table",
+    "check": "critique.md has a 'Check against your original' table listing every difference between polished-draft.md and the user's pasted draft, and contains no numeric scores.",
+    "how_to_check": "Open critique.md; confirm the table heading exists, diff polished-draft.md against the input draft and confirm each difference is a row, and grep for 'score' or 'x/10' ratings (none allowed).",
+    "kind": "content"
+   },
+   {
+    "id": "slides-fit-and-hedge",
+    "check": "The slides have content only from polished-draft.md, and if a talk_minutes answer was given the slide count and notes length fit it at about 130 words a minute (8 minutes if skipped).",
+    "how_to_check": "Count slides and notes words (python-pptx or the talk-slides.md text), compare with talk_minutes times 130 (default 8 times 130); grep slide titles for the hedges ('i think', 'maybe') present in the draft.",
+    "kind": "length"
+   }
+  ],
   "steps": [
    {
     "id": "sources",
@@ -4392,10 +6078,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/research-paper.zip",
-  "bytes": 270340,
-  "sha256": "c5a1126b5c250ca36dbc99012c98abb5c83b26719698ad9d84ec8904103c92ca",
+  "bytes": 276786,
+  "sha256": "c1b0b8a3c7a25a774b7c2d2fb164ae4889b22b86e2c0b0812f4dba2c685fc53f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-research-paper.zip",
-  "conductor_sha256": "df9adf6c06d5cd3933def61534960d0be0e3861b3620aece9cb3c988d78288a8",
+  "conductor_sha256": "6e71db6b9b100aefb75776afcdb13c7035d01b5cbb7e6c588c24cc1182f0d762",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
  },
  {
@@ -4439,6 +6125,48 @@
   ],
   "featured": false,
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "all-outputs-exist",
+    "check": "All four output files exist in the output folder and are non-empty: my-story.md, application-draft.md, application-voice.md, application-final.md.",
+    "how_to_check": "Run ls -l on the folder and confirm each of the four named files is present with size above 0 bytes."
+   },
+   {
+    "id": "word-limit-met",
+    "check": "The essay text in application-final.md is at or under the word limit given in prompt_and_rules, counting markers removed and each bracketed figure as one word.",
+    "how_to_check": "Read the word limit from prompt_and_rules. Strip [ADD: ...] markers, count each [check: ...] as one word, run wc -w on the essay part above the checklist, and confirm the count is not above the limit."
+   },
+   {
+    "id": "no-invented-facts",
+    "check": "Every sentence in the essay of application-final.md traces to the user's about_me, prompt_and_rules or chat answers; no invented names, dates, amounts, qualifiers or motives.",
+    "how_to_check": "Open the 'Where each sentence came from' list in application-draft.md and about_me; for each essay sentence, grep for its key nouns, numbers and names in about_me and confirm each appears there, or the sentence carries an [ADD] or [check] marker."
+   },
+   {
+    "id": "figures-match-input",
+    "check": "Every number in application-final.md equals a figure in about_me or prompt_and_rules, and every hedged input figure (about, like, maybe, roughly) appears as [check: ...] rather than as an exact number.",
+    "how_to_check": "Run grep -o '[0-9][0-9,.]*' on application-final.md and compare each against the numbers in the inputs; grep the inputs for hedge words near each figure and confirm the final file wraps it in [check: ...]."
+   },
+   {
+    "id": "gap-markers-explained",
+    "check": "Each unfilled gap is a bracketed [ADD: ...] or [check: ...] marker, no bare placeholder remains (such as TBD, XXX or [to confirm]), and the checklist glosses each marker type present.",
+    "how_to_check": "Run grep -nE 'TBD|XXX|\\[to confirm\\]|\\[insert' application-final.md and expect no matches; grep -c '\\[ADD' and '\\[check' and confirm the checklist has a gloss line for each type that has a nonzero count."
+   },
+   {
+    "id": "left-out-items-absent",
+    "check": "Nothing the user said not to mention in about_me appears in any of the four output files.",
+    "how_to_check": "Take each item listed after 'do NOT want mentioned' in about_me and run grep -il on its key words across the four output files; expect zero matches."
+   },
+   {
+    "id": "criteria-checklist-present",
+    "check": "application-final.md ends with a checklist that lists each criterion from prompt_and_rules marked met, partly met or not met, each with one quoted phrase from the essay, plus the deadline as given and the closing line 'Your words and your facts: check everything is true before you submit.'",
+    "how_to_check": "Run grep -n 'met' and grep -n 'Your words and your facts' on application-final.md; count the criterion lines and compare with the criteria named in prompt_and_rules; confirm each quoted phrase appears verbatim in the essay with grep -F."
+   },
+   {
+    "id": "draft-not-overwritten",
+    "check": "application-voice.md is a separate file from application-draft.md and keeps every [ADD] and [check] marker from the draft unless the user confirmed the figure.",
+    "how_to_check": "Run diff on the two files to confirm they differ; grep -o '\\[ADD[^]]*\\]\\|\\[check[^]]*\\]' on each and confirm every marker in the draft appears in the voice file."
+   }
+  ],
   "steps": [
    {
     "id": "story",
@@ -4500,10 +6228,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/scholarship-or-grant-application.zip",
-  "bytes": 320740,
-  "sha256": "dfcd97996fc64039bfb4b89696bdcf744bed550c2b76c95183509b9bcda5109f",
+  "bytes": 327455,
+  "sha256": "d2227720c55a19f935ec3e163c9277e124389ee9969e454ae87edb8f09fc9e8f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-scholarship-or-grant-application.zip",
-  "conductor_sha256": "0e14a9d11b3d1eb6bf444f9a7fd3fd50986c0f005a9766160972c98bda3e4877",
+  "conductor_sha256": "bc5576539dc035ea8f65f9bd96c30f3e6ca8eccdb052a8f33890c9ab4c8cd7c7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/scholarship-or-grant-application.zip"
  },
  {
@@ -4573,6 +6301,50 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All four output files exist and are non-empty: article-brief.md, article-draft.md, article.md and article-schema.json.",
+    "how_to_check": "Run ls -l on the output folder (or test -s for each file) and confirm all four names are present with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "title-description-limits",
+    "check": "The brief gives a title of 60 characters or fewer and a meta description of 155 characters or fewer.",
+    "how_to_check": "Open article-brief.md, copy the title and the description lines, and count their characters with python3 len(); confirm 60 or fewer and 155 or fewer.",
+    "kind": "length"
+   },
+   {
+    "id": "keyword-in-h1-and-first-sentence",
+    "check": "The exact keyword the user gave appears word for word in the H1 and in the first sentence of article.md.",
+    "how_to_check": "Take the keyword from the user's inputs; grep -i -F it in the first '# ' heading line and in the first prose sentence of article.md, above any '---' line.",
+    "kind": "content"
+   },
+   {
+    "id": "no-unmarked-gaps",
+    "check": "Every missing fact in article.md is marked as [ADD: ...] and no bare placeholder such as TODO, TBD, XXX or '[to confirm]' remains.",
+    "how_to_check": "grep -n -E 'TODO|TBD|XXX|\\[to confirm\\]|\\[ADD\\]' article.md and confirm no match; every bracketed gap must use the form [ADD: text].",
+    "kind": "content"
+   },
+   {
+    "id": "numbers-match-inputs",
+    "check": "Every price, duration and count in article.md appears in the user's my_experience or extra_material, with the currency the user gave, and no invented statistic, quote or percentage is present.",
+    "how_to_check": "Extract all digits and currency amounts from article.md above the '---' line with grep -o -E; confirm each one appears in the user's inputs; fail on any figure or percentage not in them.",
+    "kind": "match"
+   },
+   {
+    "id": "edit-notes-separated",
+    "check": "article.md has a '---' line followed by an 'Edit notes' section, and the article text above the line contains no edit notes.",
+    "how_to_check": "grep -n '^---$' article.md and grep -n 'Edit notes' article.md; confirm the Edit notes heading comes after the '---' line and not before.",
+    "kind": "format"
+   },
+   {
+    "id": "schema-valid-json",
+    "check": "article-schema.json parses as JSON with @type Article, a headline matching the article H1, and [ADD: ...] placeholders for author, dates and page URL.",
+    "how_to_check": "Run python3 -c \"import json;d=json.load(open('article-schema.json'));print(d['@type'],d['headline'])\"; confirm @type is Article, the headline equals the H1 of article.md, and grep -c 'ADD:' article-schema.json is at least 3.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "brief",
@@ -4637,10 +6409,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-article-from-keyword.zip",
-  "bytes": 90530,
-  "sha256": "c495cd4cb9582c8445ed4440a9eb8a221a7d6939497ceef2de6f7ef9d89511ea",
+  "bytes": 95401,
+  "sha256": "471cbb7ed02ecba96f5986e2b66106e309950278b730e87b87a5c6931e1d9bc5",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-article-from-keyword.zip",
-  "conductor_sha256": "f19c8a3a38549f13938ba4d385f7007cd2bb985ba325f7886ce2b5655dcd8f6b",
+  "conductor_sha256": "d0f51a3bf2699ab16ee4d1d802aa2e11f36b4ca564c13bc8cf5815a61c3473ff",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-article-from-keyword.zip"
  },
  {
@@ -4694,6 +6466,56 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "All five files audit.md, technical.md, content-briefs.md, schema-fixes.md and sitemap-notes.md exist in seo-site-audit-output/ and none is empty.",
+    "how_to_check": "Run ls -l seo-site-audit-output/ and confirm all five names are listed with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "do-this-first-single",
+    "check": "audit.md has a 'Do this first' section containing exactly one action, with no 'or' choice and no second action.",
+    "how_to_check": "Open audit.md, find the 'Do this first' heading and count the actions under it (must be 1); grep -n -i ' or ' within that section.",
+    "kind": "count"
+   },
+   {
+    "id": "audit-restates-inputs",
+    "check": "audit.md has a 'What you told me' section that restates the user's website_url, and writes 'not answered' for every skipped input.",
+    "how_to_check": "Open audit.md and compare the section line by line with the user's inputs; grep -c 'not answered'.",
+    "kind": "match"
+   },
+   {
+    "id": "no-admin-addresses",
+    "check": "No output file contains /admin, /wp-admin or /login addresses, and no password or credential appears.",
+    "how_to_check": "grep -n -i -E '/admin|/wp-admin|/login|password' audit.md technical.md content-briefs.md schema-fixes.md sitemap-notes.md must return nothing that echoes a user address.",
+    "kind": "content"
+   },
+   {
+    "id": "briefs-match-audit-pages",
+    "check": "content-briefs.md covers exactly the pages listed under 'Pages used by later steps' in audit.md and uses no other page or keyword.",
+    "how_to_check": "Extract page names from the audit.md table and from the content-briefs.md headings and diff the two lists.",
+    "kind": "match"
+   },
+   {
+    "id": "unverified-marked",
+    "check": "Every search volume, word count, menu path and Google-page instruction is marked [to confirm], and schema-fixes.md has no bare placeholder price: each unfilled value is written as REPLACE_ and preceded by 'Do not paste until every REPLACE_ value is filled in.'",
+    "how_to_check": "grep -n -E '[0-9]+ ?(searches|words)' content-briefs.md and check each hit carries [to confirm]; grep -c 'REPLACE_' schema-fixes.md and grep -c 'Do not paste until every REPLACE_' schema-fixes.md (the second count must be at least the number of JSON-LD blocks).",
+    "kind": "content"
+   },
+   {
+    "id": "schema-json-valid",
+    "check": "Every JSON-LD block in schema-fixes.md parses as valid JSON.",
+    "how_to_check": "Extract each fenced json block from schema-fixes.md and run python3 -c 'import json,sys; json.load(sys.stdin)' on it; all must exit 0.",
+    "kind": "format"
+   },
+   {
+    "id": "unopenable-site-honest",
+    "check": "If the site could not be opened, the files say so (audit.md contains 'I could not open it from here', technical.md has at most 8 'Check yourself' lines, schema-fixes.md says it is a blank form, sitemap-notes.md says nothing here is measured); otherwise no file contains those phrases.",
+    "how_to_check": "grep -n -i 'could not open it from here|blank form|nothing here is measured' across the outputs and count lines under 'Check yourself' in technical.md.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "audit",
@@ -4768,10 +6590,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-site-audit.zip",
-  "bytes": 93668,
-  "sha256": "c03d152ed15d963a8f99e7a079d30f083e637162fa0f4aecf72f07117103a77f",
+  "bytes": 99293,
+  "sha256": "ca6880d4c45a6f7472931410b83c5296a77f8559726eb826ac91eeea5c74b837",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-site-audit.zip",
-  "conductor_sha256": "7653ae326b5531c4855287ef23872e9d8f903a1de5e8822149c667f70cf4b7d9",
+  "conductor_sha256": "a4a0698f40dccdcf9574c1829b97b6baf72d939c5077102255175a498fc21995",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
  },
  {
@@ -4820,6 +6642,56 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "spec.md, plan.md, code-and-tests.md, review.md, pr-description.md and launch-checklist.md all exist in the output folder and are non-empty.",
+    "how_to_check": "Run ls -l in the output folder; each of the six names must be listed with size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "one-to-confirm",
+    "check": "Across all six files there is at most one [to confirm] marker in total, and no bare placeholder such as TODO, TBD or ___ remains.",
+    "how_to_check": "Run grep -c '\\[to confirm\\]' on each file and sum the counts (must be 0 or 1); run grep -nE 'TODO|TBD|___' on the six files and expect no hits.",
+    "kind": "content"
+   },
+   {
+    "id": "so-that-from-user",
+    "check": "Every 'so that' and 'you said' in spec.md repeats the person's own words from their messages, or the story reads 'Reason not given [assumed]' or '(protects existing behaviour)' with no 'so that'.",
+    "how_to_check": "Run grep -n -e 'so that' -e 'you said' spec.md and compare each hit with the feature_request and the person's replies; flag any invented reason or persona.",
+    "kind": "content"
+   },
+   {
+    "id": "plan-tests-cover-spec",
+    "check": "plan.md has a table with a spec item, test name and 'fails first' or 'passes already' for each row, and every spec.md decision and story maps to at least one test row.",
+    "how_to_check": "Open plan.md and spec.md; list each spec decision and story, then confirm each appears in a table row of plan.md with a test name and a 'fails first' or 'passes already' label.",
+    "kind": "match"
+   },
+   {
+    "id": "tests-green",
+    "check": "code-and-tests.md records a red run of the new tests followed by a green run in which every test passes, with the red-run line stating N of M new tests failed.",
+    "how_to_check": "Run grep -nE 'of [0-9]+ new tests failed' code-and-tests.md, then re-run the person's test_command (or the detected runner named in the file) in project_path and confirm exit code 0 with zero failures.",
+    "kind": "test"
+   },
+   {
+    "id": "diff-commands-work",
+    "check": "code-and-tests.md has one diff command per changed file, tests included, using absolute output-folder paths, and review.md and launch-checklist.md copy them word for word.",
+    "how_to_check": "List changed files (git status --short in project_path, or ls <out>/new/); grep each file name in code-and-tests.md for a diff -u line; run each diff command from a different folder and confirm it prints a diff without a path error; grep the same commands in review.md.",
+    "kind": "match"
+   },
+   {
+    "id": "review-blocks-unfixed",
+    "check": "review.md lists any spec.md decision with no named test under Must-fix and does not say 'approve' while a Must-fix item is open, and it states the same assistant wrote the code and the review.",
+    "how_to_check": "Open review.md; for each spec.md decision confirm a named test exists in plan.md or code-and-tests.md, else it appears under Must-fix; grep -n -i 'approve' review.md and 'same assistant' review.md.",
+    "kind": "content"
+   },
+   {
+    "id": "pr-standalone",
+    "check": "pr-description.md starts with a Summary, has no H1 title, never cites spec.md, review.md or any .log file, and includes Known gaps, an out-of-scope list and 'Risk to merge'.",
+    "how_to_check": "Run head -3 pr-description.md and grep -n '^# ' pr-description.md (expect no hits); grep -nE 'spec\\.md|review\\.md|\\.log' pr-description.md (expect none); grep -n -e 'Known gaps' -e 'Risk to merge' pr-description.md.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "spec",
@@ -4907,10 +6779,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ship-a-feature.zip",
-  "bytes": 84727,
-  "sha256": "1d86f160de3b5c765f9888c392efa28674bf745553f4280ad3fba34e6838fe73",
+  "bytes": 91118,
+  "sha256": "909da655a9f1aaa0e82dd7f5da28bc2d987767c86a3f9ef68b3781625875181d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ship-a-feature.zip",
-  "conductor_sha256": "ac91f184f4266fa1526df1d06453155402e54ddb868c691aa840850419920526",
+  "conductor_sha256": "7bab6b782cf8c0eb9e7d2c6cb504ca72bbf5e45c234f17d2ac1a177ed284c6fd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-feature.zip"
  },
  {
@@ -4968,6 +6840,56 @@
    }
   ],
   "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "three-files-exist",
+    "check": "research-themes.md, opportunities.md and research-readout.md all exist and are non-empty.",
+    "how_to_check": "Run ls -l on the output folder and confirm all three files have size greater than 0.",
+    "kind": "file"
+   },
+   {
+    "id": "question-verbatim",
+    "check": "The research question appears character for character under '(your words)' in research-themes.md, with no added product name or question mark.",
+    "how_to_check": "grep -F the exact research_question text from the user's inputs against research-themes.md and confirm a match on the '(your words)' line.",
+    "kind": "match"
+   },
+   {
+    "id": "p-ids-match-notes",
+    "check": "Every P-ID cited in research-themes.md and opportunities.md exists among the people labelled in interview_notes, and each 'Raised by N of M' count equals the number of P-IDs listed.",
+    "how_to_check": "Extract all P\\d+ tokens with grep -o, compare the set to the labels in the input notes, and count the listed IDs per theme against its stated N.",
+    "kind": "count"
+   },
+   {
+    "id": "no-unmarked-confirm",
+    "check": "Every inferred job to be done and every missing readout_audience is marked [to confirm]; no guessed score is described as 'set by you'.",
+    "how_to_check": "grep -n 'job to be done\\|when I' opportunities.md and confirm each inferred want carries [to confirm]; grep -c 'set by you' opportunities.md and confirm any hit is the top pick only.",
+    "kind": "content"
+   },
+   {
+    "id": "confidence-rules",
+    "check": "Confidence labels follow the key: no theme is rated high when fewer than 6 people were interviewed, and each one-person point carries the text 'low confidence: only one person said it'.",
+    "how_to_check": "Count people in interview_notes; grep -i 'high' research-themes.md for confidence labels when count is under 6; grep -c 'low confidence: only one person said it' and compare with the number of single-person points.",
+    "kind": "content"
+   },
+   {
+    "id": "quotes-verbatim",
+    "check": "Every passage in quotation marks in the three files appears word for word in interview_notes.",
+    "how_to_check": "Extract quoted strings with grep -o '\"[^\"]*\"' from each output file and grep -F each one against the input notes; any non-match fails.",
+    "kind": "match"
+   },
+   {
+    "id": "readout-length-and-sections",
+    "check": "research-readout.md is at most 2 pages (about 900 words or fewer), has a one-line verdict with counts, at most 5 findings, a next-steps section, and ends with 'Draft for the researcher to review before sharing.'",
+    "how_to_check": "Run wc -w research-readout.md (900 or fewer), count numbered findings (5 or fewer), grep for a counts pattern like 'N of M' in the first lines, and tail -1 the file to match the closing line.",
+    "kind": "length"
+   },
+   {
+    "id": "readout-numbers-match",
+    "check": "Counts, P-IDs and the research question in research-readout.md equal those in research-themes.md, and the people count equals the number of people in interview_notes.",
+    "how_to_check": "grep -o '[0-9]* of [0-9]*' on both files and diff the sets; compare the 'who we talked to' count with the number of labelled people in the input.",
+    "kind": "match"
+   }
+  ],
   "steps": [
    {
     "id": "themes",
@@ -5016,10 +6938,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/user-research-synthesis.zip",
-  "bytes": 59095,
-  "sha256": "08271d4bbce049964d44a1b27d02333f727809582b5cf14f2d17da1c71502613",
+  "bytes": 64864,
+  "sha256": "b1f7dfa84c0413c97abf6e231f3c296cd649d2f7fe936a2953163b7cf8d3458f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-user-research-synthesis.zip",
-  "conductor_sha256": "7daa23fbfc4037161cc8fbeb64c164aac6c143ccd85ddaadc0fa01a60e9da8af",
+  "conductor_sha256": "256ba7bba10132b6dd91e6a0187ad2baaeeb687f9dce81002e03b0ce49121dea",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/user-research-synthesis.zip"
  },
  {
@@ -5088,6 +7010,56 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "all-outputs-exist",
+    "check": "All five output files (clarified-idea.md, demand-check.md, competitors.md, pricing.md, validation-report.md) exist in the output folder and none is empty.",
+    "how_to_check": "Run ls -l on the output folder and confirm each of the five names is present with size greater than 0 bytes.",
+    "kind": "file"
+   },
+   {
+    "id": "key-and-markers-defined",
+    "check": "Each of demand-check.md, competitors.md, pricing.md and validation-report.md starts with a 2-line key that defines [to confirm] and [hypothesis].",
+    "how_to_check": "Open each of the four files and check that the first lines before the first heading are a key explaining both markers; grep -c for '[to confirm]' and '[hypothesis]' in those lines.",
+    "kind": "content"
+   },
+   {
+    "id": "no-invented-competitors",
+    "check": "Every competitor, app or price named in competitors.md appears in the known_competitors input or the customer_notes input, or is marked [to confirm]; no unmarked invented names or prices.",
+    "how_to_check": "Compare each proper noun and figure in competitors.md against the user's known_competitors text with grep; any name absent from the inputs must sit on a line containing [to confirm].",
+    "kind": "content"
+   },
+   {
+    "id": "demand-claims-labelled",
+    "check": "demand-check.md contains the headings Who wants this, Why they would pay, Single remarks not evidence, Risks, Questions to ask customers and First 3 things to find out, and every claim not found in the idea or customer_notes carries [to confirm] or [hypothesis].",
+    "how_to_check": "grep -n for the six headings; then compare the file's claims line by line with the idea and customer_notes inputs and check each unsupported line has a [to confirm] or [hypothesis] tag. Also grep that the phrase '(from the idea)' does not appear.",
+    "kind": "content"
+   },
+   {
+    "id": "pricing-figures-match",
+    "check": "Every currency figure in pricing.md and validation-report.md that comes from the user's inputs matches the input exactly, any price range is tagged [hypothesis], and the same figure is identical in every output file that mentions it.",
+    "how_to_check": "grep -E for currency symbols, 'pounds' and digits across all output files; compare each against the idea and customer_notes inputs, confirm the range line contains [hypothesis], and diff the repeated figure across files.",
+    "kind": "match"
+   },
+   {
+    "id": "verdict-is-valid",
+    "check": "validation-report.md states exactly one verdict, which is Go, No-go, or Not yet with a named test and a pass mark labelled as the assistant's suggestion.",
+    "how_to_check": "grep -n -E 'Go|No-go|Not yet' validation-report.md, confirm exactly one verdict line, and for Not yet confirm a test and a pass mark marked as a suggestion are present.",
+    "kind": "content"
+   },
+   {
+    "id": "report-length-and-sections",
+    "check": "validation-report.md is one page of at most 450 words and contains a verdict, evidence, exactly three risks, a next test, a single next action and a Files list with a full folder path for each of the five outputs.",
+    "how_to_check": "Run wc -w validation-report.md (must be 450 or fewer); grep for the section headings; count the risks; check the Files list names all five outputs with absolute or full folder paths.",
+    "kind": "count"
+   },
+   {
+    "id": "no-skill-mentions",
+    "check": "None of the output files mentions skill names or swaps (for example interview-me, before-you-build, competitive-landscape, competitor-profiling, pricing skill, doc-coauthoring).",
+    "how_to_check": "grep -n -i -E 'interview-me|before-you-build|competitive-landscape|competitor-profiling|doc-coauthoring|skill' across all five output files and confirm zero matches.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "clarify",
@@ -5161,10 +7133,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/validate-an-idea.zip",
-  "bytes": 58704,
-  "sha256": "28cf473c2bbb5e5d8fe35091b7019fc65f5b94952317f3d131729a77a64f5b7f",
+  "bytes": 65588,
+  "sha256": "5730aa66a1a72913db9ee0535ce9432ee4142baf79b186af7b3c1055a31a30df",
   "conductor_zip": "dist/autopilots/conductors/autopilot-validate-an-idea.zip",
-  "conductor_sha256": "8ae13e4bbe490fc45946e79ca208ad555e93707c70010ae324e5011f7596ee87",
+  "conductor_sha256": "29d01e37dfccf8f45ebb2a56f332a36d4158a6bc84e9c0018a8da817998b1d7c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/validate-an-idea.zip"
  },
  {
@@ -5215,6 +7187,56 @@
    "seo-article-from-keyword"
   ],
   "featured": false,
+  "done_when": [
+   {
+    "id": "all-files-exist",
+    "check": "All five output files exist and are non-empty: clean-transcript.md, blog-outline.md, blog-draft.md, summary-and-posts.md, blog-post-final.md.",
+    "how_to_check": "Run ls -l on the output folder (or test -s for each name) and confirm every file has size above 0.",
+    "kind": "file"
+   },
+   {
+    "id": "outline-simulated-and-headings",
+    "check": "blog-outline.md starts with the line 'SIMULATED, no web data' and has 4 to 6 headings for the post.",
+    "how_to_check": "Run head -n 3 blog-outline.md and grep -c '^## ' blog-outline.md; the first lines contain SIMULATED and the count is between 4 and 6.",
+    "kind": "format"
+   },
+   {
+    "id": "draft-headings-match-outline",
+    "check": "blog-draft.md has 4 to 6 headings and contains no greeting or speech-opener lines such as 'Hello' or 'Hi everyone'.",
+    "how_to_check": "Run grep -c '^## ' blog-draft.md (expect 4 to 6) and grep -n -i -E '^(hello|hi everyone|hey everyone|welcome)' blog-draft.md (expect no output).",
+    "kind": "format"
+   },
+   {
+    "id": "summary-and-three-posts",
+    "check": "summary-and-posts.md holds one summary of exactly 3 sentences and exactly 3 short posts.",
+    "how_to_check": "Open summary-and-posts.md, count the sentences in the summary section and the number of post sections; both counts must equal 3.",
+    "kind": "count"
+   },
+   {
+    "id": "numbers-match-transcript",
+    "check": "Every number, year and count in blog-post-final.md and summary-and-posts.md also appears in clean-transcript.md or in the user's inputs.",
+    "how_to_check": "Run grep -o -E '[0-9][0-9,.]*' on blog-post-final.md and summary-and-posts.md; for each value grep for it in clean-transcript.md and the user's inputs; every value must be found.",
+    "kind": "match"
+   },
+   {
+    "id": "quotes-are-spoken",
+    "check": "Every text inside quote marks in blog-post-final.md appears word for word in clean-transcript.md.",
+    "how_to_check": "Extract each quoted string with grep -o '\"[^\"]*\"' blog-post-final.md and grep -F each one (without the marks) in clean-transcript.md; none may be missing.",
+    "kind": "match"
+   },
+   {
+    "id": "no-unmarked-gaps",
+    "check": "No placeholder or unverified claim is left untagged: every missing item is written [ADD: ...] or [to confirm: ...], and no bare TODO, TBD or 'lorem' text remains in the final files.",
+    "how_to_check": "Run grep -n -i -E 'TODO|TBD|lorem|XXX' on blog-post-final.md and summary-and-posts.md (expect no output) and list all [ADD and [to confirm tags to confirm each has text after the colon.",
+    "kind": "content"
+   },
+   {
+    "id": "final-has-notes-section",
+    "check": "blog-post-final.md contains the title, blurb, post, summary and posts first, then a 'Notes for you, delete before publishing' section with a Verdict and ends with one 'Next:' line.",
+    "how_to_check": "Run grep -n -E 'Notes for you, delete before publishing|Verdict|^Next:' blog-post-final.md; all three appear, the Notes heading comes after the post body, and Next: is the last non-empty line.",
+    "kind": "format"
+   }
+  ],
   "steps": [
    {
     "id": "clean",
@@ -5294,10 +7316,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/video-to-written-content.zip",
-  "bytes": 148094,
-  "sha256": "2c2b321b701935242025739bbe3bff214921501705b79a036b642a1e21f76946",
+  "bytes": 153546,
+  "sha256": "fbf121e0e957a38b7632fd4c1a321e2b50b9ac05ef15926ba2f54e7eaf34ceee",
   "conductor_zip": "dist/autopilots/conductors/autopilot-video-to-written-content.zip",
-  "conductor_sha256": "97925c7589d5d6b7eb21cada055c91ff25797fe5b2ab56c4ce4de67def41a86e",
+  "conductor_sha256": "5db3d6d50a5a91b86667aa7a80f0d52dcdb68ca0508732c663e88d9f86b7e5d0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/video-to-written-content.zip"
  },
  {
@@ -5349,6 +7371,56 @@
   "related": [
    "landing-page-from-brief",
    "lead-magnet-and-signup-page"
+  ],
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "kind": "file",
+    "check": "All four output files exist and are non-empty: data-map.md, privacy-policy-draft.md, plain-summary.md, lawyer-checklist.md.",
+    "how_to_check": "Run ls -l in the output folder; confirm each of the four names is present with size greater than 0 bytes."
+   },
+   {
+    "id": "draft-disclaimer-first",
+    "kind": "content",
+    "check": "privacy-policy-draft.md begins with 'Draft only, not legal advice; have a lawyer review before you publish.' and ends with a 'Last updated:' line containing [ADD].",
+    "how_to_check": "Run head -n 3 and tail -n 3 on privacy-policy-draft.md and grep -c '^Last updated: .*\\[ADD' to confirm the opening sentence and the closing line."
+   },
+   {
+    "id": "markers-only-two",
+    "kind": "format",
+    "check": "Open points in all four files use only the markers [ADD] and [to confirm]; no other bracketed placeholder such as [TBD], [INSERT] or [your ...] appears.",
+    "how_to_check": "Run grep -noE '\\[[^]]+\\]' on each output file and confirm every match is exactly [ADD] or [to confirm] (markdown links excluded)."
+   },
+   {
+    "id": "no-invented-facts",
+    "kind": "match",
+    "check": "Every collected data item, outside service and retention period named in the data map or policy appears in the user's inputs (product_facts, services_used); nothing is added such as cookies, analytics, watering or care schedules, or a Payment row the user did not mention.",
+    "how_to_check": "Read the user's inputs, then list each data type, service and retention period in data-map.md and privacy-policy-draft.md and confirm each is in the inputs or marked [to confirm]/[ADD]; grep -il 'cookie' on privacy-policy-draft.md should match only if the inputs mention cookies, analytics or ads."
+   },
+   {
+    "id": "unknowns-marked",
+    "kind": "match",
+    "check": "Every input the user left as 'don't know', skipped or hedged (retention period, missing business details, unknown location or children answer) shows as [ADD] or [to confirm] in privacy-policy-draft.md, and no invented value stands in its place.",
+    "how_to_check": "For each unknown in the user's inputs, grep the matching line in data-map.md and privacy-policy-draft.md and confirm it carries [ADD] or [to confirm] and no made-up value."
+   },
+   {
+    "id": "summary-carries-open-points",
+    "kind": "count",
+    "check": "plain-summary.md is about 10 lines (8 to 14 non-empty lines) and contains at least as many [ADD]/[to confirm] markers as privacy-policy-draft.md has in the parts it summarises, with no 'Last updated' counted.",
+    "how_to_check": "Run grep -c '[^[:space:]]' plain-summary.md for the line count, and compare grep -o -E '\\[ADD\\]|\\[to confirm\\]' | wc -l on plain-summary.md against privacy-policy-draft.md."
+   },
+   {
+    "id": "checklist-count-matches",
+    "kind": "count",
+    "check": "lawyer-checklist.md opens with 'N open points' where N equals the number of [ADD] and [to confirm] markers in privacy-policy-draft.md (not counting 'Last updated'), and it ends with the line starting 'Next: answer the open points here'.",
+    "how_to_check": "Count markers with grep -o -E '\\[ADD\\]|\\[to confirm\\]' privacy-policy-draft.md | wc -l (subtract the Last updated line); compare to N from head -n 3 of lawyer-checklist.md; run tail -n 1 on it to confirm the closing line."
+   },
+   {
+    "id": "checklist-has-groups-and-path",
+    "kind": "content",
+    "check": "lawyer-checklist.md contains an absolute output-folder path (starting with /) and the three group headings 'Answer now', 'Find out then tell me' and 'Leave for the lawyer'.",
+    "how_to_check": "Run grep -c for each of the three headings and grep -E '(^|[ `])/[^ ]+' to confirm an absolute path; run test -d on that path."
+   }
   ],
   "steps": [
    {
@@ -5414,10 +7486,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/website-legal-pages.zip",
-  "bytes": 45598,
-  "sha256": "a0ada08c044bf4b7fe78a87db36498e9b5533ed1d6b4f1cc4fd17fda77e70794",
+  "bytes": 52403,
+  "sha256": "c51664bd12b418aaede32e652dcb0aff5cb53bc156ddabe8cba7affb9df6ccce",
   "conductor_zip": "dist/autopilots/conductors/autopilot-website-legal-pages.zip",
-  "conductor_sha256": "b3072c0e9bd177494888fce273f353bd34cba5bfa0dfdcbc705ef1478442e02e",
+  "conductor_sha256": "36da2a806b64537e5fa41aea8ea0d42bc7605e8e5f9951bf094370986415102d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/website-legal-pages.zip"
  },
  {
@@ -5491,6 +7563,56 @@
    }
   ],
   "added": "2026-12-01",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "client-insights.md, pricing.md, offer.md, proposal.md and nda-draft.md exist and are non-empty in win-a-client-output/, and either proposal.docx exists or proposal-outline.md exists with the Word-file fallback line at its top.",
+    "how_to_check": "Run ls -l in <pwd>/win-a-client-output/ and confirm each file has size above 0; if proposal.docx is missing, head -1 proposal-outline.md must read 'Word file could not be made on this computer. Paste this into Word or Google Docs.'",
+    "kind": "file"
+   },
+   {
+    "id": "insights-headings",
+    "check": "client-insights.md contains the headings 'What the brief says', 'Best guesses' and 'Questions to ask the client', every best guess is labelled Likely, Possible or Unknown, and the words hypothesis, confidence and discovery do not appear.",
+    "how_to_check": "grep -c for each of the three headings (each must be 1 or more); grep -Eic 'hypothesis|confidence|discovery' client-insights.md must print 0; grep -Ec 'Likely|Possible|Unknown' must be 1 or more.",
+    "kind": "content"
+   },
+   {
+    "id": "proposal-last-line",
+    "check": "The last non-empty line of proposal.md is exactly 'Draft for the freelancer to review before sending.' and the freelancer's name (my_name) appears in the header and the About section only.",
+    "how_to_check": "tail -n 3 proposal.md and confirm the final non-empty line matches exactly; grep -n the my_name value in proposal.md and confirm every hit is in the header or the About section.",
+    "kind": "content"
+   },
+   {
+    "id": "confirm-markers-honest",
+    "check": "Every [to confirm] in proposal.md, pricing.md and offer.md sits on an item the user's inputs did not state, and no figure or term the user gave in pricing_info or terms_info is marked [to confirm].",
+    "how_to_check": "grep -n '\\[to confirm\\]' proposal.md pricing.md; for each hit compare against the pricing_info and terms_info text the user gave; if pricing_info was 'skip' the price must be [to confirm].",
+    "kind": "match"
+   },
+   {
+    "id": "numbers-match-inputs",
+    "check": "Every price, deposit or split, number of correction rounds, support length and date in pricing.md and proposal.md appears in the user's pricing_info or terms_info, and no hourly rate appears behind a fixed price.",
+    "how_to_check": "Extract all numbers and currency amounts with grep -Eo from pricing.md and proposal.md and confirm each occurs in the inputs; grep -Ei 'per hour|hourly|/hr' on both files must print nothing when the input price is fixed.",
+    "kind": "match"
+   },
+   {
+    "id": "no-invented-facts",
+    "check": "No quote, feature, deliverable, size word (small, large) or extra appears in the outputs that is absent from client_info, discovery_notes and my_services; client-insights.md mentions the user's notes only if discovery_notes was given.",
+    "how_to_check": "grep -Ei '\"' client-insights.md and confirm each quoted text exists in the inputs; grep -Eiw 'small|large|tier' across all .md outputs and confirm every hit is in the inputs; compare listed deliverables in offer.md and proposal.md against the inputs line by line.",
+    "kind": "content"
+   },
+   {
+    "id": "proposal-docx-matches",
+    "check": "proposal.docx (or proposal-outline.md) contains every heading of proposal.md and the full pricing table.",
+    "how_to_check": "Compare the heading lists: grep '^#' proposal.md versus the headings extracted with python3 -c using python-docx (or grep '^#' proposal-outline.md); confirm the table row count in the docx equals the table row count in proposal.md.",
+    "kind": "match"
+   },
+   {
+    "id": "nda-draft-rules",
+    "check": "nda-draft.md starts with 'Draft for a qualified lawyer to review. This is not legal advice.', unknown facts are square-bracket blanks such as [DATE] and the word 'placeholder' does not appear.",
+    "how_to_check": "head -n 1 nda-draft.md must equal the required line; grep -c '\\[' nda-draft.md must be 1 or more when nda_details was 'skip'; grep -ic placeholder nda-draft.md must print 0.",
+    "kind": "content"
+   }
+  ],
   "steps": [
    {
     "id": "insights",
@@ -5585,10 +7707,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/win-a-client.zip",
-  "bytes": 281976,
-  "sha256": "371f507672d12b0d44289b05ce118fcd89c1c52036cc04fa8ae07b46d67c336b",
+  "bytes": 289403,
+  "sha256": "c845bed1ab42aa4b579262c2a5b341c930d71e7edd26fc14de210824029ea035",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-a-client.zip",
-  "conductor_sha256": "693b2dd99d76387ee2531b91597c17ad5326ee80ee34d607b73ed0e69a87369f",
+  "conductor_sha256": "d7b5c8ce75adc80e2ca5d717e97fd1ffee0d1b9cea1b1d0cc3fe28c0c64ac373",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-a-client.zip"
  }
 ]

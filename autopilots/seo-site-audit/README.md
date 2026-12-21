@@ -12,6 +12,19 @@ Find why a site is not ranking and get a prioritised fix list.
 4. **schema** (coreyhaines31): Check and suggest structured data for the key pages.
 5. **seo-sitemap** (AgriciDaniel): Check the sitemap and note what to change.
 
+## Done when
+
+Every check must hold before the job counts as done:
+
+- `outputs-exist`: All five files audit.md, technical.md, content-briefs.md, schema-fixes.md and sitemap-notes.md exist in seo-site-audit-output/ and none is empty. Check it by: Run ls -l seo-site-audit-output/ and confirm all five names are listed with size above 0.
+- `do-this-first-single`: audit.md has a 'Do this first' section containing exactly one action, with no 'or' choice and no second action. Check it by: Open audit.md, find the 'Do this first' heading and count the actions under it (must be 1); grep -n -i ' or ' within that section.
+- `audit-restates-inputs`: audit.md has a 'What you told me' section that restates the user's website_url, and writes 'not answered' for every skipped input. Check it by: Open audit.md and compare the section line by line with the user's inputs; grep -c 'not answered'.
+- `no-admin-addresses`: No output file contains /admin, /wp-admin or /login addresses, and no password or credential appears. Check it by: grep -n -i -E '/admin|/wp-admin|/login|password' audit.md technical.md content-briefs.md schema-fixes.md sitemap-notes.md must return nothing that echoes a user address.
+- `briefs-match-audit-pages`: content-briefs.md covers exactly the pages listed under 'Pages used by later steps' in audit.md and uses no other page or keyword. Check it by: Extract page names from the audit.md table and from the content-briefs.md headings and diff the two lists.
+- `unverified-marked`: Every search volume, word count, menu path and Google-page instruction is marked [to confirm], and schema-fixes.md has no bare placeholder price: each unfilled value is written as REPLACE_ and preceded by 'Do not paste until every REPLACE_ value is filled in.' Check it by: grep -n -E '[0-9]+ ?(searches|words)' content-briefs.md and check each hit carries [to confirm]; grep -c 'REPLACE_' schema-fixes.md and grep -c 'Do not paste until every REPLACE_' schema-fixes.md (the second count must be at least the number of JSON-LD blocks).
+- `schema-json-valid`: Every JSON-LD block in schema-fixes.md parses as valid JSON. Check it by: Extract each fenced json block from schema-fixes.md and run python3 -c 'import json,sys; json.load(sys.stdin)' on it; all must exit 0.
+- `unopenable-site-honest`: If the site could not be opened, the files say so (audit.md contains 'I could not open it from here', technical.md has at most 8 'Check yourself' lines, schema-fixes.md says it is a blank form, sitemap-notes.md says nothing here is measured); otherwise no file contains those phrases. Check it by: grep -n -i 'could not open it from here|blank form|nothing here is measured' across the outputs and count lines under 'Check yourself' in technical.md.
+
 ## Try it
 
 > Run the seo-site-audit autopilot for: <my website address>. If you cannot open the site, still give me a plan from my description and say clearly what you could not check.

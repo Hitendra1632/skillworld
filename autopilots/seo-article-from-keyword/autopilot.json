@@ -127,5 +127,49 @@
         "article.md": "source_piece"
       }
     }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All four output files exist and are non-empty: article-brief.md, article-draft.md, article.md and article-schema.json.",
+      "how_to_check": "Run ls -l on the output folder (or test -s for each file) and confirm all four names are present with size above 0.",
+      "kind": "file"
+    },
+    {
+      "id": "title-description-limits",
+      "check": "The brief gives a title of 60 characters or fewer and a meta description of 155 characters or fewer.",
+      "how_to_check": "Open article-brief.md, copy the title and the description lines, and count their characters with python3 len(); confirm 60 or fewer and 155 or fewer.",
+      "kind": "length"
+    },
+    {
+      "id": "keyword-in-h1-and-first-sentence",
+      "check": "The exact keyword the user gave appears word for word in the H1 and in the first sentence of article.md.",
+      "how_to_check": "Take the keyword from the user's inputs; grep -i -F it in the first '# ' heading line and in the first prose sentence of article.md, above any '---' line.",
+      "kind": "content"
+    },
+    {
+      "id": "no-unmarked-gaps",
+      "check": "Every missing fact in article.md is marked as [ADD: ...] and no bare placeholder such as TODO, TBD, XXX or '[to confirm]' remains.",
+      "how_to_check": "grep -n -E 'TODO|TBD|XXX|\\[to confirm\\]|\\[ADD\\]' article.md and confirm no match; every bracketed gap must use the form [ADD: text].",
+      "kind": "content"
+    },
+    {
+      "id": "numbers-match-inputs",
+      "check": "Every price, duration and count in article.md appears in the user's my_experience or extra_material, with the currency the user gave, and no invented statistic, quote or percentage is present.",
+      "how_to_check": "Extract all digits and currency amounts from article.md above the '---' line with grep -o -E; confirm each one appears in the user's inputs; fail on any figure or percentage not in them.",
+      "kind": "match"
+    },
+    {
+      "id": "edit-notes-separated",
+      "check": "article.md has a '---' line followed by an 'Edit notes' section, and the article text above the line contains no edit notes.",
+      "how_to_check": "grep -n '^---$' article.md and grep -n 'Edit notes' article.md; confirm the Edit notes heading comes after the '---' line and not before.",
+      "kind": "format"
+    },
+    {
+      "id": "schema-valid-json",
+      "check": "article-schema.json parses as JSON with @type Article, a headline matching the article H1, and [ADD: ...] placeholders for author, dates and page URL.",
+      "how_to_check": "Run python3 -c \"import json;d=json.load(open('article-schema.json'));print(d['@type'],d['headline'])\"; confirm @type is Article, the headline equals the H1 of article.md, and grep -c 'ADD:' article-schema.json is at least 3.",
+      "kind": "format"
+    }
   ]
 }

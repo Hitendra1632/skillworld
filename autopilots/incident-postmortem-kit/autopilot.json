@@ -93,5 +93,49 @@
     "bug-to-fix-with-tests"
   ],
   "featured": false,
-  "added": "2026-12-21"
+  "added": "2026-12-21",
+  "done_when": [
+    {
+      "id": "three-files-exist",
+      "check": "postmortem.md, runbook.md and action-items.md all exist in the output folder and are not empty.",
+      "how_to_check": "Run ls -l on the output folder and confirm all three files are present with size above 0 bytes.",
+      "kind": "file"
+    },
+    {
+      "id": "no-unmarked-unknowns",
+      "check": "Every figure, owner, due date, command or threshold not given in the user's inputs is written as [to confirm] or [ADD], and none is invented.",
+      "how_to_check": "Run grep -n on the three files for numbers, names, dates, commands and thresholds; compare each against the user's inputs, and flag any not found in the inputs that lacks [to confirm] or [ADD].",
+      "kind": "content"
+    },
+    {
+      "id": "error-start-not-invented",
+      "check": "Where the user did not state when the errors began, postmortem.md says 'start not known' and does not use began, started or 'after <deploy>' for the errors.",
+      "how_to_check": "Run grep -n -i -E 'began|started|start not known' postmortem.md and check each hit against the timeline input.",
+      "kind": "content"
+    },
+    {
+      "id": "cause-not-overstated",
+      "check": "If cause_evidence is empty or 'not yet', postmortem.md contains 'Cause not yet confirmed' and does not state any cause as proved.",
+      "how_to_check": "Open the cause_evidence input; run grep -n -i 'Cause not yet confirmed' postmortem.md and grep -n -i -E 'caused by|root cause|because' postmortem.md and read each hit.",
+      "kind": "content"
+    },
+    {
+      "id": "no-invented-roles",
+      "check": "postmortem.md and runbook.md name only people and channels that appear in the user's inputs, and add no invented role or team.",
+      "how_to_check": "Run grep -n -i -E 'on-call|engineer|team|lead|owner|SRE' on both files; each hit must match wording in the inputs or the file fails.",
+      "kind": "content"
+    },
+    {
+      "id": "actions-trace-to-open-questions",
+      "check": "action-items.md starts with a verdict line, its table has columns action, why, owner, due with owner and due marked [to confirm], and ends with a line starting 'Next action:' naming action 1.",
+      "how_to_check": "Open action-items.md; check the first line is a verdict, count table columns, grep -n '\\[to confirm\\]' for owner and due cells, and grep -n '^Next action:' for the last line.",
+      "kind": "format"
+    },
+    {
+      "id": "runbook-sections",
+      "check": "runbook.md has the sections how to spot it, first checks and numbered fixes, and no fix is numbered unless recovery followed it.",
+      "how_to_check": "Run grep -n -i -E 'spot|first checks|fix' runbook.md; compare each numbered fix with the timeline input to confirm recovery followed it.",
+      "kind": "format"
+    }
+  ]
 }

@@ -91,5 +91,55 @@
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [],
-  "featured": false
+  "featured": false,
+  "done_when": [
+    {
+      "id": "three-files-exist",
+      "check": "All three output files exist in the output folder and are non-empty: what-matters.md, small-steps.md, week-plan.md.",
+      "how_to_check": "Run ls -l in the output folder and confirm each of the three files is listed with size above 0.",
+      "kind": "file"
+    },
+    {
+      "id": "top-three-named",
+      "check": "what-matters.md names exactly 3 top priorities for the week, each taken from an item in the user's todo_list.",
+      "how_to_check": "Open what-matters.md, count the items under the top-3 heading (expect 3), and match each to a todo_list item in the user's inputs.",
+      "kind": "count"
+    },
+    {
+      "id": "step-length-and-finish",
+      "check": "Every step in small-steps.md has a time of 5 to 30 minutes and every item has a 'done looks like' line.",
+      "how_to_check": "Open small-steps.md, list each step's minutes with grep, confirm all fall between 5 and 30, and confirm each todo item has one 'done looks like' line.",
+      "kind": "format"
+    },
+    {
+      "id": "no-invented-facts",
+      "check": "Every place, person, date and routine in the three files comes from the user's inputs; anything unstated is marked [to confirm].",
+      "how_to_check": "Compare each named place, person and date in the files against the user's inputs; grep for unmarked guesses (for example school, guest or shop-opening assumptions with no [to confirm]).",
+      "kind": "content"
+    },
+    {
+      "id": "fixed-dates-correct",
+      "check": "Every fixed date or time the user gave (deadline, appointment, shift, arrival) appears in week-plan.md on the correct weekday and date, and dated items are scheduled the day before.",
+      "how_to_check": "Open week-plan.md and the user's fixed_dates input, and check each given date and time appears on the matching day, with its prep step the day earlier.",
+      "kind": "match"
+    },
+    {
+      "id": "daily-starter-and-budget",
+      "check": "Each day in week-plan.md has a starter under 10 minutes listed first, and each day's total minutes does not exceed the user's stated free time (30 minutes a day if none was given, marked as a guess).",
+      "how_to_check": "Open week-plan.md, read each day's starter minutes (expect under 10) and add the day's step minutes; compare the total with the free_time input.",
+      "kind": "count"
+    },
+    {
+      "id": "bad-day-plan",
+      "check": "week-plan.md has a bad-day plan of exactly 3 one-action steps, with no phone calls in it.",
+      "how_to_check": "Open week-plan.md, find the bad-day section, count its steps (expect 3) and grep for call or phone (expect none).",
+      "kind": "count"
+    },
+    {
+      "id": "first-job-line",
+      "check": "The last lines of week-plan.md give a one-line result, the absolute output folder path, and 'Your first job:' matching the Day 1 starter.",
+      "how_to_check": "Run tail on week-plan.md, confirm the three lines exist, the folder path starts with /, and the first-job text equals the Day 1 starter.",
+      "kind": "content"
+    }
+  ]
 }

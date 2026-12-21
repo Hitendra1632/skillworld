@@ -91,5 +91,55 @@
     "pre-launch-security-check"
   ],
   "featured": false,
-  "added": "2026-12-20"
+  "added": "2026-12-20",
+  "done_when": [
+    {
+      "id": "outputs-exist",
+      "check": "review.md, cleanup-notes.md and pr-description.md all exist and are not empty.",
+      "how_to_check": "Run ls -l on the output folder and confirm all three files are present with size above 0.",
+      "kind": "file"
+    },
+    {
+      "id": "review-has-legend-and-verdict",
+      "check": "review.md starts with a severity legend naming Critical, Required, Suggestion and Nit, and ends with a verdict line.",
+      "how_to_check": "Open review.md; grep for the four legend words in the opening lines and read the last lines for a verdict.",
+      "kind": "content"
+    },
+    {
+      "id": "review-names-sources",
+      "check": "review.md names the folder and the diff or files reviewed, says where each came from, and states the test result in words.",
+      "how_to_check": "grep review.md for the folder path given in project_location and read the sources and test-result lines against the user's inputs.",
+      "kind": "content"
+    },
+    {
+      "id": "hedges-copied",
+      "check": "Every hedge the user put on the ticket ID or a number appears in the 'Hedged by the user' line of review.md and is copied unchanged into pr-description.md, with no hedged ID written bare.",
+      "how_to_check": "Compare the hedged words in the user's change_goal with review.md's 'Hedged by the user' line, then grep pr-description.md for the ID and confirm each occurrence carries its [to confirm] note.",
+      "kind": "match"
+    },
+    {
+      "id": "cleanup-test-evidence",
+      "check": "cleanup-notes.md records the test result before and after the changes, and each Required fix has a failing-then-passing test recorded.",
+      "how_to_check": "Open cleanup-notes.md and the saved files tests-before.txt, tests-red.txt, tests-green-after-fix.txt and tests-final.txt; confirm each exists and the red file shows a failure and the final file shows a pass.",
+      "kind": "test"
+    },
+    {
+      "id": "cleanup-before-after-real",
+      "check": "cleanup-notes.md shows a before/after block for each changed function and lists each changed file by full path.",
+      "how_to_check": "Check each before block against the original file text and each after block against the edited file text, and confirm every listed path exists with ls.",
+      "kind": "match"
+    },
+    {
+      "id": "pr-door-blast-marked",
+      "check": "pr-description.md has Door and Blast radius lines of one plain sentence each, ending in [to confirm] unless callers, stored data and a real diff were all checked.",
+      "how_to_check": "grep pr-description.md for the Door and Blast radius lines and confirm each ends with [to confirm] or the review shows the checks were done.",
+      "kind": "content"
+    },
+    {
+      "id": "pr-where-things-are",
+      "check": "pr-description.md ends with a 'Where things are' section giving Folder, Edited files with full paths, and a Next line, and its test command has no personal paths.",
+      "how_to_check": "Read the end of pr-description.md; grep the test command line for /Users/ or ~/ and confirm there is none.",
+      "kind": "format"
+    }
+  ]
 }

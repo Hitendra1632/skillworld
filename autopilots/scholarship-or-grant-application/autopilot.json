@@ -98,5 +98,47 @@
     "make-writing-human"
   ],
   "featured": false,
-  "added": "2026-12-20"
+  "added": "2026-12-20",
+  "done_when": [
+    {
+      "id": "all-outputs-exist",
+      "check": "All four output files exist in the output folder and are non-empty: my-story.md, application-draft.md, application-voice.md, application-final.md.",
+      "how_to_check": "Run ls -l on the folder and confirm each of the four named files is present with size above 0 bytes."
+    },
+    {
+      "id": "word-limit-met",
+      "check": "The essay text in application-final.md is at or under the word limit given in prompt_and_rules, counting markers removed and each bracketed figure as one word.",
+      "how_to_check": "Read the word limit from prompt_and_rules. Strip [ADD: ...] markers, count each [check: ...] as one word, run wc -w on the essay part above the checklist, and confirm the count is not above the limit."
+    },
+    {
+      "id": "no-invented-facts",
+      "check": "Every sentence in the essay of application-final.md traces to the user's about_me, prompt_and_rules or chat answers; no invented names, dates, amounts, qualifiers or motives.",
+      "how_to_check": "Open the 'Where each sentence came from' list in application-draft.md and about_me; for each essay sentence, grep for its key nouns, numbers and names in about_me and confirm each appears there, or the sentence carries an [ADD] or [check] marker."
+    },
+    {
+      "id": "figures-match-input",
+      "check": "Every number in application-final.md equals a figure in about_me or prompt_and_rules, and every hedged input figure (about, like, maybe, roughly) appears as [check: ...] rather than as an exact number.",
+      "how_to_check": "Run grep -o '[0-9][0-9,.]*' on application-final.md and compare each against the numbers in the inputs; grep the inputs for hedge words near each figure and confirm the final file wraps it in [check: ...]."
+    },
+    {
+      "id": "gap-markers-explained",
+      "check": "Each unfilled gap is a bracketed [ADD: ...] or [check: ...] marker, no bare placeholder remains (such as TBD, XXX or [to confirm]), and the checklist glosses each marker type present.",
+      "how_to_check": "Run grep -nE 'TBD|XXX|\\[to confirm\\]|\\[insert' application-final.md and expect no matches; grep -c '\\[ADD' and '\\[check' and confirm the checklist has a gloss line for each type that has a nonzero count."
+    },
+    {
+      "id": "left-out-items-absent",
+      "check": "Nothing the user said not to mention in about_me appears in any of the four output files.",
+      "how_to_check": "Take each item listed after 'do NOT want mentioned' in about_me and run grep -il on its key words across the four output files; expect zero matches."
+    },
+    {
+      "id": "criteria-checklist-present",
+      "check": "application-final.md ends with a checklist that lists each criterion from prompt_and_rules marked met, partly met or not met, each with one quoted phrase from the essay, plus the deadline as given and the closing line 'Your words and your facts: check everything is true before you submit.'",
+      "how_to_check": "Run grep -n 'met' and grep -n 'Your words and your facts' on application-final.md; count the criterion lines and compare with the criteria named in prompt_and_rules; confirm each quoted phrase appears verbatim in the essay with grep -F."
+    },
+    {
+      "id": "draft-not-overwritten",
+      "check": "application-voice.md is a separate file from application-draft.md and keeps every [ADD] and [check] marker from the draft unless the user confirmed the figure.",
+      "how_to_check": "Run diff on the two files to confirm they differ; grep -o '\\[ADD[^]]*\\]\\|\\[check[^]]*\\]' on each and confirm every marker in the draft appears in the voice file."
+    }
+  ]
 }

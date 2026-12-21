@@ -120,5 +120,55 @@
     "pricing-page",
     "website-legal-pages"
   ],
-  "featured": false
+  "featured": false,
+  "done_when": [
+    {
+      "id": "four-outputs-exist",
+      "check": "landing-copy.md, page-layout.md, index.html and publish-checklist.md all exist and are non-empty.",
+      "how_to_check": "Run ls -l on the four files and confirm each size is above 0 bytes; if files could not be saved, confirm index.html code was shown in chat.",
+      "kind": "file"
+    },
+    {
+      "id": "copy-limits-respected",
+      "check": "landing-copy.md has at most 3 benefits, 3 steps and 4 questions, with any unsupported slot left as [ADD], and a price line reading [ADD] unless the user gave a price.",
+      "how_to_check": "Open landing-copy.md and count the items under benefits, how it works and questions; grep -n 'price' and confirm it is [ADD] when product_description contains no price.",
+      "kind": "count"
+    },
+    {
+      "id": "no-invented-copy-words",
+      "check": "landing-copy.md and index.html contain none of the words new, variety, free, save or without buying unless the user wrote that word in their inputs.",
+      "how_to_check": "Run grep -n -i -w -E 'new|variety|free|save|without buying' on both files and compare each hit with the user's input text; every hit must appear in the inputs.",
+      "kind": "content"
+    },
+    {
+      "id": "quotes-and-numbers-match-inputs",
+      "check": "Every customer quote and number on the page appears word for word in real_proof or product_description, and no proof section exists if real_proof was skipped.",
+      "how_to_check": "Extract quoted text and digits from landing-copy.md and index.html with grep -n -E '\"|[0-9]' and match each against the user's inputs; if real_proof is empty, confirm index.html has no quote or testimonial section.",
+      "kind": "match"
+    },
+    {
+      "id": "page-is-self-contained",
+      "check": "index.html has no external fonts, scripts, trackers or cookies, no '#' or dead button link, and the button points to the given visitor_action destination or shows an [ADD] note.",
+      "how_to_check": "Run grep -n -i -E '<script|src=\"http|href=\"http.*(font|css)|@import|cookie|href=\"#\"' index.html and confirm no hits; grep the button href and compare with visitor_action (or confirm [ADD] is visible).",
+      "kind": "format"
+    },
+    {
+      "id": "accessible-structure",
+      "check": "index.html has a title, a meta description, exactly one h1, headings in non-skipping order, a viewport meta tag, and alt text on every image.",
+      "how_to_check": "Run grep -c '<h1' index.html (expect 1), grep -n -E '<title|name=\"description\"|name=\"viewport\"' index.html, list h2-h6 tags in order, and confirm every <img has a non-empty alt (or there are no img tags).",
+      "kind": "format"
+    },
+    {
+      "id": "gaps-stay-visible",
+      "check": "Every [ADD] in landing-copy.md and page-layout.md that is not filled by an input appears visibly in index.html, and every unconfirmed item in publish-checklist.md is marked [to confirm].",
+      "how_to_check": "Run grep -c '[ADD]' on landing-copy.md, page-layout.md and index.html and confirm each [ADD] from the copy shows in index.html; grep -n 'to confirm' publish-checklist.md and confirm gaps carry the marker.",
+      "kind": "content"
+    },
+    {
+      "id": "checklist-contrast-and-verdict",
+      "check": "publish-checklist.md opens with a one-line verdict and gives either a computed contrast ratio for each text and background colour pair or exactly the words 'not measured'.",
+      "how_to_check": "Read the first non-heading line of publish-checklist.md for a single verdict sentence; grep -n -i -E 'contrast|not measured' and, if ratios are given, recompute one pair from index.html colours with the WCAG formula to confirm.",
+      "kind": "content"
+    }
+  ]
 }

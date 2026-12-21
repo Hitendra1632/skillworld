@@ -43,6 +43,19 @@ Never skip a step silently.
 
 - Step `summary`: if `copy-editing` is unavailable, use `humanizer`.
 
+## Done when
+
+The job is finished only when every check below holds. These are the checks the independent judge uses at the end, so work towards them as you go and do not call the job done early:
+
+- `four-files-exist`: All four output files exist and are non-empty: data-map.md, privacy-policy-draft.md, plain-summary.md, lawyer-checklist.md. Check it by: Run ls -l in the output folder; confirm each of the four names is present with size greater than 0 bytes.
+- `draft-disclaimer-first`: privacy-policy-draft.md begins with 'Draft only, not legal advice; have a lawyer review before you publish.' and ends with a 'Last updated:' line containing [ADD]. Check it by: Run head -n 3 and tail -n 3 on privacy-policy-draft.md and grep -c '^Last updated: .*\[ADD' to confirm the opening sentence and the closing line.
+- `markers-only-two`: Open points in all four files use only the markers [ADD] and [to confirm]; no other bracketed placeholder such as [TBD], [INSERT] or [your ...] appears. Check it by: Run grep -noE '\[[^]]+\]' on each output file and confirm every match is exactly [ADD] or [to confirm] (markdown links excluded).
+- `no-invented-facts`: Every collected data item, outside service and retention period named in the data map or policy appears in the user's inputs (product_facts, services_used); nothing is added such as cookies, analytics, watering or care schedules, or a Payment row the user did not mention. Check it by: Read the user's inputs, then list each data type, service and retention period in data-map.md and privacy-policy-draft.md and confirm each is in the inputs or marked [to confirm]/[ADD]; grep -il 'cookie' on privacy-policy-draft.md should match only if the inputs mention cookies, analytics or ads.
+- `unknowns-marked`: Every input the user left as 'don't know', skipped or hedged (retention period, missing business details, unknown location or children answer) shows as [ADD] or [to confirm] in privacy-policy-draft.md, and no invented value stands in its place. Check it by: For each unknown in the user's inputs, grep the matching line in data-map.md and privacy-policy-draft.md and confirm it carries [ADD] or [to confirm] and no made-up value.
+- `summary-carries-open-points`: plain-summary.md is about 10 lines (8 to 14 non-empty lines) and contains at least as many [ADD]/[to confirm] markers as privacy-policy-draft.md has in the parts it summarises, with no 'Last updated' counted. Check it by: Run grep -c '[^[:space:]]' plain-summary.md for the line count, and compare grep -o -E '\[ADD\]|\[to confirm\]' | wc -l on plain-summary.md against privacy-policy-draft.md.
+- `checklist-count-matches`: lawyer-checklist.md opens with 'N open points' where N equals the number of [ADD] and [to confirm] markers in privacy-policy-draft.md (not counting 'Last updated'), and it ends with the line starting 'Next: answer the open points here'. Check it by: Count markers with grep -o -E '\[ADD\]|\[to confirm\]' privacy-policy-draft.md | wc -l (subtract the Last updated line); compare to N from head -n 3 of lawyer-checklist.md; run tail -n 1 on it to confirm the closing line.
+- `checklist-has-groups-and-path`: lawyer-checklist.md contains an absolute output-folder path (starting with /) and the three group headings 'Answer now', 'Find out then tell me' and 'Leave for the lawyer'. Check it by: Run grep -c for each of the three headings and grep -E '(^|[ `])/[^ ]+' to confirm an absolute path; run test -d on that path.
+
 ## Output
 
 - `data-map.md`

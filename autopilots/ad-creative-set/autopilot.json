@@ -148,5 +148,55 @@
   "ab-test-readout"
  ],
  "featured": false,
- "added": "2026-12-20"
+ "added": "2026-12-20",
+ "done_when": [
+  {
+   "id": "files-exist",
+   "check": "All five output files exist and are non-empty: product-context.md, customer-language.md, ad-angles-and-copy.md, image-briefs.md, ad-set-final.md.",
+   "how_to_check": "Run ls -l in the output folder; each of the five names must be listed with size above 0.",
+   "kind": "file"
+  },
+  {
+   "id": "five-angles",
+   "check": "ad-angles-and-copy.md contains exactly five numbered ad angles (1 to 5), each naming its source quote Q number or marked as built from owner-stated facts only.",
+   "how_to_check": "Open ad-angles-and-copy.md and count the numbered angle headings (grep -cE '^#+ .*[1-5]' or read the list); there must be 5, each with a Q number or a 'Use today' label.",
+   "kind": "count"
+  },
+  {
+   "id": "platform-limits",
+   "check": "Every headline, main text and description in ad-set-final.md is within the platform limits for the platforms chosen: Meta main text 125, headline 40, description 30; Google headline 30, description 90.",
+   "how_to_check": "Run a Python script that extracts each labelled field in ad-set-final.md, takes len() of the text, and compares it to the limit for the platform named in the user's platforms input; zero fields over the limit.",
+   "kind": "length"
+  },
+  {
+   "id": "quotes-verbatim",
+   "check": "Every quoted customer phrase in customer-language.md and ad-set-final.md appears word for word in the customer_words input.",
+   "how_to_check": "For each text in quote marks or tagged Q1, Q2..., run grep -F with the exact string against the user's pasted customer words; every one must match.",
+   "kind": "match"
+  },
+  {
+   "id": "no-unsourced-claims",
+   "check": "The Use today ads in ad-set-final.md contain no product fact, quality word (such as reusable, washable, eco-friendly, handmade, best-seller) or buyer action that is absent from the user's inputs.",
+   "how_to_check": "grep -iE for those quality words and any other adjective in the Use today section against the product_and_offer, offer_details and product_facts inputs; any word not found in the inputs fails.",
+   "kind": "content"
+  },
+  {
+   "id": "no-open-placeholders",
+   "check": "Any '[to confirm]' left in product-context.md sits only where the owner gave no input, and no '[to confirm]' remains in ad-set-final.md.",
+   "how_to_check": "Run grep -n '[to confirm]' on both files; ad-set-final.md must return nothing, and each hit in product-context.md must line up with an input the user skipped.",
+   "kind": "content"
+  },
+  {
+   "id": "permission-gate",
+   "check": "ad-set-final.md opens with a 'Do not publish until' list naming the Q numbers needing quote permission and the number of people, and ends the permission message with 'Reply yes or no.'",
+   "how_to_check": "Read the first heading in ad-set-final.md for 'Do not publish until' and grep -F 'Reply yes or no.'; check the Q numbers listed equal those used in the After permission ads.",
+   "kind": "format"
+  },
+  {
+   "id": "picture-briefs-match",
+   "check": "image-briefs.md has one brief per angle with a size and an exact word count for any picture text, and each 'quote text' is a fragment of the cited quote.",
+   "how_to_check": "Count the briefs in image-briefs.md against the five angles; run a script to count words in each picture text and compare to the stated count; grep -F each quote fragment against customer-language.md.",
+   "kind": "count"
+  }
+ ]
 }

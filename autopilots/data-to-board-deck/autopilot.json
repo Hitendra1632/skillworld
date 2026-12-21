@@ -105,5 +105,55 @@
         "analysis.md": "existing_sales"
       }
     }
+  ],
+  "done_when": [
+    {
+      "id": "outputs-exist",
+      "check": "All four outputs exist and are non-empty: clean-data.xlsx, analysis.md, theme-choice.md, board-deck.pptx (or, if .pptx or .xlsx was impossible, the stated fallbacks clean-data.csv and board-deck.md, with the plan saying so once).",
+      "how_to_check": "Run ls -l in the output folder and confirm each file has size > 0; if a fallback name is present, grep the plan text for the one-line statement that .pptx/.xlsx was not possible.",
+      "kind": "file"
+    },
+    {
+      "id": "clean-counts-match",
+      "check": "The cleaned table's row count equals the input row count minus the removals the cleaning list states with exact counts, and no cleaning change is listed without a number.",
+      "how_to_check": "Load the input data_file and clean-data.xlsx with python3 (openpyxl or pandas), count rows in each, and compare the difference to the counts in the cleaning change list.",
+      "kind": "match"
+    },
+    {
+      "id": "analysis-totals-match",
+      "check": "Region, product and quarter totals (orders and revenue) in analysis.md each sum to the revenue and order totals recomputed from clean-data.xlsx.",
+      "how_to_check": "Recompute group sums with python3 (pandas groupby, or csv module) on clean-data.xlsx and compare to each table in analysis.md; every figure must match exactly after rounding.",
+      "kind": "match"
+    },
+    {
+      "id": "analysis-first-line",
+      "check": "The first line of analysis.md is a plain answer to the question or the words 'cannot answer yet' with what is missing, and any budget lean in it is marked as a candidate with 'revenue only, no cost data'.",
+      "how_to_check": "Read the first non-heading line of analysis.md; grep it for 'cannot answer yet' or an answer sentence, and if a budget lean is present, grep that line for 'revenue only, no cost data'.",
+      "kind": "content"
+    },
+    {
+      "id": "unconfirmed-marked",
+      "check": "Every figure that is not confirmed (such as a working target) carries the literal text [to confirm] in analysis.md, in board-deck.pptx slide text and in its speaker notes, and no [to confirm] appears on a figure taken directly from the data.",
+      "how_to_check": "Extract text and notes from board-deck.pptx with python-pptx (or unzip and grep the slide and notesSlide XML); grep analysis.md, slides and notes for the target figure and for '[to confirm]' and compare locations.",
+      "kind": "content"
+    },
+    {
+      "id": "deck-numbers-match",
+      "check": "Every number shown on a slide or in the speaker notes appears in analysis.md or in the user's inputs (question, target); no figure is invented and no trend wording contradicts a partial period flagged in analysis.md.",
+      "how_to_check": "Extract all numbers from board-deck.pptx slides and notes with python-pptx, and grep each one in analysis.md and the user's input text; list any number with no match, and check the partial-period month is not described as a trend.",
+      "kind": "match"
+    },
+    {
+      "id": "deck-structure",
+      "check": "board-deck.pptx opens, has speaker notes on every slide, and its last slide states the user's own question as the decision line.",
+      "how_to_check": "Open the file with python-pptx: count slides, check each slide has a non-empty notes_slide text, and compare the last slide text with the question input.",
+      "kind": "format"
+    },
+    {
+      "id": "closing-block",
+      "check": "The final message ends with 'Still open', then a line starting 'First action:', then the full output folder path, with nothing bracketed after the path.",
+      "how_to_check": "Read the last lines of the run's final message; grep for 'Still open' and 'First action:' in that order and check the last line is an absolute path that exists (ls) with no trailing [ ] text.",
+      "kind": "content"
+    }
   ]
 }

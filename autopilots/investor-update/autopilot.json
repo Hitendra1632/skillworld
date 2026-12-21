@@ -90,6 +90,56 @@
       "docx"
     ]
   },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All four outputs exist and are non-empty: metrics.md, metrics.xlsx, investor-update.md, investor-update.pdf (or metrics.csv and/or investor-update.md only where the how rules name a stated fallback).",
+      "how_to_check": "Run ls -l in the output folder and confirm each listed file has size above 0; if a fallback applied, confirm the run summary states it.",
+      "kind": "file"
+    },
+    {
+      "id": "no-stray-files",
+      "check": "The output folder holds no venv, helper scripts or drafts beyond the four named outputs.",
+      "how_to_check": "Run ls -A on the output folder and confirm every entry is one of the four outputs (or metrics.csv under the stated fallback).",
+      "kind": "file"
+    },
+    {
+      "id": "no-unmarked-gaps",
+      "check": "Every figure that was not supplied in the user's inputs appears only as [to confirm] or 'not computed' and no invented figure appears in investor-update.md.",
+      "how_to_check": "Read the user's figures, quarter_totals and highlights, then extract every number in investor-update.md and confirm each traces to an input or to a metric in metrics.md; grep for [to confirm] and confirm each marks a real gap.",
+      "kind": "content"
+    },
+    {
+      "id": "metrics-arithmetic",
+      "check": "Net new MRR, MRR growth %, NRR, GRR, logo churn, burn multiple and runway in metrics.md match a recomputation from the user's figures.",
+      "how_to_check": "Recompute each metric with python3 from the inputs (burn multiple = net burn / (net new MRR x 12); runway = cash / net burn) and compare to metrics.md within rounding; confirm 'not computed' is used where inputs were missing.",
+      "kind": "match"
+    },
+    {
+      "id": "update-matches-metrics",
+      "check": "Every metric value in the Numbers table of investor-update.md equals the same metric in metrics.md.",
+      "how_to_check": "Parse the table in investor-update.md and diff each value against metrics.md with grep or python3.",
+      "kind": "match"
+    },
+    {
+      "id": "sender-and-footer",
+      "check": "investor-update.md uses the sender's name, company and currency, and ends with the line 'Draft for review. Figures have not been audited.'",
+      "how_to_check": "grep the sender name, company and currency from the sender input in investor-update.md, and grep -F the exact footer sentence in both investor-update.md and the text of investor-update.pdf.",
+      "kind": "content"
+    },
+    {
+      "id": "pdf-format",
+      "check": "investor-update.pdf is 1 or 2 pages, shows rendered tables and headings with no raw #, |, * or [ ] characters, and prints no file path or date header.",
+      "how_to_check": "Run pdfinfo for the page count and pdftotext on the PDF, then grep the text for the characters '#', '|', '*' and '/Users' or '/tmp' and confirm none appear.",
+      "kind": "format"
+    },
+    {
+      "id": "xlsx-formulas",
+      "check": "metrics.xlsx contains formulas for the metrics (or a Values column beside each formula) and a not-computed list and Notes sheet.",
+      "how_to_check": "Open metrics.xlsx with openpyxl and confirm metric cells begin with '=' (or a Values column exists), and that sheets for figures, metrics, caveats, not-computed and Notes are present.",
+      "kind": "format"
+    }
+  ],
   "first_prompt": "Run the investor-update autopilot. Here are my numbers: <paste figures>",
   "version": "1.0.0",
   "category": "launch-and-sell",

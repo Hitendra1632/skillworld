@@ -136,6 +136,56 @@
     }
   ],
   "fallbacks": {},
+  "done_when": [
+    {
+      "id": "outputs-exist",
+      "check": "client-insights.md, pricing.md, offer.md, proposal.md and nda-draft.md exist and are non-empty in win-a-client-output/, and either proposal.docx exists or proposal-outline.md exists with the Word-file fallback line at its top.",
+      "how_to_check": "Run ls -l in <pwd>/win-a-client-output/ and confirm each file has size above 0; if proposal.docx is missing, head -1 proposal-outline.md must read 'Word file could not be made on this computer. Paste this into Word or Google Docs.'",
+      "kind": "file"
+    },
+    {
+      "id": "insights-headings",
+      "check": "client-insights.md contains the headings 'What the brief says', 'Best guesses' and 'Questions to ask the client', every best guess is labelled Likely, Possible or Unknown, and the words hypothesis, confidence and discovery do not appear.",
+      "how_to_check": "grep -c for each of the three headings (each must be 1 or more); grep -Eic 'hypothesis|confidence|discovery' client-insights.md must print 0; grep -Ec 'Likely|Possible|Unknown' must be 1 or more.",
+      "kind": "content"
+    },
+    {
+      "id": "proposal-last-line",
+      "check": "The last non-empty line of proposal.md is exactly 'Draft for the freelancer to review before sending.' and the freelancer's name (my_name) appears in the header and the About section only.",
+      "how_to_check": "tail -n 3 proposal.md and confirm the final non-empty line matches exactly; grep -n the my_name value in proposal.md and confirm every hit is in the header or the About section.",
+      "kind": "content"
+    },
+    {
+      "id": "confirm-markers-honest",
+      "check": "Every [to confirm] in proposal.md, pricing.md and offer.md sits on an item the user's inputs did not state, and no figure or term the user gave in pricing_info or terms_info is marked [to confirm].",
+      "how_to_check": "grep -n '\\[to confirm\\]' proposal.md pricing.md; for each hit compare against the pricing_info and terms_info text the user gave; if pricing_info was 'skip' the price must be [to confirm].",
+      "kind": "match"
+    },
+    {
+      "id": "numbers-match-inputs",
+      "check": "Every price, deposit or split, number of correction rounds, support length and date in pricing.md and proposal.md appears in the user's pricing_info or terms_info, and no hourly rate appears behind a fixed price.",
+      "how_to_check": "Extract all numbers and currency amounts with grep -Eo from pricing.md and proposal.md and confirm each occurs in the inputs; grep -Ei 'per hour|hourly|/hr' on both files must print nothing when the input price is fixed.",
+      "kind": "match"
+    },
+    {
+      "id": "no-invented-facts",
+      "check": "No quote, feature, deliverable, size word (small, large) or extra appears in the outputs that is absent from client_info, discovery_notes and my_services; client-insights.md mentions the user's notes only if discovery_notes was given.",
+      "how_to_check": "grep -Ei '\"' client-insights.md and confirm each quoted text exists in the inputs; grep -Eiw 'small|large|tier' across all .md outputs and confirm every hit is in the inputs; compare listed deliverables in offer.md and proposal.md against the inputs line by line.",
+      "kind": "content"
+    },
+    {
+      "id": "proposal-docx-matches",
+      "check": "proposal.docx (or proposal-outline.md) contains every heading of proposal.md and the full pricing table.",
+      "how_to_check": "Compare the heading lists: grep '^#' proposal.md versus the headings extracted with python3 -c using python-docx (or grep '^#' proposal-outline.md); confirm the table row count in the docx equals the table row count in proposal.md.",
+      "kind": "match"
+    },
+    {
+      "id": "nda-draft-rules",
+      "check": "nda-draft.md starts with 'Draft for a qualified lawyer to review. This is not legal advice.', unknown facts are square-bracket blanks such as [DATE] and the word 'placeholder' does not appear.",
+      "how_to_check": "head -n 1 nda-draft.md must equal the required line; grep -c '\\[' nda-draft.md must be 1 or more when nda_details was 'skip'; grep -ic placeholder nda-draft.md must print 0.",
+      "kind": "content"
+    }
+  ],
   "first_prompt": "Run the win-a-client autopilot. The client is: <describe the client>",
   "version": "1.0.0",
   "category": "launch-and-sell",

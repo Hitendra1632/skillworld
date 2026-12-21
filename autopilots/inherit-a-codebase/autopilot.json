@@ -84,6 +84,48 @@
       "documentation-and-adrs"
     ]
   },
+  "done_when": [
+    {
+      "id": "architecture-file-first-line",
+      "check": "architecture.md exists and its first line starts with \"Part covered, as given by the person:\".",
+      "how_to_check": "Open architecture.md and read line 1; run: head -n 1 architecture.md | grep -c '^Part covered, as given by the person:' (expect 1)."
+    },
+    {
+      "id": "plan-sections-present",
+      "check": "architecture.md contains the plan headings Open in full, Open in part and Search only, plus a total line count and a Will not do list.",
+      "how_to_check": "Run grep -n -E 'Open in full|Open in part|Search only|Will not do' architecture.md and confirm all four appear; confirm a line count figure is stated."
+    },
+    {
+      "id": "architecture-run-order-and-test",
+      "check": "architecture.md has a Run order section and a test command marked [not run], and Data flow is at most 5 sentences.",
+      "how_to_check": "Open architecture.md; grep -n -i 'run order' and grep -n '\\[not run\\]'; count the sentences in the Data flow section (expect 5 or fewer)."
+    },
+    {
+      "id": "risk-list-structure-and-count",
+      "check": "risk-list.md has Confirmed and To confirm sections, a What is already good section, a stated threat model, and ends with a count line whose numbers match the numbered findings.",
+      "how_to_check": "Open risk-list.md; grep -n -E 'Confirmed|To confirm|What is already good|threat model'; count numbered findings under each heading and compare with the final count line."
+    },
+    {
+      "id": "risk-citations-match-code",
+      "check": "Every Confirmed finding in risk-list.md cites a file and line number, and the quoted code appears on those lines in the project.",
+      "how_to_check": "For each Confirmed finding, run sed -n '<start>,<end>p' <file> under project_path and confirm the quoted code is there; any mismatch fails."
+    },
+    {
+      "id": "to-confirm-markers-and-no-tool-claims",
+      "check": "Every To confirm item and every claim about a tool or git flag behaviour carries a [to confirm] marker; no Confirmed item states tool behaviour not visible in the files.",
+      "how_to_check": "grep -n -i -E 'could|may|can ' risk-list.md and check each hit sits under To confirm or carries [to confirm]; read Confirmed items for tool or flag claims."
+    },
+    {
+      "id": "ideas-limit-and-links",
+      "check": "improvement-ideas.md has at most 5 ideas and each names a risk number from risk-list.md or a file path that exists under project_path.",
+      "how_to_check": "Count the idea headings in improvement-ideas.md (expect 5 or fewer); for each, confirm the cited risk number exists in risk-list.md or run ls on the cited file."
+    },
+    {
+      "id": "guide-run-order-matches",
+      "check": "onboarding-guide.md exists, ends at First tasks, and its How to run it section lists every step name from architecture.md Run order in the same order with none dropped.",
+      "how_to_check": "Extract step names from the Run order section of architecture.md and from How to run it in onboarding-guide.md and diff them (expect identical order); confirm First tasks is the last heading."
+    }
+  ],
   "first_prompt": "Run the inherit-a-codebase autopilot for the project at: <path>",
   "version": "1.0.0",
   "category": "build-software",

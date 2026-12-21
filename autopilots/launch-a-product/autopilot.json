@@ -158,5 +158,55 @@
         "positioning.md": "product_brief"
       }
     }
+  ],
+  "done_when": [
+    {
+      "id": "outputs-exist",
+      "check": "All seven outputs exist in ./launch-a-product-output/ and are non-empty: concept.md, competitors.md, positioning.md, launch-plan.md, landing-page-copy.md, launch-posts.md, and pitch-deck.pptx (or pitch-deck.md when no slide builder was available).",
+      "how_to_check": "ls -l ./launch-a-product-output/ and confirm each file has size > 0",
+      "kind": "file"
+    },
+    {
+      "id": "deck-slide-count",
+      "check": "The pitch deck has at most 8 slides, and the promise from positioning.md appears on exactly one slide.",
+      "how_to_check": "python-pptx: len(Presentation(path).slides) <= 8 and count slides whose text contains the promise sentence (for pitch-deck.md, count top-level slide headings)",
+      "kind": "count"
+    },
+    {
+      "id": "no-bare-placeholders",
+      "check": "Every unresolved fact in the outputs carries a tag ([to confirm], [ADD], [link], [date], [example] or [feature status at posting time: to confirm]); the positioning Promise line is not left as [pending choice].",
+      "how_to_check": "grep -n 'pending choice' positioning.md returns nothing; grep -n '\\[' on all .md files and check each bracket is one of the listed tags",
+      "kind": "content"
+    },
+    {
+      "id": "price-not-invented",
+      "check": "If the price_idea input was skipped or undecided, landing-page-copy.md and launch-posts.md contain 'Price: [to confirm]' and no currency amount or 'free' offer; if given, any price shown matches the input exactly.",
+      "how_to_check": "grep -nE '[$€£]|free' landing-page-copy.md launch-posts.md and compare each hit to the price_idea input text",
+      "kind": "match"
+    },
+    {
+      "id": "timeline-dates-consistent",
+      "check": "Every date in landing-page-copy.md and launch-posts.md is written 'about ... (suggested)' or 'Early access date to be announced' when no timeline was given, and none is earlier than the landing page go-live phase in launch-plan.md.",
+      "how_to_check": "grep -nEi 'date|week|about' on the three files and compare each date with the phase dates in launch-plan.md",
+      "kind": "match"
+    },
+    {
+      "id": "no-invented-motive-or-claims",
+      "check": "landing-page-copy.md and launch-posts.md contain no sentence giving a reason the maker is building it, no 'I think' line, and no market-wide claim ('most apps', 'everyone') unless the same words appear in product_brief or the user's answers.",
+      "how_to_check": "grep -nEi \"i think|to find out|most apps|everyone|on my own|alone\" on both files; for each hit, search for the same wording in the user's inputs",
+      "kind": "content"
+    },
+    {
+      "id": "posts-self-contained",
+      "check": "Every post in launch-posts.md states what the product is or does and is labelled with its phase from launch-plan.md; no post says 'is here', 'is live' or 'now available' unless launch-plan.md says early access has started.",
+      "how_to_check": "open launch-posts.md, check each post for a phase label and a description, and grep -nEi 'is here|is live|now available'",
+      "kind": "content"
+    },
+    {
+      "id": "user-terms-and-no-agents-dir",
+      "check": "Product and competitor names in the outputs appear exactly as the user typed them in the inputs, and no .agents/ directory was created.",
+      "how_to_check": "grep each name from product_brief and known_competitors across outputs for exact spelling; ls -a ./launch-a-product-output/ and the working directory shows no .agents/",
+      "kind": "match"
+    }
   ]
 }

@@ -42,6 +42,19 @@ Never skip a step silently.
 
 - Step `questionnaire`: if `to-questionnaire` is unavailable, use `doc-coauthoring`.
 
+## Done when
+
+The job is finished only when every check below holds. These are the checks the independent judge uses at the end, so work towards them as you go and do not call the job done early:
+
+- `outputs-exist`: syllabus.md, lesson-one-plan.md, feedback-questionnaire.md and either lesson-one-slides.pptx or lesson-one-slides.md exist and are non-empty. Check it by: Run ls -l on the output folder and confirm each named file has size > 0.
+- `session-count-matches-input`: syllabus.md lists exactly as many sessions as course_length states (or 4 sessions of 60 minutes marked [to confirm] when skipped), each with one goal. Check it by: Compare course_length in the user's inputs with the count of session headings (grep -ci '^#.*session' syllabus.md) and check each has one goal line; if skipped, confirm 4 x 60 min appears with [to confirm].
+- `no-unmarked-gaps`: Every fact not given in the inputs (dates, names, links, materials, room facts, durations) in the three .md files is marked [to confirm] or [ADD]; no invented names, dates or links. Check it by: grep -nE 'https?://|www\.' on the .md files and confirm every hit appears in the user's inputs; grep -c '\[to confirm\]\|\[ADD\]' to see gaps are marked; check materials rows in lesson-one-plan.md list only items named in the inputs, all else [ADD].
+- `plan-minutes-add-up`: The minute-by-minute rows in lesson-one-plan.md sum to the session length, and the last row is handing out the feedback form, proposed 5 minutes marked [to confirm]. Check it by: Extract the minutes column from lesson-one-plan.md, sum it (python3) and compare with the session length in course_length or syllabus.md; read the final row for the feedback form and 5 minutes [to confirm].
+- `questionnaire-length-anonymous`: feedback-questionnaire.md has 4 to 6 questions, asks no names, emails or identifying details, and uses '(write your answer here)' on open questions with no bare '>'. Check it by: Count numbered questions in feedback-questionnaire.md (must be 4-6); grep -inE 'name|email|e-mail|phone' for identity requests; grep -n '^>' must return nothing; grep -c 'write your answer here' must be at least 1 if any open question exists.
+- `slides-limits`: Each slide in lesson-one-slides.pptx (or each '## Slide' in the .md fallback) has at most 3 bullets and has speaker notes of one or two sentences. Check it by: Open the .pptx with python-pptx (python3 -c) and count bullet paragraphs and notes sentences per slide; for the .md fallback count '- ' lines under each '## Slide' and sentences under 'Speaker notes'.
+- `slides-only-from-plan`: Slide titles and notes introduce no topic, activity or time that is absent from lesson-one-plan.md, and any [ADD] gaps appear in notes only, not on slide bodies. Check it by: Dump slide text and notes with python-pptx and compare each slide's topic and minutes against rows in lesson-one-plan.md; grep '\[ADD\]' in slide body text must return nothing (notes only).
+- `fallback-labelled`: If no .pptx was produced, lesson-one-slides.md exists and its first heading says 'SIMULATED slides outline'. Check it by: If lesson-one-slides.pptx is absent, run head -n 3 lesson-one-slides.md and grep for 'SIMULATED slides outline'; if the .pptx exists, this check passes.
+
 ## Output
 
 - `syllabus.md`

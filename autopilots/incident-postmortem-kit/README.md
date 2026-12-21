@@ -10,6 +10,18 @@ After an outage or bug, turn the timeline you paste into a blameless postmortem,
 2. **incident-runbook-templates** (wshobson): Write a short runbook so the next person on call can handle this kind of incident without guessing.
 3. **documentation-and-adrs** (addyosmani): Turn the postmortem's open questions and [to confirm] items into a short list of follow-up actions, note which docs need updating, and end with the one action to do first.
 
+## Done when
+
+Every check must hold before the job counts as done:
+
+- `three-files-exist`: postmortem.md, runbook.md and action-items.md all exist in the output folder and are not empty. Check it by: Run ls -l on the output folder and confirm all three files are present with size above 0 bytes.
+- `no-unmarked-unknowns`: Every figure, owner, due date, command or threshold not given in the user's inputs is written as [to confirm] or [ADD], and none is invented. Check it by: Run grep -n on the three files for numbers, names, dates, commands and thresholds; compare each against the user's inputs, and flag any not found in the inputs that lacks [to confirm] or [ADD].
+- `error-start-not-invented`: Where the user did not state when the errors began, postmortem.md says 'start not known' and does not use began, started or 'after <deploy>' for the errors. Check it by: Run grep -n -i -E 'began|started|start not known' postmortem.md and check each hit against the timeline input.
+- `cause-not-overstated`: If cause_evidence is empty or 'not yet', postmortem.md contains 'Cause not yet confirmed' and does not state any cause as proved. Check it by: Open the cause_evidence input; run grep -n -i 'Cause not yet confirmed' postmortem.md and grep -n -i -E 'caused by|root cause|because' postmortem.md and read each hit.
+- `no-invented-roles`: postmortem.md and runbook.md name only people and channels that appear in the user's inputs, and add no invented role or team. Check it by: Run grep -n -i -E 'on-call|engineer|team|lead|owner|SRE' on both files; each hit must match wording in the inputs or the file fails.
+- `actions-trace-to-open-questions`: action-items.md starts with a verdict line, its table has columns action, why, owner, due with owner and due marked [to confirm], and ends with a line starting 'Next action:' naming action 1. Check it by: Open action-items.md; check the first line is a verdict, count table columns, grep -n '\[to confirm\]' for owner and due cells, and grep -n '^Next action:' for the last line.
+- `runbook-sections`: runbook.md has the sections how to spot it, first checks and numbered fixes, and no fix is numbered unless recovery followed it. Check it by: Run grep -n -i -E 'spot|first checks|fix' runbook.md; compare each numbered fix with the timeline input to confirm recovery followed it.
+
 ## Try it
 
 > Run the incident-postmortem-kit autopilot. Here is the timeline of what happened: <paste your notes>

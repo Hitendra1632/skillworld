@@ -13,6 +13,7 @@
     "outputs",
     "steps",
     "fallbacks",
+    "done_when",
     "first_prompt",
     "version"
   ],
@@ -131,6 +132,43 @@
     },
     "fallbacks": {
       "type": "object"
+    },
+    "done_when": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "description": "Objective, checkable conditions that must all hold before the job counts as done. The judge (autopilots/_judge) checks each one with tools. No taste words like 'looks good'.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "check",
+          "how_to_check"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "minLength": 3,
+            "description": "kebab-case, unique within the autopilot; used in the failure fingerprint slug:step:check-id"
+          },
+          "check": {
+            "type": "string",
+            "minLength": 12,
+            "description": "One objective sentence that is true or false: a file exists, a length, a count, no unmarked [to confirm], a test passes, a number matches the input."
+          },
+          "how_to_check": {
+            "type": "string",
+            "minLength": 3,
+            "description": "The tool, command or action that proves it, e.g. ffprobe duration, pytest, grep, open the file."
+          },
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Optional tag such as file, length, count, content, format, test, match, media."
+          }
+        }
+      }
     },
     "first_prompt": {
       "type": "string"

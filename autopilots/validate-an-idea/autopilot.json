@@ -98,6 +98,56 @@
       "competitor-profiling"
     ]
   },
+  "done_when": [
+    {
+      "id": "all-outputs-exist",
+      "check": "All five output files (clarified-idea.md, demand-check.md, competitors.md, pricing.md, validation-report.md) exist in the output folder and none is empty.",
+      "how_to_check": "Run ls -l on the output folder and confirm each of the five names is present with size greater than 0 bytes.",
+      "kind": "file"
+    },
+    {
+      "id": "key-and-markers-defined",
+      "check": "Each of demand-check.md, competitors.md, pricing.md and validation-report.md starts with a 2-line key that defines [to confirm] and [hypothesis].",
+      "how_to_check": "Open each of the four files and check that the first lines before the first heading are a key explaining both markers; grep -c for '[to confirm]' and '[hypothesis]' in those lines.",
+      "kind": "content"
+    },
+    {
+      "id": "no-invented-competitors",
+      "check": "Every competitor, app or price named in competitors.md appears in the known_competitors input or the customer_notes input, or is marked [to confirm]; no unmarked invented names or prices.",
+      "how_to_check": "Compare each proper noun and figure in competitors.md against the user's known_competitors text with grep; any name absent from the inputs must sit on a line containing [to confirm].",
+      "kind": "content"
+    },
+    {
+      "id": "demand-claims-labelled",
+      "check": "demand-check.md contains the headings Who wants this, Why they would pay, Single remarks not evidence, Risks, Questions to ask customers and First 3 things to find out, and every claim not found in the idea or customer_notes carries [to confirm] or [hypothesis].",
+      "how_to_check": "grep -n for the six headings; then compare the file's claims line by line with the idea and customer_notes inputs and check each unsupported line has a [to confirm] or [hypothesis] tag. Also grep that the phrase '(from the idea)' does not appear.",
+      "kind": "content"
+    },
+    {
+      "id": "pricing-figures-match",
+      "check": "Every currency figure in pricing.md and validation-report.md that comes from the user's inputs matches the input exactly, any price range is tagged [hypothesis], and the same figure is identical in every output file that mentions it.",
+      "how_to_check": "grep -E for currency symbols, 'pounds' and digits across all output files; compare each against the idea and customer_notes inputs, confirm the range line contains [hypothesis], and diff the repeated figure across files.",
+      "kind": "match"
+    },
+    {
+      "id": "verdict-is-valid",
+      "check": "validation-report.md states exactly one verdict, which is Go, No-go, or Not yet with a named test and a pass mark labelled as the assistant's suggestion.",
+      "how_to_check": "grep -n -E 'Go|No-go|Not yet' validation-report.md, confirm exactly one verdict line, and for Not yet confirm a test and a pass mark marked as a suggestion are present.",
+      "kind": "content"
+    },
+    {
+      "id": "report-length-and-sections",
+      "check": "validation-report.md is one page of at most 450 words and contains a verdict, evidence, exactly three risks, a next test, a single next action and a Files list with a full folder path for each of the five outputs.",
+      "how_to_check": "Run wc -w validation-report.md (must be 450 or fewer); grep for the section headings; count the risks; check the Files list names all five outputs with absolute or full folder paths.",
+      "kind": "count"
+    },
+    {
+      "id": "no-skill-mentions",
+      "check": "None of the output files mentions skill names or swaps (for example interview-me, before-you-build, competitive-landscape, competitor-profiling, pricing skill, doc-coauthoring).",
+      "how_to_check": "grep -n -i -E 'interview-me|before-you-build|competitive-landscape|competitor-profiling|doc-coauthoring|skill' across all five output files and confirm zero matches.",
+      "kind": "content"
+    }
+  ],
   "first_prompt": "Run the validate-an-idea autopilot for: <my idea>",
   "version": "1.0.0",
   "category": "start-and-validate",
