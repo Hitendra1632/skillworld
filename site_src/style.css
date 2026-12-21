@@ -70,7 +70,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .tag{background:var(--tint);color:var(--ink);padding:3px 10px;border-radius:99px;font-weight:500}.rank{background:var(--acc-soft);color:var(--acc-fg);padding:3px 10px;border-radius:99px;font-weight:700}
 .ribbon{position:absolute;top:14px;right:-1px;background:var(--acc);color:var(--acc-ink);font:700 .7rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:8px 0 0 8px}
 .btn{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 .98rem Inter,system-ui,sans-serif;background:var(--acc);color:var(--acc-ink);border:0;border-radius:12px;padding:12px 20px;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s}
-.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn svg{width:18px;height:18px}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.ghost:hover{border-color:var(--acc);color:var(--acc-fg)}
+.btn:hover{filter:brightness(.93);transform:translateY(-1px)}.btn svg{width:18px;height:18px}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.ghost:hover{border-color:var(--acc);color:var(--acc-fg)}
 .btn.done{background:var(--ok);color:var(--ok-ink)}.btn.done svg path{stroke-dasharray:24;animation:draw .4s ease forwards}@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
 .empty{padding:40px;text-align:center;color:var(--mut);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
 /* install */
