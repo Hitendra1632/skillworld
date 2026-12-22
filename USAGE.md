@@ -52,6 +52,8 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
+| springboot-security.zip | 1 | 1 | 1 |
+| vpe-advisor.zip | 1 | 1 | 1 |
 | 13c-metabolic-flux.zip | 0 | 0 | 0 |
 | 3d-web-experience.zip | 0 | 0 | 0 |
 | ab-testing.zip | 0 | 0 | 0 |
@@ -59,9 +61,7 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | ad-creative.zip | 0 | 0 | 0 |
 | aeon.zip | 0 | 0 | 0 |
 | agent-development.zip | 0 | 0 | 0 |
-| ai-behavior-trees-utility-ai.zip | 0 | 0 | 0 |
-| ai-security.zip | 0 | 0 | 0 |
-| ai-seo.zip | 0 | 0 | 0 |
+| agent-self-evaluation.zip | 0 | 0 | 0 |
 
 ## Connecting your tools (optional)
 
