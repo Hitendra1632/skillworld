@@ -6,7 +6,7 @@
 - **You get:** Guidance and example patterns for authentication and permissions.
 - **Needs:** nothing
 - **Level:** engineer
-- **Score:** 82.5/100
+- **Score:** 82.6/100
 
 **Try this in Claude:**
 

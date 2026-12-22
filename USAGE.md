@@ -1,6 +1,6 @@
 # Usage
 
-Download counts for the `skills-latest` release assets, recorded daily (last update 2026-12-21).
+Download counts for the `skills-latest` release assets, recorded daily (last update 2026-12-22).
 Counts are totals reported by GitHub for each file. No individual is tracked, and there are no cookies or analytics on the site.
 
 ## Top autopilots

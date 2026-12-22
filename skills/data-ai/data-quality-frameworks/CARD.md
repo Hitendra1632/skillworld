@@ -6,7 +6,7 @@
 - **You get:** Validation rules and data contracts for your data.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 85.8/100
+- **Score:** 85.1/100
 
 **Try this in Claude:**
 

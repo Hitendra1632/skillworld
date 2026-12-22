@@ -6,4 +6,4 @@ Vendored by skillworld from **[gamedev-skills/awesome-gamedev-agent-skills](http
 |---|---|---|---|---|---|---|
 | **86.0** | 14.0/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
-Rank 5 in Game Development. Beat 0 similar skill(s).
+Rank 9 in Game Development. Beat 0 similar skill(s).

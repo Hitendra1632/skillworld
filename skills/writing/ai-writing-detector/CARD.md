@@ -6,7 +6,7 @@
 - **You get:** A score and list of flagged patterns.
 - **Needs:** code execution
 - **Level:** beginner
-- **Score:** 78.9/100
+- **Score:** 79.0/100
 
 **Try this in Claude:**
 

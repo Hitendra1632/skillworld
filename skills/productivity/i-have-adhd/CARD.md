@@ -6,7 +6,7 @@
 - **You get:** A short answer that leads with the next action and numbered steps.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 89.9/100
+- **Score:** 90.0/100
 
 **Try this in Claude:**
 

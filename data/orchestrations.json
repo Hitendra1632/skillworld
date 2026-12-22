@@ -149,7 +149,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/codebase-health-workflow.zip",
   "bytes": 723845,
-  "sha256": "5277150ba65a9e3249979c85dc5a99901489256078d79d4f69e5931236de2731",
+  "sha256": "04e794dcf5de12072837fa2969de206b371275e2a68e2c2a3a64c3140bff4517",
   "conductor_zip": "dist/flows/conductors/flow-codebase-health.zip",
   "conductor_sha256": "e94fd91131a4f262d718007d29d69b0be675a1dc5b55d81fd12b50b5eeb5f939",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/codebase-health-workflow.zip"
@@ -291,197 +291,11 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/content-engine-workflow.zip",
-  "bytes": 603350,
-  "sha256": "c5340e4c6262ee6be533b0a1c63f1b7351ec9d0b40553fb77f3a7b354425bb60",
+  "bytes": 603351,
+  "sha256": "73af013c7f783fd17d4fd0573761c2115ba01941928e4b9372df6d2f1951ad72",
   "conductor_zip": "dist/flows/conductors/flow-content-engine.zip",
   "conductor_sha256": "a2cf58b3a3eb31ddf8f161f95b29adafd1814a1fa294830220a09f65f7eda3f8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-engine-workflow.zip"
- },
- {
-  "slug": "first-ten-customers",
-  "title": "First ten customers",
-  "one_liner": "Find your first ten paying customers: who to target, what to offer, outreach messages, call questions, proposals and a weekly pipeline review.",
-  "audience": "founder",
-  "duration": "3 weeks, about 30 min a day",
-  "needs": [
-   "code execution"
-  ],
-  "inputs": [
-   {
-    "name": "product",
-    "ask": "What do you sell, and what problem does it solve?",
-    "required": true
-   },
-   {
-    "name": "price_idea",
-    "ask": "Roughly what do you plan to charge?",
-    "required": false
-   }
-  ],
-  "first_prompt": "Run the first-ten-customers workflow for: <describe what I sell>",
-  "version": "1.0.0",
-  "stages": [
-   {
-    "id": "buyer",
-    "title": "Pick who to go after",
-    "goal": "Describe the ideal first customer in plain terms.",
-    "run": [
-     {
-      "skill": "product-marketing",
-      "goal": "Describe the product and positioning in a page."
-     },
-     {
-      "skill": "customer-research",
-      "goal": "Describe the ideal first customer."
-     },
-     {
-      "skill": "interview-me",
-      "goal": "Sharpen the buyer description with the person."
-     }
-    ],
-    "saves": [
-     "buyer.md"
-    ]
-   },
-   {
-    "id": "offer",
-    "title": "Make the offer",
-    "parallel": true,
-    "run": [
-     {
-      "skill": "offers"
-     },
-     {
-      "skill": "pricing",
-      "goal": "Pricing for a product or service that has no customers yet."
-     }
-    ],
-    "saves": [
-     "offer.md",
-     "pricing.md"
-    ],
-    "gate": {
-     "ask": "Happy with this offer, or rework it?",
-     "options": {
-      "happy": "outreach-kit",
-      "rework": "offer"
-     }
-    }
-   },
-   {
-    "id": "outreach-kit",
-    "title": "Outreach kit",
-    "goal": "Messages the person sends themselves.",
-    "parallel": true,
-    "run": [
-     {
-      "skill": "copywriting",
-      "goal": "Write cold and warm outreach messages and follow-ups."
-     },
-     {
-      "skill": "sales-enablement",
-      "goal": "One-page sales sheet and call script."
-     },
-     {
-      "skill": "lead-magnets",
-      "goal": "One simple lead magnet idea."
-     }
-    ],
-    "saves": [
-     "outreach.md",
-     "sales-sheet.md",
-     "lead-magnet.md"
-    ]
-   },
-   {
-    "id": "discovery",
-    "title": "Prepare discovery calls",
-    "run": [
-     {
-      "skill": "customer-research",
-      "goal": "Write the discovery call questions for the buyer in buyer.md. Output is a file of questions, not an interview."
-     }
-    ],
-    "saves": [
-     "call-questions.md"
-    ]
-   },
-   {
-    "id": "proposal",
-    "title": "Proposal when a lead is ready",
-    "run": [
-     {
-      "autopilot": "win-a-client"
-     }
-    ],
-    "saves": [
-     "proposal.md"
-    ],
-    "gate": {
-     "ask": "Another lead to write for, or move on to the weekly review?",
-     "options": {
-      "another": "proposal",
-      "review": "pipeline-review"
-     }
-    }
-   },
-   {
-    "id": "pipeline-review",
-    "title": "Every week: pipeline review",
-    "repeat": "weekly",
-    "run": [
-     {
-      "skill": "revops",
-      "goal": "Review the list of leads, stages and next actions."
-     }
-    ],
-    "saves": [
-     "pipeline-review.md"
-    ]
-   }
-  ],
-  "autopilots": [
-   "win-a-client"
-  ],
-  "skills": [
-   "customer-research",
-   "offers",
-   "pricing",
-   "doc-coauthoring",
-   "docx",
-   "draft-nda",
-   "product-marketing",
-   "interview-me",
-   "copywriting",
-   "sales-enablement",
-   "lead-magnets",
-   "revops"
-  ],
-  "install_items": [
-   "autopilots/autopilot-win-a-client",
-   "autopilots/autopilot-judge",
-   "customer-research",
-   "offers",
-   "pricing",
-   "doc-coauthoring",
-   "docx",
-   "draft-nda",
-   "product-marketing",
-   "interview-me",
-   "copywriting",
-   "sales-enablement",
-   "lead-magnets",
-   "revops"
-  ],
-  "judge": "autopilot-judge",
-  "has_example": true,
-  "sensitive": true,
-  "zip_file": "dist/flows/first-ten-customers-workflow.zip",
-  "bytes": 464235,
-  "sha256": "1d78dec0a4a2dcdb4acdb318bed4c955cb25f14e50d74355fa793b587dcb4a61",
-  "conductor_zip": "dist/flows/conductors/flow-first-ten-customers.zip",
-  "conductor_sha256": "9cdd96f4793b652654bbfcfae373aa381483dc8cb444236bfff4847b639ad007",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/first-ten-customers-workflow.zip"
  },
  {
   "slug": "freelance-launch",
@@ -642,8 +456,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/freelance-launch-workflow.zip",
-  "bytes": 3243119,
-  "sha256": "351f4c62f6964b00509b0e1a4b2586c45589191c9ac97852f4a6e67d3983d92b",
+  "bytes": 3243129,
+  "sha256": "64971f248826a49e2541451e4d40aa2bbf6525fc22587776edf21d0236e8ff6d",
   "conductor_zip": "dist/flows/conductors/flow-freelance-launch.zip",
   "conductor_sha256": "63041fe43320fe2998f789de5fad45ee7432b0049d750e9b7fb15f2afee3f800",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/freelance-launch-workflow.zip"
@@ -846,7 +660,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/idea-to-shipped-app-workflow.zip",
   "bytes": 193264,
-  "sha256": "a5c9a8667b1bd9b23955f049ddf0e152967165a8e839bf32a78e521fb193b23c",
+  "sha256": "32659486572d7d36c6be0c58abcf9161528575f38bb305581862c3a342a32e34",
   "conductor_zip": "dist/flows/conductors/flow-idea-to-shipped-app.zip",
   "conductor_sha256": "a4bb0fce44ce0853e7a68c5ea54674910b44ce33eb77510bc5de5f9deb889938",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-shipped-app-workflow.zip"
@@ -1014,8 +828,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/raise-a-seed-round-workflow.zip",
-  "bytes": 670861,
-  "sha256": "af18e3e202459e99abaacc3e9046711b0e1cde1cc30077c04f34cbafbee1e5f1",
+  "bytes": 670933,
+  "sha256": "dac592eed912b5f1b4b144cc96921519e2c78ce67ee351b065f945d2f877dfe8",
   "conductor_zip": "dist/flows/conductors/flow-raise-a-seed-round.zip",
   "conductor_sha256": "c2bc63662fb160b8ca6cf6abe1f329d956a44112008b81687d7d304ef0a0a10e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/raise-a-seed-round-workflow.zip"
@@ -1198,8 +1012,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/thesis-or-long-paper-workflow.zip",
-  "bytes": 838117,
-  "sha256": "be372e5317bc7d54719595d0d56bde97273342d7e7552df9d2ff94221949e38b",
+  "bytes": 838132,
+  "sha256": "bbd44998b78ead935c886f4fe79ded89af22fe2ebd505b78b29c6a40bd2c9d82",
   "conductor_zip": "dist/flows/conductors/flow-thesis-or-long-paper.zip",
   "conductor_sha256": "1ed084d4cb4dfd6a90389ec60457242b254f91368a43c435a2e42cf742b45399",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/thesis-or-long-paper-workflow.zip"
@@ -1394,8 +1208,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/zero-to-launch-workflow.zip",
-  "bytes": 3430252,
-  "sha256": "8504cb3a7689093eebf8d096f54bf663cb6ebd5e9501ac5c17aeeca38a7ca263",
+  "bytes": 3430255,
+  "sha256": "ea59c2b73a171ca7b82bb0307c5a86e9998b028e2caf0d3ba27ca5311a7aa50b",
   "conductor_zip": "dist/flows/conductors/flow-zero-to-launch.zip",
   "conductor_sha256": "d4b80eed1e76f2fe9f922033d1eed856b46d86572b44c0fd8682f1396b573d02",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/zero-to-launch-workflow.zip"
