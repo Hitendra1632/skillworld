@@ -6,4 +6,4 @@ Vendored by skillworld from **[zhouxiaoka/autoclip](https://github.com/zhouxiaok
 |---|---|---|---|---|---|---|
 | **73.9** | 16.9/25 | 10.0/10 | 11/15 | 19.0/30 | 15/15 | 2/5 |
 
-Rank 50 in Media, Video & Audio. Beat 0 similar skill(s).
+Rank 51 in Media, Video & Audio. Beat 0 similar skill(s).

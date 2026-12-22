@@ -6,6 +6,6 @@ Vendored by skillworld from **[arpitg1304/robotics-agent-skills](https://github.
 |---|---|---|---|---|---|---|
 | **74.8** | 4.8/25 | 10.0/10 | 15/15 | 30/30 | 13/15 | 2/5 |
 
-Rank 7 in Robotics & Hardware. Beat 0 similar skill(s).
+Rank 8 in Robotics & Hardware. Beat 0 similar skill(s).
 
 **Review before use:** uses sudo

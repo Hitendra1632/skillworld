@@ -129,7 +129,7 @@ The sidecar extends frontmatter with what Stitch's schema cannot hold: tonal ram
 After writing or reviewing `.impeccable/design.json` against the final `DESIGN.md`, stamp its content fingerprint:
 
 ```bash
-"<skill-base-dir>/scripts/impeccable" design-sidecar stamp
+.claude/skills/impeccable/scripts/impeccable design-sidecar stamp
 ```
 
 Pass the same `--target <path>` used for context when documenting a specific workspace. This engine step writes `designMdFingerprint` (SHA-256 of `DESIGN.md` with CRLF normalized to LF); do not compute or invent the digest yourself, run it after the last `DESIGN.md` edit, and never run it merely to dismiss a stale warning without reviewing the sidecar. Seed mode skips both `.impeccable/design.json` and this command.
