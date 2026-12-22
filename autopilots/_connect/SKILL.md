@@ -40,7 +40,7 @@ If anything is missing, send **one** message with three parts. Use the multiple-
 
 1. "Already connected: Stripe ✓, GitHub ✓. I'll use them (read-only)." (Leave this out if nothing is connected.)
 2. "These would make the result better:" then one line per missing connection: its name, what it `unlocks`, and its `how_to_connect` line for **this** runtime (`claude_ai`, `claude_code`, `codex`, `gemini_cli` or `chatgpt`). If that line is null, say it can't be connected here.
-3. "Connect any you like and say 'done', or say 'skip' and I'll use: <each missing connection's `without_it`>."
+3. "Connect any you like and say 'done', or say 'skip'. Then, instead:" followed by one line per missing connection, "<name>: <without_it>". The `without_it` sentence says what you do ("Asks you to paste..."), so keep it after the name and do not splice it into "I'll use". If the person's answers show it cannot apply (a new business has no last month), adapt it.
 
 If nothing is missing, say the first part only and carry on.
 
