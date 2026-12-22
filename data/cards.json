@@ -780,8 +780,7 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "fc3e4794bef9803a27457a3f6c3c5b2392dea4c6f5852f16d4f2ec940482bc9e",
-  "stale": true
+  "source_hash": "7115ea55a1cbcf0571fd781cb33ff7ecf3b87f63f04886ef62d80df8aeea89db"
  },
  {
   "name": "canvas-design",
@@ -3667,16 +3666,16 @@
  },
  {
   "name": "seo-image-gen",
-  "one_liner": "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product…",
-  "who_its_for": "See the description",
-  "try_this": "Use the seo-image-gen skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Makes images for search and social sharing: previews, blog headers and product shots.",
+  "who_its_for": "Site owners and marketers who need SEO images",
+  "try_this": "Make a social preview image for my blog post about <topic>.",
+  "you_get": "Generated image files sized for the use you name.",
   "needs": [
-   "code execution"
+   "code execution",
+   "the nanobanana MCP server (Gemini images)"
   ],
-  "level": "intermediate",
-  "source_hash": "c7e4f7e8e6eede6d99c47d7a446815b5737137494583e1401b1a9b48aafbf3a5",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "c7e4f7e8e6eede6d99c47d7a446815b5737137494583e1401b1a9b48aafbf3a5"
  },
  {
   "name": "seo-geo",

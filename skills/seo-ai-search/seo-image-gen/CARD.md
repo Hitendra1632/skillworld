@@ -1,16 +1,16 @@
 # seo-image-gen
 
-**AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product…**
+**Makes images for search and social sharing: previews, blog headers and product shots.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Site owners and marketers who need SEO images
+- **You get:** Generated image files sized for the use you name.
+- **Needs:** code execution, the nanobanana MCP server (Gemini images)
+- **Level:** engineer
 - **Score:** 92.9/100
 
 **Try this in Claude:**
 
-> Use the seo-image-gen skill to help me with: <your task>
+> Make a social preview image for my blog post about <topic>.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
