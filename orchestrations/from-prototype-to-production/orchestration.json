@@ -1,0 +1,113 @@
+{
+ "slug": "from-prototype-to-production",
+ "title": "From prototype to production",
+ "audience": "developer",
+ "duration": "1 week, about an hour a day",
+ "needs": [
+  "code execution",
+  "a terminal",
+  "your project folder"
+ ],
+ "one_liner": "Take a working prototype to a tested feature, a live deployment, a security check and, if there is one, a mobile release.",
+ "inputs": [
+  {
+   "name": "project_path",
+   "ask": "Where is your project folder?",
+   "required": true
+  },
+  {
+   "name": "feature_request",
+   "ask": "What is the one feature that must work before this goes live?",
+   "required": true
+  },
+  {
+   "name": "mobile",
+   "ask": "Is there a mobile app to release too? Say yes or no.",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the from-prototype-to-production workflow for: <my project folder>",
+ "version": "1.0.0",
+ "stages": [
+  {
+   "id": "feature",
+   "title": "Finish the feature",
+   "goal": "The one feature that must work is built and tested.",
+   "run": [
+    {
+     "autopilot": "ship-a-feature"
+    }
+   ],
+   "saves": [
+    "spec.md",
+    "review.md"
+   ],
+   "gate": {
+    "ask": "Is the feature good enough to deploy?",
+    "options": {
+     "go": "deploy",
+     "fix": "feature",
+     "stop": "END"
+    }
+   }
+  },
+  {
+   "id": "deploy",
+   "title": "Put it online",
+   "goal": "A checked pipeline, a health check and a written way to roll back.",
+   "run": [
+    {
+     "autopilot": "deploy-my-app"
+    }
+   ],
+   "saves": [
+    "ci.yml",
+    "rollback.md"
+   ],
+   "gate": {
+    "ask": "Deployment prepared. Go on to the security check? Nothing is deployed to production without your yes.",
+    "options": {
+     "go": "secure",
+     "fix": "deploy",
+     "stop": "END"
+    }
+   }
+  },
+  {
+   "id": "secure",
+   "title": "Check security",
+   "goal": "Find and fix the obvious risks before real people use it.",
+   "run": [
+    {
+     "autopilot": "pre-launch-security-check"
+    }
+   ],
+   "saves": [
+    "security-findings.md",
+    "prelaunch-checklist.md"
+   ],
+   "gate": {
+    "ask": "Is there a mobile app to release as well?",
+    "options": {
+     "yes": "mobile",
+     "no": "END",
+     "fix": "secure"
+    }
+   }
+  },
+  {
+   "id": "mobile",
+   "title": "Release the mobile app",
+   "goal": "Only when there is a mobile app: build, screenshots, listing and release notes.",
+   "run": [
+    {
+     "autopilot": "ship-a-mobile-release"
+    }
+   ],
+   "saves": [
+    "release-notes.md",
+    "store-listing.md"
+   ]
+  }
+ ]
+}

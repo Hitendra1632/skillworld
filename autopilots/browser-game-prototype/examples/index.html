@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Boat</title>
+<style>body{margin:0;background:#10131f;display:flex;justify-content:center}</style>
+</head>
+<body>
+<div id="game"></div>
+<!-- Needs a network connection to load Phaser. Pinned version; the link was not opened in this example run. -->
+<script src="https://cdn.jsdelivr.net/npm/phaser@4.3.0/dist/phaser.min.js"></script>
+<script src="rules.js"></script>
+<script>
+class Play extends Phaser.Scene {
+  constructor() { super('play'); }
+  create() {
+    this.run = Rules.create();
+    this.boat = this.add.rectangle(240, 590, 70, 24, 0xf2efe6);
+    this.physics.add.existing(this.boat);
+    this.boat.body.setCollideWorldBounds(true);
+    this.lanterns = this.physics.add.group();
+    this.rocks = this.physics.add.group();
+    this.physics.add.overlap(this.boat, this.lanterns, (boat, item) => { item.destroy(); Rules.catchLantern(this.run); });
+    this.physics.add.overlap(this.boat, this.rocks, (boat, item) => { item.destroy(); Rules.hitRock(this.run); });
+    this.cursors = this.input.keyboard.createCursorKeys();
+    this.input.keyboard.on('keydown-R', () => { if (this.run.state !== 'playing') this.scene.restart(); });
+    this.hud = this.add.text(12, 10, '', { fontSize: '18px', color: '#ffffff' });
+    this.message = this.add.text(240, 300, '', { fontSize: '28px', color: '#ffffff', align: 'center' }).setOrigin(0.5);
+    this.count = 0;
+    this.spawner = this.time.addEvent({ delay: 800, loop: true, callback: this.spawn, callbackScope: this });
+    window.__game = this; // for the test run; remove before release
+  }
+  spawn() {
+    this.count += 1;
+    const rock = this.count % 3 === 0;
+    const x = Phaser.Math.Between(30, 450);
+    const item = this.add.circle(x, -20, 16, rock ? 0x7d8597 : 0xffb347);
+    (rock ? this.rocks : this.lanterns).add(item);
+    item.body.setVelocityY(180);
+  }
+  update(time, delta) {
+    if (this.run.state !== 'playing') {
+      this.physics.pause();
+      this.spawner.paused = true;
+      this.message.setText((this.run.state === 'won' ? 'You win!' : 'You lose') + '\nPress R to play again');
+      return;
+    }
+    const dir = (this.cursors.right.isDown ? 1 : 0) - (this.cursors.left.isDown ? 1 : 0);
+    this.boat.body.setVelocityX(dir * 260);
+    for (const group of [this.lanterns, this.rocks]) {
+      group.getChildren().filter(o => o.y > 670).forEach(o => o.destroy());
+    }
+    Rules.tick(this.run, delta / 1000);
+    this.hud.setText('Lanterns ' + this.run.score + '/10   Lives ' + this.run.lives + '   Time ' + Math.ceil(this.run.timeLeft));
+  }
+}
+new Phaser.Game({ type: Phaser.AUTO, parent: 'game', width: 480, height: 640, backgroundColor: '#10131f',
+  physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 0 } } }, scene: [Play] });
+</script>
+</body>
+</html>

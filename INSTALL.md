@@ -52,10 +52,24 @@ Official help page: [Use skills in Claude](https://support.claude.com/en/article
 
 An **autopilot** is one free pack that runs a whole job (a pitch deck, an SEO audit, a proposal) using several skills in order.
 
-- **Claude app:** open the autopilot page on the website, download the ZIP, unzip it, then upload each ZIP inside (Plugins, Add, Upload plugin), starting with the one named `autopilot-...`. Then start it with `/autopilot <name>` (the start line shown on the page, for example `/autopilot launch-a-product`). Also upload `autopilot-judge.zip`: it is the independent checker every autopilot runs at the end.
+- **Claude app:** open the autopilot page on the website, download the ZIP, unzip it, then upload each ZIP inside (Plugins, Add, Upload plugin), starting with the one named `autopilot-...`. Then start it with `/autopilot <name>` (the start line shown on the page, for example `/autopilot launch-a-product`). Also upload `autopilot-connect.zip` (it asks what you can connect) and `autopilot-judge.zip`, the independent checker every autopilot runs at the end.
 - **Claude Code:** `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --autopilot launch-a-product` (see all with `--list-autopilots`), then start it in Claude Code with `/autopilot launch-a-product`. The installer also adds `autopilot-judge`, the checker that confirms the job is really done. Windows: `.\install.ps1 -Autopilot launch-a-product`.
 
 **Skill Scout** suggests an autopilot or skill when you start a big job, and installs only after your yes: `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- skill-scout`. Setup for the Claude app, ChatGPT and Gemini is in [`scout/README.md`](scout/README.md).
+
+## Connecting your tools (optional)
+
+Every autopilot first asks, once, what you can connect, so it works from your real data. Say "skip" and it uses what you paste or attach instead. It never asks for a password or key in the chat, reads only, and asks for a yes before anything is changed. Set `SKILLWORLD_CONNECT=minimal` to be asked only for what a job cannot do without, or `never` to skip the question.
+
+| Where you run it | How to add a connector |
+|---|---|
+| Claude app and claude.ai | Customize → Connectors → pick it, or + Add → Add custom connector |
+| Claude Code | `claude mcp add --transport http <name> <url>`, then `/mcp` to sign in. Command-line tools: sign in yourself, for example `gh auth login` |
+| Codex | `codex mcp add <name> --url <url>`, or `[mcp_servers.<name>]` in `config.toml` |
+| Gemini CLI | `gemini mcp add --transport http <name> <url>`, or `mcpServers` in `settings.json` |
+| ChatGPT | Settings → Plugins → pick the app → Connect |
+
+Menus change; if yours differ, follow your tool's own help page.
 
 ## Workflows
 

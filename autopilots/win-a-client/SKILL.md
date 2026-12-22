@@ -23,6 +23,11 @@ After "Before you start" and before collecting inputs, use the `autopilot-connec
 - **Gmail** (`gmail`, connector, read-write). Unlocks: Saves the cover email as a draft. Without it: Writes the cover email to a file. Detect: tool names containing gmail. Reads: Reads the threads you name. Writes: creates email drafts, never sends them; each draft needs your yes. Connect: Claude: Customize → Connectors, find Gmail and connect (or + Add → Add custom connector with its MCP address). | Claude Code: Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in. | Codex: Run `codex mcp add gmail --url <url>` with the service's MCP address. | Gemini CLI: Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. | ChatGPT: Settings → Plugins, pick Gmail if it is listed, then Connect.
 - **Google Drive** (`google-drive`, connector, read). Unlocks: Reuses your past proposals and terms. Without it: Uses the pricing and terms you type. Detect: tool names containing google_drive, google-drive, gdrive, drive__. Reads: Reads only the files and folders you name. Connect: Claude: Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address). | Claude Code: Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in. | Codex: Run `codex mcp add google-drive --url <url>` with the service's MCP address. | Gemini CLI: Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. | ChatGPT: Settings → Plugins, pick Google Drive if it is listed, then Connect.
 
+
+## Reuse earlier work
+
+Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
+- `./prospect-list-to-first-meetings-output/prospects.csv` can serve as `client_info`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

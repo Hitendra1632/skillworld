@@ -1,0 +1,247 @@
+{
+  "slug": "clean-a-messy-dataset",
+  "title": "Clean a messy dataset",
+  "one_liner": "Agree the quality rules, clean a copy of your data, and get a log of every change plus a pass or fail report.",
+  "audience": "developer",
+  "time_estimate": "30 min",
+  "needs": [
+    "code execution",
+    "a CSV, spreadsheet or read-only table"
+  ],
+  "inputs": [
+    {
+      "name": "data_file",
+      "ask": "Which data should I clean? Attach a CSV or spreadsheet file, or name a connected sheet or table. I work on a copy and never change the original.",
+      "required": true
+    },
+    {
+      "name": "data_use",
+      "ask": "What will you use the cleaned data for, and what does one row stand for? For example: 'one row is one order; I total sales by month'. 'Don't know' is fine.",
+      "required": true
+    },
+    {
+      "name": "known_rules",
+      "ask": "Anything that must be true of good data? For example: 'every order has an email' or 'dates are day first'. Say skip if not.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "data-rules.md",
+    "cleaned-data.csv",
+    "change-log.csv",
+    "quality-report.md",
+    "dataset-card.md"
+  ],
+  "steps": [
+    {
+      "id": "rules",
+      "skill": "data-quality-frameworks",
+      "goal": "Profile the data and write numbered pass or fail rules.",
+      "takes": [
+        "data_file",
+        "data_use",
+        "known_rules",
+        "conn:google-sheets",
+        "conn:database",
+        "conn:airtable"
+      ],
+      "produces": "data-rules.md",
+      "checkpoint": true,
+      "how": "Read only. Record the file's SHA-256 and row count. Number rules R1, R2, each testable by code, with today's fail count. Great Expectations or dbt not needed; plain code is fine. Ambiguous dates, units or duplicates: ask, never guess. State what will be dropped, changed, or only flagged."
+    },
+    {
+      "id": "clean",
+      "skill": "pandas-pro",
+      "goal": "Clean a copy by the approved rules.",
+      "takes": [
+        "data_file",
+        "data-rules.md"
+      ],
+      "produces": "cleaned-data.csv",
+      "checkpoint": false,
+      "how": "Save clean.py and run it. Keep a source_row column (1 is the first data row). Apply only approved rules. Never invent a value: leave it empty and flag it. Without pandas use the standard library csv module. Write back to a sheet or database never."
+    },
+    {
+      "id": "log",
+      "skill": "pandas-pro",
+      "goal": "List every dropped row and changed cell with its reason.",
+      "takes": [
+        "data_file",
+        "cleaned-data.csv",
+        "data-rules.md"
+      ],
+      "produces": "change-log.csv",
+      "checkpoint": false,
+      "how": "Columns: source_row, column, action (changed, dropped or flagged), old, new, rule, reason. Write it from the same script run that made cleaned-data.csv, not from memory. One line per changed cell; one per dropped row."
+    },
+    {
+      "id": "report",
+      "skill": "data-quality-frameworks",
+      "goal": "Re-run every rule on the cleaned data and report pass or fail.",
+      "takes": [
+        "data-rules.md",
+        "cleaned-data.csv",
+        "change-log.csv"
+      ],
+      "produces": "quality-report.md",
+      "checkpoint": false,
+      "how": "Run code, do not estimate. Table: rule, fails before, fails after, PASS or FAIL. A rule that still fails stays FAIL with the source_row numbers. Show rows in, rows dropped, rows out. Do not loosen a rule to make it pass."
+    },
+    {
+      "id": "card",
+      "skill": "dataset-curation",
+      "goal": "Write a short card so the next person knows what this data is.",
+      "takes": [
+        "data_use",
+        "cleaned-data.csv",
+        "quality-report.md",
+        "change-log.csv"
+      ],
+      "produces": "dataset-card.md",
+      "checkpoint": false,
+      "how": "Use the dataset card idea only; no training format unless asked. Columns and meaning (unknown: [to confirm]), source file, row counts, rules, what is still wrong, and which personal data columns exist. No data values that identify a person."
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the clean-a-messy-dataset autopilot on: <file or table>",
+  "version": "1.0.0",
+  "category": "data-and-ml",
+  "difficulty": "standard",
+  "added": "2026-12-22",
+  "featured": false,
+  "next": [
+    {
+      "autopilot": "data-to-board-deck",
+      "why": "Turn the cleaned data into a short deck that answers a question.",
+      "feeds": {
+        "cleaned-data.csv": "data_file"
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "id": "cleaned-exists",
+      "check": "cleaned-data.csv exists, parses as CSV and has a source_row column with no repeated number.",
+      "how_to_check": "read it with a CSV parser",
+      "kind": "file"
+    },
+    {
+      "id": "original-untouched",
+      "check": "The SHA-256 of the input data file equals the one recorded in data-rules.md.",
+      "how_to_check": "shasum -a 256 on the input file and compare",
+      "kind": "match"
+    },
+    {
+      "id": "rows-reconciled",
+      "check": "Input data rows equal cleaned-data.csv rows plus the rows marked dropped in change-log.csv, and no source_row is in both.",
+      "how_to_check": "count both files with a CSV parser and compare the source_row sets",
+      "kind": "count"
+    },
+    {
+      "id": "every-change-logged",
+      "check": "Each cell that differs between the input and cleaned-data.csv, and each missing row, has a change-log.csv line with a non-empty rule and reason.",
+      "how_to_check": "script a cell by cell comparison by source_row and look each difference up in change-log.csv",
+      "kind": "match"
+    },
+    {
+      "id": "no-invented-values",
+      "check": "No cell that was empty in the input is filled in cleaned-data.csv unless its change-log.csv line names an approved rule that derives it from other data.",
+      "how_to_check": "compare empty input cells to the output",
+      "kind": "match"
+    },
+    {
+      "id": "report-per-rule",
+      "check": "quality-report.md gives PASS or FAIL for every rule number in data-rules.md, and the verdicts match a fresh run of the rules on cleaned-data.csv.",
+      "how_to_check": "list the rule numbers in both files, then re-run the checks",
+      "kind": "test"
+    }
+  ],
+  "related": [
+    "messy-spreadsheet-to-report",
+    "data-to-board-deck",
+    "fine-tune-a-small-model"
+  ],
+  "connections": [
+    {
+      "id": "google-sheets",
+      "name": "Google Sheets",
+      "kind": "connector",
+      "unlocks": "Reads the live sheet, so you skip the export.",
+      "required": false,
+      "without_it": "Asks you to download the sheet as CSV and attach it.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "sheets",
+          "google_drive",
+          "google-drive"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the spreadsheets you name."
+    },
+    {
+      "id": "database",
+      "name": "Your database (read-only)",
+      "kind": "cli",
+      "unlocks": "Profiles the real table and its column types.",
+      "required": false,
+      "without_it": "Asks you to export the table as CSV.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "postgres",
+          "bigquery",
+          "mysql",
+          "supabase"
+        ],
+        "commands": [
+          "psql --version"
+        ],
+        "env": [
+          "DATABASE_URL"
+        ]
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors → + Add → Add custom connector with your database's read-only MCP address.",
+        "claude_code": "Set DATABASE_URL to a read-only user yourself, in your shell.",
+        "codex": "Set DATABASE_URL to a read-only user yourself, in your shell.",
+        "gemini_cli": "Set DATABASE_URL to a read-only user yourself, in your shell.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the schema and runs read-only queries. Never writes."
+    },
+    {
+      "id": "airtable",
+      "name": "Airtable",
+      "kind": "connector",
+      "unlocks": "Reads the base you name with its field types.",
+      "required": false,
+      "without_it": "Asks you to export the view as CSV.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "airtable"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Airtable and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http airtable <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add airtable --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http airtable <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Airtable if it is listed, then Connect."
+      },
+      "privacy": "Reads only the base and table you name."
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "slug": "make-slow-queries-fast",
+  "title": "Make slow queries fast",
+  "one_liner": "See why each query is slow, get a faster version that returns the same results, and an index migration you apply yourself.",
+  "audience": "developer",
+  "time_estimate": "40 min",
+  "needs": [
+    "code execution",
+    "the slow queries",
+    "a database you can read, or their EXPLAIN plans"
+  ],
+  "inputs": [
+    {
+      "name": "queries",
+      "ask": "Which queries are slow? Paste the SQL, or say where it is in your project. If you know how long each takes, say so.",
+      "required": true
+    },
+    {
+      "name": "database_kind",
+      "ask": "Which database and version? For example: 'Postgres 14' or 'MySQL 8'. 'Don't know' is fine if I can check.",
+      "required": true
+    },
+    {
+      "name": "safe_copy",
+      "ask": "Is there a copy of the database (local, staging) where I may try indexes? Say what it is called, or 'no'. I never build an index on the live one.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "plans-before.md",
+    "queries-after.sql",
+    "index-migration.sql",
+    "plans-after.md"
+  ],
+  "steps": [
+    {
+      "id": "before",
+      "skill": "sql-optimization-patterns",
+      "goal": "Record each query's plan today and name the cause.",
+      "takes": [
+        "queries",
+        "database_kind",
+        "conn:database",
+        "conn:github"
+      ],
+      "produces": "plans-before.md",
+      "checkpoint": true,
+      "how": "Read only: open a READ ONLY transaction with a statement timeout. Plain EXPLAIN by default. EXPLAIN ANALYZE runs the query: only for a SELECT, after a yes. Never run INSERT, UPDATE or DELETE. No database: ask for their EXPLAIN output. Label each plan Q1, Q2 with where it came from."
+    },
+    {
+      "id": "rewrite",
+      "skill": "sql-pro",
+      "goal": "Rewrite queries where the wording causes the cost.",
+      "takes": [
+        "queries",
+        "plans-before.md"
+      ],
+      "produces": "queries-after.sql",
+      "checkpoint": false,
+      "how": "Keep the same columns, rows and order. Watch NULLs, duplicates from joins, and date boundaries. A query that needs no rewrite stays as it is, with a comment saying so. If a change alters results on purpose, do not make it: describe it and ask."
+    },
+    {
+      "id": "indexes",
+      "skill": "sql-optimization-patterns",
+      "goal": "Propose indexes as a migration file.",
+      "takes": [
+        "plans-before.md",
+        "queries-after.sql"
+      ],
+      "produces": "index-migration.sql",
+      "checkpoint": false,
+      "how": "Write the file only, never apply it to the real database. Each index names the query it helps and its write cost, has a rollback line, and uses CONCURRENTLY where the database supports it. Check existing indexes first. No useful index: say so in a comment."
+    },
+    {
+      "id": "verify",
+      "skill": "sql-pro",
+      "goal": "Take after plans and compare results.",
+      "takes": [
+        "plans-before.md",
+        "queries-after.sql",
+        "index-migration.sql",
+        "safe_copy",
+        "conn:database"
+      ],
+      "produces": "plans-after.md",
+      "checkpoint": false,
+      "how": "Try indexes only on the safe copy they named. Label each after plan: safe copy, real database (no index), or not measured with why. Checksum old and new results on the same sample, ordered, and show both values and row counts. A mismatch means drop that rewrite."
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the make-slow-queries-fast autopilot on these queries: <paste SQL>",
+  "version": "1.0.0",
+  "category": "run-in-production",
+  "difficulty": "standard",
+  "added": "2026-12-22",
+  "featured": false,
+  "next": [
+    {
+      "autopilot": "pr-review-and-cleanup",
+      "why": "Have the query changes and the migration reviewed before you apply them.",
+      "feeds": {
+        "index-migration.sql": "change"
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "id": "before-plan-each",
+      "check": "plans-before.md has an EXPLAIN plan for every query given, each labelled with where it was taken.",
+      "how_to_check": "count the queries in the input and the labelled plans",
+      "kind": "count"
+    },
+    {
+      "id": "after-plan-each",
+      "check": "plans-after.md has, for every query, an after EXPLAIN plan with where it was taken, or the words 'not measured' with a reason.",
+      "how_to_check": "count queries against after plans and 'not measured' notes",
+      "kind": "count"
+    },
+    {
+      "id": "results-match",
+      "check": "For every SELECT whose text changed or that got an index, plans-after.md shows equal before and after checksums and row counts on the same sample, or says 'not measured' with a reason.",
+      "how_to_check": "re-run both queries on the sample and hash the ordered rows",
+      "kind": "match"
+    },
+    {
+      "id": "migration-not-applied",
+      "check": "index-migration.sql exists with a rollback line per index, and none of its indexes was created on the real database by this run.",
+      "how_to_check": "open the file; list the indexes on the real database and compare with the list in plans-before.md",
+      "kind": "file"
+    },
+    {
+      "id": "no-writes",
+      "check": "Every statement run against the real database was a catalog read, EXPLAIN or a SELECT; none was INSERT, UPDATE, DELETE, ALTER, CREATE or DROP.",
+      "how_to_check": "read the statements logged in plans-before.md and plans-after.md",
+      "kind": "content"
+    },
+    {
+      "id": "claims-measured",
+      "check": "Every speed figure in plans-after.md appears in a plan in one of the two plans files; estimates are labelled as estimates.",
+      "how_to_check": "match each number to a plan",
+      "kind": "match"
+    }
+  ],
+  "related": [
+    "pr-review-and-cleanup",
+    "bug-to-fix-with-tests"
+  ],
+  "connections": [
+    {
+      "id": "database",
+      "name": "Your database (read-only)",
+      "kind": "cli",
+      "unlocks": "Reads real table sizes, indexes and plans instead of guessing.",
+      "required": false,
+      "without_it": "Asks you to paste each query's EXPLAIN output and the table definitions.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "postgres",
+          "bigquery",
+          "mysql",
+          "supabase"
+        ],
+        "commands": [
+          "psql --version"
+        ],
+        "env": [
+          "DATABASE_URL"
+        ]
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors → + Add → Add custom connector with your database's read-only MCP address.",
+        "claude_code": "Set DATABASE_URL to a read-only user yourself, in your shell.",
+        "codex": "Set DATABASE_URL to a read-only user yourself, in your shell.",
+        "gemini_cli": "Set DATABASE_URL to a read-only user yourself, in your shell.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the schema and runs read-only queries. Never writes."
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Finds where each query is called in your code.",
+      "required": false,
+      "without_it": "Asks you to paste the queries.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
+    }
+  ]
+}

@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/"
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 FIXED = (2020, 1, 1, 0, 0, 0)
-SENSITIVE_AUTOPILOTS = {"win-a-client", "investor-update"}
+SENSITIVE_AUTOPILOTS = {"win-a-client", "investor-update", "nda-and-contract-starter"}
 
 STATE_TMPL = """# STATE: {title}
 

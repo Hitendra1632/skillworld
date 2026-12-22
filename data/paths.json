@@ -164,5 +164,112 @@
   ],
   "minutes": 120,
   "total_time": "about 120 min"
+ },
+ {
+  "slug": "prototype-to-production",
+  "title": "Prototype to production",
+  "for": "developer",
+  "goal": "Finish a feature, put it online and check it is safe.",
+  "autopilots": [
+   "ship-a-feature",
+   "deploy-my-app",
+   "pre-launch-security-check",
+   "security-compliance-starter"
+  ],
+  "workflow": "from-prototype-to-production",
+  "minutes": 215,
+  "total_time": "about 215 min"
+ },
+ {
+  "slug": "ship-a-mobile-app",
+  "title": "Ship a mobile app",
+  "for": "developer",
+  "goal": "Check the app's health, release it and write a good store listing.",
+  "autopilots": [
+   "mobile-app-health-check",
+   "ship-a-mobile-release",
+   "app-store-launch-kit"
+  ],
+  "minutes": 135,
+  "total_time": "about 135 min"
+ },
+ {
+  "slug": "run-it-well",
+  "title": "Run it well",
+  "for": "developer",
+  "goal": "Deploy, speed up slow queries and cut the cloud bill.",
+  "autopilots": [
+   "deploy-my-app",
+   "make-slow-queries-fast",
+   "cut-my-cloud-bill"
+  ],
+  "minutes": 145,
+  "total_time": "about 145 min"
+ },
+ {
+  "slug": "data-to-model",
+  "title": "From messy data to a model",
+  "for": "developer",
+  "goal": "Clean the data, search your documents and train a small model.",
+  "autopilots": [
+   "clean-a-messy-dataset",
+   "chatbot-over-my-docs",
+   "fine-tune-a-small-model"
+  ],
+  "minutes": 122,
+  "total_time": "about 122 min"
+ },
+ {
+  "slug": "research-and-share",
+  "title": "Research and share",
+  "for": "researcher",
+  "goal": "Review the literature, write it up and translate it.",
+  "autopilots": [
+   "review-the-literature",
+   "research-paper",
+   "translate-and-localize"
+  ],
+  "minutes": 140,
+  "total_time": "about 140 min"
+ },
+ {
+  "slug": "find-and-keep-customers",
+  "title": "Find and keep customers",
+  "for": "founder",
+  "goal": "Book first meetings, win the client, sort the NDA and win back those who left.",
+  "autopilots": [
+   "prospect-list-to-first-meetings",
+   "win-a-client",
+   "nda-and-contract-starter",
+   "win-back-churned-customers"
+  ],
+  "minutes": 175,
+  "total_time": "about 175 min"
+ },
+ {
+  "slug": "meetings-to-done",
+  "title": "Meetings to done",
+  "for": "pm",
+  "goal": "Turn a meeting into actions, a clear brief and a week plan.",
+  "autopilots": [
+   "turn-meetings-into-actions",
+   "prd-from-rough-idea",
+   "plan-my-week"
+  ],
+  "minutes": 85,
+  "total_time": "about 85 min"
+ },
+ {
+  "slug": "build-a-game",
+  "title": "Build a browser game",
+  "for": "developer",
+  "goal": "Write the brief, prototype the game and put it online.",
+  "autopilots": [
+   "prd-from-rough-idea",
+   "browser-game-prototype",
+   "deploy-my-app"
+  ],
+  "minutes": 165,
+  "total_time": "about 165 min"
  }
 ]

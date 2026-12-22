@@ -23,6 +23,11 @@ After "Before you start" and before collecting inputs, use the `autopilot-connec
 - **Google Play Console** (`google-play`, file-export, read). Unlocks: Uses your current Play listing and reports. Without it: Asks you to paste the current listing, if you have one. Detect: tool names containing google_play, play_console. Reads: Reads only the files you attach. Connect: Claude: Export your store listing and release reports from Play Console, then attach the file. | Claude Code: Export your store listing and release reports from Play Console, then put the file in your project folder and say its name. | Codex: Export your store listing and release reports from Play Console, then put the file in your project folder and say its name. | Gemini CLI: Export your store listing and release reports from Play Console, then put the file in your project folder and say its name. | ChatGPT: Export your store listing and release reports from Play Console, then attach the file.
 - **GitHub** (`github`, cli, read). Unlocks: Checks the app's real version and permissions in the code. Without it: Asks you about permissions and version. Detect: tool names containing github; `gh auth status` succeeds. Reads: Reads the repo, pull requests and issues this job is about. Connect: Claude: not available here | Claude Code: Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in. | Codex: Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in. | Gemini CLI: Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in. | ChatGPT: not available here
 
+
+## Reuse earlier work
+
+Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
+- `./ship-a-mobile-release-output/release-notes.md` can serve as `app_brief`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

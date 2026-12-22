@@ -26,6 +26,7 @@ After "Before you start" and before collecting inputs, use the `autopilot-connec
 ## Reuse earlier work
 
 Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
+- `./clean-a-messy-dataset-output/cleaned-data.csv` can serve as `data_file`
 - `./messy-spreadsheet-to-report-output/cleaned-data.csv` can serve as `data_file`
 ## How to run it
 

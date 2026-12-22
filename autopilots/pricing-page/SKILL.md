@@ -28,6 +28,7 @@ After "Before you start" and before collecting inputs, use the `autopilot-connec
 Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
 - `./competitor-teardown-output/competitor-profiles.md` can serve as `competitor_prices`
 - `./launch-a-product-output/positioning.md` can serve as `product_brief`
+- `./win-back-churned-customers-output/churn-segments.md` can serve as `customer_feedback`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

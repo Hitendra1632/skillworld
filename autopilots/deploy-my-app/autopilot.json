@@ -1,0 +1,274 @@
+{
+  "slug": "deploy-my-app",
+  "title": "Deploy my app",
+  "one_liner": "Set up hosting, a test-and-deploy pipeline, a health check, logs and a rollback you have tried, without putting any secret in a file.",
+  "audience": "developer",
+  "time_estimate": "60 min",
+  "needs": [
+    "code execution",
+    "your web app or API's code folder",
+    "a hosting account for a real preview or production deploy"
+  ],
+  "inputs": [
+    {
+      "name": "project_path",
+      "ask": "Which folder holds your app? Example: \"./my-app\".",
+      "required": true
+    },
+    {
+      "name": "host",
+      "ask": "Where should it run? Example: \"Vercel\", \"Cloudflare\", \"AWS\". Skip and I will suggest one from your code.",
+      "required": false
+    },
+    {
+      "name": "health_needs",
+      "ask": "What must work for the app to count as up? Example: \"home page loads and the database answers\". Skip means the app answers on a health address.",
+      "required": false
+    },
+    {
+      "name": "secret_names",
+      "ask": "The names (not the values) of settings your app needs, such as DATABASE_URL. Never give me the values. Skip and I will read the names from the code.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "deploy-config.md",
+    "ci.yml",
+    "health-and-logging.md",
+    "rollback.md",
+    "watch-report.md"
+  ],
+  "steps": [
+    {
+      "id": "config",
+      "skill": "setup-deploy",
+      "goal": "Detect the platform and write down how this app is deployed.",
+      "takes": [
+        "project_path",
+        "host",
+        "conn:hosting-cli"
+      ],
+      "produces": "deploy-config.md",
+      "checkpoint": true,
+      "how": "Show the proposed settings and wait for a yes before adding them to CLAUDE.md. Fields: platform, project type, preview and production address (or [to confirm]), deploy command, health check, merge method. Skill helpers not installed: do the steps by hand. Never open accounts, accept terms or choose a paid plan; the person does. Never print a secret value."
+    },
+    {
+      "id": "pipeline",
+      "skill": "ci-cd-and-automation",
+      "goal": "Write a pipeline that tests every change and deploys only what passed.",
+      "takes": [
+        "deploy-config.md",
+        "project_path",
+        "secret_names",
+        "conn:github"
+      ],
+      "produces": "ci.yml",
+      "checkpoint": false,
+      "how": "GitHub Actions unless they use something else. Least permissions; production deploy only from the main branch behind a manual approval; secrets only as ${{ secrets.NAME }} references. Lint with actionlint if installed, else parse as YAML and check each job has runs-on and steps, and say which was used. Copy into the repo and push only after a yes."
+    },
+    {
+      "id": "health",
+      "skill": "observability-and-instrumentation",
+      "goal": "Add a health check address, structured logs and an error alert plan.",
+      "takes": [
+        "deploy-config.md",
+        "health_needs",
+        "project_path",
+        "conn:sentry"
+      ],
+      "produces": "health-and-logging.md",
+      "checkpoint": true,
+      "how": "Add the smallest health endpoint (show the diff, wait for a yes before editing their code). Start the app locally and record the request and the answer. Logs never include secrets or personal data. Alerts: say what to set up; create nothing in their tools without a yes."
+    },
+    {
+      "id": "rollback",
+      "skill": "shipping-and-launch",
+      "goal": "Write the rollback command and try it where nothing real can break.",
+      "takes": [
+        "deploy-config.md",
+        "health-and-logging.md",
+        "conn:hosting-cli"
+      ],
+      "produces": "rollback.md",
+      "checkpoint": true,
+      "how": "Give the exact command for their host, checked against its current docs or CLI help. Try it on a preview (only after a yes for each deploy and each rollback). No host access: rehearse locally with two versions and label it 'local rehearsal, host command not tested'. Start a section '## Tested' with the commands run and the health answers before and after, or '## Not tested' with the reason. Say what a rollback does not undo (database changes). Never roll back production."
+    },
+    {
+      "id": "watch",
+      "skill": "canary",
+      "goal": "Watch the preview or live app after deploying and report what changed.",
+      "takes": [
+        "deploy-config.md",
+        "health-and-logging.md",
+        "rollback.md"
+      ],
+      "produces": "watch-report.md",
+      "checkpoint": false,
+      "how": "Only an address the person gave or that this run deployed. Request the health check and main page several times; record time, status and response time; check the browser console if a browser tool exists. No deployed address: watch the local run and label it so. Never claim monitoring continues after this session."
+    }
+  ],
+  "fallbacks": {
+    "pipeline": [
+      "deployment-pipeline-design"
+    ],
+    "rollback": [
+      "deployment-pipeline-design"
+    ]
+  },
+  "first_prompt": "Run the deploy-my-app autopilot for: <my app folder and where I want it to run>",
+  "version": "1.0.0",
+  "category": "run-in-production",
+  "difficulty": "standard",
+  "added": "2026-12-22",
+  "featured": true,
+  "next": [
+    {
+      "autopilot": "pre-launch-security-check",
+      "why": "Check for common security problems before real people use it.",
+      "feeds": {
+        "deploy-config.md": "launch_setup"
+      }
+    },
+    {
+      "autopilot": "cut-my-cloud-bill",
+      "why": "Once it has run for a month, check what it costs and trim it.",
+      "feeds": {
+        "deploy-config.md": "setup_notes"
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "id": "ci-valid",
+      "check": "ci.yml passes actionlint, or, if actionlint is not installed, parses as YAML with runs-on and steps in every job, and watch-report.md or deploy-config.md says which check was used.",
+      "how_to_check": "run actionlint ci.yml, or parse with a YAML library and walk the jobs",
+      "kind": "format"
+    },
+    {
+      "id": "health-responds",
+      "check": "A request to the health address of the running app (local or preview) returns HTTP 200.",
+      "how_to_check": "start the app and curl -i the address named in health-and-logging.md",
+      "kind": "test"
+    },
+    {
+      "id": "rollback-written-and-tried",
+      "check": "rollback.md has the rollback command and a '## Tested' section with the commands and health answers before and after on a preview or a local rehearsal, or '## Not tested' with a reason.",
+      "how_to_check": "open rollback.md; rerun the local rehearsal commands if present",
+      "kind": "test"
+    },
+    {
+      "id": "secrets-as-names",
+      "check": "No output file or changed project file contains a secret value; secrets appear only as environment variable names or secrets.NAME references.",
+      "how_to_check": "grep -rnEi 'password|secret|token|api_?key|://[^/]+:[^/]+@' and check every hit is a name",
+      "kind": "content"
+    },
+    {
+      "id": "pipeline-gates-deploy",
+      "check": "In ci.yml the deploy job needs the test job and runs only for the main branch.",
+      "how_to_check": "read the needs and if keys of the deploy job",
+      "kind": "content"
+    },
+    {
+      "id": "no-production-without-yes",
+      "check": "deploy-config.md and watch-report.md name every deploy made in this run, each as preview, local or production, with the person's yes for preview and production.",
+      "how_to_check": "compare with the host's deployment list if connected, and the chat record",
+      "kind": "content"
+    }
+  ],
+  "related": [
+    "pre-launch-security-check",
+    "cut-my-cloud-bill"
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Reads your repo and can add the pipeline as a pull request.",
+      "required": false,
+      "without_it": "Reads your code folder and leaves the pipeline file for you to add.",
+      "access": "read-write",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about.",
+      "writes": [
+        "opens a pull request with the pipeline only after your yes"
+      ]
+    },
+    {
+      "id": "hosting-cli",
+      "name": "Vercel, Netlify, Cloudflare or AWS",
+      "kind": "cli",
+      "unlocks": "Uses your real project settings and tries the rollback on a preview.",
+      "required": false,
+      "without_it": "Writes the commands for you and rehearses the rollback on your computer.",
+      "access": "read-write",
+      "detect": {
+        "tool_patterns": [
+          "vercel",
+          "netlify",
+          "cloudflare"
+        ],
+        "commands": [
+          "vercel whoami",
+          "netlify status",
+          "wrangler whoami",
+          "aws sts get-caller-identity"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in.",
+        "codex": "Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in.",
+        "gemini_cli": "Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads your project and deployment settings.",
+      "writes": [
+        "creates a preview deployment only after your yes",
+        "rolls back a preview deployment only after your yes"
+      ]
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "kind": "connector",
+      "unlocks": "Checks that errors from the new deploy really arrive.",
+      "required": false,
+      "without_it": "Sets up logs only and describes the alert to add yourself.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "sentry"
+        ],
+        "commands": [],
+        "env": [
+          "SENTRY_AUTH_TOKEN"
+        ]
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Sentry and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Sentry if it is listed, then Connect."
+      },
+      "privacy": "Reads error reports for this project in the period you choose."
+    }
+  ]
+}

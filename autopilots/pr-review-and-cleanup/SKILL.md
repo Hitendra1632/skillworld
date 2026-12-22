@@ -27,6 +27,7 @@ After "Before you start" and before collecting inputs, use the `autopilot-connec
 
 Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
 - `./bug-to-fix-with-tests-output/fix-notes.md` can serve as `change`
+- `./make-slow-queries-fast-output/index-migration.sql` can serve as `change`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

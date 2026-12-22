@@ -1,0 +1,228 @@
+{
+  "slug": "turn-meetings-into-actions",
+  "title": "Turn meetings into actions",
+  "one_liner": "From a recording or transcript, get who does what by when, each tied to the words that were said.",
+  "audience": "pm",
+  "time_estimate": "20 min",
+  "needs": [
+    "code execution",
+    "a transcript, or an OpenAI account set up on your computer to make one"
+  ],
+  "inputs": [
+    {
+      "name": "meeting",
+      "ask": "Attach the transcript, or the recording. A transcript is easiest (Zoom and Google Meet can download one).",
+      "required": true
+    },
+    {
+      "name": "meeting_date",
+      "ask": "What date was the meeting? It turns 'by Friday' into a real date. Say skip and dates show as [ADD].",
+      "required": true
+    },
+    {
+      "name": "people",
+      "ask": "Who was there, with roles if useful? Say skip to use only names heard in the meeting.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "transcript.txt",
+    "actions.csv",
+    "meeting-recap.md",
+    "task-drafts.md"
+  ],
+  "steps": [
+    {
+      "id": "transcript",
+      "skill": "transcribe",
+      "goal": "Get a clean text of the meeting.",
+      "takes": [
+        "meeting",
+        "people",
+        "conn:call-transcripts"
+      ],
+      "produces": "transcript.txt",
+      "checkpoint": false,
+      "how": "A transcript given: copy it to transcript.txt unchanged, one speaker turn per line, and skip transcription. A recording only: transcribe it if the key is already set up on their computer; never ask them to paste a key. Not set up: ask for the Zoom or Meet transcript. Tell them audio goes to OpenAI and ask before sending it. Unknown speakers stay 'Speaker 1'."
+    },
+    {
+      "id": "actions",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Pull out the promised actions, who owns them and when.",
+      "takes": [
+        "transcript.txt",
+        "meeting_date",
+        "people",
+        "conn:google-calendar"
+      ],
+      "produces": "actions.csv",
+      "checkpoint": true,
+      "how": "Ignore the skill's code planning and its tasks/plan.md, tasks/todo.md and tracker writes. actions.csv: id,action,owner,due,said_when,line,quote. quote is copied word for word from line number 'line' of transcript.txt. Owner only if a person was named or said 'I'; else [ADD]. due is YYYY-MM-DD from meeting_date and said_when; vague ('soon', 'next sprint') or no meeting date: [ADD]. Ideas nobody took on are not actions. Calendar is read only, used to check dates."
+    },
+    {
+      "id": "recap",
+      "skill": "doc-coauthoring",
+      "goal": "Write a short recap people will read.",
+      "takes": [
+        "actions.csv",
+        "transcript.txt",
+        "meeting_date"
+      ],
+      "produces": "meeting-recap.md",
+      "checkpoint": false,
+      "how": "At most one page: decisions (only ones stated as agreed), actions table matching actions.csv, open questions, what was not decided. Skip the skill's long interview. No opinions about people."
+    },
+    {
+      "id": "drafts",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Prepare the tasks for your task tool without creating them.",
+      "takes": [
+        "actions.csv",
+        "conn:task-tool"
+      ],
+      "produces": "task-drafts.md",
+      "checkpoint": true,
+      "how": "task-drafts.md: one block per action (title, owner, due, quote), headed 'Drafts, not created'. If a task tool is connected, search for likely duplicates, show the list and create only the ones the person says yes to, as drafts or in triage status, no notifications or assignment emails where that can be avoided. No yes: create nothing. Send no messages or invites."
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the turn-meetings-into-actions autopilot on the attached transcript. The meeting was on <date>.",
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "added": "2026-12-22",
+  "featured": false,
+  "next": [
+    {
+      "autopilot": "plan-my-week",
+      "why": "Fit your own actions from the meeting into a realistic week.",
+      "feeds": {
+        "actions.csv": "todo_list"
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "id": "every-action-complete",
+      "check": "Every row of actions.csv has an owner or [ADD] and a due date (YYYY-MM-DD) or [ADD].",
+      "how_to_check": "read actions.csv with a script",
+      "kind": "content"
+    },
+    {
+      "id": "quotes-verbatim",
+      "check": "Every quote in actions.csv appears word for word in transcript.txt on the line number given.",
+      "how_to_check": "script: quote is a substring of that line",
+      "kind": "match"
+    },
+    {
+      "id": "owners-grounded",
+      "check": "Every owner other than [ADD] is a name that appears in transcript.txt or in the people input.",
+      "how_to_check": "search both for each owner name",
+      "kind": "match"
+    },
+    {
+      "id": "dates-explained",
+      "check": "Every dated action has non-empty said_when words that appear in its quote or in transcript.txt, and no due date is before meeting_date.",
+      "how_to_check": "script comparing said_when with the transcript and due with meeting_date",
+      "kind": "match"
+    },
+    {
+      "id": "same-actions",
+      "check": "meeting-recap.md and task-drafts.md list every action id from actions.csv and no others.",
+      "how_to_check": "grep the ids A1, A2, ... in all three files",
+      "kind": "count"
+    },
+    {
+      "id": "nothing-created",
+      "check": "task-drafts.md says 'Drafts, not created', or lists each created item next to the person's yes.",
+      "how_to_check": "read task-drafts.md and the run record",
+      "kind": "content"
+    }
+  ],
+  "related": [
+    "plan-my-week"
+  ],
+  "connections": [
+    {
+      "id": "call-transcripts",
+      "name": "Zoom or Google Meet transcripts",
+      "kind": "file-export",
+      "unlocks": "Uses the transcript your meeting tool already made, with speaker names.",
+      "required": false,
+      "without_it": "Asks you to attach or paste the transcript file.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "zoom",
+          "granola",
+          "fireflies",
+          "google_drive"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Download the transcript from Zoom or Google Meet, then attach the file.",
+        "claude_code": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+        "codex": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+        "gemini_cli": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+        "chatgpt": "Download the transcript from Zoom or Google Meet, then attach the file."
+      },
+      "privacy": "Reads only the recordings or transcripts you choose."
+    },
+    {
+      "id": "google-calendar",
+      "name": "Google Calendar",
+      "kind": "connector",
+      "unlocks": "Checks dates against your calendar.",
+      "required": false,
+      "without_it": "Works out dates from the meeting date you give.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "calendar"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Calendar and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-calendar --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Calendar if it is listed, then Connect."
+      },
+      "privacy": "Reads events in the dates you choose."
+    },
+    {
+      "id": "task-tool",
+      "name": "Notion, Linear or Todoist",
+      "kind": "connector",
+      "unlocks": "Spots tasks that already exist and can add drafts after you say yes.",
+      "required": false,
+      "without_it": "Gives you a list of drafts to copy in yourself.",
+      "access": "read-write",
+      "detect": {
+        "tool_patterns": [
+          "linear",
+          "todoist",
+          "asana",
+          "notion"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Linear and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Linear if it is listed, then Connect."
+      },
+      "privacy": "Reads your open tasks in the project you name.",
+      "writes": [
+        "creates draft or triage tasks only after your yes to the list shown"
+      ]
+    }
+  ]
+}

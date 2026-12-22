@@ -1,0 +1,6 @@
+id,resource,current_monthly_usd,new_monthly_usd,monthly_saving_usd,evidence,risk,assumption
+S1,aws_instance.worker,276.48,138.24,138.24,billing.csv line 1,medium: check peak load,m5.xlarge is half the size and price of m5.2xlarge [to confirm]
+S2,aws_ebs_volume.data,50.00,40.00,10.00,billing.csv line 2,low,gp3 at 0.08 per GB-month against 0.10 billed now [to confirm]
+S3,aws_ebs_volume.old_import,20.00,0.00,20.00,billing.csv line 3,data loss: snapshot first,snapshot storage cost not included [to confirm]
+S4,main-db,140.00,140.00,0.00,billing.csv line 4,check first,"no usage figures, so no saving claimed"
+TOTAL,,486.48,318.24,168.24,sum of S1 to S4,,

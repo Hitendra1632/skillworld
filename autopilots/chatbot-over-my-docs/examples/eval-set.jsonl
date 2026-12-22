@@ -1,0 +1,23 @@
+{"id": "q01", "question": "How many paid leave days do I get each year?", "expected_source": "doc-leave.md", "must_contain": ["24"], "answerable": true}
+{"id": "q02", "question": "How many unused leave days carry over?", "expected_source": "doc-leave.md", "must_contain": ["5"], "answerable": true}
+{"id": "q03", "question": "How many sick days are there per year?", "expected_source": "doc-leave.md", "must_contain": ["10"], "answerable": true}
+{"id": "q04", "question": "When do I need a doctor's note?", "expected_source": "doc-leave.md", "must_contain": ["3"], "answerable": true}
+{"id": "q05", "question": "How far ahead must I ask for a long holiday?", "expected_source": "doc-leave.md", "must_contain": ["14 days"], "answerable": true}
+{"id": "q06", "question": "How quickly does my team lead answer a leave request?", "expected_source": "doc-leave.md", "must_contain": ["2 working days"], "answerable": true}
+{"id": "q07", "question": "What is the daily meal limit on a work trip?", "expected_source": "doc-expenses.md", "must_contain": ["40"], "answerable": true}
+{"id": "q08", "question": "How much can I claim for home office equipment?", "expected_source": "doc-expenses.md", "must_contain": ["300"], "answerable": true}
+{"id": "q09", "question": "How soon must I upload a receipt?", "expected_source": "doc-expenses.md", "must_contain": ["30 days"], "answerable": true}
+{"id": "q10", "question": "When is an expense claim paid?", "expected_source": "doc-expenses.md", "must_contain": ["salary"], "answerable": true}
+{"id": "q11", "question": "Will the company pay my parking fine?", "expected_source": "doc-expenses.md", "must_contain": ["never"], "answerable": true}
+{"id": "q12", "question": "How often are laptops replaced?", "expected_source": "doc-laptop.md", "must_contain": ["4 years"], "answerable": true}
+{"id": "q13", "question": "My laptop broke. How fast do I get another one?", "expected_source": "doc-laptop.md", "must_contain": ["1 working day"], "answerable": true}
+{"id": "q14", "question": "Where should I keep work passwords?", "expected_source": "doc-laptop.md", "must_contain": ["password manager"], "answerable": true}
+{"id": "q15", "question": "I lost my laptop. How quickly must I report it?", "expected_source": "doc-laptop.md", "must_contain": ["1 hour"], "answerable": true}
+{"id": "q16", "question": "What are the core hours?", "expected_source": "doc-hours.md", "must_contain": ["10:00", "15:00"], "answerable": true}
+{"id": "q17", "question": "How long can I work from abroad?", "expected_source": "doc-hours.md", "must_contain": ["6 weeks"], "answerable": true}
+{"id": "q18", "question": "How much notice do I give before working from another country?", "expected_source": "doc-hours.md", "must_contain": ["4 weeks"], "answerable": true}
+{"id": "q19", "question": "Which day has no internal meetings?", "expected_source": "doc-hours.md", "must_contain": ["Wednesday"], "answerable": true}
+{"id": "q20", "question": "Is two-step sign-in needed?", "expected_source": "doc-laptop.md", "must_contain": ["two-step"], "answerable": true}
+{"id": "q21", "question": "How much parental leave is there?", "expected_source": null, "must_contain": [], "answerable": false}
+{"id": "q22", "question": "Does the company give a bonus?", "expected_source": null, "must_contain": [], "answerable": false}
+{"id": "q23", "question": "Is there a gym membership?", "expected_source": null, "must_contain": [], "answerable": false}

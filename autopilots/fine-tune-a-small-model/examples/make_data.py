@@ -1,0 +1,22 @@
+"""Writes train.jsonl and eval-set.jsonl from the made-up messages below. Test items are written first and kept apart."""
+import json
+SYSTEM = "Label the support message with exactly one word: billing, bug, howto or account. You are a classifier, not a helper. Never answer the message. Reply with the one word only."
+TEST = {
+"billing": ["I was charged twice this month", "Where can I find my invoice for March?", "The price on my card does not match the plan", "Please refund yesterday's payment", "My discount code did not reduce the total", "Can I pay yearly by bank transfer?", "Why did my subscription cost go up?", "I cancelled but money was still taken"],
+"bug": ["The app closes when I open a shelf", "Search shows nothing even for titles I have", "Covers are upside down after the update", "The sync spinner never stops", "I get a blank white screen on start", "Sorting by date puts old books first and new ones in the middle", "Export button does nothing when tapped", "Notes disappear after I save them"],
+"howto": ["How do I make a new shelf?", "Is there a way to import a list of books?", "How can I share a shelf with a friend?", "Where is the dark mode setting?", "How do I add a book without a barcode?", "Can I reorder shelves by hand, and how?", "What do I tap to mark a book as finished?", "How would I print my reading list?"],
+"account": ["I cannot sign in with my email", "Please change the email on my profile", "I forgot my password and no reset mail arrives", "How do I delete my account?", "My account was locked after several tries", "I want to merge my two profiles", "Someone else signed in to my account", "The verification link says it has expired"],
+}
+TRAIN = {
+"billing": ["You took payment two times", "I need a receipt for my expenses", "My card was billed the wrong amount", "I want my money back", "The coupon was not applied at checkout", "Do you offer a student price?", "When is my next charge?", "The invoice has the wrong company name", "I was billed after the free trial without warning", "Can I update the card used for payment?", "Why is there tax added to my plan?", "Downgrade my plan and credit the difference", "I paid but still see the free plan", "Stop the monthly charge", "What currency will I be charged in?"],
+"bug": ["It crashes when I scan a barcode", "Nothing loads after the latest version", "The page freezes when I scroll fast", "Text overlaps on the shelf screen", "My ratings reset to zero by themselves", "Notifications arrive twice", "The camera stays black in the scanner", "Deleted books come back after restart", "The progress bar shows 140 percent", "Dark mode leaves some text invisible", "The app drains my battery while closed", "Import stops halfway with an error", "Buttons do not respond on my tablet", "Dates appear as 1970", "The widget shows an empty box"],
+"howto": ["How do I rename a shelf?", "Where can I see my reading stats?", "How to export my library?", "Can I set a yearly reading goal?", "How do I move a book to another shelf?", "Is there a way to tag books?", "How do I turn off reminders?", "What is the way to lend a book to someone in the app?", "How can I search inside my notes?", "Where do I rate a book?", "How do I use the app offline?", "Can I change the language, and where?", "How do I hide a shelf?", "How to add a quote to a book?", "How do I sort by author?"],
+"account": ["I am locked out", "Reset my password please", "Change my username", "I lost access to my old email address", "Close my profile and remove my data", "Two sign-in codes never arrive", "I signed up twice by mistake", "Why was my account suspended?", "Sign me out on all devices", "I cannot confirm my email", "Switch my sign-in from phone to email", "My profile shows someone else's name", "Turn on two-step sign-in for my account", "The login page rejects my correct password", "Move my library to a new account"],
+}
+with open("eval-set.jsonl", "w") as f:
+    for n, (label, text) in enumerate(((l, t) for l, ts in TEST.items() for t in ts), 1):
+        f.write(json.dumps({"id": f"t{n:02d}", "input": text, "expected": label}) + "\n")
+with open("train.jsonl", "w") as f:
+    for label, texts in TRAIN.items():
+        for t in texts:
+            f.write(json.dumps({"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"Message: {t}\nLabel:"}, {"role": "assistant", "content": label}]}) + "\n")

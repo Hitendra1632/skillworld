@@ -22,6 +22,11 @@ After "Before you start" and before collecting inputs, use the `autopilot-connec
 - **Google Drive** (`google-drive`, connector, read). Unlocks: Uses your real quotes, photos and facts. Without it: Uses only what you type as proof. Detect: tool names containing google_drive, google-drive, gdrive, drive__. Reads: Reads only the files and folders you name. Connect: Claude: Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address). | Claude Code: Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in. | Codex: Run `codex mcp add google-drive --url <url>` with the service's MCP address. | Gemini CLI: Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. | ChatGPT: Settings → Plugins, pick Google Drive if it is listed, then Connect.
 - **GitHub** (`github`, cli, read). Unlocks: Builds the page inside your existing site. Without it: Saves a standalone page. Detect: tool names containing github; `gh auth status` succeeds. Reads: Reads the repo, pull requests and issues this job is about. Connect: Claude: not available here | Claude Code: Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in. | Codex: Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in. | Gemini CLI: Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in. | ChatGPT: not available here
 
+
+## Reuse earlier work
+
+Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
+- `./browser-game-prototype-output/game-design.md` can serve as `product_description`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

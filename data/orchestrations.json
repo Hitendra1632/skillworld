@@ -480,8 +480,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/first-ten-customers-workflow.zip",
-  "bytes": 513497,
-  "sha256": "a0b77cd661cfe4b3a34794600b102ecdcd6db771fd54c678dc9236b3a8dee2ef",
+  "bytes": 513771,
+  "sha256": "1030799a7a670e569424e86146d9330cd6191b8cfc8b7f522450c9d983c9aa4a",
   "conductor_zip": "dist/flows/conductors/flow-first-ten-customers.zip",
   "conductor_sha256": "109df555fab579428d79f17b23e191d89679b463769d6a427affa9eb85a1f0ea",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/first-ten-customers-workflow.zip"
@@ -646,11 +646,185 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/freelance-launch-workflow.zip",
-  "bytes": 3257124,
-  "sha256": "e8481d1f02fdd7c3722dbc055954e60dfeefbb88aa1af72d42a1fd4473622039",
+  "bytes": 3257398,
+  "sha256": "69ed220a17d1f5d809dc02a785872d6b3420389e2d7e3784dbd051ca21e44660",
   "conductor_zip": "dist/flows/conductors/flow-freelance-launch.zip",
   "conductor_sha256": "9e9f2eb31c1b307ffcb188c2bcb18ce1064bccb4d1917830605e61f5485f31eb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/freelance-launch-workflow.zip"
+ },
+ {
+  "slug": "from-prototype-to-production",
+  "title": "From prototype to production",
+  "one_liner": "Take a working prototype to a tested feature, a live deployment, a security check and, if there is one, a mobile release.",
+  "audience": "developer",
+  "duration": "1 week, about an hour a day",
+  "needs": [
+   "code execution",
+   "a terminal",
+   "your project folder"
+  ],
+  "inputs": [
+   {
+    "name": "project_path",
+    "ask": "Where is your project folder?",
+    "required": true
+   },
+   {
+    "name": "feature_request",
+    "ask": "What is the one feature that must work before this goes live?",
+    "required": true
+   },
+   {
+    "name": "mobile",
+    "ask": "Is there a mobile app to release too? Say yes or no.",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the from-prototype-to-production workflow for: <my project folder>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "feature",
+    "title": "Finish the feature",
+    "goal": "The one feature that must work is built and tested.",
+    "run": [
+     {
+      "autopilot": "ship-a-feature"
+     }
+    ],
+    "saves": [
+     "spec.md",
+     "review.md"
+    ],
+    "gate": {
+     "ask": "Is the feature good enough to deploy?",
+     "options": {
+      "go": "deploy",
+      "fix": "feature",
+      "stop": "END"
+     }
+    }
+   },
+   {
+    "id": "deploy",
+    "title": "Put it online",
+    "goal": "A checked pipeline, a health check and a written way to roll back.",
+    "run": [
+     {
+      "autopilot": "deploy-my-app"
+     }
+    ],
+    "saves": [
+     "ci.yml",
+     "rollback.md"
+    ],
+    "gate": {
+     "ask": "Deployment prepared. Go on to the security check? Nothing is deployed to production without your yes.",
+     "options": {
+      "go": "secure",
+      "fix": "deploy",
+      "stop": "END"
+     }
+    }
+   },
+   {
+    "id": "secure",
+    "title": "Check security",
+    "goal": "Find and fix the obvious risks before real people use it.",
+    "run": [
+     {
+      "autopilot": "pre-launch-security-check"
+     }
+    ],
+    "saves": [
+     "security-findings.md",
+     "prelaunch-checklist.md"
+    ],
+    "gate": {
+     "ask": "Is there a mobile app to release as well?",
+     "options": {
+      "yes": "mobile",
+      "no": "END",
+      "fix": "secure"
+     }
+    }
+   },
+   {
+    "id": "mobile",
+    "title": "Release the mobile app",
+    "goal": "Only when there is a mobile app: build, screenshots, listing and release notes.",
+    "run": [
+     {
+      "autopilot": "ship-a-mobile-release"
+     }
+    ],
+    "saves": [
+     "release-notes.md",
+     "store-listing.md"
+    ]
+   }
+  ],
+  "autopilots": [
+   "ship-a-feature",
+   "deploy-my-app",
+   "pre-launch-security-check",
+   "ship-a-mobile-release"
+  ],
+  "skills": [
+   "to-spec",
+   "writing-plans",
+   "test-driven-development",
+   "code-review-and-quality",
+   "pr",
+   "shipping-and-launch",
+   "setup-deploy",
+   "ci-cd-and-automation",
+   "observability-and-instrumentation",
+   "canary",
+   "security-audit",
+   "secure-code-guardian",
+   "security-and-hardening",
+   "git-workflow-and-versioning",
+   "eas-workflows",
+   "app-store-screenshots",
+   "app-store-optimization",
+   "eas-app-stores"
+  ],
+  "install_items": [
+   "autopilots/autopilot-ship-a-feature",
+   "autopilots/autopilot-deploy-my-app",
+   "autopilots/autopilot-pre-launch-security-check",
+   "autopilots/autopilot-ship-a-mobile-release",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "to-spec",
+   "writing-plans",
+   "test-driven-development",
+   "code-review-and-quality",
+   "pr",
+   "shipping-and-launch",
+   "setup-deploy",
+   "ci-cd-and-automation",
+   "observability-and-instrumentation",
+   "canary",
+   "security-audit",
+   "secure-code-guardian",
+   "security-and-hardening",
+   "git-workflow-and-versioning",
+   "eas-workflows",
+   "app-store-screenshots",
+   "app-store-optimization",
+   "eas-app-stores"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/flows/from-prototype-to-production-workflow.zip",
+  "bytes": 6606655,
+  "sha256": "936bc3b65d3e1551e4cac48f6dc1ba93daa6bbc711f195160af08209823dec4b",
+  "conductor_zip": "dist/flows/conductors/flow-from-prototype-to-production.zip",
+  "conductor_sha256": "d9f8c6ff8a416645fabb76faa0de311542576399eaca442108bb647e919526a6",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/from-prototype-to-production-workflow.zip"
  },
  {
   "slug": "idea-to-shipped-app",
@@ -1020,8 +1194,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/raise-a-seed-round-workflow.zip",
-  "bytes": 682360,
-  "sha256": "3446803385de62bdad2743c3a524a95b8653f19e177f383298c209e16823483a",
+  "bytes": 682437,
+  "sha256": "d7744c86fe4bfad71e8ba9b901ca270d72d96d6abb7412405b0adb939763e676",
   "conductor_zip": "dist/flows/conductors/flow-raise-a-seed-round.zip",
   "conductor_sha256": "6b49b65607add9df870a5cc91f6a59c513d72dd9c23355e9a4e09c5a245f44fc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/raise-a-seed-round-workflow.zip"

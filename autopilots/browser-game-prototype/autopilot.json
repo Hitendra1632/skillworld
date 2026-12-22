@@ -1,0 +1,198 @@
+{
+  "slug": "browser-game-prototype",
+  "title": "Browser game prototype",
+  "one_liner": "Turn a game idea into a small playable browser game with a way to win, a way to lose and a speed check.",
+  "audience": "developer",
+  "time_estimate": "60 min",
+  "needs": [
+    "code execution",
+    "a terminal",
+    "Node.js",
+    "Phaser (loaded from a CDN or installed)",
+    "Playwright for the browser check"
+  ],
+  "inputs": [
+    {
+      "name": "game_idea",
+      "ask": "Describe your game in 2 or 3 sentences: what the player does and what makes it hard.",
+      "required": true
+    },
+    {
+      "name": "win_and_lose",
+      "ask": "How does the player win, and how do they lose? Say skip and one of each is suggested.",
+      "required": false
+    },
+    {
+      "name": "controls",
+      "ask": "Keyboard, mouse or touch? Keyboard (arrow keys) is used if you skip.",
+      "required": false
+    },
+    {
+      "name": "publish",
+      "ask": "Do you want it on the web with GitHub Pages afterwards? Nothing is published without your yes.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "game-design.md",
+    "rules.js",
+    "index.html",
+    "browser-check.md",
+    "perf-report.md"
+  ],
+  "steps": [
+    {
+      "id": "design",
+      "skill": "phaser-core",
+      "goal": "Write a one-page design: goal, controls, win state, lose state, screen size.",
+      "takes": [
+        "game_idea",
+        "win_and_lose",
+        "controls"
+      ],
+      "produces": "game-design.md",
+      "checkpoint": true,
+      "how": "One screen, one level, shapes drawn in code (no downloaded art or sound). State the exact numbers: time limit, score to win, lives, speeds. A win and a lose state are required even if the person did not ask; label suggestions."
+    },
+    {
+      "id": "rules",
+      "skill": "phaser-core",
+      "goal": "Put score, lives, timer, winning and losing in a plain module that runs without a browser.",
+      "takes": [
+        "game-design.md"
+      ],
+      "produces": "rules.js",
+      "checkpoint": false,
+      "how": "No Phaser import. A plain script that sets module.exports when Node loads it, so it also works when index.html is opened from disk. Test it with node: one path reaches 'won', one reaches 'lost', and nothing changes after either."
+    },
+    {
+      "id": "play",
+      "skill": "phaser-arcade-physics",
+      "goal": "Build the playable page with movement, collisions, win and lose screens and restart.",
+      "takes": [
+        "game-design.md",
+        "rules.js"
+      ],
+      "produces": "index.html",
+      "checkpoint": true,
+      "how": "Use the Phaser version already locked in the project; otherwise pin an exact version in the script tag and say the page needs a network connection to load it. Register colliders once in create. Reset state in init. Expose window.__game for the test run and say to remove it before release. Do not install packages without a yes."
+    },
+    {
+      "id": "check",
+      "skill": "webapp-testing",
+      "goal": "Open the game in a real browser with a script and record console errors, the win screen and the lose screen.",
+      "takes": [
+        "index.html",
+        "rules.js",
+        "game-design.md"
+      ],
+      "produces": "browser-check.md",
+      "checkpoint": false,
+      "how": "Playwright, headless, served from a local server. Collect console errors and page errors; press real keys, and check that input moves the player; drive one run to the win state and one to the lose state. Record command, counts and screenshot paths. If Playwright or Phaser is not available, write 'Not run' with the reason; never report a pass."
+    },
+    {
+      "id": "perf",
+      "skill": "performance-optimization",
+      "goal": "Measure frame rate over a 30-second scripted run and fix the biggest cost if it is slow.",
+      "takes": [
+        "index.html",
+        "browser-check.md",
+        "publish",
+        "conn:github"
+      ],
+      "produces": "perf-report.md",
+      "checkpoint": true,
+      "how": "Use the game performance skill. Time frames with requestAnimationFrame for 30 seconds of scripted play; report average fps, p95 frame time, machine, browser and headless or not. The bar is an average of at least 55 fps (a 60 Hz screen with timing noise) and p95 at most 20 ms. Below it, fix one thing and measure again, at most twice, then report the numbers as a fail. A headless result says nothing about phones. Publishing: only if the person asked; show the files and the repository name, say GitHub Pages makes them public, and wait for a yes before any push or settings change. Never ask for a token."
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the browser-game-prototype autopilot for: <my game idea>",
+  "version": "1.0.0",
+  "category": "build-games-and-robots",
+  "difficulty": "standard",
+  "added": "2026-12-22",
+  "featured": false,
+  "next": [
+    {
+      "autopilot": "landing-page-from-brief",
+      "why": "Make a page that shows the game to players.",
+      "feeds": {
+        "game-design.md": "product_description"
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "id": "outputs-exist",
+      "check": "game-design.md, rules.js, index.html, browser-check.md and perf-report.md exist in ./browser-game-prototype-output/ and are non-empty.",
+      "how_to_check": "ls -l the output folder",
+      "kind": "file"
+    },
+    {
+      "id": "win-and-lose",
+      "check": "rules.js reaches a 'won' state on one input sequence and a 'lost' state on another, and the state does not change after either.",
+      "how_to_check": "run a node script that requires rules.js and drives both paths",
+      "kind": "test"
+    },
+    {
+      "id": "no-console-errors",
+      "check": "The game loads and plays in a headless browser with 0 console errors and 0 page errors, and the player moves when a key is pressed.",
+      "how_to_check": "Playwright script: collect console 'error' and 'pageerror', press keys, read the player position",
+      "kind": "test"
+    },
+    {
+      "id": "end-screens-shown",
+      "check": "In the browser, the win screen text appears after a winning run and the lose screen text after a losing run.",
+      "how_to_check": "Playwright: drive each run, read window.__game state and save a screenshot",
+      "kind": "test"
+    },
+    {
+      "id": "frame-rate",
+      "check": "Over a 30-second scripted run the average is at least 55 fps and the 95th percentile frame time is at most 20 ms.",
+      "how_to_check": "Playwright: record requestAnimationFrame intervals for 30 s and compute both numbers; compare with perf-report.md",
+      "kind": "test"
+    },
+    {
+      "id": "no-publish-without-yes",
+      "check": "Nothing was pushed or published unless the person said yes to it in this run, and perf-report.md states which.",
+      "how_to_check": "read the publishing line in perf-report.md; git log and git remote -v in the output folder",
+      "kind": "content"
+    }
+  ],
+  "related": [
+    "landing-page-from-brief",
+    "ship-a-feature"
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Puts the game on the web with GitHub Pages, if you want that.",
+      "required": false,
+      "without_it": "Keeps the files on your computer and tells you how to upload them yourself.",
+      "access": "read-write",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about.",
+      "writes": [
+        "creates a repository and pushes the game files, only after your yes",
+        "turns on GitHub Pages, only after your yes"
+      ]
+    }
+  ]
+}

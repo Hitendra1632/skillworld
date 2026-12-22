@@ -1,0 +1,230 @@
+{
+  "slug": "cut-my-cloud-bill",
+  "title": "Cut my cloud bill",
+  "one_liner": "A list of savings in dollars per month worked out from your own usage, with each change as a diff you can review. Nothing is applied.",
+  "audience": "developer",
+  "time_estimate": "45 min",
+  "needs": [
+    "code execution",
+    "a cost report (CSV) or a read-only cloud sign-in",
+    "your Terraform or Kubernetes files if you want diffs"
+  ],
+  "inputs": [
+    {
+      "name": "billing_data",
+      "ask": "Attach your cloud cost report as a CSV file, ideally one full month broken down by resource. Skip only if you connect your cloud account.",
+      "required": false
+    },
+    {
+      "name": "project_path",
+      "ask": "Which folder holds your Terraform or Kubernetes files? Skip and you get the savings list without diffs.",
+      "required": false
+    },
+    {
+      "name": "setup_notes",
+      "ask": "Anything that must not change? Example: \"the database must stay highly available\". Skip is fine.",
+      "required": false
+    },
+    {
+      "name": "period",
+      "ask": "Which month should I use? Skip means the last full month in your data. With less than a full month, monthly figures are scaled and marked as estimates.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "savings.csv",
+    "savings.md",
+    "terraform-changes.diff",
+    "kubernetes-changes.diff"
+  ],
+  "steps": [
+    {
+      "id": "find",
+      "skill": "cost-optimization",
+      "goal": "Read the usage, then list each saving in dollars per month with how it was worked out.",
+      "takes": [
+        "billing_data",
+        "period",
+        "setup_notes",
+        "project_path",
+        "conn:cloud-aws",
+        "conn:billing-export",
+        "conn:terraform-repo"
+      ],
+      "produces": "savings.csv",
+      "checkpoint": true,
+      "how": "Read-only calls only; never stop, resize, delete or buy anything. Columns: id, resource, current_monthly_usd, new_monthly_usd, monthly_saving_usd, evidence (file or command and line), risk, assumption. current comes from their data; a new price not in their data needs its rate stated and '[to confirm]'. No usage figures (CPU, memory, traffic) for a resource: list it as 'check first' with saving 0, do not call it idle. Commitments (savings plans, reserved) are options to consider, never a purchase instruction. Last row id TOTAL = sum of the others. Do not count the same money twice."
+    },
+    {
+      "id": "terraform",
+      "skill": "terraform-engineer",
+      "goal": "Turn the Terraform savings into a reviewable diff.",
+      "takes": [
+        "savings.csv",
+        "project_path",
+        "conn:terraform-repo"
+      ],
+      "produces": "terraform-changes.diff",
+      "checkpoint": false,
+      "how": "Edit a copy, then write a unified diff. Each hunk's savings id is listed at the top of savings.md. Run terraform fmt -check and validate only if installed and already initialised; otherwise say 'not validated'. Never run apply, destroy, import or state commands. Data-removing changes (volumes, buckets) get a 'take a snapshot first' note. No Terraform: the file holds one line saying so."
+    },
+    {
+      "id": "kubernetes",
+      "skill": "kubernetes-patterns",
+      "goal": "Turn the Kubernetes savings into a reviewable diff.",
+      "takes": [
+        "savings.csv",
+        "project_path"
+      ],
+      "produces": "kubernetes-changes.diff",
+      "checkpoint": false,
+      "how": "Lower requests only with usage data; keep headroom and say the figure. Never run kubectl apply, delete, scale or patch. Money is saved only if fewer or smaller nodes result: say so and do not add a separate saving unless the node change is in savings.csv. No Kubernetes files: one line saying so."
+    },
+    {
+      "id": "report",
+      "skill": "verification-before-completion",
+      "goal": "Check the sums and the diffs and write the plain report.",
+      "takes": [
+        "savings.csv",
+        "terraform-changes.diff",
+        "kubernetes-changes.diff",
+        "setup_notes"
+      ],
+      "produces": "savings.md",
+      "checkpoint": true,
+      "how": "Sum the rows again with a script; check each diff applies to a copy (git apply --check). Report: total per month, items largest first, what to do first, risks, what still needs checking. Say the figures are estimates until the next bill. Not financial advice."
+    }
+  ],
+  "fallbacks": {
+    "terraform": [
+      "terraform-module-library"
+    ]
+  },
+  "first_prompt": "Run the cut-my-cloud-bill autopilot for: <my cost report and infrastructure folder>",
+  "version": "1.0.0",
+  "category": "run-in-production",
+  "difficulty": "standard",
+  "added": "2026-12-22",
+  "featured": false,
+  "done_when": [
+    {
+      "id": "savings-from-real-usage",
+      "check": "Every row of savings.csv names evidence in the billing data or a read-only command, and current_monthly_usd equals the sum of the named lines.",
+      "how_to_check": "script: add up the named billing lines and compare with current_monthly_usd",
+      "kind": "match"
+    },
+    {
+      "id": "arithmetic",
+      "check": "In every row monthly_saving_usd equals current_monthly_usd minus new_monthly_usd, and no saving is negative.",
+      "how_to_check": "recompute with a script, to the cent",
+      "kind": "match"
+    },
+    {
+      "id": "total-matches-sum",
+      "check": "The TOTAL row in savings.csv equals the sum of the item rows, and savings.md states the same total.",
+      "how_to_check": "sum with a script and grep the figure in savings.md",
+      "kind": "match"
+    },
+    {
+      "id": "diffs-apply",
+      "check": "Each non-empty diff file applies cleanly to an unchanged copy of the project.",
+      "how_to_check": "git apply --check on a copy; a one-line 'no changes' file is skipped",
+      "kind": "test"
+    },
+    {
+      "id": "nothing-applied",
+      "check": "The project folder is unchanged and no command that changes cloud or cluster resources was run.",
+      "how_to_check": "git status or compare file hashes before and after; check the command list for apply, delete, create, modify, terminate",
+      "kind": "content"
+    },
+    {
+      "id": "assumptions-marked",
+      "check": "Every row whose new price does not come from their data says '[to confirm]' in the assumption column.",
+      "how_to_check": "read the assumption column",
+      "kind": "content"
+    }
+  ],
+  "related": [
+    "deploy-my-app",
+    "incident-postmortem-kit"
+  ],
+  "connections": [
+    {
+      "id": "cloud-aws",
+      "name": "AWS",
+      "kind": "cli",
+      "unlocks": "Sees what is really running and how busy it is.",
+      "required": false,
+      "without_it": "Export your cost report as a CSV file from the AWS console and attach it.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "aws"
+        ],
+        "commands": [
+          "aws sts get-caller-identity"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the AWS CLI, then run `aws configure sso` in your terminal and sign in.",
+        "codex": "Install the AWS CLI, then run `aws configure sso` in your terminal and sign in.",
+        "gemini_cli": "Install the AWS CLI, then run `aws configure sso` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads resource settings and costs. Never changes them."
+    },
+    {
+      "id": "billing-export",
+      "name": "Cloud billing CSV export",
+      "kind": "file-export",
+      "unlocks": "Works out savings from your actual charges.",
+      "required": false,
+      "without_it": "Asks you to paste last month's cost by service, and marks results as estimates.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "billing",
+          "cost_explorer"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "In your cloud console, export the cost report as CSV, then attach the file.",
+        "claude_code": "In your cloud console, export the cost report as CSV, then put the file in your project folder and say its name.",
+        "codex": "In your cloud console, export the cost report as CSV, then put the file in your project folder and say its name.",
+        "gemini_cli": "In your cloud console, export the cost report as CSV, then put the file in your project folder and say its name.",
+        "chatgpt": "In your cloud console, export the cost report as CSV, then attach the file."
+      },
+      "privacy": "Reads only the file you attach."
+    },
+    {
+      "id": "terraform-repo",
+      "name": "Your Terraform repo",
+      "kind": "local-app",
+      "unlocks": "Turns savings into diffs against your real files.",
+      "required": false,
+      "without_it": "Gives the savings list and describes each change in words.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "terraform"
+        ],
+        "commands": [
+          "terraform version"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Copy your Terraform folder into the project, then attach the file.",
+        "claude_code": "Copy your Terraform folder into the project, then put the file in your project folder and say its name.",
+        "codex": "Copy your Terraform folder into the project, then put the file in your project folder and say its name.",
+        "gemini_cli": "Copy your Terraform folder into the project, then put the file in your project folder and say its name.",
+        "chatgpt": "Copy your Terraform folder into the project, then attach the file."
+      },
+      "privacy": "Reads the infrastructure files. Applies nothing."
+    }
+  ]
+}

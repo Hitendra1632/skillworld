@@ -1,0 +1,200 @@
+{
+  "slug": "nda-and-contract-starter",
+  "title": "NDA starter",
+  "one_liner": "Answer a few plain questions and get a Word draft of a confidentiality agreement to take to a lawyer. Not legal advice.",
+  "audience": "legal-finance",
+  "time_estimate": "25 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "parties",
+      "ask": "Who are the two sides? Give each legal name, address, and the name and job title of the person who would sign. Say 'don't know' for any part; it will show as [ADD].",
+      "required": true
+    },
+    {
+      "name": "purpose",
+      "ask": "Why are you sharing information, and what kinds of information? Who is sharing: only you, only them, or both?",
+      "required": true
+    },
+    {
+      "name": "term_and_place",
+      "ask": "Which country or state's law should apply, when should it start, and for how long should things stay secret? 'Don't know' is fine; it will show as [ADD].",
+      "required": false
+    },
+    {
+      "name": "existing_wording",
+      "ask": "Do you have an old agreement or clauses you want followed? Attach it, or say skip.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "terms-sheet.md",
+    "nda-draft.md",
+    "lawyer-notes.md",
+    "nda.docx"
+  ],
+  "steps": [
+    {
+      "id": "terms",
+      "skill": "doc-coauthoring",
+      "goal": "Collect the facts of the agreement in one plain table.",
+      "takes": [
+        "parties",
+        "purpose",
+        "term_and_place",
+        "existing_wording",
+        "conn:google-drive"
+      ],
+      "produces": "terms-sheet.md",
+      "checkpoint": true,
+      "how": "Write terms-sheet.md: one row per field (each party's name, address, signer, signer title; one-way or mutual; purpose; information types; effective date; length of the agreement; how long secrecy lasts; governing law). At most 3 follow-up questions, one at a time, each saying 'skip is fine'. Use their words. Anything not given is [ADD]; never guess a name, date, length or law. If they ask which length or law to pick, explain the choices and leave [ADD]. If the job is not an NDA (employment, sale, lease), say this autopilot only drafts NDAs and stop."
+    },
+    {
+      "id": "draft",
+      "skill": "draft-nda",
+      "goal": "Draft the agreement from the facts table.",
+      "takes": [
+        "terms-sheet.md",
+        "existing_wording"
+      ],
+      "produces": "nda-draft.md",
+      "checkpoint": false,
+      "how": "Start nda-draft.md with the exact line 'Not legal advice, have a lawyer review this draft before anyone signs.' Fill only from terms-sheet.md; everything else is [ADD]. No $VARIABLE names. Mark sensitive clauses [LEGAL REVIEW REQUIRED]. End with a signature block for each party with four lines: 'Signature: ______', 'Name:', 'Title:', 'Date:'. Never tell the person to sign. Do not say the draft is valid or enforceable."
+    },
+    {
+      "id": "review",
+      "skill": "doc-coauthoring",
+      "goal": "Read the draft as someone who has never seen it and list what is unclear or still missing.",
+      "takes": [
+        "nda-draft.md",
+        "terms-sheet.md"
+      ],
+      "produces": "lawyer-notes.md",
+      "checkpoint": false,
+      "how": "Reader test on nda-draft.md with no other context (a subagent if available, otherwise reread it cold and say so). lawyer-notes.md: every [ADD], every [LEGAL REVIEW REQUIRED] with one plain question for the lawyer, and unclear sentences. Fix plain wording in nda-draft.md; change no term without the person's yes."
+    },
+    {
+      "id": "word",
+      "skill": "docx",
+      "goal": "Turn the draft into a Word file with signature fields and the note at the top.",
+      "takes": [
+        "nda-draft.md",
+        "lawyer-notes.md",
+        "conn:esign"
+      ],
+      "produces": "nda.docx",
+      "checkpoint": true,
+      "how": "Build nda.docx from nda-draft.md, same text, note as the first paragraph, signature lines for both parties left blank. Rendering tools missing: say the layout was not checked. If DocuSign or Dropbox Sign is connected, you may offer to create an unsent draft envelope with signature fields, only after the person says yes to the file and recipient list; never send it, never sign. After the person confirms, finish with: where the files are, the count of [ADD] left, and 'have a lawyer review'."
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the nda-and-contract-starter autopilot: <who the two sides are and what you want to share>",
+  "version": "1.0.0",
+  "category": "law-and-money",
+  "difficulty": "starter",
+  "added": "2026-12-22",
+  "featured": false,
+  "next": [],
+  "done_when": [
+    {
+      "id": "docx-exists",
+      "check": "nda.docx exists in ./nda-and-contract-starter-output/, opens as a ZIP and contains word/document.xml with the agreement text.",
+      "how_to_check": "unzip -l nda.docx; unzip -p nda.docx word/document.xml and strip the XML tags",
+      "kind": "file"
+    },
+    {
+      "id": "not-advice-first",
+      "check": "The first paragraph of both nda-draft.md and nda.docx is 'Not legal advice, have a lawyer review this draft before anyone signs.'",
+      "how_to_check": "read the first line of nda-draft.md (ignoring a heading marker) and the first w:p of document.xml",
+      "kind": "content"
+    },
+    {
+      "id": "fields-filled-or-marked",
+      "check": "Every party name, address, signer, signer title, effective date, length and governing law in nda-draft.md equals the value in terms-sheet.md, and every value not given is [ADD]; no '$COMPANY', '$JURISDICTION' or '______' stands where a term should be.",
+      "how_to_check": "compare each terms-sheet.md row with the draft; grep -n '\\$[A-Z_]' nda-draft.md",
+      "kind": "match"
+    },
+    {
+      "id": "signature-fields",
+      "check": "nda.docx has a Signature, Name, Title and Date line for each of the two parties, and no signature line is filled in.",
+      "how_to_check": "extract the document.xml text and count lines starting 'Signature:' (2) with only underscores after them, and 'Name:', 'Title:', 'Date:' (at least 2 each)",
+      "kind": "count"
+    },
+    {
+      "id": "docx-matches-draft",
+      "check": "Every non-empty line of nda-draft.md appears in nda.docx.",
+      "how_to_check": "strip markdown marks from each line and search for it in the document.xml text",
+      "kind": "match"
+    },
+    {
+      "id": "lawyer-notes-cover",
+      "check": "Every clause tagged [LEGAL REVIEW REQUIRED] in nda-draft.md has an entry in lawyer-notes.md naming its section number.",
+      "how_to_check": "list section numbers holding the tag and grep each in lawyer-notes.md",
+      "kind": "content"
+    }
+  ],
+  "related": [
+    "win-a-client",
+    "website-legal-pages"
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Follows your own earlier agreements and uses the exact company details in them.",
+      "required": false,
+      "without_it": "Asks you the questions it needs, and you can attach an old agreement.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "esign",
+      "name": "DocuSign or Dropbox Sign",
+      "kind": "connector",
+      "unlocks": "Can set up an unsent draft with the signature boxes in the right places.",
+      "required": false,
+      "without_it": "The Word file has blank signature lines you can use in any signing tool.",
+      "access": "read-write",
+      "detect": {
+        "tool_patterns": [
+          "docusign",
+          "dropbox_sign",
+          "hellosign"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find DocuSign and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http docusign <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add docusign --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http docusign <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick DocuSign if it is listed, then Connect."
+      },
+      "privacy": "Creates drafts only. Nothing is sent for signature.",
+      "writes": [
+        "creates an unsent draft envelope only after your yes; never sends it for signature"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+line,service,resource,usage_quantity,unit,cost_usd,note
+1,EC2,aws_instance.worker,720,hours,276.48,average CPU 9 percent; peak 31 percent; peak memory 11 GiB
+2,EBS,aws_ebs_volume.data,500,GB-month,50.00,attached
+3,EBS,aws_ebs_volume.old_import,200,GB-month,20.00,not attached for the whole month
+4,RDS,main-db,720,hours,140.00,no usage figures

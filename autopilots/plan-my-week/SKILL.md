@@ -22,6 +22,11 @@ After "Before you start" and before collecting inputs, use the `autopilot-connec
 - **Google Calendar** (`google-calendar`, connector, read). Unlocks: Plans around your real appointments. Without it: Asks you for fixed dates and free time. Detect: tool names containing calendar. Reads: Reads events in the dates you choose. Connect: Claude: Customize → Connectors, find Google Calendar and connect (or + Add → Add custom connector with its MCP address). | Claude Code: Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in. | Codex: Run `codex mcp add google-calendar --url <url>` with the service's MCP address. | Gemini CLI: Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address. | ChatGPT: Settings → Plugins, pick Google Calendar if it is listed, then Connect.
 - **Notion, Linear or Todoist** (`task-tool`, connector, read). Unlocks: Starts from your real task list. Without it: Asks you to paste your to-do list. Detect: tool names containing linear, todoist, asana, notion. Reads: Reads your open tasks in the project you name. Connect: Claude: Customize → Connectors, find Linear and connect (or + Add → Add custom connector with its MCP address). | Claude Code: Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in. | Codex: Run `codex mcp add linear --url <url>` with the service's MCP address. | Gemini CLI: Run `gemini mcp add --transport http linear <url>` with the service's MCP address. | ChatGPT: Settings → Plugins, pick Linear if it is listed, then Connect.
 
+
+## Reuse earlier work
+
+Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
+- `./turn-meetings-into-actions-output/actions.csv` can serve as `todo_list`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

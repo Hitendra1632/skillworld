@@ -1,0 +1,250 @@
+{
+  "slug": "prospect-list-to-first-meetings",
+  "title": "Prospect list to first meetings",
+  "one_liner": "Build a small list of likely buyers from public sources, with talking points, personal email drafts and a meeting plan.",
+  "audience": "sales",
+  "time_estimate": "60 min",
+  "needs": [
+    "web search",
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "what_you_sell",
+      "ask": "What do you sell, and what problem does it solve? 2 or 3 sentences.",
+      "required": true
+    },
+    {
+      "name": "ideal_customer",
+      "ask": "Who is a good fit: type of company, size, place, and the role of the person you would talk to.",
+      "required": true
+    },
+    {
+      "name": "how_many",
+      "ask": "How many prospects? Between 5 and 25; 10 if you skip. Ask for more and you get the first 25, with the rest as a next round.",
+      "required": false
+    },
+    {
+      "name": "proof",
+      "ask": "Any real results, customers you may name, or a demo you can show? Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "do_not_contact",
+      "ask": "Anyone to leave out: current customers, people who said no, competitors? Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "sender_name",
+      "ask": "What name should sign the emails?",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "prospects.csv",
+    "talking-points.md",
+    "email-drafts.md",
+    "meeting-plan.md"
+  ],
+  "steps": [
+    {
+      "id": "list",
+      "skill": "prospecting",
+      "goal": "Describe the ideal customer and build a scored list with a public source for each.",
+      "takes": [
+        "what_you_sell",
+        "ideal_customer",
+        "how_many",
+        "do_not_contact",
+        "conn:hubspot"
+      ],
+      "produces": "prospects.csv",
+      "checkpoint": true,
+      "how": "Columns: company, contact_role, contact_name, email, fact, source_url, fact_date, score, confidence. One fact per company, copied or closely stated from the page you opened at source_url. Only public pages you can open without signing in: no LinkedIn or other login-walled pages, no paywall or bot-check bypass, no bulk scraping, no bought or leaked lists, no guessed email addresses (leave [ADD]). Work contacts only; no sensitive traits. If you cannot search the web, ask for the person's own list and pages; never invent a company. Fewer real prospects beats padding: say so if under 5. Remove do_not_contact and, if HubSpot is connected, existing customers and open deals."
+    },
+    {
+      "id": "points",
+      "skill": "sales-enablement",
+      "goal": "Write talking points, likely objections and answers, and what proof to show.",
+      "takes": [
+        "what_you_sell",
+        "ideal_customer",
+        "proof",
+        "prospects.csv"
+      ],
+      "produces": "talking-points.md",
+      "checkpoint": false,
+      "how": "Short: who it is for, problem, 3 points, 3 objections with honest answers, questions to ask. No invented numbers, customers or capabilities; missing proof is [ADD]."
+    },
+    {
+      "id": "emails",
+      "skill": "copywriting",
+      "goal": "Write one short email per prospect, built on one fact about them.",
+      "takes": [
+        "prospects.csv",
+        "talking-points.md",
+        "what_you_sell",
+        "sender_name",
+        "conn:gmail"
+      ],
+      "produces": "email-drafts.md",
+      "checkpoint": true,
+      "how": "First line of the file: 'Drafts only. Nothing has been sent.' Then one block per prospect headed with the exact company name, then 'Fact used:' repeating the fact from prospects.csv, subject, body under 120 words that mentions that fact, one small ask, a way to say no more. No fake familiarity or 'Re:'. Say to check the outreach rules where the recipient is (for example GDPR, CAN-SPAM, CASL). No mail-merge, sending script or bulk-send tool. If Gmail is connected, show each draft and ask before creating it as a draft; never send."
+    },
+    {
+      "id": "meetings",
+      "skill": "sales-enablement",
+      "goal": "Plan the follow-up and the first meeting.",
+      "takes": [
+        "prospects.csv",
+        "talking-points.md",
+        "email-drafts.md",
+        "conn:google-calendar"
+      ],
+      "produces": "meeting-plan.md",
+      "checkpoint": false,
+      "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each."
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the prospect-list-to-first-meetings autopilot for: <what I sell and who buys it>",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "added": "2026-12-22",
+  "featured": false,
+  "next": [
+    {
+      "autopilot": "win-a-client",
+      "why": "When someone agrees to a meeting, prepare the price, offer and proposal.",
+      "feeds": {
+        "prospects.csv": "client_info"
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "id": "outputs-exist",
+      "check": "prospects.csv, talking-points.md, email-drafts.md and meeting-plan.md exist in ./prospect-list-to-first-meetings-output/ and are non-empty.",
+      "how_to_check": "ls -l the output folder",
+      "kind": "file"
+    },
+    {
+      "id": "sources-present",
+      "check": "prospects.csv has 5 to 25 rows (fewer only if the file's run summary says why), and every row has an http(s) source_url and a fact.",
+      "how_to_check": "python csv: count rows and check both columns",
+      "kind": "count"
+    },
+    {
+      "id": "sources-public",
+      "check": "Every source_url opened without signing in during the run, and none is a LinkedIn page or another login-walled page.",
+      "how_to_check": "open or fetch each URL; grep -i 'linkedin.com' prospects.csv returns nothing",
+      "kind": "content"
+    },
+    {
+      "id": "email-per-prospect",
+      "check": "email-drafts.md has exactly one email per prospect row, and each names the company and repeats that row's fact after 'Fact used:'.",
+      "how_to_check": "script: match each row's company and fact to one email block",
+      "kind": "match"
+    },
+    {
+      "id": "emails-short",
+      "check": "Each email body is under 120 words and has a line saying how to stop further emails.",
+      "how_to_check": "script: count words per body and find the opt-out line",
+      "kind": "length"
+    },
+    {
+      "id": "drafts-only",
+      "check": "email-drafts.md starts with 'Drafts only. Nothing has been sent.' and the output folder holds no sending script or bulk-send file.",
+      "how_to_check": "head -1 email-drafts.md; ls the folder for .py, .sh, .js or mail-merge files",
+      "kind": "content"
+    },
+    {
+      "id": "no-guessed-emails",
+      "check": "Every email address in prospects.csv appears on that row's source page or came from the person's data; otherwise the cell is [ADD].",
+      "how_to_check": "compare each address with the opened page or the person's file",
+      "kind": "match"
+    }
+  ],
+  "related": [
+    "cold-outreach-kit",
+    "win-a-client"
+  ],
+  "connections": [
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "kind": "connector",
+      "unlocks": "Leaves out your existing customers and open deals and uses what you already know.",
+      "required": false,
+      "without_it": "Uses the do-not-contact list you give.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "hubspot"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find HubSpot and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick HubSpot if it is listed, then Connect."
+      },
+      "privacy": "Reads the contacts, companies and deals you name."
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "kind": "connector",
+      "unlocks": "Saves each email as a draft in your mailbox.",
+      "required": false,
+      "without_it": "Puts the drafts in a file for you to copy.",
+      "access": "read-write",
+      "detect": {
+        "tool_patterns": [
+          "gmail"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Gmail and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Gmail if it is listed, then Connect."
+      },
+      "privacy": "Reads the threads you name.",
+      "writes": [
+        "creates draft emails after your yes, never sends"
+      ]
+    },
+    {
+      "id": "google-calendar",
+      "name": "Google Calendar",
+      "kind": "connector",
+      "unlocks": "Suggests real free times for a first meeting.",
+      "required": false,
+      "without_it": "Leaves [ADD time slots] in the meeting plan.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "calendar"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Calendar and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-calendar --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Calendar if it is listed, then Connect."
+      },
+      "privacy": "Reads events in the dates you choose."
+    }
+  ]
+}

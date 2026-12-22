@@ -22,6 +22,13 @@ After "Before you start" and before collecting inputs, use the `autopilot-connec
 - **GitHub** (`github`, cli, read). Unlocks: Also checks repo settings and past commits for leaked secrets. Without it: Checks the local folder. Detect: tool names containing github; `gh auth status` succeeds. Reads: Reads the repo, pull requests and issues this job is about. Connect: Claude: not available here | Claude Code: Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in. | Codex: Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in. | Gemini CLI: Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in. | ChatGPT: not available here
 - **Vercel, Netlify, Cloudflare or AWS** (`hosting-cli`, cli, read). Unlocks: Checks your real deployment settings. Without it: Asks how and where you will launch. Detect: tool names containing vercel, netlify, cloudflare; `vercel whoami`, `netlify status`, `wrangler whoami`, `aws sts get-caller-identity` succeeds. Reads: Reads your project and deployment settings. Connect: Claude: not available here | Claude Code: Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in. | Codex: Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in. | Gemini CLI: Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in. | ChatGPT: not available here
 
+
+## Reuse earlier work
+
+Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
+- `./chatbot-over-my-docs-output/design.md` can serve as `app_description`
+- `./deploy-my-app-output/deploy-config.md` can serve as `launch_setup`
+- `./security-compliance-starter-output/findings.md` can serve as `worries`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

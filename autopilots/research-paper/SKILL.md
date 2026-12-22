@@ -22,6 +22,11 @@ After "Before you start" and before collecting inputs, use the `autopilot-connec
 - **Zotero export** (`zotero`, file-export, read). Unlocks: Starts from the papers you already collected. Without it: Searches public paper indexes. Detect: tool names containing zotero. Reads: Reads only the library file you attach. Connect: Claude: In Zotero, export your library as BibTeX, then attach the file. | Claude Code: In Zotero, export your library as BibTeX, then put the file in your project folder and say its name. | Codex: In Zotero, export your library as BibTeX, then put the file in your project folder and say its name. | Gemini CLI: In Zotero, export your library as BibTeX, then put the file in your project folder and say its name. | ChatGPT: In Zotero, export your library as BibTeX, then attach the file.
 - **Google Drive** (`google-drive`, connector, read). Unlocks: Reads your draft and notes. Without it: Asks you to attach the draft. Detect: tool names containing google_drive, google-drive, gdrive, drive__. Reads: Reads only the files and folders you name. Connect: Claude: Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address). | Claude Code: Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in. | Codex: Run `codex mcp add google-drive --url <url>` with the service's MCP address. | Gemini CLI: Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. | ChatGPT: Settings → Plugins, pick Google Drive if it is listed, then Connect.
 
+
+## Reuse earlier work
+
+Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
+- `./review-the-literature-output/review.md` can serve as `draft`
 ## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:

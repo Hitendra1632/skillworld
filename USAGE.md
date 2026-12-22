@@ -62,3 +62,17 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | ai-behavior-trees-utility-ai.zip | 0 | 0 | 0 |
 | ai-security.zip | 0 | 0 | 0 |
 | ai-seo.zip | 0 | 0 | 0 |
+
+## Connecting your tools (optional)
+
+Every autopilot first asks, once, what you can connect, so it works from your real data. Say "skip" and it uses what you paste or attach instead. It never asks for a password or key in the chat, reads only, and asks for a yes before anything is changed. Set `SKILLWORLD_CONNECT=minimal` to be asked only for what a job cannot do without, or `never` to skip the question.
+
+| Where you run it | How to add a connector |
+|---|---|
+| Claude app and claude.ai | Customize → Connectors → pick it, or + Add → Add custom connector |
+| Claude Code | `claude mcp add --transport http <name> <url>`, then `/mcp` to sign in. Command-line tools: sign in yourself, for example `gh auth login` |
+| Codex | `codex mcp add <name> --url <url>`, or `[mcp_servers.<name>]` in `config.toml` |
+| Gemini CLI | `gemini mcp add --transport http <name> <url>`, or `mcpServers` in `settings.json` |
+| ChatGPT | Settings → Plugins → pick the app → Connect |
+
+Menus change; if yours differ, follow your tool's own help page.

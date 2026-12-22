@@ -1,5 +1,12 @@
 # Changelog
 
+## Autopilots 2026-12-22
+
+- Autopilots now ask what you can connect (optional), so they use your real data.
+- 16 new autopilots for mobile, data and ML, production, law and money, research, games and growth.
+- New workflow: From prototype to production.
+- Ideas not built yet (ask for them with "Request an autopilot"): stock research brief (too close to financial advice for one analysis skill) and robot policy from demos (its main skill, lerobot, is flagged because it uses sudo).
+
 ## 2026-12-22
 
 - 5 new skills found upstream

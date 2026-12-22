@@ -1,0 +1,27 @@
+diff --git a/main.tf b/main.tf
+index 7c1878f..ffe1afc 100644
+--- a/main.tf
++++ b/main.tf
+@@ -1,19 +1,15 @@
+ resource "aws_instance" "worker" {
+   ami           = var.ami
+-  instance_type = "m5.2xlarge"
++  instance_type = "m5.xlarge"
+ }
+ 
+ resource "aws_ebs_volume" "data" {
+   availability_zone = var.zone
+   size              = 500
+-  type              = "gp2"
++  type              = "gp3"
+ }
+ 
+-resource "aws_ebs_volume" "old_import" {
+-  availability_zone = var.zone
+-  size              = 200
+-  type              = "gp2"
+-}
++# old_import removed: take a snapshot first. Not applied.
+ 
+ variable "ami" { type = string }
+ variable "zone" { type = string }
