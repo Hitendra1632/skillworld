@@ -46,7 +46,7 @@
       ],
       "produces": "security-findings.md",
       "checkpoint": true,
-      "how": "Read-only: never run the app or probe live sites. Number findings F1, F2... each with file, line and a harm example that follows from the exact code: trace what is saved and returned before claiming an effect. If it depends on something unseen (file extension, server settings), say 'could' and mark [to confirm]. Client-sent file type and name cannot be trusted. Gloss terms once. Label facts (from you), (from the code) or [to confirm]. Missing files go under Not checked. Pasted code: save to ./pre-launch-security-check-output/, run pwd, print that path."
+      "how": "Guidance mode: no full or unit audit, advise.cjs, extra agents or mode question; the only report is security-findings.md. Never run the app or probe live sites. Number findings F1, F2... with file, line and harm example, tracing what is saved and returned. Unseen effects (server settings): 'could', [to confirm]. Distrust client file type and name. Gloss terms. Label facts (from you), (from the code) or [to confirm]. List Not checked. Save pasted files unchanged in ./pre-launch-security-check-output/pasted/; cite their lines."
     },
     {
       "id": "fixes",
@@ -59,7 +59,7 @@
       ],
       "produces": "fix-list.md",
       "checkpoint": true,
-      "how": "Order most to least harmful, citing finding ids, but put a fix before any that depends on it (login checks need an unforgeable token secret). Each: file and line, a plain what-could-go-wrong example, the minimal change covering every route its finding lists, and its [to confirm]. For login or other security-critical code, show the full replacement with the check kept; never a snippet that drops a check. Use only names in the code; any new name or setting is a placeholder marked [to confirm: your choice]. Do not edit files."
+      "how": "Order by harm, citing finding ids, but prerequisites first (login checks need an unforgeable token secret). Each: file, line, what could go wrong, minimal change covering every route the finding lists, its [to confirm]. Security-critical code: full replacement keeping the check. Project paths and names must be real; standard APIs are fine. List each new package, setting or name once under 'New things to add', marked [to confirm: your choice]; no markers inside code. Do not edit files."
     },
     {
       "id": "checklist",
@@ -88,7 +88,7 @@
     ]
   },
   "first_prompt": "Run the pre-launch-security-check autopilot on my web app, which is in this folder: <path>",
-  "version": "1.0",
+  "version": "1.0.1",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -108,7 +108,7 @@
     {
       "id": "findings-numbered-located",
       "check": "Every finding in security-findings.md is numbered F1, F2... and names a file and a line number, plus a harm example.",
-      "how_to_check": "Read security-findings.md; each F-heading must have a file path and a line number (grep -nE '^#+ *F[0-9]+|^F[0-9]+' then check each entry), and open that line in the user's project to confirm it exists and matches the claim.",
+      "how_to_check": "Read security-findings.md; each F-heading must have a file path and a line number (grep -nE '^#+ *F[0-9]+|^F[0-9]+' then check each entry), and open that line in the user's project to confirm it exists and matches the claim. If project_path could not be opened, check against the files in pasted/ (in the output folder).",
       "kind": "content"
     },
     {
@@ -119,20 +119,20 @@
     },
     {
       "id": "fixes-use-real-names",
-      "check": "Every file path and function or variable name used in fix-list.md exists in the user's project, except placeholders marked [to confirm: your choice].",
-      "how_to_check": "For each code identifier and path in fix-list.md, grep -rn it in project_path; any miss must sit on a line carrying '[to confirm: your choice]'.",
+      "check": "Every project path, function, variable and setting that fix-list.md treats as existing is in the user's project, and every new package, setting or name it adds is listed under 'New things to add' marked [to confirm: your choice]; standard language and library APIs are allowed.",
+      "how_to_check": "List the paths and names in fix-list.md; set aside standard language or library APIs and entries under 'New things to add'; grep -rn each remaining one in project_path and find every one. Each entry under 'New things to add' must carry '[to confirm: your choice]'; code lines need no marker. If project_path could not be opened, check against the files in pasted/ (in the output folder).",
       "kind": "match"
     },
     {
       "id": "login-fix-keeps-check",
       "check": "For any login or security-critical fix, fix-list.md gives the full replacement code and that code still contains the original check.",
-      "how_to_check": "Read each login/auth fix in fix-list.md; compare against the original code: the access, password or token check present in the original must also appear in the replacement, with no snippet that omits it.",
+      "how_to_check": "Read each login/auth fix in fix-list.md; compare against the original code: the access, password or token check present in the original must also appear in the replacement, with no snippet that omits it. If project_path could not be opened, the original code is in pasted/ (in the output folder).",
       "kind": "content"
     },
     {
       "id": "no-unmarked-unseen-claims",
       "check": "Every claim about things not seen in the code (host, server settings, file extension, database) is marked [to confirm] or (from you), and no fact is invented about the app beyond app_description or the code.",
-      "how_to_check": "grep -n for words such as host, server, nginx, config, extension in the three files; each such line must carry [to confirm], (from you) or (from the code); compare any app facts to app_description.",
+      "how_to_check": "Read the three files and find sentences that assert something about things not in the code (host, deployed server settings, database); each must carry [to confirm] or (from you). File names, file:line citations, code blocks, commands and headings do not count; use grep only to locate candidates. Compare app facts to app_description and the code.",
       "kind": "content"
     },
     {

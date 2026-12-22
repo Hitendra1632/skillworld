@@ -69,14 +69,16 @@
     {
       "id": "offer",
       "skill": "offers",
-      "goal": "Shape a stronger offer: scope, bonuses, guarantee.",
+      "goal": "Shape a clear offer: scope, plus only the extras and guarantee the freelancer stated.",
       "takes": [
         "client-insights.md",
-        "my_services"
+        "my_services",
+        "pricing_info",
+        "terms_info"
       ],
       "produces": "offer.md",
       "checkpoint": false,
-      "how": "Keep scope and support length modest. Use only the freelancer's words for the client and work (no size words, no 'her photos'). Name no feature the freelancer or brief did not state, and no extra that conflicts with a stated maximum. A wish or a maybe is not a deliverable. With two or more packages, mark the offer as depending on which package the client picks; with one, say nothing about choosing. Say 'package', not 'tier'. Include a guarantee only if the freelancer asked for one. Say in plain words what the person now has, not how you edited files. No contrast phrasing, no salesy wording."
+      "how": "Keep scope modest. Support length, payment terms and dates exactly as in terms_info, else [to confirm]. Add no unstated bonus, scarcity, deadline or start slot. Use their words (no size words or 'her photos'). No unstated feature or extra above a stated maximum; a wish or maybe is not a deliverable. Say 'package', not 'tier'. Several packages: offer depends on the pick; one: no talk of choosing. Guarantee only if asked. No file-editing talk, contrast phrasing or salesiness."
     },
     {
       "id": "pricing",
@@ -107,7 +109,7 @@
       ],
       "produces": "proposal.md",
       "checkpoint": true,
-      "how": "One pass from the files named; skip the skill's interactive stages. First person as the freelancer; my_name only in header and About. Use the freelancer's words only (photos, online booking; no size words, no 'your photos'); keep stated maximums. List no deliverable they never promised. With two or more packages list features per package, never the top one as base, and end Next steps 'Tell me which package you prefer and answer the questions above.'; with one and an optional extra, end 'Tell me if you want the optional extra and answer the questions above.'; with none, 'Answer the questions above.' No hourly rate behind a fixed price. Mark [to confirm] only what the freelancer did not state (price, payment split, rounds, dates, deliverables, 'How we would work' steps), once per row or section; mark nothing they stated or confirmed. Under the table write only 'Rows marked [to confirm] are still open.' Never state in the text what a question then asks (who supplies photos, the menu). 'I think' or 'maybe' becomes 'I understand you may want X, and I would like to confirm that with you.' Add 'Questions for you' from client-insights.md, minus any already answered (budget, when the price is fixed). Last line: 'Draft for the freelancer to review before sending.' At the pause say: 'Tell me what to change (for example shorter, move a section, remove an extra) or say approved. Anything marked [to confirm] is still blank.' Removals apply to offer.md and pricing.md too."
+      "how": "One pass from the files named; skip the skill's interactive stages. First person as the freelancer; my_name only in header and About. Use the freelancer's words only (photos, online booking; no size words, no 'your photos'); keep stated maximums. List no deliverable they never promised. With two or more packages list features per package, never the top one as base, and end Next steps 'Tell me which package you prefer and answer the questions above.'; with one and an optional extra, end 'Tell me if you want the optional extra and answer the questions above.'; with none, 'Answer the questions above.' No hourly rate behind a fixed price. Mark [to confirm] only what the freelancer did not state (price, payment split, rounds, dates, deliverables, 'How we would work' steps), once per row or section; mark nothing they stated or confirmed. Only if a table row is marked [to confirm], write under the table: 'Rows marked [to confirm] are still open.' Otherwise write nothing there; remove the line once the last row is settled. Never state in the text what a question then asks (who supplies photos, the menu). 'I think' or 'maybe' becomes 'I understand you may want X, and I would like to confirm that with you.' Add 'Questions for you' from client-insights.md, minus any already answered (budget, when the price is fixed). Last line: 'Draft for the freelancer to review before sending.' At the pause say: 'Tell me what to change (for example shorter, move a section, remove an extra) or say approved. Anything marked [to confirm] is still blank.' Removals apply to offer.md and pricing.md too."
     },
     {
       "id": "word",
@@ -118,7 +120,7 @@
       ],
       "produces": "proposal.docx",
       "checkpoint": false,
-      "how": "If python-docx or node docx is missing, write proposal-outline.md instead of proposal.docx. Put at the top: 'Word file could not be made on this computer. Paste this into Word or Google Docs.' Include every heading and the full table from proposal.md. Say the same in plain words in the final summary. Run pwd first and save all files in <pwd>/win-a-client-output/."
+      "how": "If both python-docx and node docx are missing, write proposal-outline.md instead of proposal.docx. Put at the top: 'Word file could not be made on this computer. Paste this into Word or Google Docs.' Include every heading and the full table from proposal.md. Say the same in plain words in the final summary. Run pwd first and save all files in <pwd>/win-a-client-output/."
     },
     {
       "id": "nda",
@@ -157,26 +159,26 @@
     },
     {
       "id": "confirm-markers-honest",
-      "check": "Every [to confirm] in proposal.md, pricing.md and offer.md sits on an item the user's inputs did not state, and no figure or term the user gave in pricing_info or terms_info is marked [to confirm].",
-      "how_to_check": "grep -n '\\[to confirm\\]' proposal.md pricing.md; for each hit compare against the pricing_info and terms_info text the user gave; if pricing_info was 'skip' the price must be [to confirm].",
+      "check": "Every [to confirm] in proposal.md, pricing.md and offer.md sits on an item the user's inputs did not state (the line 'Rows marked [to confirm] are still open.' is allowed only when a table row is marked), and no figure or term the user gave in pricing_info or terms_info is marked [to confirm].",
+      "how_to_check": "grep -n '\\[to confirm\\]' proposal.md pricing.md offer.md; for each hit compare against the pricing_info and terms_info text the user gave; if pricing_info was 'skip' the price must be [to confirm].",
       "kind": "match"
     },
     {
       "id": "numbers-match-inputs",
-      "check": "Every price, deposit or split, number of correction rounds, support length and date in pricing.md and proposal.md appears in the user's pricing_info or terms_info, and no hourly rate appears behind a fixed price.",
-      "how_to_check": "Extract all numbers and currency amounts with grep -Eo from pricing.md and proposal.md and confirm each occurs in the inputs; grep -Ei 'per hour|hourly|/hr' on both files must print nothing when the input price is fixed.",
+      "check": "Every price, deposit or split, number of correction rounds, support length and freelancer start or finish date in pricing.md and proposal.md appears in pricing_info, terms_info or a change the user asked for, and no hourly rate appears behind a fixed price.",
+      "how_to_check": "List only prices, deposit or split figures, correction rounds, support length and dates in pricing.md and proposal.md, and confirm each is in pricing_info, terms_info or a change the user asked for; a date stated as the client's wish may come from client_info or discovery_notes. Ignore other numbers if they appear in client_info, discovery_notes or my_services. Then grep -Ei 'per hour|hourly|/hr' on both files must print nothing when the input price is fixed.",
       "kind": "match"
     },
     {
       "id": "no-invented-facts",
-      "check": "No quote, feature, deliverable, size word (small, large) or extra appears in the outputs that is absent from client_info, discovery_notes and my_services; client-insights.md mentions the user's notes only if discovery_notes was given.",
-      "how_to_check": "grep -Ei '\"' client-insights.md and confirm each quoted text exists in the inputs; grep -Eiw 'small|large|tier' across all .md outputs and confirm every hit is in the inputs; compare listed deliverables in offer.md and proposal.md against the inputs line by line.",
+      "check": "No quote, feature, deliverable, size word (small, large) or extra appears in the outputs that is absent from client_info, discovery_notes, my_services, pricing_info, terms_info and the changes the user asked for at a pause; client-insights.md mentions the user's notes only if discovery_notes was given.",
+      "how_to_check": "grep -Ei '\"' client-insights.md and confirm each quoted text exists in the inputs; grep -Eiw 'small|large|tier' across all .md outputs and confirm every hit is in the inputs; compare listed deliverables in offer.md and proposal.md line by line against client_info, discovery_notes, my_services, pricing_info, terms_info and the changes the user asked for at a pause.",
       "kind": "content"
     },
     {
       "id": "proposal-docx-matches",
       "check": "proposal.docx (or proposal-outline.md) contains every heading of proposal.md and the full pricing table.",
-      "how_to_check": "Compare the heading lists: grep '^#' proposal.md versus the headings extracted with python3 -c using python-docx (or grep '^#' proposal-outline.md); confirm the table row count in the docx equals the table row count in proposal.md.",
+      "how_to_check": "Read word/document.xml from proposal.docx with Python's built-in zipfile (no python-docx needed); join the <w:t> text of each paragraph and confirm every # heading of proposal.md is present; the count of <w:tr> rows must equal the table lines in proposal.md minus the |---| separator lines. If there is no docx, grep '^#' proposal-outline.md and compare its headings and table rows with proposal.md.",
       "kind": "match"
     },
     {
@@ -187,7 +189,7 @@
     }
   ],
   "first_prompt": "Run the win-a-client autopilot. The client is: <describe the client>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "added": "2026-12-01",

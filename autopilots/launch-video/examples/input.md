@@ -1,6 +1,6 @@
 # Inputs (MADE UP for this example)
 
-Everything below is invented to show what to give the autopilot. "TidyLog", its README and its numbers do not exist. No run of this autopilot has been made yet, so there is no example output here: a real run saves `brag-plan.md`, `launch-draft.mp4`, `launch.srt` and `launch.mp4`, and the judge checks them with ffprobe and ffmpeg.
+Everything below is invented to show what to give the autopilot. "TidyLog", its README and its numbers do not exist. No run of this autopilot has been made yet, so there is no example output here: a real run saves `brag-plan.md`, `launch-draft.mp4`, `share-copy.txt`, `launch.srt` and `launch.mp4`, and the judge checks them with ffprobe and ffmpeg.
 
 - project: "this folder" (a small command-line tool called TidyLog, README tagline: "Turn a folder of git commits into a plain-English changelog.")
 - duration: 40
@@ -19,7 +19,7 @@ Tools the person has: Node.js 20, FFmpeg 7.0, Python 3.12. If one were missing, 
 
 ## What the first checkpoint shows (shape only)
 
-- The angle in one sentence, 5 or 6 scenes whose seconds add up to 40, and a Caption lines table like this (invented):
+- The angle in one sentence, 3 or 4 scenes (the polished tone) whose seconds add up to 40, and a Caption lines table of at least 6 lines, kept off the scenes' own titles. The first two rows, like this (invented):
 
 | start | end | text |
 |---|---|---|

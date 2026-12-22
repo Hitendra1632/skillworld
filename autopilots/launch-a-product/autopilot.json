@@ -74,7 +74,7 @@
       ],
       "produces": "positioning.md",
       "checkpoint": true,
-      "how": "Plain document; no other files. Use their exact words for audience and promise; no near-synonyms. Problem: only what they said or lived. Promise: only what is being built. Gloss positioning and proof in a clause each. Checkpoint order: write the file with Promise as [pending choice]; show two voices (gentle, bold) and ask which fits; fill the chosen sentence in word for word and show the one-line diff. If they ask to remove or change anything (a person, a name, a fact), search every saved file first, change all of them, list each file touched with a one-line diff, and wait for a yes. Never defer it."
+      "how": "One plain document, their exact words; write nothing in .agents/. Problem: only what they said or lived. Promise: only what is being built. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Gloss positioning and proof. Write Promise as [pending choice]; offer gentle and bold voices; fill their pick word for word, show diff. Apply requested changes to every saved file; list diffs, await yes."
     },
     {
       "id": "plan",
@@ -87,7 +87,7 @@
       ],
       "produces": "launch-plan.md",
       "checkpoint": false,
-      "how": "Write launch-plan.md only; call it 'the launch plan' and the list shown before the run 'the steps'. Gloss on first use, one clause each: checkpoint ('a stop where I show you the whole file and wait for your yes or changes'), waitlist ('a sign-up list of people who want early access'), teaser ('a short post hinting at what is coming'), sign-up tool ('a free form or email-list service that collects sign-ups'); TestFlight ('Apple's free app for sending a test iPhone app to testers; needs a paid Apple developer membership') only if they said iPhone. Create ./launch-a-product-output/ first. Check for a slide-file builder once; list 'pitch-deck.pptx' only if one works, else 'pitch-deck.md (an outline to paste into Keynote or PowerPoint)'; never name libraries in chat. Add no task, quality word ('reliably') or exclusion ('nothing else') they did not state: write 'Launch scope: <the features they listed>' ('so far' describes today, not a limit); tester-round and quote-collection steps are labelled suggestions. The landing page and waitlist go live before the first teaser; no page or post carries a date earlier than its own phase. Phases do not overlap unless said; size the tester round to concept.md. The announcement phase says what exists and how to join the list; it never recruits testers after the tester round. No timeline: suggest 6 to 10 weeks, labelled suggestion. Tester platform only as given, else '[to confirm]'. Sign-up tool: 'Which tool: [to confirm]'. Never mark weekly hours [to confirm]. No .agents/. Chat: one line on what the file holds and its full path (./launch-a-product-output/<file>); offer 'say show me <file>'; do not paste it."
+      "how": "Write launch-plan.md only, on their timeline (none: suggest 6 to 10 weeks, labelled). Landing page before teasers. If the brief says it is live, do not call it early access or being built; promise only what they say works today; the plan announces an existing product. Otherwise: waitlist before teasers; tester round sized to concept.md, no recruiting afterwards. 'Launch scope:' only their features; label extras suggestions. Gloss jargon. Unknown platform or sign-up tool: [to confirm]. Chat: one line, path."
     },
     {
       "id": "landing",
@@ -101,7 +101,7 @@
       ],
       "produces": "landing-page-copy.md",
       "checkpoint": false,
-      "how": "Write landing-page-copy.md only: finished text for strangers; caveats in a 'Notes for you' section at the end. The maker is 'I'; never 'on my own' or 'alone' unless they said it. Never write why the maker is building it ('to find out if...', 'I'm starting from one question') or an 'I think...' line unless they said it; a hedged quit guess lives only in concept.md and positioning.md, never restated as a claim about people; no 'My starting point' section. No because, so, 'simpler' or other quality they did not claim; no 'most apps do X'; no outcome an Open question leaves undecided. If concept.md lists no working feature, every feature is 'being built'. Mark scenarios [example], using only their own steps and verbs. A price not decided is never an offer ('Free for the first testers'): write 'Price: [to confirm]' only. Dates from a suggested timeline: 'about ... (suggested)', none earlier than this page's go-live in launch-plan.md; no timeline: 'Early access date to be announced'. Changing feature status: '[feature status at posting time: to confirm]'. Chat: one line on what the file holds and its full path (./launch-a-product-output/<file>); offer 'say show me <file>'; do not paste it."
+      "how": "Write landing-page-copy.md only, for strangers; 'Notes for you' last. Maker is 'I'. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Otherwise unbuilt features are 'being built'; unsure: '[feature status at posting time: to confirm]'. No unstated qualities, motives or outcomes. Scenarios: [example]. Undecided price: 'Price: [to confirm]'. Dates: 'about ... (suggested)'; none and not live: 'Early access date to be announced'. Chat: one line, path."
     },
     {
       "id": "posts",
@@ -114,7 +114,7 @@
       ],
       "produces": "launch-posts.md",
       "checkpoint": false,
-      "how": "Write launch-posts.md only: finished text for strangers; caveats in a 'Notes for you' section at the end. The maker is 'I'; never 'on my own' unless they said it. Never write why the maker is building it ('to find out if...') or an 'I think...' line unless they said it; first-person history uses only their words, no cause they did not state; no hedged guess restated as a claim about people. Every post says what the product is or does; never post only a heading and a date. Label each post with its phase in launch-plan.md; teasers match that phase and status reads '[feature status at posting time: to confirm]'. No 'is here', 'is live' or 'now available' unless the plan says early access has started; no call for testers in a post after the plan's tester round. An undecided price: 'Price: [to confirm]'. [example] scenarios use only steps they described. No market-wide claims. Dates: 'about ... (suggested)'; no timeline: 'Early access date to be announced'. No .agents/. Chat: one line on what the file holds and its full path (./launch-a-product-output/<file>); offer 'say show me <file>'; do not paste it."
+      "how": "Write launch-posts.md only; 'Notes for you' last. Maker is 'I'; their history only. Each post states what the product does and its plan phase. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Otherwise no 'is live' before early access; features: '[feature status at posting time: to confirm]'. No tester calls after the tester round. Price, dates, [example]: as on landing page. Chat: one line, path."
     },
     {
       "id": "deck",
@@ -128,7 +128,7 @@
       ],
       "produces": "pitch-deck.pptx",
       "checkpoint": true,
-      "how": "Ask who will see it; if vague, state your assumption in one line and go on. At most 8 slides (6 if thin) from positioning, competitors, concept, launch-plan; promise on one slide; no process notes on slides. Investors get 'Still to fill in' (market size, business model, the ask); others get 'Not in this deck: ...' in the closing note. Undecided price: 'not decided'. No slide builder: write pitch-deck.md, first line 'Outline only: paste into Keynote or PowerPoint.' Checkpoint: paste the whole file; a late change updates every file, shows diffs, waits for a yes. Finish in this order: (1) one plain sentence on what they can do now, naming no next action; (2) folder path; (3) landing headline, first line of each post, 'Notes for you' lines; ask them to say 'show me <file>' before posting; (4) at most 3 real blockers; (5) the one best next action, one sentence naming the single concrete thing, ending 'Tell me X and Y here and I will update all the files'; (6) one line suggesting customer-interview-kit and pricing-page; (7) tags: [to confirm] check this fact, [ADD] you fill this in, [link]/[date] paste your own, [feature status at posting time: to confirm] check what works on the day."
+      "how": "Ask who will see it (vague: state assumption). At most 8 slides (6 if thin), promise on one. Investors get 'Still to fill in' (market, business model, ask). Undecided price: 'not decided'. No builder: pitch-deck.md, first line 'Outline only: paste into Keynote or PowerPoint.' Paste slide text. After judge and person's answer (not before), finish in this order: what they can do now; judge's verdict; folder and files; headline, post openers; blockers (max 3); next action; tag meanings."
     }
   ],
   "fallbacks": {
@@ -138,7 +138,7 @@
     ]
   },
   "first_prompt": "Run the launch-a-product autopilot for: <describe my product>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -169,13 +169,13 @@
     {
       "id": "deck-slide-count",
       "check": "The pitch deck has at most 8 slides, and the promise from positioning.md appears on exactly one slide.",
-      "how_to_check": "python-pptx: len(Presentation(path).slides) <= 8 and count slides whose text contains the promise sentence (for pitch-deck.md, count top-level slide headings)",
+      "how_to_check": "unzip -l pitch-deck.pptx and count ppt/slides/slideN.xml (at most 8); unzip -p each slide, strip XML tags, decode entities and join the text runs, then count slides containing the Promise sentence (python-pptx may be used if present). For pitch-deck.md, count top-level slide headings and those whose section contains the sentence",
       "kind": "count"
     },
     {
       "id": "no-bare-placeholders",
       "check": "Every unresolved fact in the outputs carries a tag ([to confirm], [ADD], [link], [date], [example] or [feature status at posting time: to confirm]); the positioning Promise line is not left as [pending choice].",
-      "how_to_check": "grep -n 'pending choice' positioning.md returns nothing; grep -n '\\[' on all .md files and check each bracket is one of the listed tags",
+      "how_to_check": "grep -n 'pending choice' positioning.md returns nothing; grep -n '\\[' on all .md files. Ignore markdown links [text](url) and checkboxes [ ] / [x]; only other bracketed text must be a listed tag",
       "kind": "content"
     },
     {
@@ -198,14 +198,14 @@
     },
     {
       "id": "posts-self-contained",
-      "check": "Every post in launch-posts.md states what the product is or does and is labelled with its phase from launch-plan.md; no post says 'is here', 'is live' or 'now available' unless launch-plan.md says early access has started.",
-      "how_to_check": "open launch-posts.md, check each post for a phase label and a description, and grep -nEi 'is here|is live|now available'",
+      "check": "Every post in launch-posts.md states what the product is or does and is labelled with its phase from launch-plan.md; no post says 'is here', 'is live' or 'now available' unless the user said the product is live, or the post's phase in launch-plan.md is at or after early access.",
+      "how_to_check": "open launch-posts.md, check each post for a phase label and a description, grep -nEi 'is here|is live|now available', and compare each hit with product_brief and the phase order in launch-plan.md",
       "kind": "content"
     },
     {
       "id": "user-terms-and-no-agents-dir",
-      "check": "Product and competitor names in the outputs appear exactly as the user typed them in the inputs, and no .agents/ directory was created.",
-      "how_to_check": "grep each name from product_brief and known_competitors across outputs for exact spelling; ls -a ./launch-a-product-output/ and the working directory shows no .agents/",
+      "check": "Product and competitor names in the outputs appear exactly as the user typed them in the inputs, and this run created or changed nothing in an .agents/ directory.",
+      "how_to_check": "grep each name from product_brief and known_competitors across outputs for exact spelling; ls -a ./launch-a-product-output/ shows no .agents/; if the working directory has .agents/, fail only if a file in it was modified after concept.md was written (find .agents -newer ./launch-a-product-output/concept.md). Never delete an existing .agents/",
       "kind": "match"
     }
   ],

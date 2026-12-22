@@ -65,7 +65,7 @@
       ],
       "produces": "competitors.md",
       "checkpoint": false,
-      "how": "Start from known_competitors under \"You named\", marked [to confirm]; 2-line key at the top. If you cannot search, invent no names, prices or numbers; list only ways of solving the problem (word of mouth, noticeboards, doing it themselves), then 'Names to confirm'. With nothing to work from, write only those two sections and say so in one line. Offer \"Want me to look up these names? I will only report what I find.\" only if you can search; otherwise say once \"I cannot look things up in this session\". Never mention skills or swaps. If competitive-landscape cannot search, follow competitor-profiling's SKILL.md."
+      "how": "2-line key at top. List known_competitors under \"You named\", [to confirm] until looked up. If you can search, offer to look up names and prices. Put each looked-up name or price on one line with its web address and date; cite only pages you opened. If you cannot search, say so once. Invent no names, prices or numbers: list ways of solving the problem (word of mouth, noticeboards, doing it themselves), then \"Names to confirm\". Never mention skills or swaps."
     },
     {
       "id": "pricing",
@@ -113,20 +113,20 @@
     },
     {
       "id": "no-invented-competitors",
-      "check": "Every competitor, app or price named in competitors.md appears in the known_competitors input or the customer_notes input, or is marked [to confirm]; no unmarked invented names or prices.",
-      "how_to_check": "Compare each proper noun and figure in competitors.md against the user's known_competitors text with grep; any name absent from the inputs must sit on a line containing [to confirm].",
+      "check": "Every competitor, app or price named in competitors.md is in the person's inputs or answers, or is marked [to confirm], or has a source web address and date on its line.",
+      "how_to_check": "Compare each proper noun and figure in competitors.md with the idea, known_competitors, customer_notes and the person's answers. Any other must sit on a line containing [to confirm], or a line with both a web address and a date.",
       "kind": "content"
     },
     {
       "id": "demand-claims-labelled",
-      "check": "demand-check.md contains the headings Who wants this, Why they would pay, Single remarks not evidence, Risks, Questions to ask customers and First 3 things to find out, and every claim not found in the idea or customer_notes carries [to confirm] or [hypothesis].",
-      "how_to_check": "grep -n for the six headings; then compare the file's claims line by line with the idea and customer_notes inputs and check each unsupported line has a [to confirm] or [hypothesis] tag. Also grep that the phrase '(from the idea)' does not appear.",
+      "check": "demand-check.md contains the headings 'Who wants this', 'Why they would pay', 'Single remarks, not evidence', 'Risks', 'Questions to ask customers' and 'First 3 things to find out', and every claim not found in the idea or customer_notes carries [to confirm] or [hypothesis].",
+      "how_to_check": "Run grep -n -E 'Who wants this|Why they would pay|Single remarks, not evidence|Risks|Questions to ask customers|First 3 things to find out' demand-check.md and confirm all six appear as headings. Compare the file's claims line by line with the idea and customer_notes inputs and check each unsupported line has a [to confirm] or [hypothesis] tag. Also grep that the phrase '(from the idea)' does not appear.",
       "kind": "content"
     },
     {
       "id": "pricing-figures-match",
-      "check": "Every currency figure in pricing.md and validation-report.md that comes from the user's inputs matches the input exactly, any price range is tagged [hypothesis], and the same figure is identical in every output file that mentions it.",
-      "how_to_check": "grep -E for currency symbols, 'pounds' and digits across all output files; compare each against the idea and customer_notes inputs, confirm the range line contains [hypothesis], and diff the repeated figure across files.",
+      "check": "Every currency figure in pricing.md and validation-report.md that comes from the person matches the input, or their later correction where they gave one; any price range is tagged [hypothesis]; and the same figure is identical in every output file that mentions it.",
+      "how_to_check": "grep -E for currency symbols, 'pounds' and digits across all output files. Compare each figure from the person with the idea and customer_notes inputs, using the corrected figure where their answers change one. Confirm the range line contains [hypothesis] and compare the repeated figure across files.",
       "kind": "match"
     },
     {
@@ -143,13 +143,13 @@
     },
     {
       "id": "no-skill-mentions",
-      "check": "None of the output files mentions skill names or swaps (for example interview-me, before-you-build, competitive-landscape, competitor-profiling, pricing skill, doc-coauthoring).",
-      "how_to_check": "grep -n -i -E 'interview-me|before-you-build|competitive-landscape|competitor-profiling|doc-coauthoring|skill' across all five output files and confirm zero matches.",
+      "check": "No output file names the tools or steps used to produce the files, or any swap between them; the person's own use of the word skill is fine.",
+      "how_to_check": "grep -n -i -E 'interview-me|before-you-build|competitive-landscape|competitor-profiling|doc-coauthoring|pricing skill' across all five output files. Fail on any match that refers to how the files were made; ignore matches inside the person's own words or idea.",
       "kind": "content"
     }
   ],
   "first_prompt": "Run the validate-an-idea autopilot for: <my idea>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "start-and-validate",
   "difficulty": "standard",
   "added": "2026-12-01",

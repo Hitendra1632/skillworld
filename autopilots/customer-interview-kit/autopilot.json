@@ -53,7 +53,7 @@
       ],
       "produces": "interview-script.md",
       "checkpoint": true,
-      "how": "Write interview-script.md: 8 to 10 numbered questions, the last 'anything I should have asked?'; one ask each, no pitching, leading wording or example answers. Past event: yes/no, then 'If yes: tell me about the last time'. Opening: why you call, no right answers, not selling, '[recording question: to confirm]'. Self-check before the checkpoint: compare each question's topic with the nouns and facts in product_idea, who_to_talk_to and biggest_doubt; tag '[added by me: keep or cut?]' every topic not there (changes, cancellations, pricing, tools, volume, frequency), however natural. Only opening-pattern, where-it-came-in, who-else and anything-else need no tag. Mark the 2 doubt-testing questions, or say the doubt was skipped. Checkpoint: ask 'Keep question N? yes / cut' per tag; no answer keeps, say so once; apply answers, strip all tags. Ask 'Will you record calls? Ask permission each call.'; no or unsure deletes the recording line. In chat never claim you used only the user's words or that nothing is leading. Plan names: call script, invite message, notes sheet, written backup. Length: N questions at about 2 minutes each."
+      "how": "Write interview-script.md: 'Call length: <call_length or 30> minutes (N questions plus opening and follow-ups)', no other total. Opening: not selling, '[recording question: to confirm]'. 8-10 numbered, one-ask, non-leading questions on past behaviour; include who-else; last 'anything I should have asked?'. Mark doubt tests. Tag non-input topics '[added by me: keep or cut?]' (not opening, where-it-came-in, who-else, anything-else). Checkpoint: keep/cut (silence keeps); recording no/unsure deletes line; length under 20 or over 45: say 8-10 fit 20-30, ask which. Then strip tags, refill to 8 from inputs, end with unnumbered 'Extra topics you approved: <topics>' if any."
     },
     {
       "id": "invite",
@@ -67,7 +67,7 @@
       ],
       "produces": "outreach-message.md",
       "checkpoint": true,
-      "how": "Write outreach-message.md: one email, one short DM (greets [NAME]), then numbered places, up to 5, or 1 to 3 if where_to_find_them is skipped; aim for 10 people; each place gets one line on how to ask. Copy audience wording from who_to_talk_to ('maybe 30 to 40' becomes 'around 30 to 40'); add no meal, frequency or segment not named. Same call length everywhere (default 30). No 'research study', pitch, gift or unstated promise. End email and DM with 'If you prefer, I can send a short written version instead.' Sign [YOUR NAME]. Named places: 'Your <group type>: [group name: to confirm]'. A group post is a short DM without [NAME]. Skipped places: place 1 'message 5 people you know who fit'; at most one more 'If you are in one: <group type from who_to_talk_to> [group name: to confirm]', never a near-duplicate; then 'If you do not know 5 who fit, ask a friend to introduce you to one.' and a line asking the user to name any group they belong to."
+      "how": "Write outreach-message.md: one email, one short DM to [NAME], signed [YOUR NAME], both using the script's 'Call length' and ending 'If you prefer, I can send a short written version instead.' Then numbered places (up to 5; 1 to 3 if skipped) to reach 10 people, each with how to ask. Audience wording only from who_to_talk_to; no pitch, gift or 'research study'. Unnamed groups: '[group name: to confirm]'. Places skipped: start with 5 people they know, friend introductions, ask which groups they belong to."
     },
     {
       "id": "notes",
@@ -79,7 +79,7 @@
       ],
       "produces": "notes-template.md",
       "checkpoint": false,
-      "how": "Write notes-template.md directly from the skill's interview guide. One block per kept script question, in script order: number, short title in the user's words, 3 lines holding only '.', then 'Quote: ____'. The 'who else' question gets only 'Name / how to reach: ____'. About 45 to 60 lines; shorten titles, never blanks; add no blocks beyond the script's. Add 'Recorded with permission: yes / no' only if the script keeps the recording line. In chat, one line: each '.' is a blank line to write on; call it 'a place to write what each person said and one quote'. Say only what the person needs next; no step bookkeeping."
+      "how": "Write notes-template.md from the skill's interview guide. One block per numbered script question, same order: number, short title in the user's words, 3 lines holding only '.', then 'Quote: ____'. The who-else block has only 'Name / how to reach: ____'. At most 60 lines, no blank lines between blocks; shorten titles, never writing space; no other blocks. Add 'Recorded with permission: yes / no' only if the script keeps recording. Tell them each '.' is a line to write on."
     },
     {
       "id": "questionnaire",
@@ -92,7 +92,7 @@
       ],
       "produces": "followup-questionnaire.md",
       "checkpoint": true,
-      "how": "Follow to-questionnaire's SKILL.md directly (no publishing, no interview, no chat mention of that). Write followup-questionnaire.md: 5 to 6 numbered questions on kept script topics, same order and wording, with an answer stub; one ask each; no example answers or closing 'anything else?'. No script numbers in respondent text; put them under '## For you only: delete this section before sending (which form question matches which script question)'. Headers: Purpose (topic only), From, To, How your answers will be used. Context: 'If a call is not a good fit, this short written version asks about the main topics.' Use [DATE], [YOUR NAME], [YOUR PRIVACY NOTE]; only 'Short answers are fine.' End with how to send answers back. Checkpoint: one line that 'For you only' is never seen by respondents; show this file, then notes-template.md, in full. Privacy note example 'I will read your answers myself.', labelled 'edit it so it is true for you'. Ending order: one-line result; the one next action: 'Fill [YOUR NAME] and [NAME], then message 5 friends who fit with the short DM' (or post the invite in the first named place), then book 3 calls, then 5 to 8; full absolute folder path; files are plain text to paste into an email or doc; blanks: 'fill once' ([YOUR NAME], [DATE], privacy note) and 'fill for each message' ([NAME]); the recording default. Do not say what you have not started."
+      "how": "Follow to-questionnaire's SKILL.md (no interview or publishing). followup-questionnaire.md: Purpose, From [YOUR NAME], To, [DATE], How your answers will be used [YOUR PRIVACY NOTE]; 5-6 numbered one-ask questions from the script, same order, answer stubs, no examples or 'anything else?'; how to return. Script numbers only under '## For you only: delete this section before sending'. Checkpoint: show it and the notes sheet in full. End with folder path, blanks to fill, first action: message 5 people, then book 3 calls."
     }
   ],
   "fallbacks": {
@@ -105,7 +105,7 @@
     ]
   },
   "first_prompt": "Run the customer-interview-kit autopilot. I am building: <describe your idea> and I want to talk to: <who>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "start-and-validate",
   "difficulty": "starter",
   "related": [
@@ -133,18 +133,18 @@
     },
     {
       "id": "questions-trace-to-inputs",
-      "check": "Every topic in interview-script.md appears in the user's product_idea, who_to_talk_to or biggest_doubt, apart from the opening, where-it-came-in, who-else and anything-else questions.",
-      "how_to_check": "For each numbered question, extract its topic noun and grep for it in the user's input text; list any question whose topic is not found and not one of the four exempt patterns. The list must be empty."
+      "check": "Every topic in interview-script.md appears in product_idea, who_to_talk_to or biggest_doubt, or is named on the 'Extra topics you approved:' line, apart from the opening, where-it-came-in, who-else and anything-else questions.",
+      "how_to_check": "For each numbered question, find its topic in the user's input text or on the 'Extra topics you approved:' line at the end of interview-script.md; list any question whose topic is in neither and is not one of the four exempt kinds. The list must be empty."
     },
     {
       "id": "notes-match-script",
-      "check": "notes-template.md has exactly one block per script question, in the same order, and 45 to 60 lines in total.",
-      "how_to_check": "Count numbered blocks in notes-template.md and compare with the count in interview-script.md; compare the number order; run 'wc -l notes-template.md' and confirm 45 to 60."
+      "check": "notes-template.md has exactly one block per numbered script question, in the same order, and is at most 60 lines long.",
+      "how_to_check": "Count numbered blocks in notes-template.md and compare the count and number order with interview-script.md; run 'wc -l notes-template.md' and confirm 60 or less."
     },
     {
       "id": "outreach-audience-and-length",
-      "check": "outreach-message.md has one email and one short DM, each ending with 'If you prefer, I can send a short written version instead.', signed [YOUR NAME], and uses the same call length in both as in the script.",
-      "how_to_check": "grep -c 'If you prefer, I can send a short written version instead.' outreach-message.md must be 2; grep '[YOUR NAME]'; grep for minutes/'min' and confirm every call length equals the call_length input (30 if skipped) and the script's length line."
+      "check": "outreach-message.md has one email and one short DM, each ending with 'If you prefer, I can send a short written version instead.', signed [YOUR NAME], with the same call length as the script's 'Call length:' line. That line matches the call_length input (30 if skipped); it may differ only if the input is under 20 or over 45 minutes.",
+      "how_to_check": "grep -c 'If you prefer, I can send a short written version instead.' outreach-message.md must be 2; grep -F '[YOUR NAME]' outreach-message.md; grep -n 'Call length' interview-script.md and compare that number with every call length in the email and DM and with the call_length input."
     },
     {
       "id": "questionnaire-shape",
@@ -153,8 +153,8 @@
     },
     {
       "id": "no-invented-offers",
-      "check": "No output file contains a pitch, gift, payment or the words 'research study', and no audience detail beyond who_to_talk_to appears in outreach-message.md.",
-      "how_to_check": "Run grep -inE 'research study|gift|voucher|\\$[0-9]|paid|reward' on the four files (expect no matches), then read outreach-message.md and confirm each audience descriptor appears in the who_to_talk_to input."
+      "check": "No output file says 'research study' or offers the respondent a gift or payment, outreach-message.md contains no pitch, and it names no audience detail beyond who_to_talk_to. Questions about what people paid or used in the past are allowed.",
+      "how_to_check": "Run grep -in 'research study' on the four files (expect none). Run grep -inE 'gift|voucher|reward|paid|\\$[0-9]' outreach-message.md (expect none, apart from words copied from who_to_talk_to). Read the other three files and fail only a line that offers the respondent a gift or payment. Read outreach-message.md and confirm it has no pitch and each audience descriptor is in who_to_talk_to."
     }
   ]
 }

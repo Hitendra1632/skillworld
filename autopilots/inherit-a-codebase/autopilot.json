@@ -35,7 +35,7 @@
       ],
       "produces": "architecture.md",
       "checkpoint": true,
-      "how": "Save in the folder named (full path), else ./inherit-a-codebase-output/. Write for the next reader: no \"you\"; first line \"Part covered, as given by the person: ...\". Plan first: total line count (wc -l), a Will not do list, then headings Open in full, Open in part (line ranges), Search only. If the person asked how the scripts get run, list the top-level docs that give a run order (CLAUDE.md, README, Makefile) under Open in full, so the guide can say whether they match. Read listed files to the end in ~250-line chunks; never write \"in full\" if any line was cut. State only what files show, else [to confirm]. For a workflow file opened in full add a Runtime line: interpreter version, trigger, permissions, secrets passed. Run order: copy every step name, in order. Data flow: at most 5 sentences. Test command [not run]. If the first git command fails, quote the error once and note the rest was not tried. In chat, name 3 things to check (part covered, files opened, run order)."
+      "how": "Line 1: \"Part covered, as given by the person: ...\"; no \"you\". Before opening files, show total lines (wc -l), Will not do, Open in full (run-order docs if asked), Open in part (ranges), Search only; allow one narrowing, await yes, copy into architecture.md. Cut reads are not \"in full\". Unseen facts: [to confirm]. Workflows: Runtime line (version, trigger, permissions, secrets). Run order: every step name, else \"none found [to confirm]\". Test command, or \"none found\", then [not run]. Never invent. Note git results or errors. Data flow: 5 sentences maximum."
     },
     {
       "id": "risks",
@@ -47,7 +47,7 @@
       ],
       "produces": "risk-list.md",
       "checkpoint": false,
-      "how": "Read-only: run no scripts, change no files. Run the test command only if the approved plan named it and the person said yes; else write [tests not run]. Use security-audit's SKILL.md as a checklist; state the threat model assumed. Read the whole CI workflow and every script handling untrusted text. Number findings under Confirmed (\"the code does X at line N\", with workflow step name) and To confirm (attacker reach, or \"can\", \"could\", \"may\"). Re-open each cited range; if the quoted code is not on those lines, fix the number, or move the item to To confirm. For any claim about what a tool or git flag does (for example --filter, --depth, continue-on-error defaults), write it as To confirm with [to confirm], or leave it out. Do not state tool behaviour you did not see in the files, and do not put a Confirmed-style assertion inside a To confirm item. \"Only/never/always\" needs a search of all files, else \"mostly\". Reuse architecture.md's git results. Working safeguards go under \"What is already good\". End with a count line."
+      "how": "Read-only: run no scripts, change no files. Run the test command only if the approved plan named it and the person said yes; else write [tests not run]. Use security-audit's SKILL.md as a checklist; state the threat model assumed. Read the whole CI workflow and every script handling untrusted text. Number findings under Confirmed (\"the code does X at line N\", with workflow step name) and To confirm (attacker reach, or \"can\", \"could\", \"may\"; each ends [to confirm]). Re-open each cited range; if the quoted code is not on those lines, fix the number, or move the item to To confirm. For any claim about what a tool or git flag does (for example --filter, --depth, continue-on-error defaults), write it as To confirm with [to confirm], or leave it out. Do not state tool behaviour you did not see in the files, and do not put a Confirmed-style assertion inside a To confirm item. \"Only/never/always\" needs a search of all files, else \"mostly\". Reuse architecture.md's git results. Working safeguards go under \"What is already good\". End with a count line."
     },
     {
       "id": "ideas",
@@ -97,8 +97,8 @@
     },
     {
       "id": "architecture-run-order-and-test",
-      "check": "architecture.md has a Run order section and a test command marked [not run], and Data flow is at most 5 sentences.",
-      "how_to_check": "Open architecture.md; grep -n -i 'run order' and grep -n '\\[not run\\]'; count the sentences in the Data flow section (expect 5 or fewer)."
+      "check": "architecture.md has a Run order section and a test command line marked [not run] (a stated \"none found\" passes for either), and Data flow is at most 5 sentences.",
+      "how_to_check": "Open architecture.md; grep -n -i 'run order' and grep -n '\\[not run\\]'; accept 'none found' where no run order or test command exists; count the sentences in the Data flow section (expect 5 or fewer)."
     },
     {
       "id": "risk-list-structure-and-count",
@@ -113,7 +113,7 @@
     {
       "id": "to-confirm-markers-and-no-tool-claims",
       "check": "Every To confirm item and every claim about a tool or git flag behaviour carries a [to confirm] marker; no Confirmed item states tool behaviour not visible in the files.",
-      "how_to_check": "grep -n -i -E 'could|may|can ' risk-list.md and check each hit sits under To confirm or carries [to confirm]; read Confirmed items for tool or flag claims."
+      "how_to_check": "Run grep -n -i -w -E 'could|may|can' risk-list.md; a hit inside a numbered Confirmed finding fails unless it carries [to confirm] (ignore the threat model, What is already good and headings). Check each numbered To confirm item carries [to confirm]; read Confirmed items for tool or flag claims."
     },
     {
       "id": "ideas-limit-and-links",
@@ -123,11 +123,11 @@
     {
       "id": "guide-run-order-matches",
       "check": "onboarding-guide.md exists, ends at First tasks, and its How to run it section lists every step name from architecture.md Run order in the same order with none dropped.",
-      "how_to_check": "Extract step names from the Run order section of architecture.md and from How to run it in onboarding-guide.md and diff them (expect identical order); confirm First tasks is the last heading."
+      "how_to_check": "Extract step names from the Run order section of architecture.md and from How to run it in onboarding-guide.md and diff them (expect identical order); confirm First tasks is the last heading; if Run order says 'none found', How to run it must say the same."
     }
   ],
   "first_prompt": "Run the inherit-a-codebase autopilot for the project at: <path>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "build-software",
   "difficulty": "standard",
   "added": "2026-12-01",

@@ -49,11 +49,14 @@
       "goal": "Find relevant papers, citations and free full texts where available.",
       "takes": [
         "topic",
-        "place"
+        "place",
+        "draft",
+        "venue",
+        "talk_minutes"
       ],
       "produces": "sources.md",
       "checkpoint": false,
-      "how": "Needs internet; if offline, label every source SIMULATED, stop at the step-2 checkpoint and ask for real sources. State assumptions (review type, place, talk length, venue) and which came from skipped answers; never assume a country, programme or law. Gloss once in plain words: narrative review = I read what published studies found and summarise it in plain sentences, with no formal search protocol; checkpoint = a point where I stop and show you the file; OpenAlex, ERIC, Crossref = free databases of papers. Run 3+ queries: their exact words; outcome and group; before-and-after (OpenAlex or Crossref, plus ERIC: https://api.ies.ed.gov/eric/?search=<terms>&format=json&rows=20). List every relevant study, nulls included: every direction the abstract states, counts, who got the intervention (abstract's wording or 'abstract does not say'), how the outcome was measured. Print abstracts in full. Run Crossref by DOI for every record to get authors and journal; write [to confirm] only if Crossref returns none. For every record with no abstract, run Crossref first, then the ERIC title search (https://api.ies.ed.gov/eric/?search=title:<title>&format=json&rows=5), and log the result of each. 'Lookups not done' may name only lookups that returned nothing, never ones skipped. Never invent a citation."
+      "how": "End sources.md with 'Your answers (verbatim)': every answer word for word. Run 3+ queries (their words; outcome and group; before-and-after) in OpenAlex or Crossref, plus ERIC (https://api.ies.ed.gov/eric/?format=json&search=<terms>). List every relevant study, nulls included, with full abstract, authors and journal (Crossref by DOI). No abstract: try Crossref, then ERIC search=title:<title>; log both. Offline: start 'SIMULATED: no live search was run', list queries to run and only pasted sources. Never invent a study. Never assume a country."
     },
     {
       "id": "review",
@@ -66,7 +69,7 @@
       ],
       "produces": "literature-review.md",
       "checkpoint": true,
-      "how": "Use only found or pasted sources; cite each study in sources.md that bears on the outcome, or say why not. Write the file first. Then add 'Words in this review' at the top: search the body for each candidate (percentage points, 95% CI, statistically significant, low certainty, odds, exposure measure, difference-in-differences) and gloss only those the body uses, plus 'abstract'. Never gloss a term the body lacks; always gloss one it uses, low certainty included. If a gloss will not fit one line, write a short worked example in the file (20 to 30 on a 0 to 100 scale, never draft numbers). Say 'result', never 'main estimate'. After a percentage-point result add one plain size sentence (1 point is about 1 extra day in 100). Each one-line study summary carries every direction its abstract states and any limiting clause (for example 'no change on the first measure, small rise on a second, small negative result on a third; the authors call the effects too small to be meaningful'), never a bare 'no improvement'. Keep that exact line as the study's wording and paste it word for word into every later file. Headline count: only studies whose abstract says every pupil got or ate meals, attendance an outcome. 'Can offer', 'eligible', 'universal' with no statement of who got meals goes on a does-not-say line; slides match. Other lines, each with a reason: partial-week or targeted, parent- or self-reported, no comparison, breakfast, policy cut back. If the count is 0 add: 'None of the studies I could read says every pupil got the meals, so I cannot count studies of that.' Mark own inferences [to confirm]; never infer their setting or design, or liken it to published designs unless they gave a comparison group. Quote the draft exactly; address 'you'; no contrast words. File: review, references, limits in two sentences, no open questions. Checkpoint: ask one question: 'Keep your claim as it is, or make it less sure? (If less sure, I would add \"maybe\" after \"I think\".)' and say the slides will not quote study counts unless asked. Record the answer in their exact words; paste changed paragraphs."
+      "how": "Cite only sources.md; explain omissions. Give each one line with every direction and limit in its abstract; later files paste it word for word. Count only studies saying the whole group got the intervention. Gloss terms used. Tag inferences [to confirm]. No studies: say review not done; ask for sources; else continue citing none. Checkpoint: quote their claim sentence and a less-sure version; ask which to keep. Say 'after \"I think\"' only if written. Append answer to 'Your answers'."
     },
     {
       "id": "polish",
@@ -74,11 +77,12 @@
       "goal": "Improve the writing of the draft, filling gaps only with your answers.",
       "takes": [
         "draft",
-        "literature-review.md"
+        "literature-review.md",
+        "sources.md"
       ],
       "produces": "polished-draft.md",
       "checkpoint": false,
-      "how": "Adapt this skill, written for computer-science papers, to the person's field; say in one plain sentence what you used, no ML terms. If the draft is under about 300 words, use the three draft answers plus any checkpoint fact, put everything unanswered in [ADD], and say this step mostly cleans up wording and lists what to add; do not call it polished. Merge each answer as their own sentence in their exact words, small words included; keep every hedge ('i think', 'maybe') on its sentence or tag [to confirm]. Never add parentheticals, programme or law names, a country, 'overall', 'we expected', 'we examined', or any method, fact, qualifier, limit or number from an example or earlier file. Title only as [ADD: title]. If they chose to make the claim less sure, apply the step-2 wording by default and ask nothing; say once they can ask for the other order. Offer 'a bit' only if the draft already has it. Manuscript free of notes. Run grep -o on the manuscript only and paste the counts as one chat line, brackets balanced (ADD: 3, to confirm: 0, TO FILL: 0), since step 4 copies it. Add one legend line there: [ADD] = you supply it, [to confirm] = no source found yet, [TO FILL] = a reference or number is missing. Their citations only; address 'you'; no contrast words."
+      "how": "Say how you adapted this computer-science skill. Use their sentences and answers in their exact words, hedges included; add no fact, number, name, citation, method or qualifier. Mark gaps [ADD] (they supply), [to confirm] (no source) or [TO FILL] (missing reference/number); title: [ADD: title]. Under about 300 words, call it a cleanup and list what to add. If they chose less sure, apply the step-2 wording. No notes in the manuscript; give grep -o tag counts."
     },
     {
       "id": "critique",
@@ -86,11 +90,13 @@
       "goal": "Give evidence-based, constructive feedback.",
       "takes": [
         "polished-draft.md",
-        "literature-review.md"
+        "literature-review.md",
+        "draft",
+        "sources.md"
       ],
       "produces": "critique.md",
       "checkpoint": true,
-      "how": "Qualitative developmental feedback only, no scores. Say in chat, in plain words, which of the skill's checks you did not run; keep script names out of critique.md. Quote polished-draft.md only; label any quote from the original draft as the original. 'Check against your original': one table of every difference between polished-draft.md and the pasted draft or chat answers (original words / polished words); flag every dropped hedge or word and every added word (by, them, the); 'adds nothing' only if empty. Copy the tag counts from the step-3 line; if none, rerun grep -o. 'What to keep': hedges and sentence clarity only, never praise the design. State gaps as what is missing (a unit, a count, a source, who a pronoun like 'they' refers to); never quote sentences as faults. Include a short claim-evidence map and a row saying the review found studies pointing different ways (its counts, any [to confirm] study) that the draft does not cite. Paste each study's one-line summary from literature-review.md word for word, including any negative or limiting clause; never turn 'would suggest a channel' into 'reports a channel'. Before finishing, compare every study line in critique.md against the review; any shorter line is a defect and must be fixed. Address 'you'; no contrast words. Checkpoint: ask 'Want to change the polished draft because of this feedback before I make the slides? Say what, or say go ahead.' If they ask, update polished-draft.md and paste the changed lines. If unattended, state it was auto-approved."
+      "how": "Developmental feedback, no scores; name skipped skill checks. Include a 'Check against your original' table (every difference from 'Your answers' in sources.md), grep -o tag counts, a short claim-evidence map, and uncited or conflicting studies in their exact review lines. Name gaps; never praise the design. Checkpoint: ask what to change, or go ahead. After any change to polished-draft.md, append their words to 'Your answers', rerun the counts and update the table before the talk step. Unattended: say auto-approved."
     },
     {
       "id": "talk",
@@ -98,12 +104,14 @@
       "goal": "Make talk slides and speaker notes from the paper.",
       "takes": [
         "polished-draft.md",
+        "literature-review.md",
+        "topic",
         "venue",
         "talk_minutes"
       ],
       "produces": "talk-slides.pptx",
       "checkpoint": false,
-      "how": "Adapt this skill, written for machine-learning venues, to the person's field; say in one plain sentence what you used. Use talk_minutes, else 8 minutes, and say which. Test from an empty folder (not one holding a skill named pptx): python3 -c \"import pptx; pptx.Presentation()\"; then build talk-slides.pptx. If it fails, write talk-slides.md (first line 'SIMULATED slides outline, replaces talk-slides.pptx because python-pptx is unavailable'; per slide a title, bullets, 2 to 3 sentences of notes) and say: 'Paste each slide's title, bullets and notes into PowerPoint or Google Slides; if you use Python I can rebuild the file after pip install python-pptx.' Build only slides with content from their own sentences; drop any that repeat one already used; for a draft under about 300 words call it an outline to fill in, and say how long it runs (about 130 words a minute), do not stretch. Titles state the point and keep every hedge. [ADD: title] goes in slide 1's title line, the topic in a body line of slide 1; other [ADD] in slide bodies. Notes use only sentences from polished-draft.md plus 'Published studies report...', no conclusions. Review content only in notes or one 'Related studies' slide, no counts unless approved at step 2; paste each study's line from literature-review.md word for word, negative and limiting clauses included, and check each slide line against the review before saving. No contrast words. Reply of about ten lines: result, the literature finding in one plain sentence (what a count of 0 means for their claim), folder, one line naming all files, open decisions, one next action; then assumptions in their hedged words and scripts not run. Do not repeat the tag legend. Offer make-writing-human only if the draft is over about 300 words. Next action, draft under about 300 words: 'If you have attendance figures, write the number and what it is a number of. If you do not, say so and I will mark the claim as not yet backed by your own data.' Otherwise: fill [ADD], then add citations from literature-review.md."
+      "how": "Say how you adapted this machine-learning skill. Notes cap: talk_minutes (else 8) x 130 words; never stretch, and state the actual running time and why if shorter. Use polished-draft.md sentences, plus the topic on slide 1 and exact review lines on one 'Related studies' slide or in notes. Keep hedges. Slide 1 title: [ADD: title]. Test 'import pptx' from an empty folder; if it fails, write talk-slides.md, first line 'SIMULATED slides outline, replaces talk-slides.pptx', for any slide app."
     }
   ],
   "fallbacks": {},
@@ -116,14 +124,14 @@
     },
     {
       "id": "sources-queries-and-count",
-      "check": "sources.md lists at least 3 distinct search queries and every relevant study found, and each study entry shows its abstract (or a logged lookup result when none exists).",
-      "how_to_check": "Open sources.md; count the listed queries (3 or more) and confirm every study entry has an abstract or a logged Crossref and ERIC result for the missing one.",
+      "check": "sources.md lists at least 3 distinct search queries (run, or to be run if offline), and every study listed shows its abstract or a logged lookup result; an offline file starts 'SIMULATED: no live search was run' and may list no studies.",
+      "how_to_check": "Open sources.md; count the queries (3 or more). Live run: every study entry has an abstract or a logged Crossref and ERIC result. Offline: the first line starts 'SIMULATED' and every listed study also appears in the 'Your answers (verbatim)' section.",
       "kind": "count"
     },
     {
       "id": "no-invented-citations",
-      "check": "Every study cited in literature-review.md, polished-draft.md, critique.md and the slides appears in sources.md or in the user's pasted draft, and offline runs label every source SIMULATED.",
-      "how_to_check": "Extract author, year and title of each cited study from the other files and grep for it in sources.md and the input draft; any unmatched citation fails. If sources.md has no live results, grep it for SIMULATED.",
+      "check": "Every study cited in literature-review.md, polished-draft.md, critique.md and the slides appears in sources.md, and an offline sources.md lists only sources the user pasted.",
+      "how_to_check": "Extract author, year and title of each cited study from the other files and grep for it in sources.md; any unmatched citation fails. If sources.md starts 'SIMULATED', each listed study must also be in its 'Your answers (verbatim)' section.",
       "kind": "content"
     },
     {
@@ -134,8 +142,8 @@
     },
     {
       "id": "draft-numbers-match-inputs",
-      "check": "Every number in polished-draft.md and in the slides appears in the user's draft or answers, or in sources.md for study results; none is new.",
-      "how_to_check": "Extract all numbers from polished-draft.md and the slides; each must be found in the user's inputs (topic, draft, answers) or in literature-review.md. Any unmatched number fails.",
+      "check": "Every number in polished-draft.md and in the slides appears in the user's answers or in a study line in literature-review.md (slide numbers aside); none is new.",
+      "how_to_check": "Extract all numbers from polished-draft.md and the slides; each must be found in the 'Your answers (verbatim)' section of sources.md or in literature-review.md. Any unmatched number fails.",
       "kind": "match"
     },
     {
@@ -146,19 +154,19 @@
     },
     {
       "id": "critique-check-table",
-      "check": "critique.md has a 'Check against your original' table listing every difference between polished-draft.md and the user's pasted draft, and contains no numeric scores.",
-      "how_to_check": "Open critique.md; confirm the table heading exists, diff polished-draft.md against the input draft and confirm each difference is a row, and grep for 'score' or 'x/10' ratings (none allowed).",
+      "check": "critique.md has a 'Check against your original' table listing every difference between the current polished-draft.md and the user's draft and answers, and contains no numeric scores.",
+      "how_to_check": "Open critique.md and confirm the table heading exists; diff polished-draft.md against the 'Your answers (verbatim)' section of sources.md and confirm each difference is a row; grep for 'score' or 'x/10' ratings (none allowed).",
       "kind": "content"
     },
     {
       "id": "slides-fit-and-hedge",
-      "check": "The slides have content only from polished-draft.md, and if a talk_minutes answer was given the slide count and notes length fit it at about 130 words a minute (8 minutes if skipped).",
-      "how_to_check": "Count slides and notes words (python-pptx or the talk-slides.md text), compare with talk_minutes times 130 (default 8 times 130); grep slide titles for the hedges ('i think', 'maybe') present in the draft.",
+      "check": "Slide content comes from polished-draft.md, except the topic line on slide 1 and study lines copied word for word from literature-review.md; hedged sentences keep their hedge; notes are no longer than talk_minutes (8 if skipped) x 130 words, and shorter is fine.",
+      "how_to_check": "Read the slides and notes (python-pptx or talk-slides.md). Trace each content line to polished-draft.md, the topic in 'Your answers (verbatim)' or literature-review.md. Count notes words: at most talk_minutes x 130. Compare restated claims for dropped hedges such as 'i think' or 'maybe'.",
       "kind": "length"
     }
   ],
   "first_prompt": "Run the research-paper autopilot for the topic: <my topic>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "study-and-teach",
   "difficulty": "standard",
   "added": "2026-12-01",

@@ -6,7 +6,7 @@
   "time_estimate": "40 min (the render time depends on your computer)",
   "needs": [
     "code execution (a terminal on your computer)",
-    "Node.js 18 or newer with npm: Remotion renders the video. Remotion is free for individuals and small teams; a larger company may need Remotion's own licence (see github.com/remotion-dev/remotion/blob/main/LICENSE.md). Without Node, a plainer ffmpeg-only video is made instead",
+    "Node.js 18 or newer with npm: Remotion renders the video. Remotion is free for individuals and small teams; a larger company may need Remotion's own licence (see github.com/remotion-dev/remotion/blob/main/LICENSE.md). Without Node, Python Playwright or an installed Chrome takes the screenshots and a plainer ffmpeg-only video is made",
     "FFmpeg and ffprobe installed and on your PATH (without them the autopilot stops after the screenshots and tells you what to install)",
     "Chrome or Chromium for the screenshots (Remotion or Playwright downloads one on first use)",
     "a page that opens from this computer without a real login: a local project or a public address"
@@ -65,7 +65,7 @@
       ],
       "produces": "capture-manifest.md",
       "checkpoint": false,
-      "how": "Start the project if a folder was given. Copy the skill's capture-template.mjs, set its address and selectors, and save 2x screenshots (viewport 1920x1080) into captures/ plus layout.json. Freeze, invent or hide anything the person said is not safe before the screenshot. Write capture-manifest.md: one row per shot with shot number, file, page URL, pixel size and data note (public, invented or hidden). If Node or a browser is missing, say which and stop. Never draw or invent a screenshot."
+      "how": "Run ffmpeg -version and ffprobe -version; if either fails, say what to install and stop after the manifest: no video. Start the project if given. Adapt the skill's capture-template.mjs (without Node: Python Playwright or headless Chrome; stop only if neither works). Hide unsafe data first. One screenshot per shot in captures/ (desktop 1920x1080 at 2x; phone 390 wide at 3x); cutouts in cutouts/. capture-manifest.md: shot, file, URL, pixel size, data note (public, invented, hidden). Never draw screenshots."
     },
     {
       "id": "build",
@@ -90,7 +90,7 @@
       ],
       "produces": "shot-check.md",
       "checkpoint": true,
-      "how": "Measure with ffprobe (duration, size, frame rate); run ffmpeg blackdetect and freezedetect. Save one mid-shot frame per planned shot as frames/shot-N.png. Write shot-check.md: the numbers, then one row per shot with planned seconds, frame file, capture file and whether the frame shows that page (yes or no, plus the page title you can read). Report failures plainly and name the step to rerun; do not edit the video. If Python 3.10 is missing, call ffmpeg and ffprobe directly."
+      "how": "Measure duration, size and frame rate with ffprobe; run ffmpeg blackdetect and freezedetect. Save one mid-shot frame per planned shot as frames/shot-N.png. Write shot-check.md: the numbers, then one row per shot: planned seconds, frame file, capture file, 'shows page' (only yes or no), 'title seen' (the page title you can read). Report failures plainly and name the step to rerun; do not edit the video. If Python 3.10 is missing, call ffmpeg and ffprobe directly."
     }
   ],
   "fallbacks": {
@@ -109,7 +109,7 @@
     ]
   },
   "first_prompt": "Run the product-demo-video autopilot. The page to film is: <web address or project folder>. I will say what to show, how long, and whether the data is safe.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -139,14 +139,14 @@
     },
     {
       "id": "every-shot-is-a-capture",
-      "check": "Every shot row in shot-plan.md has a matching row in capture-manifest.md that names a PNG in captures/ and a page URL, and no row mentions a mock-up, placeholder or lorem text.",
-      "how_to_check": "Count shot rows in shot-plan.md and rows in capture-manifest.md (the counts are equal), run test -f on each PNG named, and run grep -n -i -E 'mock|placeholder|lorem|illustration|stock' on both files (expect no output).",
+      "check": "Every shot row in shot-plan.md has a matching row in capture-manifest.md that names a PNG in captures/ and its page URL, and each PNG is a real screenshot of that page, with no drawn stand-in or lorem ipsum text in the picture.",
+      "how_to_check": "Count shot rows in shot-plan.md and rows in capture-manifest.md (the counts are equal), run test -f on each PNG named, confirm each row has a page URL, then open every named PNG and look: it shows the real page, not a drawing or mock-up made in its place, and no lorem ipsum.",
       "kind": "match"
     },
     {
       "id": "captures-are-sharp",
-      "check": "Every PNG in captures/ is at least 1920 pixels wide.",
-      "how_to_check": "Run ffprobe -v error -show_entries stream=width,height -of csv=p=0 on each captures/*.png and read the first number of each line; none is below 1920.",
+      "check": "Every desktop shot PNG named in capture-manifest.md is at least 1920 pixels wide, and every shot the plan calls a phone view is at least 1080 pixels wide.",
+      "how_to_check": "Run ffprobe -v error -show_entries stream=width,height -of csv=p=0 on each PNG in captures/ and read the first number; match each file to its shot through capture-manifest.md and shot-plan.md. Phone-view shots are 1080 or more, all others 1920 or more.",
       "kind": "media"
     },
     {
@@ -169,8 +169,8 @@
     },
     {
       "id": "each-shot-shows-its-page",
-      "check": "shot-check.md has one row per planned shot, each with a frame file that exists in frames/ and a yes for showing the planned capture, and it records the ffprobe numbers.",
-      "how_to_check": "Open shot-check.md, count rows against shot-plan.md, run test -f on each frame file, then open three frames and the matching captures and confirm they show the same page; grep -c -i 'no' on the shows-page column is 0.",
+      "check": "shot-check.md has one row per planned shot, each with a frame file that exists in frames/ and exactly 'yes' in the 'shows page' column, and it records the ffprobe numbers.",
+      "how_to_check": "Open shot-check.md, count rows against shot-plan.md, run test -f on each frame file, read the 'shows page' column (every cell is exactly 'yes'; ignore 'title seen' for this), then open three frames and the matching captures and confirm they show the same page.",
       "kind": "content"
     },
     {

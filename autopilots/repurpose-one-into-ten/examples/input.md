@@ -1,7 +1,7 @@
 # Input (fictional)
 
 platforms: Instagram, LinkedIn, X, a weekly newsletter
-send_rhythm: elsewhere (posts on other platforms too)
+send_rhythm: first post on Monday; the next newsletter issue goes out on Thursday
 website: yes
 link: https://example.com/knitting-kits (placeholder)
 voice_sample: "Casual, short sentences. I say 'yarn people'. I never use exclamation marks."

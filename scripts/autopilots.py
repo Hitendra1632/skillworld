@@ -200,8 +200,9 @@ def conductor(r, steps, names, incoming=(), nexts=()):
     if nexts:
         nxt = ("\n## When you finish\n\nSummarise what the person now has. Then say, in one or two lines, what they could run next (never start it without a yes):\n" +
                "\n".join(f"- Next, you could run the `{x['autopilot']}` autopilot: {x['why']}" for x in nexts[:2]) + "\n")
+    used = len({s['skill'] for s in steps})  # one skill can run several steps: count skills and steps apart
     desc = (f"{r['one_liner']} Use when someone asks for this job ({r['title'].lower()}) or says '/autopilot {r['slug']}', 'run the {r['slug']} autopilot' "
-            f"or (the old name) 'run the {r['slug']} recipe'. Runs {len(steps)} installed skills in order and saves the results.")[:900]
+            f"or (the old name) 'run the {r['slug']} recipe'. Runs {len(steps)} steps with {used} installed skill{'' if used == 1 else 's'}, in order, and saves the results.")[:900]
     return f"""---
 name: autopilot-{r['slug']}
 description: {desc}

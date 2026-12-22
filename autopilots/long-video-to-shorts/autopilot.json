@@ -56,7 +56,7 @@
       ],
       "produces": "tools-check.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it. Run check_environment (or autoclip --version, ffmpeg -version, ffprobe -version, python3 --version) and copy the printed versions into the file; say 'not installed' for anything that did not run. If AutoClip is missing, give the install line uvx autoclip-mcp and ask whether to install it or use the FFmpeg-only path. Never guess a version. Do not start any download yet."
+      "how": "Follow SKILL.md. Run check_environment or get_version, or the version commands for autoclip, ffmpeg, ffprobe and python3. Write each version beside the command or tool that produced it, or 'not installed'; never guess. Name the path: AutoClip or FFmpeg only. If AutoClip is missing, offer uvx autoclip-mcp. FFmpeg only with a link: say FFmpeg cannot download it and ask for the video file's full path. Without FFmpeg no clips can be made: point to https://ffmpeg.org/download.html and stop."
     },
     {
       "id": "transcript",
@@ -69,7 +69,7 @@
       ],
       "produces": "transcript.srt",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it. If the person gave an .srt, copy it unchanged. Otherwise use its zero-API-key path: prepare_media (or autoclip ingest) downloads and transcribes on this computer and returns srt_path; copy that file here. Poll until done and report progress in one line. No tool or no transcript: ask for an .srt; never invent dialogue. Only for video the person may reuse."
+      "how": "Follow the skill's SKILL.md. Copy a given .srt unchanged. Otherwise use prepare_media or autoclip ingest (local, no API key) and copy its srt_path file. Without AutoClip, use ffmpeg-skill's caption.py --transcribe if its scripts and a local Whisper engine exist, else ask for an .srt. No paid or online transcription; never invent dialogue. Append to tools-check.md 'source duration: N seconds' (from ffprobe or prepare_media), or, if neither gives it, 'last subtitle ends at N seconds'."
     },
     {
       "id": "plan",
@@ -82,7 +82,7 @@
       ],
       "produces": "clip-plan.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it. Read transcript.srt yourself and choose 3 to 5 moments that make sense without the rest. Each is 20 to 55 seconds and does not overlap another. Open each on a spoken line that works as a hook: a question, a surprise or a claim. Write a table: number, start, end, seconds, hook line (words copied exactly from the transcript), title. At the checkpoint show the table and ask which to keep."
+      "how": "Follow SKILL.md. From transcript.srt choose 3 to 5 non-overlapping, self-contained moments of 20 to 55 seconds, each opening on a spoken question, surprise or claim. Table: number, start, end, seconds, hook line (copied exactly), title. At the checkpoint show it and ask which to keep. If they ask for more than 5, make at most 5. If they ask for or keep fewer than 3, or fewer are usable, do not pad: write 'agreed count: N (reason)' atop clip-plan.md."
     },
     {
       "id": "render",
@@ -95,7 +95,7 @@
       ],
       "produces": "clips/",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it. Call render_from_plan with the clips from clip-plan.md (or autoclip render PROJECT_ID --plan plan.json), the platform given (youtube_shorts if skipped), burn_hook true and portrait_layout crop. Submit one job, poll to a final state, then copy the finished videos to clips/clip-1.mp4, clip-2.mp4 and so on. A partial result: keep what finished and say which failed."
+      "how": "Follow SKILL.md. AutoClip: render_from_plan (or autoclip render PROJECT_ID --plan plan.json; run prepare_media first if there is no project), the chosen platform (default youtube_shorts), burn_hook true, portrait_layout crop; one job, polled to the end. FFmpeg only: cut each range from the local file, crop to 1080x1920, burn the hook on the first 3 seconds (say if text cannot be drawn). If ffmpeg-skill has no scripts/ folder, run ffmpeg directly despite its stop rule. Save clips/clip-N.mp4; report failures."
     },
     {
       "id": "check-clips",
@@ -108,7 +108,7 @@
       ],
       "produces": "clips-report.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it. For each clip run probe.py and check.py with the platform: record seconds, width x height, audio track and loudness in LUFS. Fix a miss with fit.py (length or 9:16) or loudness.py (about -14 LUFS), then measure again; never overwrite the source. Run look.py on the first 3 seconds and write the words spoken or shown there next to the hook line. Say which clips were fixed."
+      "how": "Follow the skill's SKILL.md. Per clip run probe.py and check.py: record seconds, width x height, audio track and LUFS. Fix misses with fit.py (length, 9:16) or loudness.py (about -14 LUFS), measure again, never overwrite the source. Run look.py on the first 3 seconds and note the words beside the hook line. If scripts/ is missing, say so and use ffprobe and ffmpeg directly (loudnorm, one frame at 1.5 s); this replaces the skill's stop rule. List fixed clips."
     },
     {
       "id": "posts",
@@ -122,7 +122,7 @@
       ],
       "produces": "post-text.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it. One block per clip that is in clips-report.md: title, caption, and a first comment pointing to the full video as [ADD: link to the full video]. Use only claims, names and numbers from transcript.srt. No hashtag lists, no posting schedule, no claims about reach. Mark unverifiable claims [to confirm: ...]."
+      "how": "Read the skill's SKILL.md and follow it. One block per clip in clips-report.md, headed '## Clip' plus its number spelled as a word (one to five): title, caption, and a first comment pointing to the full video as [ADD: link to the full video]. Use only claims and names from transcript.srt, and no numbers unless said in the video. No hashtag lists, posting schedule or reach claims. Mark unverifiable claims [to confirm: ...]."
     }
   ],
   "fallbacks": {
@@ -130,7 +130,7 @@
       "ffmpeg-skill"
     ],
     "transcript": [
-      "transcribe"
+      "ffmpeg-skill"
     ],
     "plan": [
       "ffmpeg-skill"
@@ -143,7 +143,7 @@
     ]
   },
   "first_prompt": "Run the long-video-to-shorts autopilot. My long video is: <YouTube link or full file path>. I will say where I will post the clips when asked.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -165,14 +165,14 @@
   "done_when": [
     {
       "id": "tools-versions-real",
-      "check": "tools-check.md lists the version output of ffmpeg and of AutoClip, or says 'not installed' for each tool that did not run, and names the path used (AutoClip or FFmpeg only).",
-      "how_to_check": "Open tools-check.md, then run ffmpeg -version | head -n 1 and autoclip --version; the file's versions match what they print or the file says not installed.",
+      "check": "tools-check.md lists the version of ffmpeg and of AutoClip with the command or tool that produced each, or says 'not installed' for each tool that did not run, and names the path used (AutoClip or FFmpeg only).",
+      "how_to_check": "Open tools-check.md, run ffmpeg -version | head -n 1 and compare. For AutoClip, if the file says the version came from the get_version tool, accept it when the file names that tool; otherwise run autoclip --version and compare. A 'not installed' line holds if the command does not run.",
       "kind": "content"
     },
     {
       "id": "clip-count",
-      "check": "The folder clips/ holds between 3 and 5 .mp4 files.",
-      "how_to_check": "Run ls clips/*.mp4 | wc -l; the number is 3, 4 or 5.",
+      "check": "The folder clips/ holds between 3 and 5 .mp4 files, or exactly the agreed count written at the top of clip-plan.md; never more than 5.",
+      "how_to_check": "Run ls clips/*.mp4 | wc -l and grep 'agreed count:' clip-plan.md. With that line the number equals its count; without it the number is 3, 4 or 5. It is never above 5.",
       "kind": "count"
     },
     {
@@ -195,8 +195,8 @@
     },
     {
       "id": "clips-inside-source",
-      "check": "Every start and end time in clip-plan.md lies inside the source video's length, and no two clips overlap.",
-      "how_to_check": "Run ffprobe -v error -show_entries format=duration -of csv=p=0 on the source video, then compare it with the end times in clip-plan.md and check that the time ranges are in order without overlap.",
+      "check": "Every start and end time in clip-plan.md lies inside the source length recorded in tools-check.md (the source duration, or else the end of the last subtitle), and no two clips overlap.",
+      "how_to_check": "Read the 'source duration' or 'last subtitle ends at' line in tools-check.md and compare it with every end time in clip-plan.md; check that no start is below zero and that the ranges do not overlap.",
       "kind": "match"
     },
     {
@@ -207,8 +207,8 @@
     },
     {
       "id": "post-text-from-transcript",
-      "check": "post-text.md has one block per clip in clips-report.md, and every number in it also appears in transcript.srt.",
-      "how_to_check": "Run grep -c '^## ' post-text.md (equals the clip count); run grep -o -E '[0-9][0-9,.]*' post-text.md and grep -F each value in transcript.srt; every value is found.",
+      "check": "post-text.md has one '## Clip' block per clip in clips-report.md, and every number outside its '## ' heading lines also appears in transcript.srt.",
+      "how_to_check": "Run grep -c '^## Clip' post-text.md (equals the clip count). Run grep -v '^## ' post-text.md | grep -o -E '[0-9][0-9,.]*' | sed 's/[.,]*$//' and grep -F each value in transcript.srt; every value is found, or none is printed.",
       "kind": "match"
     }
   ]

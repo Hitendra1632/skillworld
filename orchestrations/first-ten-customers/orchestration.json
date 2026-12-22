@@ -131,8 +131,8 @@
    "repeat": "weekly",
    "run": [
     {
-     "skill": "revops",
-     "goal": "Review the list of leads, stages and next actions."
+     "skill": "prospecting",
+     "goal": "Review the list of leads already gathered: re-check each against the buyer in buyer.md, update its stage and priority, drop dead ones and name its next action. Work from the person's list; do not source new contacts, scrape or send anything."
     }
    ],
    "saves": [
@@ -140,5 +140,5 @@
    ]
   }
  ],
- "version": "1.0.0"
+ "version": "1.0.1"
 }

@@ -87,7 +87,7 @@
       ],
       "produces": "test-plan.md",
       "checkpoint": true,
-      "how": "One-line summary. Baseline is always last month's share, never 'today'. Gloss 'split test' as two versions shown to two groups at once; if they gave a sign-up count say whether half each is too few, else 'a few hundred sign-ups a month is too few'; give no number. Too few: before-and-after count plus 5 walkthroughs, labelled direction, not proof. Use plain words for the counts, not letters. End 'Do this week:' one action naming where to look (analytics tool, user list, or you); no tracking: for 20 recent sign-ups note yes/no added a first <action>, opened the app 7+ days later. Last line: get the counts, then decide whether to change the first screen; no added steps. Max 3 open items."
+      "how": "One-line summary. Baseline: last month's share, never 'today'; if sign-ups or first-use count is missing, write 'Baseline: [to confirm], count it first', no share. Gloss 'split test'. Too few sign-ups to halve (unknown: say 'a few hundred a month is too few'): give no number; use before-and-after plus 5 walkthroughs, direction not proof. End 'Do this week:' naming where to look; no tracking: check 20 recent sign-ups for first <action>, 7+ day return. Then decide on first screen. Max 3 open items."
     }
   ],
   "fallbacks": {
@@ -105,7 +105,7 @@
     ]
   },
   "first_prompt": "Run the fix-signup-to-first-use autopilot. My product is: <what it does>, and after sign-up people <what happens next>.",
-  "version": "1.0",
+  "version": "1.0.1",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -123,7 +123,7 @@
     {
       "id": "counts-match-inputs",
       "check": "Every sign-up, first-use and back-a-week-later count shown in dropoff-map.md equals the number the user gave in drop_off_numbers, with none invented; if none were given, the file plans a 3-count method instead.",
-      "how_to_check": "Open dropoff-map.md, list each number in the counts table and compare it with the user's drop_off_numbers answer; any number absent from the inputs fails.",
+      "how_to_check": "Open dropoff-map.md and compare each sign-up, first-use and back-a-week-later count with drop_off_numbers. Shares or differences correctly calculated from those numbers, and the '7+ days' definition, are allowed; any other count fails.",
       "kind": "match"
     },
     {
@@ -158,8 +158,8 @@
     },
     {
       "id": "test-plan-baseline",
-      "check": "test-plan.md uses last month's share as the baseline, never 'today', gives no invented sample-size number, and ends with a 'Do this week:' action naming where to look, and lists at most 3 open items.",
-      "how_to_check": "grep -n 'Do this week' test-plan.md and read that line for a named place; grep -i 'today' to confirm the baseline wording is not 'today'; confirm any counts quoted match drop_off_numbers. Also count the open items (3 or fewer).",
+      "check": "test-plan.md uses last month's share as the baseline, or, when the user did not give both the sign-up and first-use counts, marks the baseline [to confirm] with no share; never 'today'. It gives no invented sample-size number, ends with a 'Do this week:' action naming where to look, and lists at most 3 open items.",
+      "how_to_check": "Read the baseline line: with both counts in drop_off_numbers it shows last month's share, otherwise [to confirm] and no share; it is never 'today'. Confirm any quoted last-month counts or shares match, or are calculated from, drop_off_numbers; the planned 20 sign-ups to check and 5 walkthroughs are not last-month counts or sample sizes. grep -n 'Do this week' test-plan.md and read that line for a named place. Count the open items (3 or fewer).",
       "kind": "content"
     }
   ]

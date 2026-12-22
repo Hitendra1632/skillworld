@@ -42,7 +42,7 @@
       ],
       "produces": "root-cause.md",
       "checkpoint": true,
-      "how": "Edit no code. Check the disk before asking about a folder; if the resolved path differs from what the person typed, say so once and record it in root-cause.md. If the bug was already given in the opening message, show that item as answered in their own words. Skip the test command by finding it in the folder. Reproduce by running the code; if you cannot, stop and report 'cannot reproduce'. Test the person's claims against the original code and quote them only in their exact words. Write root-cause.md: symptom, reproduction, root cause, proposed fix (one plain sentence, then code), and [to confirm] items raised only by the person's words or the folder's files; add no generic edge cases such as zero, negative or empty input, and if there are none write 'Nothing else to flag'. In the plan, put each gloss on its own short line: regression test (a small test that keeps this bug from coming back), red/green (the new test fails first on purpose, then passes after the fix), and the test command. Say the fix goes into a copy. If asked what red/green means, answer in one plain sentence with this bug's example, then carry on. Ask the extra-cent choice in the checkpoint message (my default is the first person). In the file you show, write 'Rule: the extra cent goes to the first person (my default, not yet confirmed)'. After the answer, rewrite that line to '(chosen by you)' or their rule, say in one sentence what changed, show the updated line, and update the proposed fix to match. Never show a file that claims a decision the person has not made. No meta lines. No contrast phrasing."
+      "how": "Edit no code. Find folder and test command yourself; report mismatches or missing tests. Run the code to reproduce, else report 'cannot reproduce' and stop. root-cause.md: symptom, reproduction, root cause, proposed fix; unknowns [to confirm]. No expected result: ask once at checkpoint, else 'Expected: the error no longer happens [to confirm]'. Only if behaviour needs an unstated choice, ask, with default: 'Rule: <choice> (my default, not yet confirmed)'; once answered, mark '(chosen by you)' and update the fix."
     },
     {
       "id": "fix",
@@ -55,7 +55,7 @@
       ],
       "produces": "fix-notes.md",
       "checkpoint": false,
-      "how": "Work in a copy (fix-copy/); write fix-notes.md in the output folder and raw test output in logs/. If a passing regression test for this bug already exists, report it and add no duplicate. Otherwise add only the new tests, run them on the original code and save that real output as the red run, then make the smallest fix and run again (green). One regression test per failure direction found (for example 1000 and 1001 split 3 ways), each about one thing; a rule the person chose gets its own named test. fix-notes.md has a Change summary with logs/fix.diff pasted verbatim (make it with diff -u using relative paths such as a/splitter.py and b/splitter.py, so the pasted diff and the saved file are identical) and a 'How to use this fix' section naming the files to copy from fix-copy/. Write 'Status: not copied yet' before asking 'Copy the two changed files into your real folder now? yes / not now'. After the answer, update it to 'copied on your yes' or 'you chose not now' and say you updated it; never write the answer into a file before it is given. A conditional or vague reply counts as not now: print the exact two cp commands with full paths. Copy only after a clear yes. No stray files or meta lines. No contrast phrasing. With no live user, read the skill's SKILL.md and follow it directly."
+      "how": "Copy project to fix-copy/. Log all tests to logs/baseline.txt; name unrelated failures. No tests: built-in runner (ask before installing). Add a test unless already covered (name it; passing despite bug doesn't count). Fix minimally; save red, green. fix-notes.md: Change summary (verbatim logs/fix.diff, diff -uN), 'Status: not copied yet'. List changed files, ask 'Copy these N changed files into your real folder now? yes / not now'. Yes: copy, 'copied on your yes'. Else print full-path cps, 'you chose not now'."
     },
     {
       "id": "verify",
@@ -69,7 +69,7 @@
       ],
       "produces": "verification.md",
       "checkpoint": false,
-      "how": "Run the full test command again now and read the result. Write verification.md as a short table: claim, command, result. Each command must be pasteable (for example python3 -c \"from splitter import split_bill; print(split_bill(1000,3))\"); state one working directory for the whole table, or give each command its full relative path, for example cd bug-to-fix-with-tests-output/fix-copy && python3 -m unittest. Label a row backed by an earlier run 'earlier run'. List under 'Not checked' only items the person's words or the folder's files raise, and none the person already decided; do not add generic edge cases such as zero or negative input. If there is nothing, write 'Nothing else to flag'. Do not say it is done without a fresh run. If the fix is still only in fix-copy/, close with the apply-the-fix action first (the two cp commands, or the question to copy), then offer pr-review-and-cleanup, which reviews the change once it is applied. No meta lines. No contrast phrasing."
+      "how": "Rerun all tests; compare with logs/baseline.txt. verification.md: claim / command / result table, one working directory, pasteable commands including tests and the bug example; older evidence says 'earlier run'. 'Not checked': only open points from the person or folder, else 'Nothing else to flag'. If not copied, list every file in logs/fix.diff, ask 'Copy these N changed files into your real folder now? yes / not now' (already declined: one full-path cp each). Then offer pr-review-and-cleanup."
     }
   ],
   "fallbacks": {
@@ -82,7 +82,7 @@
     ]
   },
   "first_prompt": "Run the bug-to-fix-with-tests autopilot. The bug is: <what goes wrong>. The code is in <folder> and the tests run with <command>.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -115,14 +115,14 @@
     },
     {
       "id": "no-unmarked-assumptions",
-      "check": "Every open assumption in root-cause.md is marked [to confirm], and root-cause.md has no line that states a decision the person has not made (the extra-cent rule line must end in '(chosen by you)' or the person's own rule, or be marked as default/not yet confirmed).",
-      "how_to_check": "Run grep -n -i 'rule' and grep -n 'to confirm' on root-cause.md; compare each decision line with the person's answers in their inputs.",
+      "check": "Every open assumption in root-cause.md is marked [to confirm]. Any behaviour choice in root-cause.md is on a 'Rule:' line ending '(chosen by you)' or '(my default, not yet confirmed)'; no such line is needed if the fix involved no choice.",
+      "how_to_check": "Run grep -n 'Rule:' and grep -n 'to confirm' on root-cause.md; read the proposed fix for behaviour choices and compare each with the person's inputs and answers.",
       "kind": "content"
     },
     {
       "id": "regression-test-red-then-green",
-      "check": "A new regression test exists in fix-copy/, the saved red run in logs/ shows it failing on the original code, and the saved green run shows it passing after the fix.",
-      "how_to_check": "Open the logs/ files; grep for FAIL/FAILED in the red log and OK/passed in the green log; grep the test name in fix-copy/ test file.",
+      "check": "A regression test for this bug exists in fix-copy/ and passes. If it is new, logs/ shows it failing on the original code first. If it already existed, fix-notes.md names it and logs/ shows it passing, with no red run required.",
+      "how_to_check": "Grep the test name in the fix-copy/ test files. For a new test, find it failing in the red log and passing in the green log; for an existing one, find its name in fix-notes.md and a passing run in logs/.",
       "kind": "test"
     },
     {
@@ -133,14 +133,14 @@
     },
     {
       "id": "fresh-full-test-run",
-      "check": "Running the project's full test command inside fix-copy/ now exits 0 with no failing tests.",
-      "how_to_check": "cd into fix-copy/ and run the test command from the inputs (or the one recorded in verification.md); check exit code 0 and the pass count in the output.",
+      "check": "The regression tests pass in fix-copy/, and a fresh full test run shows no failure that the saved baseline test run did not already show.",
+      "how_to_check": "cd into fix-copy/, run the test command recorded in verification.md, and compare each failing test name with logs/baseline.txt.",
       "kind": "test"
     },
     {
       "id": "original-bug-gone",
-      "check": "The bug example from the person's bug_report, run on the fixed code, gives the expected result they stated.",
-      "how_to_check": "Run the pasteable command from the verification.md table against fix-copy/ with the numbers from bug_report; compare the printed result with the expected value in bug_report.",
+      "check": "The bug example run on the fixed code gives the expected result the person stated or confirmed at the checkpoint, or, if they gave only an error, that error no longer occurs.",
+      "how_to_check": "Run the pasteable bug-example command from the verification.md table in its stated directory; compare the output with the person's expected result, or confirm the reported error is absent.",
       "kind": "match"
     },
     {

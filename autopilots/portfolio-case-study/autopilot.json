@@ -46,7 +46,7 @@
       ],
       "produces": "case-study.md",
       "checkpoint": true,
-      "how": "Role line on its own line: only the job they held during this project, in their words; if they gave only their current job, write Role: [ADD: your job title during this project], never 'I was in <current job>'. Use only their nouns and verbs, title too: no intensifier, plural, count or time span they did not give (keep 'early' or 'first month', never weeks or days); else [ADD: how early they cancelled]. [ADD: confirm] on estimates (explain once in chat: a figure from your guess, check it or give the real one). Image spots: [IMAGE: what to show]. Over 5 blanks, offer once the top 3 as short questions: role during project, goal, result detail. No contrast phrasing."
+      "how": "Role line on its own line: the job held during this project, in their words; if they gave only a current job, 'Role: [ADD: your job title during this project]'. Use their nouns and verbs, title included. Add no intensifier, plural, count or time span of your own; use [ADD: ...]. Estimates get [ADD: confirm] (say once: guessed). Images: [IMAGE: what to show]. Over 5 blanks, ask three short questions once: role, goal, result detail. No contrast phrasing."
     },
     {
       "id": "voice",
@@ -58,7 +58,7 @@
       ],
       "produces": "case-study-final.md",
       "checkpoint": true,
-      "how": "Edit prose only. Keep every number, name, marker ([ADD...], [IMAGE...], [to confirm]), tense and time word; a phrase the person used stays attached to what they said it about. With no sample and no edit beyond joining, splitting or grammar, say so in two lines (the real voice pass is better after the blanks are filled) and show only the changed sentences; full file only if asked. Otherwise list up to 3 edits that change a sentence beyond that, deleted words included, after '---' to delete before going live, then the file. No contrast phrasing."
+      "how": "Edit prose only. Keep every number, name, marker, tense and time word, and keep their phrases attached to what they described. case-study-final.md holds only the case study, never edit notes. In chat, show the full file; above it, list up to 3 edits that change a sentence beyond joining, splitting or grammar (deletions count), or say in one line there are none. With no sample, add that the voice pass works better once blanks are filled. No contrast phrasing."
     },
     {
       "id": "page-plan",
@@ -70,7 +70,7 @@
       ],
       "produces": "portfolio-page-plan.md",
       "checkpoint": false,
-      "how": "One-page plan for the target role; no code. In chat first, gloss hero (top block), card (work-grid tile), tag (tile label), [to confirm] (I reworded this: pick mine or yours). Cover every section; mark blanks; Open items asks about photos; no-photo option per visual. Cite their exact words; no Role claim unless filled; never add 'looked at', 'researched', 'then', 'former', 'best work', 'failed'. Reworded line, tag or goal: [to confirm] plus one alternative in their words. Read time: words minus '---', 200 a minute. After saving, when the person answers any blank or the goal, never defer or ask permission: write their words into all three files at once (grammar only; 'fix stuff faster' becomes 'I wanted to fix stuff faster'), remove that blank and its [to confirm], recount, reply 'Updated all three files: <what changed>. Not yet done: N blanks, N to confirm.' Loose or short answers still count. First summary ends in five lines: result; folder; 'Do this first:' who to ask for before and after counts; the goal question once if unanswered; 'Not yet done: N blanks, N to confirm'; next autopilot."
+      "how": "One page, no code; exact job title. Quote them; no Role claim unless filled; no 'then' or Done-when banned words. Reworded line, tag or goal: [to confirm] plus their original. Read time: case-study-final.md words/200. Last line, also in chat: 'Not yet done: N blanks, N to confirm' ([ADD in case-study-final.md; [to confirm] here). Add later answers to all three files at once (grammar only), recount, pass them to the judge. In chat, 'Do this first:' who has before/after counts."
     }
   ],
   "fallbacks": {
@@ -81,7 +81,7 @@
     ]
   },
   "first_prompt": "Run the portfolio-case-study autopilot. My resume bullet is: <paste bullet>. I am applying for: <role>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "get-hired",
   "difficulty": "starter",
   "related": [
@@ -111,14 +111,14 @@
     {
       "id": "role-line-valid",
       "kind": "content",
-      "check": "case-study.md has a Role line that is either the job title the person gave for this project or the marker [ADD: your job title during this project]; it never states the current job as the project role.",
-      "how_to_check": "grep -n '^Role' case-study.md; compare with the job title in the user's project_facts input; if the input gave only a current job, the line must be the [ADD...] marker."
+      "check": "case-study.md has a Role line that is either the job title the person gave for this project (in project_facts or a later answer in this run) or the marker [ADD: your job title during this project]; it never states the current job as the project role.",
+      "how_to_check": "grep -niE '^[*# -]*Role' case-study.md; compare with the project job title in project_facts or a later answer the person gave in this run; if they gave only a current job, the line must be the [ADD...] marker."
     },
     {
       "id": "no-invented-numbers",
       "kind": "match",
-      "check": "Every number, count, percentage and time span in case-study.md and case-study-final.md appears in the user's resume_bullet or project_facts, and every estimated figure is followed by [ADD: confirm].",
-      "how_to_check": "Extract digits and number words with grep -oE '[0-9][0-9.,%]*' from both files; check each against the inputs by grep; list any that are missing and lack [ADD: confirm]."
+      "check": "Every number, count, percentage and time span in case-study.md and case-study-final.md appears in the user's resume_bullet, project_facts or a later answer the person gave in this run, and every estimated figure is followed by [ADD: confirm].",
+      "how_to_check": "Extract digits with grep -oE '[0-9][0-9.,%]*' from both files and read both for number words; check each against resume_bullet, project_facts and the person's later answers; list any that are missing and lack [ADD: confirm]."
     },
     {
       "id": "markers-preserved",
@@ -129,8 +129,8 @@
     {
       "id": "target-role-in-plan",
       "kind": "content",
-      "check": "portfolio-page-plan.md names the target role the user gave and describes the hero, card and tag, with a no-photo option for each visual and an Open items section asking about photos.",
-      "how_to_check": "grep -i the exact target_role string and the words hero, card, tag, 'Open items' and 'no-photo' (or 'without a photo') in portfolio-page-plan.md."
+      "check": "portfolio-page-plan.md names the job title the user wants and describes the hero, card and tag, with a no-photo option for each visual and an Open items section asking about photos.",
+      "how_to_check": "Take only the job title from the target_role answer (drop 'moving from ...' and filler words) and grep -i for that title in portfolio-page-plan.md; also grep -i for hero, card, tag, 'Open items' and 'no-photo' (or 'without a photo')."
     },
     {
       "id": "plan-no-forbidden-words",
@@ -141,8 +141,8 @@
     {
       "id": "blank-counts-match",
       "kind": "count",
-      "check": "The 'Not yet done: N blanks, N to confirm' line in the final summary matches the real counts of [ADD markers and [to confirm] markers in the three files.",
-      "how_to_check": "grep -c across case-study.md, case-study-final.md and portfolio-page-plan.md for '\\[ADD' and for '\\[to confirm\\]'; compare to the numbers in the summary line."
+      "check": "The last line of portfolio-page-plan.md is 'Not yet done: N blanks, N to confirm', where N blanks equals the number of [ADD markers in case-study-final.md and N to confirm equals the number of [to confirm] markers in portfolio-page-plan.md.",
+      "how_to_check": "grep -o '\\[ADD' case-study-final.md | wc -l; grep -o '\\[to confirm\\]' portfolio-page-plan.md | wc -l; compare both with tail -n 1 portfolio-page-plan.md."
     }
   ]
 }

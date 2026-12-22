@@ -45,7 +45,7 @@
       ],
       "produces": "test-numbers.md",
       "checkpoint": false,
-      "how": "Plain Python; in the plan and chat say what each step does and the file it saves, never code, tools or skills. Say once, in the plan: '[to confirm] marks a fact I do not have and will not guess; give it later and I will fill it in.' Counts must be whole numbers within the visitors; for money signs or decimals, ask which column. If counts may not be unique people, ask: 'Can a repeat buyer count twice? Say skip if unsure.' Unsure gets [to confirm]. Quote the hypothesis exactly as typed, fixing only obvious typos; if shortened, drop the quotation marks. A corrected input after approval: read it back, recompute, carry on. This file addresses the person as you."
+      "how": "Plain Python. In plan and chat name actions and saved files, never code, tools or skills. The plan says once: '[to confirm] marks a fact I lack and will not guess.' Counts are whole numbers no larger than visitors; money or decimals: ask which column. Only revenue: say a sales-rate comparison needs buyers or orders per version, found in the testing tool or store export; never derive counts from revenue; if none exist, stop: no verdict is possible. Possible repeat buyers: ask if one can count twice; unsure gets [to confirm]. Hypothesis as typed (typos fixed; unquoted if shortened). Corrected input: read back, recompute. Address the person as you."
     },
     {
       "id": "interpret",
@@ -59,7 +59,7 @@
       ],
       "produces": "interpretation.md",
       "checkpoint": true,
-      "how": "Follow only the analysis checklist; design no new test. Plain-word headings; gloss any technical name inside the heading. First line: at most 32 words, no brackets, interval or p-value, keep 'even if the change did nothing', no 'but', 'yet' or 'however'. Example: 'We cannot say the change helps. B had 0.78 points more <their measure word>, and a gap this size shows up by luck about 15 times in 100 even if the change did nothing.' Gloss 'points' on first use in the file: the plain difference between the two percentages (3.01% to 3.53% is 0.51 points, not 0.51%). Skipped guardrails or early looks get no section: one line under Not checked, 'Other measures and groups of visitors were not given, so they were not checked [to confirm]'. Rerun label: 'a brand-new test that starts counting visitors from none, read once at the end, not more days added to this one'; say why: re-reading the current test would overstate the result. Size: visitors per version = 16 x p(1-p) / gap squared, p the combined rate (state it). Add 'This assumes the gap seen is the real one; a smaller real gap needs more visitors', with a range from each version's own rate. Days = visitors / daily visitors (given, or total visitors / days run); if unknown, 'days to be confirmed once daily visitors are known [to confirm]'. Never write N, D or a formula in the file. Per option, one cost line and one risk line from the file's numbers; state no fact the person did not give; ship adds a review date and rollback drop to agree [to confirm]. If they answer 'I guess', restate once. Last line at the checkpoint: 'Decision: pending'. After they pick, 'Decision: <option>' with no note on who chose or what changed; say that in chat only."
+      "how": "Use only the analysis checklist; design no new test. Plain headings, technical names glossed. Line 1 meets first-line-rule, like: 'We cannot say the change helps. B had 0.78 points more <their measure word>, and a gap this size shows up by luck about 15 times in 100 even if the change did nothing.' Gloss points (one percentage minus the other). Record days run as given, or [to confirm] if skipped. A named must-not-worsen measure: first ask once for its A and B figures. Given: say whether it got worse. Not given: write '<its real name> was not checked [to confirm]', repeat in the ship risk line, never say it held. Other unsupplied measures and groups: one 'Not checked' line, [to confirm]. Rerun means a brand-new test from zero visitors, read once at the end, not extra days on this one, since re-reading this one overstates the result. Size it as in difference-and-size-correct; state the combined rate, that it assumes the gap seen is real (a smaller one needs more visitors), and a range from each version's rate. Days = size / one version's daily visitors (given, or its visitors / days run); unknown: [to confirm]. No N, D or formula. Each option: one cost and one risk line from known facts; ship adds a review date and rollback drop to agree [to confirm]. 'I guess': restate once. End 'Decision: pending'; after they pick, only 'Decision: <option>'."
     },
     {
       "id": "readout",
@@ -68,11 +68,13 @@
       "takes": [
         "interpretation.md",
         "test-numbers.md",
-        "hypothesis"
+        "hypothesis",
+        "test_plan",
+        "daily_visitors"
       ],
       "produces": "readout.md",
       "checkpoint": false,
-      "how": "One pass from the files; never mention skill stages in chat. A neutral report for a third reader: no you or your, no 'as you chose'; write 'the team moved the reviews...' and 'Recommendation: rerun'. One page: verdict line from interpretation.md, question (their hypothesis exactly as typed; if shortened, no quotation marks), what was tested and for how long, result, how sure (the three outcomes the interval allows), recommendation with the chosen option's cost and risk plus one why line, what is not known. Never write N, D or a formula; say 'about 19,100 visitors per version, about <X> days at <Y> visitors a day', or 'days to be confirmed once daily visitors are known [to confirm]', and keep the 'assumes the gap seen is the real one' caveat. 'Next step:' one concrete action; if an open item could change the numbers (repeat buyers), first: 'Before starting, check <item> in the testing tool.' Add no facts beyond the files; mark gaps [to confirm]. End 'Draft for review before sharing.' Closing chat: the Next step, at most 3 open items ranked by effect, rest under 'also open'; name no related autopilots."
+      "how": "One pass; no talk of skill stages. A neutral report for a third reader: no you or your outside the quoted hypothesis; write 'the team...' and 'Recommendation: rerun'. One page: interpretation.md's verdict line; question (hypothesis as typed, unquoted if shortened); what was tested and days run; result; how sure (three outcomes the interval allows); recommendation with its cost, risk and why; what is unknown. Sizes in words ('about <n> visitors per version, about <X> days at <Y> a day'), with the gap-is-real caveat; no N, D or formula. 'Next step:' one concrete action; first check anything open that could change the verdict, such as repeat buyers or an unchecked must-not-worsen measure. Add no facts; mark gaps [to confirm]. End 'Draft for review before sharing.' Closing chat: Next step, top 3 open items, rest 'also open'; no related autopilots."
     }
   ],
   "fallbacks": {
@@ -81,7 +83,7 @@
     ]
   },
   "first_prompt": "Run the ab-test-readout autopilot. We changed <what you changed>. Results: <visitors and number of people who bought for each version>.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [],
@@ -97,7 +99,7 @@
     {
       "id": "no-unmarked-gaps",
       "check": "Every fact not given by the person is marked [to confirm]; no file contains a bare placeholder such as TODO, TBD, ___ or <X>.",
-      "how_to_check": "Run grep -nE 'TODO|TBD|___|<[A-Za-z ]+>' on the three files and expect no hits; for each [to confirm], check the matching input was not given.",
+      "how_to_check": "Run grep -nE 'TODO|TBD|___|<[A-Za-z ]+>' on the three files and expect no hits; for each [to confirm], check that the person did not give that fact (a measure named without its figures may be marked).",
       "kind": "content"
     },
     {
@@ -126,8 +128,8 @@
     },
     {
       "id": "readout-neutral-and-clean",
-      "check": "readout.md is one page (at most 450 words), has a 'Next step:' line, ends with 'Draft for review before sharing.', and has no 'you', 'your', N, D or formula.",
-      "how_to_check": "Run wc -w on readout.md, grep -n 'Next step:' for one hit, tail -n 1 for the closing line, and grep -wiE 'you|your' for no hits.",
+      "check": "readout.md is one page (at most 450 words), has a 'Next step:' line, ends with 'Draft for review before sharing.', has no 'you' or 'your' outside the person's quoted hypothesis, and has no N, D or formula.",
+      "how_to_check": "Run wc -w on readout.md, grep -n 'Next step:' for one hit and tail -n 1 for the closing line. With python3, remove only the hypothesis sentence from a copy of the text, then search the rest for the whole words you or your (any case) and expect none. Read it for N, D or a formula.",
       "kind": "format"
     },
     {

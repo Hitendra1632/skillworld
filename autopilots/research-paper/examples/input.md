@@ -1,9 +1,11 @@
 # Inputs used (made-up example)
 
 - topic: "Do four-day school weeks affect student attendance in small rural districts?"
+- place: skip
 - draft: see below (invented, short).
-- context: review type = narrative review; audience = education-policy journal; talk length = 8 minutes.
-- Caveat: the draft and its numbers are invented for this example. Real runs use live lookups, so sources come from real scholarly APIs. Check every citation before you use it.
+- venue: "an education-policy journal"
+- talk_minutes: skip (8 minutes is used; it is an upper limit, so a short draft gives a shorter talk)
+- Caveat: the draft and its numbers are invented for this example. A live run looks up real sources; an offline run lists only sources you paste and never makes any up. Check every citation before you use it.
 - Slides: build talk-slides.pptx with python-pptx when it imports; otherwise write talk-slides.md and label it as the substitute.
 
 ## Draft (made up)

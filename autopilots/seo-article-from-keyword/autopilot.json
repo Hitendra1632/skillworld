@@ -83,7 +83,7 @@
       ],
       "produces": "article.md",
       "checkpoint": true,
-      "how": "Follow the copy-editing SKILL.md. Save the full edit as article.md and write no other files. Search phrase word for word in the H1 and first sentence. Remove repeats. Change no claim strength or hedge; add no facts, props, tools or example figures. Re-check sums; where arithmetic contradicts a claim, use a neutral [ADD: ...]. Say exactly what you changed, or 'the draft was already plain'. Below the brief's minimum, say once here, from the real count: 'about 120 words is the next mark'. Checkpoint: 'This is not ready to publish until the [ADD] gaps are filled'. A gap left as 'later', 'skip it for now' or 'leave it' is asked about once here, deletion offered once (never call the page short), then never mentioned again after this step; this overrides the result-line template and the generic step 6 summary. Put sums notes, what each placeholder needs and the recounted prose count after a '---' line under 'Edit notes'. Say when first showing article.md and in the file list: 'Delete everything from the --- line down before you publish.'"
+      "how": "Follow copy-editing; save only article.md. Keep the search phrase word for word in the H1 and first sentence. Cut repeats; keep hedges; add no facts or examples. Re-check sums; contradictions become [ADD: ...]. Report changes, or 'the draft was already plain'. Under the brief's minimum, say once: 'about 120 words is the next mark'. Checkpoint; if gaps remain: 'Not ready to publish until the [ADD] gaps are filled'. Ask about deferred gaps once, offering deletion (never call the page short); then never list or re-ask them, even in the final summary; only step 4's publish warning may mention them. Put sums, gap needs and prose count under '---' 'Edit notes'. Say: 'Delete everything from the --- line down before you publish.'"
     },
     {
       "id": "schema",
@@ -96,7 +96,7 @@
       ],
       "produces": "article-schema.json",
       "checkpoint": false,
-      "how": "Generate only; run no detection scripts and fetch no pages. Before writing author, ask: a business name (type Organization) or a personal name (type Person)? Write Article JSON-LD as article-schema.json with [ADD: ...] for author, dates and page URL. Explain: 'Whoever builds your site pastes this into the page head (the hidden part of a web page). You do not need to do anything with it now.' Do not mention script tags or ld+json. If website_url was skipped or a social page, first say: 'You have no website yet.' Description: one standalone sentence naming the subject, only the person's own qualifiers, never starting with 'it'. Ignore the Edit notes block. Result line says only: 'unfinished: the author, dates and page address in the page data'. Use 'one gap in the article, plus ...' only if the person chose to fill a gap and it is still open. A gap left as later/skip/leave it: do not count, name, quote or list it anywhere in the final reply, including under Still open; the person was told at edit. End with the file action first, also as the answer to 'what next': give article.md (minus the Edit notes) and article-schema.json to whoever builds your site, and delete everything from the --- line down before publishing. If article.md has at least 250 words of prose and no [ADD], suggest repurpose-one-into-ten; otherwise mention no autopilot. For a very thin page add: 'To make this page stronger, tell me one recent job or what you check first.'"
+      "how": "Follow seo-schema, generation only: no scripts or fetching. Ignore Edit notes. Ask: business name (Organization) or personal name (Person)? Write Article JSON-LD with [ADD: ...] for author, dates, page URL. Description: one standalone sentence, their qualifiers only, not starting 'it'. No website: say 'You have no website yet.' Result line: 'unfinished: the author, dates and page address in the page data'. Never list or re-ask deferred gaps. End with the file action: give article.md (above ---) and article-schema.json to whoever builds the site (they add the data to the page's hidden head; no code jargon). If text above --- still has [ADD:, that action says: 'Fill in or delete the [ADD: ...] text before this goes live.' Very thin: 'To make this page stronger, tell me one recent job or what you check first.'"
     }
   ],
   "fallbacks": {
@@ -109,7 +109,7 @@
     ]
   },
   "first_prompt": "Run the seo-article-from-keyword autopilot. My keyword is: <search phrase>. My business: <one sentence>.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -155,8 +155,8 @@
     },
     {
       "id": "numbers-match-inputs",
-      "check": "Every price, duration and count in article.md appears in the user's my_experience or extra_material, with the currency the user gave, and no invented statistic, quote or percentage is present.",
-      "how_to_check": "Extract all digits and currency amounts from article.md above the '---' line with grep -o -E; confirm each one appears in the user's inputs; fail on any figure or percentage not in them.",
+      "check": "Every price, duration and count in article.md comes from something the person typed (keyword, business_description, my_experience, extra_material or checkpoint answers), or is correct arithmetic on those figures, with their currency; no invented statistic, quote or percentage.",
+      "how_to_check": "Give the judge the inputs and the checkpoint answers word for word. Extract figures from article.md above the '---' line with grep -o -E '[0-9]+([.,][0-9]+)*', ignoring list numbering and text inside [ADD: ...]. Trace each to those sources (number words count) or recompute it from them; fail on any figure or percentage that cannot be traced.",
       "kind": "match"
     },
     {

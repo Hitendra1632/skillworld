@@ -80,13 +80,13 @@ flowchart TD
    **Judge checks** (`autopilot-judge`, before the gate): `files-saved`: Every file this stage saves exists in ./first-ten-customers/proposal/ and is not empty: proposal.md. Check it by: Run ls -l and wc -c on each file; none missing, none of 0 bytes. `win-a-client-passed`: The win-a-client autopilot's autopilot-run.json (copied into ./first-ten-customers/proposal/) says final_verdict PASS. Check it by: Open the file and read final_verdict; it must be PASS.
    **Gate (after the judge has checked the stage):** ask "Another lead to write for, or move on to the weekly review?" and wait for an answer. another goes to `proposal`; review goes to `pipeline-review`.
 6. **pipeline-review: Every week: pipeline review.** 
-   - use the `revops` skill. Review the list of leads, stages and next actions.
+   - use the `prospecting` skill. Review the list of leads already gathered: re-check each against the buyer in buyer.md, update its stage and priority, drop dead ones and name its next action. Work from the person's list; do not source new contacts, scrape or send anything.
    Save: pipeline-review.md into `./first-ten-customers/pipeline-review/` (for a repeating or looping stage, `pipeline-review-<run number>/`).
    **Judge checks** (`autopilot-judge`, before the gate): `files-saved`: Every file this stage saves exists in ./first-ten-customers/pipeline-review/ and is not empty: pipeline-review.md. Check it by: Run ls -l and wc -c on each file; none missing, none of 0 bytes.
    **Repeating stage (weekly).** After the first run, say how to repeat it (see Repeating stages), then continue to the next stage.
 
 ## Needs
 
-Skills and autopilots: `autopilot-win-a-client`, `autopilot-judge`, `product-marketing`, `customer-research`, `interview-me`, `offers`, `pricing`, `copywriting`, `sales-enablement`, `lead-magnets`, `revops`.
+Skills and autopilots: `autopilot-win-a-client`, `autopilot-judge`, `product-marketing`, `customer-research`, `interview-me`, `offers`, `pricing`, `copywriting`, `sales-enablement`, `lead-magnets`, `prospecting`.
 
 Credits and licences: https://hitendra1632.github.io/skillworld/workflows/first-ten-customers/

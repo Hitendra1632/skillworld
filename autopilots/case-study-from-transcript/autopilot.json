@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "transcript",
-      "ask": "Paste the written-out text of your conversation with the customer (typed notes are fine). Put only the conversation here. I will ask for six more things in the same message: answer them numbered 1 to 7, the transcript being number 1. If you only have a recording, say 'recording' and I will tell you how to get it typed out.",
+      "ask": "Paste the written-out text of your conversation with the customer (typed notes are fine; mark their exact words with quote marks). Put only the conversation here. I will ask for six more things in the same message: answer them numbered 1 to 7, the transcript being number 1. Only have a recording? Use the free transcript feature in your phone's recorder or your meeting app, if it has one, or type out the key parts. Check names and numbers against the recording, then paste the text.",
       "required": true
     },
     {
@@ -30,7 +30,7 @@
     },
     {
       "name": "what_you_did",
-      "ask": "In one or two sentences, what did you actually set up or do for this customer, and when did they start? Check your own invoices or records for the start date before answering; the customer may not remember it. Write it plainly, for example: 'I built a weekly shortlist email; they started in March.' If you do not know what to put, say 'skip'. If you skip, the Solution section stays empty and you must fill it in before emailing the customer.",
+      "ask": "In one or two sentences, what did you actually set up or do for this customer, and when did they start? Check your own invoices or records for the start date before answering; the customer may not remember it. Write it plainly, for example: 'I built a weekly shortlist email; they started in March.' If you do not know what to put, say 'skip'. If you skip, the Solution section will hold an [ADD] line that you must fill in before emailing the customer.",
       "required": false
     },
     {
@@ -48,6 +48,7 @@
     "case-study-facts.md",
     "case-study-draft.md",
     "case-study.md",
+    "case-study-message-to-customer.md",
     "case-study-posts.md"
   ],
   "steps": [
@@ -65,12 +66,12 @@
       ],
       "produces": "case-study-facts.md",
       "checkpoint": true,
-      "how": "Use only the transcript, quoted word for word. Numbers: state only what the customer's words cover; if unsaid, 'applies to: not stated [to confirm]' unless extra_facts says. Never widen a quote. Put the quote about what made them look for something new under 'Why they looked for something new'. If a cadence or figure they describe differs from my_product, list it under Conflicts as [to confirm: differs from your product line] and ask at the checkpoint. Don't-quote-me quotes: Sensitive quotes, ask drop or paraphrase. Copy permission answers exactly. Missing name or company: [CUSTOMER FULL NAME: to confirm] or [COMPANY: to confirm]. End with an approval checklist."
+      "how": "Use only transcript and answers. Quote only the customer's speaker lines or quoted text, word for word; for typed notes ask which lines are exact, else tag [to confirm with customer]. Unstated number scope (and not in extra_facts): 'applies to: not stated [to confirm]'. Record 'Why they looked for something new' (or 'not said', plus a question) and, under 'What was set up (from you)', what_you_did verbatim. Unknown: [CUSTOMER FULL NAME: to confirm]/[COMPANY: to confirm]. Copy permission answers; a or b no: propose an anonymous description. Ask about sensitive quotes and conflicts [to confirm: differs from your product line]. Under two quotes: say why. End: approval checklist."
     },
     {
       "id": "draft",
       "skill": "copywriting",
-      "goal": "Write the case study: challenge, solution, results, with two or three real quotes.",
+      "goal": "Write the case study: challenge, solution, results, with up to three real quotes, limited to what the customer allowed.",
       "takes": [
         "case-study-facts.md",
         "my_product",
@@ -79,7 +80,7 @@
       ],
       "produces": "case-study-draft.md",
       "checkpoint": false,
-      "how": "Up to 700 words, from case-study-facts.md only, in the voice asked ([YOUR NAME] if unconfirmed). Non-quote sentences restate only the facts file, in the customer's nouns. Quote intros are only 'Name said:' or 'Before, Name said:'. Never write 'the day that changed', 'then came', 'which led to' or 'that is why'; link two events only if the customer said that link. Headline: company name plus a topic, no numbers or before/after claim. Keep [to confirm] tags and number scope. Solution only from the user's answer, else [what was set up: to confirm]. 2 or 3 quotes, each once, none sensitive. Top line: 'Draft: not approved by the customer.' End with 'About' plus my_product word for word."
+      "how": "Max 700 words from the facts file, in the asked voice ([YOUR NAME] if unknown). Start 'Draft: not approved by the customer.' Headline: customer or company plus topic, no claim. Keep '## The solution'; if skipped, write '[ADD: one sentence on what you set up]' there. a/b not sure: [CUSTOMER NAME: pending approval]/[COMPANY: pending approval]; no: the anonymous description. c not sure: [quote pending approval]; no: unattributed summary [pending approval], no quote marks. d no: omit customer numbers; not sure: [number pending approval]. Up to 3 non-sensitive quotes, once each. Add no cause or sequence. End: 'About', my_product verbatim."
     },
     {
       "id": "edit",
@@ -92,12 +93,25 @@
       ],
       "produces": "case-study.md",
       "checkpoint": true,
-      "how": "Save the whole edited case study, tags kept. Change no quote; delete sentences that generalise a quote or link events the customer did not link. Keep the 2 or 3 strongest quotes, always the 'Why they looked for something new' one. Also save case-study-edit-notes.md (Removed, Changed, Kept) and case-study-message-to-customer.md: opens 'Thanks for talking with me'; numbered quotes; asks what the number quote covers and to confirm any Conflicts item; ends 'The case study:' plus the case-study.md text pasted in. In that message copy, strip internal notes ('to confirm', 'differs from your product line', 'what was set up'); keep only [quote pending approval] on quotes and [YOUR NAME]. If what_you_did was skipped, delete the empty Solution section from the message copy and say so in the edit notes. Before the checkpoint, check the paste matches apart from this, then list every bracket left in the message file; say [YOUR NAME] is the only one only if it is."
+      "how": "Save the whole edited case study. Change no quote; keep every tag, [ADD] line and anonymous description. Delete sentences that generalise a quote or link events the customer did not link. Keep the strongest quotes: at most 3, at least 2 where the facts file allows, always the 'Why they looked for something new' one if there is one. Restore nothing the permissions removed. Also save case-study-edit-notes.md: Removed, Changed, Kept."
+    },
+    {
+      "id": "message",
+      "skill": "copy-editing",
+      "goal": "Write the message that asks the customer to approve the case study, with the full text pasted in.",
+      "takes": [
+        "case-study.md",
+        "case-study-facts.md",
+        "voice"
+      ],
+      "produces": "case-study-message-to-customer.md",
+      "checkpoint": true,
+      "how": "Open 'Thanks for talking with me'. List numbered quotes (summaries if c is no), then numbered questions for each pending or unclear item (name, company, number scope, conflicts). End 'The case study:' plus case-study.md pasted in. In that paste only, replace name/company tags with what you know (else first name, 'your company') and strip internal tags. Keep [quote pending approval], [YOUR NAME] and the [ADD] line. Refused items stay out. List remaining brackets at the checkpoint."
     },
     {
       "id": "posts",
       "skill": "social",
-      "goal": "Write a post for LinkedIn and two short quote posts that point to the case study, and end by telling the person the real folder and the first thing to do.",
+      "goal": "Write a post for LinkedIn and up to two short quote posts that point to the case study, and end by telling the person the real folder and the first thing to do.",
       "takes": [
         "case-study.md",
         "case-study-facts.md",
@@ -105,7 +119,7 @@
       ],
       "produces": "case-study-posts.md",
       "checkpoint": false,
-      "how": "Start 'Do not post until the customer has approved.' Quotes only from case-study.md, tags kept. No number quote unless permission (d) is yes; if only number quotes remain, use one tagged [number pending approval]. Outside quotes, restate only case-study.md in the customer's nouns; never state a cause or before/after link they did not say. Intro per quote: 'Name, role, on <topic of that quote>' (before: 'on what it was like before'; advice: 'on what they would tell others'). Say 'on what pushed them to look for something new' only for the facts file's 'Why they looked for something new' quote; if cut, skip that label. LinkedIn: strongest quote, one sentence on what was set up, no digits. Under three quotes: one quote post, say why. 'Notes for you': 'Next: 1) if you skipped what you set up, write one sentence for The solution in case-study.md and the message; 2) put your name in case-study-message-to-customer.md and email it; 3) check the start date in invoices; 4) tell me their answer.' Close: one-line result; 'Folder:' plus pwd; 'Do this first:' item 1 (the Solution sentence if what you set up was skipped, else your name in the message)."
+      "how": "Start 'Do not post until the customer has approved.' Use only case-study.md: quotes, names, tags unchanged; customer numbers only if permission d is yes; no new cause or sequence. LinkedIn post (strongest quote; what was set up unless skipped; no digits) plus up to two quote posts, each 'Name, role, on <its topic>' (omit an unknown role); if fewer, say why. c no: use summaries. 'Notes for you', 'Next:' 1) fill any [ADD] line in case-study.md and message; 2) add your name, email it; 3) check start date; 4) tell me their answer. Close: one-line result, 'Folder:' pwd, 'Do this first:' (item 1 if [ADD] remains, else 2)."
     }
   ],
   "fallbacks": {
@@ -115,60 +129,63 @@
     ],
     "facts": [
       "interview-me"
+    ],
+    "message": [
+      "copywriting"
     ]
   },
   "done_when": [
     {
       "id": "all-outputs-exist",
-      "check": "All four output files exist and are non-empty: case-study-facts.md, case-study-draft.md, case-study.md, case-study-posts.md.",
-      "how_to_check": "Run ls -l in the output folder (or wc -c on each) and confirm all four names are present with size above 0.",
+      "check": "All five output files exist and are non-empty: case-study-facts.md, case-study-draft.md, case-study.md, case-study-message-to-customer.md, case-study-posts.md.",
+      "how_to_check": "Run wc -c on the five names in the output folder and confirm each is present with size above 0.",
       "kind": "file"
     },
     {
-      "id": "draft-word-limit",
-      "check": "case-study-draft.md is at most 700 words.",
-      "how_to_check": "Run wc -w case-study-draft.md and confirm the count is 700 or less.",
-      "kind": "length"
+      "id": "draft-limits",
+      "check": "case-study-draft.md is at most 700 words, and neither it nor case-study.md contains 'the day that changed', 'then came', 'which led to' or 'that is why'.",
+      "how_to_check": "Run wc -w case-study-draft.md, then grep -i -E 'the day that changed|then came|which led to|that is why' case-study-draft.md case-study.md and expect no matches.",
+      "kind": "content"
     },
     {
       "id": "quotes-verbatim",
-      "check": "Every quoted passage in case-study.md and case-study-posts.md appears word for word in the user's transcript (or in the quotes listed in case-study-facts.md, which come from it), with none widened.",
-      "how_to_check": "Extract each quoted passage from case-study.md and case-study-posts.md and grep it (whitespace-normalised) against the transcript input; every one must match as a contiguous substring.",
+      "check": "Every quoted passage in case-study.md, case-study-message-to-customer.md and case-study-posts.md is a contiguous, unwidened run of the customer's own words: a speaker line or quoted text in the transcript, or a line the user confirmed as exact.",
+      "how_to_check": "Extract each quoted passage and match it (whitespace-normalised) against the transcript; for typed notes, unmarked paraphrase counts only if the user confirmed it as exact at the facts checkpoint.",
       "kind": "match"
     },
     {
       "id": "quote-count",
-      "check": "case-study.md contains 2 or 3 customer quotes, each appearing once, and one is the 'Why they looked for something new' quote from case-study-facts.md.",
-      "how_to_check": "Count the quote blocks in case-study.md (expect 2 or 3), check no quote text repeats via grep -c, and grep that the quote under 'Why they looked for something new' in case-study-facts.md is present in case-study.md.",
+      "check": "case-study.md has at most 3 quotes, none repeated or sensitive; at least 2 if case-study-facts.md lists 2 or more usable ones, else the facts file says why; the 'Why they looked for something new' quote is included if the facts file has one; none if permission c is no.",
+      "how_to_check": "Count quoted passages in case-study.md and compare with the quote list and the 'Why they looked for something new' entry ('not said' means none is needed) in case-study-facts.md.",
       "kind": "count"
     },
     {
       "id": "unconfirmed-tagged",
-      "check": "Every missing or unconfirmed name, company, or number scope is marked with a [to confirm] tag, and no number in case-study.md or case-study-posts.md appears without the scope or tag given in case-study-facts.md.",
-      "how_to_check": "List every digit-bearing figure in case-study.md and case-study-posts.md; for each, check it appears in the transcript or extra_facts input and carries the same scope or a [to confirm] / [number pending approval] tag. Grep for 'unknown' name or company inputs and confirm [CUSTOMER FULL NAME: to confirm] or [COMPANY: to confirm] is present.",
+      "check": "Every unknown name, company or number scope carries a [to confirm] or pending-approval tag (the message may ask it as a question instead), and every number in case-study.md and case-study-posts.md comes from the user's inputs with no wider scope.",
+      "how_to_check": "List each digit-bearing figure (ignore list numbering and the folder path) and find it in the transcript, extra_facts, what_you_did, customer_details or my_product input; compare its scope or tag with case-study-facts.md.",
       "kind": "content"
     },
     {
       "id": "approval-gating",
-      "check": "case-study-draft.md starts with 'Draft: not approved by the customer.', case-study-posts.md starts with 'Do not post until the customer has approved.', and posts contain no number quote unless permission (d) was answered yes.",
-      "how_to_check": "Run head -n 3 on case-study-draft.md and case-study-posts.md and grep for the exact opening lines; read the customer_permission input for item d and, if not yes, grep the posts file for digits inside quotes.",
+      "check": "The draft starts 'Draft: not approved by the customer.' and the posts 'Do not post until the customer has approved.'. Outside facts and message files: a or b not yes, that name or company is absent; c no, no quote marks around their words; d not yes, no customer numbers in posts; d no, none in either case-study file.",
+      "how_to_check": "Run head -n 3 on the draft and posts; read customer_permission, then grep case-study-draft.md, case-study.md and case-study-posts.md for the refused or unsure name, company, quotes and customer numbers.",
       "kind": "content"
     },
     {
-      "id": "no-banned-links",
-      "check": "case-study-draft.md and case-study.md contain none of the phrases 'the day that changed', 'then came', 'which led to', 'that is why'.",
-      "how_to_check": "Run grep -i -E 'the day that changed|then came|which led to|that is why' case-study-draft.md case-study.md and confirm there are no matches.",
+      "id": "message-ready",
+      "check": "case-study-message-to-customer.md opens 'Thanks for talking with me', ends with 'The case study:' followed by the case-study.md text (only internal tags and name placeholders differ), and its only bracket tags are [quote pending approval], [YOUR NAME] and [ADD: one sentence on what you set up].",
+      "how_to_check": "Run head -n 3 on the message, diff the text after 'The case study:' against case-study.md, and run grep -o '\\[[^]]*\\]' on the message.",
       "kind": "content"
     },
     {
       "id": "about-and-next",
       "check": "case-study-draft.md ends with an 'About' section containing my_product word for word, and case-study-posts.md contains a 'Notes for you' section with 'Folder:' and 'Do this first:' lines.",
-      "how_to_check": "grep -n 'About' case-study-draft.md and check the user's my_product text appears verbatim after it with grep -F; grep -n -E 'Notes for you|Folder:|Do this first:' case-study-posts.md and confirm all three are present.",
+      "how_to_check": "grep -n 'About' case-study-draft.md and check my_product appears verbatim after it with grep -F; grep -n -E 'Notes for you|Folder:|Do this first:' case-study-posts.md and expect all three.",
       "kind": "content"
     }
   ],
   "first_prompt": "Run the case-study-from-transcript autopilot. My product: <one sentence>. I will paste the customer transcript and tell you what the customer agreed to.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [

@@ -58,7 +58,7 @@
     {
       "id": "listing",
       "skill": "app-store-optimization",
-      "goal": "Write the title, subtitle, search keywords and description for your store page.",
+      "goal": "Write the title, subtitle, search keywords and description for your store page (Google Play gets a title, short description and description).",
       "takes": [
         "app_name",
         "app_brief",
@@ -69,7 +69,7 @@
       ],
       "produces": "store-listing.md",
       "checkpoint": true,
-      "how": "Write store-listing.md with character counts. State store limits once at the top as 'as I know them; check the store [to confirm]'. Use only the brief's features and words ('reminds you', never 'never forget'); keywords add no unnamed feature. Subtitle repeats no title words. Rivals steer emphasis only and are never named; under '## Gaps' write 'Because of <rival>, the listing stresses <user's words>'. Price only if given. Unnamed app: [ADD: app name]. One-sentence brief: ask what else the app does. Description under 400 characters: flag as a short draft under Gaps. Before the checkpoint explain once: the keyword field is a hidden Apple-only box (100 characters) of guessed search words; short or blank is fine; Google Play has none. No saved line refers to this chat."
+      "how": "Apple: title, subtitle, keywords, description. Google Play: title, short description, description. Both: all, headed per store. Show character counts. Top note: 'Store limits from general knowledge; check the store [to confirm]'. Use only brief features and words ('reminds you', not 'never forget'); subtitle repeats no title word. Never save rival names; at checkpoint say in chat 'Because of <rival>, the listing stresses <user's words>'. Price only if given. Unnamed: [ADD: app name]. One-sentence brief: ask what else. Description under 400 characters: flag short under '## Gaps'. Explain Apple's hidden keyword box once."
     },
     {
       "id": "screenshots",
@@ -84,7 +84,7 @@
       ],
       "produces": "screenshot-plan.md",
       "checkpoint": true,
-      "how": "Write only a plan, opening with: 'This is a written plan; no images were made. Capture each screen from your app.' List the screens you infer and ask once: 'Which of these does your app really have, and is there another?' Plan only confirmed screens; a notification counts only if the user says so. If the main benefit is not a screen (such as a reminder), ask once whether to show it, e.g. a lock-screen mock; if no, note under Gaps. Per screen: a 3 to 5 word caption, which screen to capture, and the one idea it sells. Captions and ideas restate only the brief or what the user confirmed; never add speed, ease, count or quality words (fast, seconds, easy, instantly, one tap) the user did not use. Check each idea line against the brief before saving. Unconfirmed screen: [ADD: which screen, or drop this one], no caption. No saved line refers to the chat or states a store limit."
+      "how": "Open with 'This is a written plan; no images were made. Capture each screen from your app.' Ask once which inferred screens really exist, and any others; plan confirmed only; notifications need a yes. Non-screen main benefit: offer a lock-screen mock once, else note under Gaps. Each: 3 to 5 word caption, screen, one idea from brief or confirmed answers; no added speed, ease, count or quality words. Unconfirmed: [ADD: which screen, or drop this one], no caption. No chat references or store limits."
     },
     {
       "id": "checklist",
@@ -99,7 +99,7 @@
       ],
       "produces": "launch-checklist.md",
       "checkpoint": true,
-      "how": "For a store app, no Product Hunt tactics. The verdict is the first heading, with a date line under it, e.g. 'Target date: Mon 15 Feb 2027 (about 8 weeks from <today>)'. If readiness hinges on unknowns (build, privacy policy, age rating, accounts), the verdict is 'Cannot tell yet' and each unknown is listed neutrally, e.g. 'Not stated: is the build finished?' then 'Once these are answered, the verdict can be set.' Never 'not ready'. Convert a relative date from today and get an OK in chat before dating tasks. Tasks: check the app name, app icon, support address, category. Gloss each in one neutral line saying what the task is, e.g. '(search each store to see whether your name is already taken)'; never state a rule on uniqueness, limits, fees or review times as fact; any gloss naming a store rule gets [to confirm]. Day ranges: 'a suggested order, not a deadline'; note a holiday, add no rest days; explain T-minus once. In the saved file never write I, me, you did not say, you approved or any mention of the chat. End the file with the full folder path, files, ONE next action (a small step doable today, no payment; 'decide which store first' if no store was named), at most 3 open items from the unknowns plus 'N more in the checklist'. Closing chat repeats the action and items word for word. Suggest website-legal-pages only if the privacy policy is unknown."
+      "how": "No Product Hunt. Verdict heading first, date line beneath ('Target date: Mon 15 Feb 2027 (about 8 weeks from <today>)'); confirm relative dates in chat. Unknown build, privacy policy, age rating or accounts: 'Cannot tell yet', listing 'Not stated: ...?', never 'not ready'. Check name, icon, support address, category, each glossed; store rules [to confirm]. Days are 'a suggested order, not a deadline'; note holidays; explain T-minus. No chat references. End: folder path, files, ONE small free next action (no store: choose one), up to 3 unknowns plus 'N more in the checklist'; repeat in chat. Privacy unknown: suggest website-legal-pages."
     }
   ],
   "fallbacks": {
@@ -114,7 +114,7 @@
     ]
   },
   "first_prompt": "Run the app-store-launch-kit autopilot. My app is: <describe what it does and who it is for>",
-  "version": "1.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -131,32 +131,32 @@
     },
     {
       "id": "listing-char-counts",
-      "check": "store-listing.md shows a character count for each of title, subtitle, keywords and description, and each stated count equals the real length of that text.",
-      "how_to_check": "Open store-listing.md and run wc -m (or len() in python3) on each field; compare with the stated count.",
+      "check": "store-listing.md shows a character count for every field of each chosen store (Apple: title, subtitle, keywords, description; Google Play: title, short description, description; both if platforms was skipped), and each count equals the real length.",
+      "how_to_check": "Open store-listing.md and run len() in python3 on the text of every field each chosen store needs; a missing field fails; compare each with the stated count.",
       "kind": "count"
     },
     {
       "id": "no-unmarked-store-limits",
-      "check": "Every store limit, fee, uniqueness rule or review time stated in any of the three files is marked [to confirm] or sits in the single 'as I know them; check the store [to confirm]' note.",
-      "how_to_check": "grep -n -i -E 'limit|characters|fee|review time|unique' on all three files; each hit must carry [to confirm] or be that single top note.",
+      "check": "Every store limit, fee, uniqueness rule or review time stated in any of the three files is marked [to confirm] or sits in the single top note 'Store limits from general knowledge; check the store [to confirm]'.",
+      "how_to_check": "Read all three files and search with grep -n -i -w -E 'limit|limits|fee|fees|review time|unique|maximum|characters'. Only a hit that states a store rule needs [to confirm] or must be the top note. Character counts of the listing's own text and the app's own features are not hits.",
       "kind": "content"
     },
     {
       "id": "no-invented-claims",
-      "check": "Every feature, speed or quality claim in the listing, captions and idea lines appears in the user's app_brief, screens or real_proof; none of fast, seconds, easy, instantly, one tap appear unless the user used them.",
-      "how_to_check": "grep -n -i -E 'fast|seconds|easy|instantly|one tap|never forget' on the three files, then compare each hit and each claim with the user's inputs.",
+      "check": "Every feature, speed or quality claim in the listing, captions and idea lines appears in the user's app_brief, screens, real_proof or a later answer they gave when asked (extra features, confirmed screens or notification); none of fast, seconds, easy, instantly, one tap appear unless the user used them.",
+      "how_to_check": "grep -n -i -E 'fast|seconds|easy|instantly|one tap|never forget' on the three files, then compare each hit and each claim with the user's inputs and later answers (give the judge both).",
       "kind": "match"
     },
     {
       "id": "no-chat-references-or-rival-names",
-      "check": "No saved file mentions the chat (I, me, you did not say, you approved) and none names a rival app the user listed.",
-      "how_to_check": "grep -n -i -E '\\bI\\b|\\bme\\b|you did not say|you approved|in chat' on the three files; grep for each rival_apps name in the user's inputs.",
+      "check": "No saved file mentions the chat (I, me, you did not say, you approved) and none names a rival app the user listed. Hits inside a real_proof quote copied exactly, and 'i.e.', do not count. A rival name counts only when it refers to that product (case-sensitive, not the app's own feature word such as 'streaks').",
+      "how_to_check": "grep -n -i -E '\\bI\\b|\\bme\\b|you did not say|you approved|in chat' on the three files; then grep -n -w (without -i) for each rival_apps name. Read each hit and drop those the check says do not count.",
       "kind": "content"
     },
     {
       "id": "screenshot-plan-shape",
       "check": "screenshot-plan.md opens with 'This is a written plan; no images were made', and each planned screen has a caption of 3 to 5 words, a screen to capture and one idea; any unconfirmed screen is [ADD: ...] with no caption.",
-      "how_to_check": "Read the first line of screenshot-plan.md; for each screen count caption words with wc -w; grep -c '[ADD:' for unconfirmed screens.",
+      "how_to_check": "Read the first line of screenshot-plan.md; for each screen count caption words with wc -w; grep -c -F '[ADD:' for unconfirmed screens.",
       "kind": "format"
     },
     {

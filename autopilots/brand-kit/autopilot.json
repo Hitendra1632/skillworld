@@ -53,7 +53,7 @@
       ],
       "produces": "brand-guide.md",
       "checkpoint": true,
-      "how": "Use only their words. Never add how it is made or what it is made of (hand-poured, handmade, small-batch, soy) unless they said it. Business line and tagline: their words plus one connector; the tagline note lists only words they wrote; explain \"tagline\" with an example. Ordering and delivery as said, same wording in every file. No name: ask once. Public lines name the business, never \"I\"; own voice lines headed \"Voice (suggested)\". Paste the draft as it stands; hedged or under three feel words: \"Feel: cozy (you said maybe). Two more words needed\", never guess. After the answer, rewrite cleanly: no drafting notes, Words to use only theirs, accepted tagline headed \"Tagline\"; re-save, say what changed."
+      "how": "Use only their words; never add how it is made or what from (handmade, soy) unless they said it. Business line and tagline (explain it with an example): their words plus one connector; its note lists only their words. Word ordering and delivery as said, identically in every file. No name: ask once. Still none: never invent one; what they sell (\"Sourdough bread\") is the big line on banner and poster; note \"name not chosen yet\" in brand-guide.md and offer to redo later. Public lines never say \"I\"; head your own voice lines \"Voice (suggested)\". Show the draft as it stands. Hedged or under three feel words: \"Feel: cozy (you said maybe). Two more words needed\", never guess. After answers, re-save cleanly (no drafting notes, only their Words to use, accepted line headed \"Tagline\") and say what changed."
     },
     {
       "id": "theme",
@@ -93,7 +93,7 @@
       ],
       "produces": "banner-brief.md",
       "checkpoint": true,
-      "how": "Platforms: blank or \"idk\" means a website header unless they gave a website; with no website and no platform named, say \"No banner needed yet. I saved a simple website-header sheet for later\" and skip the checkpoint question. Instagram only if they gave a name, else never mention it; LinkedIn only for business buyers or if named. Output is a written instruction sheet, not images; it can go to a designer or Canva. Never write [to confirm] for anything skipped. Only theme-choice.md colours and fonts (with its free Canva font); say \"coloured strip\". Before showing the file, gloss: big line = the business name, smaller line = the accepted tagline under it, button = a short line telling people what to do (not clickable). Button: \"Message us on Instagram: @handle\" if they said people message them, else \"Find us on Instagram: @handle\", else none. Ask only: are the big lines fine?"
+      "how": "A written instruction sheet for a designer or Canva, not images. Cover every platform they name; Instagram with no handle: no handle, no button. Blank, \"skip\" or \"idk\": a website header if they gave a website; else an Instagram post if they gave an Instagram name; else say \"No banner needed yet. I saved a simple website-header sheet for later\" and ask no checkpoint question. Add no other platform. Only theme-choice.md colours and fonts (with its free Canva font); say \"coloured strip\". No [to confirm] for skipped details. Button: \"Message us on Instagram: @handle\" if people message them, else \"Find us on Instagram: @handle\", else none. Before showing, gloss: big line = business name (or what they sell), smaller line = accepted tagline, button = short what-to-do line (not clickable). Ask only: are the big lines fine?"
     },
     {
       "id": "poster",
@@ -109,7 +109,7 @@
       ],
       "produces": "poster.pdf",
       "checkpoint": true,
-      "how": "Fonts: the theme's if installed, else Helvetica-Bold and Helvetica; in chat never mention fonts or PDF tooling, say only \"I made your poster as an A4 page\". Centre by measured width. Theme text colour; accents only for shapes and large words; page background as in visual-rules.md. Name at least 54 pt, tagline at least 30 pt, every other line at least 20 pt; drop the feel-words line if it repeats a tagline word; centre the block vertically; at most one thin coloured strip top and bottom, each under 1/8 of the page. Print only given facts, ordering as in the brand guide. If order_and_contact was skipped, ask once before building: \"Give me one way people can order (for example: message me on Instagram), or say leave it off\"; leave off means no ordering line and never a bracketed placeholder. Half-given detail (pickup day without time): [to confirm], lighter shade. Detail withheld on purpose (street address): ask once, add later or leave off. Render page 1 with pdftoppm; say only \"This picture is only a preview; the PDF is the file to print.\" Show the image, else two lines and the full folder path. No PDF library: hand-write a PDF; none possible: poster.md outline. Save only Outputs files. If something is still missing, end with \"tell me <those items>, or say 'leave it off', and I will redo the poster\"; else give two or three things to do today (for example: show a friend the picture for feedback; print poster.pdf and put it up; tell me your Instagram name and I will redo the banner), without repeating the poster question."
+      "how": "Size: the one they named, else A4. Theme fonts if installed, else Helvetica-Bold and Helvetica. Centre by measured width, and the block vertically. Theme text colour; accents only on shapes and large words; background per visual-rules.md. Big line (name, or what they sell) 54 pt+, tagline 30 pt+, other lines 20 pt+; drop a feel-words line repeating the tagline; at most one thin coloured strip top and bottom, each under 1/8 page. Only given facts; ordering as in the brand guide. order_and_contact skipped: first ask once, \"Give me one way people can order (for example: message me on Instagram), or say leave it off\"; leave off means no ordering line, no placeholder. Half-given (pickup day, no time): [to confirm], lighter shade. Withheld (street address): ask once, add later or leave off. Show page 1 via pdftoppm: \"This picture is only a preview; the PDF is the file to print.\" No image: describe in two lines, give the full folder path. No font or PDF-tool talk in chat; say you made the poster, naming its size. No PDF library: hand-write one; impossible: poster.md stating page size and each printed line with its point size. Save only Outputs files. Anything missing: end \"tell me <those items>, or say 'leave it off', and I will redo the poster\". Else give two or three things to do today (show a friend; print and put up the poster; send your Instagram name for a banner redo), without repeating the poster question."
     }
   ],
   "fallbacks": {},
@@ -123,7 +123,7 @@
     {
       "id": "no-unmarked-placeholders",
       "check": "No output contains a bracketed placeholder other than [to confirm] for half-given details, and every [to confirm] sits on a line about a detail the user half-gave.",
-      "how_to_check": "Run grep -n '\\[' on the .md files and pdftotext poster.pdf - | grep -n '\\['; each hit must be [to confirm] tied to a half-given input.",
+      "how_to_check": "Run grep -n '\\[' on the .md files (poster.md included) and, if poster.pdf exists, pdftotext poster.pdf - | grep -n '\\['; each hit must be [to confirm] tied to a half-given input. With no poster.pdf because none could be made, the poster.md result stands for the poster.",
       "kind": "content"
     },
     {
@@ -152,19 +152,19 @@
     },
     {
       "id": "poster-format-and-sizes",
-      "check": "poster.pdf is a single page of A4 (or Letter if the user said letter), its name line is at least 54 pt and every other text line at least 20 pt.",
-      "how_to_check": "Run pdfinfo poster.pdf for page count and size; run pdftotext -bbox or a PDF text-size dump (for example python3 with pdfplumber) and check font sizes.",
+      "check": "poster.pdf is a single page of the size the user asked for in extras (A4 if they named none), its big line (business name, or what they sell if there is no name) is at least 54 pt and every other text line at least 20 pt. If no PDF could be made and poster.md was saved instead, it passes when poster.md states that page size, a big line of at least 54 pt and other lines of at least 20 pt.",
+      "how_to_check": "Run pdfinfo poster.pdf and compare the page count and size with the size asked for; run pdftotext -bbox or a PDF text-size dump (for example python3 with pdfplumber) and check font sizes. With no poster.pdf, open poster.md and read the stated page size and point sizes.",
       "kind": "format"
     },
     {
       "id": "poster-text-matches-brand",
-      "check": "Every text line in poster.pdf appears in brand-guide.md or the user's inputs, with the same ordering wording.",
-      "how_to_check": "Run pdftotext poster.pdf - and grep each line in brand-guide.md and the input text.",
+      "check": "Every line of words printed on the poster (poster.pdf, or poster.md if no PDF could be made) appears in brand-guide.md or the user's answers, including answers given during the run, with the same ordering wording.",
+      "how_to_check": "Run pdftotext poster.pdf - (with no PDF, open poster.md and take only the printed poster lines). Join lines that are one wrapped sentence, ignore capitals, spacing, punctuation and [to confirm], then confirm the words of each line appear in brand-guide.md or the user's answers. A price label such as \"Loaf $8\" matches if the item and amount were given together.",
       "kind": "match"
     }
   ],
   "first_prompt": "Run the brand-kit autopilot for: <my business>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "design-and-brand",
   "difficulty": "starter",
   "added": "2026-12-01",

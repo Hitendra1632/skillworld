@@ -32,6 +32,7 @@
   "outputs": [
     "brag-plan.md",
     "launch-draft.mp4",
+    "share-copy.txt",
     "launch.srt",
     "launch.mp4"
   ],
@@ -48,7 +49,7 @@
       ],
       "produces": "brag-plan.md",
       "checkpoint": true,
-      "how": "Follow the brag SKILL.md with the duration set to the number given (its 15-25 s default does not apply). On Sonnet 5.5 or Opus 5.5 it hands off to brag-slim, which needs no HyperFrames. First run node --version, ffmpeg -version, python3 --version; name any missing one and ask before installing. Add a 'Caption lines' table (start, end, text) and a 'Facts' list with each fact's source file. Invent no numbers, names or quotes. Checkpoint: show angle, scenes, caption lines."
+      "how": "Follow brag's bundled slim.md on any model (HyperFrames CLI only if already installed and requested). Use the given duration; if outside 30-60, say so, offer the nearest limit and wait. Check node, ffmpeg, python3; ask before installing. Save in launch-video-output/. Add 'Facts' with sources and 'Caption lines' (start, end, text): 6 or more, backed by Facts, never repeating scene titles. Websites: save visible text as source-copy.txt there; cite page URLs. Invent nothing. Checkpoint: show angle, scenes, captions."
     },
     {
       "id": "build",
@@ -60,7 +61,18 @@
       ],
       "produces": "launch-draft.mp4",
       "checkpoint": false,
-      "how": "Follow brag SKILL.md steps 3 and 4. HyperFrames skills are not in the SkillWorld catalogue because they send usage events: use its hand-off only if the person already has the CLI and says so, and warn that it may send one. Render 30 fps at 1920x1080 (or the chosen format) and look at a contact sheet. If nothing can render an mp4, stop and say so; never hand over stills as the video."
+      "how": "Follow slim.md section 3 (HyperFrames only if the person has its CLI and asks; warn it may send usage events). Render 30 fps, chosen format (default 1920x1080), to launch-video-output/launch-draft.mp4. Never draw the Caption lines; keep the lower caption band clear. Keep something moving, even in calm tones: nothing frozen for 3 s or more. Run ffmpeg freezedetect on the draft and fix. Check a contact sheet. No renderer: stop; stills are not a video."
+    },
+    {
+      "id": "share",
+      "skill": "brag",
+      "goal": "Write the short text to post with the video. Hands on share-copy.txt.",
+      "takes": [
+        "brag-plan.md"
+      ],
+      "produces": "share-copy.txt",
+      "checkpoint": false,
+      "how": "Follow slim.md's share-copy.txt rule: 1 to 3 sentences, postable as-is, in the chosen tone, saved in launch-video-output/. Use only claims in the plan's Facts list. No email addresses, keys, internal URLs or real users' names."
     },
     {
       "id": "captions",
@@ -72,7 +84,7 @@
       ],
       "produces": "launch.srt",
       "checkpoint": false,
-      "how": "Follow the ffmpeg-skill SKILL.md. Probe launch-draft.mp4 first, then write launch.srt from the plan's Caption lines word for word, in order, with no overlap, 2 lines or fewer per cue, about 0.3 s per word on screen. Shift or trim cue times only to fit the probed duration; never rewrite the words or invent dialogue. If Python 3.10+ or FFmpeg is missing, write the SRT by hand and say the timing was not probed."
+      "how": "Follow the ffmpeg-skill SKILL.md. If its scripts/ folder is missing, do not stop or reinstall: probe with ffprobe and say the scripts were not available. Write launch.srt from the plan's Caption lines word for word, in order, no overlap, at most 2 lines per cue, about 0.3 s per word. Shift or trim times only to fit the probed duration; never rewrite or invent words. Without FFmpeg, write it by hand and say timing was not probed."
     },
     {
       "id": "export",
@@ -85,7 +97,7 @@
       ],
       "produces": "launch.mp4",
       "checkpoint": true,
-      "how": "Follow the ffmpeg-skill SKILL.md: caption.py with --srt to burn in, then loudness to -14 LUFS, then check.py. Keep the original draft. For vertical, keep captions inside the safe area. If FFmpeg has no subtitle filter, use the remotion-motion-graphics fallback and say loudness was not set. Checkpoint: report duration, size, captions and loudness from the real probe, then ask for changes."
+      "how": "Follow ffmpeg-skill: caption.py --srt, loudness -14 LUFS, check.py. If scripts/ or Python 3.10+ is missing, do not stop: use plain ffmpeg (subtitles filter for launch.srt, loudnorm=I=-14 if there is audio, ffprobe to verify) and say the scripts were not used. No subtitle filter: burn with remotion-motion-graphics, still applying loudnorm. Keep the draft. Vertical: captions inside the safe area. Checkpoint: report probed duration, size, captions, loudness; ask for changes."
     }
   ],
   "fallbacks": {
@@ -101,7 +113,7 @@
     ]
   },
   "first_prompt": "Run the launch-video autopilot. The project is: <this folder, or a website address>. Make it <40> seconds long.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -125,8 +137,8 @@
   "done_when": [
     {
       "id": "files-exist",
-      "check": "All four output files exist and are non-empty: brag-plan.md, launch-draft.mp4, launch.srt and launch.mp4.",
-      "how_to_check": "Run ls -l in the output folder (or test -s on each file) and confirm all four names are present with size above 0.",
+      "check": "All five output files exist and are non-empty: brag-plan.md, launch-draft.mp4, share-copy.txt, launch.srt and launch.mp4.",
+      "how_to_check": "Run ls -l in the output folder (or test -s on each file) and confirm all five names are present with size above 0.",
       "kind": "file"
     },
     {
@@ -155,14 +167,14 @@
     },
     {
       "id": "no-placeholder-frames",
-      "check": "launch.mp4 has no black stretch longer than 0.5 s, no frozen stretch longer than 3 s, and no placeholder text such as lorem ipsum, TODO, Your Title or Coming soon in the plan, the caption file or the video's source folder.",
-      "how_to_check": "Run ffmpeg -i launch.mp4 -vf blackdetect=d=0.5,freezedetect=n=-50dB:d=3 -an -f null - and confirm no detections; run grep -r -n -i -E 'lorem|TODO|TBD|your title|coming soon|placeholder' brag-plan.md launch.srt and the composition folder; open a 5-second contact sheet of launch.mp4.",
+      "check": "launch.mp4 has no black stretch longer than 0.5 s, no frozen stretch longer than 3 s, and no unfilled placeholder text (lorem ipsum, TODO, TBD, Your Title, Coming soon) in brag-plan.md, launch.srt, share-copy.txt or the sampled frames. Words that are the project's own copy are allowed.",
+      "how_to_check": "Run ffmpeg -i launch.mp4 -vf blackdetect=d=0.5,freezedetect=n=-50dB:d=3 -an -f null - and confirm no detections; run grep -n -w -E 'TODO|TBD' brag-plan.md launch.srt share-copy.txt and grep -n -i -w -E 'lorem|your title|coming soon' on the same files (ignore matches that are the project's own copy); open a contact sheet of launch.mp4 with one frame every 5 seconds.",
       "kind": "media"
     },
     {
       "id": "facts-match-project",
-      "check": "Every number and named claim in launch.srt and brag-plan.md appears in the project's own files or in what the person typed, each fact in the Facts list names its source file, and no email address, key or token appears in the plan or captions.",
-      "how_to_check": "Extract digits and quoted claims with grep -o -E from launch.srt, grep each one in the project files (README, site copy); run grep -n -i -E '@[a-z0-9.-]+\\.[a-z]{2,}|sk-[A-Za-z0-9]{8,}|api[_-]?key|token' brag-plan.md launch.srt and confirm no match.",
+      "check": "Every number and named claim in the caption text of launch.srt, in share-copy.txt, and in the on-screen text and Facts list of brag-plan.md appears in the project's own files (for a website, in source-copy.txt) or in what the person typed; timings, sizes and tempo do not count. Each Facts entry names its source file or page URL, and no email address or secret key value appears in the plan, captions or share text.",
+      "how_to_check": "List the numbers and named claims from the cue text (not cue numbers or time lines), share-copy.txt, the storyboard's on-screen text and the Facts list; search for each with grep -r -i -F in the project files (not in launch-video-output/), or in launch-video-output/source-copy.txt for a website. Run grep -n -i -E '[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}|sk-[a-z0-9_-]{16,}|ghp_[a-z0-9]{20,}|AKIA[0-9A-Z]{16}|(api[_-]?key|token|secret|password) *[=:] *[a-z0-9_-]{16,}' brag-plan.md launch.srt share-copy.txt and confirm no match.",
       "kind": "match"
     },
     {

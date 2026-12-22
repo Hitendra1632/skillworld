@@ -47,12 +47,12 @@
       ],
       "produces": "clean-transcript.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it with the inputs given. In the plan, first explain each tag and term once with an example: [to confirm] = you decide; [ADD] = only you can supply; checkpoint = I pause and show the whole file. Pasted text: do not run the tool; fix only spelling, filler words and paragraphs; note name respellings in the file. Audio or video file: use the tool only if its key works, else ask for pasted text. Mark only truly unclear words [unclear: ...]. If years or counts in an answer differ from the transcript, ask which is right, then update every saved file."
+      "how": "Follow the skill's SKILL.md. In the plan, explain once: [to confirm] = you decide; [ADD] = only you supply; checkpoint = I pause and show the file. Under 250 words, or a summary? Say so, ask for the full spoken words first, never pad. Pasted text: no tool; fix only spelling, fillers, paragraphs; note name respellings. Audio/video: tool only if its key works, else ask for text. Mark unclear words [unclear: ...]. If answers' years or counts differ, ask."
     },
     {
       "id": "outline",
       "skill": "seo-content-brief",
-      "goal": "Plan the blog post: a working title, 4 to 6 headings and a short search-result blurb.",
+      "goal": "Plan the blog post: a working title, 4 to 6 headings (fewer if very short) and a short search-result blurb.",
       "takes": [
         "clean-transcript.md",
         "reader",
@@ -60,7 +60,7 @@
       ],
       "produces": "blog-outline.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it with the inputs given. Do not search the web or fetch pages; skip competitor tables; start the file with SIMULATED, no web data. Cite the transcript lines under each heading. Write the blurb only from claims in the transcript: no 'most people' or general facts. Show the title, blurb and headings in the chat, and carry the blurb into blog-post-final.md. Mark only needed gaps [ADD: ...]."
+      "how": "Read the skill's SKILL.md and follow it. No web searches, fetches or competitor tables; start the file with SIMULATED, no web data. Plan 4 to 6 headings; if there are fewer than 250 transcript words, plan 1 to 6 and do not pad. Cite transcript lines under each. Write the blurb only from transcript claims, no 'most people' or general facts. Show title, blurb and headings in chat; carry the blurb into blog-post-final.md. Mark needed gaps [ADD: ...]."
     },
     {
       "id": "draft",
@@ -74,7 +74,7 @@
       ],
       "produces": "blog-draft.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it with the inputs given. Say the situation in the chat only, never in the file. Every sentence must trace to a transcript line: no linking sentences, reasons, or words like most, many, habits, tips. No assumed gender; use the name or 'they'. Write it as a post: drop greetings and speech openers, merge one-line sections into neighbours, keep the outline's 4 to 6 headings (say why if they differ). Quote marks only around spoken words. At the checkpoint, paste the full draft into the chat."
+      "how": "Read the skill's SKILL.md and follow it. Explain the situation in chat, never in the file. Every sentence traces to a transcript line: no linking sentences, reasons, or words like most, many, habits, tips. No assumed gender; use the name or 'they'. Drop greetings; merge one-line paragraphs. Keep the outline's headings: 4 to 6, or fewer if there are under 250 transcript words. Quote only spoken words. At the checkpoint, paste the full draft."
     },
     {
       "id": "posts",
@@ -101,7 +101,7 @@
       ],
       "produces": "blog-post-final.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it with the inputs given. Check the post, summary, posts, title and blurb against clean-transcript.md; remove any claim or word not said. Put them first in blog-post-final.md, then 'Notes for you, delete before publishing': Verdict (matching the edits), real wording fixes (say what was removed), and open items the person can act on now. Treat answered items as closed and update every saved file. End with one Next: offer to apply an answer, e.g. 'Is 12 years right? I will remove the tag.'"
+      "how": "Read the skill's SKILL.md and follow it. Check post, summary, posts, title and blurb against clean-transcript.md; remove claims or words not said. Put them first in blog-post-final.md, then 'Notes for you, delete before publishing': Verdict (matching the edits), wording fixes (say what was removed), and open items the person can act on now. Answered items are closed; update every saved file. End with one Next: offer, e.g. 'Is 12 years right? I will remove the tag.'"
     }
   ],
   "fallbacks": {
@@ -116,7 +116,7 @@
     ]
   },
   "first_prompt": "Run the video-to-written-content autopilot. My talk or video is about: <topic>. I will paste the transcript when asked.",
-  "version": "1.0",
+  "version": "1.0.1",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -136,14 +136,14 @@
     },
     {
       "id": "outline-simulated-and-headings",
-      "check": "blog-outline.md starts with the line 'SIMULATED, no web data' and has 4 to 6 headings for the post.",
-      "how_to_check": "Run head -n 3 blog-outline.md and grep -c '^## ' blog-outline.md; the first lines contain SIMULATED and the count is between 4 and 6.",
+      "check": "blog-outline.md starts with the line 'SIMULATED, no web data' and has 4 to 6 headings for the post (1 to 6 if the transcript in clean-transcript.md is under 250 words).",
+      "how_to_check": "Run head -n 3 blog-outline.md and grep -c '^## ' blog-outline.md; the first lines contain SIMULATED and the count is 4 to 6. If wc -w clean-transcript.md (not counting file notes and timestamps) is under 250, a count of 1 to 6 passes.",
       "kind": "format"
     },
     {
       "id": "draft-headings-match-outline",
-      "check": "blog-draft.md has 4 to 6 headings and contains no greeting or speech-opener lines such as 'Hello' or 'Hi everyone'.",
-      "how_to_check": "Run grep -c '^## ' blog-draft.md (expect 4 to 6) and grep -n -i -E '^(hello|hi everyone|hey everyone|welcome)' blog-draft.md (expect no output).",
+      "check": "blog-draft.md has the outline's headings, 4 to 6 of them (1 to 6 if the transcript is under 250 words), and no greeting or speech-opener lines such as 'Hello' or 'Hi everyone'.",
+      "how_to_check": "Run grep '^## ' on blog-outline.md and blog-draft.md and compare; a difference passes only if the chat said why. The draft count is 4 to 6, or 1 to 6 when wc -w clean-transcript.md is under 250. Run grep -n -i -E '^(hello|hi everyone|hey everyone|welcome)' blog-draft.md (expect no output).",
       "kind": "format"
     },
     {
@@ -154,14 +154,14 @@
     },
     {
       "id": "numbers-match-transcript",
-      "check": "Every number, year and count in blog-post-final.md and summary-and-posts.md also appears in clean-transcript.md or in the user's inputs.",
-      "how_to_check": "Run grep -o -E '[0-9][0-9,.]*' on blog-post-final.md and summary-and-posts.md; for each value grep for it in clean-transcript.md and the user's inputs; every value must be found.",
+      "check": "Every number, year and count stated as a fact in the title, blurb, post, summary and social posts also appears, in digits or words, in clean-transcript.md or in the user's inputs. Post labels, list numbering and the notes section do not count.",
+      "how_to_check": "Run sed '/Notes for you, delete before publishing/,$d' blog-post-final.md | cat - summary-and-posts.md | sed -E 's/^([#*][^0-9]*)?[Pp]ost [0-9]+//; s/^ *[0-9]+[.)] //' | grep -o -E '[0-9][0-9,.]*' | sed -E 's/[.,]+$//' | sort -u. Ignore any remaining labels or notes; search for each other value, or the same number written as a word, in clean-transcript.md and the user's inputs; all must be found.",
       "kind": "match"
     },
     {
       "id": "quotes-are-spoken",
-      "check": "Every text inside quote marks in blog-post-final.md appears word for word in clean-transcript.md.",
-      "how_to_check": "Extract each quoted string with grep -o '\"[^\"]*\"' blog-post-final.md and grep -F each one (without the marks) in clean-transcript.md; none may be missing.",
+      "check": "Every text inside quote marks above 'Notes for you, delete before publishing' in blog-post-final.md appears word for word in clean-transcript.md.",
+      "how_to_check": "Run sed '/Notes for you, delete before publishing/,$d' blog-post-final.md | grep -o '\"[^\"]*\"' and grep -F each result (without the marks) in clean-transcript.md; none may be missing. Check curly-quoted text above the Notes heading the same way.",
       "kind": "match"
     },
     {

@@ -4,6 +4,14 @@ Autopilot: ship-a-feature. Input `feature_request`:
 
 > Add a --json output flag to a small CLI.
 
+Input `project_path`:
+
+> `project/` (a local folder, no .git)
+
+Input `test_command` (optional):
+
+> `python3 -m unittest discover -s tests -t .`
+
 Codebase: `project/` (a tiny invented task-list CLI called taskbox, Python 3 stdlib only, created for this run). Baseline state before the feature: `taskbox list --file tasks.json` prints `[x] 1 write spec` lines; one passing test (see `project/` git-less baseline described in plan.md).
 
 ## Assumptions (plausible answers to interactive questions)

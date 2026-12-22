@@ -87,12 +87,12 @@
       ],
       "produces": "hook-offer.md",
       "checkpoint": true,
-      "how": "3 numbered low-risk first steps differing in what the buyer does; recommend one, marked as a guess. If will_phone is 'email only' or skipped, every option must be answerable by email reply: none has you phoning. No existing_item: 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Ask if the written reply is unpaid ('just do it' is not a yes). No time line, 'free', scarcity, guarantee, billing or price terms unless typed. End with 'Facts the emails may use': one 'once they reply, you send ...' line per option, from the options or what_i_sell only."
+      "how": "3 numbered low-risk first steps differing in what the buyer does; recommend one, marked as a guess. If will_phone is 'email only' or skipped, every option must be answerable by email reply: none has you phoning. No existing_item: 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Ask if the written reply is unpaid ('just do it' is not a yes). No time line, 'free', scarcity, guarantee or billing terms unless typed; no price. End with 'Facts the emails may use': one 'once they reply, you send ...' line per option, from the options or what_i_sell only."
     },
     {
       "id": "emails",
       "skill": "copywriting",
-      "goal": "Write Email 1 on day 1 and up to three short follow-ups on days 4, 8 and 12 (a sequence: emails sent a few days apart to the same person), each adding something new, polite and specific.",
+      "goal": "Write Email 1 on day 1 and three short follow-ups on days 4, 8 and 12 (a sequence: emails sent a few days apart to the same person). Days 4 and 8 each add something new; day 12 politely closes.",
       "takes": [
         "buyer-profile.md",
         "hook-offer.md",
@@ -103,7 +103,7 @@
       ],
       "produces": "email-sequence.md",
       "checkpoint": true,
-      "how": "Drafts only: days 1, 4, 8, 12 labelled; top line 'Drafts only. Nothing sent.'; 'Plain words' block glossing the opt-out line and [POSTAL ADDRESS]; quote each last sentence in chat. Only the person's words; name only in signature. Email 1: under 100 words, two subject lines naming no unconfirmed problem, uses the recommended option's Facts line. Follow-up subjects honest: no 'Re:'/'Fwd:'. Each follow-up uses a different Facts line, never one already used, and says which; none left means no follow-up. No call offer, booking or 'owe nothing'; price only if typed."
+      "how": "Top line 'Drafts only. Nothing sent.'; label days 1, 4, 8, 12. 'Plain words' block glosses the opt-out line and [POSTAL ADDRESS]; quote each last sentence in chat. Only the person's words; name only in signature. Email 1: under 100 words, two subject lines naming no unconfirmed problem, recommended option's Facts line. Days 4, 8: one unused Facts line each, saying which. Day 12: polite 'last email' note; no Facts line, offer or claim. No 'Re:'/'Fwd:', call offer, booking or 'owe nothing'; price only from price_to_quote."
     },
     {
       "id": "call",
@@ -135,7 +135,7 @@
     ]
   },
   "first_prompt": "Run the cold-outreach-kit autopilot. I sell: <what you sell> and I want to reach: <job title and company type>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -174,18 +174,18 @@
     },
     {
       "id": "email-schedule-and-draft-label",
-      "check": "email-sequence.md starts with the line 'Drafts only. Nothing sent.', labels Email 1 as day 1 and every follow-up as day 4, 8 or 12 (at most 3 follow-ups), and Email 1 body is under 100 words.",
-      "how_to_check": "Open email-sequence.md; grep -n 'Drafts only. Nothing sent.' on the top line; grep -n -i 'day 1\\|day 4\\|day 8\\|day 12'; count words of the Email 1 body with wc -w on that section (must be below 100)."
+      "check": "email-sequence.md starts with the line 'Drafts only. Nothing sent.', holds exactly four emails labelled day 1, 4, 8 and 12, and Email 1 body is under 100 words.",
+      "how_to_check": "Open email-sequence.md; confirm 'Drafts only. Nothing sent.' is the top line; grep -n -i -w -E 'day (1|4|8|12)' must show all four labels; count words of the Email 1 body with wc -w on that section (must be below 100)."
     },
     {
       "id": "no-unmarked-placeholders-or-invented-price",
-      "check": "Any price in the four files appears only if the user typed one in price_to_quote; otherwise the cost answer is the single line [ADD PRICE]. Sender name and phone appear only if supplied, else [SENDER NAME] / [PHONE NUMBER].",
-      "how_to_check": "grep -n -E '[$£€][0-9]|[0-9]+ ?(USD|GBP|EUR)' across the four files and compare each hit with the price_to_quote input; grep -n '\\[ADD PRICE\\]' when the price was undecided or skipped."
+      "check": "A price appears in the four files only if the user typed it in price_to_quote, except inside a word-for-word quote of what_i_sell (the What you offer line and the 'Who are you?' answer); with no typed price the cost answer is the single line [ADD PRICE]. Sender name and phone appear only if supplied, else [SENDER NAME] / [PHONE NUMBER].",
+      "how_to_check": "grep -n -E '[$£€][0-9]|[0-9]+ ?(USD|GBP|EUR)' across the four files; each hit must match price_to_quote or sit inside the word-for-word what_i_sell quote; grep -n '\\[ADD PRICE\\]' when the price was undecided or skipped."
     },
     {
       "id": "no-invented-proof",
-      "check": "No customer name, result figure, year count or qualification appears in any output unless it is in the user's proof, existing_item or what_i_sell inputs; with proof skipped the messages claim nothing.",
-      "how_to_check": "grep -n -E '[0-9]+ ?(years|%|customers|clients)' across the four files and check each hit against the user's inputs; list proper names in the files and confirm each is in the inputs."
+      "check": "No customer name, result figure, year count or qualification about the seller appears unless it is in proof, existing_item or what_i_sell; facts about the buyer or prospect may come from target_buyer or sample_prospect, and the signature may use sender_name. With proof skipped the messages claim no track record.",
+      "how_to_check": "grep -n -E '[0-9]+ ?(years|%|customers|clients)' across the four files and list proper names; check seller claims against proof, existing_item and what_i_sell, buyer and prospect facts against target_buyer and sample_prospect, and the signature against sender_name."
     },
     {
       "id": "objections-count-and-phone-gating",

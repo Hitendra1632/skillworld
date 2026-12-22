@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "transcript",
-      "ask": "Paste the episode transcript with times like [03:15]. If it has no times, say so and I will ask you when each topic starts. If you only have audio, get it typed out first with your podcast host or a transcription tool.",
+      "ask": "Paste the episode transcript with times like [03:15]. If it has no times, say so and I will ask you when each topic starts; if you do not know, I will mark those times [to confirm]. If you only have audio, get it typed out first with your podcast host or a transcription tool.",
       "required": true
     },
     {
@@ -47,7 +47,7 @@
       ],
       "produces": "show-notes.md",
       "checkpoint": true,
-      "how": "Write show-notes.md from the transcript only. First tell the person in one plain sentence that you will pause after steps 1 and 4, that [ADD: ...] is for them to fill in and [to confirm] is to check with their podcast host; put that key under each saved file's header. Ask once, in one message, only what show_info lacks; do not ask for a host name they skipped (keep [ADD: host name]). If the pasted text is not a transcript (for example a show blurb), say so and ask again. If it has no timestamps, ask for each topic's start time; never make up times. Chapter times must appear in the transcript. Titles stay in the guest's own words: no superlatives, benefit claims or arcs the speaker did not state (secret, perfect, best, learned). If asked for punchier titles, offer two built from real quotes or actions; for words the speaker never said, say so and suggest they write that title. Do not add qualifiers (first, latest, online, only, always) or turn one anecdote into a rule. Every title, chapter and takeaway traces to a transcript line. No contrast phrasing ('not X, it's Y'). Each placeholder appears once, in the header block. At the checkpoint, paste the five titles, description and chapter list into the chat, not only the file name."
+      "how": "Save the pasted text unchanged as transcript.txt; save other answers and typed start times as inputs.txt. If it is not a transcript, ask again. No times: ask for them; if unknown, write [to confirm] plus quoted opening words. Never invent times. Titles, chapters and takeaways trace to transcript lines, in the speaker's words: no added superlatives, qualifiers, benefits or 'not X, it's Y'. Header: each [ADD: ...] once, and an [ADD]/[to confirm] key. Never re-ask a skipped host name."
     },
     {
       "id": "clips",
@@ -60,7 +60,7 @@
       ],
       "produces": "clips-and-posts.md",
       "checkpoint": false,
-      "how": "List five clips, each with a start time from the transcript, why it works, and a caption that makes sense without the episode. Write the length as [to confirm] and add one plain line under the list: I only know where each moment starts; listen to the audio and choose where each clip ends. Never invent an end time. Captions use only claims the speaker made; no added benefits or judgement words. Put quote marks only around verbatim transcript text; paraphrase has none. Do not call a list of changes a habit, tip or lesson unless the speaker did. Do not join a mistake and an advice line into one causal sentence. Add one LinkedIn or X post; any count in it must equal the items listed, so recount. No contrast phrasing, no generic engagement question. No calendars or strategy."
+      "how": "Five clips, each with a start time from transcript.txt or inputs.txt (if neither has one, [to confirm] plus quoted opening words), why it works, a standalone caption, length [to confirm]. Under the list, unquoted: I only know where each moment starts; listen and choose where it ends. Only the speaker's claims: no added benefits, judgements, lessons or cause and effect. Quote marks only for verbatim text. One LinkedIn or X post; recount any number. No engagement bait or calendar."
     },
     {
       "id": "cover",
@@ -68,11 +68,12 @@
       "goal": "Write a brief for the episode cover picture.",
       "takes": [
         "show-notes.md",
-        "show_info"
+        "show_info",
+        "transcript"
       ],
       "produces": "cover-art-brief.md",
       "checkpoint": false,
-      "how": "Write the brief only (square size, text on image, mood, colours, what to avoid). Do not generate images or ask for API keys. Mood, colour and picture ideas may only use things in show_info or said in the transcript; add no times of day, seasons, places or objects it does not mention. Mark the 3000x3000 size and any readability guidance as general guidance or [to confirm] against the host's specs."
+      "how": "Write the brief only (square size, on-image text, mood, colours, what to avoid); no images or API keys. Mood, colour, picture ideas and on-image text add no time of day, season, place or object missing from show_info and the transcript. The 'what to avoid' list may name anything. Mark the 3000x3000 size and readability tips as general guidance or [to confirm] against the podcast host's specs."
     },
     {
       "id": "final",
@@ -86,7 +87,7 @@
       ],
       "produces": "show-notes-final.md",
       "checkpoint": true,
-      "how": "Follow the copy-editing SKILL.md. Make at most small wording edits to the description; do not rewrite titles, chapters or takeaways. Save show-notes-final.md and clips-and-posts-final.md (keep the 'why it works' lines), with no edit log inside; put the log in edit-notes.md, listing only edits actually made (compare before and after) and every qualifier removed. Check each quoted caption word for word and each timestamp; remove unsupported phrases and any unstated time, place or object in cover-art-brief.md, and list that fix in edit-notes.md. Add no new facts; keep [ADD: ...] placeholders once in the header; strip working labels like '(draft)'. Note in edit-notes.md if a checkpoint was auto-approved. If you made fewer than three edits, say so at the checkpoint and paste the changed lines instead of asking for a long review. In the final summary, say to use show-notes-final.md and clips-and-posts-final.md (the files without -final can be deleted), list every [ADD: ...] left with its file name, and give one line on each next autopilot."
+      "how": "Follow copy-editing SKILL.md. Check times, quotes and claims against transcript.txt and inputs.txt; add no facts. Save show-notes-final.md with small wording fixes and no '(draft)' labels. Fix clips-and-posts.md and cover-art-brief.md in place. Log actual edits, removed qualifiers and auto-approved checkpoints in edit-notes.md. If an earlier step is rerun, redo this one. Tell them to use show-notes-final.md, clips-and-posts.md and cover-art-brief.md (only show-notes.md is superseded); list remaining [ADD: ...] by file."
     }
   ],
   "fallbacks": {
@@ -98,7 +99,7 @@
     ]
   },
   "first_prompt": "Run the podcast-episode-kit autopilot. My show: <name and who it is for>. I will paste the episode transcript when asked.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -124,44 +125,44 @@
   "done_when": [
     {
       "id": "files-exist",
-      "check": "The four output files show-notes.md, clips-and-posts.md, cover-art-brief.md and show-notes-final.md all exist and are not empty.",
-      "how_to_check": "ls -l and wc -c on each file; every size is above 0.",
+      "check": "show-notes.md, clips-and-posts.md, cover-art-brief.md, show-notes-final.md, transcript.txt and inputs.txt all exist and are not empty.",
+      "how_to_check": "ls -l and wc -c on each of the six files; every size is above 0.",
       "kind": "file"
     },
     {
       "id": "five-titles",
-      "check": "show-notes.md lists exactly five title options.",
-      "how_to_check": "Open show-notes.md and count the entries in the title options list; the count is 5.",
+      "check": "show-notes-final.md lists exactly five title options.",
+      "how_to_check": "Open show-notes-final.md and count the entries in the title options list; the count is 5.",
       "kind": "count"
     },
     {
       "id": "chapter-times-in-transcript",
-      "check": "Every chapter timestamp in show-notes-final.md appears as a [mm:ss] time in the user's transcript.",
-      "how_to_check": "grep each chapter time in the transcript input; every time has a match.",
+      "check": "Every chapter start in show-notes-final.md is a time written in transcript.txt or inputs.txt, or, only where neither gives a time for that moment, is [to confirm] followed by quoted opening words found in transcript.txt.",
+      "how_to_check": "grep each chapter time in transcript.txt and inputs.txt; for each [to confirm] start, grep its opening words in transcript.txt and check neither file gives a time for them.",
       "kind": "match"
     },
     {
       "id": "five-clips-no-end-times",
-      "check": "clips-and-posts.md lists exactly five clips, each with a start time from the transcript, and no clip has an invented end time (length is marked [to confirm]).",
-      "how_to_check": "Count clip entries; grep each start time in the transcript; confirm each length reads [to confirm] and no end time appears.",
+      "check": "clips-and-posts.md lists exactly five clips, each with a length marked [to confirm], no end time, and a start that is a time written in transcript.txt or inputs.txt or, only where neither gives one, [to confirm] followed by quoted opening words.",
+      "how_to_check": "Count the clips; grep each start time in transcript.txt and inputs.txt (for [to confirm] starts, grep the opening words and check no time is given for them); check each length and that no end time appears.",
       "kind": "count"
     },
     {
       "id": "quotes-verbatim",
-      "check": "Every phrase inside quote marks in the clip captions and show notes appears word for word in the transcript.",
-      "how_to_check": "Extract each quoted phrase with grep and search for it in the transcript text; every phrase is found.",
+      "check": "Every phrase inside quote marks in clips-and-posts.md and show-notes-final.md appears word for word in transcript.txt.",
+      "how_to_check": "Extract each quoted phrase from the two files and grep for it in transcript.txt; every phrase is found.",
       "kind": "match"
     },
     {
       "id": "post-count-matches",
-      "check": "Any number in the LinkedIn or X post (such as 'three changes') equals the number of items actually listed for it.",
-      "how_to_check": "Read the post, recount the items it refers to in the same file, and compare to the number stated.",
+      "check": "Any number in the LinkedIn or X post in clips-and-posts.md (such as 'three changes') equals the number of items actually listed for it.",
+      "how_to_check": "Read the post in clips-and-posts.md, recount the items it refers to, and compare with the number stated.",
       "kind": "match"
     },
     {
       "id": "no-invented-details",
-      "check": "cover-art-brief.md contains no time of day, season, place or object that is absent from show_info and the transcript, and its 3000x3000 size is marked as general guidance or [to confirm].",
-      "how_to_check": "grep cover-art-brief.md for time, season, place and object words and look each up in the transcript and show_info; grep for 3000x3000 and check the label beside it.",
+      "check": "The mood, colour, picture ideas and on-image text in cover-art-brief.md name no time of day, season, place or object absent from inputs.txt and transcript.txt, and the 3000x3000 size is marked as general guidance or [to confirm].",
+      "how_to_check": "Read only those four parts (skip the 'what to avoid' list and general size or readability guidance), look up each time, season, place and object word in transcript.txt and inputs.txt, and grep for 3000x3000 to check its label.",
       "kind": "content"
     },
     {

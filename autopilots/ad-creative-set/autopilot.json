@@ -40,8 +40,8 @@
   },
   {
    "name": "quote_permission",
-   "ask": "Have the people who wrote these words said you may quote them in ads? Answer 'yes for all', 'yes for some' (say which), or 'not asked yet'. 'Not asked yet' is a fine answer. If you cannot tell who wrote a review (anonymous or marketplace), say so: those quotes cannot be used.",
-   "required": true
+   "ask": "Skip this if you said 'none' above. Have the people who wrote these words said you may quote them in ads? Answer 'yes for all', 'yes for some' (say which), or 'not asked yet'. 'Not asked yet' is a fine answer. If you cannot tell who wrote a review (anonymous or marketplace), say so: those quotes cannot be used.",
+   "required": false
   },
   {
    "name": "brand_notes",
@@ -67,12 +67,13 @@
     "product_facts",
     "audience",
     "platforms",
+    "customer_words",
     "quote_permission",
     "brand_notes"
    ],
    "produces": "product-context.md",
    "checkpoint": true,
-   "how": "Write product-context.md directly in the output folder, from the inputs only; never mention codebases, .agents folders or skill defaults. At the top: '[to confirm] = only you can fill this in, later; nothing is needed now'; use it only where she gave nothing. Keep her own audience and price words. In Product write only her product words: no reusable, washable, eco, natural or similar word unless she wrote it or a quote says it. Show each skipped optional as one line ('Brand notes: skipped'). Ask about currency only if a price was given. Add 'What makes it different from other products: [to confirm] - from customer words in step 2'. In the plan, say that blank is filled after step 2, and gloss checkpoint in brackets once: a point where I stop and show you the file."
+   "how": "Write product-context.md in the output folder from the inputs only; never mention codebases or skill defaults. Top line: '[to confirm] = only you can fill this in, later'; use that mark only where the owner gave nothing. Keep the owner's audience, price and product words; add no eco, natural, reusable or similar word. One line per skipped optional ('Brand notes: skipped'). Ask about currency only if a price was given. Unless customer_words is 'none', add 'What makes it different: [to confirm] - from step 2'."
   },
   {
    "id": "language",
@@ -84,7 +85,7 @@
    ],
    "produces": "customer-language.md",
    "checkpoint": false,
-   "how": "Analyse only the pasted material (analyse-existing-assets mode); no web search, no invented quotes. Quote verbatim, numbered Q1, Q2... Keep the customer's own words (husband stays husband; assume no gender); add no feeling or complaint they did not say. Fewer than 5 quotes: say conclusions are thin. Tag each quote 'usable as is', 'mentions price: use only the part about the product' or 'complaint: for you, not for ads', each with a one-clause meaning in the chat summary. Then list 2 to 4 'what customers say makes it different' lines ('One customer says ...'). Check each quote's grammar for who does or feels what, and word the line as the quote reads (for 'My husband reads in bed and the light doesn't disturb me', the speaker is the one not disturbed). Ask the owner once to approve 'these lines about your product' (never 'product page'); after approval replace the blank in product-context.md with them, not a second section; if she drops them, remove the blank."
+   "how": "If customer_words is 'none': write that no quotes were given, remove any difference line from product-context.md, ask nothing. Otherwise use only the pasted words: quote verbatim as Q1, Q2...; add no feeling or gender; under 5 quotes, call conclusions thin. Tag each 'usable', 'price: use product part only' or 'complaint: not for ads'. Offer 2-4 'One customer says...' difference lines, checking who does what. Ask once to approve them; approved lines replace the blank, otherwise remove that line."
   },
   {
    "id": "ads",
@@ -99,7 +100,7 @@
    ],
    "produces": "ad-angles-and-copy.md",
    "checkpoint": true,
-   "how": "Mode 1; write the file directly from customer-language.md. Open with a 5-line summary (angle, source Q, strongest line) and 'Run today: one ad that uses no customer words'; never say 'no-quote'. If asked, gloss: 'Use today = built only from what you told me; After permission = quotes a customer, do not run until they say yes.' Limits: Meta cuts longer text with '...' (main text 125, headline 40, description 30); Google refuses it (headline 30, description 90); count by script. Angle titles keep the speaker's words; quote-derived lines are in quote marks, 'One customer says', or a question. Delete facts, buyer actions and product-quality adjectives (reusable, washable, eco-friendly, handmade, best-seller) not in the inputs. 'Use today' first: owner-stated facts only, titled by what the ad says, no Q numbers; if only audience words exist, say it is thin and never turn the audience into a product purpose. Then 'After permission'. Offer facts in at most 2 angles. End with the two-line permission message: 'Hello, you wrote \"[their exact words]\". May we use those words in an [platforms she chose only] ad for our [product]? We would show them with your first name / with no name.' (owner deletes one option) and 'Reply yes or no.'"
+   "how": "Mode 1. Open with a 5-line summary (angle, source, strongest line) and 'Run today:' one ad without customer words. Label each field 'Platform field: text' (e.g. 'Meta headline: ...'), chosen platforms only. Limits, counted by script: Meta main text/headline/description 125/40/30; Google headline/description 30/90; LinkedIn intro/headline/description 150/70/100; TikTok ad text 80. Sections: 'Use today' (owner-stated facts only, no Q numbers); 'Ready to use' (quote authors agreed); 'After permission' (not agreed; skipped permission counts as not asked). Never put an unknown author's quote in any ad. Offer facts in at most 2 angles; add no unstated claim. If After permission has ads, end with: 'Hello, you wrote \"[their exact words]\". May we use those words in a [chosen platforms] ad for our [product]? We would show them with your first name / with no name. Reply yes or no.' With 'none': Use today only, marked untested ideas."
   },
   {
    "id": "pictures",
@@ -111,7 +112,7 @@
    ],
    "produces": "image-briefs.md",
    "checkpoint": false,
-   "how": "Write briefs only (subject, setting, text on image, size, avoid); generate no images, call no service, ask for no keys. Do not paste image-briefs.md in chat: give one line (file path and how many briefs) and go straight to step 5. Give the size and exact word count (by script) of any picture text. For each angle with picture text give 'quote text (needs permission)', an exact fragment of the cited quote, and 'no-quote text' from the Use today headline; say which ad each pairs with. A Use today setting comes from owner-stated facts only (the product alone); a quote picture must show that quote. If two angles share subject and setting, say so or merge them. Write Avoid after Setting and fit it to it. If brand_notes was skipped write 'Palette: skipped, no colour named'. Keep palette and style in each brief."
+   "how": "Briefs only (subject, setting, text on image, size, avoid): generate no images, ask for no keys. In chat give one line (path, brief count), then go to step 5. Count picture-text words by script. 'No-quote text' comes from a Use today ad. Only angles citing a quote also get 'quote text', an exact fragment, marked 'needs permission' unless agreed; its picture must show that quote. Use today settings use owner-stated facts only. Merge or flag duplicate scenes. Skipped brand_notes: 'Palette: skipped, no colour named'."
   },
   {
    "id": "polish",
@@ -124,7 +125,7 @@
    ],
    "produces": "ad-set-final.md",
    "checkpoint": true,
-   "how": "ad-set-final.md, four parts in order: Do not publish until (the only list of open items: 'Must do' quote permission with Q numbers and how many people; 'If you do not know who wrote a review, that quote cannot be used, so its ad stays off'; 'Only if you want them'), Use today, After permission, permission message (step 3 template); then a three-line Changed lines note. Re-scan every non-quote line against product-context.md and what she typed: list the descriptive words in each Use today line (reusable, handmade, natural, durable...), delete any she did not say, and name each deletion in Changed lines; also remove unsourced purposes and buyer-action claims. Then tighten, keep each angle's source quote, recount characters; drop a description under 10 characters; Use today main text must not repeat its headline. The step 5 chat message is a new message: line 1 is exactly 'Do not publish until' and its list, nothing above it (no step 4 recap, file dump or step number); put any step 4 note after the Close line. This overrides rule 4: show this summary, the full file only when asked. Paste the Use today ads, permission message and Changed lines; give the file path. 'Only if you want them': one line per skipped input, in chat too ('Price: not decided. Say add price <number> when you know it.'). Close: one-line result that does not call the ad ready while pictures are only briefs, absolute folder path, open items only from Do not publish until, exactly one line starting 'Next:' (never 'Next, you could run'): 'Next: take one clear photo of your product for the first picture, then send the permission message to the people behind the Q numbers used.' Then at most one 'Also useful: <autopilot>, <reason>' line (brand-kit only if brand_notes was given), never starting with Next."
+   "how": "ad-set-final.md, in order, omitting empty sections: Do not publish until, Use today, Ready to use, After permission, permission message, Changed lines. Keep 'Platform field: text' labels. The first section is the only list of open items: 'Must do' permission (unagreed Q numbers, how many people; an unknown author's quote stays off), or 'nothing needed for quote permission'; then 'Only if you want them', one line per skipped input. Delete unsourced descriptive words, purposes and buyer actions from non-quote lines, naming each in Changed lines. Tighten, recount, drop descriptions under 10 characters. Then send a new chat message (overrides rule 4) starting exactly 'Do not publish until': that list, the Use today and Ready to use ads, any permission message, Changed lines, absolute folder path. Never call the set ready while pictures are briefs. One 'Next:' line: 'take one clear photo of your product for the first picture', adding 'then send the permission message to <Q numbers>' only if someone needs asking. Use 'Also useful:' (not 'Next, you could run') for at most one autopilot suggestion (brand-kit only if brand_notes given)."
   }
  ],
  "fallbacks": {
@@ -139,7 +140,7 @@
   ]
  },
  "first_prompt": "Run the ad-creative-set autopilot. I am advertising: <product and price>. I will paste my customer reviews when asked.",
- "version": "1.0.0",
+ "version": "1.0.1",
  "category": "market-and-grow",
  "difficulty": "standard",
  "related": [
@@ -164,8 +165,8 @@
   },
   {
    "id": "platform-limits",
-   "check": "Every headline, main text and description in ad-set-final.md is within the platform limits for the platforms chosen: Meta main text 125, headline 40, description 30; Google headline 30, description 90.",
-   "how_to_check": "Run a Python script that extracts each labelled field in ad-set-final.md, takes len() of the text, and compares it to the limit for the platform named in the user's platforms input; zero fields over the limit.",
+   "check": "Every ad field in ad-set-final.md is labelled 'Platform field: text' and is within its limit (Meta main text 125, headline 40, description 30; Google headline 30, description 90; LinkedIn intro 150, headline 70, description 100; TikTok ad text 80), and every chosen platform has at least one labelled field.",
+   "how_to_check": "Run a Python script that extracts each labelled field (such as 'Meta headline:' or 'TikTok ad text:') from ad-set-final.md, takes len() of the text without any trailing [count], and compares it to that limit. Fail if any field is over, any ad text is unlabelled, or a platform named in the platforms input has no labelled field.",
    "kind": "length"
   },
   {
@@ -176,20 +177,20 @@
   },
   {
    "id": "no-unsourced-claims",
-   "check": "The Use today ads in ad-set-final.md contain no product fact, quality word (such as reusable, washable, eco-friendly, handmade, best-seller) or buyer action that is absent from the user's inputs.",
-   "how_to_check": "grep -iE for those quality words and any other adjective in the Use today section against the product_and_offer, offer_details and product_facts inputs; any word not found in the inputs fails.",
+   "check": "The Use today ads, and the non-quoted words of any Ready to use ads, in ad-set-final.md contain no product fact, quality word (such as reusable, washable, eco-friendly, handmade, best-seller) or buyer action that is absent from the user's inputs.",
+   "how_to_check": "grep -iE for those quality words and any other adjective in those lines against the product_and_offer, offer_details and product_facts inputs; any word not found in the inputs fails.",
    "kind": "content"
   },
   {
    "id": "no-open-placeholders",
    "check": "Any '[to confirm]' left in product-context.md sits only where the owner gave no input, and no '[to confirm]' remains in ad-set-final.md.",
-   "how_to_check": "Run grep -n '[to confirm]' on both files; ad-set-final.md must return nothing, and each hit in product-context.md must line up with an input the user skipped.",
+   "how_to_check": "Run grep -nF '[to confirm]' product-context.md ad-set-final.md. ad-set-final.md must have no hit. In product-context.md ignore the legend line (the one starting '[to confirm] ='); every other hit must sit where the owner gave no input.",
    "kind": "content"
   },
   {
    "id": "permission-gate",
-   "check": "ad-set-final.md opens with a 'Do not publish until' list naming the Q numbers needing quote permission and the number of people, and ends the permission message with 'Reply yes or no.'",
-   "how_to_check": "Read the first heading in ad-set-final.md for 'Do not publish until' and grep -F 'Reply yes or no.'; check the Q numbers listed equal those used in the After permission ads.",
+   "check": "ad-set-final.md opens with a 'Do not publish until' list naming exactly the Q numbers used in quote ads whose authors have not agreed. If there are any, it gives the number of people and the file has a permission message ending 'Reply yes or no.'; if there are none, the list says 'nothing needed for quote permission' and there is no permission message.",
+   "how_to_check": "Read the first heading in ad-set-final.md for 'Do not publish until'. Compare its Q numbers with those in the After permission ads and with the quote_permission answer (skipped means not asked; 'none' customer words means no Q numbers). Run grep -F 'Reply yes or no.' ad-set-final.md: a hit only when that set is not empty.",
    "kind": "format"
   },
   {

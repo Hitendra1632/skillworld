@@ -48,7 +48,7 @@
       ],
       "produces": "review.md",
       "checkpoint": true,
-      "how": "Edit nothing; probe only on a copy. Name the folder and diff reviewed and where each came from. Legend first (Critical, Required, Suggestion, Nit); cite new-file lines. Run tests once, state the result in words. Quote only character for character, hedges inside; otherwise paraphrase and name the source. Write 'pasted' only if a paste happened. Add a 'Hedged by the user' line copying any hedge on the ticket ID or a number; later steps must copy it. 'Cases the goal names' lists only cases the goal text names. Inferences go under 'My reading, [to confirm]'. Ticket ID only: ask once for its text. End with a verdict; stop for approval."
+      "how": "Edit nothing; probe only copies. Name the full folder and diff reviewed and their sources; if you searched for the folder, get it confirmed and say so. Legend first (Critical, Required, Suggestion, Nit); cite new-file lines. Run tests once; report in words. Quote exactly, hedges included, or paraphrase with source; say 'pasted' only for pastes. 'Hedged by the user' line: hedges on ticket ID or numbers. 'Cases the goal names': only those. Inferences: 'My reading, [to confirm]'. Bare ticket ID: ask once for text. End with verdict; stop for approval."
     },
     {
       "id": "cleanup",
@@ -61,7 +61,7 @@
       ],
       "produces": "cleanup-notes.md",
       "checkpoint": true,
-      "how": "Run the tests first and record the result. For each approved Required fix, add a test, watch it fail, then fix it. Then make only approved simplifications, behaviour unchanged, no unrelated code; rerun the tests. Record a decision only for items the person answered; for others write 'not asked, left as is'. Save tests-before.txt, tests-red.txt, tests-green-after-fix.txt, tests-final.txt. In cleanup-notes.md show each changed function as a before/after block copied from the real files, plain loops and ifs. Say whether you edited the real project or a copy; give each changed file's full path; if a copy, say how to apply it and never point to git diff. At the checkpoint show the block and ask once if they want it plainer or shorter."
+      "how": "Run tests first (tests-before.txt). Fix each approved Critical or Required item. If a test can show it: see it fail (tests-red.txt), fix, see it pass (tests-green-after-fix.txt). Otherwise, or with no fix, note 'no red test: <reason>'. Then only approved simplifications, same behaviour, no unrelated code. Rerun (tests-final.txt): no new failures. Unanswered items: 'not asked, left as is'. cleanup-notes.md: results, real before/after per changed function (plain loops/ifs), full changed paths, real project or copy (how to apply, no git diff). At checkpoint ask once: plainer or shorter?"
     },
     {
       "id": "pr",
@@ -74,7 +74,7 @@
       ],
       "produces": "pr-description.md",
       "checkpoint": false,
-      "how": "Write pr-description.md only, from the skill's template; Summary in plain sentences, no fenced block. Copy the ticket ID with the user's hedge from review.md's 'Hedged by the user' line, e.g. SHOP-12 [to confirm: you said \"i think\"]; never write a hedged ID bare in Summary, Evidence or title. Door and Blast radius get one plain sentence each and end with [to confirm] unless callers, stored data and a real diff were all checked; never state 'two-way' or 'stores no data' as fact otherwise. Write: Door: probably two-way (a revert should undo it) [to confirm: callers and stored data not checked]. Evidence: final tests by what each checks. How to check: test command from the repo root, no personal paths. No PR, no push. End with 'Where things are': Folder; Edited files (full paths); Next: run git diff, commit, paste this file into the PR (apply the copy first if the real project was not edited)."
+      "how": "Use the skill template, plain-sentence Summary. Never write a hedged ID bare; copy review.md's hedge. Door: 'probably one-way' plus why if stored data is deleted, migrated or rewritten, messages sent or a public interface changed; else 'probably two-way'. Door, Blast radius: one sentence each, ending [to confirm: <what you did not check>]. Merge Danger: 'Still open: ...' for unfixed Critical/Required, repeated in final summary. Evidence: what tests check. How to check: repo-root command. No PR/push. Last section 'Where things are (for you; do not paste)': Folder, Edited files (full paths), Next: apply any copy, git diff, commit, paste everything above this section into the PR."
     }
   ],
   "fallbacks": {
@@ -83,7 +83,7 @@
     ]
   },
   "first_prompt": "Run the pr-review-and-cleanup autopilot. The change is <branch or files>. It is meant to <goal>. The code is in <folder>. Tests run with <command>.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -100,15 +100,9 @@
       "kind": "file"
     },
     {
-      "id": "review-has-legend-and-verdict",
-      "check": "review.md starts with a severity legend naming Critical, Required, Suggestion and Nit, and ends with a verdict line.",
-      "how_to_check": "Open review.md; grep for the four legend words in the opening lines and read the last lines for a verdict.",
-      "kind": "content"
-    },
-    {
       "id": "review-names-sources",
-      "check": "review.md names the folder and the diff or files reviewed, says where each came from, and states the test result in words.",
-      "how_to_check": "grep review.md for the folder path given in project_location and read the sources and test-result lines against the user's inputs.",
+      "check": "review.md opens with a legend naming Critical, Required, Suggestion and Nit, names the full folder and the diff or files reviewed with where each came from, states the test result in words, and ends with a verdict line.",
+      "how_to_check": "Read the opening lines for the four legend words and the last lines for a verdict. Confirm review.md names the full folder actually reviewed, that it exists (ls), and that it is the folder the person gave (~ expanded) or one marked as found by search and confirmed by them. Read the diff source and test result lines against the inputs.",
       "kind": "content"
     },
     {
@@ -119,8 +113,8 @@
     },
     {
       "id": "cleanup-test-evidence",
-      "check": "cleanup-notes.md records the test result before and after the changes, and each Required fix has a failing-then-passing test recorded.",
-      "how_to_check": "Open cleanup-notes.md and the saved files tests-before.txt, tests-red.txt, tests-green-after-fix.txt and tests-final.txt; confirm each exists and the red file shows a failure and the final file shows a pass.",
+      "check": "cleanup-notes.md records the test result before and after; each approved Critical or Required fix that a test can show has a failing then passing result, any other case says 'no red test: <reason>', and the final run has no failure the first run did not have.",
+      "how_to_check": "Confirm tests-before.txt and tests-final.txt exist and that every failing test in the final file also fails in the before file. For each approved Critical or Required fix a test can show, confirm tests-red.txt shows it failing and tests-green-after-fix.txt shows it passing. For any other approved fix, or when none was approved, find 'no red test:' in cleanup-notes.md; the red and green files are then not required for it.",
       "kind": "test"
     },
     {
@@ -131,14 +125,20 @@
     },
     {
       "id": "pr-door-blast-marked",
-      "check": "pr-description.md has Door and Blast radius lines of one plain sentence each, ending in [to confirm] unless callers, stored data and a real diff were all checked.",
-      "how_to_check": "grep pr-description.md for the Door and Blast radius lines and confirm each ends with [to confirm] or the review shows the checks were done.",
+      "check": "pr-description.md has Door and Blast radius lines of one plain sentence each, ending in [to confirm] unless callers, stored data and a real diff were all checked; Door says one-way if the change deletes, migrates or rewrites stored data, sends messages or changes a public interface.",
+      "how_to_check": "grep pr-description.md for the Door and Blast radius lines, confirm each ends with a [to confirm] note or the review shows the checks were done, and compare the Door line with the diff for those one-way actions.",
       "kind": "content"
     },
     {
+      "id": "pr-open-findings",
+      "check": "Every Critical or Required finding in review.md that cleanup-notes.md does not record as fixed is listed under Merge Danger in pr-description.md as 'Still open: ...'.",
+      "how_to_check": "List the Critical and Required findings in review.md, strike those cleanup-notes.md records as fixed, and confirm each one left is named on a 'Still open' line in pr-description.md. If none are left, this passes.",
+      "kind": "match"
+    },
+    {
       "id": "pr-where-things-are",
-      "check": "pr-description.md ends with a 'Where things are' section giving Folder, Edited files with full paths, and a Next line, and its test command has no personal paths.",
-      "how_to_check": "Read the end of pr-description.md; grep the test command line for /Users/ or ~/ and confirm there is none.",
+      "check": "pr-description.md ends with a 'Where things are (for you; do not paste)' section giving Folder, Edited files with full paths, and a Next line saying to paste everything above the section; nothing above it contains a personal path.",
+      "how_to_check": "Read the end of pr-description.md, then search the text above that heading for /Users/, /home/ and ~/ and confirm there is no match.",
       "kind": "format"
     }
   ]

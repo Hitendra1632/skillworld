@@ -42,7 +42,7 @@
       ],
       "produces": "competitor-profiles.md",
       "checkpoint": true,
-      "how": "Write ONE file, competitor-profiles.md. Open a page only if the person gave its address. Read each ask as written, examples included. If a tagline is pasted as a rival, ask which is the product. If fewer than two rivals have more than a name, say before the plan: \"You gave me names only. (a) Look up price, free plan and who each sells to, then come back: the fullest result. (b) Send each company's website address (the pricing page is best) and I will read it; I only open addresses you give me. (c) Continue now with what you gave me. Most cells will say [to confirm] and there will be no map or way to stand out.\" and wait. Under the plan, four short lines: [to confirm] = a fact to check before relying on it, like a to-do for you (example: \"Otter price [to confirm]\"). [ADD] = a gap only you can fill, such as your own price. battlecard = a one-page cheat sheet for a sales call. map = a simple picture of where rivals sit. One marker per fact, never two on a line. Headings: \"What you told me\", \"What I am guessing from it (a guess, not a fact)\", \"What to check\". A name-only rival gets one line: \"Only the name was given. To look up: price, free plan, who it sells to, features.\" Keep stated facts and hedges as stated. When the person changes an approved fact, update every line resting on it in all files: facts section, to-check list (no duplicate lines), \"how solid\" line and closing sentence. A cofounder's or friend's report is Reported, not [to confirm] and not Yes. Say in chat which lines moved."
+      "how": "One file. Rivals 2 to 4: over four, ask which four; if one, ask for another; never pick. Mostly bare names? Offer before planning: (a) they look up basics, (b) they send addresses, (c) go on, no map. Wait. Open only given addresses. Unreadable page or price: say which, ask for text or mark [to confirm]; never use memory/search. Page facts: Reported (address, date). Use Done-when headings. Gloss [to confirm], [ADD], map, battlecard. Keep hedges; changes update everywhere."
     },
     {
       "id": "gaps",
@@ -54,7 +54,7 @@
       ],
       "produces": "gap-analysis.md",
       "checkpoint": false,
-      "how": "Feature gap table plus a short strengths and weaknesses list per competitor; skip tracking systems, funding and hiring signals. Add one section, 'where a competitor is the better choice'. Print the legend in plain words with one example from the person's own input: Yes = you said it, about your own product, in these words; Reported = a fact about a rival that you or someone else told you and nobody has checked. Yes only for exact wording ('summaries', not 'summaries from recordings'); otherwise Reported, Inferred or [to confirm]. Market size is not a team-use Yes. Call no loss on price until known: 'depends on price [to confirm]'. When nearly everything is [to confirm], describe our product in the person's words. End with one plain sentence on what this file says, true of every cell: never say \"every cell\" while any holds Reported or Yes, and never judge how clearly the product is described. If under about 20 lines, print it in full."
+      "how": "Feature table, short strengths and weaknesses per rival, and 'where a competitor is the better choice'; skip funding and hiring. Legend, with one of their examples: Yes = their exact words about their own product; Reported = told to you, or read on a page you sent; otherwise Inferred or [to confirm]. Unknown price: 'depends on price [to confirm]'. End with one plain sentence true of every cell; never judge their description. Print if under 20 lines."
     },
     {
       "id": "map",
@@ -67,7 +67,7 @@
       ],
       "produces": "positioning-map.md",
       "checkpoint": false,
-      "how": "Pick two axes only if at least two rivals can be placed on each from what the person said; if only one axis has evidence, draw that one alone and never name an opposite end no one mentioned. If fewer than two rivals can be placed on any line, write only \"No map yet\" and list what to look up in the person's own words (\"who each rival sells to (your own words for it)\"); never offer example ends such as 'big companies' they did not say; no scale, no placements. Draw plain text; one property or audience per axis end; place our product only where earlier files support it. Give 2 or 3 ways to stand out, each with a plain-English reason and what would prove it wrong; keep one only if it does not rest on a [to confirm] fact or on the person's own description alone, and its reason names something about a rival. If none qualifies, write \"None are firm yet\" and give only look-up items. Do not describe a rival in words the person did not use. No contrast phrasing. End with one plain sentence on what this file says; if under about 20 lines, print it in full."
+      "how": "Text map, one property or audience per axis end, worded as the person or a Reported page line did. Two axes only if two rivals sit on each; else one axis, or 'No map yet' plus lookups. Place us only where supported. Give 2-3 ways to stand out, each naming a rival fact and what would disprove it; none resting on [to confirm] or self-description alone, else 'None are firm yet'. No contrast phrasing. End with a summary sentence."
     },
     {
       "id": "battlecard",
@@ -80,7 +80,7 @@
       ],
       "produces": "battlecard.md",
       "checkpoint": false,
-      "how": "Read the full sales-enablement SKILL.md, including its battle card section. Write only a battle card (one page covering all), not a deck or playbook. Never mention conflicts between the skill and this autopilot; just follow the autopilot. Every claim comes from the earlier files and is safe to say to a buyer who can check it. Under \"Safe to say to a buyer\" list only claims the person did not mark unsure; put any [to confirm] item under \"Check before saying\". The \"Us\" section includes the person's stated difference in their own words. Call no rival cheapest unless the notes say so; claim no win on a [to confirm] point and no loss on price, power or scale unless the notes say it. Trap question: neutral, about the buyer's situation, using only the person's own nouns and assuming nothing about who does the work (example: \"How do you handle the notes from your meetings today?\"). No contrast phrasing. With almost no facts: one short card, a \"Look these up first\" list, the line \"Where we lose: Not known yet.\" and no \"Where we win\" line. Print the card in full. Do not print the folder path or a Next here; leave both to the final summary, with one Next only. If the profiles hold no prices: \"Next: look up each rival's price (each company's own website, usually a Pricing link) and send me the addresses or the numbers. I will update the files, then the pricing-page autopilot can use them.\" Mention pricing-page only inside that Next."
+      "how": "One-page battle card per the skill's section, from earlier files only. 'Safe to say to a buyer': only our own claims the person stated without marking unsure. 'Check before saying': all Reported, Inferred or [to confirm] items, sourced. Quote their difference. No unsupported cheapest, win or loss. Neutral trap question about the buyer's situation. Few facts: add 'Look these up first' and 'Where we lose: Not known yet.', omit 'Where we win'. Print it; summary carries folder, Next."
     }
   ],
   "fallbacks": {
@@ -95,7 +95,7 @@
     ]
   },
   "first_prompt": "Run the competitor-teardown autopilot. My product is: <describe it>. The competitors are: <names and what you know>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -123,8 +123,8 @@
     },
     {
       "id": "profiles-per-rival",
-      "check": "competitor-profiles.md has exactly one profile section for each competitor the user named (2 to 4), and the same names appear in no other count.",
-      "how_to_check": "Count the competitor names in the user's competitors input, then grep the profile headings in competitor-profiles.md and compare counts and names",
+      "check": "competitor-profiles.md has exactly one profile section for each competitor chosen (2 to 4: the names the user gave, or the ones they picked or added when asked) and no section for anyone else.",
+      "how_to_check": "Take the chosen list from the user's answers (a later pick or addition replaces the first competitors answer), then grep the profile headings in competitor-profiles.md and compare counts and names",
       "kind": "count"
     },
     {
@@ -141,26 +141,26 @@
     },
     {
       "id": "battlecard-split",
-      "check": "battlecard.md has a 'Safe to say to a buyer' section with no [to confirm] text in it, and any [to confirm] item sits under 'Check before saying'.",
-      "how_to_check": "Open battlecard.md; grep -n the two headings and confirm no [to confirm] appears between 'Safe to say to a buyer' and the next heading",
+      "check": "battlecard.md has a 'Safe to say to a buyer' section holding no line marked [to confirm], Reported or Inferred and no rival fact, and any such item sits under 'Check before saying'.",
+      "how_to_check": "Open battlecard.md; read every line between 'Safe to say to a buyer' and the next heading, grep it for [to confirm], Reported, Inferred and each rival's name",
       "kind": "content"
     },
     {
       "id": "no-unsupported-claims",
-      "check": "No output calls a rival cheapest or claims a loss on price unless the user's inputs state a price for it; unknown price is written as 'depends on price [to confirm]'.",
-      "how_to_check": "grep -n -i 'cheapest|cheaper|lose|loss' in gap-analysis.md and battlecard.md and compare each hit with the prices in the user's competitors input",
+      "check": "No output calls a rival cheapest or claims a loss on price unless the user's inputs, or a Reported line in competitor-profiles.md citing an address the user gave, state a price for it; unknown price is written as 'depends on price [to confirm]'.",
+      "how_to_check": "grep -n -i -E 'cheapest|cheaper|lose|loss' in gap-analysis.md and battlecard.md and compare each hit with the prices in the user's answers and the Reported price lines in competitor-profiles.md",
       "kind": "content"
     },
     {
       "id": "map-evidence-rule",
-      "check": "positioning-map.md draws two axes only if at least two rivals are placed on each; otherwise it shows one axis or the exact words 'No map yet', and every axis end uses words from the user's inputs.",
-      "how_to_check": "Open positioning-map.md, count rivals placed on each axis, and grep each axis-end word in the user's inputs",
+      "check": "positioning-map.md draws two axes only if at least two rivals are placed on each; otherwise it shows one axis or the exact words 'No map yet', and every axis end uses words from the user's inputs or from a Reported line in competitor-profiles.md citing an address the user gave.",
+      "how_to_check": "Open positioning-map.md, count rivals placed on each axis, and grep each axis-end word in the user's answers and the Reported lines of competitor-profiles.md",
       "kind": "count"
     },
     {
       "id": "closing-sentences",
       "check": "gap-analysis.md and positioning-map.md each end with one plain sentence on what the file says, and battlecard.md prints no folder path and at most one 'Next'.",
-      "how_to_check": "tail -n 3 on gap-analysis.md and positioning-map.md; grep -c 'Next' and grep for '/' path strings in battlecard.md",
+      "how_to_check": "tail -n 3 on gap-analysis.md and positioning-map.md; grep -c 'Next' in battlecard.md and grep it for folder paths (-output, /Users/, ./); web addresses given as sources are not folder paths",
       "kind": "format"
     }
   ]

@@ -35,7 +35,7 @@
   },
   {
    "name": "known_numbers",
-   "ask": "Optional extra: any numbers you already have, even rough, such as how many customers asked or how often the problem happens? Say 'none' if you have none; I will leave those cells blank.",
+   "ask": "Optional extra: any numbers you already have, even rough, such as how many customers asked or how often the problem happens? Say 'none' if you have none; I will not make any up, and will mark what still needs counting.",
    "required": false
   }
  ],
@@ -71,7 +71,7 @@
    ],
    "produces": "prd.md",
    "checkpoint": true,
-   "how": "Use the One-Page PRD template from the skill's PRD references and fill every section. Write prd.md directly; do not run the scripts. Under the Scope heading add this legend and repeat it in the approval message: 'In = included in this version; Out = left out on purpose; [to confirm] = needs your decision; [unknown: measure first] = no number yet; you do not need to supply one now, it is filled in by counting once the feature is in use.' Numbers not in known_numbers: [unknown: measure first]; every Target [to confirm]. Status 'Draft', Author blank, Timeline an 'assumed' proposal with no unsupported dates. 3 to 5 open questions; constraints in a separate line; copy the brief's evidence line and out-of-scope list. Each Scope/In item must match something the person said, and its source note is a verbatim fragment of their input; if no wording matches, write 'Source: your idea' and quote nothing. Inferred capabilities go under 'Possible later [to confirm]' or Open questions. Do not state where or how a feature appears (account page, app, email, screen) unless said: write 'a customer pauses deliveries' and ask the where in Open questions. Risks describe no current screen or flow the person has not described. Success measures use only the stated success; a row the person asks for that this note leaves out (such as adoption): ask once, then add it tagged '(added at your request)'. After a requested change, show the changed row or section in chat and confirm before moving on. If the rank step finds the effort does not fit, it appends that to Risks. At the checkpoint show the full prd.md. No contrast phrasing."
+   "how": "Fill every section of the skill's One-Page PRD template (PRD references); write prd.md directly, no scripts. Legend under Scope, repeated in the approval message: 'In = included in this version; Out = left out on purpose; [to confirm] = needs your decision; [unknown: measure first] = no number yet; you do not need to supply one now, it is filled in by counting once the feature is in use.' Factual quantities (amounts, counts, percentages, dates, durations) come from any input or answer, or are computed from them; otherwise mark [unknown: measure first], [to confirm] or 'my guess'. Date line, step/list/story numbers and row references are exempt. Every Target cell: [to confirm]. Status 'Draft', Author blank, Timeline a 'my guess' proposal. 3 to 5 open questions; constraints on a separate line; copy the brief's evidence line and out-of-scope list. Each Scope/In item matches something the person said, sourced by a verbatim fragment, else 'Source: your idea' with no quote. Inferences go under 'Possible later [to confirm]' or Open questions. Say where a feature appears (screen, app, email) only if the person did; otherwise ask in Open questions. Risks describe no current screen or flow they have not described. Success measures use only the stated success; if a requested row (such as adoption) is new, ask once, then tag it '(added at your request)'. After any change, show the changed row or section and confirm. Rank may append an effort-fit risk, marked 'my guess'. Show the full prd.md at the checkpoint. No contrast phrasing."
   },
   {
    "id": "stories",
@@ -96,7 +96,7 @@
    ],
    "produces": "rice-priorities.md",
    "checkpoint": false,
-   "how": "Before the table, explain in one line each what reach, impact, confidence and effort mean here, with a worked example. If known_numbers is empty, invent no percentages: score reach, impact and confidence 1 (low) to 3 (high), confidence at most 2 without real evidence; say so in two sentences, show your proposed values and ask for corrections before you rank. Label every effort figure in person-weeks 'my guess; check with your engineers'. One row per feature in User Stories (split rows that can ship separately); fold each Behind the scenes item into its feature as 'includes: <item>', or give it its own row after the feature it depends on. Fewer than 5 features: say so. Columns: rank, feature, story no., reach, impact, confidence, effort, score, depends on (row numbers). Score = reach x impact x confidence / effort, recomputed, ordered by score, no feature above one it depends on. If reach is equal everywhere, say effort decides. 'Not requested' rows only if real customer features, labelled [to confirm]. Compare build-first effort with team size x weeks from the constraints: if guessed, write 'looks like it fits if these guesses hold'; if it does not fit, append that to Risks in prd.md. End with a plain-English 'build first / later / not now' list (if everything is build first, name the two rows to build first if time runs short); never file an open question under 'Not now'. The file never mentions the autopilot, a run or tooling. No contrast phrasing.\nClosing message, in this order: one sentence with the result; the output folder path, then each file's absolute path on its own line; 'Settle first:' the single open question that changes effort most and the kind of person who can answer it (for example whoever owns billing); 'Other open questions:' numbered, listed only here; 'Scores are placeholders until real numbers replace them.'; then one next action naming that question and who decides it this week. Do not list the [to confirm] or [unknown] markers; they are in the files."
+   "how": "Explain reach, impact, confidence and effort in one line each, with a worked example. Default, including when known_numbers is partial, 'none' or skipped: reach, impact, confidence are 1 (low) to 3 (high); no invented counts or percentages; confidence 3 needs evidence the person gave, noted. Real counts go in the reach column only if given for every row; otherwise a given figure informs that row's 1-3 reach, quoted with its source. Say the scale in two sentences, show proposed values and ask for corrections before ranking. Effort: person-weeks, labelled 'my guess; check with your engineers'. One row per User Stories feature (split separately shippable ones); Behind the scenes items fold in as 'includes: <item>' or get a row. Under 5 features: say so. Columns: rank, feature, story no., reach, impact, confidence, effort, score, depends on (row numbers). Score = reach x impact x confidence / effort, recomputed. Order by score, except a feature comes after everything it depends on: each row is the highest scorer whose dependencies are already listed. If reach is equal everywhere, say effort decides. 'Not requested' rows only if real customer features, labelled [to confirm]. Compare build-first effort with team size x weeks: if guessed, write 'looks like it fits if these guesses hold'; if not, add a 'my guess' risk to prd.md. End with plain 'build first / later / not now' lists (all build first: name two to build if time runs short); open questions never go under 'Not now'. Nothing in the file refers to this autopilot, its run or producing software; the person's product words are fine. No contrast phrasing.\nClosing message, in order: one-sentence result; output folder path, then each file's absolute path on its own line; 'Settle first:' the one open question that most changes effort and who can answer (for example whoever owns billing); 'Other open questions:' numbered, listed only here; 'Scores are placeholders until real numbers replace them.'; one next action naming that question and who decides it this week. Leave [to confirm]/[unknown] markers out of it."
   }
  ],
  "fallbacks": {
@@ -111,7 +111,7 @@
   ]
  },
  "first_prompt": "Run the prd-from-rough-idea autopilot. My idea is: <describe it, however rough>",
- "version": "1.0.0",
+ "version": "1.0.1",
  "category": "start-and-validate",
  "difficulty": "standard",
  "related": [
@@ -154,8 +154,8 @@
   {
    "id": "no-unmarked-gaps",
    "kind": "content",
-   "check": "In prd.md, every success target is marked [to confirm] and every number that is not in the user's known_numbers is [unknown: measure first]; no bare invented figure appears.",
-   "how_to_check": "grep -n 'Target' prd.md and confirm each target line contains [to confirm]; list every digit sequence in prd.md with grep -noE '[0-9]+(\\.[0-9]+)?%?' and confirm each appears in the user's inputs or sits next to [unknown: measure first]."
+   "check": "In prd.md, every Target cell in the success metrics table contains [to confirm], and every factual quantity (amount, count, percentage, date or duration) comes from the user's inputs or answers (or is computed from them) or is marked [unknown: measure first], [to confirm] or 'my guess'. The Date line, list and step numbering, story numbers and row references are exempt.",
+   "how_to_check": "In the success metrics table only, read the Target cell of each data row (skip the header, separator, legend and prose lines) and confirm it contains [to confirm]. Then run grep -n '[0-9]' prd.md and, ignoring the exempt numbers, confirm each quantity appears in or is computed from the user's inputs or answers, or has one of the three marks in the same cell or sentence."
   },
   {
    "id": "prd-sections-and-questions",
@@ -178,20 +178,20 @@
   {
    "id": "rice-table-valid",
    "kind": "test",
-   "check": "rice-priorities.md has one row per feature in User Stories with columns rank, feature, story no., reach, impact, confidence, effort, score, depends on, and each score equals reach x impact x confidence / effort.",
-   "how_to_check": "Run a short python3 script that parses the table in rice-priorities.md, recomputes reach*impact*confidence/effort for each row and compares it to the score column (rounded), and checks that rows are sorted by score descending with no feature ranked above one it depends on."
+   "check": "rice-priorities.md has one row per feature in User Stories with columns rank, feature, story no., reach, impact, confidence, effort, score, depends on; each score equals reach x impact x confidence / effort; rows go by score, except that a feature comes after everything it depends on.",
+   "how_to_check": "Run a short python3 script that parses the table in rice-priorities.md, recomputes reach*impact*confidence/effort for each row and compares it to the score column (rounded). Walking down the table, confirm every row number in 'depends on' is already listed, and that no later row whose dependencies are all already listed has a higher score than the current row."
   },
   {
    "id": "rice-no-invented-numbers",
    "kind": "content",
-   "check": "If known_numbers was empty or 'none', reach, impact and confidence in rice-priorities.md are all whole numbers from 1 to 3, confidence is at most 2, and every effort figure is labelled 'my guess; check with your engineers'.",
-   "how_to_check": "Open rice-priorities.md; with python3 confirm each reach, impact and confidence cell is in {1,2,3} and confidence <= 2 (when no known_numbers), and grep -c 'my guess; check with your engineers' is at least 1 with the label next to the effort column."
+   "check": "In rice-priorities.md, impact and confidence are whole numbers from 1 to 3, and reach is too unless the user gave a reach figure for every row (then each reach equals that figure and its source is named). Confidence is 3 only where a note names evidence the user gave. Every effort figure is labelled 'my guess; check with your engineers'.",
+   "how_to_check": "With python3 confirm each impact and confidence cell is in {1,2,3}. Confirm each reach cell is in {1,2,3}, or, if the user's inputs or answers give a reach figure for every row, matches that figure with its source named. For each confidence of 3, find the named evidence in the inputs or answers. grep -n 'my guess; check with your engineers' rice-priorities.md and confirm the label covers the effort column."
   },
   {
    "id": "rice-ends-with-build-list",
    "kind": "content",
-   "check": "rice-priorities.md ends with a 'build first / later / not now' list, no open question is filed under 'Not now', and the file never mentions 'autopilot', 'run' as a tool run, or tooling.",
-   "how_to_check": "grep -n -iE 'build first|later|not now' rice-priorities.md and confirm all three headings exist after the table; confirm the Not now items are not open questions; grep -n -iE 'autopilot|skill|script|tool' rice-priorities.md returns nothing."
+   "check": "rice-priorities.md ends with a 'build first / later / not now' list, no open question is filed under 'Not now', and no sentence refers to this autopilot, its run or the software used to produce the file. Product words from the user's inputs are allowed.",
+   "how_to_check": "grep -n -iE 'build first|later|not now' rice-priorities.md and confirm all three headings exist after the table; confirm the Not now items are not open questions. Run grep -n -iwE 'autopilot|skill|script|tool' rice-priorities.md and read any hit in context: fail only if it refers to how the file was produced."
   }
  ]
 }

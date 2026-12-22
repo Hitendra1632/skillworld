@@ -57,7 +57,7 @@
       ],
       "produces": "lead-magnet-plan.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write lead-magnet-plan.md: three ideas, one pick with a plain reason, then its outline (title, 5 to 7 sections). Prefer the idea built on their own questions; use every question given, counted correctly, or say which the pick leaves out. Never rank them 'most common'. Use their word for customers. Health, legal or money advice: write none; mark blanks [ADD: your own wording] if the owner is that professional, else [ADD: to be written or approved by a qualified person]. Give a time only if they gave one. PDFs or designs you cannot make: text outline only; say so."
+      "how": "Follow the skill's SKILL.md. Write lead-magnet-plan.md: three ideas, one reasoned pick, its text outline (title, 5 to 7 sections); no PDFs or designs, say so. Prefer their questions: use each or name it left out; never rank 'most common'. No questions given: mark each idea and the pick 'untested: guessed from your description'; never say what customers ask. Use their word for customers; times only if given. No health, legal or money advice: [ADD: your own wording] if the owner is qualified, else [ADD: qualified person to approve]."
     },
     {
       "id": "page",
@@ -71,7 +71,7 @@
       ],
       "produces": "signup-page-copy.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write signup-page-copy.md: headline, three bullets, a form with just an email box, button, and under it one line: we will email you the file; unsubscribe any time. State no email count and no read or fill-in time. Bullets cover only what the outline holds. Invent no proof, counts, quotes or urgency; no internal labels. No email tool: [ADD: where the form sends the file]. Add [ADD: link to your privacy page], glossed as a page saying what you do with email addresses; website-legal-pages can write one. Label: 'not legal advice, have a professional review; UK business: UK data-protection and email-marketing rules'."
+      "how": "Follow the skill's SKILL.md. Write signup-page-copy.md in two parts. 'Page text (paste this)': headline, three outline-only bullets, email-only box, button, 'We will email you the file; unsubscribe any time.', [ADD: privacy page link]. No counts, times, proof, urgency or internal labels. 'Notes for you (do not paste)', no bullets: do not publish until the file exists and is set to send; no email tool: [ADD: where the form sends the file]; say what a privacy page is (website-legal-pages writes one); not legal advice, get professional review; UK business: UK data-protection and email-marketing rules, else your country's."
     },
     {
       "id": "popup",
@@ -99,7 +99,7 @@
       ],
       "produces": "promo-posts.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write promo-posts.md: three posts, each a different angle, using only facts from earlier files and only the channels named. Say the download is ready only if the file exists; an outline means 'coming' wording. Add no claims the person did not make (who can take it, time to fill in). Never invent stories, numbers or quotes; mark gaps [ADD]. Open with one plain line on what is ready. End with one first action that gets the link, e.g. 'Pick a free email service that gives you a signup page, paste in signup-page-copy.md, then use its link in the posts', and name any file still to write. Then up to six open items, one blank each, none merged. Image ideas: text outline only."
+      "how": "Follow the skill's SKILL.md. Write promo-posts.md: one line on what is ready; three posts, different angles, named channels only, earlier-file facts only ([ADD] gaps). No finished download: posts say 'coming'; first action: write the file from the outline, filling [ADD] blanks, then pick a free email service, set it to send the file, publish only the 'Page text' part, change 'coming' to 'ready' in the posts, then share its link. File finished: start at the service. Then up to six single-blank open items. Image ideas: text only."
     }
   ],
   "fallbacks": {
@@ -118,7 +118,7 @@
     ]
   },
   "first_prompt": "Run the lead-magnet-and-signup-page autopilot. My business is: <what you sell and who buys it>",
-  "version": "1.0",
+  "version": "1.0.1",
   "category": "market-and-grow",
   "difficulty": "starter",
   "related": [
@@ -136,20 +136,20 @@
     },
     {
       "id": "plan-three-ideas-one-pick",
-      "check": "lead-magnet-plan.md lists exactly three ideas, names one pick with a stated reason, and gives an outline with a title and 5 to 7 sections.",
-      "how_to_check": "Open lead-magnet-plan.md; count the ideas (3), find the pick and its reason, count the outline section headings (5 to 7).",
+      "check": "lead-magnet-plan.md lists exactly three ideas, names one pick with a stated reason, and gives an outline with a title and 5 to 7 sections. If customer_questions was skipped, each idea and the pick is marked 'untested: guessed from your description' and the file does not say what customers ask.",
+      "how_to_check": "Open lead-magnet-plan.md; count the ideas (3), find the pick and its reason, count the outline section headings (5 to 7). If customer_questions was skipped, confirm the 'untested' mark on all three ideas and the pick, and no statement of what customers ask.",
       "kind": "count"
     },
     {
       "id": "every-question-counted",
       "check": "Every customer question in the user's customer_questions input is either used by the pick or named as left out, and the stated count matches the number of questions given.",
-      "how_to_check": "Count the questions in the input (grep -c lines starting with '-'); search lead-magnet-plan.md for each one or an explicit 'left out' note and compare any stated count.",
+      "how_to_check": "Read the customer_questions answer and list each distinct question, however it is formatted (lines, sentences or a run-on). Find each one, or an explicit 'left out' note, in lead-magnet-plan.md and compare any stated count with that list. If the input was skipped, this passes when the plan claims no customer questions.",
       "kind": "match"
     },
     {
       "id": "signup-page-shape",
-      "check": "signup-page-copy.md has a headline, exactly three bullets, a form with only an email box, a button, and the line saying the file will be emailed and people can unsubscribe any time.",
-      "how_to_check": "Open signup-page-copy.md; check the headline, count the bullets (3), confirm the form lists only an email field, and grep -i for 'unsubscribe'.",
+      "check": "signup-page-copy.md has a 'Page text (paste this)' part with a headline, exactly three bullets, a form with only an email box, a button and the line saying the file will be emailed and people can unsubscribe any time; the legal label and publishing notes sit in a separate 'Notes for you (do not paste)' part with no bullet lines.",
+      "how_to_check": "Open signup-page-copy.md; find both part headings, count the bullets in the page text (3), confirm the form lists only an email field, grep -i for 'unsubscribe', and confirm 'not legal advice' and 'do not publish' appear only in the notes part.",
       "kind": "content"
     },
     {
@@ -166,8 +166,8 @@
     },
     {
       "id": "promo-posts-count-and-channels",
-      "check": "promo-posts.md contains exactly three posts, each a different angle, and only for channels named in the input (Instagram and Facebook when none given).",
-      "how_to_check": "Open promo-posts.md; count the posts (3); compare each channel named against the channels input.",
+      "check": "promo-posts.md contains exactly three posts, each a different angle, and only for channels named in the input (Instagram and Facebook when none given). If no finished download file exists, the posts say it is coming and the first action writes the file before the signup page is published.",
+      "how_to_check": "Open promo-posts.md; count the posts (3); compare each channel named against the channels input. If no finished download file exists, confirm the posts say 'coming' and the first action writes the file before any publish step.",
       "kind": "count"
     },
     {

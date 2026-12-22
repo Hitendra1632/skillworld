@@ -27,7 +27,7 @@
     },
     {
       "name": "look",
-      "ask": "Should the diagrams use the plain default look, or your brand colours and fonts (give your website address, or paste the colours and fonts)? Say 'skip' for the plain default; I will say so beside the files.",
+      "ask": "Should the diagrams use the plain default look, or your brand colours and fonts (give your website address, or paste the colours and fonts)? Brand fonts are used only if already installed on this computer; otherwise a system font stands in, so nothing is downloaded. Say 'skip' for the plain default; I will say so beside the files.",
       "required": false
     }
   ],
@@ -51,7 +51,7 @@
       ],
       "produces": "components.md",
       "checkpoint": true,
-      "how": "Read-only: run nothing, change nothing, skip .env and key files. Start with the part covered and what you did not read. Table: name exactly as written in the code, file path, one-line role. Then Calls (A to B, file:line), Data moved (what, from, to, file:line) and the flow chosen for the sequence. A component the code does not show goes under [to confirm]. Stop and let the person confirm the list and the flow."
+      "how": "Read-only: run nothing, change nothing, skip .env and key files. Start with what you covered and did not read. Table: name exactly as in the code, file:line, one-line role. Every file, store, input or output in Calls or Data moved also gets a table row. Then Calls (A to B, file:line; from an outside actor, the receiving line), Data moved (what, from, to, file:line) and the sequence flow. Unproven ones go under [to confirm]. Stop to confirm list and flow."
     },
     {
       "id": "system",
@@ -63,7 +63,7 @@
       ],
       "produces": "system-diagram.html",
       "checkpoint": false,
-      "how": "Use the Architecture type. Draw only components from components.md, with the same name as written there. At most 9 nodes and 12 arrows; split into overview and detail if there are more. If look is skip, use the shipped default look and say so beside the file. Choose system fonts so the file asks the network for nothing. Then run the skill's self_check.py and verify_geometry.py on the file and fix what they report."
+      "how": "Architecture type, components.md names only. One file, at most 9 nodes and 12 arrows: if there are more, keep the 9 most important for the chosen flow and list those left out beside it. Look skip: shipped default, and say so. No font link: any brand font goes first in each font stack, then system fallbacks; state the fallback beside the files. Run the skill's self_check.py and verify_geometry.py and fix what they report."
     },
     {
       "id": "sequence",
@@ -75,7 +75,7 @@
       ],
       "produces": "sequence-diagram.html",
       "checkpoint": false,
-      "how": "Use the Sequence type for the flow chosen in components.md. Actors are components from components.md; every message is a row under Calls or Data moved there, so each one has a file:line. Return messages are dashed. At most 6 actors and 12 messages; if the flow is longer, draw its first half and say where it stops. Same file checks (self_check.py, verify_geometry.py) and the same look and fonts as the system diagram."
+      "how": "Sequence type, for the flow chosen in components.md. Actors are components listed there, or outside actors in its Calls. Each call message is a Calls or Data moved row with file:line. A dashed return traces to the row of the call it answers, or to the return line. At most 5 actors and 12 messages; if longer, draw the first half and say where it stops. Same file checks, look and fonts as the system diagram."
     },
     {
       "id": "dataflow",
@@ -87,7 +87,7 @@
       ],
       "produces": "data-flow-diagram.html",
       "checkpoint": false,
-      "how": "Use the Data flow type. Lanes are layers of this project (inputs, code, stored data, outputs), not invented teams. Every file or store named is a Data moved row in components.md; a step that moves nothing is left out. At most 9 nodes. Same file checks, look and fonts as the other two. Never invent a data store: no evidence means [to confirm] in components.md and absent from the picture."
+      "how": "Use the Data flow type. Lanes are layers of this project (inputs, code, stored data, outputs), not invented teams. Each node is in the components.md name column or is an outside actor or system; each file or store is also a Data moved row. A step that moves nothing is left out. At most 9 nodes. Same file checks, look and fonts as the other two. Never invent a data store: no evidence means [to confirm] and not drawn."
     },
     {
       "id": "names",
@@ -102,7 +102,7 @@
       ],
       "produces": "name-check.md",
       "checkpoint": false,
-      "how": "List every node and actor label from the three HTML files. For each, run grep -rnF on the project folder and record file:line, or MISSING. Drop labels such as USER or LEGEND only if you list them as outside the code. Fix a MISSING name in the diagram and components.md, or delete the node, then re-check. End with: total labels, found, missing (expect 0). Never mark a name found without a grep line."
+      "how": "For each node and actor label in the three HTML files, run grep -rnF --exclude-dir=architecture-diagram-pack-output --exclude-dir=.git --exclude='.env*' --exclude='*.pem' --exclude='*.key' -- \"<label>\" <project_path> (use your output folder's name). Record file:line, a matching file or folder path (find), or MISSING; output-folder hits never count. Actors or external systems not in code go under 'Outside the code' with a reason. Fix or delete MISSING ones, re-check. List components left out of the system diagram. End: total, found, outside, missing (expect 0)."
     },
     {
       "id": "export",
@@ -133,20 +133,20 @@
     },
     {
       "id": "every-label-found-in-code",
-      "check": "Every node and actor label in the three diagrams has a grep hit in the project folder recorded in name-check.md, and the final count line in name-check.md says 0 missing.",
-      "how_to_check": "Extract the text labels from each HTML file; run grep -rnF -- \"<label>\" <project_path> for each (expect at least one hit) and compare with name-check.md; confirm its last line reports 0 missing.",
+      "check": "Every node and actor label in the three diagrams has, recorded in name-check.md, a grep hit or a matching file or folder path in the project, outside the output folder. The only exceptions are actors or external systems listed there under 'Outside the code' with a reason. The last line of name-check.md counts those separately and says 0 missing.",
+      "how_to_check": "Extract the text labels from each HTML file. For each one not under 'Outside the code', run grep -rnF --exclude-dir=architecture-diagram-pack-output --exclude-dir=.git --exclude='.env*' --exclude='*.pem' --exclude='*.key' -- \"<label>\" <project_path>. If there is no hit, run find <project_path> -path '*/<label>' -not -path '*/architecture-diagram-pack-output/*' -not -path '*/.git/*'. If another output folder was chosen, use its name in both commands; a hit inside it never counts. Expect a result from one of the two for every such label; compare with name-check.md and confirm its last line reports 0 missing.",
       "kind": "match"
     },
     {
       "id": "labels-match-components-list",
-      "check": "Every node and actor label in the diagrams appears in the name column of components.md, and no item marked [to confirm] in components.md appears in any diagram.",
-      "how_to_check": "Diff the label list from the three HTML files against the name column of components.md; run grep -n '\\[to confirm\\]' components.md and check that none of those names is in a diagram.",
+      "check": "Every node and actor label in the diagrams appears in the name column of components.md, except actors or external systems listed under 'Outside the code' in name-check.md, and no item marked [to confirm] in components.md appears in any diagram.",
+      "how_to_check": "Diff the label list from the three HTML files, minus the 'Outside the code' entries in name-check.md, against the name column of components.md; run grep -n '\\[to confirm\\]' components.md and check that none of those names is in a diagram.",
       "kind": "match"
     },
     {
       "id": "sequence-messages-traced",
-      "check": "Every message in sequence-diagram.html matches a Calls or Data moved row in components.md that carries a file:line, and the diagram has at most 12 messages and 6 actors.",
-      "how_to_check": "Count the messages and actors in the HTML; for each message find its row in components.md and run sed -n '<line>p' <file> under the project folder to see the call or data move on that line.",
+      "check": "Every call message in sequence-diagram.html matches a Calls or Data moved row in components.md that carries a file:line, every dashed return traces to the row of the call it answers or to the return line, and the diagram has at most 12 messages and 5 actors.",
+      "how_to_check": "Count the messages and actors in the HTML; for each call message find its row in components.md, and for each dashed return the row of the call it answers (or its recorded return line), then run sed -n '<line>p' <file> under the project folder to see the call, data move or return on that line.",
       "kind": "count"
     },
     {
@@ -175,7 +175,7 @@
     }
   ],
   "first_prompt": "Run the architecture-diagram-pack autopilot for the project at: <path>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "build-software",
   "difficulty": "standard",
   "added": "2026-12-22",

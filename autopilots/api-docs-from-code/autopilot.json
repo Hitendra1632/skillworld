@@ -1,11 +1,11 @@
 {
   "slug": "api-docs-from-code",
   "title": "Write the docs for your code's public functions",
-  "one_liner": "Read the code, list what each public function really does, and write a reference page with examples that have been run.",
+  "one_liner": "Read the code, list what each public function really does, and write a reference page with examples that are run wherever that is safe.",
   "audience": "developer",
   "time_estimate": "30 min",
   "needs": [
-    "code execution",
+    "code execution (if your code cannot be run, examples are marked [not run])",
     "access to your project folder",
     "output goes to ./api-docs-from-code-output/ unless you name another folder"
   ],
@@ -23,6 +23,11 @@
     {
       "name": "audience_for_docs",
       "ask": "Who will read these docs, and what do they already know? For example \"teammates who know Python\" or \"beginners\". Say \"skip\" if you are not sure.",
+      "required": false
+    },
+    {
+      "name": "compact_version",
+      "ask": "Do you also want a short version of the page for AI tools to read? Say \"yes\" or \"no\" (skip means yes).",
       "required": false
     }
   ],
@@ -42,7 +47,7 @@
       ],
       "produces": "api-notes.md",
       "checkpoint": true,
-      "how": "Do not change or redesign the code. Write api-notes.md: a table of functions, returns and errors (list type errors for every parameter, not just the first), then the inconsistencies, each marked Bug (clearly wrong, e.g. an auto-generated name that can collide) or Design choice. If the person names a function you cannot find, say so, do not document it, and ask where it is. At the checkpoint paste the full function table and numbered inconsistency list into chat (not a summary) and ask what is wrong or missing; apply changes, re-show, and ask again. Do not write approval, review or test-run wording into api-notes.md or mention this rule to the person."
+      "how": "Do not change code. Before running anything, record each source file's shasum under 'Source checksums' in api-notes.md. Check the language runs here; if not, say so: examples will be [not run]. Table each public function, returns and errors (type errors for every parameter). Number inconsistencies Q1, Q2..., each Bug or Design choice. Report missing named functions. At the checkpoint paste the full table and list, ask what is wrong, apply, re-show. No approval or test wording in the file."
     },
     {
       "id": "reference",
@@ -55,7 +60,7 @@
       ],
       "produces": "api-reference.md",
       "checkpoint": false,
-      "how": "Write only api-reference.md in the output folder. Do not write decision records or edit comments in the source. Run every example against the real code and fix the page if one is wrong. List every inconsistency from api-notes.md under 'Known quirks', none dropped, and give every function an Errors line. Replay the examples in page order in one fresh process so outputs match; for quirk examples say which earlier calls they depend on. If audience_for_docs is blank, write \"For developers who have not read the code\" and invent nothing more: no team size or relationship to the author. Count quirks from the bullets in the file."
+      "how": "Write only api-reference.md. Each function: a '## name(params)' heading (no backticks), an example, one line starting 'Errors:'. '## Known quirks' keeps every Q ID. Run examples on a scratch copy with test data, no real credentials or network. Never run one touching real data or outside services; put '[not run: reason]' above it, also if code cannot run. Catch expected errors (try/except) and print the type. Blank audience: write 'For developers who have not read the code'; invent no team."
     },
     {
       "id": "ai-version",
@@ -64,11 +69,12 @@
       "takes": [
         "api-reference.md",
         "api-notes.md",
-        "code_location"
+        "code_location",
+        "compact_version"
       ],
       "produces": "api-reference-hads.md",
       "checkpoint": false,
-      "how": "Do not add new claims, a version number or a title that is not in the source; say the page also uses api-notes.md and the code. Carry over every Known quirks item as [BUG], [NOTE] or [?]; if one is left out, say why. Use [BUG] only for clearly wrong behaviour; check its fix on a temporary clean copy in a scratch folder (never edit the person's files) and state on the page that it was checked on a copy. Mark design choices [?] with [to confirm] and say the fix was not run. Give each function its own example block. If the person does not want this format, skip the step."
+      "how": "Skip if compact_version is no. Add no new claims; cite api-notes.md and the code. Title: module name. Version from the code, else '**Version** [to confirm]' and tell the person. Keep the AI manifest. Tags stand alone, content below, with Q ID. '**[BUG] title**': symptom, cause, fix, 'checked on a copy' (really run it). Design choices and untestable fixes: '**[?]**' with [to confirm], fix not run. One example per function, keeping [not run] marks. Explain omitted Q IDs."
     }
   ],
   "fallbacks": {
@@ -79,55 +85,55 @@
   "done_when": [
     {
       "id": "files-exist",
-      "check": "All three output files exist in the output folder and are non-empty: api-notes.md, api-reference.md, api-reference-hads.md.",
-      "how_to_check": "Run ls -l ./api-docs-from-code-output/ (or the folder the user named) and confirm each of the three files has size > 0. If the user declined the compact format, api-reference-hads.md may be absent only if the user said so in their inputs.",
+      "check": "api-notes.md and api-reference.md exist in the output folder and are non-empty, and so does api-reference-hads.md unless compact_version was answered no.",
+      "how_to_check": "Run ls -l ./api-docs-from-code-output/ (or the folder the user named) and confirm each required file has size > 0. If compact_version was answered no, the HADS file is not applicable.",
       "kind": "file"
     },
     {
       "id": "every-public-function-listed",
-      "check": "Every public function in the code (every function not starting with an underscore, or exactly those the user named) appears as a row in the api-notes.md table and has its own section in api-reference.md.",
-      "how_to_check": "List the public functions with grep -n '^def [a-z]' on the user's code location (or take the user's named list), then grep each name in api-notes.md and api-reference.md and confirm each appears in both.",
+      "check": "Every public function (by the language's naming or export convention, or, if the user named them, exactly those named that exist in the code) has a row in the api-notes.md table and its own section in api-reference.md.",
+      "how_to_check": "Search the code folder or file for definitions, including methods and async ones (Python: grep -rnE '^[[:space:]]*(async )?def [a-z]' <code>, dropping nested functions and private classes; JavaScript: exported names), or take the user's list minus names not found in the code. Confirm each name is in both files.",
       "kind": "count"
     },
     {
       "id": "no-invented-functions",
-      "check": "api-reference.md documents no function that does not exist in the code, and any function the user named but the code lacks is reported as not found rather than documented.",
-      "how_to_check": "Extract the function names from the '## name(' headings in api-reference.md and grep each in the user's code; every one must be defined there. Check that any user-named function missing from the code is absent from api-reference.md.",
+      "check": "api-reference.md documents no function that is not defined in the code, and any function the user named but the code lacks is reported as not found.",
+      "how_to_check": "Take each name from the '## name(' headings in api-reference.md (for Class.method, the method name) and find its definition in the code with grep -rnw. Confirm missing user-named functions have no heading.",
       "kind": "content"
     },
     {
       "id": "errors-line-per-function",
-      "check": "Every function section in api-reference.md has an Errors line (or says it raises nothing), and api-notes.md lists type errors for every parameter, not just the first.",
-      "how_to_check": "Open api-reference.md and count function headings versus lines containing 'Raises' or 'Errors'; the counts must match. Compare against the code's raise statements with grep -n 'raise' on the code.",
+      "check": "api-reference.md has one '## name(params)' heading without backticks per public function and one line starting 'Errors:' in each such section, and api-notes.md lists type errors for every parameter.",
+      "how_to_check": "Run grep -cE '^## [A-Za-z_$][A-Za-z0-9_.$]*\\(' api-reference.md and grep -c '^Errors:' api-reference.md; both must equal the number of public functions. Compare the Errors lines with the code's raise or throw statements (grep -rnE 'raise|throw' <code>).",
       "kind": "count"
     },
     {
       "id": "examples-run-and-match",
-      "check": "Every code example in api-reference.md, run in page order in one fresh process against the real code, produces exactly the output the page shows.",
-      "how_to_check": "Extract the fenced python blocks from api-reference.md, run them in order in a single fresh python3 process with the code location on sys.path, and diff each printed or commented result against the value written on the page. Any exception or mismatch fails the check.",
+      "check": "Every function section has a fenced example in the code's language, and every such block gives the output the page shows when run in page order in one fresh process, except blocks with '[not run: reason]' above them because they would touch real data or outside services, or the code cannot run.",
+      "how_to_check": "Copy the code to a scratch folder. With test data and no real credentials or network, run the unmarked blocks in order in one fresh process and compare each result with the page. Never run a marked block, or an unmarked one that would touch real data or an outside service (that fails). An uncaught error or mismatch fails.",
       "kind": "test"
     },
     {
       "id": "quirks-all-carried-over",
-      "check": "Every inconsistency in api-notes.md appears under 'Known quirks' in api-reference.md, and every Known quirks bullet appears in api-reference-hads.md as [BUG], [NOTE] or [?] (or has a stated reason for omission).",
-      "how_to_check": "Count the numbered inconsistencies in api-notes.md and the bullets under 'Known quirks' in api-reference.md with grep -c; the counts must be equal. Then grep -c for '[BUG]', '[NOTE]' and '[?]' tags in api-reference-hads.md and confirm the total is at least the quirk count, or that each omission has an explicit reason.",
+      "check": "Every inconsistency in api-notes.md has a Q ID, every ID appears under 'Known quirks' in api-reference.md, and every ID appears in api-reference-hads.md in a block or with a stated reason for leaving it out.",
+      "how_to_check": "Run grep -owE 'Q[0-9]+' <file> | sort -u on each file and confirm every ID from api-notes.md is in the Known quirks section and in the HADS file. If compact_version was answered no, the HADS part is not applicable.",
       "kind": "count"
     },
     {
       "id": "unconfirmed-marked-and-bug-checked",
-      "check": "Every design choice in api-reference-hads.md is tagged [?] with [to confirm], and every [BUG] states that its fix was checked on a copy in a scratch folder.",
-      "how_to_check": "grep -n '\\[?\\]' api-reference-hads.md and confirm each such line contains '[to confirm]'; grep -n '\\[BUG\\]' and confirm each has a nearby statement that the fix was checked on a copy. Run git status or diff on the user's code folder to confirm no source file changed.",
+      "check": "In api-reference-hads.md every '[?]' block, including each Design choice quirk, contains '[to confirm]', every '[BUG]' block says its fix was checked on a copy, and the first 20 lines give a '**Version' taken from the code or marked [to confirm].",
+      "how_to_check": "If compact_version was answered no, pass as not applicable. Otherwise read the file block by block: a block runs from its '**[?]**' or '**[BUG]' tag line to the next tag, heading or '---'. Ignore the AI manifest section. Run head -20 on the file for the version line and search the code for that number.",
       "kind": "content"
     },
     {
       "id": "no-invented-audience-or-source-edits",
-      "check": "The user's source code is unchanged, and when audience_for_docs was blank the page says 'For developers who have not read the code' and states no team size or author relationship.",
-      "how_to_check": "Compare checksums (shasum) of the user's code files with the originals or run git diff on the code folder: no changes. If the audience input was blank, grep api-reference.md for 'For developers who have not read the code' and confirm no phrases about a team or the author.",
+      "check": "Every source file has the same checksum as recorded under 'Source checksums' in api-notes.md, and when audience_for_docs was blank the page says 'For developers who have not read the code' and states no team size or author relationship.",
+      "how_to_check": "Run shasum (or the system's equivalent) on each source file and compare with api-notes.md; a documented file with no recorded checksum fails. If the audience was blank, grep api-reference.md for the phrase and read it for team or author claims.",
       "kind": "content"
     }
   ],
   "first_prompt": "Run the api-docs-from-code autopilot. The code is in <folder>. The people who will use it are <describe them>.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "build-software",
   "difficulty": "standard",
   "related": [

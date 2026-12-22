@@ -46,7 +46,7 @@
       ],
       "produces": "postmortem.md",
       "checkpoint": true,
-      "how": "Follow the skill. Third person; add no role, tool or severity. Name only the user's own actors; if none given, go passive ('Priya in #infra was asked for help'), never 'On-call asked'. First-listed error time is not the start: write 'start not known', never began, started or 'after <deploy>' for errors. If cause is skipped, write only 'Cause not yet confirmed' and 'Whether <deploy> caused the errors is not confirmed'; never say what was tried. Scan for on-call|engineer|team|lead|owner|SRE|began|started. Gloss 'blameless' once in brackets."
+      "how": "Follow the skill. Third person; add no role, tool or severity. Name only the user's actors; if none, go passive ('Priya was asked for help'). State when errors began only if the user did; else write 'start not known', never began, started or 'after <deploy>' for errors. If cause_evidence is skipped or 'not yet', include the exact line 'Cause not yet confirmed'; list each given theory (and any deploy) as unconfirmed, inventing no evidence or tests. Gloss 'blameless' once."
     },
     {
       "id": "runbook",
@@ -58,7 +58,7 @@
       ],
       "produces": "runbook.md",
       "checkpoint": true,
-      "how": "Follow the skill. Sections: how to spot it, first checks, numbered fixes. Commands, dashboards, thresholds only from the inputs, else [ADD]. Number only fixes followed by recovery; one that did not help goes under 'Did not help last time'. Escalate: each named person or channel once as 'Name (was asked for help last time)'; no role. Say 'reports came N min after the deploy'. Say nothing about a prior runbook unless given. No invented teams. On a change request, edit in place and re-show all of it. Save no copies."
+      "how": "Follow the skill. Sections: how to spot it, first checks, numbered fixes. Unsourced commands, dashboards, thresholds: [ADD]. Spotting: quote the first alert or report, timed; deploys only if listed; no computed intervals. Number only fixes recovery followed; if several preceded it, label 'done before recovery', add 'Which of these helped is not confirmed'. Unhelpful: 'Did not help last time'. Escalate only those asked for help, once: 'Name (was asked for help last time)', else [ADD]. Prior runbook only if given. Edit in place, re-show all; no copies."
     },
     {
       "id": "actions",
@@ -86,7 +86,7 @@
     ]
   },
   "first_prompt": "Run the incident-postmortem-kit autopilot. Here is the timeline of what happened: <paste your notes>",
-  "version": "1.0",
+  "version": "1.0.1",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -103,7 +103,7 @@
     },
     {
       "id": "no-unmarked-unknowns",
-      "check": "Every figure, owner, due date, command or threshold not given in the user's inputs is written as [to confirm] or [ADD], and none is invented.",
+      "check": "Every figure, owner, due date, command or threshold not given in the user's inputs is written as [to confirm] or [ADD], and none is invented. Durations calculated directly from two input times, and row or step numbering, are not invented figures.",
       "how_to_check": "Run grep -n on the three files for numbers, names, dates, commands and thresholds; compare each against the user's inputs, and flag any not found in the inputs that lacks [to confirm] or [ADD].",
       "kind": "content"
     },
@@ -133,8 +133,8 @@
     },
     {
       "id": "runbook-sections",
-      "check": "runbook.md has the sections how to spot it, first checks and numbered fixes, and no fix is numbered unless recovery followed it.",
-      "how_to_check": "Run grep -n -i -E 'spot|first checks|fix' runbook.md; compare each numbered fix with the timeline input to confirm recovery followed it.",
+      "check": "runbook.md has the sections how to spot it, first checks and numbered fixes, and no fix is numbered unless recovery followed it. If more than one change came before recovery, they are numbered as 'done before recovery' and 'Which of these helped is not confirmed' is written under the list.",
+      "how_to_check": "Run grep -n -i -E 'spot|first checks|fix' runbook.md; compare each numbered fix with the timeline input to confirm recovery followed it. If the timeline has more than one change before recovery, also run grep -n -i -E 'done before recovery|Which of these helped is not confirmed' runbook.md.",
       "kind": "format"
     }
   ]

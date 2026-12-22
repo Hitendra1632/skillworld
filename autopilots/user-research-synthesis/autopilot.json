@@ -40,7 +40,7 @@
       ],
       "produces": "research-themes.md",
       "checkpoint": true,
-      "how": "Follow customer-research's 'analyze existing research' approach directly; no live user. Copy roles and each person's own nouns and verbs ('first plant owner', 'gave up', 'notifications', 'plant app'). Count a person only when their words support the title's exact claim: using a feature is not liking it. One claim per title; if people support different halves, split the theme or mark [to confirm]. Quotation marks only on verbatim text; with none in the notes write 'note-taker wrote', keeping hedges. Set aside late or unsure notes with a one-line reason. Mixed or opposite signal: add a 'Mixed signal' line, do not count. List P-IDs ('Raised by 3 of 5: P1, P3'); confidence key at the top (high = 5 or more, medium = 2 to 4, low = one person), capped at medium under 6 people; one-person points get '(low confidence: only one person said it; check it in the next interviews)'. Copy the research question character for character under '(your words)': no added product name or question mark; show any tidied version separately. Add nothing the notes lack. No personas; they/them. No contrast phrasing. At the checkpoint say how many themes have 2 or more people."
+      "how": "Use analyze-existing-research mode. Unlabelled notes: propose P1, P2 lines; confirm before counting; unclear lines: [to confirm], uncounted. Top: label key, then '(your words)' with the question copied exactly. Each theme: one claim, 'Raised by N of M: P1, P3', counting only supporting words. High: 5+ people; medium: 2-4; low: 1; never high under 6 interviewed. One-person points: '(low confidence: only one person said it)'. Quote verbatim only. List late, unsure or mixed notes separately, uncounted."
     },
     {
       "id": "opportunities",
@@ -52,7 +52,7 @@
       ],
       "produces": "opportunities.md",
       "checkpoint": true,
-      "how": "Rank with RICE; write opportunities.md directly. Above the table, on first use, expand RICE (Reach = how many people, Impact = how much it matters to them, Confidence = how sure the notes make us, Effort = time to fix) and 'job to be done' with a one-line example ('when I open the app at work, I want one calm reminder'). First show the numbered opportunity titles in chat, then ask once: 'Which number matters most to you? What is your effort guess for each number, in days or weeks?' Echo answers by number (1: 2 weeks). A number with no unit: ask once 'days or weeks?'. An estimate for something unlisted goes in a one-line 'Not scored' note. Only the top pick's Impact comes from the researcher; write 'guess' for the rest, name them in chat and ask if any should change; never write 'set by you' for a guess. Liked features go under 'Strength to keep', unscored; a person still using the app is scored only if the notes tie it to the research question. Reach: P-IDs, counted only when words support the exact wording. Confidence 50% = medium, 30% = low; one person never outranks 2 or more without a one-line reason. Unknown or mixed effort units: 'Your estimate' column, rank on Reach x Impact x Confidence. At the checkpoint say whether the rank agrees with the researcher's priority; if not: 'the order of themes is your choice, the rank is a separate guessed score'. If a change alters the ranking, show the full re-sorted file and ask approval again. Job to be done: 'when I ..., I want ...' from situations the notes state (not what the app said unless noted), inferred want [to confirm] (in chat: 'I still need you to check this'); 'so ...' only where a person gave the reason; no quotation marks; keep people's nouns. Add 'what would prove this wrong'. Ideas for the top 3 only: restate the complaint as a goal, no new feature. No contrast phrasing."
+      "how": "Rank with RICE yourself; explain RICE and 'job to be done' on first use. Show numbered titles, then ask once which matters most and each one's effort (days or weeks). Mark every Impact 'guess', top pick included; show their priority separately; 'set by you' only for typed values. Reach lists P-IDs; Confidence: high 80%, medium 50%, low 30%. Inferred wants: [to confirm]. Liked features: 'Strength to keep', unscored. Add 'what would prove this wrong'. Flag rank-priority differences; re-show after changes."
     },
     {
       "id": "readout",
@@ -65,7 +65,7 @@
       ],
       "produces": "research-readout.md",
       "checkpoint": true,
-      "how": "Write the readout in one pass from the two files, following doc-coauthoring directly; skip its interactive stages and reader testing. Maximum 2 pages: what we asked (the question exactly as in the themes file), who we talked to (count and each role exactly as the notes give it, no names), up to 5 findings with evidence (themes first, then 'Early signals from one person'), what we are not sure about, recommended next steps; put the ranking caveats inside the next steps. Reuse the exact counts, P-IDs, wording, confidence labels, effort figures, mixed signals and caveats from the two files; do not recount. Carry every single-person point into the early signals while there is room, else say in one line which were left out. Mention a set-aside person only as 'P4 is set aside until the note is confirmed'. If readout_audience is blank, write for a general product team and mark [to confirm] once at the top. Start with a one-line verdict a boss can read alone, with its counts ('2 of 4'). Put one concrete next action near the end ('This week: interview 3 more people about X'), naming the top-ranked theme backed by 2 or more people or the researcher's stated priority. When rebuilding after a change, list every line changed. The one-line result you give at the end repeats the verdict with its counts, not your own wording, and uses a liked-feature theme only if it answers the research question. No contrast phrasing. End the file with: 'Draft for the researcher to review before sharing.'"
+      "how": "Write once from both files; skip doc-coauthoring's interview and reader testing. Under 900 words: one-line verdict with counts; question exactly; who (count, roles, no names); up to 5 numbered findings, one-person signals last (say if any are left out); unsure points; next steps with ranking caveats and one action this week. Reuse counts, P-IDs, labels and effort unchanged. Blank audience: general product team, marked [to confirm]. End: 'Draft for the researcher to review before sharing.'"
     }
   ],
   "fallbacks": {
@@ -77,7 +77,7 @@
     ]
   },
   "first_prompt": "Run the user-research-synthesis autopilot. I was trying to find out: <your research question>. My notes are: <paste notes>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [
@@ -110,25 +110,25 @@
     {
       "id": "question-verbatim",
       "check": "The research question appears character for character under '(your words)' in research-themes.md, with no added product name or question mark.",
-      "how_to_check": "grep -F the exact research_question text from the user's inputs against research-themes.md and confirm a match on the '(your words)' line.",
+      "how_to_check": "grep -F the exact research_question text from the user's inputs against research-themes.md and confirm the exact text appears on the '(your words)' line or in the lines directly below it.",
       "kind": "match"
     },
     {
       "id": "p-ids-match-notes",
-      "check": "Every P-ID cited in research-themes.md and opportunities.md exists among the people labelled in interview_notes, and each 'Raised by N of M' count equals the number of P-IDs listed.",
-      "how_to_check": "Extract all P\\d+ tokens with grep -o, compare the set to the labels in the input notes, and count the listed IDs per theme against its stated N.",
+      "check": "Every P-ID cited in research-themes.md and opportunities.md exists among the people labelled in interview_notes, or in the confirmed label key at the top of research-themes.md if the notes had no labels, and each 'Raised by N of M' count equals the number of P-IDs listed.",
+      "how_to_check": "Extract all P\\d+ tokens with grep -o, compare the set to the labels in the input notes (or the confirmed label key), and count the listed IDs per theme against its stated N.",
       "kind": "count"
     },
     {
       "id": "no-unmarked-confirm",
-      "check": "Every inferred job to be done and every missing readout_audience is marked [to confirm]; no guessed score is described as 'set by you'.",
-      "how_to_check": "grep -n 'job to be done\\|when I' opportunities.md and confirm each inferred want carries [to confirm]; grep -c 'set by you' opportunities.md and confirm any hit is the top pick only.",
+      "check": "Every inferred job to be done and every missing readout_audience is marked [to confirm]; 'set by you' appears only on values the person actually typed.",
+      "how_to_check": "grep -n 'job to be done\\|when I' opportunities.md and confirm each inferred want carries [to confirm]; grep -n 'set by you' opportunities.md and confirm each hit matches a value the person typed in chat.",
       "kind": "content"
     },
     {
       "id": "confidence-rules",
       "check": "Confidence labels follow the key: no theme is rated high when fewer than 6 people were interviewed, and each one-person point carries the text 'low confidence: only one person said it'.",
-      "how_to_check": "Count people in interview_notes; grep -i 'high' research-themes.md for confidence labels when count is under 6; grep -c 'low confidence: only one person said it' and compare with the number of single-person points.",
+      "how_to_check": "Count people in interview_notes (or the confirmed label key); grep -i 'high' research-themes.md for confidence labels when count is under 6; grep -c 'low confidence: only one person said it' and compare with the number of single-person points.",
       "kind": "content"
     },
     {
@@ -145,8 +145,8 @@
     },
     {
       "id": "readout-numbers-match",
-      "check": "Counts, P-IDs and the research question in research-readout.md equal those in research-themes.md, and the people count equals the number of people in interview_notes.",
-      "how_to_check": "grep -o '[0-9]* of [0-9]*' on both files and diff the sets; compare the 'who we talked to' count with the number of labelled people in the input.",
+      "check": "Every count and P-ID in research-readout.md also appears in research-themes.md or opportunities.md with the same meaning (a subset is fine), the research question matches research-themes.md, and the people count equals the number of people in interview_notes or the confirmed label key.",
+      "how_to_check": "Run grep -oE '[0-9]+ of [0-9]+|P[0-9]+' research-readout.md and find each hit in research-themes.md or opportunities.md with the same meaning; compare the question in both files; compare the 'who we talked to' count with the labelled people in the input or the confirmed label key.",
       "kind": "match"
     }
   ]

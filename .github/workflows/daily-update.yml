@@ -62,10 +62,15 @@ jobs:
           python3 scripts/check_zips.py
           python3 scripts/build_site.py
 
+      - name: Audit autopilot definitions (informational; WARNs and ERRORs never stop the publish)
+        run: python3 scripts/autopilot_audit.py --out data/autopilots_audit.json
+        continue-on-error: true
+
       - name: Scout, autopilot and workflow tests (informational)
         run: |
           python3 tests/test_scout.py
           python3 tests/test_autopilots.py
+          python3 tests/test_autopilot_audit.py
           python3 tests/test_orchestrations.py
           python3 tests/test_autopilot_triage.py
           python3 tests/test_site.py

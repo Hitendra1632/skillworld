@@ -5,7 +5,7 @@
   "audience": "analyst",
   "time_estimate": "45 min",
   "needs": [
-    "code execution (pandas, openpyxl, python-pptx or pptxgenjs; if missing, use the step fallbacks)"
+    "code execution (pandas, openpyxl, python-pptx or pptxgenjs; if missing, analyse with the Python standard library csv module and use the .csv or .md stand-ins)"
   ],
   "inputs": [
     {
@@ -40,7 +40,7 @@
       ],
       "produces": "clean-data.xlsx",
       "checkpoint": false,
-      "how": "Not a table (Word, PDF, image): say so and ask for the right file. No .xlsx possible: save clean-data.csv, say so once in the plan. Never mention installed skills, paths, libraries or earlier files unless one is found. List changes with exact counts, including gaps in order numbers. Ask each guess (region abbreviations, date format, blanks) as one short numbered question. For blanks say: 'If you do not know, I will leave them blank and list them under \"Still open\" (things nobody has answered yet).' On '?' add one line on what blanks do to totals. Name a currency only if the data shows one."
+      "how": "Not a table: ask for the right file. Put every change, with exact counts ('none' if nothing changed) and order-number gaps, in a second sheet, 'Changes'. No .xlsx possible: save clean-data.csv; say so in the plan and analysis.md, with a 'Cleaning changes' section there. Ask each guess (region abbreviations, date format, blanks) as a short numbered question. Unknown blanks stay blank under 'Still open' (unanswered items); on '?', explain their effect on totals. Name a currency only if shown."
     },
     {
       "id": "analyse",
@@ -52,7 +52,7 @@
       ],
       "produces": "analysis.md",
       "checkpoint": true,
-      "how": "First line: a plain answer, or 'cannot answer yet' and what is missing; any budget lean only as a candidate, adding 'revenue only, no cost data'. Averages use only rows with a value. Unfinished month, also in the first line: '[Month] looks unfinished, not wrong: only N orders against X to Y in the other months, so it is kept out. Was the export taken part-way through it?' Once answered, drop the question; Data gives the file's latest date only. A volunteered figure matching nothing in the file: ask once, 'this year's target, last year's result, or not sure?'; not sure means a working target marked [to confirm]. Use the column's own words (product, not plan); a thin group is 'cannot say yet (only N orders)'. Order-number gaps go under Still open. No charts possible: give chart-ready tables. End by offering the exact inputs."
+      "how": "Line one: plain answer, or 'cannot answer yet' and why; budget leans are candidates, 'revenue only, no cost data'. Table region, product, quarter where columns allow; group blanks as '(blank)', left-out rows as 'Excluded' (orders, revenue). Exclude unfinished months; line one says which looks unfinished (order counts), asks if exported mid-month. Unmatched volunteered figure: ask; unsure means [to confirm]. Thin group: 'cannot say yet (only N orders)'. Keep any 'Cleaning changes' section. End: 'Still open', last line 'First action:'."
     },
     {
       "id": "theme",
@@ -76,16 +76,12 @@
       ],
       "produces": "board-deck.pptx",
       "checkpoint": true,
-      "how": "No .pptx possible: say so once in the plan, write board-deck.md as an outline with speaker notes (private text under each slide), called 'an outline to save as .pptx later', never simulated or 'in this setup'; in one line say to paste it into PowerPoint or Google Slides, and name the board date if given. Notes state only what the analysis shows: no trend wording a partial period contradicts, no disputes about the person's figures (those stay in Still open), do not say who asked. Any unconfirmed figure (such as an unsure target) carries [to confirm] on its slide and notes; gloss it once: 'needs your check before the board sees it'. Last slide: the decision line is the person's own question; mark only a budget lean [to confirm with cost per region]; state asks plainly. A budget that is not a target: offer it once as the sum to split. Offer a next autopilot only if it fits what they said. End with 'Still open', 'First action:' (ask finance to confirm the target, get cost per region, or re-export the unfinished month, then give it to me and I will update the deck), then the full folder path; nothing bracketed after."
+      "how": "Copy figures exactly from analysis.md (no new rounding, K/M or percentages; add any there first). Notes state only what it shows: no partial-period trends, no disputing their figures. Unconfirmed figures carry [to confirm] on slide and notes; gloss once. Last slide: their question as decision line; budget lean [to confirm with cost per region]. No .pptx: write board-deck.md (notes under each slide) for PowerPoint/Google Slides; say so in analysis.md. Keep analysis.md ending 'Still open', 'First action:'."
     }
   ],
-  "fallbacks": {
-    "analyse": [
-      "no extra skill: use the Python standard library csv module"
-    ]
-  },
+  "fallbacks": {},
   "first_prompt": "Run the data-to-board-deck autopilot. The question is: <my question>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "work-with-data",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -109,20 +105,20 @@
   "done_when": [
     {
       "id": "outputs-exist",
-      "check": "All four outputs exist and are non-empty: clean-data.xlsx, analysis.md, theme-choice.md, board-deck.pptx (or, if .pptx or .xlsx was impossible, the stated fallbacks clean-data.csv and board-deck.md, with the plan saying so once).",
-      "how_to_check": "Run ls -l in the output folder and confirm each file has size > 0; if a fallback name is present, grep the plan text for the one-line statement that .pptx/.xlsx was not possible.",
+      "check": "All four outputs exist and are non-empty: clean-data.xlsx, analysis.md, theme-choice.md, board-deck.pptx. If .xlsx or .pptx could not be made, clean-data.csv or board-deck.md stands in and a line in analysis.md says which format could not be made.",
+      "how_to_check": "Run ls -l in the output folder and confirm each file has size > 0; if clean-data.csv or board-deck.md is present instead, grep analysis.md for the line naming the .xlsx or .pptx that could not be made.",
       "kind": "file"
     },
     {
       "id": "clean-counts-match",
-      "check": "The cleaned table's row count equals the input row count minus the removals the cleaning list states with exact counts, and no cleaning change is listed without a number.",
-      "how_to_check": "Load the input data_file and clean-data.xlsx with python3 (openpyxl or pandas), count rows in each, and compare the difference to the counts in the cleaning change list.",
+      "check": "The cleaned table's row count equals the input row count minus the removals in the saved cleaning change list (the 'Changes' sheet of clean-data.xlsx, or the 'Cleaning changes' section of analysis.md with clean-data.csv), and every change listed has an exact count or the list says 'none'.",
+      "how_to_check": "With python3 (openpyxl, pandas or csv), count the rows in the input data_file and in the data sheet of clean-data.xlsx (or clean-data.csv), then compare the difference with the removal counts in the 'Changes' sheet (or the 'Cleaning changes' section of analysis.md).",
       "kind": "match"
     },
     {
       "id": "analysis-totals-match",
-      "check": "Region, product and quarter totals (orders and revenue) in analysis.md each sum to the revenue and order totals recomputed from clean-data.xlsx.",
-      "how_to_check": "Recompute group sums with python3 (pandas groupby, or csv module) on clean-data.xlsx and compare to each table in analysis.md; every figure must match exactly after rounding.",
+      "check": "analysis.md has a region, product and quarter table wherever the data's columns support it, and each table, including any 'Excluded' row (unfinished month or other rows left out) and '(blank)' group, sums to the order and revenue totals of the cleaned data.",
+      "how_to_check": "Recompute order and revenue totals and group sums with python3 (pandas or csv module) from clean-data.xlsx (or clean-data.csv); for each table in analysis.md, add its groups and 'Excluded' row and compare; figures must match exactly after rounding.",
       "kind": "match"
     },
     {
@@ -133,26 +129,26 @@
     },
     {
       "id": "unconfirmed-marked",
-      "check": "Every figure that is not confirmed (such as a working target) carries the literal text [to confirm] in analysis.md, in board-deck.pptx slide text and in its speaker notes, and no [to confirm] appears on a figure taken directly from the data.",
-      "how_to_check": "Extract text and notes from board-deck.pptx with python-pptx (or unzip and grep the slide and notesSlide XML); grep analysis.md, slides and notes for the target figure and for '[to confirm]' and compare locations.",
+      "check": "Every figure that is not confirmed (such as a working target) carries the literal text [to confirm] in analysis.md and in the slide text and speaker notes of board-deck.pptx (or board-deck.md), and no [to confirm] appears on a figure taken directly from the data.",
+      "how_to_check": "Extract slide text and notes from board-deck.pptx with python-pptx (or unzip and grep the XML), or read board-deck.md if it was used; grep analysis.md, slides and notes for the target figure and for '[to confirm]' and compare locations.",
       "kind": "content"
     },
     {
       "id": "deck-numbers-match",
       "check": "Every number shown on a slide or in the speaker notes appears in analysis.md or in the user's inputs (question, target); no figure is invented and no trend wording contradicts a partial period flagged in analysis.md.",
-      "how_to_check": "Extract all numbers from board-deck.pptx slides and notes with python-pptx, and grep each one in analysis.md and the user's input text; list any number with no match, and check the partial-period month is not described as a trend.",
+      "how_to_check": "Extract all numbers from slides and notes (board-deck.pptx with python-pptx, or board-deck.md), and grep each one in analysis.md and the user's input text; list any number with no match, and check the partial-period month is not described as a trend.",
       "kind": "match"
     },
     {
       "id": "deck-structure",
-      "check": "board-deck.pptx opens, has speaker notes on every slide, and its last slide states the user's own question as the decision line.",
-      "how_to_check": "Open the file with python-pptx: count slides, check each slide has a non-empty notes_slide text, and compare the last slide text with the question input.",
+      "check": "board-deck.pptx opens (or board-deck.md was used), has speaker notes on every slide, and its last slide states the user's own question as the decision line.",
+      "how_to_check": "Open board-deck.pptx with python-pptx (or read board-deck.md): count slides, check each has non-empty speaker notes, and compare the last slide text with the question input.",
       "kind": "format"
     },
     {
       "id": "closing-block",
-      "check": "The final message ends with 'Still open', then a line starting 'First action:', then the full output folder path, with nothing bracketed after the path.",
-      "how_to_check": "Read the last lines of the run's final message; grep for 'Still open' and 'First action:' in that order and check the last line is an absolute path that exists (ls) with no trailing [ ] text.",
+      "check": "analysis.md ends with a 'Still open' section followed by a last line starting 'First action:'.",
+      "how_to_check": "Read the end of analysis.md; grep -n for 'Still open' and 'First action:' and confirm they appear in that order and the last non-empty line starts 'First action:'.",
       "kind": "content"
     }
   ]

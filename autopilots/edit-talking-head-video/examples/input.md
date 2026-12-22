@@ -14,9 +14,11 @@ extra_platform: LinkedIn (EXAMPLE; optional, skip it for just the two standard f
 
 - `ffmpeg -version` shows 6.1 or newer, and `python3 --version` shows 3.10 or newer.
 - video-use is installed with its `helpers/` folder, and ffmpeg-skill is installed as the whole repo or plugin with its `scripts/` folder. The ffmpeg-skill ZIP from skillworld holds only its SKILL.md, so clone `kajisho5/ffmpeg-skill` too.
-- No ElevenLabs key? Give a transcript or .srt for this exact recording instead. With neither, the autopilot stops at step 1 and says what is missing; it will not make up captions.
+- No ElevenLabs key? Give a word-timed JSON transcript or an .srt for this exact recording instead; a plain text transcript without times is not enough. With neither, the autopilot stops at step 1 and says what is missing; it will not make up captions. With an .srt it cuts only between subtitle cues.
 - No Node.js, Remotion or AutoClip is needed: this job adds no animations.
 
 ## Files you should get (names only; contents come from a real run)
+
+All of them go in /Users/you/Videos/edit/ (EXAMPLE path: a folder named edit next to the video).
 
 cut-plan.md, edited-master.mp4, captions.srt, leveled-master.mp4, export-youtube.mp4, export-vertical.mp4, export-report.md (plus export-linkedin.mp4 in this example because LinkedIn was named).

@@ -2,6 +2,13 @@
 
 ## 2026-12-22
 
+- All 50 autopilots reviewed and their major problems fixed: clearer input questions, “done when” checks that can actually be met, and fewer places where a run could get stuck or state a guess as fact.
+- New autopilot check routine: `python3 scripts/autopilot_audit.py` finds likely defects, and saying “check the autopilots” runs the review steps in CLAUDE.md.
+- The “First ten customers” workflow is back: its weekly pipeline review now uses the `prospecting` skill, because `revops` left the final set.
+- Autopilot descriptions now count steps and installed skills separately.
+
+## 2026-12-22
+
 - 5 new skills found upstream
 - ➕ entered final set: `AgriciDaniel/claude-seo::seo-image-gen`
 - ➕ entered final set: `Jeffallan/claude-skills::terraform-engineer`

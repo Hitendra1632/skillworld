@@ -47,7 +47,7 @@
       ],
       "produces": "what-matters.md",
       "checkpoint": false,
-      "how": "Follow the skill's SKILL.md. Ask at most 2 plain questions, one at a time, none if inputs answer them. If time is evening-only, ask first when a daytime errand or call fits; record it under 'Time you have'. Then gift hand-over or post, guest arrival, work hours. Turn weekdays into dates; mark Christmas, Boxing Day, New Year, bank holidays [to confirm] with a 'May be shut' line. Use the person's own nouns ('reply to Priya', not 'invite'); never state unsaid facts (guests, school open): write [to confirm]. Top 3 from their signals; quote only typed words. Head: 'Starter = first tiny job of the day. [to confirm] = a gap only you can fill.'"
+      "how": "Follow the skill, but skip its confidence score, restate-and-yes gate and stop rule: save what-matters.md and go to step 2. Ask at most 2 questions, none if inputs answer; evening-only time: first ask when a daytime errand fits. Head: 'Plan starts: <weekday date>' and 'Starter = first tiny job of the day. [to confirm] = a gap only you can fill.' No number in free_time: 30 minutes a day, 'guess [to confirm]'. Use their nouns; unsaid facts and holidays get [to confirm]. Top 3; fewer than 3 items: list all, never add one."
     },
     {
       "id": "break-down",
@@ -59,7 +59,7 @@
       ],
       "produces": "small-steps.md",
       "checkpoint": true,
-      "how": "Follow the skill's SKILL.md: small ordered steps only; no files, tests or tasks/ folders. Top line: 'Repeat as needed: do this block once for each topic or part you have left.' Per item: steps of 5 to 30 minutes, a 'done looks like' line, smallest first step marked. Use only places, people and routines the person named; write neutral steps like 'Give the form to the school (when open) [to confirm]'. For send or post items, step 1 is checking the last date to send; end with the hand-over or post step. Dated item ready the day before. By-dates only as given, else 'deadline [to confirm]'. Unknown count: 'How many are left: [to confirm]'."
+      "how": "Follow the skill for small ordered steps only; no files, tests or tasks/ folders. Include a block for every todo_list item; never leave any for the person to repeat. Per item: 5 to 30 minute steps, a 'done looks like' line, smallest first step marked. Only their places, people and routines; else [to confirm]. Send or post items: check the last send date first, end with hand-over or post. Dated items ready a day early. Unknown date: 'deadline [to confirm]'; unknown count: 'How many are left: [to confirm]'."
     },
     {
       "id": "week-plan",
@@ -72,7 +72,7 @@
       ],
       "produces": "week-plan.md",
       "checkpoint": true,
-      "how": "Apply the skill's rules; never mention ADHD. Head: 'Written outline only: not added to any calendar'; if 30 min was assumed add 'This is a guess: tell me your real time and I will redo the week'. Each day: starter under 10 min, then steps; unfinished top-3 first. Calls, post-office and shop visits never go in an evening-only budget: use a stated daytime gap, else 'Needs daytime: <day> [to confirm]' outside the budget, naming the item at risk. A top-3 item with an unknown last date (e.g. last posting day): its date check is the Day 1 starter, before any packing; post it on the earliest daytime day. Dated items a day early. Bad day: 3 one-action steps, no calls. End week-plan.md with the one-line result, absolute folder, 'Your first job: <Day 1 starter>'. Final chat message: repeat result, folder, files and first job as the next action, then at most 3 urgent [to confirm] items; no Next-autopilot line."
+      "how": "Do not start i-have-adhd as a command: read its SKILL.md and apply it (file exists = installed). Never mention ADHD. Head: 'Written outline only: not added to any calendar', 'Plan starts: <weekday date>'. No number in free_time: 30 minutes, 'guess [to confirm]', 'This is a guess: tell me your real time and I will redo the week'. Days: starter, unfinished top-3 first, 'Budget total: N min'. Never exceed budget: list unfitted steps by item under 'Not this week'; dated item short: say so at top, with minutes. Calls and errands: stated daytime slot, else 'Needs daytime: <day> [to confirm]' outside budget. Top-3 item with unknown last date: Day 1 starter checks it; post earliest. Dates beyond the plan: 'Later dates'. Chat ends: first job, max 3 urgent [to confirm], no Next-autopilot line."
     }
   ],
   "fallbacks": {
@@ -87,7 +87,7 @@
     ]
   },
   "first_prompt": "Run the plan-my-week autopilot. Here is everything on my to-do list, in any order: <paste it here>",
-  "version": "1.0",
+  "version": "1.0.1",
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [],
@@ -101,8 +101,8 @@
     },
     {
       "id": "top-three-named",
-      "check": "what-matters.md names exactly 3 top priorities for the week, each taken from an item in the user's todo_list.",
-      "how_to_check": "Open what-matters.md, count the items under the top-3 heading (expect 3), and match each to a todo_list item in the user's inputs.",
+      "check": "what-matters.md names exactly 3 top priorities for the week, or every item if todo_list has fewer than 3, each taken from an item in the user's todo_list.",
+      "how_to_check": "Open what-matters.md, count the items under the top-3 heading (expect 3, or the number of todo_list items if fewer), and match each to a todo_list item in the user's inputs.",
       "kind": "count"
     },
     {
@@ -113,20 +113,20 @@
     },
     {
       "id": "no-invented-facts",
-      "check": "Every place, person, date and routine in the three files comes from the user's inputs; anything unstated is marked [to confirm].",
-      "how_to_check": "Compare each named place, person and date in the files against the user's inputs; grep for unmarked guesses (for example school, guest or shop-opening assumptions with no [to confirm]).",
+      "check": "Every place, person, date and routine in the three files comes from the user's inputs; anything unstated is marked [to confirm]. Calendar dates counted from the 'Plan starts:' line, and public holiday names marked [to confirm], are allowed.",
+      "how_to_check": "Read the 'Plan starts:' line in what-matters.md and week-plan.md (they must match) and check each calendar date counts correctly from it; compare other places, people, dates and routines with the user's inputs and look for unmarked guesses.",
       "kind": "content"
     },
     {
       "id": "fixed-dates-correct",
-      "check": "Every fixed date or time the user gave (deadline, appointment, shift, arrival) appears in week-plan.md on the correct weekday and date, and dated items are scheduled the day before.",
-      "how_to_check": "Open week-plan.md and the user's fixed_dates input, and check each given date and time appears on the matching day, with its prep step the day earlier.",
+      "check": "Each date or time the user gave that falls inside the plan's days appears in week-plan.md on the correct weekday and date, and any preparation step for it sits on an earlier day (or under 'Not this week' with the shortfall stated at the top). No prep step is needed if there is nothing to prepare or no earlier day. Given dates outside the plan are listed under 'Later dates'.",
+      "how_to_check": "Open week-plan.md and the user's fixed_dates input; check each date inside the days after 'Plan starts:' appears on that day with any prep step earlier, and find each date outside them under 'Later dates'.",
       "kind": "match"
     },
     {
       "id": "daily-starter-and-budget",
-      "check": "Each day in week-plan.md has a starter under 10 minutes listed first, and each day's total minutes does not exceed the user's stated free time (30 minutes a day if none was given, marked as a guess).",
-      "how_to_check": "Open week-plan.md, read each day's starter minutes (expect under 10) and add the day's step minutes; compare the total with the free_time input.",
+      "check": "Each day in week-plan.md lists a starter under 10 minutes first, and its free-time budget steps total no more than the user's free time that day (30 minutes, marked as a guess, if free_time gives no number). 'Needs daytime' lines, steps in a stated daytime slot (which must fit it) and fixed appointments or shifts are not counted. No todo_list item is missing: each is on a day or under 'Needs daytime', 'Later dates' or 'Not this week'.",
+      "how_to_check": "Open week-plan.md, read each day's starter minutes (expect under 10), add only the free-time budget steps, compare with 'Budget total: N min' and the free_time input, check daytime-slot steps fit their slot, and tick off every todo_list item.",
       "kind": "count"
     },
     {

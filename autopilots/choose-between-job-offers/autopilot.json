@@ -43,19 +43,19 @@
       ],
       "produces": "priorities.md",
       "checkpoint": true,
-      "how": "Follow the skill's SKILL.md; this step wins on conflict. Say once: no checking company claims, tax, legal or market-pay advice, no emails. Ask at most 4 questions, one at a time; gloss 'weights = how many of 100 points each thing gets'. Legend: [confirmed] typed number or ranking; [assumed] my guess; [to confirm] need your answer. A factor only mentioned without a number ('a bit', 'matters') or never mentioned gets at most 10 points, [assumed]. Never plug leftover points into a guessed factor to reach 100: give them to factors with typed numbers, or show an 'unallocated' line the person fills at the checkpoint. Ask once for a number for each of growth, time off, shares if they matter. Count every guessed point toward the >25 [assumed] check. Skipped situation: ask cover-3-months once. Weekday-only deadline: 'I cannot count days without today's date', ask once. At the checkpoint state how many of the 100 points are [assumed]."
+      "how": "This step overrides the skill. Say once: no claim-checking, tax, legal, market-pay advice or emails. Ask at most 4 questions, singly, including numbers for growth, time off and shares if they matter. Weights are points of 100. Tags: [confirmed] typed number/ranking; [assumed] guess; [to confirm] unanswered. Unnumbered factors get at most 10, [assumed]; leftovers go to numbered factors or 'unallocated'. Write priorities.md directly, ending 'Total: 100 points' and 'Assumed: N of 100 points'; state N."
     },
     {
       "id": "compare",
       "skill": "offer-comparison-analyzer",
-      "goal": "Compare the offers side by side: total yearly pay, perks, growth, risk and a weighted score (a 1 to 5 mark on each thing you care about, times how much it matters, added up).",
+      "goal": "Compare the offers side by side: total yearly pay, perks, growth, risk and a weighted score (a 1 to 5 mark on each thing you care about, averaged by how much it matters).",
       "takes": [
         "offers",
         "priorities.md"
       ],
       "produces": "offer-comparison.md",
       "checkpoint": true,
-      "how": "Use priorities.md weights and legend; if more than 25 points are [assumed], line 1: the lead comes from my guesses, not your stated wishes. Company names as typed. Cells only from pasted offers; untyped benefit is 'not stated', never 'none'. Name a promise only by its pasted source ('promised in a WhatsApp message you pasted'); never write 'not in writing', 'not in the contract' or 'not guaranteed' unless the person typed it. Marks: untyped or hedged 3; figure gap over 10% better 4, other 2; growth 3 unless a typed wish or differing titles; each non-3 quotes typed words. Score without 'unallocated' points and say so. Rows: start dates, notice, vs current pay if given. Within 0.1 'too close to call'; no recommendation. End 'Ask each company': one open question per top-weighted factor, about something not typed; if a promise matters, 'Can the raise be put in the offer letter?' [to confirm]."
+      "how": "Use priorities.md weights, not the skill's. Over 25 [assumed] points: line 1 says guesses drive the lead. Only pasted facts, else 'not stated', never 'none'. Show start dates, notice, current pay, shown sums (monthly x 12). Mark 3 if untyped, hedged, or growth without wish/title difference; figures over 10% apart: better 4, other 2. Score = sum(mark x points) / allocated points, 2 decimals. Gap under 0.1: 'too close to call'; never recommend. Quote promises' source. End 'Ask each company'."
     },
     {
       "id": "stress-test",
@@ -68,7 +68,7 @@
       ],
       "produces": "stress-test.md",
       "checkpoint": true,
-      "how": "Open with the legend. If a guessed weight (no typed number) changes the leader when set to 10 or lower, or more than 25 points are [assumed], line 1: the lead rests on my guess for [factor] ([N] points, not a number I typed). Name the favourite (leads by 0.1 or more, else 'none: too close to call'). Write: strongest case against (quote only a risk the person typed, or a figure gap), assumptions (typed facts; else an open question), what would change the answer, wait-or-decide. Describe a promise only by its pasted source; never write 'not in writing' or 'not guaranteed' unless typed; if the form matters, ask 'Can the raise be put in the offer letter?' [to confirm]. Test 1: smallest whole-point shift between two opposite-mark factors that flips the leader: 'The lead would flip only if [factor] carried N more weight points and [factor] N fewer'. Test 2 only for a factor with no typed words (favourite 1, other 5); else skip in one line. Deadline: if companies differ show both, ask which binds; count days only from a date or days left; skipped: 'Deadline not given. If either company can give a few extra days, ask for them.' End: 'Advice to think with, not a decision for you.'"
+      "how": "If a guessed weight cut to 10 flips the leader, or guesses exceed 25 points, line 1: 'The lead rests on my guess for [factor].' Flip line: 'The lead would flip only if N points moved from [factor] to [factor].', 'No two-factor point shift would flip the lead.' or 'Too close to call.' Favourite: 0.1+ lead, else 'none'. Case against (typed risk/figure gap), assumptions, what changes it, wait-or-decide, deadline. End 'Advice to think with, not a decision for you.'"
     },
     {
       "id": "memo",
@@ -82,15 +82,12 @@
       ],
       "produces": "decision-memo.docx",
       "checkpoint": false,
-      "how": "First person ('my notice'); 'not yet known' for gaps; no bracket tags; never 'I lean' or 'I choose' unless typed. Company names as typed. Only facts in the files, hedges kept; 'not stated' never becomes 'none'. Open with the flip sentence copied exactly from stress-test.md, then 'leads by X' ('too close to call' within 0.1); if stress-test.md line 1 says the lead rests on my guess, repeat it next. Weights: 'I set [factors] myself' only for typed numbers; else 'the weights are rough guesses I accepted'. Table figures exactly as offer-comparison.md, with start dates and my notice. Main risk: only a risk the person typed or a figure gap, ending 'which could mean ...'; name any promise only by its pasted source ('promised in a WhatsApp message I pasted'); never 'not in writing', 'not in the contract' or 'not guaranteed' unless typed. Exactly 3 questions, one question mark each, no 'and', each to one named company about something not typed (the raise: 'Can it be put in the offer letter?'). Body 10 pt+, table 9 pt+, under 350 words. No docx tooling: raw WordprocessingML or decision-memo.pdf; say which. Ask-for-a-few-days line only when stress-test.md says Deadline not given. Final reply: one-line result (with the lead-rests-on-my-guess clause when it applies); folder path; 3 lines of summary; Next step = the three questions, each a few words with its company; 'Still open' (an unconfirmed promise is 'to confirm', not 'not in writing'); then: 'I can draft the emails to both companies from the three questions.'"
+      "how": "First person; no bracket tags; gaps 'not yet known'; names as typed; file facts only. Open with stress-test.md's flip line exactly, then any guess warning and, unless too close, 'X leads by Y'. Untyped weights: 'rough guesses I accepted'. Table: offer-comparison.md's, plus notice. Cite promises' pasted source; never 'not in writing' or untyped 'I choose'. Under 350 words; 10pt, table 9pt; 3 single questions naming companies, no 'and'. No docx tooling: PDF. Reply: result, folder, questions, open items; offer drafts."
     }
   ],
   "fallbacks": {
     "memo": [
       "pdf"
-    ],
-    "stress-test": [
-      "andreessen"
     ]
   },
   "done_when": [
@@ -103,8 +100,8 @@
     {
       "id": "no-unmarked-gaps",
       "kind": "content",
-      "check": "Every unknown number or fact in priorities.md, offer-comparison.md and stress-test.md is tagged [to confirm]; the memo has no bracket tags and writes 'not yet known' for gaps.",
-      "how_to_check": "grep -n for blank cells, 'TBD' and '?' in the three .md files and check each gap carries [to confirm]; extract memo text (unzip -p decision-memo.docx word/document.xml) and grep for '[' and ']' (expect none)."
+      "check": "Every gap or guess in priorities.md, offer-comparison.md and stress-test.md is visibly marked: a cell reading 'not stated' or 'not yet known' counts as marked, no table cell is blank or 'TBD' (a header corner aside), and guessed values carry [assumed] or [to confirm]; question lines are exempt. The memo has no bracket tags and writes 'not yet known' for gaps.",
+      "how_to_check": "grep -n the three .md files for empty table cells and 'TBD' (expect none apart from a header corner); extract memo text (unzip -p decision-memo.docx word/document.xml, strip tags) and grep for '[' and ']' (expect none)."
     },
     {
       "id": "weights-sum-100",
@@ -115,26 +112,26 @@
     {
       "id": "figures-match-inputs",
       "kind": "match",
-      "check": "Every pay, bonus, notice, start-date and commute figure in offer-comparison.md appears in the user's pasted offers; untyped benefits read 'not stated', never 'none'; company names are spelled as typed.",
-      "how_to_check": "Compare each figure and company name in offer-comparison.md against the offers input with grep; grep -i for 'none' and 'not in writing|not in the contract|not guaranteed' and confirm each hit is backed by the user's own typed words."
+      "check": "Every pay, bonus, notice, start-date and commute figure in offer-comparison.md appears in the user's pasted offers, or is a total or difference with its sum shown beside it (for example '5,000 x 12 = 60,000' or 'base + bonus') whose operands come from the offers (12 for monthly pay aside); untyped benefits read 'not stated', never 'none'; company names are spelled as typed.",
+      "how_to_check": "grep each figure and company name in offer-comparison.md against the offers input; recompute each shown sum with python3; grep -i for 'none' and 'not in writing|not in the contract|not guaranteed' and confirm each hit is backed by the user's own typed words."
     },
     {
       "id": "score-arithmetic",
       "kind": "match",
-      "check": "Each weighted score in offer-comparison.md equals the sum of mark times weight over all factors; a gap under 0.1 is labelled 'too close to call' with no recommendation, and the file ends with an 'Ask each company' section.",
+      "check": "Each weighted score in offer-comparison.md equals sum(mark x points) / allocated points (100 minus any 'unallocated' points), shown to 2 decimals on the same scale as the marks; a gap under 0.1 on that scale is labelled 'too close to call' with no recommendation, and the file ends with an 'Ask each company' section.",
       "how_to_check": "Recompute each offer's weighted score from the marks and weights with python3 and compare to the file; grep for 'too close to call' when gap is under 0.1 and for 'Ask each company'."
     },
     {
       "id": "stress-test-parts",
       "kind": "content",
-      "check": "stress-test.md contains the flip sentence ('The lead would flip only if ...') or states the lead is too close to call, names a favourite or 'none', gives a wait-or-decide line and a deadline line, and ends with 'Advice to think with, not a decision for you.'",
+      "check": "stress-test.md contains one flip line ('The lead would flip only if ...', 'No two-factor point shift would flip the lead.' or 'Too close to call.'), names a favourite or 'none', gives a wait-or-decide line and a deadline line, and ends with 'Advice to think with, not a decision for you.'",
       "how_to_check": "grep stress-test.md for each of those phrases and confirm the last line matches exactly."
     },
     {
       "id": "memo-format",
       "kind": "length",
-      "check": "decision-memo is under 350 words, has exactly 3 questions each with one question mark and no 'and', and opens with the flip sentence copied exactly from stress-test.md.",
-      "how_to_check": "Extract text (unzip -p decision-memo.docx word/document.xml, strip tags) and wc -w; count '?' characters in the questions section; diff the opening sentence against the flip sentence in stress-test.md."
+      "check": "decision-memo is under 350 words, has exactly 3 questions each with one question mark and no 'and', and opens with the flip line copied exactly from stress-test.md.",
+      "how_to_check": "Extract text (unzip -p decision-memo.docx word/document.xml, strip tags) and wc -w; count '?' characters in the questions section; diff the opening sentence against the flip line in stress-test.md."
     },
     {
       "id": "memo-fonts-and-table",
@@ -144,7 +141,7 @@
     }
   ],
   "first_prompt": "Run the choose-between-job-offers autopilot. My offers are: <paste each offer>. Savings and who depends on me (optional): <...>. Deadline (optional): <...>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "get-hired",
   "difficulty": "starter",
   "related": [

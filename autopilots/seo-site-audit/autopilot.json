@@ -6,7 +6,8 @@
   "time_estimate": "40 min (less if your site cannot be opened)",
   "needs": [
     "internet access",
-    "code execution (optional; if the skill helper scripts are missing, fetch pages directly)"
+    "code execution (optional; if the skill helper scripts are missing, fetch pages directly)",
+    "a browser tool (optional; without it speed and phone view are not measured)"
   ],
   "inputs": [
     {
@@ -41,7 +42,7 @@
     {
       "id": "audit",
       "skill": "seo-audit",
-      "goal": "Find why the site lost traffic or is not ranking. 'Do this first' is exactly one action, never a choice. If what_changed names a move, redesign or new address, it is the old-address test: type three old page addresses and see whether each lands on the right new page (a redirect sends an old address to the new one). Otherwise it is the Search Console check, unless search_console is a plain yes ('yes i think' is not sure): sign in with the Google account you or your helper would have used; if your shop is listed at search.google.com/search-console you have it; else Google asks you to prove the site is yours [to confirm on Google's page]; choose the whole web address, ask the helper first. Reports stay empty for days. The other action goes under 'Do this second'; the old-address test goes under 'If you learn something was moved'.",
+      "goal": "Find why the site lost traffic or is not ranking. 'Do this first' is exactly one action, never a choice. If what_changed names a move, redesign or new address, it is the old-address test: type up to three old page addresses and see whether each lands on the right new page (a redirect sends an old address to the new one). Wherever that test appears, say where to find old addresses (links in past emails or social posts, browser history or bookmarks, printed material) and add 'if you find none, ask whoever moved the site for a list of old page addresses'; never guess or construct one. Otherwise it is the Search Console check (no 'if'). If search_console is a plain yes ('yes i think' is not sure), it is: open Search Console and see which pages Google says it cannot find or list [to confirm on Google's page]. If not, it is: sign in with the Google account used for the shop (yours, unless a helper set it up); if your shop is listed at search.google.com/search-console you have it; else Google asks you to prove the site is yours [to confirm on Google's page]; choose the whole web address, ask the helper first. Reports stay empty for days. The other action goes under 'Do this second'; the old-address test goes under 'If you learn something was moved'.",
       "takes": [
         "website_url",
         "what_changed",
@@ -50,7 +51,7 @@
       ],
       "produces": "audit.md",
       "checkpoint": true,
-      "how": "Ask the inputs word for word; never echo /admin, /wp-admin or /login addresses. 'What you told me' restates her first message; skipped is 'not answered'. If the fetch fails, retry with and without www and https, then ask for the address; still failing, write 'I could not open it from here, so I cannot say whether Google can find and list your pages.' If what_changed is skipped, 'Do this first' is the Search Console check, no 'if'. Table 'Pages used by later steps' from key_pages."
+      "how": "Ask inputs verbatim; never echo /admin, /wp-admin or /login addresses. 'What you told me' restates them; skipped is 'not answered'. Fetch fails: try with and without www and https, then ask for the address; still failing, write 'I could not open it from here, so I cannot say whether Google can find and list your pages.' Table 'Pages used by later steps' (page, keyword): the named product; home page only if opened; neither, one [to confirm] row. Keyword [to confirm] unless user or page gave it."
     },
     {
       "id": "technical",
@@ -62,18 +63,18 @@
       ],
       "produces": "technical.md",
       "checkpoint": false,
-      "how": "If the site could not be opened, write at most 8 'Check yourself' lines and say this is a checklist, not a result; skip the old-address check if audit.md holds it. Say what to do with each result ('low phone score: send the page to whoever helped you with the move'). Say 'whether Google can find and list your pages', not crawling, indexing or redirect rules. No claims about the browser lock icon. Menu path only from a named source page [to confirm]. Gloss each tool name once with an example. No numbers, limits or generic advice. Plan: max five terms the files use, each with a one-line example."
+      "how": "Unopenable site: max 8 'Check yourself' lines, a checklist, not a result; skip the old-address check if audit.md has it. Else, for speed, phone view and security headers, say what you ran and saw; no tool: 'not measured' plus one 'Check yourself' step, never judged from page text. Say what to do with each result. Say 'find and list your pages', not crawling or indexing. Gloss tool names. No lock-icon claims, unmeasured numbers or generic advice. Menu paths need a named source [to confirm]. Plan: max five terms, with examples."
     },
     {
       "id": "briefs",
       "skill": "seo-content-brief",
-      "goal": "Write briefs for the three pages named in 'Pages used by later steps' in audit.md.",
+      "goal": "Write a brief for each page in 'Pages used by later steps' in audit.md (often just the one product); never add a page to reach a number.",
       "takes": [
         "audit.md"
       ],
       "produces": "content-briefs.md",
       "checkpoint": false,
-      "how": "Use only pages and keywords in the audit table; 'Ideas for later' only if it names a page. If the table is [to confirm], write one short template with generic headings (what it is, what you offer, shipping, care) marked [ADD]; do not infer product type from the address. Gloss title tag (e.g. 'Shop name | Page topic') and meta description once. No live research; volumes and word counts [to confirm]. If the site could not be opened and key_pages is skipped, the plan states 'briefs and schema will be blank forms' as fact, names items by file, and ends with only 'Shall I go ahead?'. After the audit.md checkpoint ask once: 'Run the rest as blank forms, or stop here and return with a product page address, price and description, or a working address?'"
+      "how": "Only the audit table's pages and keywords; 'Ideas for later' only if it names a page. Only a [to confirm] row: one generic template (what it is, offer, shipping, care) marked [ADD]; never guess product type from an address. Gloss title tag ('Shop name | Page topic') and meta description once. No live research; volumes, word counts [to confirm]. Unopenable and key_pages skipped: plan says 'briefs and schema will be blank forms', by file, ending 'Shall I go ahead?'; after the audit checkpoint ask once: 'Run blank forms, or return with a product page address, price and description, or a working address?'"
     },
     {
       "id": "schema",
@@ -106,7 +107,7 @@
     ]
   },
   "first_prompt": "Run the seo-site-audit autopilot for: <my website address>. If you cannot open the site, still give me a plan from my description and say clearly what you could not check.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "market-and-grow",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -126,8 +127,8 @@
     },
     {
       "id": "do-this-first-single",
-      "check": "audit.md has a 'Do this first' section containing exactly one action, with no 'or' choice and no second action.",
-      "how_to_check": "Open audit.md, find the 'Do this first' heading and count the actions under it (must be 1); grep -n -i ' or ' within that section.",
+      "check": "audit.md has a 'Do this first' section containing exactly one action, with no choice between two different actions and no second action. Sub-steps of that action (signing in, finding old addresses, what to do if none are found) count as part of it.",
+      "how_to_check": "Open audit.md and read the whole 'Do this first' section: count the actions (must be 1) and fail it if it offers a choice between two different actions. Judge by reading; the word 'or' on its own is not a failure.",
       "kind": "count"
     },
     {
@@ -162,8 +163,8 @@
     },
     {
       "id": "unopenable-site-honest",
-      "check": "If the site could not be opened, the files say so (audit.md contains 'I could not open it from here', technical.md has at most 8 'Check yourself' lines, schema-fixes.md says it is a blank form, sitemap-notes.md says nothing here is measured); otherwise no file contains those phrases.",
-      "how_to_check": "grep -n -i 'could not open it from here|blank form|nothing here is measured' across the outputs and count lines under 'Check yourself' in technical.md.",
+      "check": "If the site could not be opened, the files say so (audit.md contains 'I could not open it from here', technical.md has at most 8 'Check yourself' lines, schema-fixes.md says it is a blank form, sitemap-notes.md says nothing here is measured). If it opened, no file contains 'could not open it from here', 'blank form' or 'nothing here is measured'.",
+      "how_to_check": "In seo-site-audit-output/ run grep -n -i -E 'could not open it from here|blank form|nothing here is measured' audit.md technical.md content-briefs.md schema-fixes.md sitemap-notes.md, and for an unopened site count the 'Check yourself' lines in technical.md.",
       "kind": "content"
     }
   ]

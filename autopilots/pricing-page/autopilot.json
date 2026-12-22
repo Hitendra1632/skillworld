@@ -44,7 +44,7 @@
     {
       "id": "plan",
       "skill": "pricing",
-      "goal": "Choose what you charge for, 2 or 3 plans, and a first price for each.",
+      "goal": "Choose what you charge for, 2 or 3 plans (or the number the person asks for), and a first price for each.",
       "takes": [
         "product_brief",
         "current_customers",
@@ -53,7 +53,7 @@
       ],
       "produces": "pricing-plan.md",
       "checkpoint": true,
-      "how": "Write pricing-plan.md directly, no web search. Label prices 'starting price, not final'. Give every plan its own basis line ('Solo: <basis>. Team: <basis>'). Say 'a little under X' only if the number really is under X; otherwise 'my guess, no basis [to confirm]'. Never stretch one competitor number to a far-off plan. Quote only typed words; a hedged answer stays [to confirm: you said \"I think\"]; unknown traffic is 'unknown'. Who pays: only if typed, else [to confirm: who pays you?]. Plan audiences from the brief only; size boundaries typed numbers only. Say once what [to confirm] means."
+      "how": "Write pricing-plan.md, no web search. Label prices 'starting price, not final'. Per-plan basis from typed facts, else 'my guess, no basis [to confirm]'; 'under X' only if true; don't stretch competitor prices. Keep typed hedges. Audiences from brief, sizes typed only. Unbriefed features, untyped trials, discounts or limits: '[to confirm: does this exist?]'. Untyped payer: '[to confirm: who pays you?]'. Asked for 1 or 4+ plans: advise once, comply, write 'you asked for N plans'. Explain [to confirm] once."
     },
     {
       "id": "guarantee",
@@ -65,7 +65,7 @@
       ],
       "produces": "guarantee.md",
       "checkpoint": true,
-      "how": "Show guarantee.md first, with refund, cancel-any-time, monthly/yearly and fees all '[to confirm: not asked yet]'. Ask the four together; question 1: 'Will you offer a refund? If yes, how many days, counted from when (day they pay, sign up, first use)?' '14 days i guess' becomes 'within 14 days [to confirm: 14 days of what?] [to confirm: you said \"I guess\"]'; 'of paying' or 'from sign-up' only once typed. Compare refund lines with the typed answer before showing. Added worries: 'assumption: buyers may ask this'."
+      "how": "Show guarantee.md first: refund, cancel-any-time, monthly/yearly and fees all '[to confirm: not asked yet]'. Ask the four together, first: 'Will you offer a refund? If yes, how many days, counted from when (pay, sign-up, first use)?' '14 days i guess' becomes 'within 14 days [to confirm: 14 days of what?] [to confirm: you said \"I guess\"]'; start point only once typed. Untyped feature in answers: '[to confirm: does this exist?]'. Added worries: 'assumption: buyers may ask this'."
     },
     {
       "id": "copy",
@@ -78,7 +78,7 @@
       ],
       "produces": "pricing-page-copy.md",
       "checkpoint": true,
-      "how": "Write pricing-page-copy.md plus one plain situation line; notes go in chat. Say once that [NEED: ...] marks proof only the person can supply. Use only facts from the files and brief; invent no counts or testimonials. Every sentence restating a refund, guarantee or price, including Questions and comparison cells, carries the same start point, number and [to confirm] hedge as guarantee.md and pricing-plan.md. Keep unconfirmed basis or billing period out of the headline. Pick-line: confirmed boundaries only, else 'Pick by how many staff use it [to confirm: where Small ends]'. Reread for fragments like 'within 14 days .' before showing."
+      "how": "Write pricing-page-copy.md plus one plain situation line; notes go in chat. [NEED: ...] marks proof only the person can supply; say so once. Invent no facts, counts or testimonials. Every restatement of refund, guarantee, price, feature, trial or discount (Questions, comparison cells, buttons like 'Start free trial') keeps its number, start point and [to confirm] marker. No unconfirmed basis or billing period in headline. Pick-line: confirmed boundaries only, else '[to confirm: where plans split]'. Reread for fragments."
     },
     {
       "id": "test",
@@ -91,7 +91,7 @@
       ],
       "produces": "price-test-plan.md",
       "checkpoint": false,
-      "how": "Write price-test-plan.md in plain English: one question, versions, what to count, how many people, when to stop. Keep hedges and unknowns as given; unknown traffic is never zero. If traffic is given, ask whether sign-ups are paid or free. If blank, unknown or customers few: name no counts, say a page test needs far more visitors, plan 10 to 15 conversations asking 'would you choose a plan today: yes, maybe or no?' before showing prices. Never invent a second price. Offer nothing beyond the four files. Final message, one item per line: Result (one line, at most 3 hedges named) / Folder / Files / Open (each [to confirm] once) / First thing to do (one concrete action) / One decision / Next autopilots: customer-interview-kit and competitor-teardown, saying which first. A bare 'yes' to a Next autopilot: ask which."
+      "how": "Write price-test-plan.md: one question, versions, what to count, sample size, when to stop. Keep markers; unknown isn't zero. Paid/free unstated: ask. Blank, unknown or few customers: no visitor counts, page tests need far more; plan 10 to 15 conversations (if they ask another number, use it) asking 'would you choose a plan today: yes, maybe or no?' before showing prices. No second price, no extras. End, briefly: result, folder, files, open markers, first action, decision, next (customer-interview-kit, competitor-teardown; which first)."
     }
   ],
   "fallbacks": {
@@ -109,20 +109,20 @@
     },
     {
       "id": "plans-count-and-basis",
-      "check": "pricing-plan.md lists 2 or 3 plans, each with a first price labelled 'starting price, not final' and its own basis line.",
-      "how_to_check": "Open pricing-plan.md; count plan rows (must be 2 or 3); grep -i 'starting price' and confirm every plan has a price and a basis statement.",
+      "check": "pricing-plan.md lists 2 or 3 plans, or the number the person asked for, each with a first price labelled 'starting price, not final' (on its line or in the table heading) and its own basis line.",
+      "how_to_check": "Open pricing-plan.md and count plan rows: 2 or 3, unless the goal or answers ask for another number; then it must be that number and the file says 'you asked for N plans'. grep -i 'starting price' and confirm every plan has a price and a basis statement.",
       "kind": "count"
     },
     {
       "id": "no-unmarked-guesses",
-      "check": "Every competitor price, refund period, billing period and 'who pays' statement not typed by the user is followed by a [to confirm] marker.",
-      "how_to_check": "grep -n for numbers/currency and 'refund|days|per month|yearly' in the four files and compare each against the user's inputs; any value not in the inputs must have [to confirm] on the same line.",
+      "check": "Every claimed fact the person did not type (competitor price; refund, cancel or fee terms; billing period; who pays; product feature, free trial, yearly discount; customer count or quote) carries a [to confirm] or [NEED: ...] marker, buttons included.",
+      "how_to_check": "grep -n -i 'refund|cancel|fee|days|month|year|trial|discount' the four files, also read plan features and buttons, and compare with inputs and checkpoint answers. A hit counts only where the line states it as fact; the marker must be on that line. Exempt: proposed prices labelled 'starting price, not final' (line or table heading), with their billing period inside pricing-plan.md, and those amounts repeated; proposed plan limits marked as proposals; the 10 to 15 conversation count; list numbers; headings.",
       "kind": "content"
     },
     {
       "id": "no-invented-facts",
-      "check": "The files contain no customer counts, testimonials or competitor numbers that are absent from the user's inputs.",
-      "how_to_check": "grep the files for digits, quotes and names; cross-check each against the inputs text; every one must appear in the inputs or be marked [NEED: ...] or [to confirm].",
+      "check": "No file states a customer count, testimonial, named customer or competitor number that the person did not type, unless it is marked [NEED: ...] or [to confirm].",
+      "how_to_check": "grep the files for digits, quotes and names; compare each one used as a customer count, testimonial, customer name or competitor number with the inputs and checkpoint answers. Not hits: proposed prices labelled 'starting price, not final', proposed plan limits marked as proposals, the 10 to 15 conversation count and its script question, list numbering, headings.",
       "kind": "match"
     },
     {
@@ -139,13 +139,13 @@
     },
     {
       "id": "test-plan-fits-traffic",
-      "check": "price-test-plan.md names one question, versions, what to count, how many people and when to stop; with unknown or blank traffic it names no visitor counts and plans 10 to 15 conversations, and invents no second price.",
-      "how_to_check": "Open price-test-plan.md and the traffic input; if traffic is blank or 'don't know', grep for visitor numbers (expect none) and for '10' and '15' conversations; confirm no price appears that is not in pricing-plan.md.",
+      "check": "price-test-plan.md names one question, versions, what to count, how many people and when to stop; with unknown or blank traffic it names no visitor counts and plans 10 to 15 conversations (or the number the person asked for), and invents no second price.",
+      "how_to_check": "Open price-test-plan.md and the traffic input; if traffic is blank or 'don't know', grep for visitor numbers (expect none) and for '10' and '15' conversations (or the number the person asked for); confirm no price appears that is not in pricing-plan.md.",
       "kind": "content"
     }
   ],
   "first_prompt": "Run the pricing-page autopilot. My product is: <describe what you sell and who buys it>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [

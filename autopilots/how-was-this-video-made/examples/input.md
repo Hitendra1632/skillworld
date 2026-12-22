@@ -12,6 +12,6 @@ language: English
 
 ## Before you start
 
-- You need a terminal, Python 3.10 or newer and ffmpeg. The autopilot checks them first and asks before installing the free rea-video tool.
+- You need a terminal and ffmpeg. The free rea-video tool also needs Python 3.10 or newer; the autopilot checks first and asks before installing it. Without it you get a rougher report made with ffmpeg alone.
 - No API key is needed. The autopilot does not send your video anywhere, and it does not run any paid video generator.
 - Use a video you are allowed to study. The plan is to remake the style with your own footage, not to copy the original.
