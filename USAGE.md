@@ -7,22 +7,21 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| ab-test-readout.zip | 1 | 1 | 1 |
-| ad-creative-set.zip | 1 | 1 | 1 |
-| api-docs-from-code.zip | 1 | 1 | 1 |
-| app-store-launch-kit.zip | 1 | 1 | 1 |
-| architecture-diagram-pack.zip | 1 | 1 | 1 |
-| autopilot-connect.zip | 1 | 1 | 1 |
-| autopilot-judge.zip | 1 | 1 | 1 |
-| big-purchase-decision.zip | 1 | 1 | 1 |
-| brand-kit.zip | 1 | 1 | 1 |
-| browser-game-prototype.zip | 1 | 1 | 1 |
+| ab-test-readout.zip | 0 | 0 | 0 |
+| ad-creative-set.zip | 0 | 0 | 0 |
+| api-docs-from-code.zip | 0 | 0 | 0 |
+| app-store-launch-kit.zip | 0 | 0 | 0 |
+| architecture-diagram-pack.zip | 0 | 0 | 0 |
+| autopilot-ab-test-readout.zip | 0 | 0 | 0 |
+| autopilot-ad-creative-set.zip | 0 | 0 | 0 |
+| autopilot-api-docs-from-code.zip | 0 | 0 | 0 |
+| autopilot-app-store-launch-kit.zip | 0 | 0 | 0 |
+| autopilot-architecture-diagram-pack.zip | 0 | 0 | 0 |
 
 ## Top workflows
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| ml-pipeline-workflow.zip | 1 | 1 | 1 |
 | codebase-health-workflow.zip | 0 | 0 | 0 |
 | content-engine-workflow.zip | 0 | 0 | 0 |
 | first-ten-customers-workflow.zip | 0 | 0 | 0 |
@@ -32,6 +31,7 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | flow-freelance-launch.zip | 0 | 0 | 0 |
 | flow-from-prototype-to-production.zip | 0 | 0 | 0 |
 | flow-idea-to-shipped-app.zip | 0 | 0 | 0 |
+| flow-raise-a-seed-round.zip | 0 | 0 | 0 |
 
 ## Top packs
 
@@ -52,16 +52,16 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| ab-testing.zip | 1 | 1 | 1 |
-| accessibility-engineering.zip | 1 | 1 | 1 |
-| ad-creative.zip | 1 | 1 | 1 |
-| aeon.zip | 1 | 1 | 1 |
-| agent-development.zip | 1 | 1 | 1 |
-| agent-self-evaluation.zip | 1 | 1 | 1 |
-| ai-behavior-trees-utility-ai.zip | 1 | 1 | 1 |
-| ai-security.zip | 1 | 1 | 1 |
-| ai-seo.zip | 1 | 1 | 1 |
-| ai-writing-detector.zip | 1 | 1 | 1 |
+| springboot-security.zip | 1 | 1 | 1 |
+| vpe-advisor.zip | 1 | 1 | 1 |
+| 13c-metabolic-flux.zip | 0 | 0 | 0 |
+| 3d-web-experience.zip | 0 | 0 | 0 |
+| ab-testing.zip | 0 | 0 | 0 |
+| accessibility-engineering.zip | 0 | 0 | 0 |
+| ad-creative.zip | 0 | 0 | 0 |
+| aeon.zip | 0 | 0 | 0 |
+| agent-development.zip | 0 | 0 | 0 |
+| agent-self-evaluation.zip | 0 | 0 | 0 |
 
 ## Connecting your tools (optional)
 
