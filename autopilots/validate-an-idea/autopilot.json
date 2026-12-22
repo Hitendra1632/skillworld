@@ -37,7 +37,8 @@
       "skill": "interview-me",
       "goal": "Ask questions one at a time until the idea is clear.",
       "takes": [
-        "idea"
+        "idea",
+        "conn:google-drive"
       ],
       "produces": "clarified-idea.md",
       "checkpoint": true,
@@ -49,7 +50,8 @@
       "goal": "Check demand, pricing and risks before any building.",
       "takes": [
         "clarified-idea.md",
-        "customer_notes"
+        "customer_notes",
+        "conn:google-analytics"
       ],
       "produces": "demand-check.md",
       "checkpoint": true,
@@ -149,7 +151,7 @@
     }
   ],
   "first_prompt": "Run the validate-an-idea autopilot for: <my idea>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "start-and-validate",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -179,6 +181,61 @@
       "feeds": {
         "clarified-idea.md": "product_brief"
       }
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Uses your notes and customer messages.",
+      "required": false,
+      "without_it": "Asks you the questions it needs.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "kind": "connector",
+      "unlocks": "Uses real visits if you already have a page.",
+      "required": false,
+      "without_it": "Looks for public signs of demand.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_analytics",
+          "google-analytics",
+          "ga4"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Analytics and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Analytics if it is listed, then Connect."
+      },
+      "privacy": "Reads traffic and event totals for the period you choose."
     }
   ]
 }

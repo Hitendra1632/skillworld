@@ -215,3 +215,7 @@ details.skillmd{margin:30px 0}details.skillmd summary{cursor:pointer;font:600 1.
 section.sec{padding:0}
 @media(max-width:600px){.cmd.sm code{white-space:normal;overflow-wrap:anywhere;font-size:.8rem}.startrow .cmd{width:100%}}
 .mock-search{white-space:nowrap}
+
+.with{margin:10px 0}.with .lbl{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px}
+ul.conns{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}ul.conns li{font-size:.82rem;font-weight:500;background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:3px 10px}ul.conns li.need{background:var(--acc-soft);color:var(--acc-fg);border-color:transparent}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}.conntable{border-collapse:collapse;min-width:760px;font-size:.9rem}.conntable th,.conntable td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}.conntable ul{margin:0;padding-left:16px}

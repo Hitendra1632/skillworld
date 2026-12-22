@@ -13,6 +13,12 @@ From a feature request to a spec, plan, tested code, review, PR text and launch 
 5. **pr** (mattpocock): Write a clear pull request description.
 6. **shipping-and-launch** (addyosmani): Prepare the launch checklist and rollback plan.
 
+## Works better connected (optional)
+
+- **GitHub**: Reads the issue and opens the change against the real repo. Without it: Works in the local folder and writes the pull request text to a file.
+- **Sentry**: Checks the area for existing errors. Without it: Reviews the code alone.
+- **Notion, Linear or Todoist**: Takes the feature details from your tracker. Without it: Uses your feature request.
+
 ## Done when
 
 Every check must hold before the job counts as done:

@@ -23,11 +23,16 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "enum": ["1"]
+      "enum": [
+        "1"
+      ]
     },
     "kind": {
       "type": "string",
-      "enum": ["autopilot", "workflow-stage"]
+      "enum": [
+        "autopilot",
+        "workflow-stage"
+      ]
     },
     "slug": {
       "type": "string",
@@ -72,7 +77,12 @@
     },
     "judge": {
       "type": "object",
-      "required": ["name", "version", "mode", "independent"],
+      "required": [
+        "name",
+        "version",
+        "mode",
+        "independent"
+      ],
       "properties": {
         "name": {
           "type": "string",
@@ -83,7 +93,11 @@
         },
         "mode": {
           "type": "string",
-          "enum": ["separate-subagent", "fresh-pass", "self-check"]
+          "enum": [
+            "separate-subagent",
+            "fresh-pass",
+            "self-check"
+          ]
         },
         "independent": {
           "type": "boolean",
@@ -97,7 +111,12 @@
       "maxItems": 8,
       "items": {
         "type": "object",
-        "required": ["id", "check", "verdict", "evidence"],
+        "required": [
+          "id",
+          "check",
+          "verdict",
+          "evidence"
+        ],
         "properties": {
           "id": {
             "type": "string",
@@ -109,7 +128,11 @@
           },
           "verdict": {
             "type": "string",
-            "enum": ["pass", "fail", "cant_check"]
+            "enum": [
+              "pass",
+              "fail",
+              "cant_check"
+            ]
           },
           "evidence": {
             "type": "string",
@@ -132,7 +155,10 @@
     },
     "judge_verdict": {
       "type": "string",
-      "enum": ["PASS", "FAIL"]
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
     },
     "retries": {
       "type": "integer",
@@ -144,7 +170,12 @@
       "maxItems": 2,
       "items": {
         "type": "object",
-        "required": ["attempt", "steps_rerun", "failed_checks", "notes"],
+        "required": [
+          "attempt",
+          "steps_rerun",
+          "failed_checks",
+          "notes"
+        ],
         "properties": {
           "attempt": {
             "type": "integer",
@@ -173,11 +204,17 @@
     },
     "user_answer": {
       "type": "object",
-      "required": ["answer"],
+      "required": [
+        "answer"
+      ],
       "properties": {
         "answer": {
           "type": "string",
-          "enum": ["yes", "no", "not_asked"]
+          "enum": [
+            "yes",
+            "no",
+            "not_asked"
+          ]
         },
         "why": {
           "type": "string",
@@ -187,8 +224,43 @@
     },
     "final_verdict": {
       "type": "string",
-      "enum": ["PASS", "FAIL"],
+      "enum": [
+        "PASS",
+        "FAIL"
+      ],
       "description": "PASS only if judge_verdict is PASS and the person said yes."
+    },
+    "connections": {
+      "type": "object",
+      "description": "Connection ids only, never data. Written by autopilot-connect.",
+      "required": [
+        "used",
+        "offered_and_skipped",
+        "not_available"
+      ],
+      "properties": {
+        "used": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "offered_and_skipped": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "not_available": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        }
+      }
     }
   }
 }

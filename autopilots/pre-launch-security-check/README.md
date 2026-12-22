@@ -10,6 +10,11 @@ Review your own web app's code for common security problems, get a fix list with
 2. **secure-code-guardian** (Jeffallan): Turn the findings into a fix list ordered by how much harm each could do, with the smallest fix for each.
 3. **security-and-hardening** (addyosmani): Write a short checklist to tick off on launch day, tied to what was found.
 
+## Works better connected (optional)
+
+- **GitHub**: Also checks repo settings and past commits for leaked secrets. Without it: Checks the local folder.
+- **Vercel, Netlify, Cloudflare or AWS**: Checks your real deployment settings. Without it: Asks how and where you will launch.
+
 ## Done when
 
 Every check must hold before the job counts as done:

@@ -7,6 +7,10 @@ description: Take an app idea through spec, architecture, building in tested sli
 
 Take an app idea through spec, architecture, building in tested slices, docs and a release, with a post-release fix pass. Plan for 2 to 4 weeks, across many sessions. This is a conductor: it holds the map and the rules, and loads each stage's autopilot only when it gets there.
 
+## Step 0: connect once (optional)
+
+Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: GitHub (`github`), Sentry (`sentry`), Notion, Linear or Todoist (`task-tool`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
+
 ## Rules
 
 1. **Start:** if `./idea-to-shipped-app/STATE.md` exists, read it first and offer to resume ("You're at stage N of 6. Continue?"). Never rely on chat memory.
@@ -88,6 +92,6 @@ flowchart TD
 
 ## Needs
 
-Skills and autopilots: `autopilot-ship-a-feature`, `autopilot-judge`, `idea-refine`, `to-spec`, `codebase-design`, `api-and-interface-design`, `documentation-and-adrs`, `doc-coauthoring`, `ci-cd-and-automation`, `shipping-and-launch`, `triage`, `observability-and-instrumentation`.
+Skills and autopilots: `autopilot-ship-a-feature`, `autopilot-judge`, `autopilot-connect`, `idea-refine`, `to-spec`, `codebase-design`, `api-and-interface-design`, `documentation-and-adrs`, `doc-coauthoring`, `ci-cd-and-automation`, `shipping-and-launch`, `triage`, `observability-and-instrumentation`.
 
 Credits and licences: https://hitendra1632.github.io/skillworld/workflows/idea-to-shipped-app/

@@ -49,7 +49,8 @@
       "goal": "Build a scoring sheet (a spreadsheet, or a table file if the spreadsheet tool is missing) that scores each option and, if you gave the years you will keep it, shows the cost over those years.",
       "takes": [
         "options",
-        "needs.md"
+        "needs.md",
+        "conn:google-sheets"
       ],
       "produces": "options-matrix.xlsx",
       "checkpoint": true,
@@ -77,7 +78,7 @@
     ]
   },
   "first_prompt": "Run the big-purchase-decision autopilot. I am thinking of buying: <item> and my options are: <list>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [],
@@ -131,6 +132,34 @@
       "check": "second-opinion.md never calls an UNKNOWN 'safe'. Each option within the limit and must-haves that has UNKNOWNs has a line 'scores X now, up to Y only if ...' (with no price: 'scores X now' only) whose X matches the matrix; excluded options state why they are excluded.",
       "how_to_check": "grep -i -n 'safe' second-opinion.md near UNKNOWN mentions (none allowed); for each qualifying option with UNKNOWNs grep its 'scores' line and compare X with the matrix via python3; for each excluded option find the stated reason.",
       "kind": "content"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-sheets",
+      "name": "Google Sheets",
+      "kind": "connector",
+      "unlocks": "Uses your own budget or comparison sheet.",
+      "required": false,
+      "without_it": "Asks you to type the budget and options.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "sheets",
+          "google_drive",
+          "google-drive"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the spreadsheets you name."
     }
   ]
 }

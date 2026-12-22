@@ -50,7 +50,8 @@
         "audience",
         "goal",
         "feel",
-        "constraints"
+        "constraints",
+        "conn:figma"
       ],
       "produces": "critique-report.md",
       "checkpoint": true,
@@ -109,7 +110,7 @@
     ]
   },
   "first_prompt": "Run the design-critique-fix-list autopilot. The screen is: <paste HTML or describe it>. Visitors are: <who>. They should: <one action>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -166,6 +167,32 @@
       "check": "Every new padding, margin and gap value in fix-list.md is on the 4px scale (0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64) and every new font weight is 400 to 500, except on lines marked [your choice] for a value the person asked for or must keep.",
       "how_to_check": "In fix-list.md, skip lines marked [your choice] after confirming their value is in the user's messages. On the other lines, test only what follows 'new:': each padding, margin and gap px value must be on the scale and each weight 400 to 500. Do not test current values or widths. A spacing or weight line with no 'new:' fails.",
       "kind": "format"
+    }
+  ],
+  "connections": [
+    {
+      "id": "figma",
+      "name": "Figma",
+      "kind": "connector",
+      "unlocks": "Reads the real frame, spacing and colours.",
+      "required": false,
+      "without_it": "Asks for a screenshot of the screen.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "figma"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Figma and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http figma <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add figma --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http figma <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Figma if it is listed, then Connect."
+      },
+      "privacy": "Reads the file or frame you link."
     }
   ]
 }

@@ -50,7 +50,7 @@ if os.path.exists(rp):
             if not m or m.group(1) != want: errs.append("conductor frontmatter name")
         if f"{want}/SOURCE.md" not in cn: errs.append("conductor SOURCE.md missing")
         b = zipfile.ZipFile(os.path.join(ROOT, rc["zip_file"])); bn = b.namelist(); top = f"{rc['slug']}-autopilot"
-        for need in [f"{top}/START-HERE.md", f"{top}/{want}.zip", f"{top}/{JUDGE}.zip"] + [f"{top}/{n}.zip" for n in rc["skills"]]:
+        for need in [f"{top}/START-HERE.md", f"{top}/{want}.zip", f"{top}/{JUDGE}.zip", f"{top}/autopilot-connect.zip"] + [f"{top}/{n}.zip" for n in rc["skills"]]:
             if need not in bn: errs.append(f"bundle missing {need.split('/')[-1]}")
         if f"{want}/SKILL.md" in cn and JUDGE not in c.read(f"{want}/SKILL.md").decode("utf-8", "replace"): errs.append("conductor does not call the judge")
         if rc["bytes"] > 60 * 1024 * 1024: errs.append("bundle very large")
@@ -72,7 +72,7 @@ if os.path.exists(fp):
         for need in (f"{want}/templates/STATE.md", f"{want}/SOURCE.md"):
             if need not in cn: errs.append(f"conductor missing {need.split('/')[-1]}")
         b = zipfile.ZipFile(os.path.join(ROOT, f["zip_file"])); bn = b.namelist(); top = f"{f['slug']}-workflow"
-        for need in [f"{top}/START-HERE.md", f"{top}/{want}.zip"] + [f"{top}/autopilot-{r}.zip" for r in f["autopilots"]] + [f"{top}/{JUDGE}.zip"] + [f"{top}/{n}.zip" for n in f["skills"]]:
+        for need in [f"{top}/START-HERE.md", f"{top}/{want}.zip"] + [f"{top}/autopilot-{r}.zip" for r in f["autopilots"]] + [f"{top}/{JUDGE}.zip", f"{top}/autopilot-connect.zip"] + [f"{top}/{n}.zip" for n in f["skills"]]:
             if need not in bn: errs.append(f"bundle missing {need.split('/')[-1]}")
         if errs: bad += 1; print("FAIL workflow", f["slug"], "; ".join(errs))
     print(f"checked {nflow} workflow ZIPs")

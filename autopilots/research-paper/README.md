@@ -12,6 +12,11 @@ Find sources, review the literature, polish your draft, critique it and make tal
 4. **scholar-evaluation** (K-Dense-AI): Give evidence-based, constructive feedback.
 5. **presenting-conference-talks** (Orchestra-Research): Make talk slides and speaker notes from the paper.
 
+## Works better connected (optional)
+
+- **Zotero export**: Starts from the papers you already collected. Without it: Searches public paper indexes.
+- **Google Drive**: Reads your draft and notes. Without it: Asks you to attach the draft.
+
 ## Done when
 
 Every check must hold before the job counts as done:

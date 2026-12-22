@@ -10,6 +10,12 @@ Get your store listing text, a screenshot plan with captions and a launch-day ch
 2. **app-store-screenshots** (ParthJadhav): Plan store screenshots (fewer if your app has fewer real screens), each with a short caption and one idea it sells.
 3. **launch** (coreyhaines31): Turn everything into a day-by-day launch checklist and say whether you are ready.
 
+## Works better connected (optional)
+
+- **App Store Connect**: Starts from your current listing and build status. Without it: Writes the listing from your description and lists what to check by hand.
+- **Google Play Console**: Uses your current Play listing and reports. Without it: Asks you to paste the current listing, if you have one.
+- **GitHub**: Checks the app's real version and permissions in the code. Without it: Asks you about permissions and version.
+
 ## Done when
 
 Every check must hold before the job counts as done:

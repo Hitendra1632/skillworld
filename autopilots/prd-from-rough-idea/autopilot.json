@@ -1,197 +1,279 @@
 {
- "slug": "prd-from-rough-idea",
- "title": "Turn a rough idea into a product requirements doc",
- "one_liner": "Start from a half-formed idea and end with a clear one-page brief, a short requirements doc, user stories and a ranked feature list.",
- "audience": "pm",
- "time_estimate": "45 min",
- "needs": [
-  "code execution"
- ],
- "inputs": [
-  {
-   "name": "rough_idea",
-   "ask": "Describe the idea in your own words, however rough. What should the product or feature do, and what prompted it? For example 'customers keep asking to show their clients project progress; 3 asked last month'.",
-   "required": true
-  },
-  {
-   "name": "who_its_for",
-   "ask": "Who is it for? For example 'busy parents who order weekly'. If someone else pays for it, say who.",
-   "required": true
-  },
-  {
-   "name": "problem",
-   "ask": "What problem do they have today? For example 'to change a plan they must call support'.",
-   "required": true
-  },
-  {
-   "name": "why_now",
-   "ask": "Optional extra: is there a reason this matters now, such as a deadline or a competitor? Say 'skip' if there is none yet.",
-   "required": false
-  },
-  {
-   "name": "constraints",
-   "ask": "Optional extra: any limits? For example '2 developers for 6 weeks' or 'must launch before March'. Say 'skip' if none.",
-   "required": false
-  },
-  {
-   "name": "known_numbers",
-   "ask": "Optional extra: any numbers you already have, even rough, such as how many customers asked or how often the problem happens? Say 'none' if you have none; I will not make any up, and will mark what still needs counting.",
-   "required": false
-  }
- ],
- "outputs": [
-  "idea-brief.md",
-  "prd.md",
-  "user-stories.md",
-  "rice-priorities.md"
- ],
- "steps": [
-  {
-   "id": "brief",
-   "skill": "interview-me",
-   "goal": "Sharpen the idea into a short statement of what you really want, for whom, what success looks like and what is out of scope.",
-   "takes": [
-    "rough_idea",
-    "who_its_for",
-    "problem",
-    "why_now",
-    "constraints"
-   ],
-   "produces": "idea-brief.md",
-   "checkpoint": true,
-   "how": "Interview: at most 3 questions, one at a time, each with your best guess: how will you know it worked; what should this first version leave out; who will use it (skip if who_its_for answers it). Never use the word 'affected'. Show the 'Here's what I now think you want' summary in chat using only the person's own words (no 'account', channel or cause they did not say) and wait for a clear yes; that yes is the checkpoint. Then write idea-brief.md in the output folder, Status 'Draft', and move on to the PRD without a second approval. If customers asked, write 'Evidence: <their words copied exactly from the input; never reuse an example sentence from the input prompts>'. Write their count as given and mark only total demand [unknown: measure first], adding one clause that the count is not the total. In the files write the evidence neutrally, never 'the person'. Why now: only stated urgency, else [to confirm]. Record out of scope only in words the person confirmed; if they accepted one part of a guess, write only that part. Name a cause only if stated, else [to confirm: cause]. A missing rule (such as how long something lasts) goes to the PRD's Open questions. Say 'what I'm unsure about', never 'Confidence %'. Unattended run: mark answers 'assumed' and add a short 'Appendix: assumptions'."
-  },
-  {
-   "id": "prd",
-   "skill": "product-manager-toolkit",
-   "goal": "Write a one-page requirements doc: problem, solution, why now, success measures, scope and open questions.",
-   "takes": [
+  "slug": "prd-from-rough-idea",
+  "title": "Turn a rough idea into a product requirements doc",
+  "one_liner": "Start from a half-formed idea and end with a clear one-page brief, a short requirements doc, user stories and a ranked feature list.",
+  "audience": "pm",
+  "time_estimate": "45 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "rough_idea",
+      "ask": "Describe the idea in your own words, however rough. What should the product or feature do, and what prompted it? For example 'customers keep asking to show their clients project progress; 3 asked last month'.",
+      "required": true
+    },
+    {
+      "name": "who_its_for",
+      "ask": "Who is it for? For example 'busy parents who order weekly'. If someone else pays for it, say who.",
+      "required": true
+    },
+    {
+      "name": "problem",
+      "ask": "What problem do they have today? For example 'to change a plan they must call support'.",
+      "required": true
+    },
+    {
+      "name": "why_now",
+      "ask": "Optional extra: is there a reason this matters now, such as a deadline or a competitor? Say 'skip' if there is none yet.",
+      "required": false
+    },
+    {
+      "name": "constraints",
+      "ask": "Optional extra: any limits? For example '2 developers for 6 weeks' or 'must launch before March'. Say 'skip' if none.",
+      "required": false
+    },
+    {
+      "name": "known_numbers",
+      "ask": "Optional extra: any numbers you already have, even rough, such as how many customers asked or how often the problem happens? Say 'none' if you have none; I will not make any up, and will mark what still needs counting.",
+      "required": false
+    }
+  ],
+  "outputs": [
     "idea-brief.md",
-    "known_numbers"
-   ],
-   "produces": "prd.md",
-   "checkpoint": true,
-   "how": "Fill every section of the skill's One-Page PRD template (PRD references); write prd.md directly, no scripts. Legend under Scope, repeated in the approval message: 'In = included in this version; Out = left out on purpose; [to confirm] = needs your decision; [unknown: measure first] = no number yet; you do not need to supply one now, it is filled in by counting once the feature is in use.' Factual quantities (amounts, counts, percentages, dates, durations) come from any input or answer, or are computed from them; otherwise mark [unknown: measure first], [to confirm] or 'my guess'. Date line, step/list/story numbers and row references are exempt. Every Target cell: [to confirm]. Status 'Draft', Author blank, Timeline a 'my guess' proposal. 3 to 5 open questions; constraints on a separate line; copy the brief's evidence line and out-of-scope list. Each Scope/In item matches something the person said, sourced by a verbatim fragment, else 'Source: your idea' with no quote. Inferences go under 'Possible later [to confirm]' or Open questions. Say where a feature appears (screen, app, email) only if the person did; otherwise ask in Open questions. Risks describe no current screen or flow they have not described. Success measures use only the stated success; if a requested row (such as adoption) is new, ask once, then tag it '(added at your request)'. After any change, show the changed row or section and confirm. Rank may append an effort-fit risk, marked 'my guess'. Show the full prd.md at the checkpoint. No contrast phrasing."
-  },
-  {
-   "id": "stories",
-   "skill": "to-spec",
-   "goal": "List the user stories (who wants what, so that what), the behind-the-scenes work the customer never sees but the stories need, and what is out of scope.",
-   "takes": [
-    "idea-brief.md",
-    "prd.md"
-   ],
-   "produces": "user-stories.md",
-   "checkpoint": true,
-   "how": "No publishing, code exploration or labels. to-spec is not model-invocable and expects a repo and tracker: read its SKILL.md and follow it, with this autopilot's no-publish, no-tracker rules overriding. Write user-stories.md with only: one-line Problem, one-line Solution, a Behind the scenes line, User Stories, 'Not requested [to confirm]' and Out of Scope. Write the line as 'Behind the scenes (work customers never see but the stories need, for example \"stop the next order while paused\")' and show that gloss in chat the first time it appears. List only work a story cannot function without; label any item that names a mechanism the person did not mention [to confirm: technical guess]. Add no security, permission, performance or reliability work unless named; ask it as a PRD Open question. Stories read 'As a ..., I want ..., so that ...', one line each, a user capability along the user's journey, as many as needed. Each traces to the brief or a PRD In item (name the open part if partly [to confirm]) and adds no feature, role, channel or motive; none for what the person can already do or that restates a constraint (constraints go under Out of Scope). Note each source. Other ideas go one line each under 'Not requested [to confirm]'. A story the person calls optional is marked 'Nice to have'; move its PRD Scope line to 'Possible later [to confirm]' and say so. Out of Scope lists product exclusions only. No contrast phrasing. At the checkpoint show the stories and ask whether anything is wrong or missing before ranking."
-  },
-  {
-   "id": "rank",
-   "skill": "product-manager-toolkit",
-   "goal": "Rank the features with a simple scoring called RICE (reach, impact, confidence, effort) so you know what to build first.",
-   "takes": [
     "prd.md",
     "user-stories.md",
-    "known_numbers"
-   ],
-   "produces": "rice-priorities.md",
-   "checkpoint": false,
-   "how": "Explain reach, impact, confidence and effort in one line each, with a worked example. Default, including when known_numbers is partial, 'none' or skipped: reach, impact, confidence are 1 (low) to 3 (high); no invented counts or percentages; confidence 3 needs evidence the person gave, noted. Real counts go in the reach column only if given for every row; otherwise a given figure informs that row's 1-3 reach, quoted with its source. Say the scale in two sentences, show proposed values and ask for corrections before ranking. Effort: person-weeks, labelled 'my guess; check with your engineers'. One row per User Stories feature (split separately shippable ones); Behind the scenes items fold in as 'includes: <item>' or get a row. Under 5 features: say so. Columns: rank, feature, story no., reach, impact, confidence, effort, score, depends on (row numbers). Score = reach x impact x confidence / effort, recomputed. Order by score, except a feature comes after everything it depends on: each row is the highest scorer whose dependencies are already listed. If reach is equal everywhere, say effort decides. 'Not requested' rows only if real customer features, labelled [to confirm]. Compare build-first effort with team size x weeks: if guessed, write 'looks like it fits if these guesses hold'; if not, add a 'my guess' risk to prd.md. End with plain 'build first / later / not now' lists (all build first: name two to build if time runs short); open questions never go under 'Not now'. Nothing in the file refers to this autopilot, its run or producing software; the person's product words are fine. No contrast phrasing.\nClosing message, in order: one-sentence result; output folder path, then each file's absolute path on its own line; 'Settle first:' the one open question that most changes effort and who can answer (for example whoever owns billing); 'Other open questions:' numbered, listed only here; 'Scores are placeholders until real numbers replace them.'; one next action naming that question and who decides it this week. Leave [to confirm]/[unknown] markers out of it."
-  }
- ],
- "fallbacks": {
-  "brief": [
-   "idea-refine"
+    "rice-priorities.md"
   ],
-  "prd": [
-   "doc-coauthoring"
+  "steps": [
+    {
+      "id": "brief",
+      "skill": "interview-me",
+      "goal": "Sharpen the idea into a short statement of what you really want, for whom, what success looks like and what is out of scope.",
+      "takes": [
+        "rough_idea",
+        "who_its_for",
+        "problem",
+        "why_now",
+        "constraints",
+        "conn:notion",
+        "conn:posthog"
+      ],
+      "produces": "idea-brief.md",
+      "checkpoint": true,
+      "how": "Interview: at most 3 questions, one at a time, each with your best guess: how will you know it worked; what should this first version leave out; who will use it (skip if who_its_for answers it). Never use the word 'affected'. Show the 'Here's what I now think you want' summary in chat using only the person's own words (no 'account', channel or cause they did not say) and wait for a clear yes; that yes is the checkpoint. Then write idea-brief.md in the output folder, Status 'Draft', and move on to the PRD without a second approval. If customers asked, write 'Evidence: <their words copied exactly from the input; never reuse an example sentence from the input prompts>'. Write their count as given and mark only total demand [unknown: measure first], adding one clause that the count is not the total. In the files write the evidence neutrally, never 'the person'. Why now: only stated urgency, else [to confirm]. Record out of scope only in words the person confirmed; if they accepted one part of a guess, write only that part. Name a cause only if stated, else [to confirm: cause]. A missing rule (such as how long something lasts) goes to the PRD's Open questions. Say 'what I'm unsure about', never 'Confidence %'. Unattended run: mark answers 'assumed' and add a short 'Appendix: assumptions'."
+    },
+    {
+      "id": "prd",
+      "skill": "product-manager-toolkit",
+      "goal": "Write a one-page requirements doc: problem, solution, why now, success measures, scope and open questions.",
+      "takes": [
+        "idea-brief.md",
+        "known_numbers"
+      ],
+      "produces": "prd.md",
+      "checkpoint": true,
+      "how": "Fill every section of the skill's One-Page PRD template (PRD references); write prd.md directly, no scripts. Legend under Scope, repeated in the approval message: 'In = included in this version; Out = left out on purpose; [to confirm] = needs your decision; [unknown: measure first] = no number yet; you do not need to supply one now, it is filled in by counting once the feature is in use.' Factual quantities (amounts, counts, percentages, dates, durations) come from any input or answer, or are computed from them; otherwise mark [unknown: measure first], [to confirm] or 'my guess'. Date line, step/list/story numbers and row references are exempt. Every Target cell: [to confirm]. Status 'Draft', Author blank, Timeline a 'my guess' proposal. 3 to 5 open questions; constraints on a separate line; copy the brief's evidence line and out-of-scope list. Each Scope/In item matches something the person said, sourced by a verbatim fragment, else 'Source: your idea' with no quote. Inferences go under 'Possible later [to confirm]' or Open questions. Say where a feature appears (screen, app, email) only if the person did; otherwise ask in Open questions. Risks describe no current screen or flow they have not described. Success measures use only the stated success; if a requested row (such as adoption) is new, ask once, then tag it '(added at your request)'. After any change, show the changed row or section and confirm. Rank may append an effort-fit risk, marked 'my guess'. Show the full prd.md at the checkpoint. No contrast phrasing."
+    },
+    {
+      "id": "stories",
+      "skill": "to-spec",
+      "goal": "List the user stories (who wants what, so that what), the behind-the-scenes work the customer never sees but the stories need, and what is out of scope.",
+      "takes": [
+        "idea-brief.md",
+        "prd.md",
+        "conn:task-tool"
+      ],
+      "produces": "user-stories.md",
+      "checkpoint": true,
+      "how": "No publishing, code exploration or labels. to-spec is not model-invocable and expects a repo and tracker: read its SKILL.md and follow it, with this autopilot's no-publish, no-tracker rules overriding. Write user-stories.md with only: one-line Problem, one-line Solution, a Behind the scenes line, User Stories, 'Not requested [to confirm]' and Out of Scope. Write the line as 'Behind the scenes (work customers never see but the stories need, for example \"stop the next order while paused\")' and show that gloss in chat the first time it appears. List only work a story cannot function without; label any item that names a mechanism the person did not mention [to confirm: technical guess]. Add no security, permission, performance or reliability work unless named; ask it as a PRD Open question. Stories read 'As a ..., I want ..., so that ...', one line each, a user capability along the user's journey, as many as needed. Each traces to the brief or a PRD In item (name the open part if partly [to confirm]) and adds no feature, role, channel or motive; none for what the person can already do or that restates a constraint (constraints go under Out of Scope). Note each source. Other ideas go one line each under 'Not requested [to confirm]'. A story the person calls optional is marked 'Nice to have'; move its PRD Scope line to 'Possible later [to confirm]' and say so. Out of Scope lists product exclusions only. No contrast phrasing. At the checkpoint show the stories and ask whether anything is wrong or missing before ranking."
+    },
+    {
+      "id": "rank",
+      "skill": "product-manager-toolkit",
+      "goal": "Rank the features with a simple scoring called RICE (reach, impact, confidence, effort) so you know what to build first.",
+      "takes": [
+        "prd.md",
+        "user-stories.md",
+        "known_numbers"
+      ],
+      "produces": "rice-priorities.md",
+      "checkpoint": false,
+      "how": "Explain reach, impact, confidence and effort in one line each, with a worked example. Default, including when known_numbers is partial, 'none' or skipped: reach, impact, confidence are 1 (low) to 3 (high); no invented counts or percentages; confidence 3 needs evidence the person gave, noted. Real counts go in the reach column only if given for every row; otherwise a given figure informs that row's 1-3 reach, quoted with its source. Say the scale in two sentences, show proposed values and ask for corrections before ranking. Effort: person-weeks, labelled 'my guess; check with your engineers'. One row per User Stories feature (split separately shippable ones); Behind the scenes items fold in as 'includes: <item>' or get a row. Under 5 features: say so. Columns: rank, feature, story no., reach, impact, confidence, effort, score, depends on (row numbers). Score = reach x impact x confidence / effort, recomputed. Order by score, except a feature comes after everything it depends on: each row is the highest scorer whose dependencies are already listed. If reach is equal everywhere, say effort decides. 'Not requested' rows only if real customer features, labelled [to confirm]. Compare build-first effort with team size x weeks: if guessed, write 'looks like it fits if these guesses hold'; if not, add a 'my guess' risk to prd.md. End with plain 'build first / later / not now' lists (all build first: name two to build if time runs short); open questions never go under 'Not now'. Nothing in the file refers to this autopilot, its run or producing software; the person's product words are fine. No contrast phrasing.\nClosing message, in order: one-sentence result; output folder path, then each file's absolute path on its own line; 'Settle first:' the one open question that most changes effort and who can answer (for example whoever owns billing); 'Other open questions:' numbered, listed only here; 'Scores are placeholders until real numbers replace them.'; one next action naming that question and who decides it this week. Leave [to confirm]/[unknown] markers out of it."
+    }
   ],
-  "stories": [
-   "writing-plans"
+  "fallbacks": {
+    "brief": [
+      "idea-refine"
+    ],
+    "prd": [
+      "doc-coauthoring"
+    ],
+    "stories": [
+      "writing-plans"
+    ]
+  },
+  "first_prompt": "Run the prd-from-rough-idea autopilot. My idea is: <describe it, however rough>",
+  "version": "1.1.0",
+  "category": "start-and-validate",
+  "difficulty": "standard",
+  "related": [
+    "validate-an-idea",
+    "user-research-synthesis",
+    "ship-a-feature"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "next": [
+    {
+      "autopilot": "validate-an-idea",
+      "why": "Test whether enough customers really want this before you build.",
+      "feeds": {
+        "idea-brief.md": "idea"
+      }
+    },
+    {
+      "autopilot": "customer-interview-kit",
+      "why": "Ask customers the open questions that only they can answer, such as how long, how often or what they would pay.",
+      "feeds": {
+        "idea-brief.md": "product_idea"
+      }
+    },
+    {
+      "autopilot": "ship-a-feature",
+      "why": "Once the first open question is settled, turn the doc into a spec, plan and tested code.",
+      "feeds": {
+        "prd.md": "feature_request"
+      }
+    }
+  ],
+  "done_when": [
+    {
+      "id": "four-files-exist",
+      "kind": "file",
+      "check": "All four output files (idea-brief.md, prd.md, user-stories.md, rice-priorities.md) exist in the output folder and none is empty.",
+      "how_to_check": "Run ls -l on the output folder and wc -c on each of the four files; every file must be present with size above 0."
+    },
+    {
+      "id": "no-unmarked-gaps",
+      "kind": "content",
+      "check": "In prd.md, every Target cell in the success metrics table contains [to confirm], and every factual quantity (amount, count, percentage, date or duration) comes from the user's inputs or answers (or is computed from them) or is marked [unknown: measure first], [to confirm] or 'my guess'. The Date line, list and step numbering, story numbers and row references are exempt.",
+      "how_to_check": "In the success metrics table only, read the Target cell of each data row (skip the header, separator, legend and prose lines) and confirm it contains [to confirm]. Then run grep -n '[0-9]' prd.md and, ignoring the exempt numbers, confirm each quantity appears in or is computed from the user's inputs or answers, or has one of the three marks in the same cell or sentence."
+    },
+    {
+      "id": "prd-sections-and-questions",
+      "kind": "count",
+      "check": "prd.md has every section of the One-Page PRD (problem, solution, why now, success measures, scope, open questions), Status 'Draft', and 3 to 5 open questions.",
+      "how_to_check": "grep -n -iE '^#+ ' prd.md to list the headings and confirm each section is present; grep -n 'Status' prd.md shows Draft; count the numbered or bulleted items under the Open questions heading and confirm the count is 3 to 5."
+    },
+    {
+      "id": "scope-traces-to-input",
+      "kind": "match",
+      "check": "Every Scope 'In' item in prd.md has a source note that is either a verbatim fragment of the user's inputs or the exact text 'Source: your idea'.",
+      "how_to_check": "Extract each quoted Source fragment from the Scope section of prd.md and run grep -F on it against the user's input text; every fragment must match, and any item without a match must read 'Source: your idea'."
+    },
+    {
+      "id": "stories-format-and-trace",
+      "kind": "format",
+      "check": "Every story in user-stories.md is a single line of the form 'As a ..., I want ..., so that ...' with a source note, and the file has the sections Problem, Solution, Behind the scenes, User Stories, Not requested [to confirm] and Out of Scope.",
+      "how_to_check": "grep -n -E '^[-*0-9. ]*As a .+, I want .+, so that .+' user-stories.md and compare its count to the number of story lines; confirm each has a source note; grep -n -iE 'Problem|Solution|Behind the scenes|Not requested|Out of Scope' user-stories.md to confirm all sections."
+    },
+    {
+      "id": "rice-table-valid",
+      "kind": "test",
+      "check": "rice-priorities.md has one row per feature in User Stories with columns rank, feature, story no., reach, impact, confidence, effort, score, depends on; each score equals reach x impact x confidence / effort; rows go by score, except that a feature comes after everything it depends on.",
+      "how_to_check": "Run a short python3 script that parses the table in rice-priorities.md, recomputes reach*impact*confidence/effort for each row and compares it to the score column (rounded). Walking down the table, confirm every row number in 'depends on' is already listed, and that no later row whose dependencies are all already listed has a higher score than the current row."
+    },
+    {
+      "id": "rice-no-invented-numbers",
+      "kind": "content",
+      "check": "In rice-priorities.md, impact and confidence are whole numbers from 1 to 3, and reach is too unless the user gave a reach figure for every row (then each reach equals that figure and its source is named). Confidence is 3 only where a note names evidence the user gave. Every effort figure is labelled 'my guess; check with your engineers'.",
+      "how_to_check": "With python3 confirm each impact and confidence cell is in {1,2,3}. Confirm each reach cell is in {1,2,3}, or, if the user's inputs or answers give a reach figure for every row, matches that figure with its source named. For each confidence of 3, find the named evidence in the inputs or answers. grep -n 'my guess; check with your engineers' rice-priorities.md and confirm the label covers the effort column."
+    },
+    {
+      "id": "rice-ends-with-build-list",
+      "kind": "content",
+      "check": "rice-priorities.md ends with a 'build first / later / not now' list, no open question is filed under 'Not now', and no sentence refers to this autopilot, its run or the software used to produce the file. Product words from the user's inputs are allowed.",
+      "how_to_check": "grep -n -iE 'build first|later|not now' rice-priorities.md and confirm all three headings exist after the table; confirm the Not now items are not open questions. Run grep -n -iwE 'autopilot|skill|script|tool' rice-priorities.md and read any hit in context: fail only if it refers to how the file was produced."
+    }
+  ],
+  "connections": [
+    {
+      "id": "notion",
+      "name": "Notion",
+      "kind": "connector",
+      "unlocks": "Builds on your existing specs and notes.",
+      "required": false,
+      "without_it": "Works from your rough idea.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "notion"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Notion and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Notion if it is listed, then Connect."
+      },
+      "privacy": "Reads only the pages you name."
+    },
+    {
+      "id": "task-tool",
+      "name": "Notion, Linear or Todoist",
+      "kind": "connector",
+      "unlocks": "Checks what is already planned.",
+      "required": false,
+      "without_it": "Writes the stories to a file.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "linear",
+          "todoist",
+          "asana",
+          "notion"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Linear and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Linear if it is listed, then Connect."
+      },
+      "privacy": "Reads your open tasks in the project you name."
+    },
+    {
+      "id": "posthog",
+      "name": "PostHog",
+      "kind": "connector",
+      "unlocks": "Uses real usage numbers for the problem.",
+      "required": false,
+      "without_it": "Marks numbers [to confirm].",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "posthog"
+        ],
+        "commands": [],
+        "env": [
+          "POSTHOG_API_KEY"
+        ]
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find PostHog and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick PostHog if it is listed, then Connect."
+      },
+      "privacy": "Reads event, funnel and experiment totals for the period you choose."
+    }
   ]
- },
- "first_prompt": "Run the prd-from-rough-idea autopilot. My idea is: <describe it, however rough>",
- "version": "1.0.1",
- "category": "start-and-validate",
- "difficulty": "standard",
- "related": [
-  "validate-an-idea",
-  "user-research-synthesis",
-  "ship-a-feature"
- ],
- "featured": false,
- "added": "2026-12-20",
- "next": [
-  {
-   "autopilot": "validate-an-idea",
-   "why": "Test whether enough customers really want this before you build.",
-   "feeds": {
-    "idea-brief.md": "idea"
-   }
-  },
-  {
-   "autopilot": "customer-interview-kit",
-   "why": "Ask customers the open questions that only they can answer, such as how long, how often or what they would pay.",
-   "feeds": {
-    "idea-brief.md": "product_idea"
-   }
-  },
-  {
-   "autopilot": "ship-a-feature",
-   "why": "Once the first open question is settled, turn the doc into a spec, plan and tested code.",
-   "feeds": {
-    "prd.md": "feature_request"
-   }
-  }
- ],
- "done_when": [
-  {
-   "id": "four-files-exist",
-   "kind": "file",
-   "check": "All four output files (idea-brief.md, prd.md, user-stories.md, rice-priorities.md) exist in the output folder and none is empty.",
-   "how_to_check": "Run ls -l on the output folder and wc -c on each of the four files; every file must be present with size above 0."
-  },
-  {
-   "id": "no-unmarked-gaps",
-   "kind": "content",
-   "check": "In prd.md, every Target cell in the success metrics table contains [to confirm], and every factual quantity (amount, count, percentage, date or duration) comes from the user's inputs or answers (or is computed from them) or is marked [unknown: measure first], [to confirm] or 'my guess'. The Date line, list and step numbering, story numbers and row references are exempt.",
-   "how_to_check": "In the success metrics table only, read the Target cell of each data row (skip the header, separator, legend and prose lines) and confirm it contains [to confirm]. Then run grep -n '[0-9]' prd.md and, ignoring the exempt numbers, confirm each quantity appears in or is computed from the user's inputs or answers, or has one of the three marks in the same cell or sentence."
-  },
-  {
-   "id": "prd-sections-and-questions",
-   "kind": "count",
-   "check": "prd.md has every section of the One-Page PRD (problem, solution, why now, success measures, scope, open questions), Status 'Draft', and 3 to 5 open questions.",
-   "how_to_check": "grep -n -iE '^#+ ' prd.md to list the headings and confirm each section is present; grep -n 'Status' prd.md shows Draft; count the numbered or bulleted items under the Open questions heading and confirm the count is 3 to 5."
-  },
-  {
-   "id": "scope-traces-to-input",
-   "kind": "match",
-   "check": "Every Scope 'In' item in prd.md has a source note that is either a verbatim fragment of the user's inputs or the exact text 'Source: your idea'.",
-   "how_to_check": "Extract each quoted Source fragment from the Scope section of prd.md and run grep -F on it against the user's input text; every fragment must match, and any item without a match must read 'Source: your idea'."
-  },
-  {
-   "id": "stories-format-and-trace",
-   "kind": "format",
-   "check": "Every story in user-stories.md is a single line of the form 'As a ..., I want ..., so that ...' with a source note, and the file has the sections Problem, Solution, Behind the scenes, User Stories, Not requested [to confirm] and Out of Scope.",
-   "how_to_check": "grep -n -E '^[-*0-9. ]*As a .+, I want .+, so that .+' user-stories.md and compare its count to the number of story lines; confirm each has a source note; grep -n -iE 'Problem|Solution|Behind the scenes|Not requested|Out of Scope' user-stories.md to confirm all sections."
-  },
-  {
-   "id": "rice-table-valid",
-   "kind": "test",
-   "check": "rice-priorities.md has one row per feature in User Stories with columns rank, feature, story no., reach, impact, confidence, effort, score, depends on; each score equals reach x impact x confidence / effort; rows go by score, except that a feature comes after everything it depends on.",
-   "how_to_check": "Run a short python3 script that parses the table in rice-priorities.md, recomputes reach*impact*confidence/effort for each row and compares it to the score column (rounded). Walking down the table, confirm every row number in 'depends on' is already listed, and that no later row whose dependencies are all already listed has a higher score than the current row."
-  },
-  {
-   "id": "rice-no-invented-numbers",
-   "kind": "content",
-   "check": "In rice-priorities.md, impact and confidence are whole numbers from 1 to 3, and reach is too unless the user gave a reach figure for every row (then each reach equals that figure and its source is named). Confidence is 3 only where a note names evidence the user gave. Every effort figure is labelled 'my guess; check with your engineers'.",
-   "how_to_check": "With python3 confirm each impact and confidence cell is in {1,2,3}. Confirm each reach cell is in {1,2,3}, or, if the user's inputs or answers give a reach figure for every row, matches that figure with its source named. For each confidence of 3, find the named evidence in the inputs or answers. grep -n 'my guess; check with your engineers' rice-priorities.md and confirm the label covers the effort column."
-  },
-  {
-   "id": "rice-ends-with-build-list",
-   "kind": "content",
-   "check": "rice-priorities.md ends with a 'build first / later / not now' list, no open question is filed under 'Not now', and no sentence refers to this autopilot, its run or the software used to produce the file. Product words from the user's inputs are allowed.",
-   "how_to_check": "grep -n -iE 'build first|later|not now' rice-priorities.md and confirm all three headings exist after the table; confirm the Not now items are not open questions. Run grep -n -iwE 'autopilot|skill|script|tool' rice-priorities.md and read any hit in context: fail only if it refers to how the file was produced."
-  }
- ]
 }

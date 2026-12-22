@@ -7,6 +7,10 @@ description: Take a long paper from question to defence: scope, sources, outline
 
 Take a long paper from question to defence: scope, sources, outline, chapter by chapter writing, polish and a presentation. Plan for Several weeks, many sessions. This is a conductor: it holds the map and the rules, and loads each stage's autopilot only when it gets there.
 
+## Step 0: connect once (optional)
+
+Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: Google Drive (`google-drive`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
+
 ## Rules
 
 1. **Start:** if `./thesis-or-long-paper/STATE.md` exists, read it first and offer to resume ("You're at stage N of 6. Continue?"). Never rely on chat memory.
@@ -85,6 +89,6 @@ flowchart TD
 
 ## Needs
 
-Skills and autopilots: `autopilot-make-writing-human`, `autopilot-judge`, `interview-me`, `paper-lookup`, `literature-review`, `research-paper-writing`, `presenting-conference-talks`, `pptx`.
+Skills and autopilots: `autopilot-make-writing-human`, `autopilot-judge`, `autopilot-connect`, `interview-me`, `paper-lookup`, `literature-review`, `research-paper-writing`, `presenting-conference-talks`, `pptx`.
 
 Credits and licences: https://hitendra1632.github.io/skillworld/workflows/thesis-or-long-paper/

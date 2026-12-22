@@ -15,7 +15,8 @@
     "fallbacks",
     "done_when",
     "first_prompt",
-    "version"
+    "version",
+    "connections"
   ],
   "properties": {
     "slug": {
@@ -188,7 +189,13 @@
         "study-and-teach",
         "design-and-brand",
         "build-software",
-        "everyday-life"
+        "everyday-life",
+        "ship-mobile-apps",
+        "data-and-ml",
+        "run-in-production",
+        "law-and-money",
+        "science-and-research",
+        "build-games-and-robots"
       ]
     },
     "difficulty": {
@@ -230,6 +237,112 @@
     },
     "added": {
       "type": "string"
+    },
+    "connections": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "Tools the person can connect so the autopilot uses their real data. Can be empty. See autopilots/_connect/SKILL.md.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "unlocks",
+          "required",
+          "without_it",
+          "access",
+          "detect",
+          "how_to_connect",
+          "privacy"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "connector",
+              "cli",
+              "account",
+              "file-export",
+              "local-app"
+            ]
+          },
+          "unlocks": {
+            "type": "string",
+            "minLength": 5
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "without_it": {
+            "type": "string",
+            "minLength": 5
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "read",
+              "read-write"
+            ]
+          },
+          "writes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detect": {
+            "type": "object",
+            "required": [
+              "tool_patterns",
+              "commands",
+              "env"
+            ],
+            "properties": {
+              "tool_patterns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "commands": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "env": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "how_to_connect": {
+            "type": "object",
+            "required": [
+              "claude_ai",
+              "claude_code",
+              "codex",
+              "gemini_cli",
+              "chatgpt"
+            ]
+          },
+          "privacy": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
     }
   }
 }

@@ -77,6 +77,12 @@ body:
       placeholder: launch-a-product:positioning:outputs-exist
     validations:
       required: true
+  - type: input
+    id: connections
+    attributes:
+      label: Connections used or skipped
+      description: Connection ids only, for example "used: github; skipped: stripe". No data from those tools.
+      placeholder: none
   - type: dropdown
     id: upstream
     attributes:

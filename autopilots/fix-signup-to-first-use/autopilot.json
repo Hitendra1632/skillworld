@@ -43,7 +43,10 @@
       "takes": [
         "product_and_signup",
         "drop_off_numbers",
-        "what_users_said"
+        "what_users_said",
+        "conn:posthog",
+        "conn:clarity",
+        "conn:google-analytics"
       ],
       "produces": "dropoff-map.md",
       "checkpoint": false,
@@ -105,7 +108,7 @@
     ]
   },
   "first_prompt": "Run the fix-signup-to-first-use autopilot. My product is: <what it does>, and after sign-up people <what happens next>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -161,6 +164,84 @@
       "check": "test-plan.md uses last month's share as the baseline, or, when the user did not give both the sign-up and first-use counts, marks the baseline [to confirm] with no share; never 'today'. It gives no invented sample-size number, ends with a 'Do this week:' action naming where to look, and lists at most 3 open items.",
       "how_to_check": "Read the baseline line: with both counts in drop_off_numbers it shows last month's share, otherwise [to confirm] and no share; it is never 'today'. Confirm any quoted last-month counts or shares match, or are calculated from, drop_off_numbers; the planned 20 sign-ups to check and 5 walkthroughs are not last-month counts or sample sizes. grep -n 'Do this week' test-plan.md and read that line for a named place. Count the open items (3 or fewer).",
       "kind": "content"
+    }
+  ],
+  "connections": [
+    {
+      "id": "posthog",
+      "name": "PostHog",
+      "kind": "connector",
+      "unlocks": "Shows where people really drop off.",
+      "required": false,
+      "without_it": "Uses the drop-off numbers you give it.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "posthog"
+        ],
+        "commands": [],
+        "env": [
+          "POSTHOG_API_KEY"
+        ]
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find PostHog and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick PostHog if it is listed, then Connect."
+      },
+      "privacy": "Reads event, funnel and experiment totals for the period you choose."
+    },
+    {
+      "id": "clarity",
+      "name": "Microsoft Clarity",
+      "kind": "connector",
+      "unlocks": "Shows where people click and get stuck.",
+      "required": false,
+      "without_it": "Uses what your users said.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "clarity"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Microsoft Clarity and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http microsoft-clarity <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add microsoft-clarity --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http microsoft-clarity <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Microsoft Clarity if it is listed, then Connect."
+      },
+      "privacy": "Reads page and behaviour totals for the period you choose."
+    },
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "kind": "connector",
+      "unlocks": "Gives sign-up page traffic and steps.",
+      "required": false,
+      "without_it": "Uses the drop-off numbers you give it.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_analytics",
+          "google-analytics",
+          "ga4"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Analytics and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Analytics if it is listed, then Connect."
+      },
+      "privacy": "Reads traffic and event totals for the period you choose."
     }
   ]
 }

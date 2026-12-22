@@ -42,7 +42,8 @@
       "goal": "Scan for AI-writing patterns without changing the text.",
       "takes": [
         "draft",
-        "context"
+        "context",
+        "conn:google-drive"
       ],
       "produces": "scan.md",
       "checkpoint": false,
@@ -94,7 +95,7 @@
     ]
   },
   "first_prompt": "Run the make-writing-human autopilot on this text: <paste text>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "starter",
   "added": "2026-12-01",
@@ -144,6 +145,35 @@
       "check": "No sentence in final.md has more than one [to confirm] marker.",
       "how_to_check": "Run grep -nE '\\[to confirm\\][^.!?]*\\[to confirm\\]' final.md, then read each sentence that has a marker (a marker just after a full stop belongs to the sentence before it); none may hold two.",
       "kind": "count"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Learns your voice from your own past writing.",
+      "required": false,
+      "without_it": "Uses the sample you paste.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
     }
   ]
 }

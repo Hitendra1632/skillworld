@@ -52,7 +52,8 @@
         "place",
         "draft",
         "venue",
-        "talk_minutes"
+        "talk_minutes",
+        "conn:zotero"
       ],
       "produces": "sources.md",
       "checkpoint": false,
@@ -65,7 +66,8 @@
       "takes": [
         "topic",
         "draft",
-        "sources.md"
+        "sources.md",
+        "conn:google-drive"
       ],
       "produces": "literature-review.md",
       "checkpoint": true,
@@ -166,7 +168,7 @@
     }
   ],
   "first_prompt": "Run the research-paper autopilot for the topic: <my topic>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "study-and-teach",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -178,6 +180,59 @@
       "feeds": {
         "polished-draft.md": "draft"
       }
+    }
+  ],
+  "connections": [
+    {
+      "id": "zotero",
+      "name": "Zotero export",
+      "kind": "file-export",
+      "unlocks": "Starts from the papers you already collected.",
+      "required": false,
+      "without_it": "Searches public paper indexes.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "zotero"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "In Zotero, export your library as BibTeX, then attach the file.",
+        "claude_code": "In Zotero, export your library as BibTeX, then put the file in your project folder and say its name.",
+        "codex": "In Zotero, export your library as BibTeX, then put the file in your project folder and say its name.",
+        "gemini_cli": "In Zotero, export your library as BibTeX, then put the file in your project folder and say its name.",
+        "chatgpt": "In Zotero, export your library as BibTeX, then attach the file."
+      },
+      "privacy": "Reads only the library file you attach."
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Reads your draft and notes.",
+      "required": false,
+      "without_it": "Asks you to attach the draft.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
     }
   ]
 }

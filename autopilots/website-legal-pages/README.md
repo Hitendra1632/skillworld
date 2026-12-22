@@ -11,6 +11,11 @@ Get a privacy policy draft built only from what your product really collects, a 
 3. **copy-editing** (coreyhaines31): Turn the draft into a short plain-language summary a customer could read in a minute.
 4. **privacy-policy** (phuryn): List what a lawyer should check, and what you must do yourself before publishing.
 
+## Works better connected (optional)
+
+- **GitHub**: Finds the data your site really collects from its code. Without it: Asks which services and data you use.
+- **Google Drive**: Reads your current policies. Without it: Starts from your answers.
+
 ## Done when
 
 Every check must hold before the job counts as done:

@@ -13,7 +13,7 @@ Run after autopilots.py. Usage: python3 scripts/orchestrations.py
 import hashlib, json, os, re, sys, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from autopilots import validate, done_when_errors, JUDGE, MAX_RETRIES, PK  # noqa: E402
+from autopilots import validate, done_when_errors, JUDGE, CONNECT, MAX_RETRIES, PK  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/"
@@ -164,6 +164,12 @@ def conductor(o, rmap, names):
     sens = ""
     if any(it.get("autopilot") in SENSITIVE_AUTOPILOTS for s in o["stages"] for it in s["run"]):
         sens = "\n11. Some results contain legal or financial drafts. Say clearly that they are drafts for a qualified professional to review, not advice.\n"
+    union = {c["id"]: c for s in o["stages"] for it in s["run"] if "autopilot" in it for c in rmap[it["autopilot"]].get("connections", [])}
+    connect = ("## Step 0: connect once (optional)\n\n"
+               f"Before collecting inputs, run the `{CONNECT}` skill **once** for every connection this workflow can use: "
+               + (", ".join(f"{c['name']} (`{i}`)" for i, c in union.items()) or "none")
+               + ". Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. "
+               "Writes still need a yes each time.\n\n")
     return f"""---
 name: flow-{o['slug']}
 description: {desc}
@@ -173,7 +179,7 @@ description: {desc}
 
 {o['one_liner']} Plan for {o['duration']}. This is a conductor: it holds the map and the rules, and loads each stage's autopilot only when it gets there.
 
-## Rules
+{connect}## Rules
 
 1. **Start:** if `./{o['slug']}/STATE.md` exists, read it first and offer to resume ("You're at stage N of {len(o['stages'])}. Continue?"). Never rely on chat memory.
 2. Otherwise collect these in plain language, show the map below (stages, rough time, what they get) and wait for a yes:
@@ -233,6 +239,11 @@ def main():
         if c["level"] == "engineer" and not dev: return "needs a terminal (not for this audience)"
         return None
 
+    kinfo, kerrs = PK.build_connect()
+    if kerrs:
+        for e in kerrs: print("ERROR connect:", e)
+        sys.exit(1)
+    kbytes = open(os.path.join(ROOT, kinfo["zip_file"]), "rb").read()
     os.makedirs(os.path.join(ROOT, "dist", "flows", "conductors"), exist_ok=True)
     out, review, problems = [], [], 0
     base = os.path.join(ROOT, "orchestrations")
@@ -255,7 +266,7 @@ def main():
         rs = list(dict.fromkeys(it["autopilot"] for s in o["stages"] for it in s["run"] if "autopilot" in it))
         single = list(dict.fromkeys(it["skill"] for s in o["stages"] for it in s["run"] if "skill" in it))
         allskills = list(dict.fromkeys([n for r in rs for n in rmap[r]["skills"]] + single))
-        names = [f"autopilot-{r}" for r in rs] + [JUDGE] + single
+        names = [f"autopilot-{r}" for r in rs] + [JUDGE, CONNECT] + single
         cond_md, readme_md = conductor(o, rmap, names), readme(o, rmap)
         tm = STATE_TMPL.format(title=o["title"], slug=slug, version=o["version"], n=len(o["stages"]),
                                inputs="\n".join(f"- {i['name']}: " for i in o["inputs"]),
@@ -285,12 +296,13 @@ def main():
             for r in rs:
                 z.writestr(zipfile.ZipInfo(f"{slug}-workflow/autopilot-{r}.zip", FIXED), open(os.path.join(ROOT, rmap[r]["conductor_zip"]), "rb").read())
             z.writestr(zipfile.ZipInfo(f"{slug}-workflow/{JUDGE}.zip", FIXED), jbytes)
+            z.writestr(zipfile.ZipInfo(f"{slug}-workflow/{CONNECT}.zip", FIXED), kbytes)
             for n in allskills:
                 z.writestr(zipfile.ZipInfo(f"{slug}-workflow/{n}.zip", FIXED), open(os.path.join(ROOT, dl[n]["zip_file"]), "rb").read())
             z.writestr(zipfile.ZipInfo(f"{slug}-workflow/START-HERE.md", FIXED), "\n".join(md))
         ex = os.path.join(base, slug, "examples")
         out.append({**{k: o[k] for k in ("slug", "title", "one_liner", "audience", "duration", "needs", "inputs", "first_prompt", "version")},
-                    "stages": o["stages"], "autopilots": rs, "skills": allskills, "install_items": [f"autopilots/autopilot-{r}" for r in rs] + [f"autopilots/{JUDGE}"] + allskills, "judge": JUDGE,
+                    "stages": o["stages"], "autopilots": rs, "skills": allskills, "install_items": [f"autopilots/autopilot-{r}" for r in rs] + [f"autopilots/{JUDGE}", f"autopilots/{CONNECT}"] + allskills, "judge": JUDGE,
                     "has_example": os.path.isdir(ex) and bool(os.listdir(ex)),
                     "sensitive": any(r in SENSITIVE_AUTOPILOTS for r in rs) or "draft-nda" in allskills,
                     "zip_file": f"dist/flows/{slug}-workflow.zip", "bytes": os.path.getsize(bpath), "sha256": hashlib.sha256(open(bpath, "rb").read()).hexdigest(),

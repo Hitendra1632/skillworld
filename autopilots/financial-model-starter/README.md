@@ -11,6 +11,12 @@ Turn what you know about your business into assumptions, three 12-month cases, k
 3. **startup-metrics-framework** (wshobson): Work out the key numbers (what your regulars bring in per month and per year, what a regular is worth over time, cost to win one) and what to ask a professional.
 4. **xlsx** (anthropics): Build a workbook with the assumptions as inputs and the results by formula.
 
+## Works better connected (optional)
+
+- **Stripe**: Uses your real revenue and churn instead of estimates. Without it: Asks you for last month's totals.
+- **Xero or QuickBooks export**: Uses your real costs and cash. Without it: Asks you for your main costs and cash in the bank.
+- **Google Sheets**: Starts from the numbers you already track. Without it: Saves a new spreadsheet file.
+
 ## Done when
 
 Every check must hold before the job counts as done:

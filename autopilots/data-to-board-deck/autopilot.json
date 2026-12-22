@@ -36,7 +36,8 @@
       "skill": "xlsx",
       "goal": "Clean the data and save a tidy copy.",
       "takes": [
-        "data_file"
+        "data_file",
+        "conn:google-sheets"
       ],
       "produces": "clean-data.xlsx",
       "checkpoint": false,
@@ -48,7 +49,8 @@
       "goal": "Group, summarise and chart the data to answer the question.",
       "takes": [
         "clean-data.xlsx",
-        "question"
+        "question",
+        "conn:stripe"
       ],
       "produces": "analysis.md",
       "checkpoint": true,
@@ -81,7 +83,7 @@
   ],
   "fallbacks": {},
   "first_prompt": "Run the data-to-board-deck autopilot. The question is: <my question>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "work-with-data",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -150,6 +152,60 @@
       "check": "analysis.md ends with a 'Still open' section followed by a last line starting 'First action:'.",
       "how_to_check": "Read the end of analysis.md; grep -n for 'Still open' and 'First action:' and confirm they appear in that order and the last non-empty line starts 'First action:'.",
       "kind": "content"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-sheets",
+      "name": "Google Sheets",
+      "kind": "connector",
+      "unlocks": "Reads the live numbers instead of an old export.",
+      "required": false,
+      "without_it": "Uses the data file you attach.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "sheets",
+          "google_drive",
+          "google-drive"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the spreadsheets you name."
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "kind": "connector",
+      "unlocks": "Checks revenue figures against your billing.",
+      "required": false,
+      "without_it": "Uses only the figures in your file.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "stripe"
+        ],
+        "commands": [
+          "stripe config --list"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Stripe and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Stripe if it is listed, then Connect."
+      },
+      "privacy": "Reads charges, subscriptions and invoices for the period you choose."
     }
   ]
 }

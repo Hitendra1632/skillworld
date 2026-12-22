@@ -49,7 +49,8 @@
       "takes": [
         "business_description",
         "order_and_contact",
-        "price_list"
+        "price_list",
+        "conn:google-drive"
       ],
       "produces": "brand-guide.md",
       "checkpoint": true,
@@ -72,7 +73,8 @@
       "goal": "Set typography, colour, spacing and icon rules.",
       "takes": [
         "brand-guide.md",
-        "theme-choice.md"
+        "theme-choice.md",
+        "conn:figma"
       ],
       "produces": "visual-rules.md",
       "checkpoint": false,
@@ -164,7 +166,7 @@
     }
   ],
   "first_prompt": "Run the brand-kit autopilot for: <my business>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "design-and-brand",
   "difficulty": "starter",
   "added": "2026-12-01",
@@ -181,5 +183,58 @@
   ],
   "related": [
     "launch-video"
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Uses your existing logo notes, price list and photos.",
+      "required": false,
+      "without_it": "Asks you to describe or attach them.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "kind": "connector",
+      "unlocks": "Matches colours and type to designs you already have.",
+      "required": false,
+      "without_it": "Proposes a look from your description.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "figma"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Figma and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http figma <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add figma --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http figma <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Figma if it is listed, then Connect."
+      },
+      "privacy": "Reads the file or frame you link."
+    }
   ]
 }

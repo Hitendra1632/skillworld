@@ -11,6 +11,11 @@ Work out what matters to you, compare the offers fairly, get a hard second opini
 3. **idea-refine** (addyosmani): Test how solid the leading offer is: the best argument against it, what you may be taking for granted, and whether to wait.
 4. **docx** (anthropics): Turn the result into a one-page decision memo you can keep or share with family or a mentor.
 
+## Works better connected (optional)
+
+- **Gmail**: Reads the offer emails so no term is missed. Without it: Asks you to paste or attach each offer.
+- **Google Drive**: Reads the offer documents you saved. Without it: Asks you to attach each offer.
+
 ## Done when
 
 Every check must hold before the job counts as done:

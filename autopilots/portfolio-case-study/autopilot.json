@@ -42,7 +42,9 @@
       "takes": [
         "resume_bullet",
         "project_facts",
-        "target_role"
+        "target_role",
+        "conn:google-drive",
+        "conn:github"
       ],
       "produces": "case-study.md",
       "checkpoint": true,
@@ -81,7 +83,7 @@
     ]
   },
   "first_prompt": "Run the portfolio-case-study autopilot. My resume bullet is: <paste bullet>. I am applying for: <role>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "get-hired",
   "difficulty": "starter",
   "related": [
@@ -143,6 +145,61 @@
       "kind": "count",
       "check": "The last line of portfolio-page-plan.md is 'Not yet done: N blanks, N to confirm', where N blanks equals the number of [ADD markers in case-study-final.md and N to confirm equals the number of [to confirm] markers in portfolio-page-plan.md.",
       "how_to_check": "grep -o '\\[ADD' case-study-final.md | wc -l; grep -o '\\[to confirm\\]' portfolio-page-plan.md | wc -l; compare both with tail -n 1 portfolio-page-plan.md."
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Uses your real project documents.",
+      "required": false,
+      "without_it": "Asks you questions about the project.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Shows what you really built, from commits.",
+      "required": false,
+      "without_it": "Uses your description of your part.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
     }
   ]
 }

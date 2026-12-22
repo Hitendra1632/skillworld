@@ -7,6 +7,10 @@ description: Find your first ten paying customers: who to target, what to offer,
 
 Find your first ten paying customers: who to target, what to offer, outreach messages, call questions, proposals and a weekly pipeline review. Plan for 3 weeks, about 30 min a day. This is a conductor: it holds the map and the rules, and loads each stage's autopilot only when it gets there.
 
+## Step 0: connect once (optional)
+
+Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: HubSpot (`hubspot`), Gmail (`gmail`), Google Drive (`google-drive`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
+
 ## Rules
 
 1. **Start:** if `./first-ten-customers/STATE.md` exists, read it first and offer to resume ("You're at stage N of 6. Continue?"). Never rely on chat memory.
@@ -87,6 +91,6 @@ flowchart TD
 
 ## Needs
 
-Skills and autopilots: `autopilot-win-a-client`, `autopilot-judge`, `product-marketing`, `customer-research`, `interview-me`, `offers`, `pricing`, `copywriting`, `sales-enablement`, `lead-magnets`, `prospecting`.
+Skills and autopilots: `autopilot-win-a-client`, `autopilot-judge`, `autopilot-connect`, `product-marketing`, `customer-research`, `interview-me`, `offers`, `pricing`, `copywriting`, `sales-enablement`, `lead-magnets`, `prospecting`.
 
 Credits and licences: https://hitendra1632.github.io/skillworld/workflows/first-ten-customers/

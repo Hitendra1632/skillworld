@@ -11,6 +11,11 @@ Study 2 to 4 competitors, see where you win and lose, find your open space and g
 3. **competitive-landscape** (wshobson): Draw a simple 2-axis map of the market and find open space you could own.
 4. **sales-enablement** (coreyhaines31): Turn the findings into a one-page cheat sheet for a sales conversation (a "battlecard").
 
+## Works better connected (optional)
+
+- **Google Drive**: Uses your own notes and past research. Without it: Uses public pages and what you tell it.
+- **HubSpot**: Uses real reasons you won or lost deals. Without it: Asks you why people choose or leave you.
+
 ## Done when
 
 Every check must hold before the job counts as done:

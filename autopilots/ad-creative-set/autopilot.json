@@ -1,203 +1,260 @@
 {
- "slug": "ad-creative-set",
- "title": "Ad creative set",
- "one_liner": "Get five different ad ideas (each one a different reason to buy, built from what your customers said), with headlines, text that fits each platform, and a brief for each picture.",
- "audience": "marketer",
- "time_estimate": "45 min",
- "needs": [
-  "nothing"
- ],
- "inputs": [
-  {
-   "name": "product_and_offer",
-   "ask": "What are you advertising, and what does it cost? Example: 'a dimmable bedside lamp, 45.00 GBP'. If you are not sure of the price, say 'not sure of the price'.",
-   "required": true
-  },
-  {
-   "name": "offer_details",
-   "ask": "Does the offer include anything extra, such as free delivery (over what amount, which regions) or a time limit? Example: 'free UK delivery over 40 GBP'. Say 'skip' if there is no offer.",
-   "required": false
-  },
-  {
-   "name": "product_facts",
-   "ask": "Up to 3 plain facts about the product, such as colour, size, what it is made of, or the colour of the light. Example: 'white ceramic base, 30 cm tall, warm light'. Say 'skip' if you have none.",
-   "required": false
-  },
-  {
-   "name": "audience",
-   "ask": "Who should see the ads? Example: 'parents of toddlers in the UK, aged 30 to 45'.",
-   "required": true
-  },
-  {
-   "name": "platforms",
-   "ask": "Where will the ads run? Pick any of: Facebook/Instagram (Meta ads), Google search, LinkedIn, TikTok.",
-   "required": true
-  },
-  {
-   "name": "customer_words",
-   "ask": "Paste 5 to 50 things real customers have said about the product (reviews, comments, messages), not your own policies or shipping terms. Add who wrote each if you know. If you have none, say 'none' and the ads will be marked as untested ideas.",
-   "required": true
-  },
-  {
-   "name": "quote_permission",
-   "ask": "Skip this if you said 'none' above. Have the people who wrote these words said you may quote them in ads? Answer 'yes for all', 'yes for some' (say which), or 'not asked yet'. 'Not asked yet' is a fine answer. If you cannot tell who wrote a review (anonymous or marketplace), say so: those quotes cannot be used.",
-   "required": false
-  },
-  {
-   "name": "brand_notes",
-   "ask": "Anything about how your brand should look or sound? Example: 'cream and brown colours, friendly tone, never say cheap'. Also any warning text the law requires on your ads (most small shops have none). Say 'skip' if you have none; skipping is fine.",
-   "required": false
-  }
- ],
- "outputs": [
-  "product-context.md",
-  "customer-language.md",
-  "ad-angles-and-copy.md",
-  "image-briefs.md",
-  "ad-set-final.md"
- ],
- "steps": [
-  {
-   "id": "context",
-   "skill": "product-marketing",
-   "goal": "Write down who the product is for, what it promises, and what makes it different, so every ad starts from the same facts.",
-   "takes": [
-    "product_and_offer",
-    "offer_details",
-    "product_facts",
-    "audience",
-    "platforms",
-    "customer_words",
-    "quote_permission",
-    "brand_notes"
-   ],
-   "produces": "product-context.md",
-   "checkpoint": true,
-   "how": "Write product-context.md in the output folder from the inputs only; never mention codebases or skill defaults. Top line: '[to confirm] = only you can fill this in, later'; use that mark only where the owner gave nothing. Keep the owner's audience, price and product words; add no eco, natural, reusable or similar word. One line per skipped optional ('Brand notes: skipped'). Ask about currency only if a price was given. Unless customer_words is 'none', add 'What makes it different: [to confirm] - from step 2'."
-  },
-  {
-   "id": "language",
-   "skill": "customer-research",
-   "goal": "Pull the exact phrases, pains, wishes and objections out of the customer words.",
-   "takes": [
-    "customer_words",
-    "product-context.md"
-   ],
-   "produces": "customer-language.md",
-   "checkpoint": false,
-   "how": "If customer_words is 'none': write that no quotes were given, remove any difference line from product-context.md, ask nothing. Otherwise use only the pasted words: quote verbatim as Q1, Q2...; add no feeling or gender; under 5 quotes, call conclusions thin. Tag each 'usable', 'price: use product part only' or 'complaint: not for ads'. Offer 2-4 'One customer says...' difference lines, checking who does what. Ask once to approve them; approved lines replace the blank, otherwise remove that line."
-  },
-  {
-   "id": "ads",
-   "skill": "ad-creative",
-   "goal": "Write five ad ideas (each one a different reason to buy; the technical word is 'angle'), numbered 1 to 5, with headlines and text that fit the platform limits, and say which customer quote each one comes from.",
-   "takes": [
+  "slug": "ad-creative-set",
+  "title": "Ad creative set",
+  "one_liner": "Get five different ad ideas (each one a different reason to buy, built from what your customers said), with headlines, text that fits each platform, and a brief for each picture.",
+  "audience": "marketer",
+  "time_estimate": "45 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "product_and_offer",
+      "ask": "What are you advertising, and what does it cost? Example: 'a dimmable bedside lamp, 45.00 GBP'. If you are not sure of the price, say 'not sure of the price'.",
+      "required": true
+    },
+    {
+      "name": "offer_details",
+      "ask": "Does the offer include anything extra, such as free delivery (over what amount, which regions) or a time limit? Example: 'free UK delivery over 40 GBP'. Say 'skip' if there is no offer.",
+      "required": false
+    },
+    {
+      "name": "product_facts",
+      "ask": "Up to 3 plain facts about the product, such as colour, size, what it is made of, or the colour of the light. Example: 'white ceramic base, 30 cm tall, warm light'. Say 'skip' if you have none.",
+      "required": false
+    },
+    {
+      "name": "audience",
+      "ask": "Who should see the ads? Example: 'parents of toddlers in the UK, aged 30 to 45'.",
+      "required": true
+    },
+    {
+      "name": "platforms",
+      "ask": "Where will the ads run? Pick any of: Facebook/Instagram (Meta ads), Google search, LinkedIn, TikTok.",
+      "required": true
+    },
+    {
+      "name": "customer_words",
+      "ask": "Paste 5 to 50 things real customers have said about the product (reviews, comments, messages), not your own policies or shipping terms. Add who wrote each if you know. If you have none, say 'none' and the ads will be marked as untested ideas.",
+      "required": true
+    },
+    {
+      "name": "quote_permission",
+      "ask": "Skip this if you said 'none' above. Have the people who wrote these words said you may quote them in ads? Answer 'yes for all', 'yes for some' (say which), or 'not asked yet'. 'Not asked yet' is a fine answer. If you cannot tell who wrote a review (anonymous or marketplace), say so: those quotes cannot be used.",
+      "required": false
+    },
+    {
+      "name": "brand_notes",
+      "ask": "Anything about how your brand should look or sound? Example: 'cream and brown colours, friendly tone, never say cheap'. Also any warning text the law requires on your ads (most small shops have none). Say 'skip' if you have none; skipping is fine.",
+      "required": false
+    }
+  ],
+  "outputs": [
     "product-context.md",
     "customer-language.md",
-    "platforms",
-    "quote_permission",
-    "product_facts"
-   ],
-   "produces": "ad-angles-and-copy.md",
-   "checkpoint": true,
-   "how": "Mode 1. Open with a 5-line summary (angle, source, strongest line) and 'Run today:' one ad without customer words. Label each field 'Platform field: text' (e.g. 'Meta headline: ...'), chosen platforms only. Limits, counted by script: Meta main text/headline/description 125/40/30; Google headline/description 30/90; LinkedIn intro/headline/description 150/70/100; TikTok ad text 80. Sections: 'Use today' (owner-stated facts only, no Q numbers); 'Ready to use' (quote authors agreed); 'After permission' (not agreed; skipped permission counts as not asked). Never put an unknown author's quote in any ad. Offer facts in at most 2 angles; add no unstated claim. If After permission has ads, end with: 'Hello, you wrote \"[their exact words]\". May we use those words in a [chosen platforms] ad for our [product]? We would show them with your first name / with no name. Reply yes or no.' With 'none': Use today only, marked untested ideas."
-  },
-  {
-   "id": "pictures",
-   "skill": "image",
-   "goal": "Write a clear brief for the picture that goes with each angle.",
-   "takes": [
-    "ad-angles-and-copy.md",
-    "brand_notes"
-   ],
-   "produces": "image-briefs.md",
-   "checkpoint": false,
-   "how": "Briefs only (subject, setting, text on image, size, avoid): generate no images, ask for no keys. In chat give one line (path, brief count), then go to step 5. Count picture-text words by script. 'No-quote text' comes from a Use today ad. Only angles citing a quote also get 'quote text', an exact fragment, marked 'needs permission' unless agreed; its picture must show that quote. Use today settings use owner-stated facts only. Merge or flag duplicate scenes. Skipped brand_notes: 'Palette: skipped, no colour named'."
-  },
-  {
-   "id": "polish",
-   "skill": "copy-editing",
-   "goal": "Tighten the ad copy and check every line still fits its limit.",
-   "takes": [
     "ad-angles-and-copy.md",
     "image-briefs.md",
-    "quote_permission"
-   ],
-   "produces": "ad-set-final.md",
-   "checkpoint": true,
-   "how": "ad-set-final.md, in order, omitting empty sections: Do not publish until, Use today, Ready to use, After permission, permission message, Changed lines. Keep 'Platform field: text' labels. The first section is the only list of open items: 'Must do' permission (unagreed Q numbers, how many people; an unknown author's quote stays off), or 'nothing needed for quote permission'; then 'Only if you want them', one line per skipped input. Delete unsourced descriptive words, purposes and buyer actions from non-quote lines, naming each in Changed lines. Tighten, recount, drop descriptions under 10 characters. Then send a new chat message (overrides rule 4) starting exactly 'Do not publish until': that list, the Use today and Ready to use ads, any permission message, Changed lines, absolute folder path. Never call the set ready while pictures are briefs. One 'Next:' line: 'take one clear photo of your product for the first picture', adding 'then send the permission message to <Q numbers>' only if someone needs asking. Use 'Also useful:' (not 'Next, you could run') for at most one autopilot suggestion (brand-kit only if brand_notes given)."
-  }
- ],
- "fallbacks": {
-  "pictures": [
-   "banner-design"
+    "ad-set-final.md"
   ],
-  "polish": [
-   "content-humanizer"
+  "steps": [
+    {
+      "id": "context",
+      "skill": "product-marketing",
+      "goal": "Write down who the product is for, what it promises, and what makes it different, so every ad starts from the same facts.",
+      "takes": [
+        "product_and_offer",
+        "offer_details",
+        "product_facts",
+        "audience",
+        "platforms",
+        "customer_words",
+        "quote_permission",
+        "brand_notes",
+        "conn:google-drive"
+      ],
+      "produces": "product-context.md",
+      "checkpoint": true,
+      "how": "Write product-context.md in the output folder from the inputs only; never mention codebases or skill defaults. Top line: '[to confirm] = only you can fill this in, later'; use that mark only where the owner gave nothing. Keep the owner's audience, price and product words; add no eco, natural, reusable or similar word. One line per skipped optional ('Brand notes: skipped'). Ask about currency only if a price was given. Unless customer_words is 'none', add 'What makes it different: [to confirm] - from step 2'."
+    },
+    {
+      "id": "language",
+      "skill": "customer-research",
+      "goal": "Pull the exact phrases, pains, wishes and objections out of the customer words.",
+      "takes": [
+        "customer_words",
+        "product-context.md"
+      ],
+      "produces": "customer-language.md",
+      "checkpoint": false,
+      "how": "If customer_words is 'none': write that no quotes were given, remove any difference line from product-context.md, ask nothing. Otherwise use only the pasted words: quote verbatim as Q1, Q2...; add no feeling or gender; under 5 quotes, call conclusions thin. Tag each 'usable', 'price: use product part only' or 'complaint: not for ads'. Offer 2-4 'One customer says...' difference lines, checking who does what. Ask once to approve them; approved lines replace the blank, otherwise remove that line."
+    },
+    {
+      "id": "ads",
+      "skill": "ad-creative",
+      "goal": "Write five ad ideas (each one a different reason to buy; the technical word is 'angle'), numbered 1 to 5, with headlines and text that fit the platform limits, and say which customer quote each one comes from.",
+      "takes": [
+        "product-context.md",
+        "customer-language.md",
+        "platforms",
+        "quote_permission",
+        "product_facts",
+        "conn:google-analytics"
+      ],
+      "produces": "ad-angles-and-copy.md",
+      "checkpoint": true,
+      "how": "Mode 1. Open with a 5-line summary (angle, source, strongest line) and 'Run today:' one ad without customer words. Label each field 'Platform field: text' (e.g. 'Meta headline: ...'), chosen platforms only. Limits, counted by script: Meta main text/headline/description 125/40/30; Google headline/description 30/90; LinkedIn intro/headline/description 150/70/100; TikTok ad text 80. Sections: 'Use today' (owner-stated facts only, no Q numbers); 'Ready to use' (quote authors agreed); 'After permission' (not agreed; skipped permission counts as not asked). Never put an unknown author's quote in any ad. Offer facts in at most 2 angles; add no unstated claim. If After permission has ads, end with: 'Hello, you wrote \"[their exact words]\". May we use those words in a [chosen platforms] ad for our [product]? We would show them with your first name / with no name. Reply yes or no.' With 'none': Use today only, marked untested ideas."
+    },
+    {
+      "id": "pictures",
+      "skill": "image",
+      "goal": "Write a clear brief for the picture that goes with each angle.",
+      "takes": [
+        "ad-angles-and-copy.md",
+        "brand_notes"
+      ],
+      "produces": "image-briefs.md",
+      "checkpoint": false,
+      "how": "Briefs only (subject, setting, text on image, size, avoid): generate no images, ask for no keys. In chat give one line (path, brief count), then go to step 5. Count picture-text words by script. 'No-quote text' comes from a Use today ad. Only angles citing a quote also get 'quote text', an exact fragment, marked 'needs permission' unless agreed; its picture must show that quote. Use today settings use owner-stated facts only. Merge or flag duplicate scenes. Skipped brand_notes: 'Palette: skipped, no colour named'."
+    },
+    {
+      "id": "polish",
+      "skill": "copy-editing",
+      "goal": "Tighten the ad copy and check every line still fits its limit.",
+      "takes": [
+        "ad-angles-and-copy.md",
+        "image-briefs.md",
+        "quote_permission"
+      ],
+      "produces": "ad-set-final.md",
+      "checkpoint": true,
+      "how": "ad-set-final.md, in order, omitting empty sections: Do not publish until, Use today, Ready to use, After permission, permission message, Changed lines. Keep 'Platform field: text' labels. The first section is the only list of open items: 'Must do' permission (unagreed Q numbers, how many people; an unknown author's quote stays off), or 'nothing needed for quote permission'; then 'Only if you want them', one line per skipped input. Delete unsourced descriptive words, purposes and buyer actions from non-quote lines, naming each in Changed lines. Tighten, recount, drop descriptions under 10 characters. Then send a new chat message (overrides rule 4) starting exactly 'Do not publish until': that list, the Use today and Ready to use ads, any permission message, Changed lines, absolute folder path. Never call the set ready while pictures are briefs. One 'Next:' line: 'take one clear photo of your product for the first picture', adding 'then send the permission message to <Q numbers>' only if someone needs asking. Use 'Also useful:' (not 'Next, you could run') for at most one autopilot suggestion (brand-kit only if brand_notes given)."
+    }
   ],
-  "language": [
-   "interview-me"
+  "fallbacks": {
+    "pictures": [
+      "banner-design"
+    ],
+    "polish": [
+      "content-humanizer"
+    ],
+    "language": [
+      "interview-me"
+    ]
+  },
+  "first_prompt": "Run the ad-creative-set autopilot. I am advertising: <product and price>. I will paste my customer reviews when asked.",
+  "version": "1.1.0",
+  "category": "market-and-grow",
+  "difficulty": "standard",
+  "related": [
+    "brand-kit",
+    "customer-interview-kit",
+    "ab-test-readout"
+  ],
+  "featured": false,
+  "added": "2026-12-20",
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All five output files exist and are non-empty: product-context.md, customer-language.md, ad-angles-and-copy.md, image-briefs.md, ad-set-final.md.",
+      "how_to_check": "Run ls -l in the output folder; each of the five names must be listed with size above 0.",
+      "kind": "file"
+    },
+    {
+      "id": "five-angles",
+      "check": "ad-angles-and-copy.md contains exactly five numbered ad angles (1 to 5), each naming its source quote Q number or marked as built from owner-stated facts only.",
+      "how_to_check": "Open ad-angles-and-copy.md and count the numbered angle headings (grep -cE '^#+ .*[1-5]' or read the list); there must be 5, each with a Q number or a 'Use today' label.",
+      "kind": "count"
+    },
+    {
+      "id": "platform-limits",
+      "check": "Every ad field in ad-set-final.md is labelled 'Platform field: text' and is within its limit (Meta main text 125, headline 40, description 30; Google headline 30, description 90; LinkedIn intro 150, headline 70, description 100; TikTok ad text 80), and every chosen platform has at least one labelled field.",
+      "how_to_check": "Run a Python script that extracts each labelled field (such as 'Meta headline:' or 'TikTok ad text:') from ad-set-final.md, takes len() of the text without any trailing [count], and compares it to that limit. Fail if any field is over, any ad text is unlabelled, or a platform named in the platforms input has no labelled field.",
+      "kind": "length"
+    },
+    {
+      "id": "quotes-verbatim",
+      "check": "Every quoted customer phrase in customer-language.md and ad-set-final.md appears word for word in the customer_words input.",
+      "how_to_check": "For each text in quote marks or tagged Q1, Q2..., run grep -F with the exact string against the user's pasted customer words; every one must match.",
+      "kind": "match"
+    },
+    {
+      "id": "no-unsourced-claims",
+      "check": "The Use today ads, and the non-quoted words of any Ready to use ads, in ad-set-final.md contain no product fact, quality word (such as reusable, washable, eco-friendly, handmade, best-seller) or buyer action that is absent from the user's inputs.",
+      "how_to_check": "grep -iE for those quality words and any other adjective in those lines against the product_and_offer, offer_details and product_facts inputs; any word not found in the inputs fails.",
+      "kind": "content"
+    },
+    {
+      "id": "no-open-placeholders",
+      "check": "Any '[to confirm]' left in product-context.md sits only where the owner gave no input, and no '[to confirm]' remains in ad-set-final.md.",
+      "how_to_check": "Run grep -nF '[to confirm]' product-context.md ad-set-final.md. ad-set-final.md must have no hit. In product-context.md ignore the legend line (the one starting '[to confirm] ='); every other hit must sit where the owner gave no input.",
+      "kind": "content"
+    },
+    {
+      "id": "permission-gate",
+      "check": "ad-set-final.md opens with a 'Do not publish until' list naming exactly the Q numbers used in quote ads whose authors have not agreed. If there are any, it gives the number of people and the file has a permission message ending 'Reply yes or no.'; if there are none, the list says 'nothing needed for quote permission' and there is no permission message.",
+      "how_to_check": "Read the first heading in ad-set-final.md for 'Do not publish until'. Compare its Q numbers with those in the After permission ads and with the quote_permission answer (skipped means not asked; 'none' customer words means no Q numbers). Run grep -F 'Reply yes or no.' ad-set-final.md: a hit only when that set is not empty.",
+      "kind": "format"
+    },
+    {
+      "id": "picture-briefs-match",
+      "check": "image-briefs.md has one brief per angle with a size and an exact word count for any picture text, and each 'quote text' is a fragment of the cited quote.",
+      "how_to_check": "Count the briefs in image-briefs.md against the five angles; run a script to count words in each picture text and compare to the stated count; grep -F each quote fragment against customer-language.md.",
+      "kind": "count"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Uses your real brand notes and product facts.",
+      "required": false,
+      "without_it": "Asks you to paste the facts and brand notes.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "kind": "connector",
+      "unlocks": "Shows which pages and audiences already bring buyers.",
+      "required": false,
+      "without_it": "Writes the ads from what you tell it about your audience.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_analytics",
+          "google-analytics",
+          "ga4"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Analytics and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Analytics if it is listed, then Connect."
+      },
+      "privacy": "Reads traffic and event totals for the period you choose."
+    }
   ]
- },
- "first_prompt": "Run the ad-creative-set autopilot. I am advertising: <product and price>. I will paste my customer reviews when asked.",
- "version": "1.0.1",
- "category": "market-and-grow",
- "difficulty": "standard",
- "related": [
-  "brand-kit",
-  "customer-interview-kit",
-  "ab-test-readout"
- ],
- "featured": false,
- "added": "2026-12-20",
- "done_when": [
-  {
-   "id": "files-exist",
-   "check": "All five output files exist and are non-empty: product-context.md, customer-language.md, ad-angles-and-copy.md, image-briefs.md, ad-set-final.md.",
-   "how_to_check": "Run ls -l in the output folder; each of the five names must be listed with size above 0.",
-   "kind": "file"
-  },
-  {
-   "id": "five-angles",
-   "check": "ad-angles-and-copy.md contains exactly five numbered ad angles (1 to 5), each naming its source quote Q number or marked as built from owner-stated facts only.",
-   "how_to_check": "Open ad-angles-and-copy.md and count the numbered angle headings (grep -cE '^#+ .*[1-5]' or read the list); there must be 5, each with a Q number or a 'Use today' label.",
-   "kind": "count"
-  },
-  {
-   "id": "platform-limits",
-   "check": "Every ad field in ad-set-final.md is labelled 'Platform field: text' and is within its limit (Meta main text 125, headline 40, description 30; Google headline 30, description 90; LinkedIn intro 150, headline 70, description 100; TikTok ad text 80), and every chosen platform has at least one labelled field.",
-   "how_to_check": "Run a Python script that extracts each labelled field (such as 'Meta headline:' or 'TikTok ad text:') from ad-set-final.md, takes len() of the text without any trailing [count], and compares it to that limit. Fail if any field is over, any ad text is unlabelled, or a platform named in the platforms input has no labelled field.",
-   "kind": "length"
-  },
-  {
-   "id": "quotes-verbatim",
-   "check": "Every quoted customer phrase in customer-language.md and ad-set-final.md appears word for word in the customer_words input.",
-   "how_to_check": "For each text in quote marks or tagged Q1, Q2..., run grep -F with the exact string against the user's pasted customer words; every one must match.",
-   "kind": "match"
-  },
-  {
-   "id": "no-unsourced-claims",
-   "check": "The Use today ads, and the non-quoted words of any Ready to use ads, in ad-set-final.md contain no product fact, quality word (such as reusable, washable, eco-friendly, handmade, best-seller) or buyer action that is absent from the user's inputs.",
-   "how_to_check": "grep -iE for those quality words and any other adjective in those lines against the product_and_offer, offer_details and product_facts inputs; any word not found in the inputs fails.",
-   "kind": "content"
-  },
-  {
-   "id": "no-open-placeholders",
-   "check": "Any '[to confirm]' left in product-context.md sits only where the owner gave no input, and no '[to confirm]' remains in ad-set-final.md.",
-   "how_to_check": "Run grep -nF '[to confirm]' product-context.md ad-set-final.md. ad-set-final.md must have no hit. In product-context.md ignore the legend line (the one starting '[to confirm] ='); every other hit must sit where the owner gave no input.",
-   "kind": "content"
-  },
-  {
-   "id": "permission-gate",
-   "check": "ad-set-final.md opens with a 'Do not publish until' list naming exactly the Q numbers used in quote ads whose authors have not agreed. If there are any, it gives the number of people and the file has a permission message ending 'Reply yes or no.'; if there are none, the list says 'nothing needed for quote permission' and there is no permission message.",
-   "how_to_check": "Read the first heading in ad-set-final.md for 'Do not publish until'. Compare its Q numbers with those in the After permission ads and with the quote_permission answer (skipped means not asked; 'none' customer words means no Q numbers). Run grep -F 'Reply yes or no.' ad-set-final.md: a hit only when that set is not empty.",
-   "kind": "format"
-  },
-  {
-   "id": "picture-briefs-match",
-   "check": "image-briefs.md has one brief per angle with a size and an exact word count for any picture text, and each 'quote text' is a fragment of the cited quote.",
-   "how_to_check": "Count the briefs in image-briefs.md against the five angles; run a script to count words in each picture text and compare to the stated count; grep -F each quote fragment against customer-language.md.",
-   "kind": "count"
-  }
- ]
 }

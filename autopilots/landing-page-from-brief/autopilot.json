@@ -48,7 +48,8 @@
       "takes": [
         "product_description",
         "visitor_action",
-        "real_proof"
+        "real_proof",
+        "conn:google-drive"
       ],
       "produces": "landing-copy.md",
       "checkpoint": true,
@@ -75,7 +76,8 @@
         "visitor_action",
         "web_address",
         "landing-copy.md",
-        "page-layout.md"
+        "page-layout.md",
+        "conn:github"
       ],
       "produces": "index.html",
       "checkpoint": false,
@@ -112,7 +114,7 @@
     ]
   },
   "first_prompt": "Run the landing-page-from-brief autopilot. My product is: <describe what it is, who it is for and what problem it solves>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -176,6 +178,61 @@
     {
       "autopilot": "launch-video",
       "why": "Turn the page's story into a 30 to 60 second launch video. The video only uses what your page really says."
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Uses your real quotes, photos and facts.",
+      "required": false,
+      "without_it": "Uses only what you type as proof.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Builds the page inside your existing site.",
+      "required": false,
+      "without_it": "Saves a standalone page.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
     }
   ]
 }

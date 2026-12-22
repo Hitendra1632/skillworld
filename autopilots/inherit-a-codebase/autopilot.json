@@ -31,7 +31,8 @@
       "skill": "documentation-and-adrs",
       "goal": "Map the code and write the architecture notes. Writes nothing except architecture.md and opens only the files the plan lists.",
       "takes": [
-        "project_path"
+        "project_path",
+        "conn:github"
       ],
       "produces": "architecture.md",
       "checkpoint": true,
@@ -43,7 +44,9 @@
       "goal": "List security and reliability risks.",
       "takes": [
         "project_path",
-        "architecture.md"
+        "architecture.md",
+        "conn:github",
+        "conn:sentry"
       ],
       "produces": "risk-list.md",
       "checkpoint": false,
@@ -127,7 +130,7 @@
     }
   ],
   "first_prompt": "Run the inherit-a-codebase autopilot for the project at: <path>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -147,5 +150,59 @@
   ],
   "related": [
     "architecture-diagram-pack"
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Reads history, open issues and pull requests.",
+      "required": false,
+      "without_it": "Reads only the local folder.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "kind": "connector",
+      "unlocks": "Ranks risks by what really breaks.",
+      "required": false,
+      "without_it": "Ranks risks from the code alone.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "sentry"
+        ],
+        "commands": [],
+        "env": [
+          "SENTRY_AUTH_TOKEN"
+        ]
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Sentry and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Sentry if it is listed, then Connect."
+      },
+      "privacy": "Reads error reports for this project in the period you choose."
+    }
   ]
 }

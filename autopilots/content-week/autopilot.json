@@ -75,7 +75,9 @@
         "channels",
         "place",
         "email_tool",
-        "signup_page"
+        "signup_page",
+        "conn:google-drive",
+        "conn:notion"
       ],
       "produces": "content-plan.md",
       "checkpoint": true,
@@ -129,7 +131,8 @@
         "content-plan.md",
         "your_facts",
         "product_name",
-        "channels"
+        "channels",
+        "conn:social-scheduler"
       ],
       "produces": "social-posts.md",
       "checkpoint": false,
@@ -173,7 +176,7 @@
     ]
   },
   "first_prompt": "Run the content-week autopilot for: <topic and audience>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -247,6 +250,88 @@
       "check": "image-briefs.md ends with the sections 'Must fill before publishing', 'Optional' and 'Do this first', and the 'Do this first' action equals the first 'Must fill' item.",
       "how_to_check": "Open image-briefs.md, grep -n 'Must fill before publishing\\|Optional\\|Do this first' to confirm order at the end, and compare the first Must fill item with the Do this first line.",
       "kind": "format"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Uses your real source material and past pieces.",
+      "required": false,
+      "without_it": "Asks you to paste your facts.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "kind": "connector",
+      "unlocks": "Uses your content calendar so nothing repeats.",
+      "required": false,
+      "without_it": "Asks what you published recently.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "notion"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Notion and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Notion if it is listed, then Connect."
+      },
+      "privacy": "Reads only the pages you name."
+    },
+    {
+      "id": "social-scheduler",
+      "name": "Social scheduler",
+      "kind": "connector",
+      "unlocks": "Saves the posts as drafts in your scheduler.",
+      "required": false,
+      "without_it": "Saves the posts as text files you can copy.",
+      "access": "read-write",
+      "detect": {
+        "tool_patterns": [
+          "buffer",
+          "typefully",
+          "hootsuite"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Buffer and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http buffer <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add buffer --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http buffer <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Buffer if it is listed, then Connect."
+      },
+      "privacy": "Reads your recent posts; saves drafts only.",
+      "writes": [
+        "saves posts as drafts, never publishes them; each draft needs your yes"
+      ]
     }
   ]
 }

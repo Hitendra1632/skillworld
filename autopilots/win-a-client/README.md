@@ -13,6 +13,12 @@ Understand the client, set a price, shape the offer and write a proposal and NDA
 5. **docx** (anthropics): Produce the proposal as a Word document.
 6. **draft-nda** (phuryn): Draft a confidentiality agreement (NDA) where both sides keep each other's information private, for a lawyer to review.
 
+## Works better connected (optional)
+
+- **HubSpot**: Uses the deal history and contact notes. Without it: Uses your discovery notes.
+- **Gmail**: Saves the cover email as a draft. Without it: Writes the cover email to a file.
+- **Google Drive**: Reuses your past proposals and terms. Without it: Uses the pricing and terms you type.
+
 ## Done when
 
 Every check must hold before the job counts as done:

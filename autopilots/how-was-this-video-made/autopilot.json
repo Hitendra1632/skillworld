@@ -44,7 +44,8 @@
       "skill": "ffmpeg-skill",
       "goal": "Check your tools and measure the video: length, size, frame rate, audio and loudness.",
       "takes": [
-        "video"
+        "video",
+        "conn:google-drive"
       ],
       "produces": "video-facts.md",
       "checkpoint": false,
@@ -115,7 +116,7 @@
     ]
   },
   "first_prompt": "Run the how-was-this-video-made autopilot. My reference video is at: <path to the file>. I want to make something similar about: <your topic>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -186,6 +187,35 @@
       "check": "how-it-was-made.md has a verdict line, the shot table, a remake section and an 'Open questions' section, and every [to confirm] tag in the earlier files is listed there.",
       "how_to_check": "Run grep -c -F '[to confirm' on the four earlier files and on how-it-was-made.md, and grep -n -E 'Verdict|Open questions' how-it-was-made.md; the headings exist and no tag is missing from the list.",
       "kind": "format"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Picks up the video file from your folder.",
+      "required": false,
+      "without_it": "Asks you to put the video file in the project folder.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
     }
   ]
 }

@@ -36,7 +36,10 @@
       "goal": "Find the recurring pains, goals and surprises across the notes and say how sure you can be of each. Notes written later or unsure are left out of the counts and listed separately.",
       "takes": [
         "interview_notes",
-        "research_question"
+        "research_question",
+        "conn:google-drive",
+        "conn:notion",
+        "conn:call-transcripts"
       ],
       "produces": "research-themes.md",
       "checkpoint": true,
@@ -77,7 +80,7 @@
     ]
   },
   "first_prompt": "Run the user-research-synthesis autopilot. I was trying to find out: <your research question>. My notes are: <paste notes>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [
@@ -148,6 +151,86 @@
       "check": "Every count and P-ID in research-readout.md also appears in research-themes.md or opportunities.md with the same meaning (a subset is fine), the research question matches research-themes.md, and the people count equals the number of people in interview_notes or the confirmed label key.",
       "how_to_check": "Run grep -oE '[0-9]+ of [0-9]+|P[0-9]+' research-readout.md and find each hit in research-themes.md or opportunities.md with the same meaning; compare the question in both files; compare the 'who we talked to' count with the labelled people in the input or the confirmed label key.",
       "kind": "match"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Reads all your interview notes from one folder.",
+      "required": false,
+      "without_it": "Asks you to paste or attach the notes.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "kind": "connector",
+      "unlocks": "Reads notes kept in Notion.",
+      "required": false,
+      "without_it": "Asks you to paste or attach the notes.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "notion"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Notion and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Notion if it is listed, then Connect."
+      },
+      "privacy": "Reads only the pages you name."
+    },
+    {
+      "id": "call-transcripts",
+      "name": "Zoom or Google Meet transcripts",
+      "kind": "file-export",
+      "unlocks": "Takes quotes straight from the calls.",
+      "required": false,
+      "without_it": "Uses your written notes.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "zoom",
+          "granola",
+          "fireflies",
+          "google_drive"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Download the transcript from Zoom or Google Meet, then attach the file.",
+        "claude_code": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+        "codex": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+        "gemini_cli": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+        "chatgpt": "Download the transcript from Zoom or Google Meet, then attach the file."
+      },
+      "privacy": "Reads only the recordings or transcripts you choose."
     }
   ]
 }

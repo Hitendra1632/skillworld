@@ -42,7 +42,8 @@
       "takes": [
         "project_path",
         "app_description",
-        "worries"
+        "worries",
+        "conn:github"
       ],
       "produces": "security-findings.md",
       "checkpoint": true,
@@ -69,7 +70,8 @@
         "fix-list.md",
         "security-findings.md",
         "app_description",
-        "launch_setup"
+        "launch_setup",
+        "conn:hosting-cli"
       ],
       "produces": "prelaunch-checklist.md",
       "checkpoint": true,
@@ -88,7 +90,7 @@
     ]
   },
   "first_prompt": "Run the pre-launch-security-check autopilot on my web app, which is in this folder: <path>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -146,6 +148,65 @@
       "check": "Each Must do in prelaunch-checklist.md cites a fix number and has a test or a one-line manual check, and the file ends with a next action and a 'Folder:' line holding a real absolute path.",
       "how_to_check": "Read the Must do section: each item names a fix number from fix-list.md and a curl/command or manual check; tail -n 5 the file for 'Folder: /...' and run test -d on that path.",
       "kind": "format"
+    }
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Also checks repo settings and past commits for leaked secrets.",
+      "required": false,
+      "without_it": "Checks the local folder.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
+    },
+    {
+      "id": "hosting-cli",
+      "name": "Vercel, Netlify, Cloudflare or AWS",
+      "kind": "cli",
+      "unlocks": "Checks your real deployment settings.",
+      "required": false,
+      "without_it": "Asks how and where you will launch.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "vercel",
+          "netlify",
+          "cloudflare"
+        ],
+        "commands": [
+          "vercel whoami",
+          "netlify status",
+          "wrangler whoami",
+          "aws sts get-caller-identity"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in.",
+        "codex": "Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in.",
+        "gemini_cli": "Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads your project and deployment settings."
     }
   ]
 }

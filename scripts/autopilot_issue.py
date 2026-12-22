@@ -45,9 +45,9 @@ RUNTIMES = {"claude code": "Claude Code", "claude app": "Claude app", "claude": 
 # (template field id, label). Must match .github/ISSUE_TEMPLATE/autopilot-failure.yml: tests check it.
 FIELDS = [("autopilot", "Autopilot"), ("version", "Autopilot version"), ("step", "Failing step"), ("skill", "Skill that ran that step"),
           ("failed_checks", "Failed checks and what the judge saw"), ("why", "Why it was not what you wanted"), ("runtime", "Runtime"),
-          ("model", "Model"), ("os", "Operating system"), ("fingerprint", "Fingerprint"), ("upstream", "Does the cause look like the upstream skill?")]
+          ("model", "Model"), ("os", "Operating system"), ("fingerprint", "Fingerprint"), ("connections", "Connections used or skipped"), ("upstream", "Does the cause look like the upstream skill?")]
 PRIVACY_LABEL = "I read this issue and it has none of my files, content, links, file paths, names, numbers, emails or keys."
-SHORT_FIELDS = ("autopilot", "version", "step", "skill", "runtime", "model", "os", "fingerprint", "upstream")  # what a too-long link still carries
+SHORT_FIELDS = ("autopilot", "version", "step", "skill", "runtime", "model", "os", "fingerprint", "connections", "upstream")  # what a too-long link still carries
 
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SKILL_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
@@ -243,7 +243,13 @@ def build_draft(run, edits=None, os_name=None, check_text=None):
         lines.append(f"- `{e['id']}` ({'could not be checked' if e['verdict'] == 'cant_check' else 'failed'}; step `{e['step']}`, skill `{e['skill']}`): {e['check']}")
         lines.append(f"  The judge saw: {e['evidence'] or 'no evidence recorded.'}")
     upstream = UPSTREAM_YES if edits.get("upstream") else UPSTREAM_NO
-    fields = {"autopilot": slug, "version": version, "step": primary["step"], "skill": primary["skill"], "failed_checks": "\n".join(lines), "why": why,
+    parts = []
+    for key, label in (("used", "used"), ("offered_and_skipped", "skipped"), ("not_available", "not available")):
+        vals = [str(x) for x in (run.get("connections") or {}).get(key) or []]
+        if any(not ID_RE.fullmatch(x) for x in vals): flag("connections", "bad-id", "a connection entry is not a plain id"); vals = []
+        if vals: parts.append(f"{label}: {', '.join(vals)}")
+    fields = {"connections": "; ".join(parts) or "none",
+              "autopilot": slug, "version": version, "step": primary["step"], "skill": primary["skill"], "failed_checks": "\n".join(lines), "why": why,
               "runtime": runtime, "model": model, "os": osn, "fingerprint": primary["fp"], "upstream": upstream}
     res["fields"] = fields
     res["fingerprint"], res["fingerprints"] = primary["fp"], fps

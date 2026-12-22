@@ -11,6 +11,11 @@ No email list yet? Get a free-download idea matched to your buyer, its outline, 
 3. **popups** (coreyhaines31): Write one gentle popup that offers the download without nagging.
 4. **social** (coreyhaines31): Write three posts that point people to the download.
 
+## Works better connected (optional)
+
+- **Google Drive**: Reuses material you already wrote. Without it: Starts from your answers.
+- **Google Analytics**: Shows which pages already get visitors. Without it: Uses the channels you name.
+
 ## Done when
 
 Every check must hold before the job counts as done:

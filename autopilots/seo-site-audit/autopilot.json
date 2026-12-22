@@ -47,7 +47,10 @@
         "website_url",
         "what_changed",
         "key_pages",
-        "search_console"
+        "search_console",
+        "conn:search-console",
+        "conn:google-analytics",
+        "conn:clarity"
       ],
       "produces": "audit.md",
       "checkpoint": true,
@@ -107,7 +110,7 @@
     ]
   },
   "first_prompt": "Run the seo-site-audit autopilot for: <my website address>. If you cannot open the site, still give me a plan from my description and say clearly what you could not check.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -166,6 +169,84 @@
       "check": "If the site could not be opened, the files say so (audit.md contains 'I could not open it from here', technical.md has at most 8 'Check yourself' lines, schema-fixes.md says it is a blank form, sitemap-notes.md says nothing here is measured). If it opened, no file contains 'could not open it from here', 'blank form' or 'nothing here is measured'.",
       "how_to_check": "In seo-site-audit-output/ run grep -n -i -E 'could not open it from here|blank form|nothing here is measured' audit.md technical.md content-briefs.md schema-fixes.md sitemap-notes.md, and for an unopened site count the 'Check yourself' lines in technical.md.",
       "kind": "content"
+    }
+  ],
+  "connections": [
+    {
+      "id": "search-console",
+      "name": "Google Search Console",
+      "kind": "file-export",
+      "unlocks": "Uses real queries, clicks and indexing problems.",
+      "required": false,
+      "without_it": "Audits from the public pages alone.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "search_console",
+          "search-console",
+          "gsc"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "In Search Console, open Performance and export, then attach the file.",
+        "claude_code": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+        "codex": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+        "gemini_cli": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+        "chatgpt": "In Search Console, open Performance and export, then attach the file."
+      },
+      "privacy": "Reads search queries, pages and clicks."
+    },
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "kind": "connector",
+      "unlocks": "Ranks fixes by the traffic each page gets.",
+      "required": false,
+      "without_it": "Ranks fixes by the key pages you name.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_analytics",
+          "google-analytics",
+          "ga4"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Analytics and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Analytics if it is listed, then Connect."
+      },
+      "privacy": "Reads traffic and event totals for the period you choose."
+    },
+    {
+      "id": "clarity",
+      "name": "Microsoft Clarity",
+      "kind": "connector",
+      "unlocks": "Shows where visitors get stuck.",
+      "required": false,
+      "without_it": "Skips behaviour data and says so.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "clarity"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Microsoft Clarity and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http microsoft-clarity <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add microsoft-clarity --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http microsoft-clarity <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Microsoft Clarity if it is listed, then Connect."
+      },
+      "privacy": "Reads page and behaviour totals for the period you choose."
     }
   ]
 }

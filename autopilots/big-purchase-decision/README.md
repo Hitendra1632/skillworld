@@ -10,6 +10,10 @@ Work out what you need, score your options in a spreadsheet and get a tough seco
 2. **xlsx** (anthropics): Build a scoring sheet (a spreadsheet, or a table file if the spreadsheet tool is missing) that scores each option and, if you gave the years you will keep it, shows the cost over those years.
 3. **idea-refine** (addyosmani): Stress-test the leading choice: the strongest case against it, what you may be assuming, and whether to wait.
 
+## Works better connected (optional)
+
+- **Google Sheets**: Uses your own budget or comparison sheet. Without it: Asks you to type the budget and options.
+
 ## Done when
 
 Every check must hold before the job counts as done:

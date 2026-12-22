@@ -10,6 +10,12 @@ Turn a pile of interview notes into clear themes, a ranked list of opportunities
 2. **product-manager-toolkit** (davila7): Turn the themes into problems worth solving, rank them with a simple score, then let the researcher change the guessed scores before the readout.
 3. **doc-coauthoring** (anthropics): Write a short readout that tells the team what you learned and what to do next.
 
+## Works better connected (optional)
+
+- **Google Drive**: Reads all your interview notes from one folder. Without it: Asks you to paste or attach the notes.
+- **Notion**: Reads notes kept in Notion. Without it: Asks you to paste or attach the notes.
+- **Zoom or Google Meet transcripts**: Takes quotes straight from the calls. Without it: Uses your written notes.
+
 ## Done when
 
 Every check must hold before the job counts as done:

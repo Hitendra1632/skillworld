@@ -38,7 +38,8 @@
       "takes": [
         "my_product",
         "competitors",
-        "focus"
+        "focus",
+        "conn:google-drive"
       ],
       "produces": "competitor-profiles.md",
       "checkpoint": true,
@@ -50,7 +51,8 @@
       "goal": "Compare features and strengths side by side and see where you win and where you lose.",
       "takes": [
         "my_product",
-        "competitor-profiles.md"
+        "competitor-profiles.md",
+        "conn:hubspot"
       ],
       "produces": "gap-analysis.md",
       "checkpoint": false,
@@ -95,7 +97,7 @@
     ]
   },
   "first_prompt": "Run the competitor-teardown autopilot. My product is: <describe it>. The competitors are: <names and what you know>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -162,6 +164,59 @@
       "check": "gap-analysis.md and positioning-map.md each end with one plain sentence on what the file says, and battlecard.md prints no folder path and at most one 'Next'.",
       "how_to_check": "tail -n 3 on gap-analysis.md and positioning-map.md; grep -c 'Next' in battlecard.md and grep it for folder paths (-output, /Users/, ./); web addresses given as sources are not folder paths",
       "kind": "format"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Uses your own notes and past research.",
+      "required": false,
+      "without_it": "Uses public pages and what you tell it.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "kind": "connector",
+      "unlocks": "Uses real reasons you won or lost deals.",
+      "required": false,
+      "without_it": "Asks you why people choose or leave you.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "hubspot"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find HubSpot and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick HubSpot if it is listed, then Connect."
+      },
+      "privacy": "Reads the contacts, companies and deals you name."
     }
   ]
 }

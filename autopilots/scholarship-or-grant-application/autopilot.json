@@ -37,7 +37,8 @@
       "goal": "Find the true story behind your application and what the funder should remember.",
       "takes": [
         "prompt_and_rules",
-        "about_me"
+        "about_me",
+        "conn:google-drive"
       ],
       "produces": "my-story.md",
       "checkpoint": true,
@@ -91,7 +92,7 @@
     ]
   },
   "first_prompt": "Run the scholarship-or-grant-application autopilot. The prompt and rules are: <paste them>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "study-and-teach",
   "difficulty": "standard",
   "related": [
@@ -139,6 +140,35 @@
       "id": "draft-not-overwritten",
       "check": "application-voice.md is a separate file from application-draft.md and keeps every [ADD] and [check] marker from the draft unless the user confirmed the figure.",
       "how_to_check": "Run diff on the two files to confirm they differ; grep -o '\\[ADD[^]]*\\]\\|\\[check[^]]*\\]' on each and confirm every marker in the draft appears in the voice file."
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Uses your CV and earlier essays.",
+      "required": false,
+      "without_it": "Asks you about yourself.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
     }
   ]
 }

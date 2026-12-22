@@ -55,7 +55,8 @@
       "goal": "Split every item into small steps of 5 to 30 minutes, each with a clear finish line.",
       "takes": [
         "todo_list",
-        "what-matters.md"
+        "what-matters.md",
+        "conn:task-tool"
       ],
       "produces": "small-steps.md",
       "checkpoint": true,
@@ -68,7 +69,8 @@
       "takes": [
         "what-matters.md",
         "small-steps.md",
-        "free_time"
+        "free_time",
+        "conn:google-calendar"
       ],
       "produces": "week-plan.md",
       "checkpoint": true,
@@ -87,7 +89,7 @@
     ]
   },
   "first_prompt": "Run the plan-my-week autopilot. Here is everything on my to-do list, in any order: <paste it here>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [],
@@ -140,6 +142,59 @@
       "check": "The last lines of week-plan.md give a one-line result, the absolute output folder path, and 'Your first job:' matching the Day 1 starter.",
       "how_to_check": "Run tail on week-plan.md, confirm the three lines exist, the folder path starts with /, and the first-job text equals the Day 1 starter.",
       "kind": "content"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-calendar",
+      "name": "Google Calendar",
+      "kind": "connector",
+      "unlocks": "Plans around your real appointments.",
+      "required": false,
+      "without_it": "Asks you for fixed dates and free time.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "calendar"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Calendar and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-calendar --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Calendar if it is listed, then Connect."
+      },
+      "privacy": "Reads events in the dates you choose."
+    },
+    {
+      "id": "task-tool",
+      "name": "Notion, Linear or Todoist",
+      "kind": "connector",
+      "unlocks": "Starts from your real task list.",
+      "required": false,
+      "without_it": "Asks you to paste your to-do list.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "linear",
+          "todoist",
+          "asana",
+          "notion"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Linear and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Linear if it is listed, then Connect."
+      },
+      "privacy": "Reads your open tasks in the project you name."
     }
   ]
 }

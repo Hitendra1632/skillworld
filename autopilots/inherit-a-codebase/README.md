@@ -11,6 +11,11 @@ Map an unfamiliar codebase, list its risks and write an onboarding guide.
 3. **codebase-design** (mattpocock): Suggest simplifications and design improvements.
 4. **doc-coauthoring** (anthropics): Write an onboarding guide for the next person: what it is, how to run it, where things live, risks, first tasks.
 
+## Works better connected (optional)
+
+- **GitHub**: Reads history, open issues and pull requests. Without it: Reads only the local folder.
+- **Sentry**: Ranks risks by what really breaks. Without it: Ranks risks from the code alone.
+
 ## Done when
 
 Every check must hold before the job counts as done:

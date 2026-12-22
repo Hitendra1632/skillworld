@@ -68,7 +68,8 @@
       "takes": [
         "what_i_sell",
         "target_buyer",
-        "proof"
+        "proof",
+        "conn:hubspot"
       ],
       "produces": "buyer-profile.md",
       "checkpoint": true,
@@ -99,7 +100,8 @@
         "proof",
         "sample_prospect",
         "sender_name",
-        "price_to_quote"
+        "price_to_quote",
+        "conn:gmail"
       ],
       "produces": "email-sequence.md",
       "checkpoint": true,
@@ -135,7 +137,7 @@
     ]
   },
   "first_prompt": "Run the cold-outreach-kit autopilot. I sell: <what you sell> and I want to reach: <job title and company type>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -196,6 +198,59 @@
       "id": "unsubscribe-and-address-markers",
       "check": "email-sequence.md contains an opt-out line and a [POSTAL ADDRESS] placeholder, and no subject line starts with 'Re:' or 'Fwd:'.",
       "how_to_check": "grep -n -i 'unsubscribe\\|opt out\\|opt-out' and grep -n '\\[POSTAL ADDRESS\\]' email-sequence.md; grep -n -i '^subject.*\\(Re:\\|Fwd:\\)' must return nothing."
+    }
+  ],
+  "connections": [
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "kind": "connector",
+      "unlocks": "Builds the buyer picture from your real deals.",
+      "required": false,
+      "without_it": "Uses what you say about your buyer.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "hubspot"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find HubSpot and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick HubSpot if it is listed, then Connect."
+      },
+      "privacy": "Reads the contacts, companies and deals you name."
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "kind": "connector",
+      "unlocks": "Saves the emails as drafts in your mailbox.",
+      "required": false,
+      "without_it": "Saves the emails as text files you can copy.",
+      "access": "read-write",
+      "detect": {
+        "tool_patterns": [
+          "gmail"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Gmail and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Gmail if it is listed, then Connect."
+      },
+      "privacy": "Reads the threads you name.",
+      "writes": [
+        "creates email drafts, never sends them; each draft needs your yes"
+      ]
     }
   ]
 }

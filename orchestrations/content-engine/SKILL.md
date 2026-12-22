@@ -7,6 +7,10 @@ description: Set up a content machine: strategy and pillars, a search foundation
 
 Set up a content machine: strategy and pillars, a search foundation, weekly production with an article, social posts and a newsletter, and a monthly review. Plan for 1 week to set up, then weekly and monthly. This is a conductor: it holds the map and the rules, and loads each stage's autopilot only when it gets there.
 
+## Step 0: connect once (optional)
+
+Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: Google Search Console (`search-console`), Google Analytics (`google-analytics`), Microsoft Clarity (`clarity`), Google Drive (`google-drive`), Notion (`notion`), Social scheduler (`social-scheduler`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
+
 ## Rules
 
 1. **Start:** if `./content-engine/STATE.md` exists, read it first and offer to resume ("You're at stage N of 4. Continue?"). Never rely on chat memory.
@@ -70,6 +74,6 @@ flowchart TD
 
 ## Needs
 
-Skills and autopilots: `autopilot-seo-site-audit`, `autopilot-content-week`, `autopilot-judge`, `content-strategy`, `seo-content-brief`, `seo-google`, `ab-testing`.
+Skills and autopilots: `autopilot-seo-site-audit`, `autopilot-content-week`, `autopilot-judge`, `autopilot-connect`, `content-strategy`, `seo-content-brief`, `seo-google`, `ab-testing`.
 
 Credits and licences: https://hitendra1632.github.io/skillworld/workflows/content-engine/

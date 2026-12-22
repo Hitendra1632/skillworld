@@ -11,6 +11,11 @@ Get everything you need to talk to customers: a call script, an invite message, 
 3. **product-manager-toolkit** (davila7): Make a one-page notes sheet to fill in during each call so the answers can be compared later.
 4. **to-questionnaire** (mattpocock): Write a short written questionnaire for people who cannot get on a call, show it and the notes sheet in full, and give the folder path and the first action.
 
+## Works better connected (optional)
+
+- **Google Drive**: Uses your earlier interview notes so you don't ask twice. Without it: Starts from your idea and biggest doubt.
+- **Notion**: Uses your existing notes layout. Without it: Gives you a plain notes template.
+
 ## Done when
 
 Every check must hold before the job counts as done:

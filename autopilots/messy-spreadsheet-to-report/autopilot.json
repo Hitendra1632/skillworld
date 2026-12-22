@@ -39,7 +39,8 @@
       "takes": [
         "spreadsheet",
         "question",
-        "date_order"
+        "date_order",
+        "conn:google-sheets"
       ],
       "produces": "data-issues.md",
       "checkpoint": true,
@@ -92,7 +93,7 @@
     ]
   },
   "first_prompt": "Run the messy-spreadsheet-to-report autopilot. My file is <path>. I want to know: <your question>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [
@@ -149,6 +150,34 @@
       "id": "report-format-and-honesty",
       "check": "report.md has at most 30 non-blank lines, never says 'this week', gives any data period as 'in this file (...)', ends with 'Draft for you to check before using for decisions.', and says summary.xlsx was checked for structure only or that no Excel file was built.",
       "how_to_check": "Run grep -c . report.md (expect 30 or fewer), grep -ci 'this week' report.md (expect 0), tail -1 report.md for the exact closing sentence, grep for 'checked for structure' or 'No Excel file was built here', and read any period stated."
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-sheets",
+      "name": "Google Sheets",
+      "kind": "connector",
+      "unlocks": "Reads the live sheet instead of an export.",
+      "required": false,
+      "without_it": "Uses the file you attach.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "sheets",
+          "google_drive",
+          "google-drive"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the spreadsheets you name."
     }
   ]
 }

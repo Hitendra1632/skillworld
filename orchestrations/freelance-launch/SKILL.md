@@ -7,6 +7,10 @@ description: Set up a freelance business: a clear profile and portfolio, a brand
 
 Set up a freelance business: a clear profile and portfolio, a brand, your prices and contract basics, and a weekly routine to win clients. Plan for 2 weeks, then a weekly loop. This is a conductor: it holds the map and the rules, and loads each stage's autopilot only when it gets there.
 
+## Step 0: connect once (optional)
+
+Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: Google Drive (`google-drive`), Figma (`figma`), HubSpot (`hubspot`), Gmail (`gmail`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
+
 ## Rules
 
 1. **Start:** if `./freelance-launch/STATE.md` exists, read it first and offer to resume ("You're at stage N of 5. Continue?"). Never rely on chat memory.
@@ -78,6 +82,6 @@ flowchart TD
 
 ## Needs
 
-Skills and autopilots: `autopilot-brand-kit`, `autopilot-win-a-client`, `autopilot-judge`, `copywriting`, `portfolio-case-study-writer`, `copy-editing`, `interactive-portfolio`, `offers`, `pricing`, `draft-nda`.
+Skills and autopilots: `autopilot-brand-kit`, `autopilot-win-a-client`, `autopilot-judge`, `autopilot-connect`, `copywriting`, `portfolio-case-study-writer`, `copy-editing`, `interactive-portfolio`, `offers`, `pricing`, `draft-nda`.
 
 Credits and licences: https://hitendra1632.github.io/skillworld/workflows/freelance-launch/

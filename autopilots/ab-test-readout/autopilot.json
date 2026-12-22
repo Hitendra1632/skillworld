@@ -41,7 +41,9 @@
       "goal": "Work out each version's sales rate, the gap between them and how sure we can be.",
       "takes": [
         "results",
-        "hypothesis"
+        "hypothesis",
+        "conn:posthog",
+        "conn:google-analytics"
       ],
       "produces": "test-numbers.md",
       "checkpoint": false,
@@ -83,7 +85,7 @@
     ]
   },
   "first_prompt": "Run the ab-test-readout autopilot. We changed <what you changed>. Results: <visitors and number of people who bought for each version>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [],
@@ -137,6 +139,60 @@
       "check": "readout.md quotes the person's hypothesis as typed (quotes only if not shortened) and states no fact, number or cause absent from the inputs or the other two files.",
       "how_to_check": "Compare the hypothesis in readout.md with the input text; for each number and claim in readout.md, find it in the inputs or test-numbers.md or interpretation.md, else fail.",
       "kind": "content"
+    }
+  ],
+  "connections": [
+    {
+      "id": "posthog",
+      "name": "PostHog",
+      "kind": "connector",
+      "unlocks": "Reads the real variant counts and conversions instead of typed numbers.",
+      "required": false,
+      "without_it": "Asks you to paste visitors and conversions for each version.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "posthog"
+        ],
+        "commands": [],
+        "env": [
+          "POSTHOG_API_KEY"
+        ]
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find PostHog and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick PostHog if it is listed, then Connect."
+      },
+      "privacy": "Reads event, funnel and experiment totals for the period you choose."
+    },
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "kind": "connector",
+      "unlocks": "Checks daily traffic and event totals for the test period.",
+      "required": false,
+      "without_it": "Uses the daily visitors you tell it.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_analytics",
+          "google-analytics",
+          "ga4"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Analytics and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Analytics if it is listed, then Connect."
+      },
+      "privacy": "Reads traffic and event totals for the period you choose."
     }
   ]
 }

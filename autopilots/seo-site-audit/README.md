@@ -12,6 +12,12 @@ Find why a site is not ranking and get a prioritised fix list.
 4. **schema** (coreyhaines31): Check and suggest structured data for the key pages.
 5. **seo-sitemap** (AgriciDaniel): Check the sitemap and note what to change.
 
+## Works better connected (optional)
+
+- **Google Search Console**: Uses real queries, clicks and indexing problems. Without it: Audits from the public pages alone.
+- **Google Analytics**: Ranks fixes by the traffic each page gets. Without it: Ranks fixes by the key pages you name.
+- **Microsoft Clarity**: Shows where visitors get stuck. Without it: Skips behaviour data and says so.
+
 ## Done when
 
 Every check must hold before the job counts as done:

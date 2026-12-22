@@ -60,7 +60,8 @@
       "goal": "Turn the client's notes into clear conclusions about what they need.",
       "takes": [
         "client_info",
-        "discovery_notes"
+        "discovery_notes",
+        "conn:hubspot"
       ],
       "produces": "client-insights.md",
       "checkpoint": false,
@@ -89,7 +90,8 @@
         "offer.md",
         "my_services",
         "pricing_info",
-        "terms_info"
+        "terms_info",
+        "conn:google-drive"
       ],
       "produces": "pricing.md",
       "checkpoint": true,
@@ -105,7 +107,8 @@
         "pricing.md",
         "my_name",
         "pricing_info",
-        "terms_info"
+        "terms_info",
+        "conn:gmail"
       ],
       "produces": "proposal.md",
       "checkpoint": true,
@@ -189,7 +192,7 @@
     }
   ],
   "first_prompt": "Run the win-a-client autopilot. The client is: <describe the client>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -202,6 +205,86 @@
     {
       "autopilot": "case-study-from-transcript",
       "why": "Once the project is finished, turn the client conversation into a case study."
+    }
+  ],
+  "connections": [
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "kind": "connector",
+      "unlocks": "Uses the deal history and contact notes.",
+      "required": false,
+      "without_it": "Uses your discovery notes.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "hubspot"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find HubSpot and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick HubSpot if it is listed, then Connect."
+      },
+      "privacy": "Reads the contacts, companies and deals you name."
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "kind": "connector",
+      "unlocks": "Saves the cover email as a draft.",
+      "required": false,
+      "without_it": "Writes the cover email to a file.",
+      "access": "read-write",
+      "detect": {
+        "tool_patterns": [
+          "gmail"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Gmail and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Gmail if it is listed, then Connect."
+      },
+      "privacy": "Reads the threads you name.",
+      "writes": [
+        "creates email drafts, never sends them; each draft needs your yes"
+      ]
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Reuses your past proposals and terms.",
+      "required": false,
+      "without_it": "Uses the pricing and terms you type.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
     }
   ]
 }

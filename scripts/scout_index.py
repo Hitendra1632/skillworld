@@ -41,7 +41,7 @@ def main():
         trig = [r["title"], r["one_liner"], f"run the {r['slug']} autopilot"] + [o.rsplit(".", 1)[0].replace("-", " ") for o in r["outputs"]][:4] + [r["audience"] + " " + r["title"].lower()]
         entries.append({"name": r["slug"], "kind": "autopilot", "one_liner": r["one_liner"], "who_its_for": r["audience"], "needs": r["needs"],
                         "author": "skillworld", "license": "MIT", "download_url": r["download_url"], "sha256": r["sha256"], "slug": r["slug"],
-                        "skills": r["skills"], "triggers": (override.get(r["slug"]) or (trig[:7] + extra.get(r["slug"], []) + [f"run the {r['slug']} recipe"]))[:14]})  # last phrase: the old name
+                        "skills": r["skills"], "connections": [{"id": c["id"], "name": c["name"], "unlocks": c["unlocks"]} for c in r.get("connections", [])], "triggers": (override.get(r["slug"]) or (trig[:7] + extra.get(r["slug"], []) + [f"run the {r['slug']} recipe"]))[:14]})  # last phrase: the old name
         seen.add(r["slug"])
     for f in J("data/orchestrations.json", []):
         trig = [f["title"], f["one_liner"], f"run the {f['slug']} workflow", f["audience"] + " " + f["title"].lower()] + [s["title"].lower() for s in f["stages"]][:5]

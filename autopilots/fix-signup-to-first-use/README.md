@@ -11,6 +11,12 @@ See where new users drop off, get a better first-use flow, a short win-back mess
 3. **churn-prevention** (coreyhaines31): Write a short win-back message sequence for people who signed up and went quiet.
 4. **ab-testing** (coreyhaines31): Plan a simple, honest test of the new first-use flow and the win-back messages.
 
+## Works better connected (optional)
+
+- **PostHog**: Shows where people really drop off. Without it: Uses the drop-off numbers you give it.
+- **Microsoft Clarity**: Shows where people click and get stuck. Without it: Uses what your users said.
+- **Google Analytics**: Gives sign-up page traffic and steps. Without it: Uses the drop-off numbers you give it.
+
 ## Done when
 
 Every check must hold before the job counts as done:

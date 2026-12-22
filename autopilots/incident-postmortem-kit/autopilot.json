@@ -42,7 +42,9 @@
       "takes": [
         "timeline",
         "impact",
-        "cause_evidence"
+        "cause_evidence",
+        "conn:sentry",
+        "conn:github"
       ],
       "produces": "postmortem.md",
       "checkpoint": true,
@@ -67,7 +69,8 @@
       "takes": [
         "postmortem.md",
         "runbook.md",
-        "timeline"
+        "timeline",
+        "conn:github"
       ],
       "produces": "action-items.md",
       "checkpoint": true,
@@ -86,7 +89,7 @@
     ]
   },
   "first_prompt": "Run the incident-postmortem-kit autopilot. Here is the timeline of what happened: <paste your notes>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -136,6 +139,60 @@
       "check": "runbook.md has the sections how to spot it, first checks and numbered fixes, and no fix is numbered unless recovery followed it. If more than one change came before recovery, they are numbered as 'done before recovery' and 'Which of these helped is not confirmed' is written under the list.",
       "how_to_check": "Run grep -n -i -E 'spot|first checks|fix' runbook.md; compare each numbered fix with the timeline input to confirm recovery followed it. If the timeline has more than one change before recovery, also run grep -n -i -E 'done before recovery|Which of these helped is not confirmed' runbook.md.",
       "kind": "format"
+    }
+  ],
+  "connections": [
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "kind": "connector",
+      "unlocks": "Uses real error times and counts in the timeline.",
+      "required": false,
+      "without_it": "Uses the timeline you paste.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "sentry"
+        ],
+        "commands": [],
+        "env": [
+          "SENTRY_AUTH_TOKEN"
+        ]
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Sentry and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Sentry if it is listed, then Connect."
+      },
+      "privacy": "Reads error reports for this project in the period you choose."
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Links the deploys and commits around the incident.",
+      "required": false,
+      "without_it": "Asks you what changed and when.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
     }
   ]
 }

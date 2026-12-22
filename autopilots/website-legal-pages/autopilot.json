@@ -49,7 +49,9 @@
         "product_facts",
         "services_used",
         "user_location",
-        "children"
+        "children",
+        "conn:github",
+        "conn:google-drive"
       ],
       "produces": "data-map.md",
       "checkpoint": false,
@@ -101,7 +103,7 @@
     ]
   },
   "first_prompt": "Run the website-legal-pages autopilot. My site or app is: <describe it and what it collects from people>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [
@@ -156,6 +158,61 @@
       "kind": "content",
       "check": "lawyer-checklist.md contains an absolute output-folder path (starting with /) and the three group headings 'Answer now', 'Find out then tell me' and 'Leave for the lawyer'.",
       "how_to_check": "Run grep -c for each of the three headings and grep -E '(^|[ `])/[^ ]+' to confirm an absolute path; run test -d on that path."
+    }
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Finds the data your site really collects from its code.",
+      "required": false,
+      "without_it": "Asks which services and data you use.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Reads your current policies.",
+      "required": false,
+      "without_it": "Starts from your answers.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
     }
   ]
 }

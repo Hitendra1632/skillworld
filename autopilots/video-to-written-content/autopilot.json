@@ -43,7 +43,9 @@
       "goal": "Get a clean, readable transcript of what was said.",
       "takes": [
         "transcript",
-        "author"
+        "author",
+        "conn:youtube-transcript",
+        "conn:google-drive"
       ],
       "produces": "clean-transcript.md",
       "checkpoint": false,
@@ -116,7 +118,7 @@
     ]
   },
   "first_prompt": "Run the video-to-written-content autopilot. My talk or video is about: <topic>. I will paste the transcript when asked.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -175,6 +177,59 @@
       "check": "blog-post-final.md contains the title, blurb, post, summary and posts first, then a 'Notes for you, delete before publishing' section with a Verdict and ends with one 'Next:' line.",
       "how_to_check": "Run grep -n -E 'Notes for you, delete before publishing|Verdict|^Next:' blog-post-final.md; all three appear, the Notes heading comes after the post body, and Next: is the last non-empty line.",
       "kind": "format"
+    }
+  ],
+  "connections": [
+    {
+      "id": "youtube-transcript",
+      "name": "YouTube captions",
+      "kind": "file-export",
+      "unlocks": "Uses your existing captions.",
+      "required": false,
+      "without_it": "Asks you to paste the transcript.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "youtube"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "In YouTube Studio, download the captions, then attach the file.",
+        "claude_code": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+        "codex": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+        "gemini_cli": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+        "chatgpt": "In YouTube Studio, download the captions, then attach the file."
+      },
+      "privacy": "Reads only the captions file you give it."
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Picks up the transcript from your folder.",
+      "required": false,
+      "without_it": "Asks you to paste the transcript.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
     }
   ]
 }

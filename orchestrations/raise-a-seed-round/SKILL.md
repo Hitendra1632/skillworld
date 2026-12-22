@@ -7,6 +7,10 @@ description: Prepare to raise: model and metrics, a story, an investor deck, a d
 
 Prepare to raise: model and metrics, a story, an investor deck, a data room, and monthly investor updates. Plan for 4 to 6 weeks. This is a conductor: it holds the map and the rules, and loads each stage's autopilot only when it gets there.
 
+## Step 0: connect once (optional)
+
+Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: Google Sheets (`google-sheets`), Stripe (`stripe`), Xero or QuickBooks export (`accounting-export`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
+
 ## Rules
 
 1. **Start:** if `./raise-a-seed-round/STATE.md` exists, read it first and offer to resume ("You're at stage N of 5. Continue?"). Never rely on chat memory.
@@ -81,6 +85,6 @@ flowchart TD
 
 ## Needs
 
-Skills and autopilots: `autopilot-data-to-board-deck`, `autopilot-investor-update`, `autopilot-judge`, `startup-financial-modeling`, `startup-metrics-framework`, `product-marketing`, `copywriting`, `draft-nda`, `doc-coauthoring`.
+Skills and autopilots: `autopilot-data-to-board-deck`, `autopilot-investor-update`, `autopilot-judge`, `autopilot-connect`, `startup-financial-modeling`, `startup-metrics-framework`, `product-marketing`, `copywriting`, `draft-nda`, `doc-coauthoring`.
 
 Credits and licences: https://hitendra1632.github.io/skillworld/workflows/raise-a-seed-round/

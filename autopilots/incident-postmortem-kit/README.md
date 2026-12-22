@@ -10,6 +10,11 @@ After an outage or bug, turn the timeline you paste into a blameless postmortem,
 2. **incident-runbook-templates** (wshobson): Write a short runbook so the next person on call can handle this kind of incident without guessing.
 3. **documentation-and-adrs** (addyosmani): Turn the postmortem's open questions and [to confirm] items into a short list of follow-up actions, note which docs need updating, and end with the one action to do first.
 
+## Works better connected (optional)
+
+- **Sentry**: Uses real error times and counts in the timeline. Without it: Uses the timeline you paste.
+- **GitHub**: Links the deploys and commits around the incident. Without it: Asks you what changed and when.
+
 ## Done when
 
 Every check must hold before the job counts as done:

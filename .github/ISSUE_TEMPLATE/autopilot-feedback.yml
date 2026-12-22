@@ -21,6 +21,11 @@ body:
     attributes:
       label: Where did you use it?
       options: ["Claude app", "Claude Code", "Other"]
+  - type: input
+    id: connections
+    attributes:
+      label: Connections used or skipped
+      description: Optional. Ids only, for example "used: github; skipped: stripe". Never data from those tools.
   - type: textarea
     id: missing
     attributes:

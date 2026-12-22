@@ -52,7 +52,8 @@
       "goal": "Find out which tools are really installed and choose the path: AutoClip, or FFmpeg alone.",
       "takes": [
         "video_source",
-        "tools_ready"
+        "tools_ready",
+        "conn:google-drive"
       ],
       "produces": "tools-check.md",
       "checkpoint": false,
@@ -65,7 +66,8 @@
       "takes": [
         "video_source",
         "transcript",
-        "tools-check.md"
+        "tools-check.md",
+        "conn:youtube-transcript"
       ],
       "produces": "transcript.srt",
       "checkpoint": false,
@@ -143,7 +145,7 @@
     ]
   },
   "first_prompt": "Run the long-video-to-shorts autopilot. My long video is: <YouTube link or full file path>. I will say where I will post the clips when asked.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -210,6 +212,59 @@
       "check": "post-text.md has one '## Clip' block per clip in clips-report.md, and every number outside its '## ' heading lines also appears in transcript.srt.",
       "how_to_check": "Run grep -c '^## Clip' post-text.md (equals the clip count). Run grep -v '^## ' post-text.md | grep -o -E '[0-9][0-9,.]*' | sed 's/[.,]*$//' and grep -F each value in transcript.srt; every value is found, or none is printed.",
       "kind": "match"
+    }
+  ],
+  "connections": [
+    {
+      "id": "youtube-transcript",
+      "name": "YouTube captions",
+      "kind": "file-export",
+      "unlocks": "Uses your existing captions instead of making new ones.",
+      "required": false,
+      "without_it": "Makes a transcript from the video, or asks you to paste one.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "youtube"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "In YouTube Studio, download the captions, then attach the file.",
+        "claude_code": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+        "codex": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+        "gemini_cli": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+        "chatgpt": "In YouTube Studio, download the captions, then attach the file."
+      },
+      "privacy": "Reads only the captions file you give it."
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Picks up the video from your folder.",
+      "required": false,
+      "without_it": "Asks for the file or link.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
     }
   ]
 }

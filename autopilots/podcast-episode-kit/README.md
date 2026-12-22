@@ -11,6 +11,11 @@ From an episode transcript, get title options, show notes with chapters, clip pi
 3. **image** (coreyhaines31): Write a brief for the episode cover picture.
 4. **copy-editing** (coreyhaines31): Check every timestamp, quote and claim in the show notes, clips and cover brief against the transcript, with only small wording fixes.
 
+## Works better connected (optional)
+
+- **Google Drive**: Picks up the transcript and past show notes. Without it: Asks you to paste the transcript.
+- **Podcast host export**: Uses past episode titles and results. Without it: Uses the show info you give.
+
 ## Done when
 
 Every check must hold before the job counts as done:

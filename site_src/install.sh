@@ -135,6 +135,7 @@ case "$MODE" in
           say "Installing autopilot $AUTOPILOT into $DEST: the conductor, the checker (autopilot-judge) and its skills"
           fetch "autopilots/autopilot-$AUTOPILOT.zip" || exit 1
           fetch "autopilots/autopilot-judge.zip" || say "  could not install the checker (autopilot-judge); the autopilot will say so and check its own work instead, which is weaker"
+          fetch "autopilots/autopilot-connect.zip" || say "  could not install autopilot-connect; the autopilot will ask about connections itself"
           [ -e "$DEST/recipe-$AUTOPILOT" ] && say "  note: an older copy named recipe-$AUTOPILOT is installed. It does the same job, so you can delete the old folder."
           for s in $needs; do
             [[ "$s" =~ ^[a-z0-9][a-z0-9._-]*$ ]] || { say "  skipped '$s' (not a valid skill name)"; continue; }
@@ -146,6 +147,7 @@ case "$MODE" in
           [ -n "$pline" ] || fail "no path called $PATHSLUG (try --list-paths)"
           say "Installing path $PATHSLUG into $DEST: every autopilot, in order"
           fetch "autopilots/autopilot-judge.zip" || say "  could not install the checker (autopilot-judge); the autopilots will say so and check their own work instead, which is weaker"
+          fetch "autopilots/autopilot-connect.zip" || say "  could not install autopilot-connect; the autopilot will ask about connections itself"
           for rs in $(printf '%s' "$pline" | awk -F'\t' '{print $3}'); do
             [[ "$rs" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { say "  skipped '$rs'"; continue; }
             rline="$(awk -F'\t' -v r="$rs" '$1==r' "$TMP/autopilots.tsv")"

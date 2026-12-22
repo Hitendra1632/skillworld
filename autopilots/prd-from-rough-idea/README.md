@@ -11,6 +11,12 @@ Start from a half-formed idea and end with a clear one-page brief, a short requi
 3. **to-spec** (mattpocock): List the user stories (who wants what, so that what), the behind-the-scenes work the customer never sees but the stories need, and what is out of scope.
 4. **product-manager-toolkit** (davila7): Rank the features with a simple scoring called RICE (reach, impact, confidence, effort) so you know what to build first.
 
+## Works better connected (optional)
+
+- **Notion**: Builds on your existing specs and notes. Without it: Works from your rough idea.
+- **Notion, Linear or Todoist**: Checks what is already planned. Without it: Writes the stories to a file.
+- **PostHog**: Uses real usage numbers for the problem. Without it: Marks numbers [to confirm].
+
 ## Done when
 
 Every check must hold before the job counts as done:

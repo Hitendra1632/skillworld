@@ -13,8 +13,9 @@ An autopilot is one free pack that runs a whole job in Claude, from rough idea t
 ## How autopilots work
 
 1. **Pick one.** Choose the job on the [website](https://hitendra1632.github.io/skillworld/#autopilots), add the autopilot once, and start it with one line, for example `/autopilot launch-a-product`.
-2. **It runs, and a judge checks it.** Claude runs the skills in order and saves your files. Then a separate judge tests every "done when" check with evidence from the files. Anything that fails is rerun (up to two times), and you are asked: "Is this what you wanted?"
-3. **Failures make it better.** If a job still fails, you can choose to send a short report with nothing private in it (`SKILLWORLD_ISSUES=never` turns this off). When three or more people hit the same failure, a draft fix is proposed, and the owner reviews and merges every change.
+2. **It asks what you can connect (optional), so it uses your real data.** Say skip and it works from what you paste or attach.
+3. **It runs, and a judge checks it.** Claude runs the skills in order and saves your files. Then a separate judge tests every "done when" check with evidence from the files. Anything that fails is rerun (up to two times), and you are asked: "Is this what you wanted?"
+4. **Failures make it better.** If a job still fails, you can choose to send a short report with nothing private in it (`SKILLWORLD_ISSUES=never` turns this off). When three or more people hit the same failure, a draft fix is proposed, and the owner reviews and merges every change.
 
 ## Autopilots
 

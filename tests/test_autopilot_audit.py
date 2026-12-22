@@ -19,7 +19,7 @@ def autopilot(slug="demo"):
             "needs": ["nothing"], "inputs": [{"name": "idea", "ask": "Describe your idea.", "required": True}],
             "outputs": ["a.md", "b.md", "c.md"],
             "steps": [step("one", "a.md", ["idea"]), step("two", "b.md", ["a.md"]), step("three", "c.md", ["b.md"])],
-            "fallbacks": {}, "first_prompt": "Run it", "version": "1.0.0",
+            "fallbacks": {}, "first_prompt": "Run it", "version": "1.0.0", "connections": [],
             "done_when": [{"id": "a-exists", "check": "The file a.md exists and is not empty.", "how_to_check": "ls -l a.md"},
                           {"id": "b-exists", "check": "The file b.md exists and is not empty.", "how_to_check": "ls -l b.md"},
                           {"id": "c-exists", "check": "The file c.md exists and is not empty.", "how_to_check": "ls -l c.md"}]}

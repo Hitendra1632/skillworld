@@ -12,6 +12,11 @@ From a recorded talk or video, get a clean transcript, a blog post outline and d
 4. **social** (coreyhaines31): Write a three-sentence summary and three short social posts from the draft.
 5. **copy-editing** (coreyhaines31): Check every claim and quote against the transcript and fix small wording slips.
 
+## Works better connected (optional)
+
+- **YouTube captions**: Uses your existing captions. Without it: Asks you to paste the transcript.
+- **Google Drive**: Picks up the transcript from your folder. Without it: Asks you to paste the transcript.
+
 ## Done when
 
 Every check must hold before the job counts as done:

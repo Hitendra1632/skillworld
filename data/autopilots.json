@@ -36,7 +36,7 @@
    "readout.md"
   ],
   "first_prompt": "Run the ab-test-readout autopilot. We changed <what you changed>. Results: <visitors and number of people who bought for each version>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [],
@@ -93,6 +93,61 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "posthog",
+    "name": "PostHog",
+    "kind": "connector",
+    "unlocks": "Reads the real variant counts and conversions instead of typed numbers.",
+    "required": false,
+    "without_it": "Asks you to paste visitors and conversions for each version.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "posthog"
+     ],
+     "commands": [],
+     "env": [
+      "POSTHOG_API_KEY"
+     ]
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find PostHog and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick PostHog if it is listed, then Connect."
+    },
+    "privacy": "Reads event, funnel and experiment totals for the period you choose."
+   },
+   {
+    "id": "google-analytics",
+    "name": "Google Analytics",
+    "kind": "connector",
+    "unlocks": "Checks daily traffic and event totals for the test period.",
+    "required": false,
+    "without_it": "Uses the daily visitors you tell it.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_analytics",
+      "google-analytics",
+      "ga4"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
+    },
+    "privacy": "Reads traffic and event totals for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "numbers",
@@ -100,7 +155,9 @@
     "goal": "Work out each version's sales rate, the gap between them and how sure we can be.",
     "takes": [
      "results",
-     "hypothesis"
+     "hypothesis",
+     "conn:posthog",
+     "conn:google-analytics"
     ],
     "produces": "test-numbers.md",
     "checkpoint": false,
@@ -145,10 +202,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ab-test-readout.zip",
-  "bytes": 78981,
-  "sha256": "39960a89f581f44d4bfa525f01f24e71c036a37c1205b0e92508483710b46758",
+  "bytes": 85997,
+  "sha256": "5533fb24e4d646b87058134c5a9b618fbbecb459e5dbe9d7d8d360fbb8c028ba",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ab-test-readout.zip",
-  "conductor_sha256": "35b2508569a7259d294df31ea598885dad25ca510ddfe8f787bb003e457db78f",
+  "conductor_sha256": "ba5f0fde3643ac3a11c7a4c15c1623ae798699eda470fff2f99590ab27943c5c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-test-readout.zip"
  },
  {
@@ -210,7 +267,7 @@
    "ad-set-final.md"
   ],
   "first_prompt": "Run the ad-creative-set autopilot. I am advertising: <product and price>. I will paste my customer reviews when asked.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -271,6 +328,62 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your real brand notes and product facts.",
+    "required": false,
+    "without_it": "Asks you to paste the facts and brand notes.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "google-analytics",
+    "name": "Google Analytics",
+    "kind": "connector",
+    "unlocks": "Shows which pages and audiences already bring buyers.",
+    "required": false,
+    "without_it": "Writes the ads from what you tell it about your audience.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_analytics",
+      "google-analytics",
+      "ga4"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
+    },
+    "privacy": "Reads traffic and event totals for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "context",
@@ -284,7 +397,8 @@
      "platforms",
      "customer_words",
      "quote_permission",
-     "brand_notes"
+     "brand_notes",
+     "conn:google-drive"
     ],
     "produces": "product-context.md",
     "checkpoint": true,
@@ -311,7 +425,8 @@
      "customer-language.md",
      "platforms",
      "quote_permission",
-     "product_facts"
+     "product_facts",
+     "conn:google-analytics"
     ],
     "produces": "ad-angles-and-copy.md",
     "checkpoint": true,
@@ -354,10 +469,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ad-creative-set.zip",
-  "bytes": 213079,
-  "sha256": "5f08c9950d8bd4289489310791921688a77604da5733c976f2bf394a78b89b26",
+  "bytes": 220073,
+  "sha256": "6ffd011a1e59d2fc20b1467fef3f7c230df8196effdecf02adec4fc2a9b3ca76",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ad-creative-set.zip",
-  "conductor_sha256": "33d1acd6c45fbb770ed3aaf26f27b8659b7ce3a61fa2398098242d2b4b3aea87",
+  "conductor_sha256": "3fd1816990decefb17caabe65a61199add0586d376087e5304fd79466f185075",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative-set.zip"
  },
  {
@@ -399,7 +514,7 @@
    "api-reference-hads.md"
   ],
   "first_prompt": "Run the api-docs-from-code autopilot. The code is in <folder>. The people who will use it are <describe them>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -460,6 +575,35 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Reads the current code and recent changes from the repo.",
+    "required": false,
+    "without_it": "Works from the folder or code you give it.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "inventory",
@@ -467,7 +611,8 @@
     "goal": "List every public function, what it returns, how it fails, and where it behaves inconsistently.",
     "takes": [
      "code_location",
-     "public_functions"
+     "public_functions",
+     "conn:github"
     ],
     "produces": "api-notes.md",
     "checkpoint": true,
@@ -510,10 +655,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/api-docs-from-code.zip",
-  "bytes": 49721,
-  "sha256": "6d21a8bd94952d2012299b49b91799a394a3c19037ebccc6d493d2171c47658d",
+  "bytes": 55368,
+  "sha256": "9c55840bc248188ffe25025333cb91e114fbaa310f564fffcfa0a8ff975b9708",
   "conductor_zip": "dist/autopilots/conductors/autopilot-api-docs-from-code.zip",
-  "conductor_sha256": "dcae55654f7abd44a7a33d123d921f702af329be84e0128b6bb92afacd0b131b",
+  "conductor_sha256": "e25852493ddf9ce637bf7dc402680d2db362777645522105c15aec267936ad58",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/api-docs-from-code.zip"
  },
  {
@@ -573,7 +718,7 @@
    "launch-checklist.md"
   ],
   "first_prompt": "Run the app-store-launch-kit autopilot. My app is: <describe what it does and who it is for>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -632,6 +777,86 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "app-store-connect",
+    "name": "App Store Connect",
+    "kind": "account",
+    "unlocks": "Starts from your current listing and build status.",
+    "required": false,
+    "without_it": "Writes the listing from your description and lists what to check by hand.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "app_store_connect",
+      "appstoreconnect",
+      "asc_"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Sign in through `eas` or your App Store Connect tool's own flow.",
+     "codex": "Sign in through `eas` or your App Store Connect tool's own flow.",
+     "gemini_cli": "Sign in through `eas` or your App Store Connect tool's own flow.",
+     "chatgpt": null
+    },
+    "privacy": "Reads your app's listing, builds and version history."
+   },
+   {
+    "id": "google-play",
+    "name": "Google Play Console",
+    "kind": "file-export",
+    "unlocks": "Uses your current Play listing and reports.",
+    "required": false,
+    "without_it": "Asks you to paste the current listing, if you have one.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_play",
+      "play_console"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Export your store listing and release reports from Play Console, then attach the file.",
+     "claude_code": "Export your store listing and release reports from Play Console, then put the file in your project folder and say its name.",
+     "codex": "Export your store listing and release reports from Play Console, then put the file in your project folder and say its name.",
+     "gemini_cli": "Export your store listing and release reports from Play Console, then put the file in your project folder and say its name.",
+     "chatgpt": "Export your store listing and release reports from Play Console, then attach the file."
+    },
+    "privacy": "Reads only the files you attach."
+   },
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Checks the app's real version and permissions in the code.",
+    "required": false,
+    "without_it": "Asks you about permissions and version.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "listing",
@@ -643,7 +868,9 @@
      "platforms",
      "rival_apps",
      "price",
-     "real_proof"
+     "real_proof",
+     "conn:app-store-connect",
+     "conn:google-play"
     ],
     "produces": "store-listing.md",
     "checkpoint": true,
@@ -673,7 +900,9 @@
      "launch_date",
      "price",
      "store-listing.md",
-     "screenshot-plan.md"
+     "screenshot-plan.md",
+     "conn:app-store-connect",
+     "conn:github"
     ],
     "produces": "launch-checklist.md",
     "checkpoint": true,
@@ -689,10 +918,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/app-store-launch-kit.zip",
-  "bytes": 5701729,
-  "sha256": "5944262a0c1ebec7f8214efea77defee38eff04b2343d23c869e45240b197c47",
+  "bytes": 5709768,
+  "sha256": "c0db8d5ae1fe9a7d0d39be1caa182f98648d1c4087f896feb0cba34fcb85f723",
   "conductor_zip": "dist/autopilots/conductors/autopilot-app-store-launch-kit.zip",
-  "conductor_sha256": "c0b3fada119572192cfae2d9e3edd3ab3a8d420e500e9c8a676c7da826a976c0",
+  "conductor_sha256": "4970522bc8d139fc70172cc241ce28d5f7e534fa40f3c5723da4674784b11f45",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-launch-kit.zip"
  },
  {
@@ -737,7 +966,7 @@
    "diagrams-png/"
   ],
   "first_prompt": "Run the architecture-diagram-pack autopilot for the project at: <path>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -808,6 +1037,35 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Reads the repo and its history to draw what is really there.",
+    "required": false,
+    "without_it": "Reads the project folder you point to, or your notes.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "map",
@@ -816,7 +1074,8 @@
     "takes": [
      "project_path",
      "architecture_notes",
-     "focus_flow"
+     "focus_flow",
+     "conn:github"
     ],
     "produces": "components.md",
     "checkpoint": true,
@@ -896,10 +1155,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/architecture-diagram-pack.zip",
-  "bytes": 1662054,
-  "sha256": "684e71e8231952db0843ce28836fe4260dbc0dbacc1f0c97a2fb9a06aa2bbc6c",
+  "bytes": 1667757,
+  "sha256": "997b7800b03ad4c56beb95e472074f3f30316426e29760c65df7d39d344205e8",
   "conductor_zip": "dist/autopilots/conductors/autopilot-architecture-diagram-pack.zip",
-  "conductor_sha256": "e8dcae62571f202410e8a84a548e06bded2718453129baa3a9a16733ed3cab76",
+  "conductor_sha256": "a5100f6bcc2f369bb7c1aefa9d0116bb41f7ec6bef56e93e0b216dd37d6ae99a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/architecture-diagram-pack.zip"
  },
  {
@@ -935,7 +1194,7 @@
    "second-opinion.md"
   ],
   "first_prompt": "Run the big-purchase-decision autopilot. I am thinking of buying: <item> and my options are: <list>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [],
@@ -992,6 +1251,35 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-sheets",
+    "name": "Google Sheets",
+    "kind": "connector",
+    "unlocks": "Uses your own budget or comparison sheet.",
+    "required": false,
+    "without_it": "Asks you to type the budget and options.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "sheets",
+      "google_drive",
+      "google-drive"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the spreadsheets you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "needs",
@@ -1011,7 +1299,8 @@
     "goal": "Build a scoring sheet (a spreadsheet, or a table file if the spreadsheet tool is missing) that scores each option and, if you gave the years you will keep it, shows the cost over those years.",
     "takes": [
      "options",
-     "needs.md"
+     "needs.md",
+     "conn:google-sheets"
     ],
     "produces": "options-matrix.xlsx",
     "checkpoint": true,
@@ -1039,10 +1328,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/big-purchase-decision.zip",
-  "bytes": 231330,
-  "sha256": "769b4a0f0973563f0b44d0f554e45aee0801275615618696f7cf92b4dce3faca",
+  "bytes": 237098,
+  "sha256": "011c89b0e4c8aaf4b677e51075865295fe886f08dfb23f1a958755362d47f325",
   "conductor_zip": "dist/autopilots/conductors/autopilot-big-purchase-decision.zip",
-  "conductor_sha256": "a49872511b18b87d7c0efbf7351ba57123a44a82c20a1b3d48378624c5304ab0",
+  "conductor_sha256": "cafffbdc7e7d76c930d4d2c5d3a03aac10b1764699222033590c76a8d28564ef",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/big-purchase-decision.zip"
  },
  {
@@ -1089,7 +1378,7 @@
    "poster.pdf"
   ],
   "first_prompt": "Run the brand-kit autopilot for: <my business>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "design-and-brand",
   "difficulty": "starter",
   "related": [
@@ -1158,6 +1447,60 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your existing logo notes, price list and photos.",
+    "required": false,
+    "without_it": "Asks you to describe or attach them.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "figma",
+    "name": "Figma",
+    "kind": "connector",
+    "unlocks": "Matches colours and type to designs you already have.",
+    "required": false,
+    "without_it": "Proposes a look from your description.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "figma"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Figma and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http figma <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add figma --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http figma <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Figma if it is listed, then Connect."
+    },
+    "privacy": "Reads the file or frame you link."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "brand",
@@ -1166,7 +1509,8 @@
     "takes": [
      "business_description",
      "order_and_contact",
-     "price_list"
+     "price_list",
+     "conn:google-drive"
     ],
     "produces": "brand-guide.md",
     "checkpoint": true,
@@ -1189,7 +1533,8 @@
     "goal": "Set typography, colour, spacing and icon rules.",
     "takes": [
      "brand-guide.md",
-     "theme-choice.md"
+     "theme-choice.md",
+     "conn:figma"
     ],
     "produces": "visual-rules.md",
     "checkpoint": false,
@@ -1240,10 +1585,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/brand-kit.zip",
-  "bytes": 2875542,
-  "sha256": "3dc6a0f087bd08a8b1544f30ca37b4917029ea8809cc6925207c8f6ccc0b7538",
+  "bytes": 2882292,
+  "sha256": "3d3159f6935fafce087cc94f451eddbc30e0154653601fae87378cfcf34824fc",
   "conductor_zip": "dist/autopilots/conductors/autopilot-brand-kit.zip",
-  "conductor_sha256": "4c02e53a445d7ca0ab619a7a80000e560d91bbe053e764864bb150081323f75f",
+  "conductor_sha256": "252f60c773c6e820648afed6cf9671f8120f0e541af0c486f7fc4b492361a128",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/brand-kit.zip"
  },
  {
@@ -1279,7 +1624,7 @@
    "verification.md"
   ],
   "first_prompt": "Run the bug-to-fix-with-tests autopilot. The bug is: <what goes wrong>. The code is in <folder> and the tests run with <command>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -1348,6 +1693,61 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Reads the issue, recent commits and related pull requests.",
+    "required": false,
+    "without_it": "Works from your bug report and the local code.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   },
+   {
+    "id": "sentry",
+    "name": "Sentry",
+    "kind": "connector",
+    "unlocks": "Uses the real stack trace and how often it happens.",
+    "required": false,
+    "without_it": "Asks you to paste the error message and steps.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "sentry"
+     ],
+     "commands": [],
+     "env": [
+      "SENTRY_AUTH_TOKEN"
+     ]
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
+    },
+    "privacy": "Reads error reports for this project in the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "diagnose",
@@ -1356,7 +1756,9 @@
     "takes": [
      "bug_report",
      "project_location",
-     "test_command"
+     "test_command",
+     "conn:github",
+     "conn:sentry"
     ],
     "produces": "root-cause.md",
     "checkpoint": true,
@@ -1369,7 +1771,8 @@
     "takes": [
      "root-cause.md",
      "project_location",
-     "test_command"
+     "test_command",
+     "conn:github"
     ],
     "produces": "fix-notes.md",
     "checkpoint": false,
@@ -1399,10 +1802,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/bug-to-fix-with-tests.zip",
-  "bytes": 55571,
-  "sha256": "a794d3887d3c522f48f7dccf4b6fafc88fe1d6404b33fb581529f80992e6e367",
+  "bytes": 62455,
+  "sha256": "87ba4abcbbf80036dea18dda221bc5e0a1fe8709e2d43cc2e0deed19a070486f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-bug-to-fix-with-tests.zip",
-  "conductor_sha256": "d56133821c38ec63b80d3a7ff59ed8708ee5a1178b7a5a37e09248e3d3261eb5",
+  "conductor_sha256": "c2f44e98e7838e1cabea9ffcbac257321071c7e45bab6c4ba8906bbf1817735c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/bug-to-fix-with-tests.zip"
  },
  {
@@ -1459,7 +1862,7 @@
    "case-study-posts.md"
   ],
   "first_prompt": "Run the case-study-from-transcript autopilot. My product: <one sentence>. I will paste the customer transcript and tell you what the customer agreed to.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [
@@ -1529,6 +1932,60 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "call-transcripts",
+    "name": "Zoom or Google Meet transcripts",
+    "kind": "file-export",
+    "unlocks": "Takes the quotes straight from the recorded call.",
+    "required": false,
+    "without_it": "Asks you to paste the transcript.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "zoom",
+      "granola",
+      "fireflies",
+      "google_drive"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Download the transcript from Zoom or Google Meet, then attach the file.",
+     "claude_code": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+     "codex": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+     "gemini_cli": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+     "chatgpt": "Download the transcript from Zoom or Google Meet, then attach the file."
+    },
+    "privacy": "Reads only the recordings or transcripts you choose."
+   },
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "connector",
+    "unlocks": "Fills in the customer's company facts from your CRM.",
+    "required": false,
+    "without_it": "Asks you for the customer details.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "hubspot"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
+    },
+    "privacy": "Reads the contacts, companies and deals you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "facts",
@@ -1540,7 +1997,9 @@
      "extra_facts",
      "customer_permission",
      "customer_details",
-     "what_you_did"
+     "what_you_did",
+     "conn:call-transcripts",
+     "conn:hubspot"
     ],
     "produces": "case-study-facts.md",
     "checkpoint": true,
@@ -1610,10 +2069,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/case-study-from-transcript.zip",
-  "bytes": 170983,
-  "sha256": "f6b7e85e67bfaa12b7a69280811d5f64604ab029fdeab717e33dfe9edc495eca",
+  "bytes": 177868,
+  "sha256": "c8a184d346429d3bc740de94bd3fd098dce8714d0f49e6b12bdab71b895d9d3b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-case-study-from-transcript.zip",
-  "conductor_sha256": "0550986ac57f5f2173ee12d8433ed8021b706edb547384b464bc831ceefd0454",
+  "conductor_sha256": "032f6633411dbefa55db394f68822959f6f1e4831a233df88cb3ff67e154b87e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
  },
  {
@@ -1650,7 +2109,7 @@
    "decision-memo.docx"
   ],
   "first_prompt": "Run the choose-between-job-offers autopilot. My offers are: <paste each offer>. Savings and who depends on me (optional): <...>. Deadline (optional): <...>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "get-hired",
   "difficulty": "starter",
   "related": [
@@ -1709,6 +2168,60 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "gmail",
+    "name": "Gmail",
+    "kind": "connector",
+    "unlocks": "Reads the offer emails so no term is missed.",
+    "required": false,
+    "without_it": "Asks you to paste or attach each offer.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "gmail"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
+    },
+    "privacy": "Reads the threads you name."
+   },
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Reads the offer documents you saved.",
+    "required": false,
+    "without_it": "Asks you to attach each offer.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "priorities",
@@ -1729,7 +2242,9 @@
     "goal": "Compare the offers side by side: total yearly pay, perks, growth, risk and a weighted score (a 1 to 5 mark on each thing you care about, averaged by how much it matters).",
     "takes": [
      "offers",
-     "priorities.md"
+     "priorities.md",
+     "conn:gmail",
+     "conn:google-drive"
     ],
     "produces": "offer-comparison.md",
     "checkpoint": true,
@@ -1773,10 +2288,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/choose-between-job-offers.zip",
-  "bytes": 237829,
-  "sha256": "b16f4810c7b40f3011590043877a1bf9594084f6a9b86e4d319085a476bbe06a",
+  "bytes": 244529,
+  "sha256": "4d00b3d9f0af44140641a53e63795e0ff81eda2da82a7503c716ac3e53554109",
   "conductor_zip": "dist/autopilots/conductors/autopilot-choose-between-job-offers.zip",
-  "conductor_sha256": "5322c2de831e9ee4d30bfc9d22c86a112b3b0cf8491453306a9c0e9d2d581ae7",
+  "conductor_sha256": "028b9459b483b5f33c921899be052c1862c759297af41c30ceb1659f5d4eafea",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/choose-between-job-offers.zip"
  },
  {
@@ -1842,7 +2357,7 @@
    "call-script-and-objections.md"
   ],
   "first_prompt": "Run the cold-outreach-kit autopilot. I sell: <what you sell> and I want to reach: <job title and company type>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -1906,6 +2421,60 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "connector",
+    "unlocks": "Builds the buyer picture from your real deals.",
+    "required": false,
+    "without_it": "Uses what you say about your buyer.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "hubspot"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
+    },
+    "privacy": "Reads the contacts, companies and deals you name."
+   },
+   {
+    "id": "gmail",
+    "name": "Gmail",
+    "kind": "connector",
+    "unlocks": "Saves the emails as drafts in your mailbox.",
+    "required": false,
+    "without_it": "Saves the emails as text files you can copy.",
+    "access": "read-write",
+    "detect": {
+     "tool_patterns": [
+      "gmail"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
+    },
+    "privacy": "Reads the threads you name.",
+    "writes": [
+     "creates email drafts, never sends them; each draft needs your yes"
+    ]
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "buyer",
@@ -1914,7 +2483,8 @@
     "takes": [
      "what_i_sell",
      "target_buyer",
-     "proof"
+     "proof",
+     "conn:hubspot"
     ],
     "produces": "buyer-profile.md",
     "checkpoint": true,
@@ -1945,7 +2515,8 @@
      "proof",
      "sample_prospect",
      "sender_name",
-     "price_to_quote"
+     "price_to_quote",
+     "conn:gmail"
     ],
     "produces": "email-sequence.md",
     "checkpoint": true,
@@ -1979,10 +2550,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/cold-outreach-kit.zip",
-  "bytes": 163702,
-  "sha256": "ff43e3c157be8f91e459d10a70c2ca867bcba8abebeb311690f723eb9ca85746",
+  "bytes": 170445,
+  "sha256": "711e8eb3525fdfe143ca87fc0cedfeaacc4ba4c5e5b5b2e0cf8278d4b6d0f361",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cold-outreach-kit.zip",
-  "conductor_sha256": "48774046713a0ecdee440ea18b601289a8b53385553d996338af2dc7b72c2221",
+  "conductor_sha256": "6d9e6dfc8a60e2b1cb26b21080effc013a736a4ccd611bee7feb2ed42b178749",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
  },
  {
@@ -2018,7 +2589,7 @@
    "battlecard.md"
   ],
   "first_prompt": "Run the competitor-teardown autopilot. My product is: <describe it>. The competitors are: <names and what you know>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -2088,6 +2659,60 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your own notes and past research.",
+    "required": false,
+    "without_it": "Uses public pages and what you tell it.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "connector",
+    "unlocks": "Uses real reasons you won or lost deals.",
+    "required": false,
+    "without_it": "Asks you why people choose or leave you.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "hubspot"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
+    },
+    "privacy": "Reads the contacts, companies and deals you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "profiles",
@@ -2096,7 +2721,8 @@
     "takes": [
      "my_product",
      "competitors",
-     "focus"
+     "focus",
+     "conn:google-drive"
     ],
     "produces": "competitor-profiles.md",
     "checkpoint": true,
@@ -2108,7 +2734,8 @@
     "goal": "Compare features and strengths side by side and see where you win and where you lose.",
     "takes": [
      "my_product",
-     "competitor-profiles.md"
+     "competitor-profiles.md",
+     "conn:hubspot"
     ],
     "produces": "gap-analysis.md",
     "checkpoint": false,
@@ -2151,10 +2778,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/competitor-teardown.zip",
-  "bytes": 102183,
-  "sha256": "5b751e8008d72ddd65172378ed6622b30ab096ca6f06d4de8c47da33f2ee793a",
+  "bytes": 108949,
+  "sha256": "ea73e408f633c76132e2102517054b6c90b55378f672cb82de84c34f56fc5f80",
   "conductor_zip": "dist/autopilots/conductors/autopilot-competitor-teardown.zip",
-  "conductor_sha256": "9be81d902dacba8f9a91b14efdb755ef2b42695af63c5fe8406f0c5bc0d400df",
+  "conductor_sha256": "faebee85ff8e86d2b908a23f7e7277b8b1b5f552bbabfc41649e7eb4dd7c2fda",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
  },
  {
@@ -2223,7 +2850,7 @@
    "image-briefs.md"
   ],
   "first_prompt": "Run the content-week autopilot for: <topic and audience>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "standard",
   "featured": false,
@@ -2300,6 +2927,89 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your real source material and past pieces.",
+    "required": false,
+    "without_it": "Asks you to paste your facts.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "notion",
+    "name": "Notion",
+    "kind": "connector",
+    "unlocks": "Uses your content calendar so nothing repeats.",
+    "required": false,
+    "without_it": "Asks what you published recently.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "notion"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Notion and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Notion if it is listed, then Connect."
+    },
+    "privacy": "Reads only the pages you name."
+   },
+   {
+    "id": "social-scheduler",
+    "name": "Social scheduler",
+    "kind": "connector",
+    "unlocks": "Saves the posts as drafts in your scheduler.",
+    "required": false,
+    "without_it": "Saves the posts as text files you can copy.",
+    "access": "read-write",
+    "detect": {
+     "tool_patterns": [
+      "buffer",
+      "typefully",
+      "hootsuite"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Buffer and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http buffer <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add buffer --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http buffer <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Buffer if it is listed, then Connect."
+    },
+    "privacy": "Reads your recent posts; saves drafts only.",
+    "writes": [
+     "saves posts as drafts, never publishes them; each draft needs your yes"
+    ]
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "plan",
@@ -2312,7 +3022,9 @@
      "channels",
      "place",
      "email_tool",
-     "signup_page"
+     "signup_page",
+     "conn:google-drive",
+     "conn:notion"
     ],
     "produces": "content-plan.md",
     "checkpoint": true,
@@ -2366,7 +3078,8 @@
      "content-plan.md",
      "your_facts",
      "product_name",
-     "channels"
+     "channels",
+     "conn:social-scheduler"
     ],
     "produces": "social-posts.md",
     "checkpoint": false,
@@ -2416,10 +3129,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/content-week.zip",
-  "bytes": 451094,
-  "sha256": "8c93cedd0ac57dc2535b682e0c9392cab0c0c197efe600bbadf1938a65e80e96",
+  "bytes": 458945,
+  "sha256": "5b33d2d271335304b0fe1158acb31fba53cef7d62685a0b05398f2f7494082b7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-content-week.zip",
-  "conductor_sha256": "143b3ea6c6b7f514dda8989ec71930ed4e14f58a5d670b1528333f3099977753",
+  "conductor_sha256": "7245023070418542154dfb54bd145401716efb7d9eda50efce1fe9987b96f1e6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
  },
  {
@@ -2460,7 +3173,7 @@
    "lesson-one-slides.pptx"
   ],
   "first_prompt": "Run the course-syllabus-and-slides autopilot. I teach: <topic> to <who the learners are>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "study-and-teach",
   "difficulty": "starter",
   "related": [],
@@ -2516,6 +3229,36 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Builds on your existing lesson notes.",
+    "required": false,
+    "without_it": "Works from your topic and learner facts.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "syllabus",
@@ -2524,7 +3267,8 @@
     "takes": [
      "topic_and_audience",
      "course_length",
-     "learner_facts"
+     "learner_facts",
+     "conn:google-drive"
     ],
     "produces": "syllabus.md",
     "checkpoint": false,
@@ -2575,10 +3319,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/course-syllabus-and-slides.zip",
-  "bytes": 226706,
-  "sha256": "0e020b569932e1fd01348ab5cb2443e915af9e1de3afd953c8b207507064710a",
+  "bytes": 232478,
+  "sha256": "bced48c77f0206484b5cc1ae7a5511af1f9557d5cfa68e1481b108f0381c6704",
   "conductor_zip": "dist/autopilots/conductors/autopilot-course-syllabus-and-slides.zip",
-  "conductor_sha256": "611a2ad42269e83033c3d5215c684a15ef5fe48eec4a307e5ba2918c11bdddb8",
+  "conductor_sha256": "d9cbfe6095f9166071b70ae364325758e9c3a6bbe54730075c11fafae0f75977",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/course-syllabus-and-slides.zip"
  },
  {
@@ -2624,7 +3368,7 @@
    "followup-questionnaire.md"
   ],
   "first_prompt": "Run the customer-interview-kit autopilot. I am building: <describe your idea> and I want to talk to: <who>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "start-and-validate",
   "difficulty": "starter",
   "related": [
@@ -2677,6 +3421,60 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your earlier interview notes so you don't ask twice.",
+    "required": false,
+    "without_it": "Starts from your idea and biggest doubt.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "notion",
+    "name": "Notion",
+    "kind": "connector",
+    "unlocks": "Uses your existing notes layout.",
+    "required": false,
+    "without_it": "Gives you a plain notes template.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "notion"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Notion and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Notion if it is listed, then Connect."
+    },
+    "privacy": "Reads only the pages you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "script",
@@ -2686,7 +3484,8 @@
      "product_idea",
      "who_to_talk_to",
      "biggest_doubt",
-     "call_length"
+     "call_length",
+     "conn:google-drive"
     ],
     "produces": "interview-script.md",
     "checkpoint": true,
@@ -2712,7 +3511,8 @@
     "goal": "Make a one-page notes sheet to fill in during each call so the answers can be compared later.",
     "takes": [
      "product_idea",
-     "interview-script.md"
+     "interview-script.md",
+     "conn:notion"
     ],
     "produces": "notes-template.md",
     "checkpoint": false,
@@ -2742,10 +3542,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-interview-kit.zip",
-  "bytes": 107513,
-  "sha256": "980d98472195599d129463bdcce63ee08d9e3fd67ea38ce8fe9f4e88b7d95c81",
+  "bytes": 114259,
+  "sha256": "158dd7039df2d907b744af3adb5f4c4ff821ac0ebb822b58580d913daab290f1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-interview-kit.zip",
-  "conductor_sha256": "5009d579995721aaefec8dc316b5f54fbb7b1ffdc43c2d6dfd51501f6ae0f0a9",
+  "conductor_sha256": "8f3861bea84101ec053c7bc38f308cba83af5b65544a679252fc057b4fe14864",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
  },
  {
@@ -2781,7 +3581,7 @@
    "board-deck.pptx"
   ],
   "first_prompt": "Run the data-to-board-deck autopilot. The question is: <my question>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "work-with-data",
   "difficulty": "standard",
   "featured": false,
@@ -2853,13 +3653,69 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-sheets",
+    "name": "Google Sheets",
+    "kind": "connector",
+    "unlocks": "Reads the live numbers instead of an old export.",
+    "required": false,
+    "without_it": "Uses the data file you attach.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "sheets",
+      "google_drive",
+      "google-drive"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the spreadsheets you name."
+   },
+   {
+    "id": "stripe",
+    "name": "Stripe",
+    "kind": "connector",
+    "unlocks": "Checks revenue figures against your billing.",
+    "required": false,
+    "without_it": "Uses only the figures in your file.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "stripe"
+     ],
+     "commands": [
+      "stripe config --list"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
+    },
+    "privacy": "Reads charges, subscriptions and invoices for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "clean",
     "skill": "xlsx",
     "goal": "Clean the data and save a tidy copy.",
     "takes": [
-     "data_file"
+     "data_file",
+     "conn:google-sheets"
     ],
     "produces": "clean-data.xlsx",
     "checkpoint": false,
@@ -2871,7 +3727,8 @@
     "goal": "Group, summarise and chart the data to answer the question.",
     "takes": [
      "clean-data.xlsx",
-     "question"
+     "question",
+     "conn:stripe"
     ],
     "produces": "analysis.md",
     "checkpoint": true,
@@ -2912,10 +3769,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/data-to-board-deck.zip",
-  "bytes": 541032,
-  "sha256": "91d0291a4ea93b6d5f090c44f10b722fe8b1cf78e5855357d853b215af90fd67",
+  "bytes": 547792,
+  "sha256": "6ed399107c5b5d842879495acf9c3a0fbb3d15c4753010ea8010dbd8795a6d1d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-data-to-board-deck.zip",
-  "conductor_sha256": "19b72872f151aaedf4a59b8febe50e2af9636ada58060a11d669c9f934e929be",
+  "conductor_sha256": "6b40498b4f97a2779d1a9cc0329642092f9aefdc1972a73561c3043e5549ca84",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-to-board-deck.zip"
  },
  {
@@ -2961,7 +3818,7 @@
    "fix-list.md"
   ],
   "first_prompt": "Run the design-critique-fix-list autopilot. The screen is: <paste HTML or describe it>. Visitors are: <who>. They should: <one action>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -3021,6 +3878,33 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "figma",
+    "name": "Figma",
+    "kind": "connector",
+    "unlocks": "Reads the real frame, spacing and colours.",
+    "required": false,
+    "without_it": "Asks for a screenshot of the screen.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "figma"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Figma and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http figma <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add figma --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http figma <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Figma if it is listed, then Connect."
+    },
+    "privacy": "Reads the file or frame you link."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "critique",
@@ -3031,7 +3915,8 @@
      "audience",
      "goal",
      "feel",
-     "constraints"
+     "constraints",
+     "conn:figma"
     ],
     "produces": "critique-report.md",
     "checkpoint": true,
@@ -3090,10 +3975,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/design-critique-fix-list.zip",
-  "bytes": 2339478,
-  "sha256": "6eb02114ae4a8ce9ca2fb4fcc95f67e9b7eb7ef40b8f49a6fd536a6e88a22406",
+  "bytes": 2345228,
+  "sha256": "ee177b8b7686570010905aab6524e1a1e5b8508b12bf941d763e6f23a0730b8b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-design-critique-fix-list.zip",
-  "conductor_sha256": "7f1a814fc2dae8800e9da4b68d5571c1bb8508680516ca2cee2fea1e13fd2a05",
+  "conductor_sha256": "3e2ec9e14e937f337b44f6f8fae3cd71d498c2f75a109f6c11301e596417ffdf",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
  },
  {
@@ -3140,7 +4025,7 @@
    "export-report.md"
   ],
   "first_prompt": "Run the edit-talking-head-video autopilot on my recording: <full path to your video file>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -3206,6 +4091,36 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Picks up the video and transcript from your folder.",
+    "required": false,
+    "without_it": "Asks you to put the video file in the project folder.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "plan",
@@ -3214,7 +4129,8 @@
     "takes": [
      "video_file",
      "transcript_source",
-     "cut_style"
+     "cut_style",
+     "conn:google-drive"
     ],
     "produces": "cut-plan.md",
     "checkpoint": true,
@@ -3302,10 +4218,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/edit-talking-head-video.zip",
-  "bytes": 633761,
-  "sha256": "15fa915dac58c4d50876ec6a939dc9701cace53745a1c5e5b08032271dee8374",
+  "bytes": 639608,
+  "sha256": "26576635a664adfdb7a083f5231572b515426defb8bd3e3ad3bf9ec322c50c8a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-edit-talking-head-video.zip",
-  "conductor_sha256": "18cf4c78f7bcc23dd82de72fa0ea2f2a0884913dab91ae56c9d1b8e84cd90ca1",
+  "conductor_sha256": "9524e2cd36527e08f8d66efc3c32fa3b79c220162e15f976229cc60b32cf551e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/edit-talking-head-video.zip"
  },
  {
@@ -3352,7 +4268,7 @@
    "financial-model.xlsx"
   ],
   "first_prompt": "Run the financial-model-starter autopilot. My business is <describe it>. Numbers I know: <price, cash, costs>. This is a draft for my accountant to review.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -3413,6 +4329,86 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "stripe",
+    "name": "Stripe",
+    "kind": "connector",
+    "unlocks": "Uses your real revenue and churn instead of estimates.",
+    "required": false,
+    "without_it": "Asks you for last month's totals.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "stripe"
+     ],
+     "commands": [
+      "stripe config --list"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
+    },
+    "privacy": "Reads charges, subscriptions and invoices for the period you choose."
+   },
+   {
+    "id": "accounting-export",
+    "name": "Xero or QuickBooks export",
+    "kind": "file-export",
+    "unlocks": "Uses your real costs and cash.",
+    "required": false,
+    "without_it": "Asks you for your main costs and cash in the bank.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "xero",
+      "quickbooks"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "In Xero or QuickBooks, export the report (CSV or Excel), then attach the file.",
+     "claude_code": "In Xero or QuickBooks, export the report (CSV or Excel), then put the file in your project folder and say its name.",
+     "codex": "In Xero or QuickBooks, export the report (CSV or Excel), then put the file in your project folder and say its name.",
+     "gemini_cli": "In Xero or QuickBooks, export the report (CSV or Excel), then put the file in your project folder and say its name.",
+     "chatgpt": "In Xero or QuickBooks, export the report (CSV or Excel), then attach the file."
+    },
+    "privacy": "Reads only the file you attach."
+   },
+   {
+    "id": "google-sheets",
+    "name": "Google Sheets",
+    "kind": "connector",
+    "unlocks": "Starts from the numbers you already track.",
+    "required": false,
+    "without_it": "Saves a new spreadsheet file.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "sheets",
+      "google_drive",
+      "google-drive"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the spreadsheets you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "assumptions",
@@ -3423,7 +4419,9 @@
      "numbers_i_know",
      "cash_and_one_off_costs",
      "existing_sales",
-     "purpose"
+     "purpose",
+     "conn:stripe",
+     "conn:accounting-export"
     ],
     "produces": "assumptions.md",
     "checkpoint": true,
@@ -3459,7 +4457,8 @@
     "takes": [
      "assumptions.md",
      "projections.md",
-     "metrics.md"
+     "metrics.md",
+     "conn:google-sheets"
     ],
     "produces": "financial-model.xlsx",
     "checkpoint": false,
@@ -3475,10 +4474,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/financial-model-starter.zip",
-  "bytes": 220885,
-  "sha256": "0498a492967b41e0e9327456321f646922220e0bc2235a0bce4bc9703da2b5d2",
+  "bytes": 228816,
+  "sha256": "312d4b747bad43aea3e2a3617cda3e1265ff0708d1f4b6cef50a3d5dd98f9740",
   "conductor_zip": "dist/autopilots/conductors/autopilot-financial-model-starter.zip",
-  "conductor_sha256": "b3837bb932a46197000b745384b5253c4bc67792cf77fb1beee80bf6746a43aa",
+  "conductor_sha256": "17e45316c7c3e6c8a3e08a148d283c5d2d4ba993a07e62ff92b5e7b649b11e2b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
  },
  {
@@ -3519,7 +4518,7 @@
    "test-plan.md"
   ],
   "first_prompt": "Run the fix-signup-to-first-use autopilot. My product is: <what it does>, and after sign-up people <what happens next>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -3578,6 +4577,85 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "posthog",
+    "name": "PostHog",
+    "kind": "connector",
+    "unlocks": "Shows where people really drop off.",
+    "required": false,
+    "without_it": "Uses the drop-off numbers you give it.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "posthog"
+     ],
+     "commands": [],
+     "env": [
+      "POSTHOG_API_KEY"
+     ]
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find PostHog and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick PostHog if it is listed, then Connect."
+    },
+    "privacy": "Reads event, funnel and experiment totals for the period you choose."
+   },
+   {
+    "id": "clarity",
+    "name": "Microsoft Clarity",
+    "kind": "connector",
+    "unlocks": "Shows where people click and get stuck.",
+    "required": false,
+    "without_it": "Uses what your users said.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "clarity"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Microsoft Clarity and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http microsoft-clarity <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add microsoft-clarity --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http microsoft-clarity <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Microsoft Clarity if it is listed, then Connect."
+    },
+    "privacy": "Reads page and behaviour totals for the period you choose."
+   },
+   {
+    "id": "google-analytics",
+    "name": "Google Analytics",
+    "kind": "connector",
+    "unlocks": "Gives sign-up page traffic and steps.",
+    "required": false,
+    "without_it": "Uses the drop-off numbers you give it.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_analytics",
+      "google-analytics",
+      "ga4"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
+    },
+    "privacy": "Reads traffic and event totals for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "map",
@@ -3586,7 +4664,10 @@
     "takes": [
      "product_and_signup",
      "drop_off_numbers",
-     "what_users_said"
+     "what_users_said",
+     "conn:posthog",
+     "conn:clarity",
+     "conn:google-analytics"
     ],
     "produces": "dropoff-map.md",
     "checkpoint": false,
@@ -3643,10 +4724,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/fix-signup-to-first-use.zip",
-  "bytes": 110397,
-  "sha256": "812bb97f77ed9a6745d008dd4224e337b727814ca1dc2a46d567be59d3ddbabe",
+  "bytes": 118305,
+  "sha256": "f8fb1a07de33b68238e79c121248023ae59e93999dc97891162df4cbc4f79fa3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-fix-signup-to-first-use.zip",
-  "conductor_sha256": "16c189e3c4220e20dafb8f8009c205ceeb2e47c88cdd8ad9a6f42ace46a79246",
+  "conductor_sha256": "57a34b6c0f660c01ac0e56dfe6d694c299fdf8c73a901ecd31e3206ba6379f65",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fix-signup-to-first-use.zip"
  },
  {
@@ -3690,7 +4771,7 @@
    "how-it-was-made.md"
   ],
   "first_prompt": "Run the how-was-this-video-made autopilot. My reference video is at: <path to the file>. I want to make something similar about: <your topic>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -3764,13 +4845,44 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Picks up the video file from your folder.",
+    "required": false,
+    "without_it": "Asks you to put the video file in the project folder.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "probe",
     "skill": "ffmpeg-skill",
     "goal": "Check your tools and measure the video: length, size, frame rate, audio and loudness.",
     "takes": [
-     "video"
+     "video",
+     "conn:google-drive"
     ],
     "produces": "video-facts.md",
     "checkpoint": false,
@@ -3838,10 +4950,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/how-was-this-video-made.zip",
-  "bytes": 117934,
-  "sha256": "9ca61e82338e64a48b77a40280cfd8b3858fcd601d7a2b9a9b839e1faaee62cd",
+  "bytes": 123762,
+  "sha256": "701034651f1e109adaf01f1ee68b2493cf1272de5763f7bf94210d460ec31434",
   "conductor_zip": "dist/autopilots/conductors/autopilot-how-was-this-video-made.zip",
-  "conductor_sha256": "b2e1b2608890ad3b2a9b37db6fb97b472aa8b1893860f7478ca3a08af02dba0f",
+  "conductor_sha256": "57c556d778ca9e31fc89f2f18b6af6d7acb21ea4e16673c66a9f33401c1a84b0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/how-was-this-video-made.zip"
  },
  {
@@ -3881,7 +4993,7 @@
    "action-items.md"
   ],
   "first_prompt": "Run the incident-postmortem-kit autopilot. Here is the timeline of what happened: <paste your notes>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -3934,6 +5046,61 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "sentry",
+    "name": "Sentry",
+    "kind": "connector",
+    "unlocks": "Uses real error times and counts in the timeline.",
+    "required": false,
+    "without_it": "Uses the timeline you paste.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "sentry"
+     ],
+     "commands": [],
+     "env": [
+      "SENTRY_AUTH_TOKEN"
+     ]
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
+    },
+    "privacy": "Reads error reports for this project in the period you choose."
+   },
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Links the deploys and commits around the incident.",
+    "required": false,
+    "without_it": "Asks you what changed and when.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "postmortem",
@@ -3942,7 +5109,9 @@
     "takes": [
      "timeline",
      "impact",
-     "cause_evidence"
+     "cause_evidence",
+     "conn:sentry",
+     "conn:github"
     ],
     "produces": "postmortem.md",
     "checkpoint": true,
@@ -3967,7 +5136,8 @@
     "takes": [
      "postmortem.md",
      "runbook.md",
-     "timeline"
+     "timeline",
+     "conn:github"
     ],
     "produces": "action-items.md",
     "checkpoint": true,
@@ -3983,10 +5153,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/incident-postmortem-kit.zip",
-  "bytes": 55743,
-  "sha256": "8ec1a38654f50446bf424b13f77b5497c5e33548666d07abf78bdbc521fe6034",
+  "bytes": 62497,
+  "sha256": "b2992cff852f2142b62b5c9a01f55578d47f97fb218bfed08196ce27fb82936b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-incident-postmortem-kit.zip",
-  "conductor_sha256": "fb7d8e109e950f941b6759ca0341d98681ad3fc876be0c5968f6721ae179584a",
+  "conductor_sha256": "aafe6883d8c63a199fdf95c075c67b062181f01075fae2878d80f8a4ef7b199a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/incident-postmortem-kit.zip"
  },
  {
@@ -4017,7 +5187,7 @@
    "onboarding-guide.md"
   ],
   "first_prompt": "Run the inherit-a-codebase autopilot for the project at: <path>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -4081,13 +5251,69 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Reads history, open issues and pull requests.",
+    "required": false,
+    "without_it": "Reads only the local folder.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   },
+   {
+    "id": "sentry",
+    "name": "Sentry",
+    "kind": "connector",
+    "unlocks": "Ranks risks by what really breaks.",
+    "required": false,
+    "without_it": "Ranks risks from the code alone.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "sentry"
+     ],
+     "commands": [],
+     "env": [
+      "SENTRY_AUTH_TOKEN"
+     ]
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
+    },
+    "privacy": "Reads error reports for this project in the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "map",
     "skill": "documentation-and-adrs",
     "goal": "Map the code and write the architecture notes. Writes nothing except architecture.md and opens only the files the plan lists.",
     "takes": [
-     "project_path"
+     "project_path",
+     "conn:github"
     ],
     "produces": "architecture.md",
     "checkpoint": true,
@@ -4099,7 +5325,9 @@
     "goal": "List security and reliability risks.",
     "takes": [
      "project_path",
-     "architecture.md"
+     "architecture.md",
+     "conn:github",
+     "conn:sentry"
     ],
     "produces": "risk-list.md",
     "checkpoint": false,
@@ -4142,10 +5370,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/inherit-a-codebase.zip",
-  "bytes": 678918,
-  "sha256": "d099a2f1aeca0337964fa25eddbb92cf8c10ceea677c739d8e7ff7d05f52ee43",
+  "bytes": 685622,
+  "sha256": "84ef65c907177e94b04ad48964856b524e6134ea173836215ed96ad2cc7da78c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-inherit-a-codebase.zip",
-  "conductor_sha256": "42c7e92085ddf0d11fcf5b30a1e08cd9ad7b29c1d95626b3bc57e1373e62dc04",
+  "conductor_sha256": "8fedac8fb7e48bbde28fa7eb2e32344ef003ae86487179117f47d6f75e1b9d73",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
  },
  {
@@ -4186,7 +5414,7 @@
    "investor-update.pdf"
   ],
   "first_prompt": "Run the investor-update autopilot. Here are my numbers: <paste figures>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -4245,6 +5473,86 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "stripe",
+    "name": "Stripe",
+    "kind": "connector",
+    "unlocks": "Uses your real revenue and churn instead of typed figures.",
+    "required": false,
+    "without_it": "Asks you to paste this month's totals.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "stripe"
+     ],
+     "commands": [
+      "stripe config --list"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
+    },
+    "privacy": "Reads charges, subscriptions and invoices for the period you choose."
+   },
+   {
+    "id": "accounting-export",
+    "name": "Xero or QuickBooks export",
+    "kind": "file-export",
+    "unlocks": "Uses real spend and cash.",
+    "required": false,
+    "without_it": "Asks you for spend and cash in the bank.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "xero",
+      "quickbooks"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "In Xero or QuickBooks, export the report (CSV or Excel), then attach the file.",
+     "claude_code": "In Xero or QuickBooks, export the report (CSV or Excel), then put the file in your project folder and say its name.",
+     "codex": "In Xero or QuickBooks, export the report (CSV or Excel), then put the file in your project folder and say its name.",
+     "gemini_cli": "In Xero or QuickBooks, export the report (CSV or Excel), then put the file in your project folder and say its name.",
+     "chatgpt": "In Xero or QuickBooks, export the report (CSV or Excel), then attach the file."
+    },
+    "privacy": "Reads only the file you attach."
+   },
+   {
+    "id": "google-sheets",
+    "name": "Google Sheets",
+    "kind": "connector",
+    "unlocks": "Adds to the metrics sheet you already keep.",
+    "required": false,
+    "without_it": "Saves a new spreadsheet file.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "sheets",
+      "google_drive",
+      "google-drive"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the spreadsheets you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "metrics",
@@ -4252,7 +5560,9 @@
     "goal": "Calculate the key startup metrics and what they mean.",
     "takes": [
      "figures",
-     "quarter_totals"
+     "quarter_totals",
+     "conn:stripe",
+     "conn:accounting-export"
     ],
     "produces": "metrics.md",
     "checkpoint": false,
@@ -4264,7 +5574,8 @@
     "goal": "Put the numbers and metrics into a tidy spreadsheet.",
     "takes": [
      "figures",
-     "metrics.md"
+     "metrics.md",
+     "conn:google-sheets"
     ],
     "produces": "metrics.xlsx",
     "checkpoint": false,
@@ -4305,10 +5616,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/investor-update.zip",
-  "bytes": 242936,
-  "sha256": "ea7a2fc919a52a7f641104ae43f044444852a207dcd21823e6d6ed57f03fc1d2",
+  "bytes": 250788,
+  "sha256": "7aa7d182753c70bfd180aa5328353e1be13e7d03e3141bc791a7557cc52b6f0e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-investor-update.zip",
-  "conductor_sha256": "fbe8614e6490eec4213b9649cd4ec87fc8d016c3e36e47b4bcd0399d0dfe5d6f",
+  "conductor_sha256": "cf6d516273a341909ef2acbea5c3fb47ac16cf40a3ea9a3d7d4a82a82c6093d9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/investor-update.zip"
  },
  {
@@ -4354,7 +5665,7 @@
    "publish-checklist.md"
   ],
   "first_prompt": "Run the landing-page-from-brief autopilot. My product is: <describe what it is, who it is for and what problem it solves>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -4421,6 +5732,62 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your real quotes, photos and facts.",
+    "required": false,
+    "without_it": "Uses only what you type as proof.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Builds the page inside your existing site.",
+    "required": false,
+    "without_it": "Saves a standalone page.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "copy",
@@ -4429,7 +5796,8 @@
     "takes": [
      "product_description",
      "visitor_action",
-     "real_proof"
+     "real_proof",
+     "conn:google-drive"
     ],
     "produces": "landing-copy.md",
     "checkpoint": true,
@@ -4456,7 +5824,8 @@
      "visitor_action",
      "web_address",
      "landing-copy.md",
-     "page-layout.md"
+     "page-layout.md",
+     "conn:github"
     ],
     "produces": "index.html",
     "checkpoint": false,
@@ -4485,10 +5854,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/landing-page-from-brief.zip",
-  "bytes": 89837,
-  "sha256": "32e8812cdc5ca6090a9a0642d39b82d7d6d6edb61c7a3bd6c808af4b694fee3a",
+  "bytes": 96466,
+  "sha256": "c24d680ac70aa4ebb04634e95f338fda23539f56a6c70e2918d7d79ded0ad111",
   "conductor_zip": "dist/autopilots/conductors/autopilot-landing-page-from-brief.zip",
-  "conductor_sha256": "ace4148c8603aa2b92fabfe83e8ee7c97473fa660b3a18810189a41cb3f92340",
+  "conductor_sha256": "006d5ec1deb582f2b6581504905abb1a49ed6ee0e94beb1d7805f7670481eeaa",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/landing-page-from-brief.zip"
  },
  {
@@ -4533,7 +5902,7 @@
    "pitch-deck.pptx"
   ],
   "first_prompt": "Run the launch-a-product autopilot for: <describe my product>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -4609,13 +5978,97 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Reads what is really built, so the copy promises only that.",
+    "required": false,
+    "without_it": "Uses your description.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   },
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your notes and research.",
+    "required": false,
+    "without_it": "Asks you the questions it needs.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "stripe",
+    "name": "Stripe",
+    "kind": "connector",
+    "unlocks": "Uses your real price and customer numbers if you have them.",
+    "required": false,
+    "without_it": "Marks price and numbers [to confirm].",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "stripe"
+     ],
+     "commands": [
+      "stripe config --list"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
+    },
+    "privacy": "Reads charges, subscriptions and invoices for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "concept",
     "skill": "idea-refine",
     "goal": "Turn the brief into a sharp one-page concept.",
     "takes": [
-     "product_brief"
+     "product_brief",
+     "conn:github",
+     "conn:google-drive"
     ],
     "produces": "concept.md",
     "checkpoint": false,
@@ -4628,7 +6081,8 @@
     "takes": [
      "product_brief",
      "known_competitors",
-     "concept.md"
+     "concept.md",
+     "conn:google-drive"
     ],
     "produces": "competitors.md",
     "checkpoint": false,
@@ -4640,7 +6094,8 @@
     "goal": "Write the positioning: audience, problem, promise, proof.",
     "takes": [
      "concept.md",
-     "competitors.md"
+     "competitors.md",
+     "conn:stripe"
     ],
     "produces": "positioning.md",
     "checkpoint": true,
@@ -4714,10 +6169,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-a-product.zip",
-  "bytes": 371554,
-  "sha256": "a7d329821a0bf7ad17728c28fe1340e7a4f65ba979f87afb2f08d1fba5414681",
+  "bytes": 379360,
+  "sha256": "f1dfb84a2e01c0f0218de770ee0f7f5e61f4db2717c21f5afad18c89dc1bb995",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-a-product.zip",
-  "conductor_sha256": "945c437e7ad913b85f73149de720c297cec4c32232fa9160d934c725812fe268",
+  "conductor_sha256": "e19eca3e145ebe057d4016fd1acbcf1173f0bf4c3126c9a445f8fc67b105df4f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
  },
  {
@@ -4759,7 +6214,7 @@
    "launch.mp4"
   ],
   "first_prompt": "Run the launch-video autopilot. The project is: <this folder, or a website address>. Make it <40> seconds long.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -4831,6 +6286,35 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Reads the real product so the video shows what exists.",
+    "required": false,
+    "without_it": "Works from your description and screenshots.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "plan",
@@ -4840,7 +6324,8 @@
      "project",
      "duration",
      "tone",
-     "format"
+     "format",
+     "conn:github"
     ],
     "produces": "brag-plan.md",
     "checkpoint": true,
@@ -4903,10 +6388,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-video.zip",
-  "bytes": 5700237,
-  "sha256": "b17b1f9a684e17eccb6f9173447807987393d5c6d80d835f8867f25266771f60",
+  "bytes": 5705875,
+  "sha256": "543d7f2827435e952a09b36d8de461e1a63afcd3321eb6bbaaf9ad5719c144da",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-video.zip",
-  "conductor_sha256": "bb668c8bc66bb491c4e21dd344dcddaea7c3598801bddf08e9dab5d37511c603",
+  "conductor_sha256": "c0f08a12a7d28adc10b7e0aa91fec4c4661584b8f5352e2605e7456044e20c5f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-video.zip"
  },
  {
@@ -4957,7 +6442,7 @@
    "promo-posts.md"
   ],
   "first_prompt": "Run the lead-magnet-and-signup-page autopilot. My business is: <what you sell and who buys it>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "starter",
   "related": [
@@ -5017,6 +6502,62 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Reuses material you already wrote.",
+    "required": false,
+    "without_it": "Starts from your answers.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "google-analytics",
+    "name": "Google Analytics",
+    "kind": "connector",
+    "unlocks": "Shows which pages already get visitors.",
+    "required": false,
+    "without_it": "Uses the channels you name.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_analytics",
+      "google-analytics",
+      "ga4"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
+    },
+    "privacy": "Reads traffic and event totals for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "idea",
@@ -5025,7 +6566,8 @@
     "takes": [
      "business_and_buyer",
      "customer_questions",
-     "existing_material"
+     "existing_material",
+     "conn:google-drive"
     ],
     "produces": "lead-magnet-plan.md",
     "checkpoint": true,
@@ -5039,7 +6581,8 @@
      "business_and_buyer",
      "lead-magnet-plan.md",
      "website",
-     "email_tool"
+     "email_tool",
+     "conn:google-analytics"
     ],
     "produces": "signup-page-copy.md",
     "checkpoint": true,
@@ -5084,10 +6627,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/lead-magnet-and-signup-page.zip",
-  "bytes": 155241,
-  "sha256": "425f975bb225d10d02efcd3b0159c4d1aa171d769f45b5a315c11de47d3cff39",
+  "bytes": 162064,
+  "sha256": "8de6d9b24f3d668ae6328bcfdd0ef5468e582cf5613315128ecfb96e369671ef",
   "conductor_zip": "dist/autopilots/conductors/autopilot-lead-magnet-and-signup-page.zip",
-  "conductor_sha256": "fa9b47b9b2ad17dcbc22563e3d1f9e228d0c538138610a6101886c376a801d04",
+  "conductor_sha256": "31a8f084a30407a5520616f15064f8ba122556f2ee80cc8ba0fc243ed2d4093f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/lead-magnet-and-signup-page.zip"
  },
  {
@@ -5138,7 +6681,7 @@
    "post-text.md"
   ],
   "first_prompt": "Run the long-video-to-shorts autopilot. My long video is: <YouTube link or full file path>. I will say where I will post the clips when asked.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -5208,6 +6751,60 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "youtube-transcript",
+    "name": "YouTube captions",
+    "kind": "file-export",
+    "unlocks": "Uses your existing captions instead of making new ones.",
+    "required": false,
+    "without_it": "Makes a transcript from the video, or asks you to paste one.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "youtube"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "In YouTube Studio, download the captions, then attach the file.",
+     "claude_code": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+     "codex": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+     "gemini_cli": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+     "chatgpt": "In YouTube Studio, download the captions, then attach the file."
+    },
+    "privacy": "Reads only the captions file you give it."
+   },
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Picks up the video from your folder.",
+    "required": false,
+    "without_it": "Asks for the file or link.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "check-tools",
@@ -5215,7 +6812,8 @@
     "goal": "Find out which tools are really installed and choose the path: AutoClip, or FFmpeg alone.",
     "takes": [
      "video_source",
-     "tools_ready"
+     "tools_ready",
+     "conn:google-drive"
     ],
     "produces": "tools-check.md",
     "checkpoint": false,
@@ -5228,7 +6826,8 @@
     "takes": [
      "video_source",
      "transcript",
-     "tools-check.md"
+     "tools-check.md",
+     "conn:youtube-transcript"
     ],
     "produces": "transcript.srt",
     "checkpoint": false,
@@ -5297,10 +6896,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/long-video-to-shorts.zip",
-  "bytes": 110584,
-  "sha256": "c2fbe93fc839d86e10aa8b57733c2ddad4365260bd7a8dfb355a8fb271ff0427",
+  "bytes": 117433,
+  "sha256": "9785d1e6ec31be55427119771ef92ed567a500448afe55e05c015b493fdbb454",
   "conductor_zip": "dist/autopilots/conductors/autopilot-long-video-to-shorts.zip",
-  "conductor_sha256": "ac70d0025ddc719e8a124d446d0296bc3610f1eb8f05954a0c53f351b994ee30",
+  "conductor_sha256": "bc6e5208b9b89c31be64447770363aa80684a23d8efb5d96c5a443a462f2b702",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/long-video-to-shorts.zip"
  },
  {
@@ -5341,7 +6940,7 @@
    "final.md"
   ],
   "first_prompt": "Run the make-writing-human autopilot on this text: <paste text>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "starter",
   "featured": true,
@@ -5394,6 +6993,36 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Learns your voice from your own past writing.",
+    "required": false,
+    "without_it": "Uses the sample you paste.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "scan",
@@ -5401,7 +7030,8 @@
     "goal": "Scan for AI-writing patterns without changing the text.",
     "takes": [
      "draft",
-     "context"
+     "context",
+     "conn:google-drive"
     ],
     "produces": "scan.md",
     "checkpoint": false,
@@ -5457,10 +7087,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/make-writing-human.zip",
-  "bytes": 432294,
-  "sha256": "0864bfafea654f5fca0c549881844dae353731a4db1439bcc2d7f3853ee72b62",
+  "bytes": 438039,
+  "sha256": "cad862b9fab27d3fd767fe4b2a752ec14e7f36477d45c15528ed4ddc2543d73f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-writing-human.zip",
-  "conductor_sha256": "deb91baae679549392bc956a6226e8312611dabc8a777bd207101f9e4aa7c990",
+  "conductor_sha256": "0f31ff21de5b8ba302fcc68a832f46ad34cc3d0de36dc93d0c36c438ed0ac31e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-writing-human.zip"
  },
  {
@@ -5497,7 +7127,7 @@
    "report.md"
   ],
   "first_prompt": "Run the messy-spreadsheet-to-report autopilot. My file is <path>. I want to know: <your question>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [
@@ -5557,6 +7187,35 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-sheets",
+    "name": "Google Sheets",
+    "kind": "connector",
+    "unlocks": "Reads the live sheet instead of an export.",
+    "required": false,
+    "without_it": "Uses the file you attach.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "sheets",
+      "google_drive",
+      "google-drive"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the spreadsheets you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "audit",
@@ -5565,7 +7224,8 @@
     "takes": [
      "spreadsheet",
      "question",
-     "date_order"
+     "date_order",
+     "conn:google-sheets"
     ],
     "produces": "data-issues.md",
     "checkpoint": true,
@@ -5621,10 +7281,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/messy-spreadsheet-to-report.zip",
-  "bytes": 236658,
-  "sha256": "a6a01ec2aa53f2647736475e4caf162b450b3c2747798e655097d1caaddda049",
+  "bytes": 242395,
+  "sha256": "0c6c9922d638d54cfaaf5747ded690d938ca6deb099d62ab1b53aff09f42d689",
   "conductor_zip": "dist/autopilots/conductors/autopilot-messy-spreadsheet-to-report.zip",
-  "conductor_sha256": "81ffb45f9c543f89da2bc881b3b94b44d66a0ac9c0a31a97b1547ae1a36a357a",
+  "conductor_sha256": "d895ba85a9800325e48f0a3e52d96a6b4193822bea5d40cef8c4dbf59704535b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/messy-spreadsheet-to-report.zip"
  },
  {
@@ -5664,7 +7324,7 @@
    "week-plan.md"
   ],
   "first_prompt": "Run the plan-my-week autopilot. Here is everything on my to-do list, in any order: <paste it here>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [],
@@ -5720,6 +7380,60 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-calendar",
+    "name": "Google Calendar",
+    "kind": "connector",
+    "unlocks": "Plans around your real appointments.",
+    "required": false,
+    "without_it": "Asks you for fixed dates and free time.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "calendar"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Calendar and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-calendar --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Calendar if it is listed, then Connect."
+    },
+    "privacy": "Reads events in the dates you choose."
+   },
+   {
+    "id": "task-tool",
+    "name": "Notion, Linear or Todoist",
+    "kind": "connector",
+    "unlocks": "Starts from your real task list.",
+    "required": false,
+    "without_it": "Asks you to paste your to-do list.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "linear",
+      "todoist",
+      "asana",
+      "notion"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Linear and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Linear if it is listed, then Connect."
+    },
+    "privacy": "Reads your open tasks in the project you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "check-in",
@@ -5741,7 +7455,8 @@
     "goal": "Split every item into small steps of 5 to 30 minutes, each with a clear finish line.",
     "takes": [
      "todo_list",
-     "what-matters.md"
+     "what-matters.md",
+     "conn:task-tool"
     ],
     "produces": "small-steps.md",
     "checkpoint": true,
@@ -5754,7 +7469,8 @@
     "takes": [
      "what-matters.md",
      "small-steps.md",
-     "free_time"
+     "free_time",
+     "conn:google-calendar"
     ],
     "produces": "week-plan.md",
     "checkpoint": true,
@@ -5770,10 +7486,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/plan-my-week.zip",
-  "bytes": 52249,
-  "sha256": "5843576c6462f92a116a6569303ebc093630e364c2e0806840fc6262ab0acdf9",
+  "bytes": 59043,
+  "sha256": "b25452e3f503ee81f9d8e8da82075fcf33a0940acf9ac7be786fd6fe7c69ab9b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-plan-my-week.zip",
-  "conductor_sha256": "d04605b263e23d460821329a2be49fa69b5cfd462d36c7e6eedfeaaa4d94e467",
+  "conductor_sha256": "744890ad93ec82cdad8b5e6f3d51d4c4ec5901a357c0fd1e63474e8370d896fa",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/plan-my-week.zip"
  },
  {
@@ -5814,7 +7530,7 @@
    "show-notes-final.md"
   ],
   "first_prompt": "Run the podcast-episode-kit autopilot. My show: <name and who it is for>. I will paste the episode transcript when asked.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -5888,6 +7604,62 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Picks up the transcript and past show notes.",
+    "required": false,
+    "without_it": "Asks you to paste the transcript.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "podcast-host",
+    "name": "Podcast host export",
+    "kind": "file-export",
+    "unlocks": "Uses past episode titles and results.",
+    "required": false,
+    "without_it": "Uses the show info you give.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "transistor",
+      "buzzsprout",
+      "spotify"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Export episode stats from your podcast host, then attach the file.",
+     "claude_code": "Export episode stats from your podcast host, then put the file in your project folder and say its name.",
+     "codex": "Export episode stats from your podcast host, then put the file in your project folder and say its name.",
+     "gemini_cli": "Export episode stats from your podcast host, then put the file in your project folder and say its name.",
+     "chatgpt": "Export episode stats from your podcast host, then attach the file."
+    },
+    "privacy": "Reads only the file you attach."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "notes",
@@ -5896,7 +7668,9 @@
     "takes": [
      "transcript",
      "show_info",
-     "links"
+     "links",
+     "conn:google-drive",
+     "conn:podcast-host"
     ],
     "produces": "show-notes.md",
     "checkpoint": true,
@@ -5953,10 +7727,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/podcast-episode-kit.zip",
-  "bytes": 158194,
-  "sha256": "b07daca1b1747b80cde418f89569ca88c6a6a0d6d4d769fb78c17f4e6b1165e2",
+  "bytes": 164981,
+  "sha256": "ba21953fcafd57cb706ca57458ddfa83223b68768cebb68506c04936feaf302e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-podcast-episode-kit.zip",
-  "conductor_sha256": "14ba665a7110bd1aca490742ee3bee2fc04ba78ad6966b94ab03a9170f2f864d",
+  "conductor_sha256": "0cb175b970e07a07bea8bc80ad31161749dfaf03068bc7fff1a971387ed29211",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/podcast-episode-kit.zip"
  },
  {
@@ -5996,7 +7770,7 @@
    "portfolio-page-plan.md"
   ],
   "first_prompt": "Run the portfolio-case-study autopilot. My resume bullet is: <paste bullet>. I am applying for: <role>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "get-hired",
   "difficulty": "starter",
   "related": [
@@ -6061,6 +7835,62 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your real project documents.",
+    "required": false,
+    "without_it": "Asks you questions about the project.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Shows what you really built, from commits.",
+    "required": false,
+    "without_it": "Uses your description of your part.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "draft",
@@ -6069,7 +7899,9 @@
     "takes": [
      "resume_bullet",
      "project_facts",
-     "target_role"
+     "target_role",
+     "conn:google-drive",
+     "conn:github"
     ],
     "produces": "case-study.md",
     "checkpoint": true,
@@ -6109,10 +7941,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/portfolio-case-study.zip",
-  "bytes": 310289,
-  "sha256": "d21f913163a2450851b21cf6a886ff47a4af24ed69c0a08378758bb2d1215ca8",
+  "bytes": 316943,
+  "sha256": "9f2484244a8c5785ff9349f6b0f0bc3b83417e1ac3e07d209dffc8961df023b4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-portfolio-case-study.zip",
-  "conductor_sha256": "ff347ecee3f6a80faf9a5dea9abf39759399c94325aeb5aa3067ea0c2dc093ab",
+  "conductor_sha256": "590e0d40bf0fdaf33e63f7d04e45b879a6451074c941755c30299f2aff7bdd6a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study.zip"
  },
  {
@@ -6153,7 +7985,7 @@
    "pr-description.md"
   ],
   "first_prompt": "Run the pr-review-and-cleanup autopilot. The change is <branch or files>. It is meant to <goal>. The code is in <folder>. Tests run with <command>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -6213,6 +8045,61 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Reads the pull request, its comments and checks.",
+    "required": false,
+    "without_it": "Reviews the local diff and writes the pull request text to a file.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   },
+   {
+    "id": "sentry",
+    "name": "Sentry",
+    "kind": "connector",
+    "unlocks": "Checks the change against errors already happening.",
+    "required": false,
+    "without_it": "Reviews the code alone.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "sentry"
+     ],
+     "commands": [],
+     "env": [
+      "SENTRY_AUTH_TOKEN"
+     ]
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
+    },
+    "privacy": "Reads error reports for this project in the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "review",
@@ -6222,7 +8109,9 @@
      "change",
      "change_goal",
      "project_location",
-     "test_command"
+     "test_command",
+     "conn:github",
+     "conn:sentry"
     ],
     "produces": "review.md",
     "checkpoint": true,
@@ -6248,7 +8137,8 @@
     "takes": [
      "review.md",
      "cleanup-notes.md",
-     "change_goal"
+     "change_goal",
+     "conn:github"
     ],
     "produces": "pr-description.md",
     "checkpoint": false,
@@ -6264,10 +8154,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/pr-review-and-cleanup.zip",
-  "bytes": 67307,
-  "sha256": "48691c71c9dbaddd8aeffdc55052db0b814b357f0c6f3c7655fdd8356f8e1f35",
+  "bytes": 74182,
+  "sha256": "2e23751be01b26bbaba6b055772221f64f39acd5174dd79cae41dc07e44621f1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pr-review-and-cleanup.zip",
-  "conductor_sha256": "c108fde8611e6a0cd3cd85ff3e2617808c0b72ed3e06c9966aa3cfcd361f064b",
+  "conductor_sha256": "f6ae7a9ee0a1b1745b3e1d0ccfd8be868ef505acb69982e2955291eb1a1470a9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pr-review-and-cleanup.zip"
  },
  {
@@ -6318,7 +8208,7 @@
    "rice-priorities.md"
   ],
   "first_prompt": "Run the prd-from-rough-idea autopilot. My idea is: <describe it, however rough>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -6402,6 +8292,86 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "notion",
+    "name": "Notion",
+    "kind": "connector",
+    "unlocks": "Builds on your existing specs and notes.",
+    "required": false,
+    "without_it": "Works from your rough idea.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "notion"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Notion and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Notion if it is listed, then Connect."
+    },
+    "privacy": "Reads only the pages you name."
+   },
+   {
+    "id": "task-tool",
+    "name": "Notion, Linear or Todoist",
+    "kind": "connector",
+    "unlocks": "Checks what is already planned.",
+    "required": false,
+    "without_it": "Writes the stories to a file.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "linear",
+      "todoist",
+      "asana",
+      "notion"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Linear and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Linear if it is listed, then Connect."
+    },
+    "privacy": "Reads your open tasks in the project you name."
+   },
+   {
+    "id": "posthog",
+    "name": "PostHog",
+    "kind": "connector",
+    "unlocks": "Uses real usage numbers for the problem.",
+    "required": false,
+    "without_it": "Marks numbers [to confirm].",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "posthog"
+     ],
+     "commands": [],
+     "env": [
+      "POSTHOG_API_KEY"
+     ]
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find PostHog and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick PostHog if it is listed, then Connect."
+    },
+    "privacy": "Reads event, funnel and experiment totals for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "brief",
@@ -6412,7 +8382,9 @@
      "who_its_for",
      "problem",
      "why_now",
-     "constraints"
+     "constraints",
+     "conn:notion",
+     "conn:posthog"
     ],
     "produces": "idea-brief.md",
     "checkpoint": true,
@@ -6436,7 +8408,8 @@
     "goal": "List the user stories (who wants what, so that what), the behind-the-scenes work the customer never sees but the stories need, and what is out of scope.",
     "takes": [
      "idea-brief.md",
-     "prd.md"
+     "prd.md",
+     "conn:task-tool"
     ],
     "produces": "user-stories.md",
     "checkpoint": true,
@@ -6465,10 +8438,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/prd-from-rough-idea.zip",
-  "bytes": 65088,
-  "sha256": "87684dd20a64d6289d1b5ffcea7d6d4afcca8f56ab2acd958d48f0dcc9764d05",
+  "bytes": 72759,
+  "sha256": "41f3da0fb39755b64a9fe09d1415457127b973aa2e160da97a7b302488ccf825",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prd-from-rough-idea.zip",
-  "conductor_sha256": "efaacfe6f8c6f7b0cfb52e5f7af8fa340fde9bff5bd8fc22741252a9e1b309f9",
+  "conductor_sha256": "3816d50a58b5c09d9a201061f8d79b3011dec659df24cde7e8508263668e350a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prd-from-rough-idea.zip"
  },
  {
@@ -6508,7 +8481,7 @@
    "prelaunch-checklist.md"
   ],
   "first_prompt": "Run the pre-launch-security-check autopilot on my web app, which is in this folder: <path>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -6569,6 +8542,66 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Also checks repo settings and past commits for leaked secrets.",
+    "required": false,
+    "without_it": "Checks the local folder.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   },
+   {
+    "id": "hosting-cli",
+    "name": "Vercel, Netlify, Cloudflare or AWS",
+    "kind": "cli",
+    "unlocks": "Checks your real deployment settings.",
+    "required": false,
+    "without_it": "Asks how and where you will launch.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "vercel",
+      "netlify",
+      "cloudflare"
+     ],
+     "commands": [
+      "vercel whoami",
+      "netlify status",
+      "wrangler whoami",
+      "aws sts get-caller-identity"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in.",
+     "codex": "Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in.",
+     "gemini_cli": "Install your host's command-line tool (for example Vercel), then run `vercel login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads your project and deployment settings."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "review",
@@ -6577,7 +8610,8 @@
     "takes": [
      "project_path",
      "app_description",
-     "worries"
+     "worries",
+     "conn:github"
     ],
     "produces": "security-findings.md",
     "checkpoint": true,
@@ -6604,7 +8638,8 @@
      "fix-list.md",
      "security-findings.md",
      "app_description",
-     "launch_setup"
+     "launch_setup",
+     "conn:hosting-cli"
     ],
     "produces": "prelaunch-checklist.md",
     "checkpoint": true,
@@ -6620,10 +8655,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/pre-launch-security-check.zip",
-  "bytes": 692314,
-  "sha256": "3a841f400665819e048d84eea09a118bf1f0a6448e908728b67b0e59ffceb9cc",
+  "bytes": 699063,
+  "sha256": "d18004cd43c9eedcaedde83322c10326e686fd8e0c7fe97aa7554a18a8f48a86",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pre-launch-security-check.zip",
-  "conductor_sha256": "ec4157a335fb1bc8d868f9c7b3c62c313a1c80da36afcb152783f456b8f9a8f2",
+  "conductor_sha256": "967b3cf5cca0e9284bd68478f5eb281ccc58b0dd100d73c99b0b5165abe4d83a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pre-launch-security-check.zip"
  },
  {
@@ -6669,7 +8704,7 @@
    "price-test-plan.md"
   ],
   "first_prompt": "Run the pricing-page autopilot. My product is: <describe what you sell and who buys it>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -6723,6 +8758,61 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "stripe",
+    "name": "Stripe",
+    "kind": "connector",
+    "unlocks": "Uses what your customers really pay and how they leave.",
+    "required": false,
+    "without_it": "Asks about your current customers.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "stripe"
+     ],
+     "commands": [
+      "stripe config --list"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
+    },
+    "privacy": "Reads charges, subscriptions and invoices for the period you choose."
+   },
+   {
+    "id": "google-analytics",
+    "name": "Google Analytics",
+    "kind": "connector",
+    "unlocks": "Sizes the price test from real traffic.",
+    "required": false,
+    "without_it": "Uses the traffic figure you give.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_analytics",
+      "google-analytics",
+      "ga4"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
+    },
+    "privacy": "Reads traffic and event totals for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "plan",
@@ -6732,7 +8822,8 @@
      "product_brief",
      "current_customers",
      "competitor_prices",
-     "customer_feedback"
+     "customer_feedback",
+     "conn:stripe"
     ],
     "produces": "pricing-plan.md",
     "checkpoint": true,
@@ -6770,7 +8861,8 @@
     "takes": [
      "pricing-plan.md",
      "pricing-page-copy.md",
-     "traffic"
+     "traffic",
+     "conn:google-analytics"
     ],
     "produces": "price-test-plan.md",
     "checkpoint": false,
@@ -6787,10 +8879,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/pricing-page.zip",
-  "bytes": 140595,
-  "sha256": "39f3fd473bc645f8c10be6d36ee6c9675517f4bbfe17ccd56a0008093bdfa643",
+  "bytes": 147436,
+  "sha256": "0a0041f99e3483ba66f85514c0279d7c525e227e9b6e80764bb3140e0c1ada42",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pricing-page.zip",
-  "conductor_sha256": "38289f7f34e10fce76c762a976133fe7aaf9cf33eec0444c25ea10ffc39ce47a",
+  "conductor_sha256": "b3880d20186be9bc307c220f2eb30b33f6e17190c7ad3d27584cf35f698ef33d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
  },
  {
@@ -6835,7 +8927,7 @@
    "shot-check.md"
   ],
   "first_prompt": "Run the product-demo-video autopilot. The page to film is: <web address or project folder>. I will say what to show, how long, and whether the data is safe.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -6907,6 +8999,35 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Reads the product so the demo shows real features.",
+    "required": false,
+    "without_it": "Uses the product page and your notes.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "plan",
@@ -6916,7 +9037,8 @@
      "product_page",
      "what_to_show",
      "length",
-     "data_ok"
+     "data_ok",
+     "conn:github"
     ],
     "produces": "shot-plan.md",
     "checkpoint": true,
@@ -6969,10 +9091,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/product-demo-video.zip",
-  "bytes": 5735285,
-  "sha256": "93e68b9d0062ac5202693f1e1943c33d45aaab46637c4b6cf60f9974c7a5e852",
+  "bytes": 5740906,
+  "sha256": "2894dc138c8472db54744c27482c73283565cd7cd4c8bb4f86978ef38a0edcf8",
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-demo-video.zip",
-  "conductor_sha256": "adb1ae364550f20a6c63e68e3804f719f776c753c5e7e08e54dcbf7c25194041",
+  "conductor_sha256": "b3e5df275d6403c38d9e982f75be4e6167b17877876e3f69d11b5a6a08d2514e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-demo-video.zip"
  },
  {
@@ -7028,7 +9150,7 @@
    "ten-pieces.md"
   ],
   "first_prompt": "Run the repurpose-one-into-ten autopilot. I post on: <platforms>. I will paste the piece I want to reuse.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -7090,6 +9212,91 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Picks up your source piece and voice samples.",
+    "required": false,
+    "without_it": "Asks you to paste the piece.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "social-scheduler",
+    "name": "Social scheduler",
+    "kind": "connector",
+    "unlocks": "Saves the posts as drafts in your scheduler.",
+    "required": false,
+    "without_it": "Saves the posts as text files you can copy.",
+    "access": "read-write",
+    "detect": {
+     "tool_patterns": [
+      "buffer",
+      "typefully",
+      "hootsuite"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Buffer and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http buffer <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add buffer --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http buffer <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Buffer if it is listed, then Connect."
+    },
+    "privacy": "Reads your recent posts; saves drafts only.",
+    "writes": [
+     "saves posts as drafts, never publishes them; each draft needs your yes"
+    ]
+   },
+   {
+    "id": "email-tool",
+    "name": "Email tool export",
+    "kind": "file-export",
+    "unlocks": "Uses what your readers opened before.",
+    "required": false,
+    "without_it": "Writes from the source piece alone.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "mailchimp",
+      "kit_",
+      "beehiiv"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Export campaign results from your email tool, then attach the file.",
+     "claude_code": "Export campaign results from your email tool, then put the file in your project folder and say its name.",
+     "codex": "Export campaign results from your email tool, then put the file in your project folder and say its name.",
+     "gemini_cli": "Export campaign results from your email tool, then put the file in your project folder and say its name.",
+     "chatgpt": "Export campaign results from your email tool, then attach the file."
+    },
+    "privacy": "Reads campaign results, not your subscriber addresses."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "posts",
@@ -7101,7 +9308,8 @@
      "send_rhythm",
      "website",
      "voice_sample",
-     "link"
+     "link",
+     "conn:google-drive"
     ],
     "produces": "posts-draft.md",
     "checkpoint": true,
@@ -7116,7 +9324,8 @@
      "platforms",
      "posts-draft.md",
      "voice_sample",
-     "link"
+     "link",
+     "conn:email-tool"
     ],
     "produces": "newsletter-section.md",
     "checkpoint": false,
@@ -7150,7 +9359,8 @@
      "website",
      "volume",
      "voice_sample",
-     "link"
+     "link",
+     "conn:social-scheduler"
     ],
     "produces": "ten-pieces.md",
     "checkpoint": true,
@@ -7167,10 +9377,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/repurpose-one-into-ten.zip",
-  "bytes": 162399,
-  "sha256": "a86d597cd2ac3254452f08bc13a69ec93160ced544524178cfd0b9b52f25c63e",
+  "bytes": 170364,
+  "sha256": "d51e8476bdf7751dd56c8038b8a07f18513acfc0b220ec5b32d543b244a8472a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-repurpose-one-into-ten.zip",
-  "conductor_sha256": "6d00142ccd8b91a161cafe4bb6db3f6123faa7a4ad60bc945a42168fe4c5bac4",
+  "conductor_sha256": "b5018b326614e6489fdd0f331d24359270bd72264f018798e29eaf7026a3e309",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
  },
  {
@@ -7218,7 +9428,7 @@
    "talk-slides.pptx"
   ],
   "first_prompt": "Run the research-paper autopilot for the topic: <my topic>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "study-and-teach",
   "difficulty": "standard",
   "featured": false,
@@ -7283,6 +9493,60 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "zotero",
+    "name": "Zotero export",
+    "kind": "file-export",
+    "unlocks": "Starts from the papers you already collected.",
+    "required": false,
+    "without_it": "Searches public paper indexes.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "zotero"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "In Zotero, export your library as BibTeX, then attach the file.",
+     "claude_code": "In Zotero, export your library as BibTeX, then put the file in your project folder and say its name.",
+     "codex": "In Zotero, export your library as BibTeX, then put the file in your project folder and say its name.",
+     "gemini_cli": "In Zotero, export your library as BibTeX, then put the file in your project folder and say its name.",
+     "chatgpt": "In Zotero, export your library as BibTeX, then attach the file."
+    },
+    "privacy": "Reads only the library file you attach."
+   },
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Reads your draft and notes.",
+    "required": false,
+    "without_it": "Asks you to attach the draft.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "sources",
@@ -7293,7 +9557,8 @@
      "place",
      "draft",
      "venue",
-     "talk_minutes"
+     "talk_minutes",
+     "conn:zotero"
     ],
     "produces": "sources.md",
     "checkpoint": false,
@@ -7306,7 +9571,8 @@
     "takes": [
      "topic",
      "draft",
-     "sources.md"
+     "sources.md",
+     "conn:google-drive"
     ],
     "produces": "literature-review.md",
     "checkpoint": true,
@@ -7366,10 +9632,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/research-paper.zip",
-  "bytes": 285048,
-  "sha256": "617d93748f1ddcea0bd084e6bd46ea63da172151f956e7e062f2f9920a26504b",
+  "bytes": 291740,
+  "sha256": "d9a4e109fd6468f526a881234322c3ba5d97544bfbd640eb31c1c67549967af2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-research-paper.zip",
-  "conductor_sha256": "135f37c1f387598aab6b4a22976394f84546614c997599ed500b42b37688b33f",
+  "conductor_sha256": "2be802239a4b816e49b83169c213276a55e652c20b6c14dff1da44ad77a1cda3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
  },
  {
@@ -7405,7 +9671,7 @@
    "application-final.md"
   ],
   "first_prompt": "Run the scholarship-or-grant-application autopilot. The prompt and rules are: <paste them>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "study-and-teach",
   "difficulty": "standard",
   "related": [
@@ -7456,6 +9722,36 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your CV and earlier essays.",
+    "required": false,
+    "without_it": "Asks you about yourself.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "story",
@@ -7463,7 +9759,8 @@
     "goal": "Find the true story behind your application and what the funder should remember.",
     "takes": [
      "prompt_and_rules",
-     "about_me"
+     "about_me",
+     "conn:google-drive"
     ],
     "produces": "my-story.md",
     "checkpoint": true,
@@ -7517,10 +9814,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/scholarship-or-grant-application.zip",
-  "bytes": 337768,
-  "sha256": "a2d752ac8d9c8e469a2f2555e577b34554763704822ecc7f54f2daca0b742fc6",
+  "bytes": 343509,
+  "sha256": "b092e82443ebd9969d4e35345e989e660c5a70020cc171a99edef820d5d61b98",
   "conductor_zip": "dist/autopilots/conductors/autopilot-scholarship-or-grant-application.zip",
-  "conductor_sha256": "a954162246b6a2f83984094b0f51738f70c4a24e39702814c534455345761588",
+  "conductor_sha256": "a189774fcfee1c34cb43e2e9bb9ceb0ad2c5343ebd987d4c45deb426670310a9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/scholarship-or-grant-application.zip"
  },
  {
@@ -7571,7 +9868,7 @@
    "article-schema.json"
   ],
   "first_prompt": "Run the seo-article-from-keyword autopilot. My keyword is: <search phrase>. My business: <one sentence>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -7635,6 +9932,61 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "search-console",
+    "name": "Google Search Console",
+    "kind": "file-export",
+    "unlocks": "Uses the searches that already bring people to you.",
+    "required": false,
+    "without_it": "Works from the keyword you give.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "search_console",
+      "search-console",
+      "gsc"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "In Search Console, open Performance and export, then attach the file.",
+     "claude_code": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+     "codex": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+     "gemini_cli": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+     "chatgpt": "In Search Console, open Performance and export, then attach the file."
+    },
+    "privacy": "Reads search queries, pages and clicks."
+   },
+   {
+    "id": "google-analytics",
+    "name": "Google Analytics",
+    "kind": "connector",
+    "unlocks": "Shows which of your pages already do well.",
+    "required": false,
+    "without_it": "Uses your description of the business.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_analytics",
+      "google-analytics",
+      "ga4"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
+    },
+    "privacy": "Reads traffic and event totals for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "brief",
@@ -7644,7 +9996,9 @@
      "keyword",
      "business_description",
      "website_url",
-     "competitor_notes"
+     "competitor_notes",
+     "conn:search-console",
+     "conn:google-analytics"
     ],
     "produces": "article-brief.md",
     "checkpoint": true,
@@ -7699,10 +10053,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-article-from-keyword.zip",
-  "bytes": 108067,
-  "sha256": "f908fdd266dc1548298e970a4eab3f55708174287b4ce0c6e15e6b9e8a418c11",
+  "bytes": 115003,
+  "sha256": "8e2333c50d6b19dc076675a1b2919949e3d404b41be683cde7f70978f8076698",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-article-from-keyword.zip",
-  "conductor_sha256": "b2f537003cc8773c4b6324542887e6976b1e1f67e01a07a7ae699a55f4662a0f",
+  "conductor_sha256": "4e80d9829eec40b089af555f8c71d7a59eb7e1d1de785479a0f221a5206234b3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-article-from-keyword.zip"
  },
  {
@@ -7746,7 +10100,7 @@
    "sitemap-notes.md"
   ],
   "first_prompt": "Run the seo-site-audit autopilot for: <my website address>. If you cannot open the site, still give me a plan from my description and say clearly what you could not check.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "standard",
   "featured": false,
@@ -7808,6 +10162,85 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "search-console",
+    "name": "Google Search Console",
+    "kind": "file-export",
+    "unlocks": "Uses real queries, clicks and indexing problems.",
+    "required": false,
+    "without_it": "Audits from the public pages alone.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "search_console",
+      "search-console",
+      "gsc"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "In Search Console, open Performance and export, then attach the file.",
+     "claude_code": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+     "codex": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+     "gemini_cli": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+     "chatgpt": "In Search Console, open Performance and export, then attach the file."
+    },
+    "privacy": "Reads search queries, pages and clicks."
+   },
+   {
+    "id": "google-analytics",
+    "name": "Google Analytics",
+    "kind": "connector",
+    "unlocks": "Ranks fixes by the traffic each page gets.",
+    "required": false,
+    "without_it": "Ranks fixes by the key pages you name.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_analytics",
+      "google-analytics",
+      "ga4"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
+    },
+    "privacy": "Reads traffic and event totals for the period you choose."
+   },
+   {
+    "id": "clarity",
+    "name": "Microsoft Clarity",
+    "kind": "connector",
+    "unlocks": "Shows where visitors get stuck.",
+    "required": false,
+    "without_it": "Skips behaviour data and says so.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "clarity"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Microsoft Clarity and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http microsoft-clarity <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add microsoft-clarity --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http microsoft-clarity <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Microsoft Clarity if it is listed, then Connect."
+    },
+    "privacy": "Reads page and behaviour totals for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "audit",
@@ -7817,7 +10250,10 @@
      "website_url",
      "what_changed",
      "key_pages",
-     "search_console"
+     "search_console",
+     "conn:search-console",
+     "conn:google-analytics",
+     "conn:clarity"
     ],
     "produces": "audit.md",
     "checkpoint": true,
@@ -7882,10 +10318,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-site-audit.zip",
-  "bytes": 114008,
-  "sha256": "e66b8eee96226d2011da61ae72140b01eb257e7fde568df607550aa6772ec6a6",
+  "bytes": 121980,
+  "sha256": "d1b14ada43a702507ded6d8f1d58eb926fdd0ee1559c5366e414536c413d63ed",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-site-audit.zip",
-  "conductor_sha256": "1bea73b21b3e3ff62257f9b90739f88127c4c1d248417e1491bd46f74c92a84a",
+  "conductor_sha256": "b28edfda77c68d71c9eadd97166868b51a2cb74b192968efc8a45b6ce0536ece",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
  },
  {
@@ -7923,7 +10359,7 @@
    "launch-checklist.md"
   ],
   "first_prompt": "Run the ship-a-feature autopilot for: <describe the feature>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "featured": false,
@@ -7985,6 +10421,88 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Reads the issue and opens the change against the real repo.",
+    "required": false,
+    "without_it": "Works in the local folder and writes the pull request text to a file.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   },
+   {
+    "id": "sentry",
+    "name": "Sentry",
+    "kind": "connector",
+    "unlocks": "Checks the area for existing errors.",
+    "required": false,
+    "without_it": "Reviews the code alone.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "sentry"
+     ],
+     "commands": [],
+     "env": [
+      "SENTRY_AUTH_TOKEN"
+     ]
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
+    },
+    "privacy": "Reads error reports for this project in the period you choose."
+   },
+   {
+    "id": "task-tool",
+    "name": "Notion, Linear or Todoist",
+    "kind": "connector",
+    "unlocks": "Takes the feature details from your tracker.",
+    "required": false,
+    "without_it": "Uses your feature request.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "linear",
+      "todoist",
+      "asana",
+      "notion"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Linear and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Linear if it is listed, then Connect."
+    },
+    "privacy": "Reads your open tasks in the project you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "spec",
@@ -7992,7 +10510,9 @@
     "goal": "Turn the request into a spec the person has read and agreed to.",
     "takes": [
      "feature_request",
-     "project_path"
+     "project_path",
+     "conn:github",
+     "conn:task-tool"
     ],
     "produces": "spec.md",
     "checkpoint": true,
@@ -8028,7 +10548,8 @@
     "goal": "Review the change from several angles.",
     "takes": [
      "code-and-tests.md",
-     "spec.md"
+     "spec.md",
+     "conn:sentry"
     ],
     "produces": "review.md",
     "checkpoint": true,
@@ -8040,7 +10561,8 @@
     "goal": "Write a clear pull request description.",
     "takes": [
      "spec.md",
-     "review.md"
+     "review.md",
+     "conn:github"
     ],
     "produces": "pr-description.md",
     "checkpoint": false,
@@ -8073,10 +10595,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ship-a-feature.zip",
-  "bytes": 104425,
-  "sha256": "e43a5b618f56c111773f2050778d46d9792832d714124f038702f7a4bed83bb4",
+  "bytes": 112340,
+  "sha256": "308ae7e74772ff3b49c20de86fa9bc0dbfa8b7be9a65c0587bb94cf629a4c97a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ship-a-feature.zip",
-  "conductor_sha256": "40244c0fc21c341bf96965f2d925148df69ad20099400105cafcc32ee42b9ab5",
+  "conductor_sha256": "4731a9b513b9d2ff945725610dd5ea2fea29a84e4b6e5a476ff8a638d91cc0b4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-feature.zip"
  },
  {
@@ -8111,7 +10633,7 @@
    "research-readout.md"
   ],
   "first_prompt": "Run the user-research-synthesis autopilot. I was trying to find out: <your research question>. My notes are: <paste notes>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [
@@ -8185,6 +10707,87 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Reads all your interview notes from one folder.",
+    "required": false,
+    "without_it": "Asks you to paste or attach the notes.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "notion",
+    "name": "Notion",
+    "kind": "connector",
+    "unlocks": "Reads notes kept in Notion.",
+    "required": false,
+    "without_it": "Asks you to paste or attach the notes.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "notion"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Notion and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Notion if it is listed, then Connect."
+    },
+    "privacy": "Reads only the pages you name."
+   },
+   {
+    "id": "call-transcripts",
+    "name": "Zoom or Google Meet transcripts",
+    "kind": "file-export",
+    "unlocks": "Takes quotes straight from the calls.",
+    "required": false,
+    "without_it": "Uses your written notes.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "zoom",
+      "granola",
+      "fireflies",
+      "google_drive"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Download the transcript from Zoom or Google Meet, then attach the file.",
+     "claude_code": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+     "codex": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+     "gemini_cli": "Download the transcript from Zoom or Google Meet, then put the file in your project folder and say its name.",
+     "chatgpt": "Download the transcript from Zoom or Google Meet, then attach the file."
+    },
+    "privacy": "Reads only the recordings or transcripts you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "themes",
@@ -8192,7 +10795,10 @@
     "goal": "Find the recurring pains, goals and surprises across the notes and say how sure you can be of each. Notes written later or unsure are left out of the counts and listed separately.",
     "takes": [
      "interview_notes",
-     "research_question"
+     "research_question",
+     "conn:google-drive",
+     "conn:notion",
+     "conn:call-transcripts"
     ],
     "produces": "research-themes.md",
     "checkpoint": true,
@@ -8233,10 +10839,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/user-research-synthesis.zip",
-  "bytes": 75962,
-  "sha256": "bc2ba165afbce3fb5c2e82388f2098601c0f213f003cd0f9fb461c00597ac13c",
+  "bytes": 83803,
+  "sha256": "ca7acbfafb67feb70d605254ffcc4a93bacb51ddf79004da74aa1ccf76e90d4c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-user-research-synthesis.zip",
-  "conductor_sha256": "1747ffd8bc717503551bda80c2a45bd17c0a6dea83e79c4cd5cdea34020b8437",
+  "conductor_sha256": "cc650164e1c30147a121dfeb5083e0de8fc21a3db94a000c298dfc5e50ff5314",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/user-research-synthesis.zip"
  },
  {
@@ -8273,7 +10879,7 @@
    "validation-report.md"
   ],
   "first_prompt": "Run the validate-an-idea autopilot for: <my idea>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "start-and-validate",
   "difficulty": "standard",
   "featured": true,
@@ -8356,13 +10962,70 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your notes and customer messages.",
+    "required": false,
+    "without_it": "Asks you the questions it needs.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "google-analytics",
+    "name": "Google Analytics",
+    "kind": "connector",
+    "unlocks": "Uses real visits if you already have a page.",
+    "required": false,
+    "without_it": "Looks for public signs of demand.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_analytics",
+      "google-analytics",
+      "ga4"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
+    },
+    "privacy": "Reads traffic and event totals for the period you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "clarify",
     "skill": "interview-me",
     "goal": "Ask questions one at a time until the idea is clear.",
     "takes": [
-     "idea"
+     "idea",
+     "conn:google-drive"
     ],
     "produces": "clarified-idea.md",
     "checkpoint": true,
@@ -8374,7 +11037,8 @@
     "goal": "Check demand, pricing and risks before any building.",
     "takes": [
      "clarified-idea.md",
-     "customer_notes"
+     "customer_notes",
+     "conn:google-analytics"
     ],
     "produces": "demand-check.md",
     "checkpoint": true,
@@ -8429,10 +11093,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/validate-an-idea.zip",
-  "bytes": 79289,
-  "sha256": "ff72488e2fa2922eb052058dbf3524308e33741f0bfd676912bd376096d41337",
+  "bytes": 86144,
+  "sha256": "4891ed8c72f48f06de93bee850f6e62883ac37d2200e161449bb8fa6a93085f7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-validate-an-idea.zip",
-  "conductor_sha256": "b9b8a61fb2a37385532497e19de46c75aee0c50a6ab0587896337f41ba99b651",
+  "conductor_sha256": "29ff83558ef8b0ec7857c5379a7d4b3ea89761c604f146f362c6e0a99b31dbb7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/validate-an-idea.zip"
  },
  {
@@ -8474,7 +11138,7 @@
    "blog-post-final.md"
   ],
   "first_prompt": "Run the video-to-written-content autopilot. My talk or video is about: <topic>. I will paste the transcript when asked.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -8536,6 +11200,60 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "youtube-transcript",
+    "name": "YouTube captions",
+    "kind": "file-export",
+    "unlocks": "Uses your existing captions.",
+    "required": false,
+    "without_it": "Asks you to paste the transcript.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "youtube"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "In YouTube Studio, download the captions, then attach the file.",
+     "claude_code": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+     "codex": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+     "gemini_cli": "In YouTube Studio, download the captions, then put the file in your project folder and say its name.",
+     "chatgpt": "In YouTube Studio, download the captions, then attach the file."
+    },
+    "privacy": "Reads only the captions file you give it."
+   },
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Picks up the transcript from your folder.",
+    "required": false,
+    "without_it": "Asks you to paste the transcript.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "clean",
@@ -8543,7 +11261,9 @@
     "goal": "Get a clean, readable transcript of what was said.",
     "takes": [
      "transcript",
-     "author"
+     "author",
+     "conn:youtube-transcript",
+     "conn:google-drive"
     ],
     "produces": "clean-transcript.md",
     "checkpoint": false,
@@ -8615,10 +11335,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/video-to-written-content.zip",
-  "bytes": 168511,
-  "sha256": "b81da5d039e6914d6145e92b01be01ff47dbf0b74099b2414a91b38e7f9029f0",
+  "bytes": 175264,
+  "sha256": "859588ff5bc88c511871ded127c430f24f52f895f1b8927dadebaaa4b1e5d346",
   "conductor_zip": "dist/autopilots/conductors/autopilot-video-to-written-content.zip",
-  "conductor_sha256": "4f838633ffc1440543a0018f6be20804b9b37f48ee76bf5f67ccd67542c70e89",
+  "conductor_sha256": "4b90e18678835e99b27c8376ba6f73c5f43d2bd02059f981704094a466b5792c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/video-to-written-content.zip"
  },
  {
@@ -8664,7 +11384,7 @@
    "lawyer-checklist.md"
   ],
   "first_prompt": "Run the website-legal-pages autopilot. My site or app is: <describe it and what it collects from people>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [
@@ -8722,6 +11442,62 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "github",
+    "name": "GitHub",
+    "kind": "cli",
+    "unlocks": "Finds the data your site really collects from its code.",
+    "required": false,
+    "without_it": "Asks which services and data you use.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "github"
+     ],
+     "commands": [
+      "gh auth status"
+     ],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": null,
+     "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+     "chatgpt": null
+    },
+    "privacy": "Reads the repo, pull requests and issues this job is about."
+   },
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Reads your current policies.",
+    "required": false,
+    "without_it": "Starts from your answers.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "data-map",
@@ -8731,7 +11507,9 @@
      "product_facts",
      "services_used",
      "user_location",
-     "children"
+     "children",
+     "conn:github",
+     "conn:google-drive"
     ],
     "produces": "data-map.md",
     "checkpoint": false,
@@ -8786,10 +11564,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/website-legal-pages.zip",
-  "bytes": 65649,
-  "sha256": "f16c007a519d3c9e319d68a497ce9470ba862679286c3a013d6957cd377300f4",
+  "bytes": 72287,
+  "sha256": "3b2c01f242f7890778460799e486e72d0f4ef8433677ffbe10e1f4acfb1a0e69",
   "conductor_zip": "dist/autopilots/conductors/autopilot-website-legal-pages.zip",
-  "conductor_sha256": "2a8015032b49b5a3f66006b8d4f3819f1890ca92ba7ba4c319b6011dbdd228f7",
+  "conductor_sha256": "cd73e3f7aa512bafacf31fa7de99f463fca1b1aadaba598ccc389ab4f528cc7e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/website-legal-pages.zip"
  },
  {
@@ -8848,7 +11626,7 @@
    "nda-draft.md"
   ],
   "first_prompt": "Run the win-a-client autopilot. The client is: <describe the client>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "featured": false,
@@ -8914,6 +11692,87 @@
    }
   ],
   "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "connector",
+    "unlocks": "Uses the deal history and contact notes.",
+    "required": false,
+    "without_it": "Uses your discovery notes.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "hubspot"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
+    },
+    "privacy": "Reads the contacts, companies and deals you name."
+   },
+   {
+    "id": "gmail",
+    "name": "Gmail",
+    "kind": "connector",
+    "unlocks": "Saves the cover email as a draft.",
+    "required": false,
+    "without_it": "Writes the cover email to a file.",
+    "access": "read-write",
+    "detect": {
+     "tool_patterns": [
+      "gmail"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
+    },
+    "privacy": "Reads the threads you name.",
+    "writes": [
+     "creates email drafts, never sends them; each draft needs your yes"
+    ]
+   },
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Reuses your past proposals and terms.",
+    "required": false,
+    "without_it": "Uses the pricing and terms you type.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   }
+  ],
+  "connect": "autopilot-connect",
   "steps": [
    {
     "id": "insights",
@@ -8921,7 +11780,8 @@
     "goal": "Turn the client's notes into clear conclusions about what they need.",
     "takes": [
      "client_info",
-     "discovery_notes"
+     "discovery_notes",
+     "conn:hubspot"
     ],
     "produces": "client-insights.md",
     "checkpoint": false,
@@ -8950,7 +11810,8 @@
      "offer.md",
      "my_services",
      "pricing_info",
-     "terms_info"
+     "terms_info",
+     "conn:google-drive"
     ],
     "produces": "pricing.md",
     "checkpoint": true,
@@ -8966,7 +11827,8 @@
      "pricing.md",
      "my_name",
      "pricing_info",
-     "terms_info"
+     "terms_info",
+     "conn:gmail"
     ],
     "produces": "proposal.md",
     "checkpoint": true,
@@ -9010,10 +11872,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/win-a-client.zip",
-  "bytes": 304072,
-  "sha256": "b17509f7e7229cb396534bfe7fafd8c6fa6f8809f8ea463856c1a3691fec9584",
+  "bytes": 311759,
+  "sha256": "3442aa51ca4baa42890defd5527f65d1daeac7462ee94a04cfbc215ea4ab0ec3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-a-client.zip",
-  "conductor_sha256": "fb742c60c64cca0eea7545b479efe092b8e1088f4e41921d4094c98536e5fa5b",
+  "conductor_sha256": "e340a12cf161d89b6b55c2aa5b76f97ff50b1b9d3d03efddf4188d400d374ff8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-a-client.zip"
  }
 ]

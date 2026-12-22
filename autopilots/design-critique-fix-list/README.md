@@ -11,6 +11,10 @@ Get an honest review of one screen or page, and an ordered list of fixes with ex
 3. **copywriting** (coreyhaines31): Fix the words on the screen: headlines, buttons and labels, changing only what is weak.
 4. **visual-design-foundations** (wshobson): Turn all findings into one ordered fix list with exact type sizes, spacing steps and colour values.
 
+## Works better connected (optional)
+
+- **Figma**: Reads the real frame, spacing and colours. Without it: Asks for a screenshot of the screen.
+
 ## Done when
 
 Every check must hold before the job counts as done:

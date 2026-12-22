@@ -11,6 +11,11 @@ Write the messages that start sales conversations: a clear picture of your buyer
 3. **copywriting** (coreyhaines31): Write Email 1 on day 1 and three short follow-ups on days 4, 8 and 12 (a sequence: emails sent a few days apart to the same person). Days 4 and 8 each add something new; day 12 politely closes.
 4. **sales-enablement** (coreyhaines31): Write answers to the five most likely objections (the reasons people give for saying no). With a clear yes to phoning, also write a cold call opener (what you say in the first 30 seconds) and a voicemail.
 
+## Works better connected (optional)
+
+- **HubSpot**: Builds the buyer picture from your real deals. Without it: Uses what you say about your buyer.
+- **Gmail**: Saves the emails as drafts in your mailbox. Without it: Saves the emails as text files you can copy.
+
 ## Done when
 
 Every check must hold before the job counts as done:

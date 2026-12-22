@@ -49,7 +49,8 @@
         "product_idea",
         "who_to_talk_to",
         "biggest_doubt",
-        "call_length"
+        "call_length",
+        "conn:google-drive"
       ],
       "produces": "interview-script.md",
       "checkpoint": true,
@@ -75,7 +76,8 @@
       "goal": "Make a one-page notes sheet to fill in during each call so the answers can be compared later.",
       "takes": [
         "product_idea",
-        "interview-script.md"
+        "interview-script.md",
+        "conn:notion"
       ],
       "produces": "notes-template.md",
       "checkpoint": false,
@@ -105,7 +107,7 @@
     ]
   },
   "first_prompt": "Run the customer-interview-kit autopilot. I am building: <describe your idea> and I want to talk to: <who>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "start-and-validate",
   "difficulty": "starter",
   "related": [
@@ -155,6 +157,59 @@
       "id": "no-invented-offers",
       "check": "No output file says 'research study' or offers the respondent a gift or payment, outreach-message.md contains no pitch, and it names no audience detail beyond who_to_talk_to. Questions about what people paid or used in the past are allowed.",
       "how_to_check": "Run grep -in 'research study' on the four files (expect none). Run grep -inE 'gift|voucher|reward|paid|\\$[0-9]' outreach-message.md (expect none, apart from words copied from who_to_talk_to). Read the other three files and fail only a line that offers the respondent a gift or payment. Read outreach-message.md and confirm it has no pitch and each audience descriptor is in who_to_talk_to."
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Uses your earlier interview notes so you don't ask twice.",
+      "required": false,
+      "without_it": "Starts from your idea and biggest doubt.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "kind": "connector",
+      "unlocks": "Uses your existing notes layout.",
+      "required": false,
+      "without_it": "Gives you a plain notes template.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "notion"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Notion and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Notion if it is listed, then Connect."
+      },
+      "privacy": "Reads only the pages you name."
     }
   ]
 }

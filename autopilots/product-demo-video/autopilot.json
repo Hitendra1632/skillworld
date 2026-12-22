@@ -48,7 +48,8 @@
         "product_page",
         "what_to_show",
         "length",
-        "data_ok"
+        "data_ok",
+        "conn:github"
       ],
       "produces": "shot-plan.md",
       "checkpoint": true,
@@ -109,7 +110,7 @@
     ]
   },
   "first_prompt": "Run the product-demo-video autopilot. The page to film is: <web address or project folder>. I will say what to show, how long, and whether the data is safe.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -178,6 +179,34 @@
       "check": "Every row of capture-manifest.md has a data note of public, invented or hidden, and none says real.",
       "how_to_check": "Open capture-manifest.md and read the data-note column: the number of rows with public, invented or hidden equals the number of shots, and no row says real.",
       "kind": "content"
+    }
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Reads the product so the demo shows real features.",
+      "required": false,
+      "without_it": "Uses the product page and your notes.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
     }
   ]
 }

@@ -111,6 +111,33 @@ def build_judge():
     return info, []
 
 
+CONNECT_NAME = "autopilot-connect"
+
+
+def build_connect():
+    """The shared step-0 skill (autopilots/_connect), packaged like the judge. Returns (info, errors)."""
+    d = os.path.join(ROOT, "autopilots", "_connect")
+    sk = os.path.join(d, "SKILL.md")
+    if not os.path.isfile(sk): return None, ["autopilots/_connect/SKILL.md is missing"]
+    text = open(sk, encoding="utf-8").read()
+    if not re.search(rf"^name:\s*{CONNECT_NAME}\s*$", text, re.M): return None, [f"_connect frontmatter name must be {CONNECT_NAME}"]
+    version = re.search(r"^\s+version:\s*[\"']?([0-9][0-9.]*)", text, re.M).group(1)
+    readme = open(os.path.join(d, "README.md"), encoding="utf-8").read()
+    source = ("# Autopilot connect\n\nA skillworld skill (MIT). It is installed with every skillworld autopilot and asks, once, what you can connect.\n"
+              "Source: https://github.com/Hitendra1632/skillworld/tree/main/autopilots/_connect\n")
+    cpath = os.path.join(ROOT, "dist", "autopilots", "conductors", CONNECT_NAME + ".zip")
+    os.makedirs(os.path.dirname(cpath), exist_ok=True)
+    with zipfile.ZipFile(cpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for nm, body in (("SKILL.md", text), ("README.md", readme), ("SOURCE.md", source)):
+            zi = zipfile.ZipInfo(f"{CONNECT_NAME}/{nm}", (2020, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; zi.external_attr = 0o644 << 16
+            z.writestr(zi, body)
+    blob = open(cpath, "rb").read()
+    info = dict(name=CONNECT_NAME, version=version, zip_file=f"dist/autopilots/conductors/{CONNECT_NAME}.zip", bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest(),
+                download_url=f"https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/{CONNECT_NAME}.zip")
+    json.dump(info, open(os.path.join(ROOT, "data", "connect.json"), "w"), indent=1)
+    return info, []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="Hitendra1632/skillworld")
@@ -157,6 +184,10 @@ def main():
         for e in jerrs: print("ERROR judge:", e)
         sys.exit(1)
     print(f"judge skill {jinfo['name']} v{jinfo['version']} packaged ({jinfo['bytes']} bytes)")
+    cinfo, cerrs = build_connect()
+    if cerrs:
+        for e in cerrs: print("ERROR connect:", e)
+        sys.exit(1)
     for r in built:
         if r["dropped_files"]: print("  trimmed", r["name"], "dropped", len(r["dropped_files"]), "files")
         if r["bytes"] > 5 * 1024 * 1024: print("  note: large ZIP", r["name"], r["bytes"] // 1024, "KB")

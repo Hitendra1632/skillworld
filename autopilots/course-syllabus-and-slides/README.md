@@ -11,6 +11,10 @@ Get a course outline from your topic and audience, a lesson-one plan, a short fe
 3. **to-questionnaire** (mattpocock): Write a short feedback form learners can fill in after session one.
 4. **pptx** (anthropics): Turn the lesson-one plan into a short slide deck.
 
+## Works better connected (optional)
+
+- **Google Drive**: Builds on your existing lesson notes. Without it: Works from your topic and learner facts.
+
 ## Done when
 
 Every check must hold before the job counts as done:

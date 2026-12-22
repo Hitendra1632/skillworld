@@ -11,6 +11,10 @@ Turn a web page or web app you built into a silent product demo video where ever
 3. **video-shotcraft** (Vincentwei1021): Cut the captures into one video that matches the plan's seconds.
 4. **ffmpeg-skill** (kajisho5): Prove the video is the right length and each shot is the planned real page.
 
+## Works better connected (optional)
+
+- **GitHub**: Reads the product so the demo shows real features. Without it: Uses the product page and your notes.
+
 ## Done when
 
 Every check must hold before the job counts as done:

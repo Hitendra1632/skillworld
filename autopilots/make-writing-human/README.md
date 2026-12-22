@@ -11,6 +11,10 @@ Scan a draft for machine-sounding patterns, rewrite it, and give it a final edit
 3. **humanizer** (blader): Make the rhythm and voice sound like a person.
 4. **copy-editing** (coreyhaines31): Tighten and proofread the final text.
 
+## Works better connected (optional)
+
+- **Google Drive**: Learns your voice from your own past writing. Without it: Uses the sample you paste.
+
 ## Done when
 
 Every check must hold before the job counts as done:

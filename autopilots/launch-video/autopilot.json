@@ -45,7 +45,8 @@
         "project",
         "duration",
         "tone",
-        "format"
+        "format",
+        "conn:github"
       ],
       "produces": "brag-plan.md",
       "checkpoint": true,
@@ -113,7 +114,7 @@
     ]
   },
   "first_prompt": "Run the launch-video autopilot. The project is: <this folder, or a website address>. Make it <40> seconds long.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -182,6 +183,34 @@
       "check": "If the video has music, its integrated loudness is -14 LUFS plus or minus 2; if the person chose no music, the file has no audio stream or a silent one.",
       "how_to_check": "Run ffmpeg -i launch.mp4 -af loudnorm=print_format=json -f null - and read input_i from the output, or ffprobe -show_streams -select_streams a launch.mp4 for the no-music case.",
       "kind": "media"
+    }
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Reads the real product so the video shows what exists.",
+      "required": false,
+      "without_it": "Works from your description and screenshots.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
     }
   ]
 }

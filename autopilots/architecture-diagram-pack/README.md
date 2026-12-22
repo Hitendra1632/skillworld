@@ -13,6 +13,10 @@ Draw a system, a sequence and a data-flow diagram of your code, with every name 
 5. **diagram-design** (cathrynlavery): Prove that every component name in the three diagrams exists in the code, and fix any that does not.
 6. **diagram-design** (cathrynlavery): Export the three diagrams as PNG files.
 
+## Works better connected (optional)
+
+- **GitHub**: Reads the repo and its history to draw what is really there. Without it: Reads the project folder you point to, or your notes.
+
 ## Done when
 
 Every check must hold before the job counts as done:

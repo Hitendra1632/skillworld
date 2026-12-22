@@ -11,6 +11,10 @@ Find what is wrong in a messy spreadsheet, clean it with your approval, and get 
 3. **xlsx** (anthropics): Build a summary workbook with totals that update by formula.
 4. **doc-coauthoring** (anthropics): Write a one-page report that answers the question and lists what to fix at the source.
 
+## Works better connected (optional)
+
+- **Google Sheets**: Reads the live sheet instead of an export. Without it: Uses the file you attach.
+
 ## Done when
 
 Every check must hold before the job counts as done:

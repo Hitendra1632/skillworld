@@ -51,7 +51,9 @@
         "numbers_i_know",
         "cash_and_one_off_costs",
         "existing_sales",
-        "purpose"
+        "purpose",
+        "conn:stripe",
+        "conn:accounting-export"
       ],
       "produces": "assumptions.md",
       "checkpoint": true,
@@ -87,7 +89,8 @@
       "takes": [
         "assumptions.md",
         "projections.md",
-        "metrics.md"
+        "metrics.md",
+        "conn:google-sheets"
       ],
       "produces": "financial-model.xlsx",
       "checkpoint": false,
@@ -100,7 +103,7 @@
     ]
   },
   "first_prompt": "Run the financial-model-starter autopilot. My business is <describe it>. Numbers I know: <price, cash, costs>. This is a draft for my accountant to review.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -158,6 +161,85 @@
       "id": "disclaimer-present",
       "check": "metrics.md contains a section 'Questions for your accountant or adviser' and ends with the line 'Draft starter model for a finance professional to review. Not financial advice.'",
       "how_to_check": "grep -n 'Questions for your accountant or adviser' metrics.md and run tail -n 3 metrics.md to confirm the final line."
+    }
+  ],
+  "connections": [
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "kind": "connector",
+      "unlocks": "Uses your real revenue and churn instead of estimates.",
+      "required": false,
+      "without_it": "Asks you for last month's totals.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "stripe"
+        ],
+        "commands": [
+          "stripe config --list"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Stripe and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Stripe if it is listed, then Connect."
+      },
+      "privacy": "Reads charges, subscriptions and invoices for the period you choose."
+    },
+    {
+      "id": "accounting-export",
+      "name": "Xero or QuickBooks export",
+      "kind": "file-export",
+      "unlocks": "Uses your real costs and cash.",
+      "required": false,
+      "without_it": "Asks you for your main costs and cash in the bank.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "xero",
+          "quickbooks"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "In Xero or QuickBooks, export the report (CSV or Excel), then attach the file.",
+        "claude_code": "In Xero or QuickBooks, export the report (CSV or Excel), then put the file in your project folder and say its name.",
+        "codex": "In Xero or QuickBooks, export the report (CSV or Excel), then put the file in your project folder and say its name.",
+        "gemini_cli": "In Xero or QuickBooks, export the report (CSV or Excel), then put the file in your project folder and say its name.",
+        "chatgpt": "In Xero or QuickBooks, export the report (CSV or Excel), then attach the file."
+      },
+      "privacy": "Reads only the file you attach."
+    },
+    {
+      "id": "google-sheets",
+      "name": "Google Sheets",
+      "kind": "connector",
+      "unlocks": "Starts from the numbers you already track.",
+      "required": false,
+      "without_it": "Saves a new spreadsheet file.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "sheets",
+          "google_drive",
+          "google-drive"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the spreadsheets you name."
     }
   ]
 }

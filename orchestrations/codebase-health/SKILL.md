@@ -7,6 +7,10 @@ description: Map and audit a codebase, rank the risks, fix them in test-first ba
 
 Map and audit a codebase, rank the risks, fix them in test-first batches, tighten CI and docs, and report health every month. Plan for 1 month, then monthly. This is a conductor: it holds the map and the rules, and loads each stage's autopilot only when it gets there.
 
+## Step 0: connect once (optional)
+
+Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: GitHub (`github`), Sentry (`sentry`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
+
 ## Rules
 
 1. **Start:** if `./codebase-health/STATE.md` exists, read it first and offer to resume ("You're at stage N of 5. Continue?"). Never rely on chat memory.
@@ -77,6 +81,6 @@ flowchart TD
 
 ## Needs
 
-Skills and autopilots: `autopilot-inherit-a-codebase`, `autopilot-judge`, `triage`, `security-audit`, `test-driven-development`, `code-simplification`, `ci-cd-and-automation`, `documentation-and-adrs`, `doc-coauthoring`.
+Skills and autopilots: `autopilot-inherit-a-codebase`, `autopilot-judge`, `autopilot-connect`, `triage`, `security-audit`, `test-driven-development`, `code-simplification`, `ci-cd-and-automation`, `documentation-and-adrs`, `doc-coauthoring`.
 
 Credits and licences: https://hitendra1632.github.io/skillworld/workflows/codebase-health/

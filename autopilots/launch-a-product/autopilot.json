@@ -45,7 +45,9 @@
       "skill": "idea-refine",
       "goal": "Turn the brief into a sharp one-page concept.",
       "takes": [
-        "product_brief"
+        "product_brief",
+        "conn:github",
+        "conn:google-drive"
       ],
       "produces": "concept.md",
       "checkpoint": false,
@@ -58,7 +60,8 @@
       "takes": [
         "product_brief",
         "known_competitors",
-        "concept.md"
+        "concept.md",
+        "conn:google-drive"
       ],
       "produces": "competitors.md",
       "checkpoint": false,
@@ -70,7 +73,8 @@
       "goal": "Write the positioning: audience, problem, promise, proof.",
       "takes": [
         "concept.md",
-        "competitors.md"
+        "competitors.md",
+        "conn:stripe"
       ],
       "produces": "positioning.md",
       "checkpoint": true,
@@ -138,7 +142,7 @@
     ]
   },
   "first_prompt": "Run the launch-a-product autopilot for: <describe my product>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -212,5 +216,86 @@
   "related": [
     "launch-video",
     "product-demo-video"
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Reads what is really built, so the copy promises only that.",
+      "required": false,
+      "without_it": "Uses your description.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
+    },
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Uses your notes and research.",
+      "required": false,
+      "without_it": "Asks you the questions it needs.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "kind": "connector",
+      "unlocks": "Uses your real price and customer numbers if you have them.",
+      "required": false,
+      "without_it": "Marks price and numbers [to confirm].",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "stripe"
+        ],
+        "commands": [
+          "stripe config --list"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Stripe and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Stripe if it is listed, then Connect."
+      },
+      "privacy": "Reads charges, subscriptions and invoices for the period you choose."
+    }
   ]
 }

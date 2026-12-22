@@ -11,6 +11,11 @@ Clean a spreadsheet, find what it says and turn it into a themed slide deck.
 3. **theme-factory** (anthropics): Pick one clean theme for the deck and say why.
 4. **pptx** (anthropics): Turn the analysis into a short themed slide deck with speaker notes.
 
+## Works better connected (optional)
+
+- **Google Sheets**: Reads the live numbers instead of an old export. Without it: Uses the data file you attach.
+- **Stripe**: Checks revenue figures against your billing. Without it: Uses only the figures in your file.
+
 ## Done when
 
 Every check must hold before the job counts as done:

@@ -11,6 +11,12 @@ Take one article, video script or newsletter you already made and get ten ready-
 3. **image** (coreyhaines31): Write short briefs for the pictures that go with the posts, only where she has a place to use them.
 4. **copy-editing** (coreyhaines31): Tighten the pieces in your voice, put them in one file in posting order with a schedule, and tell you the first thing to send and when.
 
+## Works better connected (optional)
+
+- **Google Drive**: Picks up your source piece and voice samples. Without it: Asks you to paste the piece.
+- **Social scheduler**: Saves the posts as drafts in your scheduler. Without it: Saves the posts as text files you can copy.
+- **Email tool export**: Uses what your readers opened before. Without it: Writes from the source piece alone.
+
 ## Done when
 
 Every check must hold before the job counts as done:

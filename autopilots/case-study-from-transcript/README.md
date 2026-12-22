@@ -12,6 +12,11 @@ Turn a recorded or typed customer conversation into a case study that uses their
 4. **copy-editing** (coreyhaines31): Write the message that asks the customer to approve the case study, with the full text pasted in.
 5. **social** (coreyhaines31): Write a post for LinkedIn and up to two short quote posts that point to the case study, and end by telling the person the real folder and the first thing to do.
 
+## Works better connected (optional)
+
+- **Zoom or Google Meet transcripts**: Takes the quotes straight from the recorded call. Without it: Asks you to paste the transcript.
+- **HubSpot**: Fills in the customer's company facts from your CRM. Without it: Asks you for the customer details.
+
 ## Done when
 
 Every check must hold before the job counts as done:

@@ -12,6 +12,10 @@ Turn your project's own code or website into a 30 to 60 second 1080p launch vide
 4. **ffmpeg-skill** (kajisho5): Turn the plan's caption lines into a timed subtitle file that fits the real length of the draft. Hands on launch.srt.
 5. **ffmpeg-skill** (kajisho5): Burn the captions into the picture, set the loudness and write the final file. Hands on launch.mp4, checked.
 
+## Works better connected (optional)
+
+- **GitHub**: Reads the real product so the video shows what exists. Without it: Works from your description and screenshots.
+
 ## Done when
 
 Every check must hold before the job counts as done:

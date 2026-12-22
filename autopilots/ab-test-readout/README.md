@@ -10,6 +10,11 @@ Turn the numbers from a finished A/B test into a fair verdict, the caveats, and 
 2. **ab-testing** (coreyhaines31): Explain in plain words what the numbers do and do not show, and let the person pick the next move.
 3. **doc-coauthoring** (anthropics): Write a one-page summary your boss can read, with a clear next step.
 
+## Works better connected (optional)
+
+- **PostHog**: Reads the real variant counts and conversions instead of typed numbers. Without it: Asks you to paste visitors and conversions for each version.
+- **Google Analytics**: Checks daily traffic and event totals for the test period. Without it: Uses the daily visitors you tell it.
+
 ## Done when
 
 Every check must hold before the job counts as done:

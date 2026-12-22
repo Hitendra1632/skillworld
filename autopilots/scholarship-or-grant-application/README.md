@@ -11,6 +11,10 @@ Find your real story, draft the essay or statement to the funder's rules, make i
 3. **humanizer** (blader): Remove the stiff, generic feel so it sounds like you.
 4. **copy-editing** (coreyhaines31): Fix errors, trim to the word limit and check the essay against the funder's rules.
 
+## Works better connected (optional)
+
+- **Google Drive**: Uses your CV and earlier essays. Without it: Asks you about yourself.
+
 ## Done when
 
 Every check must hold before the job counts as done:

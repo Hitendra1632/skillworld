@@ -10,6 +10,11 @@ Break a big to-do list into small steps, get a realistic one-week plan with an e
 2. **planning-and-task-breakdown** (addyosmani): Split every item into small steps of 5 to 30 minutes, each with a clear finish line.
 3. **i-have-adhd** (ayghri): Lay the steps across the week in a workable order, with an easy starter each day and a gentle plan for a bad day, and finish by naming the first job to do.
 
+## Works better connected (optional)
+
+- **Google Calendar**: Plans around your real appointments. Without it: Asks you for fixed dates and free time.
+- **Notion, Linear or Todoist**: Starts from your real task list. Without it: Asks you to paste your to-do list.
+
 ## Done when
 
 Every check must hold before the job counts as done:

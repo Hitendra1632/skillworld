@@ -258,7 +258,13 @@ SECTIONS = [("start-and-validate", "Start and validate", "Test an idea before yo
             ("study-and-teach", "Study and teach", "Research, study guides and lesson plans."),
             ("design-and-brand", "Design and brand", "Look like a real company, then critique and fix."),
             ("build-software", "Build software", "Ship features, fix bugs and understand a codebase."),
-            ("everyday-life", "Everyday life", "Plans and comparisons for life outside work.")]
+            ("everyday-life", "Everyday life", "Plans and comparisons for life outside work."),
+            ("ship-mobile-apps", "Ship mobile apps", "Release, check and grow an app."),
+            ("run-in-production", "Run in production", "Deploy, speed up, secure and cut costs."),
+            ("data-and-ml", "Data and ML", "Clean data, search your documents and train small models."),
+            ("law-and-money", "Law and money", "Plain drafts for a professional to review, never advice."),
+            ("science-and-research", "Science and research", "Find, compare and cite real papers."),
+            ("build-games-and-robots", "Build games and robots", "Prototypes you can run, tested in simulation first.")]
 
 
 def plan_sections(autopilots):
@@ -356,12 +362,46 @@ def flow_card(f, root=""):
 HEALTH = {}  # slug -> counts, from data/autopilots_health.json (only reports people filed; empty if the file is missing)
 
 
+def better_with(slug):
+    """'Stripe' when at least 5 reported runs both with and without that connection show it helps; else ''."""
+    by = (HEALTH.get(slug) or {}).get("by_connection") or {}
+    best = ("", 0.0)
+    for cid, v in by.items():
+        w, o = v["with"], v["without"]
+        if w["runs"] >= 5 and o["runs"] >= 5:
+            gain = w["passes"] / w["runs"] - o["passes"] / o["runs"]
+            if gain > best[1]: best = (cid, gain)
+    return best[0]
+
+
+def chips_line(rc):
+    cs = rc.get("connections") or []
+    if not cs: return ""
+    chips = "".join(f'<li{" class=need" if c["required"] else ""}>{"needs " if c["required"] else ""}{E(c["name"])}</li>' for c in cs)
+    return f'<div class="with"><span class="lbl">Works best with</span><ul class="conns">{chips}</ul></div>'
+
+
+RUNTIME_COLS = [("claude_ai", "Claude"), ("claude_code", "Claude Code"), ("codex", "Codex"), ("gemini_cli", "Gemini CLI"), ("chatgpt", "ChatGPT")]
+
+
+def connect_table(rc):
+    cs = rc.get("connections") or []
+    if not cs: return ""
+    rows = "".join(
+        f'<tr><th scope="row">{E(c["name"])}{" (needed)" if c["required"] else ""}</th><td>{E(c["unlocks"])}</td>'
+        + "<td><ul>" + "".join(f'<li><b>{n}:</b> {E(c["how_to_connect"][k] or "Not available; the fallback is used.")}</li>' for k, n in RUNTIME_COLS) + "</ul></td>"
+        + f'<td>{E(c["without_it"])}</td><td>{E(c["privacy"])}{" Writes: " + E("; ".join(c["writes"])) + "." if c.get("writes") else ""}</td></tr>' for c in cs)
+    return ('<h2 style="font-size:1.7rem;margin-top:36px">Connect for better results</h2><p class="note">All optional. The autopilot asks once, and works without them if you say skip.</p>'
+            '<div class="tablewrap" tabindex="0"><table class="conntable"><thead><tr><th scope="col">Connection</th><th scope="col">What it unlocks</th><th scope="col">How to connect</th>'
+            f'<th scope="col">Without it</th><th scope="col">What it reads</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
 def health_line(slug):
     """'Works X of Y reported runs' from the reports people filed, or an honest 'No reports yet'. Nothing is collected silently."""
     h = HEALTH.get(slug) or {}
     y = h.get("reported_runs", 0)
     if not y: return '<p class="health none" title="Only runs people report as GitHub issues are counted. Nothing is collected silently.">No reports yet</p>'
-    return f'<p class="health" title="Only runs people report as GitHub issues are counted. Nothing is collected silently.">Works {h.get("passes", 0)} of {y} reported run{"" if y == 1 else "s"}</p>'
+    return f'<p class="health" title="Only runs people report as GitHub issues are counted. Nothing is collected silently.">Works {h.get("passes", 0)} of {y} reported run{"" if y == 1 else "s"}{" · better with " + E(better_with(slug).replace("-", " ").title()) if better_with(slug) else ""}</p>'
 
 
 def start_line(slug, label=None):
@@ -379,6 +419,7 @@ def autopilot_card(rc, root="", dup=False, today=""):
     newb = '<span class="newb">New</span>' if today and is_new(rc, today) else ""
     return (f'<article class="rc" data-t="{E(text)}"{" data-dup=1" if dup else ""}><span class="aud" data-aud="{E(rc["audience"])}">{E(rc["audience"])}</span>{newb}<h3><a href="{root}autopilots/{rc["slug"]}/">{E(rc["title"])}</a></h3><p>{E(rc["one_liner"])}</p>'
             f'<p class="gets"><b>You get:</b> {E(outs)}</p>'
+            f'{chips_line(rc)}'
             f'<div class="used"><span class="lbl">Skills used</span><ul class="chain" aria-label="Skills used, in order">{chain}</ul></div>'
             f'<div class="rmeta"><span>{len(rc["steps"])} steps</span><span>about {E(rc["time_estimate"])}</span><span>Free</span></div>{health_line(rc["slug"])}'
             f'{start_line(rc["slug"])}'
@@ -526,6 +567,7 @@ def main():
     jsrc = os.path.join(ROOT, "dist", "autopilots", "conductors", "autopilot-judge.zip")
     assert os.path.exists(jsrc), "autopilot-judge.zip is missing: run scripts/package.py first"
     jdst = os.path.join(SITE, "downloads", "autopilots", "autopilot-judge.zip"); shutil.copy(jsrc, jdst); sums.append((sha(jdst), "autopilots/autopilot-judge.zip"))
+    kdst = os.path.join(SITE, "downloads", "autopilots", "autopilot-connect.zip"); shutil.copy(os.path.join(ROOT, "dist", "autopilots", "conductors", "autopilot-connect.zip"), kdst); sums.append((sha(kdst), "autopilots/autopilot-connect.zip"))
     for rc in autopilots:
         for key, rel in ((rc["zip_file"], f"autopilots/{rc['slug']}.zip"), (rc["conductor_zip"], f"autopilots/autopilot-{rc['slug']}.zip")):
             src = os.path.join(ROOT, key)
@@ -643,9 +685,9 @@ def main():
 <p class="lead">Most people do not want a skill. They want the pitch deck, the audit, the proposal. An autopilot is built around that result.</p>
 <div class="vs"><div class="vs-a"><h3>Loose skills</h3><ul><li>Hundreds to choose from, and you have to know which</li><li>Each one does a small piece of the job</li><li>You work out the order and what to hand over between them</li><li>Results end up scattered across chats</li><li>You only find a missing step when something breaks</li></ul></div>
 <div class="vs-b"><h3>An autopilot</h3><ul><li>You pick the job, not the tools</li><li>Skills chosen and ordered for you</li><li>Handoffs worked out, with checkpoints where you approve</li><li>Everything saved as files in one folder</li><li>A real worked example you can read before you start</li></ul></div></div></div></section>
-<section id="how"><div class="wrap"><p class="eyebrow">How autopilots work</p><h2>Pick one. It runs. A judge checks it.</h2>
+<section id="how"><div class="wrap"><p class="eyebrow">How autopilots work</p><h2>Pick one. Connect what you like. A judge checks it.</h2>
 <p class="lead">No agent to build and nothing to configure. Claude does the work, a separate checker decides if it is done, and every failure makes the autopilot better.</p>
-<div class="steps"><div class="step"><div class="art" aria-hidden="true"><div class="mock-search">{svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 16)} /autopilot brand-kit<b></b></div></div><h3>Pick one</h3><p>Choose the job, add the autopilot once, then paste its start line.</p></div>
+<div class="steps"><div class="step"><div class="art" aria-hidden="true"><div class="mock-search">{svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 16)} /autopilot brand-kit<b></b></div></div><h3>Pick one</h3><p>Choose the job, add the autopilot once, then paste its start line. It asks what you can connect (optional), so it uses your real data.</p></div>
 <div class="step"><div class="art" aria-hidden="true"><div class="mock-tog">judge <i></i></div></div><h3>It runs, a judge checks it</h3><p>Claude runs the skills in order and saves your files. A separate judge tests every “done when” check with evidence, and reruns what fails.</p></div>
 <div class="step"><div class="art" aria-hidden="true"><div class="mock-dl">{svg('<path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/>')}</div></div><h3>Failures make it better</h3><p>If a check still fails, you can send a private-by-default report. Three or more of the same failure open a proposed fix, and the owner approves every change.</p></div></div></div></section>
 <section id="browse"><div class="wrap"><p class="eyebrow">Under the hood</p><h2>Or browse all {len(recs)} single skills.</h2><p class="lead">Every autopilot is made of these. Add one on its own if you only need a single job done.</p><div class="tiles">{tiles}</div></div></section>
@@ -738,9 +780,9 @@ def main():
 <div class="sp-head"><h1>{E(rc["title"])}</h1><p class="lead">{E(rc["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(rc["audience"])}</span><span>About {E(rc["time_estimate"])}</span><span>{len(rc["steps"])} steps</span><span>{len(rc["skills"])} skills</span></div>
 <div class="startrow"><span class="lbl">Start line</span>{start_line(rc["slug"])}{health_line(rc["slug"])}</div></div>
 <div class="getbox" id="get"><h2>Get this autopilot</h2>{autopilot_install(rc, root)}</div>
-<div class="sp-grid"><div><h2 style="font-size:1.7rem">What you get</h2><ul class="good">{gets}</ul>{warn}
+<div class="sp-grid"><div><h2 style="font-size:1.7rem">What you get</h2><ul class="good">{gets}</ul>{warn}{chips_line(rc)}
 <h2 style="font-size:1.7rem;margin-top:36px">What happens, step by step</h2><ol class="rsteps">{steps_h}</ol>
-<p><b>Try this in Claude:</b></p><pre class="try">{E(rc["first_prompt"])}</pre></div>
+<p><b>Try this in Claude:</b></p><pre class="try">{E(rc["first_prompt"])}</pre>{connect_table(rc)}</div>
 <aside><div class="panel-box"><h3 style="font-size:1.2rem">What you need</h3><p class="note">{E(", ".join(rc["needs"]))}. Claude asks for the rest when you start.</p></div>{first_h}{next_h}{paths_h2}
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">How did it go?</h3><p class="note"><a href="{REPO}/issues/new?template=autopilot-feedback.yml">Tell us how it went</a> · <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a></p></div></aside></div>

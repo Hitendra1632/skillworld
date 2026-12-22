@@ -14,6 +14,10 @@ Cut the silences and fillers from one talking-head recording, add captions that 
 6. **ffmpeg-skill** (kajisho5): Export the 9:16 vertical file with captions burned in, and a third file if another platform was named.
 7. **ffmpeg-skill** (kajisho5): Measure the finished files and write down only what was measured.
 
+## Works better connected (optional)
+
+- **Google Drive**: Picks up the video and transcript from your folder. Without it: Asks you to put the video file in the project folder.
+
 ## Done when
 
 Every check must hold before the job counts as done:

@@ -47,7 +47,8 @@
       "takes": [
         "project_path",
         "architecture_notes",
-        "focus_flow"
+        "focus_flow",
+        "conn:github"
       ],
       "produces": "components.md",
       "checkpoint": true,
@@ -175,7 +176,7 @@
     }
   ],
   "first_prompt": "Run the architecture-diagram-pack autopilot for the project at: <path>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "build-software",
   "difficulty": "standard",
   "added": "2026-12-22",
@@ -193,6 +194,34 @@
     {
       "autopilot": "pre-launch-security-check",
       "why": "The system diagram shows the boundaries to review for security problems before you launch."
+    }
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Reads the repo and its history to draw what is really there.",
+      "required": false,
+      "without_it": "Reads the project folder you point to, or your notes.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI (cli.github.com), then run `gh auth login` in your terminal and sign in.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the repo, pull requests and issues this job is about."
     }
   ]
 }

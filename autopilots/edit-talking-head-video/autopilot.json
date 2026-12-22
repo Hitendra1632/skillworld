@@ -49,7 +49,8 @@
       "takes": [
         "video_file",
         "transcript_source",
-        "cut_style"
+        "cut_style",
+        "conn:google-drive"
       ],
       "produces": "cut-plan.md",
       "checkpoint": true,
@@ -194,7 +195,7 @@
     }
   ],
   "first_prompt": "Run the edit-talking-head-video autopilot on my recording: <full path to your video file>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -208,5 +209,34 @@
     }
   ],
   "featured": false,
-  "added": "2026-12-22"
+  "added": "2026-12-22",
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Picks up the video and transcript from your folder.",
+      "required": false,
+      "without_it": "Asks you to put the video file in the project folder.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    }
+  ]
 }

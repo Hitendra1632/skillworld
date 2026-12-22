@@ -12,6 +12,11 @@ Find out whether an idea is worth building: demand, competitors, pricing and ris
 4. **pricing** (coreyhaines31): Suggest a price and tiers with reasons.
 5. **doc-coauthoring** (anthropics): Write a short go / no-go report with the evidence.
 
+## Works better connected (optional)
+
+- **Google Drive**: Uses your notes and customer messages. Without it: Asks you the questions it needs.
+- **Google Analytics**: Uses real visits if you already have a page. Without it: Looks for public signs of demand.
+
 ## Done when
 
 Every check must hold before the job counts as done:

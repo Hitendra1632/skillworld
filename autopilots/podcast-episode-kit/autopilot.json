@@ -43,7 +43,9 @@
       "takes": [
         "transcript",
         "show_info",
-        "links"
+        "links",
+        "conn:google-drive",
+        "conn:podcast-host"
       ],
       "produces": "show-notes.md",
       "checkpoint": true,
@@ -99,7 +101,7 @@
     ]
   },
   "first_prompt": "Run the podcast-episode-kit autopilot. My show: <name and who it is for>. I will paste the episode transcript when asked.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -170,6 +172,61 @@
       "check": "Each [ADD: ...] placeholder appears once, in the header block of show-notes-final.md, and no '(draft)' label remains.",
       "how_to_check": "grep -c '\\[ADD:' and grep -n '(draft)' show-notes-final.md; each placeholder text occurs once and there are no draft labels.",
       "kind": "format"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Picks up the transcript and past show notes.",
+      "required": false,
+      "without_it": "Asks you to paste the transcript.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "podcast-host",
+      "name": "Podcast host export",
+      "kind": "file-export",
+      "unlocks": "Uses past episode titles and results.",
+      "required": false,
+      "without_it": "Uses the show info you give.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "transistor",
+          "buzzsprout",
+          "spotify"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Export episode stats from your podcast host, then attach the file.",
+        "claude_code": "Export episode stats from your podcast host, then put the file in your project folder and say its name.",
+        "codex": "Export episode stats from your podcast host, then put the file in your project folder and say its name.",
+        "gemini_cli": "Export episode stats from your podcast host, then put the file in your project folder and say its name.",
+        "chatgpt": "Export episode stats from your podcast host, then attach the file."
+      },
+      "privacy": "Reads only the file you attach."
     }
   ]
 }

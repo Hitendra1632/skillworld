@@ -54,7 +54,9 @@
         "keyword",
         "business_description",
         "website_url",
-        "competitor_notes"
+        "competitor_notes",
+        "conn:search-console",
+        "conn:google-analytics"
       ],
       "produces": "article-brief.md",
       "checkpoint": true,
@@ -109,7 +111,7 @@
     ]
   },
   "first_prompt": "Run the seo-article-from-keyword autopilot. My keyword is: <search phrase>. My business: <one sentence>.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -170,6 +172,60 @@
       "check": "article-schema.json parses as JSON with @type Article, a headline matching the article H1, and [ADD: ...] placeholders for author, dates and page URL.",
       "how_to_check": "Run python3 -c \"import json;d=json.load(open('article-schema.json'));print(d['@type'],d['headline'])\"; confirm @type is Article, the headline equals the H1 of article.md, and grep -c 'ADD:' article-schema.json is at least 3.",
       "kind": "format"
+    }
+  ],
+  "connections": [
+    {
+      "id": "search-console",
+      "name": "Google Search Console",
+      "kind": "file-export",
+      "unlocks": "Uses the searches that already bring people to you.",
+      "required": false,
+      "without_it": "Works from the keyword you give.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "search_console",
+          "search-console",
+          "gsc"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "In Search Console, open Performance and export, then attach the file.",
+        "claude_code": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+        "codex": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+        "gemini_cli": "In Search Console, open Performance and export, then put the file in your project folder and say its name.",
+        "chatgpt": "In Search Console, open Performance and export, then attach the file."
+      },
+      "privacy": "Reads search queries, pages and clicks."
+    },
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "kind": "connector",
+      "unlocks": "Shows which of your pages already do well.",
+      "required": false,
+      "without_it": "Uses your description of the business.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_analytics",
+          "google-analytics",
+          "ga4"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Analytics and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Analytics if it is listed, then Connect."
+      },
+      "privacy": "Reads traffic and event totals for the period you choose."
     }
   ]
 }

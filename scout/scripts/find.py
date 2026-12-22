@@ -82,7 +82,8 @@ def find(query, docs, k1=1.4, b=0.75):
     score, e, cover = best
     if score < 9.0: return None
     conf = round(min(0.99, 0.35 + 0.25 * cover + 0.4 * (1 - second / score if score else 0) + min(0.2, score / 150)), 2)
-    return {"name": e["name"], "kind": e["kind"], "confidence": conf, "one_liner": e["one_liner"], "author": e["author"], "license": e["license"],
+    extra = {"connections": e["connections"]} if e.get("connections") else {}
+    return {**extra, "name": e["name"], "kind": e["kind"], "confidence": conf, "one_liner": e["one_liner"], "author": e["author"], "license": e["license"],
             "needs": e["needs"], "score": round(score, 1)}
 
 

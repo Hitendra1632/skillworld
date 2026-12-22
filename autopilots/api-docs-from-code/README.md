@@ -10,6 +10,10 @@ Read the code, list what each public function really does, and write a reference
 2. **documentation-and-adrs** (addyosmani): Write a one-page reference with a short example for each function.
 3. **hads** (wshobson): Make a compact version that both people and AI tools can read quickly.
 
+## Works better connected (optional)
+
+- **GitHub**: Reads the current code and recent changes from the repo. Without it: Works from the folder or code you give it.
+
 ## Done when
 
 Every check must hold before the job counts as done:

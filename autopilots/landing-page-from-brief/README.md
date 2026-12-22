@@ -11,6 +11,11 @@ Turn one paragraph about your product into landing page words, a section-by-sect
 3. **frontend-design** (anthropics): Build one index.html from the copy and the layout that opens by double-clicking it.
 4. **seo-technical** (AgriciDaniel): Check index.html for basic search and sharing tags and accessibility, and list what to confirm before publishing.
 
+## Works better connected (optional)
+
+- **Google Drive**: Uses your real quotes, photos and facts. Without it: Uses only what you type as proof.
+- **GitHub**: Builds the page inside your existing site. Without it: Saves a standalone page.
+
 ## Done when
 
 Every check must hold before the job counts as done:

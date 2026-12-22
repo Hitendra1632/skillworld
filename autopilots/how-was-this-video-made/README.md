@@ -12,6 +12,10 @@ Give it a video you want to learn from and get a shot list with the technique us
 4. **rea-video** (JuneYaooo): Plan how to remake each shot yourself with free tools and your own material.
 5. **copy-editing** (coreyhaines31): Join everything into one short report and check it against the measured facts.
 
+## Works better connected (optional)
+
+- **Google Drive**: Picks up the video file from your folder. Without it: Asks you to put the video file in the project folder.
+
 ## Done when
 
 Every check must hold before the job counts as done:

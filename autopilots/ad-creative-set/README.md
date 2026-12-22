@@ -12,6 +12,11 @@ Get five different ad ideas (each one a different reason to buy, built from what
 4. **image** (coreyhaines31): Write a clear brief for the picture that goes with each angle.
 5. **copy-editing** (coreyhaines31): Tighten the ad copy and check every line still fits its limit.
 
+## Works better connected (optional)
+
+- **Google Drive**: Uses your real brand notes and product facts. Without it: Asks you to paste the facts and brand notes.
+- **Google Analytics**: Shows which pages and audiences already bring buyers. Without it: Writes the ads from what you tell it about your audience.
+
 ## Done when
 
 Every check must hold before the job counts as done:

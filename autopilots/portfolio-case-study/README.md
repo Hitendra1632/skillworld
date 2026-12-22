@@ -10,6 +10,11 @@ Expand one line from your resume into a full project story, make it sound like y
 2. **humanizer** (blader): Make the draft sound like you, not like a template, without changing any fact. You read the full result before the page plan is made.
 3. **interactive-portfolio** (davila7): Plan how this case study appears on your portfolio page so a hiring manager gets it in 30 seconds.
 
+## Works better connected (optional)
+
+- **Google Drive**: Uses your real project documents. Without it: Asks you questions about the project.
+- **GitHub**: Shows what you really built, from commits. Without it: Uses your description of your part.
+
 ## Done when
 
 Every check must hold before the job counts as done:

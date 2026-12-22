@@ -155,7 +155,39 @@ def compute_health(failure_issues, feedback_issues, slugs):
         elif fin.startswith("mostly"): h[slug]["partial"] += 1
         elif fin.startswith("no"): h[slug]["failures"] += 1
     for v in h.values(): v["reported_runs"] = v["passes"] + v["partial"] + v["failures"]
+    add_connection_counts(h, failure_issues, feedback_issues)
     return h
+
+
+def add_connection_counts(h, failure_issues, feedback_issues):
+    """Reported runs with and without each connection, only for reports that say which connections were used."""
+    reports = []
+    for it in feedback_issues:
+        if LABEL_FEEDBACK not in label_names(it): continue
+        sec = sections(it.get("body"))
+        slug = (sec.get("Which autopilot?") or "").strip().strip("`").strip().lower()
+        fin = (sec.get("Did it finish?") or "").strip().lower()
+        if fin.startswith(("yes", "mostly", "no")): reports.append((slug, sec.get("Connections used or skipped") or "", fin.startswith("yes")))
+    for it in failure_issues:
+        if LABEL_FAILURE not in label_names(it): continue
+        sec = sections(it.get("body"))
+        fp = fingerprint_of(sec.get("Fingerprint"))
+        if fp and FP_RE.fullmatch(fp): reports.append((FP_RE.fullmatch(fp).group(1), sec.get("Connections used or skipped") or "", False))
+    rows = []
+    for slug, text, ok in reports:
+        text = text.strip().lower()
+        if slug not in h or not text or text == "_no response_": continue
+        used = set()
+        m = re.search(r"used:\s*([a-z0-9, -]+)", text)
+        if m: used = {x.strip() for x in m.group(1).split(",") if x.strip()}
+        rows.append((slug, used, ok))
+    for slug in {r[0] for r in rows}:
+        mine = [r for r in rows if r[0] == slug]
+        for cid in sorted(set().union(*[r[1] for r in mine])):
+            side = {k: {"runs": 0, "passes": 0} for k in ("with", "without")}
+            for _, used, ok in mine:
+                s = side["with" if cid in used else "without"]; s["runs"] += 1; s["passes"] += ok
+            h[slug].setdefault("by_connection", {})[cid] = side
 
 
 def health_doc(h):

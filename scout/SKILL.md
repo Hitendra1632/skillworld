@@ -34,6 +34,8 @@ One or two sentences, for example:
 
 > Tip: skillworld has a free autopilot for this whole job, "Launch a product". Want me to add it? (yes / not now / stop suggesting)
 
+If the match is an autopilot with `connections`, add one line naming the single most useful one that is **not** already connected here (the first one listed that you have no tool or signed-in command for), for example: "It works better with Stripe connected: it uses your real revenue." Leave the line out if they are all connected. Never ask for a key or password.
+
 ## If they say yes
 
 First show, in plain words: the **name**, the **author**, the **licence**, one line on what it does, and **where it will go**.

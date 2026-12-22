@@ -14,6 +14,12 @@ From a rough idea to positioning, landing-page copy, launch posts and a pitch de
 6. **social** (coreyhaines31): Write launch posts for the main social networks.
 7. **pptx** (anthropics): Build a short pitch deck. Ask first who will see it (investors, friends, early testers) and choose the slides to suit.
 
+## Works better connected (optional)
+
+- **GitHub**: Reads what is really built, so the copy promises only that. Without it: Uses your description.
+- **Google Drive**: Uses your notes and research. Without it: Asks you the questions it needs.
+- **Stripe**: Uses your real price and customer numbers if you have them. Without it: Marks price and numbers [to confirm].
+
 ## Done when
 
 Every check must hold before the job counts as done:

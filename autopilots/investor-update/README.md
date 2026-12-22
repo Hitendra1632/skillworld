@@ -11,6 +11,12 @@ Turn your monthly numbers into a clear update with a metrics sheet and a PDF.
 3. **doc-coauthoring** (anthropics): Write the investor update: headline, numbers, wins, problems, asks.
 4. **pdf** (anthropics): Produce a one-to-two page PDF of the update.
 
+## Works better connected (optional)
+
+- **Stripe**: Uses your real revenue and churn instead of typed figures. Without it: Asks you to paste this month's totals.
+- **Xero or QuickBooks export**: Uses real spend and cash. Without it: Asks you for spend and cash in the bank.
+- **Google Sheets**: Adds to the metrics sheet you already keep. Without it: Saves a new spreadsheet file.
+
 ## Done when
 
 Every check must hold before the job counts as done:

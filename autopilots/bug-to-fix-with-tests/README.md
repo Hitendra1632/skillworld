@@ -10,6 +10,11 @@ Find the real cause of a bug, write a test that fails because of it, fix it, and
 2. **test-driven-development** (obra): Write a test that fails because of the bug, make the smallest fix, and watch it pass.
 3. **verification-before-completion** (obra): Re-run everything and confirm the original problem is really gone.
 
+## Works better connected (optional)
+
+- **GitHub**: Reads the issue, recent commits and related pull requests. Without it: Works from your bug report and the local code.
+- **Sentry**: Uses the real stack trace and how often it happens. Without it: Asks you to paste the error message and steps.
+
 ## Done when
 
 Every check must hold before the job counts as done:

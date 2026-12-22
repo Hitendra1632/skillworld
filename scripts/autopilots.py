@@ -30,6 +30,47 @@ HEALTH_LEGAL_FIN = {"win-a-client", "investor-update", "website-legal-pages"}
 JUDGE = PK.JUDGE_NAME   # the checker skill every autopilot calls as its last step; the installer puts it next to the autopilot
 JUDGE_ASK = "Is this what you wanted? (yes / no, and why)"
 MAX_RETRIES = 2
+CONNECT = PK.CONNECT_NAME   # step 0 of every autopilot
+MAX_CONNECTIONS = 4
+WRITE_VERBS = re.compile(r"\b(send|sends|post|posts|publish|publishes|pay|pays|delete|deletes|invite|invites)\b", re.I)
+SECRET_WORD = r"(?:api[ _-]?keys?|tokens?|passwords?|secret keys?)"
+ASK_WORD = r"(?:paste|type|send me|enter|share)"
+SECRET_ASK = re.compile(rf"\b{ASK_WORD}\b[^.\n]{{0,40}}\b{SECRET_WORD}\b|\b{SECRET_WORD}\b[^.\n]{{0,40}}\b{ASK_WORD}\b", re.I)
+
+
+def asks_for_secret(text):
+    """Sentences that ask the person to put a key or password in the chat. 'Never paste ...' is fine."""
+    out = []
+    for m in SECRET_ASK.finditer(text):
+        start = max(text.rfind(".", 0, m.start()), text.rfind("\n", 0, m.start()), 0)
+        if not re.search(r"\b(never|not|no|don't|without)\b", text[start:m.end()], re.I): out.append(" ".join(m.group().split()))
+    return out
+
+
+def connection_errors(r, path="autopilot"):
+    """Everything wrong with r['connections'] beyond the schema. Empty list = valid."""
+    conns = r.get("connections")
+    if not isinstance(conns, list): return [f"{path}: missing 'connections' (an array; it can be empty)"]
+    errs, ids = [], []
+    if len(conns) > MAX_CONNECTIONS: errs.append(f"{path}: at most {MAX_CONNECTIONS} connections")
+    for c in conns:
+        if not isinstance(c, dict): errs.append(f"{path}: each connection is an object"); continue
+        w = f"{path}.connections.{c.get('id')}"
+        ids.append(c.get("id"))
+        writes = c.get("writes") or []
+        if c.get("access") == "read-write" and not writes: errs.append(f"{w}: read-write needs 'writes'")
+        if c.get("access") != "read-write" and writes: errs.append(f"{w}: 'writes' is only for read-write")
+        for x in writes:
+            risky = [m for m in WRITE_VERBS.finditer(x) if not re.search(r"(never|nothing is)\s*$", x[:m.start()], re.I)]
+            if risky and not re.search(r"\byes\b", x, re.I): errs.append(f"{w}: write '{x}' needs a per-action yes")
+        if c.get("required") and not re.search(r"export|attach|paste|file|folder", c.get("without_it") or "", re.I):
+            errs.append(f"{w}: a required connection needs a way to finish without it (usually a file export)")
+        for s in asks_for_secret(json.dumps(c, ensure_ascii=False)): errs.append(f"{w}: asks for a secret in the chat ('{s}')")
+    if len(set(ids)) != len(ids): errs.append(f"{path}: duplicate connection ids")
+    for s in r.get("steps", []):
+        for t in s.get("takes", []):
+            if t.startswith("conn:") and t[5:] not in ids: errs.append(f"{path}: step {s.get('id')} takes '{t}' which is not in connections")
+    return errs
 
 
 def validate(obj, schema, path="autopilot"):
@@ -108,6 +149,8 @@ def run_errors(run, done_when=None):
     done_when (optional) is the autopilot's list; when given, the run must judge exactly those check ids. Empty list = valid."""
     errs = validate(run, J("autopilots/run-schema.json"), "run")
     if errs: return errs
+    extra = set(run.get("connections") or {}) - {"used", "offered_and_skipped", "not_available"}
+    if extra: errs.append("run: connections holds only used, offered_and_skipped and not_available ids")
     cs = run["checks"]
     ids = [c["id"] for c in cs]
     if len(set(ids)) != len(ids): errs.append("run: duplicate check ids")
@@ -169,6 +212,7 @@ def handoffs(r):
         if s["id"] in seen_ids: errs.append(f"duplicate step id {s['id']}")
         seen_ids.add(s["id"])
         for t in s["takes"]:
+            if t.startswith("conn:"): continue   # checked by connection_errors
             if t not in have: errs.append(f"step {s['id']} takes '{t}' which nothing provides yet")
         have.add(s["produces"])
     for o in r["outputs"]:
@@ -176,9 +220,45 @@ def handoffs(r):
     return errs
 
 
+def reads(s, conns):
+    return ", ".join(conns[t[5:]]["name"] + " (if connected)" if t.startswith("conn:") else t for t in s["takes"])
+
+
+def conn_lines(s, conns):
+    out = ""
+    for t in s["takes"]:
+        if t.startswith("conn:"):
+            c = conns[t[5:]]
+            out += f" If {c['name']} is connected, read what this step needs from it; otherwise: \"{c['without_it']}\""
+    return out
+
+
+RUNTIME_NAMES = [("claude_ai", "Claude"), ("claude_code", "Claude Code"), ("codex", "Codex"), ("gemini_cli", "Gemini CLI"), ("chatgpt", "ChatGPT")]
+
+
+def connect_section(r):
+    head = f"## Step 0: connect (optional)\n\nAfter \"Before you start\" and before collecting inputs, use the `{CONNECT}` skill with the list below. "
+    tail = (f"It asks once, takes \"skip\" for an answer and gives you the `connections` ids for `autopilot-run.json`. If `{CONNECT}` is not installed, say which of these are already available, "
+            "ask once whether they want to connect more, and carry on with the fallbacks. Never ask for a password or key in the chat.\n\n")
+    if not r["connections"]:
+        return head + "This autopilot has no connections, so there is nothing to ask. Record empty lists.\n\n"
+    out = []
+    for c in r["connections"]:
+        d = c["detect"]
+        found = "; ".join(x for x in (("tool names containing " + ", ".join(d["tool_patterns"])) if d["tool_patterns"] else "",
+                                      ("`" + "`, `".join(d["commands"]) + "` succeeds") if d["commands"] else "",
+                                      ("variable " + ", ".join(d["env"]) + " is set") if d["env"] else "") if x) or "ask"
+        out.append(f"- **{c['name']}** (`{c['id']}`, {c['kind']}, {c['access']}{', required' if c['required'] else ''}). Unlocks: {c['unlocks']} Without it: {c['without_it']} "
+                   f"Detect: {found}. Reads: {c['privacy']}"
+                   + (f" Writes: {'; '.join(c['writes'])}." if c.get("writes") else "")
+                   + " Connect: " + " | ".join(f"{n}: {c['how_to_connect'][k] or 'not available here'}" for k, n in RUNTIME_NAMES))
+    return head + tail + "\n".join(out) + "\n\n"
+
+
 def conductor(r, steps, names, incoming=(), nexts=()):
-    lines = [f"- **Step {i}. {s['id']}**: use the `{s['skill']}` skill. {s['goal']} Reads: {', '.join(s['takes'])}. Saves: `{s['produces']}`."
-             + (f" How: {s['how']}" if s.get('how') else "")
+    conns = {c["id"]: c for c in r["connections"]}
+    lines = [f"- **Step {i}. {s['id']}**: use the `{s['skill']}` skill. {s['goal']} Reads: {reads(s, conns)}. Saves: `{s['produces']}`."
+             + (f" How: {s['how']}" if s.get('how') else "") + conn_lines(s, conns)
              + (" **Checkpoint: stop and show the person the result.**" if s["checkpoint"] else "")
              for i, s in enumerate(steps, 1)]
     lines.append(f"- **Step {len(steps) + 1}. judge**: use the `{JUDGE}` skill. Check the finished job against the Done when list with tools, then close the run (see Final step: the judge). Reads: every file saved above. Saves: `autopilot-run.json`.")
@@ -220,7 +300,7 @@ Check that these skills are installed: {', '.join('`%s`' % n for n in names)}. I
 give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently. Also look for the `{JUDGE}` skill, the independent checker that runs at the end. If it is missing, say so now and carry on; the final check then becomes a weaker self-check (see Final step: the judge).
 
-{reuse}## How to run it
+{connect_section(r)}{reuse}## How to run it
 
 1. **Collect everything up front, in plain language.** Ask for:
 {chr(10).join(asks)}
@@ -250,7 +330,7 @@ This autopilot is not finished when its last skill saves a file. It is finished 
 2. It returns `pass`, `fail` or `cant_check` for every check, with evidence (what it ran or opened and what it saw). `cant_check` counts as a fail. The verdict is PASS only if every check passes.
 3. **On FAIL, rerun only the steps that produced the failing files** (the step whose `Saves:` names that file), giving each the judge's notes. Then run the judge again on the new files. At most {MAX_RETRIES} retries. After that, stop and say plainly which checks still fail.
 4. **Then ask the person one question:** "{JUDGE_ASK}" Wait for the answer. A "no" counts as a FAIL even if the judge passed, and you record their reason.
-5. **Write `autopilot-run.json`** in `./{r['slug']}-output/`, next to the outputs: slug `{r['slug']}`, version `{r['version']}`, the skills that actually ran, the verdict and evidence for every check, the retries, and the person's answer. Its shape is in `run-schema.json`, installed with `{JUDGE}`. It stays on the person's computer; nothing is sent anywhere.
+5. **Write `autopilot-run.json`** in `./{r['slug']}-output/`, next to the outputs: slug `{r['slug']}`, version `{r['version']}`, the skills that actually ran, the verdict and evidence for every check, the retries, the person's answer, and `connections` (ids only, from step 0). Its shape is in `run-schema.json`, installed with `{JUDGE}`. It stays on the person's computer; nothing is sent anywhere.
 6. **If the `{JUDGE}` skill is not installed,** say so plainly before you start the check: "The independent checker ({JUDGE}) is not installed, so I will check my own work in a separate pass. That is weaker, because I am checking myself. You can add it from https://hitendra1632.github.io/skillworld/." Then do the same thing yourself: set your earlier work aside, open only the output files, test every check with tools, write the evidence, apply the same rules (`cant_check` fails, at most {MAX_RETRIES} retries, ask the question) and write the run file with `judge.mode` set to `self-check` and `independent` false. Never claim the check was independent.
 
 If the final verdict is FAIL, never say the job is done. Say which checks failed and what the person can do.
@@ -270,6 +350,8 @@ def readme(r, steps, authors):
     rows = "\n".join(f"{i}. **{s['skill']}** ({authors[s['skill']]}): {s['goal']}" for i, s in enumerate(steps, 1))
     dwl = done_when_lines(r)
     done = ("## Done when\n\nEvery check must hold before the job counts as done:\n\n" + "\n".join(dwl) + "\n\n") if dwl else ""
+    if r["connections"]:
+        done = "## Works better connected (optional)\n\n" + "\n".join(f"- **{c['name']}**: {c['unlocks']} Without it: {c['without_it']}" for c in r["connections"]) + "\n\n" + done
     return f"# {r['title']}\n\n{r['one_liner']}\n\n**For:** {r['audience']} · **Time:** {r['time_estimate']} · **Needs:** {', '.join(r['needs'])}\n\n## Steps\n\n{rows}\n\n{done}## Try it\n\n> {r['first_prompt']}\n"
 
 
@@ -310,6 +392,10 @@ def main():
     dl = {d["name"]: d for d in J("data/downloads.json") if d.get("zip_file") and os.path.exists(os.path.join(ROOT, d["zip_file"]))}
     os.makedirs(os.path.join(ROOT, "dist", "autopilots", "conductors"), exist_ok=True)
     out, review, problems = [], [], 0
+    cinfo, cerrs = PK.build_connect()
+    for e in cerrs: print("ERROR connect:", e)
+    if cerrs: sys.exit(1)
+    cbytes = open(os.path.join(ROOT, cinfo["zip_file"]), "rb").read()
     jinfo, jerrs = PK.build_judge()
     for e in jerrs: problems += 1; print("ERROR judge:", e)
     if jerrs: print(f"{0} autopilots built: the judge skill is missing or invalid, so none can be packaged"); sys.exit(1)
@@ -335,6 +421,7 @@ def main():
         errs = [f"unknown step library id '{x['__missing__']}'" for x in r["steps"] if "__missing__" in x] or (validate(r, schema) + handoffs(r))
         dw_errs, errs = split_done_when([e for e in errs if e != "autopilot: missing 'done_when'"] + [e for e in done_when_errors(r, "autopilot") if e not in errs])
         errs += dw_errs
+        if not any("__missing__" in x for x in r["steps"]): errs += connection_errors(r)
         if r["slug"] != slug: errs.append("slug does not match folder")
         if f"autopilot-{slug}" == JUDGE: errs.append(f"slug '{slug}' would collide with the {JUDGE} skill")
         if errs:
@@ -357,6 +444,7 @@ def main():
         names = list(dict.fromkeys(s["skill"] for s in steps))
         authors = {n: skills[n]["repo"].split("/")[0] for n in names}
         cond_md, readme_md = conductor(r, steps, names, INCOMING.get(slug, []), r.get("next", [])), readme(r, steps, authors)
+        if asks_for_secret(cond_md): problems += 1; print(f"ERROR autopilot {slug}: asks for a secret in the chat: {asks_for_secret(cond_md)}"); continue
         open(os.path.join(ROOT, "autopilots", slug, "SKILL.md"), "w").write(cond_md)
         open(os.path.join(ROOT, "autopilots", slug, "README.md"), "w").write(readme_md)
         credits = "\n".join(f"- {n}: {skills[n]['repo']} ({skills[n]['license']})" for n in names)
@@ -373,20 +461,21 @@ def main():
         md = [f"# {r['title']} autopilot", "", r["one_liner"], "", "## Install (about 5 minutes)", "",
               "1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.",
               "2. Unzip this bundle. You will see one ZIP per skill, plus the autopilot itself. **Do not unzip those.**",
-              f"3. For each ZIP: **Plugins** → **Add** → **Upload plugin** → choose the ZIP. Start with `autopilot-{slug}.zip`. Also upload `{JUDGE}.zip`: it is the independent checker that runs at the end and tells you whether the job is really done.", "",
+              f"3. For each ZIP: **Plugins** → **Add** → **Upload plugin** → choose the ZIP. Start with `autopilot-{slug}.zip`. Also upload `{CONNECT}.zip` (asks what you can connect) and `{JUDGE}.zip`: it is the independent checker that runs at the end and tells you whether the job is really done.", "",
               "## Then paste this", "", f"> {r['first_prompt']}", "", "## Skills inside", ""]
         md += [f"- {n} ({skills[n]['repo']}, {skills[n]['license']})" for n in names]
         md += ["", "Claude Code users: one command installs everything, see https://hitendra1632.github.io/skillworld/ ."]
         with zipfile.ZipFile(bpath, "w", zipfile.ZIP_STORED) as z:
             z.writestr(zipfile.ZipInfo(f"{slug}-autopilot/autopilot-{slug}.zip", FIXED), cb)
             z.writestr(zipfile.ZipInfo(f"{slug}-autopilot/{JUDGE}.zip", FIXED), jbytes)
+            z.writestr(zipfile.ZipInfo(f"{slug}-autopilot/{CONNECT}.zip", FIXED), cbytes)
             for n in names:
                 z.writestr(zipfile.ZipInfo(f"{slug}-autopilot/{n}.zip", FIXED), open(os.path.join(ROOT, dl[n]["zip_file"]), "rb").read())
             z.writestr(zipfile.ZipInfo(f"{slug}-autopilot/START-HERE.md", FIXED), "\n".join(md))
         ex = os.path.join(ROOT, "autopilots", slug, "examples")
         out.append({**{k: r[k] for k in ("slug", "title", "one_liner", "audience", "time_estimate", "needs", "inputs", "outputs", "first_prompt", "version")},
                     **{k: r.get(k) for k in ("category", "difficulty", "related", "featured", "also_in", "before", "next", "feeds", "added") if r.get(k) is not None},
-                    "done_when": r.get("done_when") or [], "judge": JUDGE,
+                    "done_when": r.get("done_when") or [], "judge": JUDGE, "connections": r["connections"], "connect": CONNECT,
                     "steps": steps, "skills": names, "fallbacks_used": used_fb,
                     "has_example": os.path.isdir(ex) and bool(os.listdir(ex)),
                     "sensitive": r["slug"] in HEALTH_LEGAL_FIN,

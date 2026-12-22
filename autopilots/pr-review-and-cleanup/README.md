@@ -10,6 +10,11 @@ Review a code change from several angles, fix what must be fixed, simplify it, a
 2. **code-simplification** (addyosmani): Apply the approved fixes and simplify the code without changing what it does.
 3. **pr** (mattpocock): Write the pull request description with evidence and the risk of merging.
 
+## Works better connected (optional)
+
+- **GitHub**: Reads the pull request, its comments and checks. Without it: Reviews the local diff and writes the pull request text to a file.
+- **Sentry**: Checks the change against errors already happening. Without it: Reviews the code alone.
+
 ## Done when
 
 Every check must hold before the job counts as done:

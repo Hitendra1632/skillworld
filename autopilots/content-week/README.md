@@ -14,6 +14,12 @@ A week of content from one topic: plan, article, social posts, newsletter and im
 6. **copywriting** (coreyhaines31): Write a short newsletter that points to the article.
 7. **image** (coreyhaines31): Write image briefs for the article header and social graphics.
 
+## Works better connected (optional)
+
+- **Google Drive**: Uses your real source material and past pieces. Without it: Asks you to paste your facts.
+- **Notion**: Uses your content calendar so nothing repeats. Without it: Asks what you published recently.
+- **Social scheduler**: Saves the posts as drafts in your scheduler. Without it: Saves the posts as text files you can copy.
+
 ## Done when
 
 Every check must hold before the job counts as done:

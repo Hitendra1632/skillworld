@@ -53,7 +53,8 @@
       "takes": [
         "business_and_buyer",
         "customer_questions",
-        "existing_material"
+        "existing_material",
+        "conn:google-drive"
       ],
       "produces": "lead-magnet-plan.md",
       "checkpoint": true,
@@ -67,7 +68,8 @@
         "business_and_buyer",
         "lead-magnet-plan.md",
         "website",
-        "email_tool"
+        "email_tool",
+        "conn:google-analytics"
       ],
       "produces": "signup-page-copy.md",
       "checkpoint": true,
@@ -118,7 +120,7 @@
     ]
   },
   "first_prompt": "Run the lead-magnet-and-signup-page autopilot. My business is: <what you sell and who buys it>",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "category": "market-and-grow",
   "difficulty": "starter",
   "related": [
@@ -175,6 +177,61 @@
       "check": "Every missing fact is marked [ADD...] or [to confirm], and the files contain no other placeholder text such as TBD, lorem ipsum or empty brackets.",
       "how_to_check": "grep -n -i -E 'TBD|lorem|\\[\\]|XXX' across the four files and expect no hits; confirm each blank uses an [ADD...] or [to confirm] marker.",
       "kind": "content"
+    }
+  ],
+  "connections": [
+    {
+      "id": "google-drive",
+      "name": "Google Drive",
+      "kind": "connector",
+      "unlocks": "Reuses material you already wrote.",
+      "required": false,
+      "without_it": "Starts from your answers.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_drive",
+          "google-drive",
+          "gdrive",
+          "drive__"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
+      },
+      "privacy": "Reads only the files and folders you name."
+    },
+    {
+      "id": "google-analytics",
+      "name": "Google Analytics",
+      "kind": "connector",
+      "unlocks": "Shows which pages already get visitors.",
+      "required": false,
+      "without_it": "Uses the channels you name.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "google_analytics",
+          "google-analytics",
+          "ga4"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, find Google Analytics and connect (or + Add → Add custom connector with its MCP address).",
+        "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Google Analytics if it is listed, then Connect."
+      },
+      "privacy": "Reads traffic and event totals for the period you choose."
     }
   ]
 }

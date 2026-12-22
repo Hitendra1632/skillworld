@@ -79,7 +79,7 @@ class ReadmeFiles(unittest.TestCase):
             self.assertLess(t.index("World's best skills"), t.index("Skills are tools"))
             self.assertIn("## How autopilots work", t)
             steps = t.split("## How autopilots work")[1].split("## ")[0]
-            self.assertEqual(len(re.findall(r"^\d\. \*\*", steps, flags=re.M)), 3)
+            self.assertEqual(len(re.findall(r"^\d\. \*\*", steps, flags=re.M)), 4)
             for name in ("autopilots", "paths", "workflows"):
                 self.assertIn(f"<!-- BEGIN {name} -->", t); self.assertIn(f"<!-- END {name} -->", t)
 

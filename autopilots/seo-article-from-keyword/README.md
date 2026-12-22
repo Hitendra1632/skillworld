@@ -11,6 +11,11 @@ Turn one search phrase and your own real experience into a brief, a finished art
 3. **copy-editing** (coreyhaines31): Tighten the article, fix clarity and remove machine-sounding phrases.
 4. **seo-schema** (AgriciDaniel): Generate the hidden page data (Article details that search engines read) for the page.
 
+## Works better connected (optional)
+
+- **Google Search Console**: Uses the searches that already bring people to you. Without it: Works from the keyword you give.
+- **Google Analytics**: Shows which of your pages already do well. Without it: Uses your description of the business.
+
 ## Done when
 
 Every check must hold before the job counts as done:

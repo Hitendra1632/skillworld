@@ -13,6 +13,11 @@ From one long talk, interview, podcast or lesson, get 3 to 5 vertical clips unde
 5. **ffmpeg-skill** (kajisho5): Measure every clip with real tools and fix length, shape or sound where it misses.
 6. **social** (coreyhaines31): Write a title, a one-line caption and a first comment for each clip, using only what the video says.
 
+## Works better connected (optional)
+
+- **YouTube captions**: Uses your existing captions instead of making new ones. Without it: Makes a transcript from the video, or asks you to paste one.
+- **Google Drive**: Picks up the video from your folder. Without it: Asks for the file or link.
+
 ## Done when
 
 Every check must hold before the job counts as done:

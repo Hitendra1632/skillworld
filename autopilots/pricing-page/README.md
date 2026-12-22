@@ -11,6 +11,11 @@ Choose your plans and prices, add a guarantee, write the pricing page and plan a
 3. **copywriting** (coreyhaines31): Write the words for the pricing page: headline, plan cards, comparison, questions and buttons.
 4. **ab-testing** (coreyhaines31): Plan a simple, honest test of your first price with real people; with few customers this is a short set of conversations.
 
+## Works better connected (optional)
+
+- **Stripe**: Uses what your customers really pay and how they leave. Without it: Asks about your current customers.
+- **Google Analytics**: Sizes the price test from real traffic. Without it: Uses the traffic figure you give.
+
 ## Done when
 
 Every check must hold before the job counts as done:
