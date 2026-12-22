@@ -4,6 +4,6 @@ Vendored by skillworld from **[pbakaus/impeccable](https://github.com/pbakaus/im
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **87.5** | 21.9/25 | 10.0/10 | 15/15 | 16.6/30 | 15/15 | 5/5 |
+| **87.6** | 22.0/25 | 10.0/10 | 15/15 | 16.6/30 | 15/15 | 5/5 |
 
 Rank 23 in Design & Frontend. Beat 0 similar skill(s).

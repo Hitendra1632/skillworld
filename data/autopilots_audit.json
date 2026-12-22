@@ -1,0 +1,679 @@
+{
+ "autopilots": 50,
+ "errors": 0,
+ "warnings": 112,
+ "findings": [
+  {
+   "level": "WARN",
+   "autopilot": "ab-test-readout",
+   "code": "long-how",
+   "message": "step interpret: how-note is 236 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ab-test-readout",
+   "code": "long-how",
+   "message": "step numbers: how-note is 109 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ab-test-readout",
+   "code": "long-how",
+   "message": "step readout: how-note is 138 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ad-creative-set",
+   "code": "long-how",
+   "message": "step ads: how-note is 145 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ad-creative-set",
+   "code": "long-how",
+   "message": "step context: how-note is 85 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ad-creative-set",
+   "code": "long-how",
+   "message": "step pictures: how-note is 84 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ad-creative-set",
+   "code": "long-how",
+   "message": "step polish: how-note is 180 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ad-creative-set",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ad-creative-set",
+   "code": "range",
+   "message": "done_when 'five-angles' requires 1 to 5; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "app-store-launch-kit",
+   "code": "long-how",
+   "message": "step checklist: how-note is 100 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "app-store-launch-kit",
+   "code": "long-how",
+   "message": "step listing: how-note is 92 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "app-store-launch-kit",
+   "code": "long-how",
+   "message": "step screenshots: how-note is 84 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "app-store-launch-kit",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "app-store-launch-kit",
+   "code": "range",
+   "message": "done_when 'screenshot-plan-shape' requires 3 to 5; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "big-purchase-decision",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "brand-kit",
+   "code": "long-how",
+   "message": "step banner: how-note is 137 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "brand-kit",
+   "code": "long-how",
+   "message": "step brand: how-note is 138 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "brand-kit",
+   "code": "long-how",
+   "message": "step poster: how-note is 246 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "brand-kit",
+   "code": "long-how",
+   "message": "step theme: how-note is 117 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "brand-kit",
+   "code": "long-how",
+   "message": "step visual: how-note is 90 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "case-study-from-transcript",
+   "code": "long-how",
+   "message": "step draft: how-note is 99 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "case-study-from-transcript",
+   "code": "long-how",
+   "message": "step facts: how-note is 107 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "case-study-from-transcript",
+   "code": "long-how",
+   "message": "step posts: how-note is 108 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cold-outreach-kit",
+   "code": "long-how",
+   "message": "step buyer: how-note is 116 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cold-outreach-kit",
+   "code": "long-how",
+   "message": "step call: how-note is 222 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cold-outreach-kit",
+   "code": "long-how",
+   "message": "step emails: how-note is 86 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cold-outreach-kit",
+   "code": "long-how",
+   "message": "step hook: how-note is 102 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "content-week",
+   "code": "long-how",
+   "message": "step brief: how-note is 85 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "content-week",
+   "code": "long-how",
+   "message": "step draft: how-note is 85 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "content-week",
+   "code": "long-how",
+   "message": "step news: how-note is 82 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "content-week",
+   "code": "long-how",
+   "message": "step plan: how-note is 89 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "content-week",
+   "code": "long-how",
+   "message": "step social: how-note is 109 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "content-week",
+   "code": "range",
+   "message": "done_when 'newsletter-length' requires 3 to 5; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "course-syllabus-and-slides",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "course-syllabus-and-slides",
+   "code": "range",
+   "message": "done_when 'questionnaire-length-anonymous' requires 4 to 6; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "customer-interview-kit",
+   "code": "long-how",
+   "message": "step invite: how-note is 84 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "customer-interview-kit",
+   "code": "long-how",
+   "message": "step notes: how-note is 81 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "customer-interview-kit",
+   "code": "long-how",
+   "message": "step script: how-note is 95 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "customer-interview-kit",
+   "code": "range",
+   "message": "done_when 'questionnaire-shape' requires 5 to 6; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "customer-interview-kit",
+   "code": "range",
+   "message": "done_when 'script-question-count' requires 8 to 10; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "design-critique-fix-list",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "financial-model-starter",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "fix-signup-to-first-use",
+   "code": "long-how",
+   "message": "step flow: how-note is 92 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "fix-signup-to-first-use",
+   "code": "long-how",
+   "message": "step map: how-note is 97 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "fix-signup-to-first-use",
+   "code": "long-how",
+   "message": "step test: how-note is 82 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "fix-signup-to-first-use",
+   "code": "long-how",
+   "message": "step winback: how-note is 115 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "fix-signup-to-first-use",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "fix-signup-to-first-use",
+   "code": "range",
+   "message": "done_when 'flow-length' requires 3 to 5; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "incident-postmortem-kit",
+   "code": "long-how",
+   "message": "step actions: how-note is 106 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "incident-postmortem-kit",
+   "code": "long-how",
+   "message": "step runbook: how-note is 87 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "incident-postmortem-kit",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "inherit-a-codebase",
+   "code": "long-how",
+   "message": "step guide: how-note is 205 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "inherit-a-codebase",
+   "code": "long-how",
+   "message": "step ideas: how-note is 122 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "inherit-a-codebase",
+   "code": "long-how",
+   "message": "step map: how-note is 91 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "inherit-a-codebase",
+   "code": "long-how",
+   "message": "step risks: how-note is 180 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "investor-update",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "landing-page-from-brief",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "launch-a-product",
+   "code": "long-how",
+   "message": "step competitors: how-note is 85 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "launch-a-product",
+   "code": "long-how",
+   "message": "step concept: how-note is 167 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "lead-magnet-and-signup-page",
+   "code": "long-how",
+   "message": "step idea: how-note is 88 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "lead-magnet-and-signup-page",
+   "code": "long-how",
+   "message": "step page: how-note is 96 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "lead-magnet-and-signup-page",
+   "code": "long-how",
+   "message": "step posts: how-note is 87 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "lead-magnet-and-signup-page",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "lead-magnet-and-signup-page",
+   "code": "range",
+   "message": "done_when 'plan-three-ideas-one-pick' requires 5 to 7; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "plan-my-week",
+   "code": "long-how",
+   "message": "step break-down: how-note is 88 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "plan-my-week",
+   "code": "long-how",
+   "message": "step check-in: how-note is 93 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "plan-my-week",
+   "code": "long-how",
+   "message": "step week-plan: how-note is 132 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "plan-my-week",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "plan-my-week",
+   "code": "range",
+   "message": "done_when 'step-length-and-finish' requires 5 to 30; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "podcast-episode-kit",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "pr-review-and-cleanup",
+   "code": "long-how",
+   "message": "step cleanup: how-note is 86 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "pr-review-and-cleanup",
+   "code": "long-how",
+   "message": "step pr: how-note is 105 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "pr-review-and-cleanup",
+   "code": "long-how",
+   "message": "step review: how-note is 90 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "prd-from-rough-idea",
+   "code": "long-how",
+   "message": "step brief: how-note is 226 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "prd-from-rough-idea",
+   "code": "long-how",
+   "message": "step prd: how-note is 252 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "prd-from-rough-idea",
+   "code": "long-how",
+   "message": "step rank: how-note is 339 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "prd-from-rough-idea",
+   "code": "long-how",
+   "message": "step stories: how-note is 261 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "prd-from-rough-idea",
+   "code": "range",
+   "message": "done_when 'prd-sections-and-questions' requires 3 to 5; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "prd-from-rough-idea",
+   "code": "range",
+   "message": "done_when 'rice-no-invented-numbers' requires 1 to 3; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "pre-launch-security-check",
+   "code": "long-how",
+   "message": "step checklist: how-note is 102 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "pre-launch-security-check",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "product-demo-video",
+   "code": "long-how",
+   "message": "step plan: how-note is 90 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "research-paper",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "scholarship-or-grant-application",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "seo-article-from-keyword",
+   "code": "long-how",
+   "message": "step brief: how-note is 228 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "seo-article-from-keyword",
+   "code": "long-how",
+   "message": "step draft: how-note is 189 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "seo-article-from-keyword",
+   "code": "long-how",
+   "message": "step edit: how-note is 121 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "seo-article-from-keyword",
+   "code": "long-how",
+   "message": "step schema: how-note is 134 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "seo-site-audit",
+   "code": "long-how",
+   "message": "step audit: how-note is 86 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "seo-site-audit",
+   "code": "long-how",
+   "message": "step briefs: how-note is 102 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "seo-site-audit",
+   "code": "long-how",
+   "message": "step schema: how-note is 107 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "seo-site-audit",
+   "code": "long-how",
+   "message": "step sitemap: how-note is 89 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "seo-site-audit",
+   "code": "long-how",
+   "message": "step technical: how-note is 90 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ship-a-feature",
+   "code": "long-how",
+   "message": "step build: how-note is 81 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ship-a-feature",
+   "code": "long-how",
+   "message": "step launch: how-note is 108 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ship-a-feature",
+   "code": "long-how",
+   "message": "step plan: how-note is 109 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ship-a-feature",
+   "code": "long-how",
+   "message": "step pr: how-note is 110 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ship-a-feature",
+   "code": "long-how",
+   "message": "step review: how-note is 96 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ship-a-feature",
+   "code": "long-how",
+   "message": "step spec: how-note is 84 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "validate-an-idea",
+   "code": "long-how",
+   "message": "step clarify: how-note is 91 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "validate-an-idea",
+   "code": "long-how",
+   "message": "step demand: how-note is 123 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "validate-an-idea",
+   "code": "long-how",
+   "message": "step pricing: how-note is 126 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "validate-an-idea",
+   "code": "long-how",
+   "message": "step report: how-note is 117 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "website-legal-pages",
+   "code": "long-how",
+   "message": "step checklist: how-note is 98 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "website-legal-pages",
+   "code": "long-how",
+   "message": "step data-map: how-note is 81 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "website-legal-pages",
+   "code": "long-how",
+   "message": "step policy: how-note is 100 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "website-legal-pages",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "website-legal-pages",
+   "code": "range",
+   "message": "done_when 'summary-carries-open-points' requires 8 to 14; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "win-a-client",
+   "code": "long-how",
+   "message": "step insights: how-note is 113 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "win-a-client",
+   "code": "long-how",
+   "message": "step nda: how-note is 133 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "win-a-client",
+   "code": "long-how",
+   "message": "step pricing: how-note is 156 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "win-a-client",
+   "code": "long-how",
+   "message": "step proposal: how-note is 269 words (over 80)"
+  }
+ ]
+}

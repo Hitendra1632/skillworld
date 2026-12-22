@@ -6,7 +6,7 @@
 - **You get:** A design review and improved interface or design system.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 87.5/100
+- **Score:** 87.6/100
 
 **Try this in Claude:**
 
