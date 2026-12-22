@@ -6,7 +6,7 @@
 - **You get:** A risk assessment and control plan guidance.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 82.8/100
+- **Score:** 82.7/100
 
 **Try this in Claude:**
 

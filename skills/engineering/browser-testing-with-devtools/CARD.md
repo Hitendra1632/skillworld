@@ -1,23 +1,17 @@
 # browser-testing-with-devtools
 
-**Tests in real browsers via Chrome DevTools MCP**
+**Tests and debugs web pages in a real Chrome browser.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Web developers
+- **You get:** Findings from the live page, console and network, plus verified fixes
+- **Needs:** a terminal, a connected app: Chrome DevTools
+- **Level:** engineer
 - **Score:** 90.9/100
 
 **Try this in Claude:**
 
-> Use the browser-testing-with-devtools skill to help me with: <your task>
+> Open my app in the browser and find why <button> does nothing.
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/browser-testing-with-devtools.zip)
-
-1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the ZIP above and don't unzip it.
-3. Click **Plugins** in the sidebar → **Add** → **Upload plugin** → choose the ZIP.
-
-Full guide: [INSTALL.md](https://github.com/Hitendra1632/skillworld/blob/main/INSTALL.md)
+For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
 Source and credit: see [SOURCE.md](SOURCE.md). Website: https://hitendra1632.github.io/skillworld/

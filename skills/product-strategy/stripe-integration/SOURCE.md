@@ -11,4 +11,4 @@ Rank 58 in Product & Business. Beat 2 similar skill(s).
 Also considered:
 
 - stripe-integration (davila7/claude-code-templates) — 74.0
-- stripe-integration-expert (alirezarezvani/claude-skills) — 73.8
+- stripe-integration-expert (alirezarezvani/claude-skills) — 73.7

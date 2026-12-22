@@ -2,6 +2,79 @@
 
 ## 2026-12-22
 
+- 1 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `affaan-m/ECC::agent-self-evaluation`
+- ➕ entered final set: `affaan-m/ECC::web-perimeter-owasp-2025-audit`
+- ➕ entered final set: `alirezarezvani/claude-skills::interview`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::keyword-optimizer`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+- ➖ left final set: `affaan-m/ECC::continuous-learning-v2`
+- ➖ left final set: `affaan-m/ECC::springboot-security`
+- ➖ left final set: `alirezarezvani/claude-skills::vpe-advisor`
+- ➖ left final set: `rshankras/claude-code-apple-skills::coding-best-practices`
+
+## 2026-12-22
+
+- ➕ entered final set: `alirezarezvani/claude-skills::markdown-html-orchestrator`
+- ➖ left final set: `anthropics/claude-plugins-official::customer-inquiry-intake`
+
+## 2026-12-22
+
+- 1 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `Jeffallan/claude-skills::devops-engineer`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::analytical-method-validation`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pycalphad`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::pytdc`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::qiskit`
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::sympy`
+- ➕ entered final set: `addyosmani/agent-skills::spec-driven-development`
+- ➕ entered final set: `affaan-m/ECC::agent-self-evaluation`
+- ➕ entered final set: `affaan-m/ECC::web-perimeter-owasp-2025-audit`
+- ➕ entered final set: `alirezarezvani/claude-skills::interview`
+- ➕ entered final set: `anthropics/claude-plugins-official::customer-inquiry-intake`
+- ➕ entered final set: `anthropics/claude-plugins-official::skill-development`
+- ➕ entered final set: `arpitg1304/robotics-agent-skills::step-structured-programs`
+- ➕ entered final set: `coreyhaines31/marketingskills::aso`
+- ➕ entered final set: `coreyhaines31/marketingskills::revops`
+- ➕ entered final set: `davila7/claude-code-templates::cocoindex`
+- ➕ entered final set: `davila7/claude-code-templates::get-available-resources`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::camera-systems`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::defold-core`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::love2d-core`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::physics-tuning`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::roblox-datastores`
+- ➕ entered final set: `gamedev-skills/awesome-gamedev-agent-skills::roblox-luau`
+- ➕ entered final set: `rshankras/claude-code-apple-skills::design-system`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+- ➖ left final set: `Jeffallan/claude-skills::terraform-engineer`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::aeon`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::cellxgene-census`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::neuropixels-analysis`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::pennylane`
+- ➖ left final set: `K-Dense-AI/scientific-agent-skills::simpy`
+- ➖ left final set: `addyosmani/agent-skills::browser-testing-with-devtools`
+- ➖ left final set: `affaan-m/ECC::continuous-learning-v2`
+- ➖ left final set: `affaan-m/ECC::springboot-security`
+- ➖ left final set: `alirezarezvani/claude-skills::markdown-html-orchestrator`
+- ➖ left final set: `alirezarezvani/claude-skills::vpe-advisor`
+- ➖ left final set: `anthropics/claude-plugins-official::agent-development`
+- ➖ left final set: `arpitg1304/robotics-agent-skills::physical-safety-protocol`
+- ➖ left final set: `coreyhaines31/marketingskills::analytics`
+- ➖ left final set: `coreyhaines31/marketingskills::prospecting`
+- ➖ left final set: `davila7/claude-code-templates::pufferlib`
+- ➖ left final set: `davila7/claude-code-templates::stable-baselines3`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::godot-nodes-scenes`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::phaser-arcade-physics`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::phaser-core`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::pixijs-rendering`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::threejs-gltf-loading`
+- ➖ left final set: `gamedev-skills/awesome-gamedev-agent-skills::threejs-materials-lighting`
+- ➖ left final set: `rshankras/claude-code-apple-skills::ui-review`
+
+## 2026-12-22
+
 - All 50 autopilots reviewed and their major problems fixed: clearer input questions, “done when” checks that can actually be met, and fewer places where a run could get stuck or state a guess as fact.
 - New autopilot check routine: `python3 scripts/autopilot_audit.py` finds likely defects, and saying “check the autopilots” runs the review steps in CLAUDE.md.
 - The “First ten customers” workflow is back: its weekly pipeline review now uses the `prospecting` skill, because `revops` left the final set.

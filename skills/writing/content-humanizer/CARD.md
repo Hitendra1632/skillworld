@@ -6,7 +6,7 @@
 - **You get:** A more natural rewrite.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 78.8/100
+- **Score:** 78.7/100
 
 **Try this in Claude:**
 

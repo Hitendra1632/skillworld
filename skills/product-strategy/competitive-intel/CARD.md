@@ -6,7 +6,7 @@
 - **You get:** A competitor tracking system, battlecards and positioning notes
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 82.8/100
+- **Score:** 82.7/100
 
 **Try this in Claude:**
 

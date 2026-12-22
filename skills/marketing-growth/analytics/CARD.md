@@ -1,16 +1,16 @@
 # analytics
 
-**When the user wants to set up or audit analytics, or asks whether a metric…**
+**Plans and checks tracking so your product and marketing numbers are right.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
+- **Who it's for:** Marketers and product teams
+- **You get:** A tracking plan, event names and checks on your metrics
+- **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 89.7/100
 
 **Try this in Claude:**
 
-> Use the analytics skill to help me with: <your task>
+> Write a tracking plan for my signup flow and check my conversion rate calculation.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/analytics.zip)
 

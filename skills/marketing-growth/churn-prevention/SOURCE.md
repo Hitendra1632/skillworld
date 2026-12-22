@@ -10,4 +10,4 @@ Rank 14 in Marketing & Growth. Beat 1 similar skill(s).
 
 Also considered:
 
-- churn-prevention (alirezarezvani/claude-skills) — 75.8
+- churn-prevention (alirezarezvani/claude-skills) — 75.7

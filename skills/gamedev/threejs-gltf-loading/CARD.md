@@ -1,23 +1,17 @@
 # threejs-gltf-loading
 
-**Loads glTF/GLB models into three.js r187 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2…**
+**Loads 3D models and their animations into three.js scenes.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Web 3D and game developers
+- **You get:** Working model loading and animation code
+- **Needs:** a terminal
+- **Level:** engineer
 - **Score:** 86.0/100
 
 **Try this in Claude:**
 
-> Use the threejs-gltf-loading skill to help me with: <your task>
+> My GLB model is invisible in three.js. Fix it.
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/threejs-gltf-loading.zip)
-
-1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the ZIP above and don't unzip it.
-3. Click **Plugins** in the sidebar → **Add** → **Upload plugin** → choose the ZIP.
-
-Full guide: [INSTALL.md](https://github.com/Hitendra1632/skillworld/blob/main/INSTALL.md)
+For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
 Source and credit: see [SOURCE.md](SOURCE.md). Website: https://hitendra1632.github.io/skillworld/

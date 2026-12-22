@@ -6,7 +6,7 @@
 - **You get:** Guidance on parts, wiring and setup for your project.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 79.8/100
+- **Score:** 79.7/100
 
 **Try this in Claude:**
 

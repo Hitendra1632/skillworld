@@ -56,6 +56,7 @@
     "davila7/claude-code-templates::platform-oauth-linked-billing": "Vendor-specific.",
     "alirezarezvani/claude-skills::security-pen-testing": "Offensive testing; out of scope for the final set.",
     "alirezarezvani/claude-skills::security-guidance": "Only installs a hook from that repo's plugin; install the plugin instead of the loose skill.",
+    "anthropics/claude-plugins-official::customer-inquiry-intake": "Tied to one manufacturing plugin: its first step runs that plugin's shared setup script, which does not ship with the skill.",
     "anthropics/claude-plugins-official::custom-connector": "Tied to one manufacturing plugin and its shared scripts.",
     "heygen-com/hyperframes::*": "Locked to the HyperFrames CLI and sibling skills; some send usage events (agent-wrapped also reads local chat history). Install the plugin instead.",
     "affaan-m/ECC::osint-investigation": "Gathers information on people; out of scope for a recommended set.",

@@ -4,7 +4,7 @@
 
 - **Who it's for:** People running multi-step AI work
 - **You get:** Persistent plan, findings and progress files.
-- **Needs:** terminal
+- **Needs:** a terminal
 - **Level:** engineer
 - **Score:** 86.3/100
 

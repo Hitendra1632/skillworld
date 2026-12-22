@@ -4,7 +4,7 @@
 
 - **Who it's for:** Designers and founders
 - **You get:** Design tokens, logos, banners and mockups.
-- **Needs:** api-key, terminal
+- **Needs:** a terminal
 - **Level:** engineer
 - **Score:** 93.7/100
 

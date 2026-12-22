@@ -1,16 +1,16 @@
 # agent-development
 
-**This skill should be used when the user asks to "create an agent", "add an…**
+**Guides you through building helper agents for Claude Code plugins.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
+- **Who it's for:** People building Claude Code plugins
+- **You get:** An agent file with trigger description and instructions
+- **Needs:** nothing
 - **Level:** intermediate
 - **Score:** 91.7/100
 
 **Try this in Claude:**
 
-> Use the agent-development skill to help me with: <your task>
+> Help me create an agent that <does what> for my plugin.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/agent-development.zip)
 

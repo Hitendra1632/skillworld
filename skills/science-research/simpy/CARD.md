@@ -1,16 +1,16 @@
 # simpy
 
-**Builds, inspects, tests, and analyzes bounded process-based discrete-event simulations with SimPy**
+**Simulates queues and processes to test how a system behaves.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
+- **Who it's for:** Operations analysts and researchers
+- **You get:** A Python simulation and analysis of repeated runs
 - **Needs:** code execution
 - **Level:** intermediate
 - **Score:** 89.9/100
 
 **Try this in Claude:**
 
-> Use the simpy skill to help me with: <your task>
+> Simulate a service desk with 3 staff and see how long people wait.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/simpy.zip)
 

@@ -11,4 +11,4 @@ Rank 1 in Writing & Content. Beat 2 similar skill(s).
 Also considered:
 
 - copy-editing (davila7/claude-code-templates) — 77.0
-- copy-editing (alirezarezvani/claude-skills) — 81.8
+- copy-editing (alirezarezvani/claude-skills) — 81.7

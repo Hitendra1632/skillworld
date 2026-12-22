@@ -330,7 +330,7 @@ def main():
     # cluster + pick winners
     clusters = cluster(all_skills)
     for c in clusters:
-        c.sort(key=lambda s: (-s["score"], s["repo"]))
+        c.sort(key=lambda s: (-s["score"], s["repo"], s["path"]))
         cid = f"{c[0]['vertical']}/{c[0]['name']}"
         for i, s in enumerate(c):
             s["cluster_rank"] = i + 1
@@ -348,6 +348,8 @@ def main():
            "agents-skills": 15, "docs-office": 12, "productivity": 12, "gamedev": 10, "media": 20, "robotics": 10,
            "mobile": 20, "education": 12, "finance-legal": 15, "career": 8}
     pins = set(cur.get("pin", []))
+    prev_file = os.path.join(ROOT, "data", "skills.json")
+    previous = {(x["repo"], x["path"]) for x in json.load(open(prev_file)) if x["status"] == "winner"} if os.path.exists(prev_file) else set()
     for s in all_skills:
         if f"{s['repo']}::{s['name']}" in pins and not s["excluded"] and s["safety"] >= 10:
             s["status"] = "winner"
@@ -355,7 +357,8 @@ def main():
     for s in all_skills:
         if s["status"] == "winner": cand[s["vertical"]].append(s)
     for v, L in cand.items():
-        L.sort(key=lambda s: -s["score"])
+        # equal scores: keep last run's winners first, then by name, so the set does not depend on file-system order
+        L.sort(key=lambda s: (-s["score"], (s["repo"], s["path"]) not in previous, s["repo"], s["path"]))
         keep = [s for s in L if f"{s['repo']}::{s['name']}" in pins]
         rest = [s for s in L if s not in keep]
         for s in rest[max(0, CAP.get(v, 10) - len(keep)):]: s["status"] = "cut-by-cap"

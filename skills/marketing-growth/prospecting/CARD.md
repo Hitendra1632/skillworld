@@ -1,16 +1,16 @@
 # prospecting
 
-**When the user wants to find and qualify prospects for outbound, or asks who to…**
+**Finds and qualifies potential customers and builds a scored lead list.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
+- **Who it's for:** Founders and sales teams
+- **You get:** A verified, scored lead list with compliance notes
 - **Needs:** code execution
 - **Level:** intermediate
 - **Score:** 89.7/100
 
 **Try this in Claude:**
 
-> Use the prospecting skill to help me with: <your task>
+> Help me find and rank 20 likely customers for <product>.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prospecting.zip)
 

@@ -1,23 +1,17 @@
 # ui-review
 
-**Review SwiftUI code for iOS/watchOS Human Interface Guidelines compliance, font usage, Dynamic Type support, and…**
+**Reviews Apple app screens against Apple's design and accessibility rules.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** iOS and watchOS developers
+- **You get:** A list of problems and how to fix them
+- **Needs:** a terminal
+- **Level:** engineer
 - **Score:** 77.5/100
 
 **Try this in Claude:**
 
-> Use the ui-review skill to help me with: <your task>
+> Review my SwiftUI screens for design guideline and accessibility problems.
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ui-review.zip)
-
-1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the ZIP above and don't unzip it.
-3. Click **Plugins** in the sidebar → **Add** → **Upload plugin** → choose the ZIP.
-
-Full guide: [INSTALL.md](https://github.com/Hitendra1632/skillworld/blob/main/INSTALL.md)
+For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
 Source and credit: see [SOURCE.md](SOURCE.md). Website: https://hitendra1632.github.io/skillworld/
