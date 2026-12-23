@@ -408,6 +408,66 @@ def timeline(f):
     return f'<ol class="tl" aria-label="Stages">{dots}</ol>'
 
 
+def nice(name):
+    return str(name).replace("-", " ").replace("_", " ").capitalize()
+
+
+def node(kind, icon, title, body=""):
+    return f'<li class="fn {kind}"><span class="fi" aria-hidden="true">{icon}</span><div class="fb"><b>{title}</b>{body}</div></li>'
+
+
+def chips(items, kind=""):
+    return f'<p class="fchips {kind}">' + "".join(f"<span>{E(x)}</span>" for x in items) + "</p>" if items else ""
+
+
+FI = {"you": '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+      "step": '<path d="M5 12h14M13 6l6 6-6 6"/>', "stop": '<path d="M9 5v14M15 5v14"/>',
+      "judge": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>',
+      "done": '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 14l2 2 4-4"/>'}
+
+
+def autopilot_flow(rc, root, by_name):
+    """The autopilot as a picture: what you give, each step, where it stops, the judge, what you get."""
+    need = [nice(i["name"]) for i in rc["inputs"] if i.get("required")]
+    extra = len(rc["inputs"]) - len(need)
+    out = node("you", svg(FI["you"]), "You answer a few questions", chips(need) + (f'<small>plus {extra} optional</small>' if extra else ""))
+    for n, st in enumerate((s for s in rc["steps"] if s["skill"] in by_name), 1):
+        link = f'<a class="fskill" href="{root}skills/{by_name[st["skill"]]["slug"]}/">{E(st["skill"])}</a>'
+        out += node("work", str(n), E(nice(st["id"])),
+                    f'{link}{chips([st["produces"]], "file")}<details><summary>What it does</summary><p>{E(st["goal"])}</p></details>')
+        if st["checkpoint"]:
+            out += node("stop", svg(FI["stop"]), "It stops. You say yes or ask for changes.")
+    checks = "".join(f'<li>{E(c["check"])}</li>' for c in rc.get("done_when", []))
+    out += node("judge", svg(FI["judge"]), f"A separate judge checks {len(rc.get('done_when', []))} things",
+                f'<small class="loop">&#8635; A failed check sends that step back, up to 2 retries</small><details><summary>See the checks</summary><ul>{checks}</ul></details>')
+    out += node("done", svg(FI["done"]), "You get your files", chips(rc["outputs"], "file"))
+    return f'<ol class="flow" aria-label="How this autopilot runs">{out}</ol>'
+
+
+def mini_flow(rc):
+    """The whole run on one line, for the top of the page."""
+    items = ["<li>You answer</li>"]
+    items += [f'<li class="{"stop" if s["checkpoint"] else ""}">{E(nice(s["id"]))}</li>' for s in rc["steps"]]
+    items += ['<li class="ok">Judge checks</li>', '<li class="ok">Your files</li>']
+    stop = '<span class="mkey">&#10074;&#10074; waits for your yes</span>' if any(s["checkpoint"] for s in rc["steps"]) else ""
+    return f'<div class="mflow"><ol aria-label="The run at a glance">{"".join(items)}</ol>{stop}<a href="#how">See each step &darr;</a></div>'
+
+
+def different_section():
+    """Why an autopilot is not just another prompt, as two pictures side by side."""
+    x = svg('<path d="M7 7l10 10M17 7L7 17"/>')
+    plain = (node("off", svg(FI["you"]), "You write a prompt", "<small>You have to know what to ask.</small>")
+             + node("off", svg(FI["step"]), "One long answer", "<small>Missing facts can get filled with guesses.</small>")
+             + node("off", x, "You check it yourself", "<small>And start again next time.</small>"))
+    auto = (node("you", svg(FI["you"]), "It asks you", "<small>Plain questions. You do not write a prompt.</small>")
+            + node("work", "1", "It works step by step", "<small>A tested skill for each step, each saving a file.</small>")
+            + node("stop", svg(FI["stop"]), "It stops for your yes", "<small>At the decisions that are yours.</small>")
+            + node("judge", svg(FI["judge"]), "A judge checks the files", "<small>&#8635; What fails is redone, up to 2 retries.</small>")
+            + node("done", svg(FI["done"]), "You keep the files", "<small>And it can learn how you like to work.</small>"))
+    return ('<section id="different" class="tight"><div class="wrap"><p class="eyebrow">Why it is different</p><h2>A prompt gives you an answer. An autopilot checks the job got done.</h2>'
+            f'<div class="vs"><div><h3>A plain AI chat</h3><ol class="flow">{plain}</ol></div><div class="win"><h3>An autopilot</h3><ol class="flow">{auto}</ol></div></div></div></section>')
+
+
 def flow_card(f, root=""):
     text = " ".join([f["title"], f["one_liner"], f["audience"], " ".join(f["autopilots"]), " ".join(s["title"] for s in f["stages"])]).lower()
     return (f'<article class="rc fc" data-t="{E(text)}"><span class="aud" data-aud="{E(f["audience"])}">{E(f["audience"])}</span><h3><a href="{root}workflows/{f["slug"]}/">{E(f["title"])}</a></h3><p>{E(f["one_liner"])}</p>'
@@ -799,10 +859,11 @@ def main():
     home = f'''<section class="hero" id="home"><div class="drift" aria-hidden="true">{drift}</div>
 <div class="wrap"><p class="eyebrow">World’s best skills. Updated every day.</p><h1>Skills are tools. <em>Autopilots do the job.</em></h1>
 <p class="sub">One free download runs a whole job in Claude, from rough idea to finished files. The right skills, in the right order, and a judge that checks the job is really done.</p>
-<div class="cta"><a class="btn" href="#autopilots">See the {len(autopilots)} autopilots</a><a class="btn ghost" href="#why">Why autopilots beat skills</a></div>
+<div class="cta"><a class="btn" href="#autopilots">See the {len(autopilots)} autopilots</a><a class="btn ghost" href="#different">Why it is different</a></div>
 <div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What job do you want done?" aria-label="Search autopilots and skills" autocomplete="off"></div>
 <div class="chips" aria-label="Example searches">{chips}</div>
 <div class="stats"><div><b>{len(autopilots)}</b>job autopilots</div><div><b>{len(recs)}</b>skills inside</div><div><b>100%</b>free and open</div></div></div></section>
+{different_section()}
 <section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><p class="eyebrow">Autopilots</p><h2>Pick a job. Get the files.</h2>
 <p class="lead">Each autopilot is one pack that takes you from “I need this done” to finished results, with every handoff worked out and a real example to look at first. No install needed to try one: press <b>Copy</b> and paste into Claude or another AI that can open links.</p>
 {start_h}{pop_h}
@@ -883,9 +944,7 @@ def main():
     skills_by_name = {s["name"]: s for s in win}
     for rc in autopilots:
         root = "../../"
-        steps_h = "".join(
-            f'<li><b>{E(st["id"].replace("-", " ").capitalize())}</b> with <a href="{root}skills/{by_name[st["skill"]]["slug"]}/">{E(st["skill"])}</a>. {E(st["goal"])}'
-            f'<small>Saves {E(st["produces"])}{" · you approve before it continues" if st["checkpoint"] else ""}</small></li>' for st in rc["steps"] if st["skill"] in by_name)
+        flow_h = autopilot_flow(rc, root, by_name)
         credits = "".join(f'<li><a href="{E(skills_by_name[n]["url"])}">{E(n)}</a> by {E(skills_by_name[n]["repo"].split("/")[0])} ({E(skills_by_name[n]["license"] or "see source")})</li>' for n in rc["skills"] if n in skills_by_name)
         exd = os.path.join(ROOT, "autopilots", rc["slug"], "examples")
         ex_h = ""
@@ -912,10 +971,11 @@ def main():
         gets = "".join(f"<li>{E(o)}</li>" for o in rc["outputs"])
         body = f"""<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}#autopilots">Autopilots</a> / {E(rc["title"])}</p>
 <div class="sp-head"><h1>{E(rc["title"])}</h1><p class="lead">{E(rc["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(rc["audience"])}</span><span>About {E(rc["time_estimate"])}</span><span>{len(rc["steps"])} steps</span><span>{len(rc["skills"])} skills</span></div>
+{mini_flow(rc)}
 <div class="startrow"><span class="lbl">Start line</span>{start_line(rc["slug"])}{health_line(rc["slug"])}</div><p class="note">No install needed: <b>Copy</b>, then paste into Claude or another AI that can open links.</p></div>
 <div class="getbox" id="get"><h2>Get this autopilot</h2>{autopilot_install(rc, root)}</div>
 <div class="sp-grid"><div><h2 style="font-size:1.7rem">What you get</h2><ul class="good">{gets}</ul>{warn}{chips_line(rc)}
-<h2 style="font-size:1.7rem;margin-top:36px">What happens, step by step</h2><ol class="rsteps">{steps_h}</ol>
+<h2 id="how" style="font-size:1.7rem;margin-top:36px;scroll-margin-top:80px">How it runs</h2>{flow_h}
 <p><b>Try this in Claude:</b></p><pre class="try">{E(rc["first_prompt"])}</pre>{connect_table(rc)}</div>
 <aside><div class="panel-box"><h3 style="font-size:1.2rem">What you need</h3><p class="note">{E(", ".join(rc["needs"]))}. Claude asks for the rest when you start.</p></div>{first_h}{next_h}{paths_h2}
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
@@ -947,8 +1007,9 @@ def main():
         stg = ""
         for n, s_ in enumerate(f["stages"], 1):
             tags = (f'<em class="tg">repeats {E(s_["repeat"])}</em>' if s_.get("repeat") else "") + ('<em class="tg">side by side</em>' if s_.get("parallel") and len(s_["run"]) > 1 else "")
-            gt = f'<p class="gate"><b>You decide:</b> {E(s_["gate"]["ask"])}</p>' if s_.get("gate") else ""
-            stg += f'<li><b>{E(s_["title"])}</b>{tags}<ul class="news">{"".join(it_h(i) for i in s_["run"])}</ul>{gt}</li>'
+            stg += node("work", str(n), E(s_["title"]) + tags, f'<ul class="fparts{" side" if s_.get("parallel") and len(s_["run"]) > 1 else ""}">{"".join(it_h(i) for i in s_["run"])}</ul>')
+            if s_.get("gate"):
+                stg += node("stop", svg(FI["stop"]), "You decide", f'<small>{E(s_["gate"]["ask"])}</small>')
         credits = "".join(f'<li><a href="{E(skills_by_name[n]["url"])}">{E(n)}</a> by {E(skills_by_name[n]["repo"].split("/")[0])} ({E(skills_by_name[n]["license"] or "see source")})</li>' for n in f["skills"] if n in skills_by_name)
         warn = ('<p class="note"><b>Please note:</b> parts of this workflow produce legal or financial drafts. Treat them as drafts for a qualified professional to review.</p>' if f.get("sensitive") else "")
         exd = os.path.join(ROOT, "orchestrations", f["slug"], "examples")
@@ -963,7 +1024,7 @@ def main():
 <div class="sp-head"><h1>{E(f["title"])}</h1><p class="lead">{E(f["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(f["audience"])}</span><span>{E(f["duration"])}</span><span>{len(f["stages"])} stages</span><span>{len(f["autopilots"])} autopilots</span></div></div>
 <div class="tlbig">{timeline(f)}</div>
 <div class="getbox" id="get"><h2>Get this workflow</h2>{flow_install(f, root)}</div>
-<div class="sp-grid"><div><h2 style="font-size:1.7rem">The stages</h2><ol class="rsteps">{stg}</ol>{warn}
+<div class="sp-grid"><div><h2 style="font-size:1.7rem">The stages</h2><ol class="flow">{node("you", svg(FI["you"]), "You give it your goal")}{stg}{node("done", svg(FI["done"]), "Your files and a saved STATE.md")}</ol>{warn}
 <p><b>Try this in Claude:</b></p><pre class="try">{E(f["first_prompt"])}</pre></div>
 <aside><div class="panel-box"><h3 style="font-size:1.2rem">How it behaves</h3><ul class="news"><li>Shows you the map first and waits for a yes</li><li>Saves progress to STATE.md after every stage</li><li>Stops at every decision</li><li>Never publishes, sends or spends for you</li></ul></div>
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
