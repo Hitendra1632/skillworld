@@ -187,7 +187,7 @@
     }
   ],
   "first_prompt": "Run the case-study-from-transcript autopilot. My product: <one sentence>. I will paste the customer transcript and tell you what the customer agreed to.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [
@@ -253,7 +253,7 @@
         "claude_ai": "Customize → Connectors, find HubSpot and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
         "chatgpt": "Settings → Plugins, pick HubSpot if it is listed, then Connect."
       },
       "privacy": "Reads the contacts, companies and deals you name."

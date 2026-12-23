@@ -110,7 +110,7 @@
     ]
   },
   "first_prompt": "Run the design-critique-fix-list autopilot. The screen is: <paste HTML or describe it>. Visitors are: <who>. They should: <one action>.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -189,7 +189,7 @@
         "claude_ai": "Customize → Connectors, find Figma and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http figma <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add figma --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http figma <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http figma <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http figma <url>`.",
         "chatgpt": "Settings → Plugins, pick Figma if it is listed, then Connect."
       },
       "privacy": "Reads the file or frame you link."

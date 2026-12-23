@@ -36,7 +36,7 @@
    "readout.md"
   ],
   "first_prompt": "Run the ab-test-readout autopilot. We changed <what you changed>. Results: <visitors and number of people who bought for each version>.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [],
@@ -115,7 +115,7 @@
      "claude_ai": "Customize \u2192 Connectors, find PostHog and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http posthog <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick PostHog if it is listed, then Connect."
     },
     "privacy": "Reads event, funnel and experiment totals for the period you choose."
@@ -141,7 +141,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-analytics <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
     },
     "privacy": "Reads traffic and event totals for the period you choose."
@@ -202,10 +202,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ab-test-readout.zip",
-  "bytes": 86114,
-  "sha256": "eb59ae634c35417612f51de27aab29683ac142bf2351c50e3cb1b7d0de6a82fe",
+  "bytes": 86245,
+  "sha256": "265bfc07068daa7e28b90c749cdcd452d0b1c7c6f183a7856b23a8ff63d0df18",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ab-test-readout.zip",
-  "conductor_sha256": "ba5f0fde3643ac3a11c7a4c15c1623ae798699eda470fff2f99590ab27943c5c",
+  "conductor_sha256": "2905073a82123452147c55d04cb4aa1db181cde8ebee2f3a333a28f2f2222295",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-test-readout.zip"
  },
  {
@@ -267,7 +267,7 @@
    "ad-set-final.md"
   ],
   "first_prompt": "Run the ad-creative-set autopilot. I am advertising: <product and price>. I will paste my customer reviews when asked.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -351,7 +351,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -377,7 +377,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-analytics <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
     },
     "privacy": "Reads traffic and event totals for the period you choose."
@@ -469,10 +469,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ad-creative-set.zip",
-  "bytes": 220192,
-  "sha256": "bc18dc26bb627151703765a0225bac965f77b1c5d0d478c938849459d0fe4746",
+  "bytes": 220328,
+  "sha256": "d7cd1bf03d14ff7dee0cd51aa891f1acac16a5414c4dc477daaaaf6fff7be1b3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ad-creative-set.zip",
-  "conductor_sha256": "3fd1816990decefb17caabe65a61199add0586d376087e5304fd79466f185075",
+  "conductor_sha256": "0f9d16f1acdd5200bdddaaf88cf623ce2f8d16df413dab02f164704c22d86f92",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative-set.zip"
  },
  {
@@ -1194,7 +1194,7 @@
    "second-opinion.md"
   ],
   "first_prompt": "Run the big-purchase-decision autopilot. I am thinking of buying: <item> and my options are: <list>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [],
@@ -1273,7 +1273,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the spreadsheets you name."
@@ -1328,10 +1328,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/big-purchase-decision.zip",
-  "bytes": 237224,
-  "sha256": "90737ad083148aa5aba36efeaf68d6b691f008c47e139e5ae518b75117d303f2",
+  "bytes": 237290,
+  "sha256": "c1b7539b70c782ce333c90776b5dfaa900145dc6ce2a963059e3e3b3840edec9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-big-purchase-decision.zip",
-  "conductor_sha256": "cafffbdc7e7d76c930d4d2c5d3a03aac10b1764699222033590c76a8d28564ef",
+  "conductor_sha256": "4775c3d539ce891ac805395bbadbb462398c48f4dace572b05af7671cee0fc02",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/big-purchase-decision.zip"
  },
  {
@@ -1378,7 +1378,7 @@
    "poster.pdf"
   ],
   "first_prompt": "Run the brand-kit autopilot for: <my business>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "design-and-brand",
   "difficulty": "starter",
   "related": [
@@ -1470,7 +1470,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -1494,7 +1494,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Figma and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http figma <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add figma --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http figma <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http figma <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http figma <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Figma if it is listed, then Connect."
     },
     "privacy": "Reads the file or frame you link."
@@ -1585,10 +1585,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/brand-kit.zip",
-  "bytes": 2882410,
-  "sha256": "a04a1490d2f6126d731acb7ab299d6bc9b5f9f023ee98a1539118d357378816d",
+  "bytes": 2882535,
+  "sha256": "005c947fcc99485812e15cdae8ed70d19c82e1e241d9518b7d308915376f535b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-brand-kit.zip",
-  "conductor_sha256": "252f60c773c6e820648afed6cf9671f8120f0e541af0c486f7fc4b492361a128",
+  "conductor_sha256": "3b4917881acd37ca50cf14af833f7f459ad9d5e6cddbb815b70fec428ae70c83",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/brand-kit.zip"
  },
  {
@@ -1838,7 +1838,7 @@
    "verification.md"
   ],
   "first_prompt": "Run the bug-to-fix-with-tests autopilot. The bug is: <what goes wrong>. The code is in <folder> and the tests run with <command>.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -1955,7 +1955,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http sentry <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
     },
     "privacy": "Reads error reports for this project in the period you choose."
@@ -2016,10 +2016,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/bug-to-fix-with-tests.zip",
-  "bytes": 62573,
-  "sha256": "b44079fef8edae7fb9d28fcfdda3d6ade23004b7872bd5b55347e7342d4ed0af",
+  "bytes": 62633,
+  "sha256": "49555098fb2ee0264ef9d270a7e4ab3e8040c5d506f146c38ff475a27fcf4411",
   "conductor_zip": "dist/autopilots/conductors/autopilot-bug-to-fix-with-tests.zip",
-  "conductor_sha256": "c2f44e98e7838e1cabea9ffcbac257321071c7e45bab6c4ba8906bbf1817735c",
+  "conductor_sha256": "ac904936a7ca874125cbedb0f2f2a317ef6908f9c794dbb79531b6e09a63c149",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/bug-to-fix-with-tests.zip"
  },
  {
@@ -2076,7 +2076,7 @@
    "case-study-posts.md"
   ],
   "first_prompt": "Run the case-study-from-transcript autopilot. My product: <one sentence>. I will paste the customer transcript and tell you what the customer agreed to.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [
@@ -2193,7 +2193,7 @@
      "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
     },
     "privacy": "Reads the contacts, companies and deals you name."
@@ -2283,10 +2283,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/case-study-from-transcript.zip",
-  "bytes": 177986,
-  "sha256": "491ddc747e0fe9900161c5dd53c1b108db008019ff13fe66955903a5ec5087b2",
+  "bytes": 178047,
+  "sha256": "06ad918036158288153a70c5ced7de01edf4e1379d8133027e5aa4995c522ef5",
   "conductor_zip": "dist/autopilots/conductors/autopilot-case-study-from-transcript.zip",
-  "conductor_sha256": "032f6633411dbefa55db394f68822959f6f1e4831a233df88cb3ff67e154b87e",
+  "conductor_sha256": "5c48de528567cd511c426ec6631f40fcaf3158d53f2deef53bc29d486daebe95",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
  },
  {
@@ -2325,7 +2325,7 @@
    "eval-report.md"
   ],
   "first_prompt": "Run the chatbot-over-my-docs autopilot on: <folder of documents>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "data-and-ml",
   "difficulty": "standard",
   "related": [
@@ -2403,7 +2403,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Notion and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http notion <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Notion if it is listed, then Connect."
     },
     "privacy": "Reads only the pages you name."
@@ -2430,7 +2430,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -2455,7 +2455,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Confluence and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http confluence <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add confluence --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http confluence <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http confluence <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http confluence <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Confluence if it is listed, then Connect."
     },
     "privacy": "Reads only the spaces you name."
@@ -2567,10 +2567,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/chatbot-over-my-docs.zip",
-  "bytes": 116124,
-  "sha256": "aa026c5e8b58f5f98ab7f2bd2d8e2fc22f36823c98a23c6e7ea8465776937748",
+  "bytes": 116314,
+  "sha256": "bbd3f44176c66c099c2e54859856f7e28bbd1ffb695c2c1119225c2417c637a7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-chatbot-over-my-docs.zip",
-  "conductor_sha256": "3422904ff16a7c3ba85c021b398209bd25cefbdb6e1f02fb01cc8b9007ba35b3",
+  "conductor_sha256": "2ca3f3db3d95e51a4c2d6c18fc3ad0b2a9101058c1c3ea60cff601d870deeea9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/chatbot-over-my-docs.zip"
  },
  {
@@ -2607,7 +2607,7 @@
    "decision-memo.docx"
   ],
   "first_prompt": "Run the choose-between-job-offers autopilot. My offers are: <paste each offer>. Savings and who depends on me (optional): <...>. Deadline (optional): <...>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "get-hired",
   "difficulty": "starter",
   "related": [
@@ -2686,7 +2686,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http gmail <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
     },
     "privacy": "Reads the threads you name."
@@ -2713,7 +2713,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -2786,10 +2786,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/choose-between-job-offers.zip",
-  "bytes": 244656,
-  "sha256": "7bd6e2ae89c9fa607d67819ed13e37c188949e0940564f9f1fd5ea890898ec18",
+  "bytes": 244781,
+  "sha256": "baa27f38d3ba51e83b8cee38e9a1f9f7467b6ca9674dbcb760e3b46e8510238a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-choose-between-job-offers.zip",
-  "conductor_sha256": "028b9459b483b5f33c921899be052c1862c759297af41c30ceb1659f5d4eafea",
+  "conductor_sha256": "520b3992c75877ca73e07f5027e9823c180c46d9fd676e657fffac17c1f75943",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/choose-between-job-offers.zip"
  },
  {
@@ -2827,7 +2827,7 @@
    "dataset-card.md"
   ],
   "first_prompt": "Run the clean-a-messy-dataset autopilot on: <file or table>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "data-and-ml",
   "difficulty": "standard",
   "related": [
@@ -2907,7 +2907,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the spreadsheets you name."
@@ -2962,7 +2962,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Airtable and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http airtable <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add airtable --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http airtable <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http airtable <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http airtable <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Airtable if it is listed, then Connect."
     },
     "privacy": "Reads only the base and table you name."
@@ -3048,10 +3048,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/clean-a-messy-dataset.zip",
-  "bytes": 80503,
-  "sha256": "d4436a303b79b0e4fac20acd30501c3594bd2ad5d28c8299f4a6b85c8858f0d1",
+  "bytes": 80631,
+  "sha256": "4096d3d5266749da476f72cf59c57cf11f632f2dbabacb9d0422147b218ef7b4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-clean-a-messy-dataset.zip",
-  "conductor_sha256": "49f7e7205e1609119b9a65112b1d9efe48c240d5959d7b682e9e6e2378d4b7bb",
+  "conductor_sha256": "9e1874161a05fa67a75536aeb7006e27a2b6ff669592321c15b2037fef94b8c7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/clean-a-messy-dataset.zip"
  },
  {
@@ -3117,7 +3117,7 @@
    "call-script-and-objections.md"
   ],
   "first_prompt": "Run the cold-outreach-kit autopilot. I sell: <what you sell> and I want to reach: <job title and company type>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -3201,7 +3201,7 @@
      "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
     },
     "privacy": "Reads the contacts, companies and deals you name."
@@ -3225,7 +3225,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http gmail <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
     },
     "privacy": "Reads the threads you name.",
@@ -3310,10 +3310,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/cold-outreach-kit.zip",
-  "bytes": 170563,
-  "sha256": "5de80da6121eba0dac248035a349e396d999803f4f6549e60c5fc7f0bd5e9adc",
+  "bytes": 170683,
+  "sha256": "82fef453affce49139fb4525e9b13bfd574e7f62a0654980d6cc54e86a256a70",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cold-outreach-kit.zip",
-  "conductor_sha256": "6d9e6dfc8a60e2b1cb26b21080effc013a736a4ccd611bee7feb2ed42b178749",
+  "conductor_sha256": "91d500b31ecffa48bb241b3ad47656c5b7612554b962db667ce303a023d6cdb9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
  },
  {
@@ -3349,7 +3349,7 @@
    "battlecard.md"
   ],
   "first_prompt": "Run the competitor-teardown autopilot. My product is: <describe it>. The competitors are: <names and what you know>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -3442,7 +3442,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -3466,7 +3466,7 @@
      "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
     },
     "privacy": "Reads the contacts, companies and deals you name."
@@ -3538,10 +3538,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/competitor-teardown.zip",
-  "bytes": 109068,
-  "sha256": "fcbd770864729f86188ad16f0a1af32c537283943822f01040030d664e17410f",
+  "bytes": 109195,
+  "sha256": "43d97e5c636a0e20b3faa4525af8da471dc9978b0e03a6c2168d12f8a5822e56",
   "conductor_zip": "dist/autopilots/conductors/autopilot-competitor-teardown.zip",
-  "conductor_sha256": "faebee85ff8e86d2b908a23f7e7277b8b1b5f552bbabfc41649e7eb4dd7c2fda",
+  "conductor_sha256": "a37619352e615a98ca2800001262183bd01d60e46363ddac6f1d38c2ae6bd2f1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
  },
  {
@@ -3610,7 +3610,7 @@
    "image-briefs.md"
   ],
   "first_prompt": "Run the content-week autopilot for: <topic and audience>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "market-and-grow",
   "difficulty": "standard",
   "featured": false,
@@ -3710,7 +3710,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -3734,7 +3734,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Notion and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http notion <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Notion if it is listed, then Connect."
     },
     "privacy": "Reads only the pages you name."
@@ -3760,7 +3760,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Buffer and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http buffer <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add buffer --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http buffer <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http buffer <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http buffer <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Buffer if it is listed, then Connect."
     },
     "privacy": "Reads your recent posts; saves drafts only.",
@@ -3889,10 +3889,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/content-week.zip",
-  "bytes": 459067,
-  "sha256": "27b4bffd04aa70822029f7facf07d2d3744771456337f1fc1bc5ddf6c031f72e",
+  "bytes": 459253,
+  "sha256": "1e080b3dd21384a9ff23958e390a2056c7c00a05d0f1a257f06ef4e2e861dd19",
   "conductor_zip": "dist/autopilots/conductors/autopilot-content-week.zip",
-  "conductor_sha256": "7245023070418542154dfb54bd145401716efb7d9eda50efce1fe9987b96f1e6",
+  "conductor_sha256": "bbd2c070e6978477804957014b505d530f93dc4d68c1f3ccf41a88087cc9cb1a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
  },
  {
@@ -3933,7 +3933,7 @@
    "lesson-one-slides.pptx"
   ],
   "first_prompt": "Run the course-syllabus-and-slides autopilot. I teach: <topic> to <who the learners are>.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "study-and-teach",
   "difficulty": "starter",
   "related": [],
@@ -4012,7 +4012,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -4079,10 +4079,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/course-syllabus-and-slides.zip",
-  "bytes": 232611,
-  "sha256": "9f8a7d0f2cb1f2601fd2005a9562b003bc1b4497d2694b2363974e6434a685c3",
+  "bytes": 232677,
+  "sha256": "454f7e6a7b52875e3034abc26bede55bd416d4a8f220e6717163882e381e8bca",
   "conductor_zip": "dist/autopilots/conductors/autopilot-course-syllabus-and-slides.zip",
-  "conductor_sha256": "d9cbfe6095f9166071b70ae364325758e9c3a6bbe54730075c11fafae0f75977",
+  "conductor_sha256": "65418e58e7ab448c4f78b2fb042308d0040d061eec9a0051b612f8ae95b59ff8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/course-syllabus-and-slides.zip"
  },
  {
@@ -4128,7 +4128,7 @@
    "followup-questionnaire.md"
   ],
   "first_prompt": "Run the customer-interview-kit autopilot. I am building: <describe your idea> and I want to talk to: <who>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "start-and-validate",
   "difficulty": "starter",
   "related": [
@@ -4204,7 +4204,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -4228,7 +4228,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Notion and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http notion <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Notion if it is listed, then Connect."
     },
     "privacy": "Reads only the pages you name."
@@ -4302,10 +4302,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-interview-kit.zip",
-  "bytes": 114378,
-  "sha256": "a381da97c8117bb59634702f3bfcae27b4112b033f1ca7b7101240b49d078fa3",
+  "bytes": 114504,
+  "sha256": "4d6694992b4f475d121a35f6bdfd93e79c0f527d23dcb083a2700e4d3c6d9f66",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-interview-kit.zip",
-  "conductor_sha256": "8f3861bea84101ec053c7bc38f308cba83af5b65544a679252fc057b4fe14864",
+  "conductor_sha256": "c4651096c9cfd641eddb7a7f51b864913cbd4983503d7c9af836c8b435423dab",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
  },
  {
@@ -4583,7 +4583,7 @@
    "board-deck.pptx"
   ],
   "first_prompt": "Run the data-to-board-deck autopilot. The question is: <my question>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "work-with-data",
   "difficulty": "standard",
   "featured": false,
@@ -4677,7 +4677,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the spreadsheets you name."
@@ -4703,7 +4703,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http stripe <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
     },
     "privacy": "Reads charges, subscriptions and invoices for the period you choose."
@@ -4771,10 +4771,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/data-to-board-deck.zip",
-  "bytes": 548010,
-  "sha256": "9a919f3dc53e5adf703f21d637ce723545e551b85890abea757552aac8996fe5",
+  "bytes": 548136,
+  "sha256": "701492b72de98f18c0f92bfcedb5b15cbb7db72ef77760d188125271ad77b4cd",
   "conductor_zip": "dist/autopilots/conductors/autopilot-data-to-board-deck.zip",
-  "conductor_sha256": "6d894e4532fe10ae0cb5a82b320819bf63703150cbc92596cf57583c96d12799",
+  "conductor_sha256": "f8e4e1d00f289da18bd4936aa075f0f481c9a1e0c82d54ed2af28b9d572475a4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-to-board-deck.zip"
  },
  {
@@ -4818,7 +4818,7 @@
    "watch-report.md"
   ],
   "first_prompt": "Run the deploy-my-app autopilot for: <my app folder and where I want it to run>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "run-in-production",
   "difficulty": "standard",
   "related": [
@@ -4968,7 +4968,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http sentry <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
     },
     "privacy": "Reads error reports for this project in the period you choose."
@@ -5055,10 +5055,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/deploy-my-app.zip",
-  "bytes": 108947,
-  "sha256": "a4c7a77b19cc87883e92ba2bef1f9c6a4d718c9fcb28b4a8c8f11dc2ce15b0c2",
+  "bytes": 109007,
+  "sha256": "5e4eec69756c6dc8bf40c41f489fdfbea8fb5e08795bc04b4467a79c4f0c80fe",
   "conductor_zip": "dist/autopilots/conductors/autopilot-deploy-my-app.zip",
-  "conductor_sha256": "76d917472c6696bb1352f82f722f09b009e405f49e19fe6596cf40c8834144b0",
+  "conductor_sha256": "bcad1a47fd07c3c3b267abc6623f25f11b65d8b16b492569e717e7f2c35e00e0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/deploy-my-app.zip"
  },
  {
@@ -5104,7 +5104,7 @@
    "fix-list.md"
   ],
   "first_prompt": "Run the design-critique-fix-list autopilot. The screen is: <paste HTML or describe it>. Visitors are: <who>. They should: <one action>.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -5184,7 +5184,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Figma and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http figma <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add figma --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http figma <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http figma <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http figma <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Figma if it is listed, then Connect."
     },
     "privacy": "Reads the file or frame you link."
@@ -5261,10 +5261,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/design-critique-fix-list.zip",
-  "bytes": 2345260,
-  "sha256": "8365d587761275ace39bf39580fca928d367f87863971084d4d6311d69b35f76",
+  "bytes": 2345319,
+  "sha256": "4b57278389072ba9e717471255314e57ef96f51f434ac525f7d604b566fc25bc",
   "conductor_zip": "dist/autopilots/conductors/autopilot-design-critique-fix-list.zip",
-  "conductor_sha256": "3e2ec9e14e937f337b44f6f8fae3cd71d498c2f75a109f6c11301e596417ffdf",
+  "conductor_sha256": "a882da6dd7fee7158e4714c5ce071e61cefbc88a5ea8abfdcc4b2328211d4fe1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
  },
  {
@@ -5311,7 +5311,7 @@
    "export-report.md"
   ],
   "first_prompt": "Run the edit-talking-head-video autopilot on my recording: <full path to your video file>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -5400,7 +5400,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -5504,10 +5504,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/edit-talking-head-video.zip",
-  "bytes": 639727,
-  "sha256": "48a0a273a06893d3b099c1c418746a28f1d4023cd01cee232a97a15aa7a94655",
+  "bytes": 639793,
+  "sha256": "97a7990dfea515698c7c722cf1cc12c25ab09e73863b85ac59503ed8a3da67f3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-edit-talking-head-video.zip",
-  "conductor_sha256": "9524e2cd36527e08f8d66efc3c32fa3b79c220162e15f976229cc60b32cf551e",
+  "conductor_sha256": "49ebda5b763f29a527013235f5909c87c738931d00e0bf98e2fc0f287a7e9fb9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/edit-talking-head-video.zip"
  },
  {
@@ -5637,7 +5637,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http stripe <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
     },
     "privacy": "Reads charges, subscriptions and invoices for the period you choose."
@@ -5688,7 +5688,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the spreadsheets you name."
@@ -5760,10 +5760,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/financial-model-starter.zip",
-  "bytes": 229165,
-  "sha256": "822c7ae2ac17a43f16b54769e213f07fcb9cc0c9ddcd9dff4054bc10a004387b",
+  "bytes": 229291,
+  "sha256": "40a35109d43cb1af5a2700e8abd6d21bbbe84dc042db8775c43cca19ad8ecaf4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-financial-model-starter.zip",
-  "conductor_sha256": "65562110bb2c26b033c55f18938c1340ae04b6d05973e3fb59bec396087ea8ce",
+  "conductor_sha256": "9fa304d68eeea9aee1391d66d10a4a9ba1bf7dd80ff49e5610f8b5ca8842f6e0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
  },
  {
@@ -6064,7 +6064,7 @@
    "test-plan.md"
   ],
   "first_prompt": "Run the fix-signup-to-first-use autopilot. My product is: <what it does>, and after sign-up people <what happens next>.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -6145,7 +6145,7 @@
      "claude_ai": "Customize \u2192 Connectors, find PostHog and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http posthog <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick PostHog if it is listed, then Connect."
     },
     "privacy": "Reads event, funnel and experiment totals for the period you choose."
@@ -6169,7 +6169,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Microsoft Clarity and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http microsoft-clarity <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add microsoft-clarity --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http microsoft-clarity <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http microsoft-clarity <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http microsoft-clarity <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Microsoft Clarity if it is listed, then Connect."
     },
     "privacy": "Reads page and behaviour totals for the period you choose."
@@ -6195,7 +6195,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-analytics <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
     },
     "privacy": "Reads traffic and event totals for the period you choose."
@@ -6270,10 +6270,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/fix-signup-to-first-use.zip",
-  "bytes": 118422,
-  "sha256": "15722a41ac76d8948398e138bfd644e54231a8e685257681d869453e8601cb37",
+  "bytes": 118624,
+  "sha256": "8aae716111507e98653dda8698be57e9ec3eeaca7908445d5577d7093b9c5251",
   "conductor_zip": "dist/autopilots/conductors/autopilot-fix-signup-to-first-use.zip",
-  "conductor_sha256": "57a34b6c0f660c01ac0e56dfe6d694c299fdf8c73a901ecd31e3206ba6379f65",
+  "conductor_sha256": "c6cbd303397c978e8970653bb6d8316750be53c099438fab4748faef07bb4541",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fix-signup-to-first-use.zip"
  },
  {
@@ -6317,7 +6317,7 @@
    "how-it-was-made.md"
   ],
   "first_prompt": "Run the how-was-this-video-made autopilot. My reference video is at: <path to the file>. I want to make something similar about: <your topic>.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -6414,7 +6414,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -6496,10 +6496,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/how-was-this-video-made.zip",
-  "bytes": 123880,
-  "sha256": "a99c0ccc4c5deab793a0fc59b5becc0773a52c992f78153d26be1291a6e33842",
+  "bytes": 123946,
+  "sha256": "7796cf4d8cf6cde768b4236e4996ecce2d6492d9d765d570f27c50ced76e7491",
   "conductor_zip": "dist/autopilots/conductors/autopilot-how-was-this-video-made.zip",
-  "conductor_sha256": "57c556d778ca9e31fc89f2f18b6af6d7acb21ea4e16673c66a9f33401c1a84b0",
+  "conductor_sha256": "b1f28fa1117fc3793213048026b4eaa96ed245d91d859fa4572525104afcdfe8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/how-was-this-video-made.zip"
  },
  {
@@ -6539,7 +6539,7 @@
    "action-items.md"
   ],
   "first_prompt": "Run the incident-postmortem-kit autopilot. Here is the timeline of what happened: <paste your notes>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -6614,7 +6614,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http sentry <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
     },
     "privacy": "Reads error reports for this project in the period you choose."
@@ -6699,10 +6699,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/incident-postmortem-kit.zip",
-  "bytes": 62615,
-  "sha256": "483a08d84d65bcf8f3957b72dd32809c35d69dd4a7593982c01e9f5c951ccb1e",
+  "bytes": 62675,
+  "sha256": "772a19b988025f20436038f8aea9b92881ae560574a1194c1ed18ae495ba49cc",
   "conductor_zip": "dist/autopilots/conductors/autopilot-incident-postmortem-kit.zip",
-  "conductor_sha256": "aafe6883d8c63a199fdf95c075c67b062181f01075fae2878d80f8a4ef7b199a",
+  "conductor_sha256": "43ba0bde9a7734d6064bb0560c0bda375bcf5b5600d3ab5d1e0ffecb7c1959fd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/incident-postmortem-kit.zip"
  },
  {
@@ -6733,7 +6733,7 @@
    "onboarding-guide.md"
   ],
   "first_prompt": "Run the inherit-a-codebase autopilot for the project at: <path>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -6845,7 +6845,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http sentry <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
     },
     "privacy": "Reads error reports for this project in the period you choose."
@@ -6916,10 +6916,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/inherit-a-codebase.zip",
-  "bytes": 685740,
-  "sha256": "937f8d2362c532b75b7aad0af2c79d4f12fc721eceb9d3f79f8bd9188bccf82d",
+  "bytes": 685800,
+  "sha256": "351843b68015cfcf00c492ffc89265d393fd1d3022dac37760b55c257ab416f9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-inherit-a-codebase.zip",
-  "conductor_sha256": "8fedac8fb7e48bbde28fa7eb2e32344ef003ae86487179117f47d6f75e1b9d73",
+  "conductor_sha256": "8833d368b213dc6b2cad8f9a93b72e03b213882f2b0bfde480e222744e3d4c36",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
  },
  {
@@ -6960,7 +6960,7 @@
    "investor-update.pdf"
   ],
   "first_prompt": "Run the investor-update autopilot. Here are my numbers: <paste figures>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -7041,7 +7041,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http stripe <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
     },
     "privacy": "Reads charges, subscriptions and invoices for the period you choose."
@@ -7092,7 +7092,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the spreadsheets you name."
@@ -7162,10 +7162,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/investor-update.zip",
-  "bytes": 250962,
-  "sha256": "6f01bb3326723a197833bbe116d3acd4a57f54383d89308d3a204859d5a4b2ba",
+  "bytes": 251088,
+  "sha256": "7dbdfcb251be0327e63418842d4965d5e08aec85e90113a078a38c13962fdbbb",
   "conductor_zip": "dist/autopilots/conductors/autopilot-investor-update.zip",
-  "conductor_sha256": "cf6d516273a341909ef2acbea5c3fb47ac16cf40a3ea9a3d7d4a82a82c6093d9",
+  "conductor_sha256": "1f96254a5dd93591d7f22d034b53c1e6099b9872b3eacd0f333fa973acc9aa99",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/investor-update.zip"
  },
  {
@@ -7211,7 +7211,7 @@
    "publish-checklist.md"
   ],
   "first_prompt": "Run the landing-page-from-brief autopilot. My product is: <describe what it is, who it is for and what problem it solves>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -7301,7 +7301,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -7400,10 +7400,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/landing-page-from-brief.zip",
-  "bytes": 96858,
-  "sha256": "db9c03836632ba6e944b26eda4641b5674854089a61a1fe81434d25bcac20b3f",
+  "bytes": 96924,
+  "sha256": "b0b90f63ff2c882b0198f552ec4c3bd0f5273a6f41027a0204f2ed95e6f4571d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-landing-page-from-brief.zip",
-  "conductor_sha256": "d1e4187927339b8ca8435aaef73865bb845821d2496a70c1b7c673f5f1431a33",
+  "conductor_sha256": "eb15d0304f6dbba4ac3223724955c4f1e33964b176663fbcbbd7bceaf50c870a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/landing-page-from-brief.zip"
  },
  {
@@ -7448,7 +7448,7 @@
    "pitch-deck.pptx"
   ],
   "first_prompt": "Run the launch-a-product autopilot for: <describe my product>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -7573,7 +7573,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -7599,7 +7599,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http stripe <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
     },
     "privacy": "Reads charges, subscriptions and invoices for the period you choose."
@@ -7715,10 +7715,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-a-product.zip",
-  "bytes": 379495,
-  "sha256": "810c85643bea0606d3206b5bff201a6a100fb6a98b82fdd45c14188525e7fda4",
+  "bytes": 379621,
+  "sha256": "9395aa02aee63425276573120067f73da1b92b626ee4ba83dfd6b8a7b5fddd6c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-a-product.zip",
-  "conductor_sha256": "e19eca3e145ebe057d4016fd1acbcf1173f0bf4c3126c9a445f8fc67b105df4f",
+  "conductor_sha256": "2337afc2a31586ab2cc48a8aa1e813e1606ccd5524eef78bfc67f4242c643949",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
  },
  {
@@ -7988,7 +7988,7 @@
    "promo-posts.md"
   ],
   "first_prompt": "Run the lead-magnet-and-signup-page autopilot. My business is: <what you sell and who buys it>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "market-and-grow",
   "difficulty": "starter",
   "related": [
@@ -8071,7 +8071,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -8097,7 +8097,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-analytics <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
     },
     "privacy": "Reads traffic and event totals for the period you choose."
@@ -8173,10 +8173,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/lead-magnet-and-signup-page.zip",
-  "bytes": 162181,
-  "sha256": "6062832b77bd2320acc8f95444e5d59be04c785a5e940ade1ef1452bdcdd5223",
+  "bytes": 162317,
+  "sha256": "8898173979f11d0a0ca2273e62ef46f5c55834909e6b8328bda2061c29ebdbae",
   "conductor_zip": "dist/autopilots/conductors/autopilot-lead-magnet-and-signup-page.zip",
-  "conductor_sha256": "31a8f084a30407a5520616f15064f8ba122556f2ee80cc8ba0fc243ed2d4093f",
+  "conductor_sha256": "a3604b8b2de7a996ce1c6893cea54cb38fb020f5878fee8b5077ff603b120f43",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/lead-magnet-and-signup-page.zip"
  },
  {
@@ -8227,7 +8227,7 @@
    "post-text.md"
   ],
   "first_prompt": "Run the long-video-to-shorts autopilot. My long video is: <YouTube link or full file path>. I will say where I will post the clips when asked.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -8344,7 +8344,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -8442,10 +8442,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/long-video-to-shorts.zip",
-  "bytes": 117551,
-  "sha256": "899da741f1b3f7fa7eb82e0deba958f7ca22201d95f1ae57ef3fed616086a05b",
+  "bytes": 117617,
+  "sha256": "ce60c403076b863fe04f12b172c57591043042d7aafa41287b885a266c9dae7b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-long-video-to-shorts.zip",
-  "conductor_sha256": "bc6e5208b9b89c31be64447770363aa80684a23d8efb5d96c5a443a462f2b702",
+  "conductor_sha256": "d7cd38ca5cdc37a67ebcec4c6dd545a16cc4614df15a02ca6567c08f03e4532f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/long-video-to-shorts.zip"
  },
  {
@@ -8707,7 +8707,7 @@
    "final.md"
   ],
   "first_prompt": "Run the make-writing-human autopilot on this text: <paste text>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "write-and-publish",
   "difficulty": "starter",
   "featured": false,
@@ -8783,7 +8783,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -8854,10 +8854,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/make-writing-human.zip",
-  "bytes": 438157,
-  "sha256": "a13cc028da689c27acca6dcdd74c2fcb9215f69e038187113964b062b12f3f02",
+  "bytes": 438223,
+  "sha256": "dda4e68b01026526da518d865a6fe331bdbd1e09e23b8b50dbfe35e3ca36fe70",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-writing-human.zip",
-  "conductor_sha256": "0f31ff21de5b8ba302fcc68a832f46ad34cc3d0de36dc93d0c36c438ed0ac31e",
+  "conductor_sha256": "17e0616578553eeef0f90748ce17a85540e6816733acfc7e361344b13d06dce1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-writing-human.zip"
  },
  {
@@ -8894,7 +8894,7 @@
    "report.md"
   ],
   "first_prompt": "Run the messy-spreadsheet-to-report autopilot. My file is <path>. I want to know: <your question>.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [
@@ -8976,7 +8976,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the spreadsheets you name."
@@ -9048,10 +9048,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/messy-spreadsheet-to-report.zip",
-  "bytes": 242521,
-  "sha256": "d1f12862dfa57f5accb092f9d93dd55f6c2450f6c32aba35e65d3a65b0781068",
+  "bytes": 242587,
+  "sha256": "b72f0491e1b46af2b6677031762ba8c1bbace3fcc3a40f92cfc6a627c45df6ad",
   "conductor_zip": "dist/autopilots/conductors/autopilot-messy-spreadsheet-to-report.zip",
-  "conductor_sha256": "d895ba85a9800325e48f0a3e52d96a6b4193822bea5d40cef8c4dbf59704535b",
+  "conductor_sha256": "31036b95f1e9e3f0fe5000cd5ad38b314144d80bd405c73cadd432a5e45ee324",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/messy-spreadsheet-to-report.zip"
  },
  {
@@ -9095,7 +9095,7 @@
    "fix-report.md"
   ],
   "first_prompt": "Run the mobile-app-health-check autopilot for: <my app folder>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "ship-mobile-apps",
   "difficulty": "standard",
   "related": [
@@ -9194,7 +9194,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http sentry <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
     },
     "privacy": "Reads error reports for this project in the period you choose."
@@ -9280,10 +9280,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/mobile-app-health-check.zip",
-  "bytes": 103341,
-  "sha256": "3ca43cb35cc91071de13ffa8e19256f525b589d0ae32ef798ad8d64f0e74b859",
+  "bytes": 103401,
+  "sha256": "24e767fe473f4369c106ac2289e3190451ee9738ccfd1ab98ee23bfff429a8aa",
   "conductor_zip": "dist/autopilots/conductors/autopilot-mobile-app-health-check.zip",
-  "conductor_sha256": "94b43002511787069debbe85cface0e099f4298112643fb40654d5bbc9b1096c",
+  "conductor_sha256": "36c725fd330a10c2ec0049f56bcac86b16e762d3271f40412dec9a4eccbcdfdd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/mobile-app-health-check.zip"
  },
  {
@@ -9324,7 +9324,7 @@
    "nda.docx"
   ],
   "first_prompt": "Run the nda-and-contract-starter autopilot: <who the two sides are and what you want to share>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "law-and-money",
   "difficulty": "starter",
   "related": [
@@ -9396,7 +9396,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -9422,7 +9422,7 @@
      "claude_ai": "Customize \u2192 Connectors, find DocuSign and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http docusign <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add docusign --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http docusign <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http docusign <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http docusign <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick DocuSign if it is listed, then Connect."
     },
     "privacy": "Creates drafts only. Nothing is sent for signature.",
@@ -9495,10 +9495,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/nda-and-contract-starter.zip",
-  "bytes": 217822,
-  "sha256": "3e0406506e52fcdbcfd44b75474e882d469d509f62cffcc01efa0d47825f49d9",
+  "bytes": 217950,
+  "sha256": "fe0a5d3d8b96451dffbaaabf3ea89bb43f75071ea0594461ff0822ae57e13471",
   "conductor_zip": "dist/autopilots/conductors/autopilot-nda-and-contract-starter.zip",
-  "conductor_sha256": "0cb4676a6dd39b3d39dce30c1309f60c011b83091f6ebf236f2f9c626cbecb24",
+  "conductor_sha256": "10d2e6827fe2470cc8755db672cc42f4f60aea20ef9707eb7942def0b9f60ac4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/nda-and-contract-starter.zip"
  },
  {
@@ -9538,7 +9538,7 @@
    "week-plan.md"
   ],
   "first_prompt": "Run the plan-my-week autopilot. Here is everything on my to-do list, in any order: <paste it here>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [],
@@ -9614,7 +9614,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Calendar and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-calendar --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-calendar <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Calendar if it is listed, then Connect."
     },
     "privacy": "Reads events in the dates you choose."
@@ -9641,7 +9641,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Linear and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http linear <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Linear if it is listed, then Connect."
     },
     "privacy": "Reads your open tasks in the project you name."
@@ -9700,10 +9700,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/plan-my-week.zip",
-  "bytes": 59426,
-  "sha256": "324dee3748e77b6c8150c45d1f32715bff4a1761d6b0b488fd2c45a63beae208",
+  "bytes": 59555,
+  "sha256": "9944a99ef1a7df02c32d57da29337ebaf12717b5b7ec534a3eb0c4020e98abb6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-plan-my-week.zip",
-  "conductor_sha256": "3c16e632a34a3e07b64a8b0af0636f01f3d2c2aeaa63be97af7357bc17f9b48d",
+  "conductor_sha256": "c72045ee10ba071e7148f2e06ecbfcea618ca0d38519f431f2c703c9beed6d7e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/plan-my-week.zip"
  },
  {
@@ -9744,7 +9744,7 @@
    "show-notes-final.md"
   ],
   "first_prompt": "Run the podcast-episode-kit autopilot. My show: <name and who it is for>. I will paste the episode transcript when asked.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -9841,7 +9841,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -9941,10 +9941,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/podcast-episode-kit.zip",
-  "bytes": 165099,
-  "sha256": "ed324c88d9cc1c66242f23c963807134c2960b7f7c575d89587f0513b5de1b4c",
+  "bytes": 165165,
+  "sha256": "947cd2284a95e3498f29a51bb165828d822a122b5768e0ce9bad2ca48e12dea7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-podcast-episode-kit.zip",
-  "conductor_sha256": "0cb175b970e07a07bea8bc80ad31161749dfaf03068bc7fff1a971387ed29211",
+  "conductor_sha256": "e376d224cd25b4dcd50a977cc764d8910e50a510346317d0a237fd389bb620b0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/podcast-episode-kit.zip"
  },
  {
@@ -9984,7 +9984,7 @@
    "portfolio-page-plan.md"
   ],
   "first_prompt": "Run the portfolio-case-study autopilot. My resume bullet is: <paste bullet>. I am applying for: <role>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "get-hired",
   "difficulty": "starter",
   "related": [
@@ -10072,7 +10072,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -10155,10 +10155,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/portfolio-case-study.zip",
-  "bytes": 317061,
-  "sha256": "b75ec870f6c962869d4c649cb23be44c5408acee32648c83e6c4b85c1b663c7d",
+  "bytes": 317127,
+  "sha256": "765c4f7c95d2f9f8914edac38d68223fd1702fe898f9cae5d5f8cc3a8d1b4fa1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-portfolio-case-study.zip",
-  "conductor_sha256": "590e0d40bf0fdaf33e63f7d04e45b879a6451074c941755c30299f2aff7bdd6a",
+  "conductor_sha256": "45a14b3d0cb7ada6cf473da35c4840cfeb23427be34f4eef53af49f94d82f234",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study.zip"
  },
  {
@@ -10199,7 +10199,7 @@
    "pr-description.md"
   ],
   "first_prompt": "Run the pr-review-and-cleanup autopilot. The change is <branch or files>. It is meant to <goal>. The code is in <folder>. Tests run with <command>.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "build-software",
   "difficulty": "standard",
   "related": [
@@ -10307,7 +10307,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http sentry <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
     },
     "privacy": "Reads error reports for this project in the period you choose."
@@ -10368,10 +10368,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/pr-review-and-cleanup.zip",
-  "bytes": 74378,
-  "sha256": "226bcc9b8b356b9ed08322f73192cacbe850111a30c78b8cd7e900b28d39575b",
+  "bytes": 74438,
+  "sha256": "826f1b3aef1da33838702915d742523ab2ff59453cb74f08b98348463a6d0e79",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pr-review-and-cleanup.zip",
-  "conductor_sha256": "2120279b6734598f6e0c8aa59ff673d1660f316a53dfa8b4a8c3c9e1033b5b51",
+  "conductor_sha256": "9c0a14f28388742abc07b47d95fa4c3bc9dd652c7d7f461724395fbfef660ef7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pr-review-and-cleanup.zip"
  },
  {
@@ -10422,7 +10422,7 @@
    "rice-priorities.md"
   ],
   "first_prompt": "Run the prd-from-rough-idea autopilot. My idea is: <describe it, however rough>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -10526,7 +10526,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Notion and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http notion <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Notion if it is listed, then Connect."
     },
     "privacy": "Reads only the pages you name."
@@ -10553,7 +10553,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Linear and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http linear <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Linear if it is listed, then Connect."
     },
     "privacy": "Reads your open tasks in the project you name."
@@ -10579,7 +10579,7 @@
      "claude_ai": "Customize \u2192 Connectors, find PostHog and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http posthog <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick PostHog if it is listed, then Connect."
     },
     "privacy": "Reads event, funnel and experiment totals for the period you choose."
@@ -10652,10 +10652,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/prd-from-rough-idea.zip",
-  "bytes": 72878,
-  "sha256": "c69645fadfdbc53a8ba186132c1c8e30ffbc4a974832df544b039083ef8e0902",
+  "bytes": 73059,
+  "sha256": "f3bc03274f925107a81f3bb6b8a3d6d5bc3e51d4a777c7a4d1972231eaa1f3e9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prd-from-rough-idea.zip",
-  "conductor_sha256": "3816d50a58b5c09d9a201061f8d79b3011dec659df24cde7e8508263668e350a",
+  "conductor_sha256": "a3163b9c7d4ff5f15aace849a8ddf8381cadfd92815f12c2d89993b3f0b1f2fe",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prd-from-rough-idea.zip"
  },
  {
@@ -10918,7 +10918,7 @@
    "price-test-plan.md"
   ],
   "first_prompt": "Run the pricing-page autopilot. My product is: <describe what you sell and who buys it>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -10994,7 +10994,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http stripe <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
     },
     "privacy": "Reads charges, subscriptions and invoices for the period you choose."
@@ -11020,7 +11020,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-analytics <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
     },
     "privacy": "Reads traffic and event totals for the period you choose."
@@ -11093,10 +11093,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/pricing-page.zip",
-  "bytes": 147645,
-  "sha256": "1d5e1766f83cf88c39421b179f3d9d925f8b3b7e9c66e318e27f9c3a037449fb",
+  "bytes": 147775,
+  "sha256": "84d1e9590f179cd6528824b1e9b281d57103d504c76cb1ea0411ff4380322cd3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pricing-page.zip",
-  "conductor_sha256": "86f0d3a62ed5cd90a2a1e708ed743d9dedcfe3546e7c5b99c0fae83bbef45c56",
+  "conductor_sha256": "499b7e37a0c20d14bf24cf537be314ab8f6acef0e9e55aa81c6e93ec73e8028e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
  },
  {
@@ -11360,7 +11360,7 @@
    "meeting-plan.md"
   ],
   "first_prompt": "Run the prospect-list-to-first-meetings autopilot for: <what I sell and who buys it>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -11443,7 +11443,7 @@
      "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
     },
     "privacy": "Reads the contacts, companies and deals you name."
@@ -11467,7 +11467,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http gmail <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
     },
     "privacy": "Reads the threads you name.",
@@ -11494,7 +11494,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Calendar and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-calendar --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-calendar <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Calendar if it is listed, then Connect."
     },
     "privacy": "Reads events in the dates you choose."
@@ -11570,10 +11570,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/prospect-list-to-first-meetings.zip",
-  "bytes": 175469,
-  "sha256": "b09b4dd021ec80bf38502b7f01c5d63a57679f19d09421de99cf1f874bf0451c",
+  "bytes": 175658,
+  "sha256": "5b5732286b65d3d3c8d4f17569b82abd136c02db744cf627bc0f50068755aa2f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prospect-list-to-first-meetings.zip",
-  "conductor_sha256": "b76391973f54a1c5c8ba7e8ffe753ca0e6d074e4a45e888c3720f8e1e9f72dfa",
+  "conductor_sha256": "318e07d73d0ac13560960bbbc9b699b0383acdfda668a5b19702eb250ee96bff",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prospect-list-to-first-meetings.zip"
  },
  {
@@ -11629,7 +11629,7 @@
    "ten-pieces.md"
   ],
   "first_prompt": "Run the repurpose-one-into-ten autopilot. I post on: <platforms>. I will paste the piece I want to reuse.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -11714,7 +11714,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -11740,7 +11740,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Buffer and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http buffer <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add buffer --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http buffer <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http buffer <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http buffer <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Buffer if it is listed, then Connect."
     },
     "privacy": "Reads your recent posts; saves drafts only.",
@@ -11856,10 +11856,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/repurpose-one-into-ten.zip",
-  "bytes": 170482,
-  "sha256": "f460e3b425a2e72b3c37ce2fa6f8a1e44c5cf6df6ea7866d907dc6420a714322",
+  "bytes": 170608,
+  "sha256": "553260791fa053817f4933df3eecf2f1b77e0c562d205e2f66400d95f7fc96dc",
   "conductor_zip": "dist/autopilots/conductors/autopilot-repurpose-one-into-ten.zip",
-  "conductor_sha256": "b5018b326614e6489fdd0f331d24359270bd72264f018798e29eaf7026a3e309",
+  "conductor_sha256": "82736f5eb2431ea2e9c4a31055b4f0424348a43fbe8313ad5a939c4c3e403cea",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
  },
  {
@@ -11907,7 +11907,7 @@
    "talk-slides.pptx"
   ],
   "first_prompt": "Run the research-paper autopilot for the topic: <my topic>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "study-and-teach",
   "difficulty": "standard",
   "featured": false,
@@ -12019,7 +12019,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -12111,10 +12111,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/research-paper.zip",
-  "bytes": 292111,
-  "sha256": "1504845686441cb2790a2787284064cf396214d51595fb84a14e9db6f01178a6",
+  "bytes": 292177,
+  "sha256": "74d38a7784b62b5029a448a3e69cde0679d76596588bc2bba3c55c0875283199",
   "conductor_zip": "dist/autopilots/conductors/autopilot-research-paper.zip",
-  "conductor_sha256": "a3df34c75c3b200641e36fb3c7818f713ef5ab0898476450ff531f9b1e3ef979",
+  "conductor_sha256": "cb44ee5354f052adf67eec7f71f4830a33d4da36f2c56a1e3bc1317707a9f281",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
  },
  {
@@ -12413,7 +12413,7 @@
    "application-final.md"
   ],
   "first_prompt": "Run the scholarship-or-grant-application autopilot. The prompt and rules are: <paste them>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "study-and-teach",
   "difficulty": "standard",
   "related": [
@@ -12487,7 +12487,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -12556,10 +12556,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/scholarship-or-grant-application.zip",
-  "bytes": 343627,
-  "sha256": "edeb4dc7cecc7c5a08ae5bfe4071954b5e1a5ebec6d487c3c4bf8770d2cae35f",
+  "bytes": 343693,
+  "sha256": "2a50246782292a4b4626401323c8084e9ea7505f53cd0eb40ddf10a6a71b1a7f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-scholarship-or-grant-application.zip",
-  "conductor_sha256": "a189774fcfee1c34cb43e2e9bb9ceb0ad2c5343ebd987d4c45deb426670310a9",
+  "conductor_sha256": "78faf9574b588bdff8cd590f8d4794340cb7eb840226222f3585bf20f70ce3f6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/scholarship-or-grant-application.zip"
  },
  {
@@ -12824,7 +12824,7 @@
    "article-schema.json"
   ],
   "first_prompt": "Run the seo-article-from-keyword autopilot. My keyword is: <search phrase>. My business: <one sentence>.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -12936,7 +12936,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-analytics <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
     },
     "privacy": "Reads traffic and event totals for the period you choose."
@@ -13009,10 +13009,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-article-from-keyword.zip",
-  "bytes": 115121,
-  "sha256": "3341101baf88da1481c4d9a906509de3d7fddaa00156c01ec3176bcda43e0a8a",
+  "bytes": 115191,
+  "sha256": "0c65a90d3a2990c525f40cc9f643f75c173f486a993e588c4c9a203eca5636c6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-article-from-keyword.zip",
-  "conductor_sha256": "4e80d9829eec40b089af555f8c71d7a59eb7e1d1de785479a0f221a5206234b3",
+  "conductor_sha256": "8cc60845d36723e8b245a201b8ed2732ab125fecd2dd9b6b0cc14f83c9966792",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-article-from-keyword.zip"
  },
  {
@@ -13056,7 +13056,7 @@
    "sitemap-notes.md"
   ],
   "first_prompt": "Run the seo-site-audit autopilot for: <my website address>. If you cannot open the site, still give me a plan from my description and say clearly what you could not check.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "market-and-grow",
   "difficulty": "standard",
   "featured": false,
@@ -13166,7 +13166,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-analytics <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
     },
     "privacy": "Reads traffic and event totals for the period you choose."
@@ -13190,7 +13190,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Microsoft Clarity and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http microsoft-clarity <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add microsoft-clarity --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http microsoft-clarity <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http microsoft-clarity <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http microsoft-clarity <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Microsoft Clarity if it is listed, then Connect."
     },
     "privacy": "Reads page and behaviour totals for the period you choose."
@@ -13274,10 +13274,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-site-audit.zip",
-  "bytes": 122100,
-  "sha256": "0b3fb314e26d942cd7236d04865072a614032b8f330752cc60e94e8fa632b550",
+  "bytes": 122241,
+  "sha256": "89a28b92569ae38be6a7fe691e78c2a3aec3138bc1289081f9d65864875ef61c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-site-audit.zip",
-  "conductor_sha256": "b28edfda77c68d71c9eadd97166868b51a2cb74b192968efc8a45b6ce0536ece",
+  "conductor_sha256": "76b5865e173ec0084b1a442a61e00cd0a390e9e26da915610607a2ee3425cbeb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
  },
  {
@@ -13315,7 +13315,7 @@
    "launch-checklist.md"
   ],
   "first_prompt": "Run the ship-a-feature autopilot for: <describe the feature>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "build-software",
   "difficulty": "standard",
   "featured": false,
@@ -13425,7 +13425,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Sentry and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http sentry <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Sentry if it is listed, then Connect."
     },
     "privacy": "Reads error reports for this project in the period you choose."
@@ -13452,7 +13452,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Linear and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http linear <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Linear if it is listed, then Connect."
     },
     "privacy": "Reads your open tasks in the project you name."
@@ -13551,10 +13551,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ship-a-feature.zip",
-  "bytes": 112458,
-  "sha256": "bdc20eed921a60c8ea421d31bb7c8374d42bae9d2764ed0ec8ac5f43e2aa2367",
+  "bytes": 112578,
+  "sha256": "ac2c0207a8a76498c4761b5f5feb8e393e1bfe5ab373266077d64728f9fd0044",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ship-a-feature.zip",
-  "conductor_sha256": "4731a9b513b9d2ff945725610dd5ea2fea29a84e4b6e5a476ff8a638d91cc0b4",
+  "conductor_sha256": "db9a886b3e4284ae6f3ee736662b1fbe46594767269125e841f4caf6522532a5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-feature.zip"
  },
  {
@@ -13909,7 +13909,7 @@
    "translation-notes.md"
   ],
   "first_prompt": "Run the translate-and-localize autopilot: <text> into <language>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -13980,7 +13980,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -14004,7 +14004,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Notion and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http notion <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Notion if it is listed, then Connect."
     },
     "privacy": "Reads only the pages you name."
@@ -14115,10 +14115,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/translate-and-localize.zip",
-  "bytes": 96278,
-  "sha256": "4f99f8b44e1e502ece1253c595d11ae970c6c92ea6bea087ba07a17117b1b331",
+  "bytes": 96404,
+  "sha256": "573113848f0b48020f92d0e7958ddd1595620f3696aa879b6639803fd5f149fa",
   "conductor_zip": "dist/autopilots/conductors/autopilot-translate-and-localize.zip",
-  "conductor_sha256": "dafd406168374e371700957473b724587c78182d42b7836a8ae5750bc410ad73",
+  "conductor_sha256": "d3c881514011861e1469340895430513aafb77341e00ed9040cba48a96b0147a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/translate-and-localize.zip"
  },
  {
@@ -14155,7 +14155,7 @@
    "task-drafts.md"
   ],
   "first_prompt": "Run the turn-meetings-into-actions autopilot on the attached transcript. The meeting was on <date>.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [
@@ -14258,7 +14258,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Calendar and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-calendar --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-calendar <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Calendar if it is listed, then Connect."
     },
     "privacy": "Reads events in the dates you choose."
@@ -14285,7 +14285,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Linear and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http linear <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Linear if it is listed, then Connect."
     },
     "privacy": "Reads your open tasks in the project you name.",
@@ -14358,10 +14358,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/turn-meetings-into-actions.zip",
-  "bytes": 58536,
-  "sha256": "185338635935d3050ac6b5cc40267eee4c81ae8638f1bf406ebb9a18f6b1515a",
+  "bytes": 58665,
+  "sha256": "55547797cdb30711744e06e9c4e0d7121bcd3a2daa6b51297b3e34cb6ed926a1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-turn-meetings-into-actions.zip",
-  "conductor_sha256": "2cac411bfebcbaff47627218288aab6e9ac3fc132827d15f59d73b630ae82886",
+  "conductor_sha256": "28c210e0b268a6a3f43bab53b1e8f84b4c951963206bd7ac46637b61eba0a368",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/turn-meetings-into-actions.zip"
  },
  {
@@ -14396,7 +14396,7 @@
    "research-readout.md"
   ],
   "first_prompt": "Run the user-research-synthesis autopilot. I was trying to find out: <your research question>. My notes are: <paste notes>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [
@@ -14493,7 +14493,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -14517,7 +14517,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Notion and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http notion <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Notion if it is listed, then Connect."
     },
     "privacy": "Reads only the pages you name."
@@ -14602,10 +14602,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/user-research-synthesis.zip",
-  "bytes": 83922,
-  "sha256": "eb2240606a04e58c2623a63919f65b3ca6d785b2f95562245328e4bba264c3e1",
+  "bytes": 84048,
+  "sha256": "5e1882826c1eccfac03c2afb2649ba04e3cf90cc41a8d1e9bfecc3465d482128",
   "conductor_zip": "dist/autopilots/conductors/autopilot-user-research-synthesis.zip",
-  "conductor_sha256": "cc650164e1c30147a121dfeb5083e0de8fc21a3db94a000c298dfc5e50ff5314",
+  "conductor_sha256": "6f345df54ef2dca0e7bbafb33df97e845ec4ad84c556fa6777ae7f5be3aff939",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/user-research-synthesis.zip"
  },
  {
@@ -14642,7 +14642,7 @@
    "validation-report.md"
   ],
   "first_prompt": "Run the validate-an-idea autopilot for: <my idea>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "start-and-validate",
   "difficulty": "standard",
   "featured": false,
@@ -14748,7 +14748,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -14774,7 +14774,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-analytics <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
     },
     "privacy": "Reads traffic and event totals for the period you choose."
@@ -14856,10 +14856,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/validate-an-idea.zip",
-  "bytes": 86264,
-  "sha256": "267c43ccbc1c9910f31dbfa0997d718a154ed0381aa074d3a57fd6718df67f08",
+  "bytes": 86400,
+  "sha256": "611e1e83d86061b735b29571a1ae0fe2d6e230b8f93f983115635a4a48658e22",
   "conductor_zip": "dist/autopilots/conductors/autopilot-validate-an-idea.zip",
-  "conductor_sha256": "29ff83558ef8b0ec7857c5379a7d4b3ea89761c604f146f362c6e0a99b31dbb7",
+  "conductor_sha256": "c962b10d4cb1bd99a1d4534db8f8878f4d6502fb046e13b7126a56a03bec2493",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/validate-an-idea.zip"
  },
  {
@@ -14901,7 +14901,7 @@
    "blog-post-final.md"
   ],
   "first_prompt": "Run the video-to-written-content autopilot. My talk or video is about: <topic>. I will paste the transcript when asked.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -15010,7 +15010,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -15098,10 +15098,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/video-to-written-content.zip",
-  "bytes": 175382,
-  "sha256": "01ad1e27f64fd4c268ee1cb3208122e3a70663c276543536139cd415d3648288",
+  "bytes": 175448,
+  "sha256": "3e56b7c92bc390d5002ea45c52179d02f81c678bc58110661175324240d8db48",
   "conductor_zip": "dist/autopilots/conductors/autopilot-video-to-written-content.zip",
-  "conductor_sha256": "4b90e18678835e99b27c8376ba6f73c5f43d2bd02059f981704094a466b5792c",
+  "conductor_sha256": "8a59bdab00a91673b5403aec2c2ef48a5fcdf6eb418d588fbde8b76a338feb09",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/video-to-written-content.zip"
  },
  {
@@ -15147,7 +15147,7 @@
    "lawyer-checklist.md"
   ],
   "first_prompt": "Run the website-legal-pages autopilot. My site or app is: <describe it and what it collects from people>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [
@@ -15254,7 +15254,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -15327,10 +15327,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/website-legal-pages.zip",
-  "bytes": 72405,
-  "sha256": "efc505767ed51409d86f39c22d0f1ebab9152150e856079c9910e36265055a53",
+  "bytes": 72471,
+  "sha256": "f321dd3bb77425663807b65d70d59462e6d6118f47f4cba5d995798fc9da752c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-website-legal-pages.zip",
-  "conductor_sha256": "cd73e3f7aa512bafacf31fa7de99f463fca1b1aadaba598ccc389ab4f528cc7e",
+  "conductor_sha256": "259ebc8ebbed9a95d4eda0e78c6f1d376f454b440a4e7daf8f3d6d5385ad17d5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/website-legal-pages.zip"
  },
  {
@@ -15389,7 +15389,7 @@
    "nda-draft.md"
   ],
   "first_prompt": "Run the win-a-client autopilot. The client is: <describe the client>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "featured": false,
@@ -15475,7 +15475,7 @@
      "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
     },
     "privacy": "Reads the contacts, companies and deals you name."
@@ -15499,7 +15499,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http gmail <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
     },
     "privacy": "Reads the threads you name.",
@@ -15529,7 +15529,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
     },
     "privacy": "Reads only the files and folders you name."
@@ -15635,10 +15635,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/win-a-client.zip",
-  "bytes": 312161,
-  "sha256": "7d8ac29cc630e0958c3f3e5ae54224563afea857bc0602de874a168763955b7f",
+  "bytes": 312347,
+  "sha256": "6d0afb9c6fb2fc52bab45eaff230b331b25566c93f08c34715dd6275ed85e1f5",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-a-client.zip",
-  "conductor_sha256": "deb4e9b0ec70bf713da65e176503c218a3f3d4320c88b075126f73019b30de74",
+  "conductor_sha256": "2eaddfa4a7c8cc948fa17ab48cdc911ad859626956cd87a576f5b1d14f6badf1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-a-client.zip"
  },
  {
@@ -15685,7 +15685,7 @@
    "win-back-emails.md"
   ],
   "first_prompt": "Run the win-back-churned-customers autopilot for: <my product and my cancellation export>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -15765,7 +15765,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Stripe and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http stripe <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Stripe if it is listed, then Connect."
     },
     "privacy": "Reads charges, subscriptions and invoices for the period you choose."
@@ -15791,7 +15791,7 @@
      "claude_ai": "Customize \u2192 Connectors, find PostHog and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http posthog <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick PostHog if it is listed, then Connect."
     },
     "privacy": "Reads event, funnel and experiment totals for the period you choose."
@@ -15817,7 +15817,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Google Analytics and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-analytics <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Google Analytics if it is listed, then Connect."
     },
     "privacy": "Reads traffic and event totals for the period you choose."
@@ -15841,7 +15841,7 @@
      "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
      "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
      "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
-     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http gmail <url>`.",
      "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
     },
     "privacy": "Reads the threads you name.",
@@ -15919,10 +15919,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/win-back-churned-customers.zip",
-  "bytes": 150494,
-  "sha256": "7c822b17f9da434d77c66d375d8012bc0ad6ff9593b7afb30772a8d920feaefe",
+  "bytes": 150744,
+  "sha256": "c9bd2c217329e08e51cdef51e04aaa9a1a8b9245039539541e3d4cf54324091a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-back-churned-customers.zip",
-  "conductor_sha256": "b84ecccf479e9f72686f04a8af42cc3219fbd5cbc282df33a2230616794ba11e",
+  "conductor_sha256": "147395955fb6a8a76dd4f9b471133e031db5173a908ed3dfe9af53f7c4cd4ec0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-back-churned-customers.zip"
  }
 ]

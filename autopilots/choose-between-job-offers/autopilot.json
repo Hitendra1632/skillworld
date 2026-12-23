@@ -143,7 +143,7 @@
     }
   ],
   "first_prompt": "Run the choose-between-job-offers autopilot. My offers are: <paste each offer>. Savings and who depends on me (optional): <...>. Deadline (optional): <...>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "get-hired",
   "difficulty": "starter",
   "related": [
@@ -171,7 +171,7 @@
         "claude_ai": "Customize → Connectors, find Gmail and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http gmail <url>`.",
         "chatgpt": "Settings → Plugins, pick Gmail if it is listed, then Connect."
       },
       "privacy": "Reads the threads you name."
@@ -198,7 +198,7 @@
         "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
         "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
       },
       "privacy": "Reads only the files and folders you name."

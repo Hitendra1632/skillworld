@@ -118,7 +118,7 @@
     ]
   },
   "first_prompt": "Run the ship-a-feature autopilot for: <describe the feature>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "build-software",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -227,7 +227,7 @@
         "claude_ai": "Customize → Connectors, find Sentry and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http sentry <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add sentry --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http sentry <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http sentry <url>`.",
         "chatgpt": "Settings → Plugins, pick Sentry if it is listed, then Connect."
       },
       "privacy": "Reads error reports for this project in the period you choose."
@@ -254,7 +254,7 @@
         "claude_ai": "Customize → Connectors, find Linear and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http linear <url>`.",
         "chatgpt": "Settings → Plugins, pick Linear if it is listed, then Connect."
       },
       "privacy": "Reads your open tasks in the project you name."

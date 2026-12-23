@@ -87,7 +87,7 @@
   ],
   "fallbacks": {},
   "first_prompt": "Run the turn-meetings-into-actions autopilot on the attached transcript. The meeting was on <date>.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "everyday-life",
   "difficulty": "starter",
   "added": "2026-12-22",
@@ -189,7 +189,7 @@
         "claude_ai": "Customize → Connectors, find Google Calendar and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add google-calendar --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-calendar <url>`.",
         "chatgpt": "Settings → Plugins, pick Google Calendar if it is listed, then Connect."
       },
       "privacy": "Reads events in the dates you choose."
@@ -216,7 +216,7 @@
         "claude_ai": "Customize → Connectors, find Linear and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http linear <url>`.",
         "chatgpt": "Settings → Plugins, pick Linear if it is listed, then Connect."
       },
       "privacy": "Reads your open tasks in the project you name.",

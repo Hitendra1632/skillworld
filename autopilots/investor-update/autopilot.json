@@ -140,7 +140,7 @@
     }
   ],
   "first_prompt": "Run the investor-update autopilot. Here are my numbers: <paste figures>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -170,7 +170,7 @@
         "claude_ai": "Customize → Connectors, find Stripe and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http stripe <url>`.",
         "chatgpt": "Settings → Plugins, pick Stripe if it is listed, then Connect."
       },
       "privacy": "Reads charges, subscriptions and invoices for the period you choose."
@@ -221,7 +221,7 @@
         "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
         "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
       },
       "privacy": "Reads only the spreadsheets you name."

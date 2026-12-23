@@ -104,7 +104,7 @@
   ],
   "fallbacks": {},
   "first_prompt": "Run the clean-a-messy-dataset autopilot on: <file or table>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "data-and-ml",
   "difficulty": "standard",
   "added": "2026-12-22",
@@ -183,7 +183,7 @@
         "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
         "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
       },
       "privacy": "Reads only the spreadsheets you name."
@@ -238,7 +238,7 @@
         "claude_ai": "Customize → Connectors, find Airtable and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http airtable <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add airtable --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http airtable <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http airtable <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http airtable <url>`.",
         "chatgpt": "Settings → Plugins, pick Airtable if it is listed, then Connect."
       },
       "privacy": "Reads only the base and table you name."

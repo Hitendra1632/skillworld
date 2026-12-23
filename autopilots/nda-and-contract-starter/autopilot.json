@@ -91,7 +91,7 @@
   ],
   "fallbacks": {},
   "first_prompt": "Run the nda-and-contract-starter autopilot: <who the two sides are and what you want to share>",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "law-and-money",
   "difficulty": "starter",
   "added": "2026-12-22",
@@ -162,7 +162,7 @@
         "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
         "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
       },
       "privacy": "Reads only the files and folders you name."
@@ -188,7 +188,7 @@
         "claude_ai": "Customize → Connectors, find DocuSign and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http docusign <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add docusign --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http docusign <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http docusign <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http docusign <url>`.",
         "chatgpt": "Settings → Plugins, pick DocuSign if it is listed, then Connect."
       },
       "privacy": "Creates drafts only. Nothing is sent for signature.",

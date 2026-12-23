@@ -97,7 +97,7 @@
     ]
   },
   "first_prompt": "Run the competitor-teardown autopilot. My product is: <describe it>. The competitors are: <names and what you know>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -189,7 +189,7 @@
         "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
         "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
       },
       "privacy": "Reads only the files and folders you name."
@@ -213,7 +213,7 @@
         "claude_ai": "Customize → Connectors, find HubSpot and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
         "chatgpt": "Settings → Plugins, pick HubSpot if it is listed, then Connect."
       },
       "privacy": "Reads the contacts, companies and deals you name."

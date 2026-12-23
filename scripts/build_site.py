@@ -391,7 +391,7 @@ def connect_table(rc):
         f'<tr><th scope="row">{E(c["name"])}{" (needed)" if c["required"] else ""}</th><td>{E(c["unlocks"])}</td>'
         + "<td><ul>" + "".join(f'<li><b>{n}:</b> {E(c["how_to_connect"][k] or "Not available; the fallback is used.")}</li>' for k, n in RUNTIME_COLS) + "</ul></td>"
         + f'<td>{E(c["without_it"])}</td><td>{E(c["privacy"])}{" Writes: " + E("; ".join(c["writes"])) + "." if c.get("writes") else ""}</td></tr>' for c in cs)
-    return ('<h2 style="font-size:1.7rem;margin-top:36px">Connect for better results</h2><p class="note">All optional. The autopilot asks once, and works without them if you say skip. Google replaced Gemini CLI with Antigravity CLI for free, Google AI Pro and Ultra users on 18 June 2026; Gemini Code Assist Standard or Enterprise licences and paid API keys still have Gemini CLI. In Antigravity CLI, add an MCP server with <code>agy mcp add --type http &lt;name&gt; &lt;url&gt;</code>.</p>'
+    return ('<h2 style="font-size:1.7rem;margin-top:36px">Connect for better results</h2><p class="note">All optional. The autopilot asks once, and works without them if you say skip. Google replaced Gemini CLI with Antigravity CLI for free, Google AI Pro and Ultra users on 18 June 2026; Gemini Code Assist Standard or Enterprise licences and paid API keys still have Gemini CLI.</p>'
             '<div class="tablewrap" tabindex="0"><table class="conntable"><thead><tr><th scope="col">Connection</th><th scope="col">What it unlocks</th><th scope="col">How to connect</th>'
             f'<th scope="col">Without it</th><th scope="col">What it reads</th></tr></thead><tbody>{rows}</tbody></table></div>')
 

@@ -147,7 +147,7 @@
     }
   ],
   "first_prompt": "Run the pricing-page autopilot. My product is: <describe what you sell and who buys it>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -178,7 +178,7 @@
         "claude_ai": "Customize → Connectors, find Stripe and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http stripe <url>`.",
         "chatgpt": "Settings → Plugins, pick Stripe if it is listed, then Connect."
       },
       "privacy": "Reads charges, subscriptions and invoices for the period you choose."
@@ -204,7 +204,7 @@
         "claude_ai": "Customize → Connectors, find Google Analytics and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http google-analytics <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add google-analytics --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-analytics <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-analytics <url>`.",
         "chatgpt": "Settings → Plugins, pick Google Analytics if it is listed, then Connect."
       },
       "privacy": "Reads traffic and event totals for the period you choose."

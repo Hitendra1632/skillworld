@@ -114,7 +114,7 @@
     ]
   },
   "first_prompt": "Run the prd-from-rough-idea autopilot. My idea is: <describe it, however rough>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -217,7 +217,7 @@
         "claude_ai": "Customize → Connectors, find Notion and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http notion <url>`.",
         "chatgpt": "Settings → Plugins, pick Notion if it is listed, then Connect."
       },
       "privacy": "Reads only the pages you name."
@@ -244,7 +244,7 @@
         "claude_ai": "Customize → Connectors, find Linear and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http linear <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add linear --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http linear <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http linear <url>`.",
         "chatgpt": "Settings → Plugins, pick Linear if it is listed, then Connect."
       },
       "privacy": "Reads your open tasks in the project you name."
@@ -270,7 +270,7 @@
         "claude_ai": "Customize → Connectors, find PostHog and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http posthog <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add posthog --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http posthog <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http posthog <url>`.",
         "chatgpt": "Settings → Plugins, pick PostHog if it is listed, then Connect."
       },
       "privacy": "Reads event, funnel and experiment totals for the period you choose."

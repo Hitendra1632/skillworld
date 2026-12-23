@@ -176,7 +176,7 @@
     ]
   },
   "first_prompt": "Run the content-week autopilot for: <topic and audience>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "market-and-grow",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -275,7 +275,7 @@
         "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
         "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
       },
       "privacy": "Reads only the files and folders you name."
@@ -299,7 +299,7 @@
         "claude_ai": "Customize → Connectors, find Notion and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http notion <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add notion --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http notion <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http notion <url>`.",
         "chatgpt": "Settings → Plugins, pick Notion if it is listed, then Connect."
       },
       "privacy": "Reads only the pages you name."
@@ -325,7 +325,7 @@
         "claude_ai": "Customize → Connectors, find Buffer and connect (or + Add → Add custom connector with its MCP address).",
         "claude_code": "Run `claude mcp add --transport http buffer <url>` with the service's MCP address, then `/mcp` to sign in.",
         "codex": "Run `codex mcp add buffer --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http buffer <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http buffer <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http buffer <url>`.",
         "chatgpt": "Settings → Plugins, pick Buffer if it is listed, then Connect."
       },
       "privacy": "Reads your recent posts; saves drafts only.",
