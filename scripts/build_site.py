@@ -136,14 +136,36 @@ def fonts_html(root):
             f'<link rel="preload" href="{root}fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>'
             f'<link rel="preload" href="{root}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>')
 FOOT = ""
+SIDE = {"secs": [], "sec_of": {}, "flows": [], "count": 0}   # left menu contents, filled by main() before any page is written
 PRERENDER = 24   # cards in the HTML; the rest are added from skills.json by app.js (keeps the DOM small)
+
+def side_menu(root, path):
+    """The left menu (a slide-out drawer on narrow screens). `path` marks where the reader is; on the home page app.js follows the scroll instead."""
+    part = path.split("/")
+    cur = ""
+    if part[0] == "autopilots" and len(part) > 1: cur = "s-" + SIDE["sec_of"].get(part[1], part[1])
+    elif part[0] == "workflows" and len(part) > 1: cur = "w-" + part[1]
+    elif part[0] == "skills": cur = "browse"
+    def a(href, label, key="", extra=""):
+        on = ' aria-current="page"' if key and key == cur else ""
+        return f'<a href="{href}" data-nav="{key}"{extra}{on}>{E(label)}</a>'
+    def group(label, items, is_open):
+        return f'<details{" open" if is_open else ""}><summary>{E(label)}</summary>{items}</details>'
+    autos = "".join(a(f'{root}#s-{sid}', t, f's-{sid}') for sid, t in SIDE["secs"])
+    flows = a(f'{root}#workflows', "All workflows", "workflows") + "".join(a(f'{root}workflows/{s}/', t, f'w-{s}') for s, t in SIDE["flows"])
+    topics = a(f'{root}#browse', "All skills", "browse") + "".join(a(f'{root or "./"}?g={g[0]}#list', g[1], extra=f' data-topic="{g[0]}"') for g in GROUPS)
+    return (f'<nav class="side" id="side" aria-label="Main">'
+            + group(f'Autopilots · {SIDE["count"]}', autos, True)
+            + group("Workflows", flows, cur.startswith("w-"))
+            + group("Skills by topic", topics, cur == "browse")
+            + a(f'{root}#install', "Install", "install") + a(f'{root}#how-we-rank', "How we rank", "how-we-rank")
+            + '</nav><div class="scrim" id="scrim"></div>')
 
 def page(title, desc, body, root, path):
     canon = f"{BASE}/{path}"
-    nav = (f'<header class="top"><div class="wrap"><a class="logo" href="{root or "./"}">{LOGO} skillworld</a><nav class="nav" aria-label="Main">'
-           f'<div class="links" id="links"><a href="{root}#autopilots">Autopilots</a><a href="{root}#workflows">Workflows</a><a href="{root}#browse">Skills</a><a href="{root}#install">Install</a><a href="{root}#how-we-rank">How we rank</a></div>'
-           f'<a href="{REPO}">GitHub</a><button id="menu" class="iconbtn" aria-label="Open menu" aria-expanded="false" type="button">{I_MENU}</button><button id="theme" class="iconbtn" aria-label="Toggle dark mode" type="button">'
-           f'<span class="moon">{I_MOON}</span><span class="sun">{I_SUN}</span></button></nav></div></header>')
+    nav = (f'<header class="top"><div class="wrap"><button id="menu" class="iconbtn" aria-label="Open menu" aria-expanded="false" aria-controls="side" type="button">{I_MENU}</button>'
+           f'<a class="logo" href="{root or "./"}">{LOGO} skillworld</a><div class="nav"><a href="{REPO}">GitHub</a><button id="theme" class="iconbtn" aria-label="Toggle dark mode" type="button">'
+           f'<span class="moon">{I_MOON}</span><span class="sun">{I_SUN}</span></button></div></div></header>' + side_menu(root, path))
     foot = (f'<footer><div class="wrap"><div class="cols"><div><a class="logo" href="{root or "./"}">{LOGO} skillworld</a>'
             f'<p>Free autopilots that get a whole job done in Claude, built from the best open-source Agent Skills.</p>'
             f'<p>Each skill keeps its original licence, and the credit goes to its authors. We curate; we do not claim ownership.</p></div>'
@@ -651,7 +673,8 @@ def main():
             if rc not in rs and sec_of.get(rc.get("also_in", [None])[0] if rc.get("also_in") else None) == sid:
                 cards += autopilot_card(rc, "", dup=True, today=today)
         rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a><span class="seccount">{len(rs)}</span></h3><p class="sechelp">{E(helptxt)}</p><div class="rgrid">{cards}</div></section>'
-    secnav = "".join(f'<a href="#s-{sid}">{E(t.split(",")[0])}</a>' for sid, t, _, _ in secs) + ('<a href="#paths">Paths</a>' if paths else "")
+    SIDE.update(secs=[(sid, t) for sid, t, _, _ in secs], sec_of={r["slug"]: sec_of.get(r.get("category"), "") for r in autopilots},
+                flows=[(f["slug"], f["title"]) for f in flows], count=len(autopilots))
     feat = [r for r in autopilots if r.get("featured")][:4]
     start_h = (f'<div class="strip" data-hide-search><h3>Start here</h3><p class="note">Four to try first.</p><div class="minis">{"".join(mini(r) for r in feat)}</div></div>' if feat else "")
     pop = popular(autopilots)
@@ -672,7 +695,6 @@ def main():
 <section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><p class="eyebrow">Autopilots</p><h2>Pick a job. Get the files.</h2>
 <p class="lead">Each autopilot is one pack that takes you from “I need this done” to finished results, with every handoff worked out and a real example to look at first.</p>
 {start_h}{pop_h}
-<nav class="secnav" id="secnav" aria-label="Autopilot sections">{secnav}</nav>
 <div id="rgrid">{rsections}</div>
 {paths_h}
 <div class="empty" id="rempty" hidden>No autopilot for that yet. <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a>, or look at the single skills <a href="#list">further down</a>.</div>
