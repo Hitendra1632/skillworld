@@ -149,16 +149,20 @@ def side_menu(root, path):
     def a(href, label, key="", extra=""):
         on = ' aria-current="page"' if key and key == cur else ""
         return f'<a href="{href}" data-nav="{key}"{extra}{on}>{E(label)}</a>'
+    ico = {"Autopilots": '<path d="M13 3L5 13h5l-1 8 8-10h-5z"/>', "Workflows": '<rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h7.5v7"/>',
+           "Skills by topic": '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>', "Install": '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', "How we rank": '<path d="M5 20V11M12 20V4M19 20v-6"/>'}
     def group(label, items, is_open):
-        return f'<details{" open" if is_open else ""}><summary>{E(label)}</summary>{items}</details>'
+        return f'<details{" open" if is_open else ""}><summary>{svg(ico[label])}<span>{E(label)}</span></summary><div class="sub">{items}</div></details>'
+    def top(href, label, key):
+        return a(href, label, key).replace('>' + E(label) + '</a>', ' class="top-link">' + svg(ico[label]) + f'<span>{E(label)}</span></a>')
     autos = "".join(a(f'{root}#s-{sid}', t, f's-{sid}') for sid, t in SIDE["secs"])
     flows = a(f'{root}#workflows', "All workflows", "workflows") + "".join(a(f'{root}workflows/{s}/', t, f'w-{s}') for s, t in SIDE["flows"])
     topics = a(f'{root}#browse', "All skills", "browse") + "".join(a(f'{root or "./"}?g={g[0]}#list', g[1], extra=f' data-topic="{g[0]}"') for g in GROUPS)
     return (f'<nav class="side" id="side" aria-label="Main">'
-            + group(f'Autopilots · {SIDE["count"]}', autos, True)
+            + f'<a class="top-link" href="{root}#autopilots" data-nav="autopilots">{svg(ico["Autopilots"])}<span>Autopilots</span><b>{SIDE["count"]}</b></a><div class="sub">{autos}</div>'
             + group("Workflows", flows, cur.startswith("w-"))
             + group("Skills by topic", topics, cur == "browse")
-            + a(f'{root}#install', "Install", "install") + a(f'{root}#how-we-rank', "How we rank", "how-we-rank")
+            + '<hr>' + top(f'{root}#install', "Install", "install") + top(f'{root}#how-we-rank', "How we rank", "how-we-rank")
             + '</nav><div class="scrim" id="scrim"></div>')
 
 def page(title, desc, body, root, path):

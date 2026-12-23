@@ -33,7 +33,7 @@ document.addEventListener('click',function(e){
   side.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){set(false);b.focus()}});
   if(!$('#home'))return;
-  var marks=$$('.sec,#paths,#workflows,#why,#how,#browse,#list,#scout,#install,#how-we-rank'),cur=null,wait=false;
+  var marks=$$('#autopilots,.sec,#paths,#workflows,#why,#how,#browse,#list,#scout,#install,#how-we-rank'),cur=null,wait=false;
   var alias={list:'browse'};
   function paint(){wait=false;var id='';marks.forEach(function(m){if(!m.hidden&&m.getBoundingClientRect().top<=innerHeight*.4)id=m.id});
     id=alias[id]||id;if(id===cur)return;cur=id;
