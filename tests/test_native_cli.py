@@ -78,7 +78,11 @@ class Base(unittest.TestCase):
         return code, out.getvalue()
 
     def ready(self):
-        self.assertEqual(self.run_cli("init")[0], 0)
+        code, out = self.run_cli("init")[:2]
+        self.assertEqual(code, 0)
+        self.assertIn("installed skills against the catalogue", out)
+        self.assertIn("[1/", out)
+        self.assertIn("MB.", out)
         self.run_cli("remember", "use pnpm not npm")
         self.run_cli("remember", "use pnpm not npm")
 

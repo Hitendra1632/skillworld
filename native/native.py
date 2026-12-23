@@ -44,12 +44,16 @@ OFF = "Native is switched off (SKILLWORLD_NATIVE=off or \"off\": true). Nothing 
 
 # ---------------------------------------------------------------- the catalogue
 
+DOWNLOADED = [0]  # bytes fetched by this run, for the progress line
+
+
 def fetch(rel):
     base = os.environ.get("SKILLWORLD_BASE", BASE).rstrip("/")
     with urllib.request.urlopen(base + "/downloads/" + rel, timeout=30) as r:
         data = r.read(30 * 1024 * 1024 + 1)
     if len(data) > 30 * 1024 * 1024:
         raise ValueError("download too large: " + rel)
+    DOWNLOADED[0] += len(data)
     return data
 
 
@@ -163,13 +167,20 @@ def init():
         return 1
     ready = R.tailored()
     added = 0
+    todo = []
     for name, folder in sorted(R.folders().items()):
         rel = zip_for(name, sums)
         if name == R.SELF or not rel:
             continue
         R.remember_folder(name, folder)
-        if name in ready:
-            continue
+        if name not in ready:
+            todo.append((name, folder, rel))
+    if todo:
+        print("Checking %d installed skills against the catalogue. Each one is downloaded once, "
+              "so this can take a while. It is safe to stop (Ctrl+C) and run again." % len(todo), flush=True)
+    DOWNLOADED[0] = 0
+    for i, (name, folder, rel) in enumerate(todo, 1):
+        print("[%d/%d] %s (%.1f MB downloaded so far)" % (i, len(todo), name, DOWNLOADED[0] / 1e6), flush=True)
         with open(os.path.join(folder, "SKILL.md"), "rb") as f:
             have = f.read()
         more = {"installed": R.now()[:10], "skillworld_version": R.now()[:10]}
@@ -185,6 +196,9 @@ def init():
                   "Reinstall it with --force to follow updates." % name)
         _pinned(name, folder, have, **more)
         added += 1
+    if todo:
+        print("Downloaded %.1f MB." % (DOWNLOADED[0] / 1e6))
+        print("Reading your sessions and project files for habits (this stays on your computer)...", flush=True)
     print("%d skills are ready to be made yours (%d new)." % (len(R.tailored()), added))
     if not ob.is_off():
         print("%d new signals." % len(ob.observe()))

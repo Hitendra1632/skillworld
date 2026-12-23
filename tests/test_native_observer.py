@@ -59,6 +59,26 @@ class Base(unittest.TestCase):
 
 
 class Observer(Base):
+    def test_mixed_tools_are_not_a_habit(self):
+        for folder, lock in (("a", "package-lock.json"), ("b", "package-lock.json"), ("c", "package-lock.json"),
+                             ("d", "yarn.lock"), ("e", "yarn.lock"), ("f", "yarn.lock")):
+            os.makedirs(os.path.join(self.work, folder))
+            open(os.path.join(self.work, folder, lock), "w").close()
+        _, rules = self.run_all()
+        self.assertEqual({rules["uses-npm"]["state"], rules["uses-yarn"]["state"]}, {"mixed"})
+        for i in (1, 2, 3):
+            self.put("pnpm-%d.jsonl" % i)
+        _, rules = self.run_all()
+        self.assertEqual(rules["uses-pnpm"]["state"], "active", "what you said wins over project files")
+        self.assertEqual(rules["uses-npm"]["state"], "mixed")
+        self.assertIn("Differs between projects", open(pr.profile_path()).read())
+
+    def test_one_clear_favourite_stays_a_habit(self):
+        for i, lock in enumerate(["package-lock.json"] * 9 + ["yarn.lock"]):
+            os.makedirs(os.path.join(self.work, "p%d" % i))
+            open(os.path.join(self.work, "p%d" % i, lock), "w").close()
+        _, rules = self.run_all()
+        self.assertEqual(rules["uses-npm"]["state"], "active")
     def test_three_corrections_make_one_active_rule(self):
         for i in (1, 2, 3):
             self.put("pnpm-%d.jsonl" % i)
