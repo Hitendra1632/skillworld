@@ -5,7 +5,7 @@ Inputs : data/*.json, CHANGELOG.md, curation.json, dist/zips, dist/packs, skills
 Outputs: site/index.html, site/skills/<slug>/index.html, site/downloads/*.zip (+ bundles, checksums.txt),
          site/install.sh, site/install.ps1, site/skills.json, site/sitemap.xml, site/robots.txt
 """
-import ast, datetime as dt, difflib, fnmatch, hashlib, html, json, os, re, shutil, sys, zipfile
+import ast, datetime as dt, difflib, fnmatch, glob, hashlib, html, json, os, re, shutil, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -460,10 +460,28 @@ def health_line(slug):
     return f'<p class="health" title="Only runs people report as GitHub issues are counted. Nothing is collected silently.">Works {h.get("passes", 0)} of {y} reported run{"" if y == 1 else "s"}{" · better with " + E(better_with(slug).replace("-", " ").title()) if better_with(slug) else ""}</p>'
 
 
+PROMPTS = {}   # slug -> the text "Copy" puts on the clipboard, filled by main() before any page is written
+RAW = REPO.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main/"
+
+def portable_prompt(rc):
+    """A prompt that works in any assistant with nothing installed: it points at the autopilot and its skills on GitHub."""
+    def skill_url(n):
+        hit = sorted(glob.glob(os.path.join(ROOT, "skills", "*", n, "SKILL.md")))
+        assert hit, f"no SKILL.md for skill {n} (autopilot {rc['slug']})"
+        return RAW + os.path.relpath(hit[0], ROOT).replace(os.sep, "/")
+    names = list(dict.fromkeys(st["skill"] for st in rc["steps"]))
+    job = re.sub(r"^Run the [^.]*? autopilot\.\s*", "", rc["first_prompt"])
+    return "\n".join([f'Run the skillworld autopilot "{rc["title"]}".', "",
+        "1. Open this file and follow its steps in order:", RAW + f"autopilots/{rc['slug']}/SKILL.md", "",
+        "2. It names these skills. If one is not installed for you, open it here and follow it:"]
+        + [f"- {n}: {skill_url(n)}" for n in names]
+        + [f"- autopilot-connect: {RAW}autopilots/_connect/SKILL.md", f"- autopilot-judge (final check): {RAW}autopilots/_judge/SKILL.md", "",
+           "Files a skill mentions sit next to its SKILL.md. If you cannot open links, say so and I will paste the files.", "", job])
+
 def start_line(slug, label=None):
-    """The copy-paste line that starts an autopilot in Claude (the conductor answers to it)."""
+    """Shows the short name; "Copy" gives the full prompt with GitHub links, so it works without installing."""
     t = f"/autopilot {slug}"
-    return (f'<div class="cmd sm"><code>{E(t)}</code><button type="button" data-copy="{E(t)}" aria-label="Copy the start line {E(t)}">{I_COPY}<span>Copy</span></button></div>')
+    return (f'<div class="cmd sm"><code>{E(t)}</code><button type="button" data-copy="{E(PROMPTS.get(slug, t))}" aria-label="Copy the prompt for {E(t)}">{I_COPY}<span>Copy</span></button></div>')
 
 
 LEARNS = "Can learn your way of working"
@@ -765,6 +783,7 @@ def main():
             if rc not in rs and sec_of.get(rc.get("also_in", [None])[0] if rc.get("also_in") else None) == sid:
                 cards += autopilot_card(rc, "", dup=True, today=today)
         rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a><span class="seccount">{len(rs)}</span></h3><p class="sechelp">{E(helptxt)}</p>{section_get(sid, rs, "")}<div class="rgrid">{cards}</div></section>'
+    PROMPTS.update({r["slug"]: portable_prompt(r) for r in autopilots})
     SIDE.update(secs=[(sid, t) for sid, t, _, _ in secs], sec_of={r["slug"]: sec_of.get(r.get("category"), "") for r in autopilots},
                 flows=[(f["slug"], f["title"]) for f in flows if not f["slug"].endswith("-end-to-end")], count=len(autopilots))
     feat = [r for r in autopilots if r.get("featured")][:4]
@@ -785,7 +804,7 @@ def main():
 <div class="chips" aria-label="Example searches">{chips}</div>
 <div class="stats"><div><b>{len(autopilots)}</b>job autopilots</div><div><b>{len(recs)}</b>skills inside</div><div><b>100%</b>free and open</div></div></div></section>
 <section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><p class="eyebrow">Autopilots</p><h2>Pick a job. Get the files.</h2>
-<p class="lead">Each autopilot is one pack that takes you from “I need this done” to finished results, with every handoff worked out and a real example to look at first.</p>
+<p class="lead">Each autopilot is one pack that takes you from “I need this done” to finished results, with every handoff worked out and a real example to look at first. No install needed to try one: press <b>Copy</b> and paste into Claude or another AI that can open links.</p>
 {start_h}{pop_h}
 <div id="rgrid">{rsections}</div>
 {paths_h}
@@ -893,7 +912,7 @@ def main():
         gets = "".join(f"<li>{E(o)}</li>" for o in rc["outputs"])
         body = f"""<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}#autopilots">Autopilots</a> / {E(rc["title"])}</p>
 <div class="sp-head"><h1>{E(rc["title"])}</h1><p class="lead">{E(rc["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(rc["audience"])}</span><span>About {E(rc["time_estimate"])}</span><span>{len(rc["steps"])} steps</span><span>{len(rc["skills"])} skills</span></div>
-<div class="startrow"><span class="lbl">Start line</span>{start_line(rc["slug"])}{health_line(rc["slug"])}</div></div>
+<div class="startrow"><span class="lbl">Start line</span>{start_line(rc["slug"])}{health_line(rc["slug"])}</div><p class="note">No install needed: <b>Copy</b>, then paste into Claude or another AI that can open links.</p></div>
 <div class="getbox" id="get"><h2>Get this autopilot</h2>{autopilot_install(rc, root)}</div>
 <div class="sp-grid"><div><h2 style="font-size:1.7rem">What you get</h2><ul class="good">{gets}</ul>{warn}{chips_line(rc)}
 <h2 style="font-size:1.7rem;margin-top:36px">What happens, step by step</h2><ol class="rsteps">{steps_h}</ol>

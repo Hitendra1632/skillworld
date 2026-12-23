@@ -98,13 +98,13 @@ class BuiltSite(unittest.TestCase):
         self.assertIn("Skills are tools.", h); self.assertIn("Autopilots do the job.", h)
         self.assertIn("How autopilots work", h)
         for rc in autopilots():
-            self.assertIn(f'data-copy="/autopilot {rc["slug"]}"', h, rc["slug"])
+            self.assertIn(f'aria-label="Copy the prompt for /autopilot {rc["slug"]}"', h, rc["slug"])
         self.assertIn("No reports yet", h)
 
     def test_autopilot_page_has_start_and_health(self):
         for rc in autopilots():
             p = rd("site", "autopilots", rc["slug"], "index.html")
-            self.assertIn(f'data-copy="/autopilot {rc["slug"]}"', p)
+            self.assertIn(f'/main/autopilots/{rc["slug"]}/SKILL.md', p)
             self.assertIn('class="health', p)
 
     def test_old_recipe_urls_redirect(self):
