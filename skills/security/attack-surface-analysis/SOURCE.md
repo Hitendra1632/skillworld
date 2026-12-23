@@ -6,4 +6,4 @@ Vendored by skillworld from **[anthropics/claude-plugins-official](https://githu
 |---|---|---|---|---|---|---|
 | **84.3** | 17.7/25 | 10.0/10 | 15/15 | 22.6/30 | 15/15 | 4/5 |
 
-Rank 9 in Security (defensive). Beat 0 similar skill(s).
+Rank 10 in Security (defensive). Beat 0 similar skill(s).

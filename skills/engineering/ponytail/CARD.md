@@ -6,7 +6,7 @@
 - **You get:** A minimal fix with a short plain explanation.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 87.5/100
+- **Score:** 87.6/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** Animation decisions and code.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 86.9/100
+- **Score:** 87.0/100
 
 **Try this in Claude:**
 

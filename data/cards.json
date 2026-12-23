@@ -60,16 +60,16 @@
   "source_hash": "c55ad02cfe4cbb2a947eea3b1ed5fa1871e722d627c3c6792c3ed87c10c4d7a8"
  },
  {
-  "name": "plugin-settings",
-  "one_liner": "Shows how plugins can store per-project settings in local files.",
+  "name": "mcp-integration",
+  "one_liner": "Shows how to add external service connectors to a Claude plugin.",
   "who_its_for": "Plugin developers",
-  "try_this": "Help my plugin read user settings from a .local.md file.",
-  "you_get": "A settings file pattern for your plugin.",
+  "try_this": "Help me configure an MCP server in my plugin's .mcp.json.",
+  "you_get": "A working connector configuration for your plugin.",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "028b955244b937ebc1a5c268a12776b8ceae4cbfb60928fbca927227f4c8851d"
+  "source_hash": "b9319d8e44c8f058c1c4f003168295ab2582567fd6329c8b933409116e938bc6"
  },
  {
   "name": "plugin-structure",
@@ -84,16 +84,16 @@
   "source_hash": "a2dbc1e5502aacb360d0ca74732cdd7be4f6a12a49edf4f2ade4134fbc026247"
  },
  {
-  "name": "mcp-integration",
-  "one_liner": "Shows how to add external service connectors to a Claude plugin.",
+  "name": "plugin-settings",
+  "one_liner": "Shows how plugins can store per-project settings in local files.",
   "who_its_for": "Plugin developers",
-  "try_this": "Help me configure an MCP server in my plugin's .mcp.json.",
-  "you_get": "A working connector configuration for your plugin.",
+  "try_this": "Help my plugin read user settings from a .local.md file.",
+  "you_get": "A settings file pattern for your plugin.",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "b9319d8e44c8f058c1c4f003168295ab2582567fd6329c8b933409116e938bc6"
+  "source_hash": "028b955244b937ebc1a5c268a12776b8ceae4cbfb60928fbca927227f4c8851d"
  },
  {
   "name": "agent-development",
@@ -216,30 +216,6 @@
   "source_hash": "88d6d52ed35928bfd380e935e83e2b0bb9a256bbaad04b2bec5b3bf95a24f561"
  },
  {
-  "name": "sql-optimization-patterns",
-  "one_liner": "Speeds up slow SQL queries with indexing and query analysis.",
-  "who_its_for": "Developers and database users",
-  "try_this": "Why is this SQL query slow, and how do I fix it? <query>.",
-  "you_get": "A faster query and indexing advice.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "cfe8234323daaeb47577261c96933f519004fad2f45f1460f340b883af5d7354"
- },
- {
-  "name": "prompt-engineering-patterns",
-  "one_liner": "Helps write, test and improve prompts for language models.",
-  "who_its_for": "Anyone writing prompts",
-  "try_this": "Improve this prompt so it gives better results: <prompt>.",
-  "you_get": "A better prompt with techniques explained.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329"
- },
- {
   "name": "eval-harness-first",
   "one_liner": "Builds the test set and graders before starting model fine-tuning.",
   "who_its_for": "Machine learning engineers",
@@ -262,6 +238,30 @@
   ],
   "level": "engineer",
   "source_hash": "77dd076c9a44967d0d508106c68f3e068605a9fa45cb1279834fa5545d9329d6"
+ },
+ {
+  "name": "prompt-engineering-patterns",
+  "one_liner": "Helps write, test and improve prompts for language models.",
+  "who_its_for": "Anyone writing prompts",
+  "try_this": "Improve this prompt so it gives better results: <prompt>.",
+  "you_get": "A better prompt with techniques explained.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329"
+ },
+ {
+  "name": "sql-optimization-patterns",
+  "one_liner": "Speeds up slow SQL queries with indexing and query analysis.",
+  "who_its_for": "Developers and database users",
+  "try_this": "Why is this SQL query slow, and how do I fix it? <query>.",
+  "you_get": "A faster query and indexing advice.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "cfe8234323daaeb47577261c96933f519004fad2f45f1460f340b883af5d7354"
  },
  {
   "name": "checkpoint-promotion",
@@ -348,18 +348,6 @@
   "source_hash": "1d916c5a1dccbc494865c591234556be01fc9bd979baf5d945dd73418b0604f0"
  },
  {
-  "name": "spark-engineer",
-  "one_liner": "Writes and tunes Apache Spark jobs for big data.",
-  "who_its_for": "Data engineers",
-  "try_this": "Optimize this Spark job that is running slowly: <code>.",
-  "you_get": "Faster Spark code and cluster settings.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "6141ceddeb782673b16ae51e6aac24db4b6e6321c55ed98d5ff8696caadab251"
- },
- {
   "name": "fine-tuning-expert",
   "one_liner": "Helps fine-tune language models with LoRA, datasets and settings.",
   "who_its_for": "Machine learning engineers",
@@ -408,16 +396,16 @@
   "source_hash": "c2916129aa5624e1d0d56dde8722bfe05bcf4a0d49df308ebf1ede5b53676feb"
  },
  {
-  "name": "hads",
-  "one_liner": "Writes technical docs that are easy for both people and AI to read.",
-  "who_its_for": "Technical writers",
-  "try_this": "Convert these docs to HADS format: <docs>.",
-  "you_get": "A restructured, AI-friendly document.",
+  "name": "spark-engineer",
+  "one_liner": "Writes and tunes Apache Spark jobs for big data.",
+  "who_its_for": "Data engineers",
+  "try_this": "Optimize this Spark job that is running slowly: <code>.",
+  "you_get": "Faster Spark code and cluster settings.",
   "needs": [
-   "nothing"
+   "a terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "02e8fab07e66768e32eb5c20afccd00c2c1ed52d142ec533fbe608a0037edba1"
+  "level": "engineer",
+  "source_hash": "6141ceddeb782673b16ae51e6aac24db4b6e6321c55ed98d5ff8696caadab251"
  },
  {
   "name": "evaluation-methodology",
@@ -444,6 +432,18 @@
   "source_hash": "0d8045924dc40b97094317e5f7480252e0acdaa085ce45661050363eb781a444"
  },
  {
+  "name": "hads",
+  "one_liner": "Writes technical docs that are easy for both people and AI to read.",
+  "who_its_for": "Technical writers",
+  "try_this": "Convert these docs to HADS format: <docs>.",
+  "you_get": "A restructured, AI-friendly document.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "02e8fab07e66768e32eb5c20afccd00c2c1ed52d142ec533fbe608a0037edba1"
+ },
+ {
   "name": "litert-lm",
   "one_liner": "Adds an offline text chat model to an Android app.",
   "who_its_for": "Android developers building on-device chat or summarizing features",
@@ -454,18 +454,6 @@
   ],
   "level": "engineer",
   "source_hash": "c3e1af59e63ee14df39bcd8f5383ff7b41dd06d590d5c7496ee9f42ae8d248c7"
- },
- {
-  "name": "ml-pipeline-workflow",
-  "one_liner": "Builds machine learning pipelines from data prep through deployment.",
-  "who_its_for": "Machine learning engineers",
-  "try_this": "Build an ML pipeline from data prep to deployment for <project>.",
-  "you_get": "A designed end-to-end pipeline.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "3049880901f70761137ef8818c6e0e5c357e5d108b82be48003e98c882a31c8b"
  },
  {
   "name": "lora-qlora-recipes",
@@ -490,6 +478,18 @@
   ],
   "level": "intermediate",
   "source_hash": "f5bdd023c60c7be833cde26ff505a838774b0e81adbc8b8dab3e63dd6a727a61"
+ },
+ {
+  "name": "ml-pipeline-workflow",
+  "one_liner": "Builds machine learning pipelines from data prep through deployment.",
+  "who_its_for": "Machine learning engineers",
+  "try_this": "Build an ML pipeline from data prep to deployment for <project>.",
+  "you_get": "A designed end-to-end pipeline.",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "3049880901f70761137ef8818c6e0e5c357e5d108b82be48003e98c882a31c8b"
  },
  {
   "name": "cocoindex",
@@ -552,18 +552,6 @@
   "source_hash": "3bc4092c09804853186524c826bc0621b940bb6122c05b84496dff95388e6eef"
  },
  {
-  "name": "ui-ux-pro-max",
-  "one_liner": "Gives design guidance on styles, colors, fonts and accessibility for interfaces.",
-  "who_its_for": "Designers and developers building or reviewing interfaces",
-  "try_this": "Review my landing page design and suggest better colors and fonts.",
-  "you_get": "Design recommendations and improved interface code.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df"
- },
- {
   "name": "design",
   "one_liner": "Brand identity, logos, banners, icons and slides in one design toolkit.",
   "who_its_for": "Designers and founders",
@@ -586,6 +574,18 @@
   ],
   "level": "engineer",
   "source_hash": "625e302c60ee8f2e22d56cbe638c4a739e2657f566dae42689503ad517c30f1e"
+ },
+ {
+  "name": "ui-ux-pro-max",
+  "one_liner": "Gives design guidance on styles, colors, fonts and accessibility for interfaces.",
+  "who_its_for": "Designers and developers building or reviewing interfaces",
+  "try_this": "Review my landing page design and suggest better colors and fonts.",
+  "you_get": "Design recommendations and improved interface code.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df"
  },
  {
   "name": "web-artifacts-builder",
@@ -709,30 +709,6 @@
   "source_hash": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78"
  },
  {
-  "name": "deep-think-maximum-cognitive-effort-protocol-mq8kvw92",
-  "one_liner": "Runs a maximum-effort reasoning process for hard, high-stakes problems.",
-  "who_its_for": "Anyone facing a complex decision",
-  "try_this": "Use deep think mode to work through this problem: <problem>.",
-  "you_get": "A thoroughly reasoned answer.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "e5dcd9d9792e1515117345fa16c8328415fa477161d1ba20db3e8ea86de3ed2e"
- },
- {
-  "name": "pptx-html-fidelity-audit",
-  "one_liner": "Checks a PowerPoint export against its web source and fixes layout drift.",
-  "who_its_for": "People converting web slides into PowerPoint",
-  "try_this": "Audit my exported PPTX against deck.html and fix layout problems.",
-  "you_get": "A corrected PowerPoint matching the original slides.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "4d1fe39410f0169830aa1f1ad5342e14541f89060d8bb9f695484f21d57e23a1"
- },
- {
   "name": "hatch-pet",
   "one_liner": "Creates animated pet characters from character art or an idea.",
   "who_its_for": "Anyone making a custom animated pet",
@@ -755,6 +731,30 @@
   ],
   "level": "engineer",
   "source_hash": "b1e35ae09f79a865e25421a05ab9821074b05a5fd96b971c069940a2e3e0bbd9"
+ },
+ {
+  "name": "pptx-html-fidelity-audit",
+  "one_liner": "Checks a PowerPoint export against its web source and fixes layout drift.",
+  "who_its_for": "People converting web slides into PowerPoint",
+  "try_this": "Audit my exported PPTX against deck.html and fix layout problems.",
+  "you_get": "A corrected PowerPoint matching the original slides.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "4d1fe39410f0169830aa1f1ad5342e14541f89060d8bb9f695484f21d57e23a1"
+ },
+ {
+  "name": "deep-think-maximum-cognitive-effort-protocol-mq8kvw92",
+  "one_liner": "Runs a maximum-effort reasoning process for hard, high-stakes problems.",
+  "who_its_for": "Anyone facing a complex decision",
+  "try_this": "Use deep think mode to work through this problem: <problem>.",
+  "you_get": "A thoroughly reasoned answer.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "e5dcd9d9792e1515117345fa16c8328415fa477161d1ba20db3e8ea86de3ed2e"
  },
  {
   "name": "impeccable",
@@ -793,18 +793,6 @@
   "source_hash": "f23ffa2ac6587ffd0d53fdf1566350c6d4656a78991a7c5aa57b6dbe36e10a88"
  },
  {
-  "name": "animate",
-  "one_liner": "Walks through designing a web animation so it feels right.",
-  "who_its_for": "Web designers and developers",
-  "try_this": "Help me design an animation for <element>, including timing and curve.",
-  "you_get": "Animation decisions and code.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "939215f29270167564e16538112ab4c4a344427665afe4c8d30cbf5b1d7c5e79"
- },
- {
   "name": "animation-performance",
   "one_liner": "Fixes choppy web animations and keeps them smooth.",
   "who_its_for": "Web developers",
@@ -817,18 +805,6 @@
   "source_hash": "dbe7b3e2291ca5aeab851f846d5de8a10792e8f191f77c64e9b2c957c529fea0"
  },
  {
-  "name": "mobile-native",
-  "one_liner": "Fixes small web app quirks so it feels like an installed phone app.",
-  "who_its_for": "Web developers targeting phones",
-  "try_this": "Make my web app feel native on a phone and fix the 100vh bug.",
-  "you_get": "Mobile fixes for tap flashes, viewport height and inputs.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "engineer",
-  "source_hash": "153a52f33f1dbe992404a05139616fb9e1c227fee4e81d5a0513780a5caf0331"
- },
- {
   "name": "apple-design",
   "one_liner": "Applies Apple-style fluid motion and gestures to web interfaces.",
   "who_its_for": "Web designers and developers",
@@ -839,6 +815,30 @@
   ],
   "level": "engineer",
   "source_hash": "9f2bcfe67110632119406acc2582a13a7c3d5e04f92cb71f6c67edac2bae7ed1"
+ },
+ {
+  "name": "animate",
+  "one_liner": "Walks through designing a web animation so it feels right.",
+  "who_its_for": "Web designers and developers",
+  "try_this": "Help me design an animation for <element>, including timing and curve.",
+  "you_get": "Animation decisions and code.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "939215f29270167564e16538112ab4c4a344427665afe4c8d30cbf5b1d7c5e79"
+ },
+ {
+  "name": "mobile-native",
+  "one_liner": "Fixes small web app quirks so it feels like an installed phone app.",
+  "who_its_for": "Web developers targeting phones",
+  "try_this": "Make my web app feel native on a phone and fix the 100vh bug.",
+  "you_get": "Mobile fixes for tap flashes, viewport height and inputs.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "engineer",
+  "source_hash": "153a52f33f1dbe992404a05139616fb9e1c227fee4e81d5a0513780a5caf0331"
  },
  {
   "name": "design-shotgun",
@@ -877,18 +877,6 @@
   "source_hash": "8cbbd17fdd1c63a2daf78562182b9c1975fc86ae2a08b147dc0ab8626a96da10"
  },
  {
-  "name": "mobile-ios-design",
-  "one_liner": "Guides building native iPhone app screens following Apple's design rules.",
-  "who_its_for": "iPhone app designers and developers",
-  "try_this": "Design a SwiftUI settings screen that follows Apple's guidelines.",
-  "you_get": "iOS interface guidance and SwiftUI code.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "engineer",
-  "source_hash": "2b3b2405aee645a345d137ce93bd86bac65d33da4ad40c4b6f007bf4a51b6c96"
- },
- {
   "name": "web-component-design",
   "one_liner": "Guides building reusable React, Vue or Svelte components and component libraries.",
   "who_its_for": "Frontend developers building component libraries",
@@ -899,6 +887,18 @@
   ],
   "level": "engineer",
   "source_hash": "a7978f5e9e3fa7129cf3eb8d607cedece4e207011321893d9a3c5dd92cf32603"
+ },
+ {
+  "name": "mobile-ios-design",
+  "one_liner": "Guides building native iPhone app screens following Apple's design rules.",
+  "who_its_for": "iPhone app designers and developers",
+  "try_this": "Design a SwiftUI settings screen that follows Apple's guidelines.",
+  "you_get": "iOS interface guidance and SwiftUI code.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "engineer",
+  "source_hash": "2b3b2405aee645a345d137ce93bd86bac65d33da4ad40c4b6f007bf4a51b6c96"
  },
  {
   "name": "interaction-design",
@@ -973,18 +973,6 @@
   "source_hash": "76affe6f68ed3eb4d1a8814865a907a20e7d595c52e1b011cea77fd1dbd94f29"
  },
  {
-  "name": "python-observability",
-  "one_liner": "Adds logging, metrics and tracing to Python apps.",
-  "who_its_for": "Python developers",
-  "try_this": "Add structured logging and metrics to my Python service.",
-  "you_get": "Python code with logging, metrics and tracing.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "bf547d6ee0284ce20bbe521af3e40d53ca9481634dfeaaf16f25c88de6828f56"
- },
- {
   "name": "cost-optimization",
   "one_liner": "Finds ways to cut cloud bills on AWS, Azure, Google Cloud and Oracle Cloud.",
   "who_its_for": "Teams reducing cloud spending",
@@ -997,6 +985,18 @@
   "source_hash": "ee0bd8b8054a7d45d5448476bad21b3c584c0e325dae273e5b4912b68b2000fb"
  },
  {
+  "name": "python-observability",
+  "one_liner": "Adds logging, metrics and tracing to Python apps.",
+  "who_its_for": "Python developers",
+  "try_this": "Add structured logging and metrics to my Python service.",
+  "you_get": "Python code with logging, metrics and tracing.",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "bf547d6ee0284ce20bbe521af3e40d53ca9481634dfeaaf16f25c88de6828f56"
+ },
+ {
   "name": "postmortem-writing",
   "one_liner": "Writes blameless postmortems after incidents with causes and action items.",
   "who_its_for": "Teams reviewing an outage",
@@ -1007,6 +1007,18 @@
   ],
   "level": "beginner",
   "source_hash": "3f5039af7b7f1c24a004664744518ef803e657f2123ceb86857ff61e0fcf059f"
+ },
+ {
+  "name": "setup-deploy",
+  "one_liner": "Sets up how your project gets deployed so deploy commands work.",
+  "who_its_for": "Developers preparing to deploy",
+  "try_this": "Configure deployment for my project.",
+  "you_get": "Saved deployment settings for later deploys.",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "4d708ab948a19279d60e69362d953171ec4be0449d06d73ed7f2f9d7f76b240a"
  },
  {
   "name": "canary",
@@ -1033,18 +1045,6 @@
   "source_hash": "cddc6bb4dd689e27e0f068855934dd7dbdcd9f6872f2e743ce49a7787ad2dafe"
  },
  {
-  "name": "setup-deploy",
-  "one_liner": "Sets up how your project gets deployed so deploy commands work.",
-  "who_its_for": "Developers preparing to deploy",
-  "try_this": "Configure deployment for my project.",
-  "you_get": "Saved deployment settings for later deploys.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "4d708ab948a19279d60e69362d953171ec4be0449d06d73ed7f2f9d7f76b240a"
- },
- {
   "name": "hf-cloud-sagemaker-production-defaults",
   "one_liner": "Launches AWS SageMaker model endpoints with autoscaling, alarms and tags included.",
   "who_its_for": "Engineers putting models into production on AWS",
@@ -1069,18 +1069,6 @@
   "source_hash": "270926ac55c5419e315870769e41b30e1b4e057d557d3cc40eda78c58a409b05"
  },
  {
-  "name": "hybrid-cloud-networking",
-  "one_liner": "Plans secure links between company data centers and cloud platforms.",
-  "who_its_for": "Network and cloud engineers",
-  "try_this": "Plan a VPN connection between our data center and AWS.",
-  "you_get": "A hybrid connectivity design for the cloud link.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "46cc47d2d9b395c801c0c533ec0f15489418ec43e85afe70a11ff8c910f51b52"
- },
- {
   "name": "terraform-module-library",
   "one_liner": "Builds reusable Terraform modules for cloud infrastructure.",
   "who_its_for": "Infrastructure engineers",
@@ -1091,6 +1079,18 @@
   ],
   "level": "engineer",
   "source_hash": "4bf215264e4e485a47a57a72f56d0da6a3e207ec3160535f838f5b1d4ba771b3"
+ },
+ {
+  "name": "hybrid-cloud-networking",
+  "one_liner": "Plans secure links between company data centers and cloud platforms.",
+  "who_its_for": "Network and cloud engineers",
+  "try_this": "Plan a VPN connection between our data center and AWS.",
+  "you_get": "A hybrid connectivity design for the cloud link.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "46cc47d2d9b395c801c0c533ec0f15489418ec43e85afe70a11ff8c910f51b52"
  },
  {
   "name": "deployment-pipeline-design",
@@ -1310,6 +1310,18 @@
   "source_hash": "76fc1645fc9f1d0945e523808d7cbcc4df5edc03dfa6b634f52bc20d7f7733d3"
  },
  {
+  "name": "performance-optimization",
+  "one_liner": "Find and fix low frame rates in games.",
+  "who_its_for": "Game developers",
+  "try_this": "My game stutters. Profile it and fix the biggest problem.",
+  "you_get": "Measured findings and fixes for frame-rate problems.",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "e7013779f46d79bc33f3ab96e29ff44205b847455bb8fec572f3ab89bb1dc1b8"
+ },
+ {
   "name": "debugging-and-error-recovery",
   "one_liner": "Find the root cause when tests fail or something breaks.",
   "who_its_for": "Developers fixing bugs",
@@ -1332,18 +1344,6 @@
   ],
   "level": "engineer",
   "source_hash": "91364c5768309c0787a17f017de877cab40d199f1c2f320b007fc1f05188da72"
- },
- {
-  "name": "shipping-and-launch",
-  "one_liner": "Prepare a safe production launch with checklists and rollback plans.",
-  "who_its_for": "Developers launching software",
-  "try_this": "Prepare a pre-launch checklist for <project>.",
-  "you_get": "A launch checklist with monitoring, rollout and rollback plans.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "ba569d7e9252c3c946794fd310dff3adc5361ba16e8062a03a8ae73a9fe84b08"
  },
  {
   "name": "code-review-and-quality",
@@ -1370,18 +1370,6 @@
   "source_hash": "f2f381941259630dde8163c7a1640b04b8a4675f0b25d3db3cf7e73abc4c64f8"
  },
  {
-  "name": "performance-optimization",
-  "one_liner": "Find and fix low frame rates in games.",
-  "who_its_for": "Game developers",
-  "try_this": "My game stutters. Profile it and fix the biggest problem.",
-  "you_get": "Measured findings and fixes for frame-rate problems.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "e7013779f46d79bc33f3ab96e29ff44205b847455bb8fec572f3ab89bb1dc1b8"
- },
- {
   "name": "git-workflow-and-versioning",
   "one_liner": "Keep code changes organized with clean commits, branches and pull requests.",
   "who_its_for": "Developers using git",
@@ -1392,6 +1380,18 @@
   ],
   "level": "engineer",
   "source_hash": "eda099c54b9fd33ae280b315dba346d6ef56f3cba93f5f1940b71888ef794dd1"
+ },
+ {
+  "name": "shipping-and-launch",
+  "one_liner": "Prepare a safe production launch with checklists and rollback plans.",
+  "who_its_for": "Developers launching software",
+  "try_this": "Prepare a pre-launch checklist for <project>.",
+  "you_get": "A launch checklist with monitoring, rollout and rollback plans.",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "ba569d7e9252c3c946794fd310dff3adc5361ba16e8062a03a8ae73a9fe84b08"
  },
  {
   "name": "codebase-design",
@@ -1478,6 +1478,18 @@
   "source_hash": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
  },
  {
+  "name": "prototype",
+  "one_liner": "Build a throwaway prototype to answer a design question.",
+  "who_its_for": "Developers and designers testing ideas",
+  "try_this": "Build a quick prototype to test whether <idea> feels right.",
+  "you_get": "A disposable prototype that answers your question.",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a"
+ },
+ {
   "name": "wizard",
   "one_liner": "Create a guided script that walks a person through manual setup steps.",
   "who_its_for": "Developers handling setup or cutovers",
@@ -1500,18 +1512,6 @@
   ],
   "level": "intermediate",
   "source_hash": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf"
- },
- {
-  "name": "prototype",
-  "one_liner": "Build a throwaway prototype to answer a design question.",
-  "who_its_for": "Developers and designers testing ideas",
-  "try_this": "Build a quick prototype to test whether <idea> feels right.",
-  "you_get": "A disposable prototype that answers your question.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a"
  },
  {
   "name": "pr",
@@ -1610,16 +1610,17 @@
   "source_hash": "4c26e25ed6bdb60001aba81d5f106751fccc8e5830343c0989c7a0d04f4250db"
  },
  {
-  "name": "deprecation-and-migration",
-  "one_liner": "Plans the safe removal of old features, APIs or database columns.",
-  "who_its_for": "Developers retiring or replacing old systems",
-  "try_this": "Help me retire the old <API or feature> and move users to the new one without breaking anyone.",
-  "you_get": "A step-by-step removal and migration plan with a safe rollout",
+  "name": "browser-testing-with-devtools",
+  "one_liner": "Tests and debugs web pages in a real Chrome browser.",
+  "who_its_for": "Web developers",
+  "try_this": "Open my app in the browser and find why <button> does nothing.",
+  "you_get": "Findings from the live page, console and network, plus verified fixes",
   "needs": [
-   "nothing"
+   "a terminal",
+   "a connected app: Chrome DevTools"
   ],
-  "level": "intermediate",
-  "source_hash": "ba524b037560f03af732ee8ef3ea0bd803e9da68c6a1f22655c92bff41249f90"
+  "level": "engineer",
+  "source_hash": "16375691721c2dd26b36037d2090509ea5c10628f336161a591900e25ca3fd00"
  },
  {
   "name": "code-simplification",
@@ -1634,6 +1635,18 @@
   "source_hash": "e13b433345e6bf425c3625442ac1b3507b371c18d7ea3e3db822da7a7f742a29"
  },
  {
+  "name": "documentation-and-adrs",
+  "one_liner": "Record design decisions and keep docs in step with the code.",
+  "who_its_for": "Developers and teams who document architecture",
+  "try_this": "Help me write an ADR for <decision>.",
+  "you_get": "A decision record and a check for stale docs.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "e346deb22a9aa12f1983663a8c36b463f6a3ab4281d9005f3a03f86b99e5cad9"
+ },
+ {
   "name": "source-driven-development",
   "one_liner": "Base code decisions on official documentation, with sources cited.",
   "who_its_for": "Developers who want current practices",
@@ -1646,29 +1659,29 @@
   "source_hash": "36d95022095067b424c533041132e03577be99d4eb8165d30d76f1bb719e04c8"
  },
  {
-  "name": "browser-testing-with-devtools",
-  "one_liner": "Tests and debugs web pages in a real Chrome browser.",
-  "who_its_for": "Web developers",
-  "try_this": "Open my app in the browser and find why <button> does nothing.",
-  "you_get": "Findings from the live page, console and network, plus verified fixes",
-  "needs": [
-   "a terminal",
-   "a connected app: Chrome DevTools"
-  ],
-  "level": "engineer",
-  "source_hash": "16375691721c2dd26b36037d2090509ea5c10628f336161a591900e25ca3fd00"
- },
- {
-  "name": "documentation-and-adrs",
-  "one_liner": "Record design decisions and keep docs in step with the code.",
-  "who_its_for": "Developers and teams who document architecture",
-  "try_this": "Help me write an ADR for <decision>.",
-  "you_get": "A decision record and a check for stale docs.",
+  "name": "deprecation-and-migration",
+  "one_liner": "Plans the safe removal of old features, APIs or database columns.",
+  "who_its_for": "Developers retiring or replacing old systems",
+  "try_this": "Help me retire the old <API or feature> and move users to the new one without breaking anyone.",
+  "you_get": "A step-by-step removal and migration plan with a safe rollout",
   "needs": [
    "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "e346deb22a9aa12f1983663a8c36b463f6a3ab4281d9005f3a03f86b99e5cad9"
+  "source_hash": "ba524b037560f03af732ee8ef3ea0bd803e9da68c6a1f22655c92bff41249f90"
+ },
+ {
+  "name": "planning-with-files",
+  "one_liner": "Keeps plans and progress in files so long tasks survive resets.",
+  "who_its_for": "People running multi-step AI work",
+  "try_this": "Plan this project and track progress in task_plan.md.",
+  "you_get": "Persistent plan, findings and progress files.",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "accba25e314b19d8091f11eec291b85db927100aea6e5f808994cbc26135a44f",
+  "stale": true
  },
  {
   "name": "find-docs",
@@ -1705,18 +1718,6 @@
   ],
   "level": "intermediate",
   "source_hash": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088"
- },
- {
-  "name": "planning-with-files",
-  "one_liner": "Keeps plans and progress in files so long tasks survive resets.",
-  "who_its_for": "People running multi-step AI work",
-  "try_this": "Plan this project and track progress in task_plan.md.",
-  "you_get": "Persistent plan, findings and progress files.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "accba25e314b19d8091f11eec291b85db927100aea6e5f808994cbc26135a44f"
  },
  {
   "name": "ponytail-review",
@@ -1803,18 +1804,6 @@
   "source_hash": "793d51ac6639a466213800c228189a48b102c88d7cfb5b0651baa3480a577206"
  },
  {
-  "name": "ai-behavior-trees-utility-ai",
-  "one_liner": "Write game character decision logic using behavior trees and scoring.",
-  "who_its_for": "Game developers",
-  "try_this": "My enemy keeps chasing after losing sight. Help me fix its behavior tree.",
-  "you_get": "Working behavior tree or utility AI code for NPCs.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "d16da2b8b09893d8fcfef715953aa535b254942fde1495d76cabddc7750d9731"
- },
- {
   "name": "performance-optimization",
   "one_liner": "Find and fix low frame rates in games.",
   "who_its_for": "Game developers",
@@ -1827,16 +1816,16 @@
   "source_hash": "e7013779f46d79bc33f3ab96e29ff44205b847455bb8fec572f3ab89bb1dc1b8"
  },
  {
-  "name": "godot-signals-groups",
-  "one_liner": "Connect Godot game parts using signals and groups.",
-  "who_its_for": "Godot game developers",
-  "try_this": "My signal handler fires twice in Godot. Help me fix it.",
-  "you_get": "Corrected signal and group code.",
+  "name": "ai-behavior-trees-utility-ai",
+  "one_liner": "Write game character decision logic using behavior trees and scoring.",
+  "who_its_for": "Game developers",
+  "try_this": "My enemy keeps chasing after losing sight. Help me fix its behavior tree.",
+  "you_get": "Working behavior tree or utility AI code for NPCs.",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "3a407d20023b0109fee139fe7e00f1d9996f233ff5ad42443e64ddab09d20f5e"
+  "source_hash": "d16da2b8b09893d8fcfef715953aa535b254942fde1495d76cabddc7750d9731"
  },
  {
   "name": "godot-multiplayer",
@@ -1851,6 +1840,18 @@
   "source_hash": "286c96d4840fe1cca2788a02845d3779b3c8be0eea692ea6edb56319cdd9637b"
  },
  {
+  "name": "godot-signals-groups",
+  "one_liner": "Connect Godot game parts using signals and groups.",
+  "who_its_for": "Godot game developers",
+  "try_this": "My signal handler fires twice in Godot. Help me fix it.",
+  "you_get": "Corrected signal and group code.",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "3a407d20023b0109fee139fe7e00f1d9996f233ff5ad42443e64ddab09d20f5e"
+ },
+ {
   "name": "godot-nodes-scenes",
   "one_liner": "Organizes Godot game scenes and fixes missing or broken node errors.",
   "who_its_for": "Godot game developers",
@@ -1861,18 +1862,6 @@
   ],
   "level": "engineer",
   "source_hash": "641873274443c30f91003929c19d57d77722e04219cc42bff863399850e5ff9d"
- },
- {
-  "name": "phaser-arcade-physics",
-  "one_liner": "Adds movement and collisions to Phaser games and fixes physics bugs.",
-  "who_its_for": "Browser game developers",
-  "try_this": "My Phaser character falls through the floor. Fix it.",
-  "you_get": "Working movement and collision code",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "83af7a378de6d7c7d1ad0fb4df910172cdf4ae452ad8443865f89df8faf51d45"
  },
  {
   "name": "pixijs-rendering",
@@ -1887,16 +1876,16 @@
   "source_hash": "743a410003325b3513f3cf98566ca2695ce8cc85e0c7149faaa314da25953814"
  },
  {
-  "name": "phaser-core",
-  "one_liner": "Sets up and debugs the foundations of Phaser browser games.",
+  "name": "phaser-arcade-physics",
+  "one_liner": "Adds movement and collisions to Phaser games and fixes physics bugs.",
   "who_its_for": "Browser game developers",
-  "try_this": "My Phaser game shows a black screen. Help me fix it.",
-  "you_get": "A working game setup with scenes and asset loading",
+  "try_this": "My Phaser character falls through the floor. Fix it.",
+  "you_get": "Working movement and collision code",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "321e5792f0c5cb7f77d3459212813a85dd2aae6b7248c1643467014c076d5e81"
+  "source_hash": "83af7a378de6d7c7d1ad0fb4df910172cdf4ae452ad8443865f89df8faf51d45"
  },
  {
   "name": "threejs-gltf-loading",
@@ -1923,40 +1912,16 @@
   "source_hash": "c7ae4f142b9d4d53ea64b874de78a235bc0fbfe988220f94f70a9a1874f86347"
  },
  {
-  "name": "site-architecture",
-  "one_liner": "Plan the pages, menus and links of a website.",
-  "who_its_for": "Website owners and marketers",
-  "try_this": "Plan the site structure for <my website> with the pages I need.",
-  "you_get": "A page hierarchy, navigation and URL plan.",
+  "name": "phaser-core",
+  "one_liner": "Sets up and debugs the foundations of Phaser browser games.",
+  "who_its_for": "Browser game developers",
+  "try_this": "My Phaser game shows a black screen. Help me fix it.",
+  "you_get": "A working game setup with scenes and asset loading",
   "needs": [
-   "nothing"
+   "a terminal"
   ],
-  "level": "beginner",
-  "source_hash": "0c71871aea12689012b4d85aaaf24a4752d3f0e985603c4992d5c0bf0fce57ea"
- },
- {
-  "name": "marketing-council",
-  "one_liner": "Get several simulated expert opinions on a marketing decision.",
-  "who_its_for": "Marketers and founders facing a decision",
-  "try_this": "Ask the marketing council: should I <decision> for <my business>?",
-  "you_get": "Different expert viewpoints and a combined recommendation.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "b1a4e503bac54c02e1d5d07b2ad7f5cfc4c4566f5ac46deb6e1e02e97c0df0a3"
- },
- {
-  "name": "copywriting",
-  "one_liner": "Write or rewrite website copy such as homepage, landing and pricing pages.",
-  "who_its_for": "Founders and marketers writing web pages",
-  "try_this": "Rewrite my homepage copy for <my product>. Here is the current text: <paste text>.",
-  "you_get": "Fresh page copy with a clear headline and message.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1"
+  "level": "engineer",
+  "source_hash": "321e5792f0c5cb7f77d3459212813a85dd2aae6b7248c1643467014c076d5e81"
  },
  {
   "name": "ab-testing",
@@ -1971,6 +1936,18 @@
   "source_hash": "3565cf1e080c45df995d6c4dee9b6b778a682bbd4196a225652ce6c4df47019c"
  },
  {
+  "name": "social",
+  "one_liner": "Create posts for LinkedIn, X, Instagram, TikTok and Facebook.",
+  "who_its_for": "Marketers and creators",
+  "try_this": "Write a week of LinkedIn posts for <my business>.",
+  "you_get": "Ready-to-post social content.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "3186ee1abb1f62016555ee04166d04065730826752418621868a7b2a44d88460"
+ },
+ {
   "name": "launch",
   "one_liner": "Plan a product or feature launch, from early access to announcement day.",
   "who_its_for": "Founders and product teams",
@@ -1981,6 +1958,18 @@
   ],
   "level": "beginner",
   "source_hash": "217d9920634cefd4c1bcec9a39ad3bf9a3940563215fed714c21a67d69f312d3"
+ },
+ {
+  "name": "marketing-council",
+  "one_liner": "Get several simulated expert opinions on a marketing decision.",
+  "who_its_for": "Marketers and founders facing a decision",
+  "try_this": "Ask the marketing council: should I <decision> for <my business>?",
+  "you_get": "Different expert viewpoints and a combined recommendation.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "b1a4e503bac54c02e1d5d07b2ad7f5cfc4c4566f5ac46deb6e1e02e97c0df0a3"
  },
  {
   "name": "content-strategy",
@@ -1995,18 +1984,6 @@
   "source_hash": "475d3c462eaa7475cba34da991f0ecd4596abb2502309c385cd5fd5deb3ba0c9"
  },
  {
-  "name": "social",
-  "one_liner": "Create posts for LinkedIn, X, Instagram, TikTok and Facebook.",
-  "who_its_for": "Marketers and creators",
-  "try_this": "Write a week of LinkedIn posts for <my business>.",
-  "you_get": "Ready-to-post social content.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "3186ee1abb1f62016555ee04166d04065730826752418621868a7b2a44d88460"
- },
- {
   "name": "marketing-plan",
   "one_liner": "Build a full marketing or go-to-market plan with priorities.",
   "who_its_for": "Founders and marketing leads",
@@ -2017,6 +1994,30 @@
   ],
   "level": "intermediate",
   "source_hash": "36a9ecf77c664c3bcf55be48c83d453c69a99478b1c55925418606ded71cec7a"
+ },
+ {
+  "name": "site-architecture",
+  "one_liner": "Plan the pages, menus and links of a website.",
+  "who_its_for": "Website owners and marketers",
+  "try_this": "Plan the site structure for <my website> with the pages I need.",
+  "you_get": "A page hierarchy, navigation and URL plan.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "0c71871aea12689012b4d85aaaf24a4752d3f0e985603c4992d5c0bf0fce57ea"
+ },
+ {
+  "name": "copywriting",
+  "one_liner": "Write or rewrite website copy such as homepage, landing and pricing pages.",
+  "who_its_for": "Founders and marketers writing web pages",
+  "try_this": "Rewrite my homepage copy for <my product>. Here is the current text: <paste text>.",
+  "you_get": "Fresh page copy with a clear headline and message.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1"
  },
  {
   "name": "reverse-engineer-marketing",
@@ -2055,18 +2056,6 @@
   "source_hash": "367e9ee7a88ca9280206858e76d795dc89eaea2a2ddaa6786ece8a089c11e4e5"
  },
  {
-  "name": "lead-magnets",
-  "one_liner": "Plan a free giveaway such as a checklist or ebook to collect emails.",
-  "who_its_for": "Marketers building email lists",
-  "try_this": "What lead magnet should I offer for <my business>, and what should I ask for in return?",
-  "you_get": "A lead magnet idea and sign-up form advice.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "858b6c0735e7c79b191416344eb3bb57cfdc2743ddc9d50b4bcbef820a9e98e1"
- },
- {
   "name": "onboarding",
   "one_liner": "Improve how new users get started so they stick around.",
   "who_its_for": "Product and growth teams",
@@ -2077,6 +2066,18 @@
   ],
   "level": "beginner",
   "source_hash": "6553cd48e4a7c54df9c572163ccf82307f9d8625b5baa08c77cb40dfcf79bed3"
+ },
+ {
+  "name": "lead-magnets",
+  "one_liner": "Plan a free giveaway such as a checklist or ebook to collect emails.",
+  "who_its_for": "Marketers building email lists",
+  "try_this": "What lead magnet should I offer for <my business>, and what should I ask for in return?",
+  "you_get": "A lead magnet idea and sign-up form advice.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "858b6c0735e7c79b191416344eb3bb57cfdc2743ddc9d50b4bcbef820a9e98e1"
  },
  {
   "name": "churn-prevention",
@@ -2091,30 +2092,6 @@
   "source_hash": "e25f568aaa0c0b15479326a43f36c6e0de4ddd8780abcd2daef9b676c3117c02"
  },
  {
-  "name": "paywalls",
-  "one_liner": "Design upgrade screens that ask free users to pay at the right time.",
-  "who_its_for": "Product and growth teams",
-  "try_this": "Design a paywall for my app <app> that appears after users see value.",
-  "you_get": "A paywall design and timing plan.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "46edbabdf67b663e59d8fa283b4aeb0f3cbff99b0216ae52aa6fd607477faadf"
- },
- {
-  "name": "co-marketing",
-  "one_liner": "Find marketing partners and plan joint campaigns with them.",
-  "who_its_for": "Marketers and partnership managers",
-  "try_this": "Help me pick co-marketing partners for <my product> and plan a joint campaign.",
-  "you_get": "A partner shortlist idea and a campaign plan with who does what.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "906c48e61f49c7c94e4e0c3bfdad9556c31b8c9312b55bb762df393dfa205adc"
- },
- {
   "name": "popups",
   "one_liner": "Create popups and banners that help instead of annoy.",
   "who_its_for": "Website owners and marketers",
@@ -2125,6 +2102,18 @@
   ],
   "level": "beginner",
   "source_hash": "fbbe47118ac0b9a18b3b07cc72bc6610c6a4f1c4c4817739c1e798bd8710ff64"
+ },
+ {
+  "name": "paywalls",
+  "one_liner": "Design upgrade screens that ask free users to pay at the right time.",
+  "who_its_for": "Product and growth teams",
+  "try_this": "Design a paywall for my app <app> that appears after users see value.",
+  "you_get": "A paywall design and timing plan.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "46edbabdf67b663e59d8fa283b4aeb0f3cbff99b0216ae52aa6fd607477faadf"
  },
  {
   "name": "free-tools",
@@ -2139,28 +2128,16 @@
   "source_hash": "cf89ce128533b0029bcb99270b2e7c9ed13746e11dfd7abb572f9667b2818040"
  },
  {
-  "name": "offers",
-  "one_liner": "Design a stronger offer with bonuses, guarantees and honest urgency.",
-  "who_its_for": "Business owners and marketers",
-  "try_this": "My offer for <product> isn't selling. Help me improve it with bonuses and a guarantee.",
-  "you_get": "A reworked offer with stacked value and guarantee ideas.",
+  "name": "co-marketing",
+  "one_liner": "Find marketing partners and plan joint campaigns with them.",
+  "who_its_for": "Marketers and partnership managers",
+  "try_this": "Help me pick co-marketing partners for <my product> and plan a joint campaign.",
+  "you_get": "A partner shortlist idea and a campaign plan with who does what.",
   "needs": [
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "d5de835c90e65c9fc117508760ca6df5d8d0ab546ffe6933beab089c944ba71c"
- },
- {
-  "name": "ad-creative",
-  "one_liner": "Write and judge ad headlines and text for Google, Meta, LinkedIn and TikTok.",
-  "who_its_for": "Marketers running paid ads",
-  "try_this": "Write 10 Meta ad headline and primary text variations for <my product> aimed at <audience>.",
-  "you_get": "A set of ad headlines and text variations with test ideas.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "2225a25c17ed564b1563e22f491d90e6d211e2bca7699bfb710918e3dbf48d14"
+  "source_hash": "906c48e61f49c7c94e4e0c3bfdad9556c31b8c9312b55bb762df393dfa205adc"
  },
  {
   "name": "attribution",
@@ -2175,18 +2152,6 @@
   "source_hash": "b5614362ac19f5ab3594da1ab85c2ded9601fa932f465b84bb423c1d4a3597a0"
  },
  {
-  "name": "sales-enablement",
-  "one_liner": "Create sales materials like one-pagers, objection answers and demo scripts.",
-  "who_its_for": "Sales reps and founders",
-  "try_this": "Write objection-handling answers and a one-pager for <my product>.",
-  "you_get": "Sales collateral ready to use.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "7838eddbccf1daa1514a0507c0523399b6d1f95f8634c708fc53d84a4e9e9b2f"
- },
- {
   "name": "pricing",
   "one_liner": "Set prices and pricing tiers for your product.",
   "who_its_for": "Founders and product managers",
@@ -2199,16 +2164,40 @@
   "source_hash": "769d242b8337968c7dfaaae09406eb495669ad9931d37f11daeba9b763e102a0"
  },
  {
-  "name": "analytics",
-  "one_liner": "Plans and checks tracking so your product and marketing numbers are right.",
-  "who_its_for": "Marketers and product teams",
-  "try_this": "Write a tracking plan for my signup flow and check my conversion rate calculation.",
-  "you_get": "A tracking plan, event names and checks on your metrics",
+  "name": "offers",
+  "one_liner": "Design a stronger offer with bonuses, guarantees and honest urgency.",
+  "who_its_for": "Business owners and marketers",
+  "try_this": "My offer for <product> isn't selling. Help me improve it with bonuses and a guarantee.",
+  "you_get": "A reworked offer with stacked value and guarantee ideas.",
   "needs": [
    "nothing"
   ],
-  "level": "intermediate",
-  "source_hash": "4b22b0ff4faa00f61181f4fee37fe864c796187a4b9b41af4c757ec2a9e46d24"
+  "level": "beginner",
+  "source_hash": "d5de835c90e65c9fc117508760ca6df5d8d0ab546ffe6933beab089c944ba71c"
+ },
+ {
+  "name": "sales-enablement",
+  "one_liner": "Create sales materials like one-pagers, objection answers and demo scripts.",
+  "who_its_for": "Sales reps and founders",
+  "try_this": "Write objection-handling answers and a one-pager for <my product>.",
+  "you_get": "Sales collateral ready to use.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "7838eddbccf1daa1514a0507c0523399b6d1f95f8634c708fc53d84a4e9e9b2f"
+ },
+ {
+  "name": "ad-creative",
+  "one_liner": "Write and judge ad headlines and text for Google, Meta, LinkedIn and TikTok.",
+  "who_its_for": "Marketers running paid ads",
+  "try_this": "Write 10 Meta ad headline and primary text variations for <my product> aimed at <audience>.",
+  "you_get": "A set of ad headlines and text variations with test ideas.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "2225a25c17ed564b1563e22f491d90e6d211e2bca7699bfb710918e3dbf48d14"
  },
  {
   "name": "prospecting",
@@ -2221,6 +2210,18 @@
   ],
   "level": "intermediate",
   "source_hash": "aa251d29834c736cc61490910e36faca9d9b8f9f2b42801ea1651e124ba487a4"
+ },
+ {
+  "name": "analytics",
+  "one_liner": "Plans and checks tracking so your product and marketing numbers are right.",
+  "who_its_for": "Marketers and product teams",
+  "try_this": "Write a tracking plan for my signup flow and check my conversion rate calculation.",
+  "you_get": "A tracking plan, event names and checks on your metrics",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "4b22b0ff4faa00f61181f4fee37fe864c796187a4b9b41af4c757ec2a9e46d24"
  },
  {
   "name": "slack-gif-creator",
@@ -2470,16 +2471,16 @@
   "source_hash": "7f01ad2efdd8d69c6304dc0e396cfbeb4e928b257259277f7402b0ec6222cd6a"
  },
  {
-  "name": "jetpack-compose-performance",
-  "one_liner": "Finds and fixes what makes an Android Compose screen lag.",
-  "who_its_for": "Android developers with slow or janky screens",
-  "try_this": "Audit <screen file> for Compose performance problems and fix them.",
-  "you_get": "A list of performance problems with approved code fixes",
+  "name": "wear-compose-m3",
+  "one_liner": "Builds and upgrades Android watch screens using Wear Compose Material 3.",
+  "who_its_for": "Wear OS developers",
+  "try_this": "Migrate my Wear OS screen in <file> to Compose Material3.",
+  "you_get": "Updated watch screen code that follows current Wear components",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "ee512f95f861c9c9672b06fcc8231486cef77f020738177c7368ad86e1fed78c"
+  "source_hash": "cff6fdf12fd5726449d1181f94f8aaa096682dadceebd11ed67da06d73bd7296"
  },
  {
   "name": "leanback-to-compose-tv-migration",
@@ -2494,16 +2495,16 @@
   "source_hash": "77cc81a114d4f09ec279c1f75b5e46beb0ad13742c7f4ce8e638855ce63328df"
  },
  {
-  "name": "wear-compose-m3",
-  "one_liner": "Builds and upgrades Android watch screens using Wear Compose Material 3.",
-  "who_its_for": "Wear OS developers",
-  "try_this": "Migrate my Wear OS screen in <file> to Compose Material3.",
-  "you_get": "Updated watch screen code that follows current Wear components",
+  "name": "jetpack-compose-performance",
+  "one_liner": "Finds and fixes what makes an Android Compose screen lag.",
+  "who_its_for": "Android developers with slow or janky screens",
+  "try_this": "Audit <screen file> for Compose performance problems and fix them.",
+  "you_get": "A list of performance problems with approved code fixes",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "cff6fdf12fd5726449d1181f94f8aaa096682dadceebd11ed67da06d73bd7296"
+  "source_hash": "ee512f95f861c9c9672b06fcc8231486cef77f020738177c7368ad86e1fed78c"
  },
  {
   "name": "swift-expert",
@@ -2639,18 +2640,6 @@
   "source_hash": "12110a5388b4bfa85796758ada7579fc21172a42d04f51cfc49ca9c859123969"
  },
  {
-  "name": "swift-concurrency-6-2",
-  "one_liner": "Swift 6.2 concurrency patterns: @concurrent and main-actor isolation.",
-  "who_its_for": "Swift developers moving to 6.2",
-  "try_this": "Help me adopt Swift 6.2 concurrency in this file.",
-  "you_get": "Code changes and an explanation of the isolation rules.",
-  "needs": [
-   "a Swift project"
-  ],
-  "level": "engineer",
-  "source_hash": "00aed6a804ff7dc9b37d119cdb115d0869643dd84caf3c01d7f058398ab1955a"
- },
- {
   "name": "cisco-ios-patterns",
   "one_liner": "Review Cisco IOS and IOS-XE configs and plan safe changes.",
   "who_its_for": "Network engineers",
@@ -2661,6 +2650,18 @@
   ],
   "level": "engineer",
   "source_hash": "85b6a97574cc236d4a9336b1c74b42aaf4386338417e787cbed0c88677bf1179"
+ },
+ {
+  "name": "swift-concurrency-6-2",
+  "one_liner": "Swift 6.2 concurrency patterns: @concurrent and main-actor isolation.",
+  "who_its_for": "Swift developers moving to 6.2",
+  "try_this": "Help me adopt Swift 6.2 concurrency in this file.",
+  "you_get": "Code changes and an explanation of the isolation rules.",
+  "needs": [
+   "a Swift project"
+  ],
+  "level": "engineer",
+  "source_hash": "00aed6a804ff7dc9b37d119cdb115d0869643dd84caf3c01d7f058398ab1955a"
  },
  {
   "name": "eas-workflows",
@@ -2749,16 +2750,16 @@
   "source_hash": "ace4b675999bb504593d572e0f73f3d7e803ad6fddf318445598c82c11939db2"
  },
  {
-  "name": "team-composition-analysis",
-  "one_liner": "Plans team structure, hiring, pay and equity for an early-stage startup.",
+  "name": "startup-financial-modeling",
+  "one_liner": "Builds a 3-5 year startup financial model with revenue, costs and cash flow.",
   "who_its_for": "Startup founders",
-  "try_this": "Plan the team, hiring order and equity split for my seed-stage startup.",
-  "you_get": "A team structure and hiring plan with pay and equity suggestions.",
+  "try_this": "Build a 3-year financial model for <my startup> with revenue, costs and scenarios.",
+  "you_get": "A financial model with projections and scenarios.",
   "needs": [
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "d97efdb6f2673a30c64c9ca22ac31eed3aba8637ec7c8f3d45ef5a96f38e396b"
+  "source_hash": "e0eca3a2a8267ba9f33b62fcc09bcbde4f68ccec9734fd89d6c6a1ee5009f383"
  },
  {
   "name": "competitive-landscape",
@@ -2773,6 +2774,18 @@
   "source_hash": "b374fee4ac2dcb5522d536c70b800fb189839d87f7d5e35e5b4cd8820460b93a"
  },
  {
+  "name": "team-composition-analysis",
+  "one_liner": "Plans team structure, hiring, pay and equity for an early-stage startup.",
+  "who_its_for": "Startup founders",
+  "try_this": "Plan the team, hiring order and equity split for my seed-stage startup.",
+  "you_get": "A team structure and hiring plan with pay and equity suggestions.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "d97efdb6f2673a30c64c9ca22ac31eed3aba8637ec7c8f3d45ef5a96f38e396b"
+ },
+ {
   "name": "startup-metrics-framework",
   "one_liner": "Calculates and tracks the key numbers for SaaS and startup businesses.",
   "who_its_for": "Founders and startup operators",
@@ -2783,18 +2796,6 @@
   ],
   "level": "intermediate",
   "source_hash": "89d3e39365b55b29dbffed7c46d474056281a008c9b9ec7c0bdaf757063d8a82"
- },
- {
-  "name": "startup-financial-modeling",
-  "one_liner": "Builds a 3-5 year startup financial model with revenue, costs and cash flow.",
-  "who_its_for": "Startup founders",
-  "try_this": "Build a 3-year financial model for <my startup> with revenue, costs and scenarios.",
-  "you_get": "A financial model with projections and scenarios.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "e0eca3a2a8267ba9f33b62fcc09bcbde4f68ccec9734fd89d6c6a1ee5009f383"
  },
  {
   "name": "competitor-profiling",
@@ -2870,18 +2871,6 @@
   "source_hash": "4d093a539810d06cd6b430ee5dfca3e9251551c153dba45a6e3041c41a992a17"
  },
  {
-  "name": "product-manager-toolkit",
-  "one_liner": "Tools for prioritizing features, analyzing interviews and writing product specs.",
-  "who_its_for": "Product managers",
-  "try_this": "Prioritize this feature list with RICE scoring: <list features>",
-  "you_get": "A ranked feature list with scoring, or a product spec draft.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "51cae5e4162bdeae1c66b9b7e55f6e4a04334d7001fc706c86d88d92ddad7705"
- },
- {
   "name": "ceo-advisor",
   "one_liner": "Gives executive guidance on strategy, organization and stakeholders.",
   "who_its_for": "CEOs and senior leaders",
@@ -2892,6 +2881,18 @@
   ],
   "level": "intermediate",
   "source_hash": "9d3f78c6a91752bd2ebd434699b442a9c595e06ba42f117dbb8d8ac1b6e19cbc"
+ },
+ {
+  "name": "product-manager-toolkit",
+  "one_liner": "Tools for prioritizing features, analyzing interviews and writing product specs.",
+  "who_its_for": "Product managers",
+  "try_this": "Prioritize this feature list with RICE scoring: <list features>",
+  "you_get": "A ranked feature list with scoring, or a product spec draft.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "51cae5e4162bdeae1c66b9b7e55f6e4a04334d7001fc706c86d88d92ddad7705"
  },
  {
   "name": "seo-competitor-pages",
@@ -2955,18 +2956,6 @@
   "source_hash": "32b5a60d3f6cad896b3dc468ee7b81e55afa61adf740512e95a411efdb4ae0f6"
  },
  {
-  "name": "planning-and-task-breakdown",
-  "one_liner": "Breaks a spec or requirements into ordered, doable tasks.",
-  "who_its_for": "Developers and project planners",
-  "try_this": "Break this spec into ordered tasks: <paste spec>",
-  "you_get": "An ordered list of tasks.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "79a81f25f4e32ad94fb654e6fa85f63cc69455f1ff2edc8704647d4e0d6c23e1"
- },
- {
   "name": "context-engineering",
   "one_liner": "Sets up the right background information so Claude's answers stay good.",
   "who_its_for": "People using Claude on longer projects",
@@ -2977,6 +2966,18 @@
   ],
   "level": "intermediate",
   "source_hash": "aaa46e0956c9c46a303772134fde44aab75db05a36b851b0b72526fb545650a7"
+ },
+ {
+  "name": "planning-and-task-breakdown",
+  "one_liner": "Breaks a spec or requirements into ordered, doable tasks.",
+  "who_its_for": "Developers and project planners",
+  "try_this": "Break this spec into ordered tasks: <paste spec>",
+  "you_get": "An ordered list of tasks.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "79a81f25f4e32ad94fb654e6fa85f63cc69455f1ff2edc8704647d4e0d6c23e1"
  },
  {
   "name": "dispatching-parallel-agents",
@@ -3063,18 +3064,6 @@
   "source_hash": "86c5f0331fc686400ff5d5b49298c8440fb1e7e3c5479e0483f5ec91314bfeb9"
  },
  {
-  "name": "obsidian-markdown",
-  "one_liner": "Writes Obsidian notes with links, embeds, callouts and properties.",
-  "who_its_for": "Obsidian users",
-  "try_this": "Write an Obsidian note about <topic> with wikilinks, callouts and properties.",
-  "you_get": "A note in Obsidian-flavored markdown.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "beginner",
-  "source_hash": "e70f4cff55c6dacb83eeb81853abd3b4521c5414d3ff6696146573fefc553792"
- },
- {
   "name": "obsidian-bases",
   "one_liner": "Create and edit Obsidian Bases views, filters and formulas.",
   "who_its_for": "Obsidian users",
@@ -3085,6 +3074,18 @@
   ],
   "level": "intermediate",
   "source_hash": "8146863c4b5cfee9174f6cb81f97347a356ab1a4c4c3f33475493c709457521c"
+ },
+ {
+  "name": "obsidian-markdown",
+  "one_liner": "Writes Obsidian notes with links, embeds, callouts and properties.",
+  "who_its_for": "Obsidian users",
+  "try_this": "Write an Obsidian note about <topic> with wikilinks, callouts and properties.",
+  "you_get": "A note in Obsidian-flavored markdown.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "beginner",
+  "source_hash": "e70f4cff55c6dacb83eeb81853abd3b4521c5414d3ff6696146573fefc553792"
  },
  {
   "name": "caveman",
@@ -3171,18 +3172,6 @@
   "source_hash": "985e813b8e1fef34a8f9ce3697955f047870fbfdfbcdd7878914c16a028146ad"
  },
  {
-  "name": "lerobot",
-  "one_liner": "Guides the LeRobot toolkit from install to training and running robot policies.",
-  "who_its_for": "Robotics developers",
-  "try_this": "Help me set up LeRobot, record a dataset and train a policy for my robot arm.",
-  "you_get": "Step-by-step setup, recording, training and deployment help.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "6c3119dfee1e535a258c9ba9a33df497bdad454d4f0ef85294dd889d8c672ffd"
- },
- {
   "name": "robot-data-quality",
   "one_liner": "Judges and improves the quality of robot training data.",
   "who_its_for": "Robotics researchers",
@@ -3193,6 +3182,18 @@
   ],
   "level": "engineer",
   "source_hash": "9541ea84c0f5ece2b180da75baeb779fffa064a85f03bf738c4c3dda3e9cfd32"
+ },
+ {
+  "name": "lerobot",
+  "one_liner": "Guides the LeRobot toolkit from install to training and running robot policies.",
+  "who_its_for": "Robotics developers",
+  "try_this": "Help me set up LeRobot, record a dataset and train a policy for my robot arm.",
+  "you_get": "Step-by-step setup, recording, training and deployment help.",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "6c3119dfee1e535a258c9ba9a33df497bdad454d4f0ef85294dd889d8c672ffd"
  },
  {
   "name": "trial-evaluation",
@@ -3219,6 +3220,30 @@
   "source_hash": "e518ea828bc5808827c8178ec4d7a81bd812de54bd80e1532228d511a80e88ec"
  },
  {
+  "name": "literature-review",
+  "one_liner": "Runs systematic, scoping or narrative literature reviews across research databases.",
+  "who_its_for": "Researchers and students",
+  "try_this": "Conduct a literature review on <topic> using PubMed and arXiv.",
+  "you_get": "A structured literature review with sources.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "16a9e85bcdcb9bb859e1646bf836e51b22900445ba2e367d8d75be05b5a5cba8"
+ },
+ {
+  "name": "cellxgene-census",
+  "one_liner": "Queries a large public collection of single-cell biology data.",
+  "who_its_for": "Bioinformatics researchers",
+  "try_this": "Get gene expression for <gene> in human <tissue> cells from the Census.",
+  "you_get": "Data slices and cell counts ready for analysis",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "123b66d6701c7c0587d0a615a2394caee52e62745b3fd31176381ea64aaa794a"
+ },
+ {
   "name": "polars-bio",
   "one_liner": "Compares genome regions and reads or writes common genomics file types.",
   "who_its_for": "Bioinformatics researchers",
@@ -3229,66 +3254,6 @@
   ],
   "level": "engineer",
   "source_hash": "b9dbf93b5d8dbaa3de4541449b828cd6199625c54956e8598f7552eefc30116f"
- },
- {
-  "name": "benchling-integration",
-  "one_liner": "Automates Benchling lab data: registry, inventory, notebook entries and queries.",
-  "who_its_for": "Lab scientists and developers using Benchling",
-  "try_this": "Write a Python script that registers new entities in my Benchling workspace from <spreadsheet>.",
-  "you_get": "Python code using the Benchling SDK or API for your lab data",
-  "needs": [
-   "code execution"
-  ],
-  "level": "engineer",
-  "source_hash": "115b5418f7c42748918eed922b78010c795920b276063b8b759802eb0172d5de"
- },
- {
-  "name": "shap",
-  "one_liner": "Explain why a machine-learning model made its predictions.",
-  "who_its_for": "Data scientists checking models",
-  "try_this": "Use SHAP to explain which features drive my model's predictions.",
-  "you_get": "Feature-importance explanations and checks that they are sound.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "9c395662e608accd60acb62158f1d25299b12ec0e40f9f94b70a46ec527d52c1"
- },
- {
-  "name": "pybamm",
-  "one_liner": "Simulates lithium-ion battery charge and discharge and checks it against data.",
-  "who_its_for": "Battery researchers and engineers",
-  "try_this": "Simulate a 1C discharge of a lithium-ion cell and compare it with my measured voltage data: <file>",
-  "you_get": "Voltage curves, solver checks and a comparison with measured cycling data",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "9d6f375f4d9def40072ea734f07e1a48c60a1cd906231cab1a4189a75499a1a4"
- },
- {
-  "name": "openpiv",
-  "one_liner": "Measures fluid flow from particle image pairs and computes vorticity and strain.",
-  "who_its_for": "Fluid dynamics researchers and lab students",
-  "try_this": "Compute the velocity field from these two PIV images and plot the vorticity: <image pair>",
-  "you_get": "Velocity fields, validated vectors and flow statistics",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "dc9aeeb18ef4b4832b9405c342ce40abbb09bc8162e35f2c659dd5814b07369a"
- },
- {
-  "name": "flowkit",
-  "one_liner": "Analyzes flow cytometry data: compensation, gating and population percentages.",
-  "who_its_for": "Immunologists and lab scientists",
-  "try_this": "Gate my FCS files and report the percentage of each cell population: <files>",
-  "you_get": "Gate counts, population percentages and a repeatable gating strategy",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "47c4dcb907dc6ec15daa4bdf1855e9c96860ef1a558507bef0084d79c2d1c57c"
  },
  {
   "name": "ncats-arax",
@@ -3303,66 +3268,6 @@
   "source_hash": "f15f9f9a149a942ab1eaed0115879afa399249e261d7118a6d19e3da834ba74c"
  },
  {
-  "name": "treatment-plans",
-  "one_liner": "Formats and checks treatment-plan paperwork after a clinician has made the decisions.",
-  "who_its_for": "Clinic staff documenting decisions already made by licensed clinicians",
-  "try_this": "Format this clinician-written treatment plan into a checked document: <paste plan>",
-  "you_get": "A structured, traceable plan document with a release checklist",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "ebb509854e12d016475ee6d45834a2a72c16815d1b9d940a9d156e7f024cbed6"
- },
- {
-  "name": "neurokit2",
-  "one_liner": "Processes body signals like heart and skin data with NeuroKit2 workflows.",
-  "who_its_for": "Physiology researchers",
-  "try_this": "Process my ECG recording with NeuroKit2 and extract heart-rate measures: <file path>",
-  "you_get": "Cleaned signals and calculated measures from your recording.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "engineer",
-  "source_hash": "6f73a726bdea37723aa68bf7aaf896eb10322e875cbf3bc5ee96707643f1be35"
- },
- {
-  "name": "paper-lookup",
-  "one_liner": "Searches many scholarly sources for papers, citations and free full texts.",
-  "who_its_for": "Researchers and students",
-  "try_this": "Find papers on <topic> and tell me which have free full text.",
-  "you_get": "A list of papers with citation details and access info.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "fac99456ad404ff9a0d3043709b956b5d6383838ae8e8394f274a5693d8bd294"
- },
- {
-  "name": "literature-review",
-  "one_liner": "Runs systematic, scoping or narrative literature reviews across research databases.",
-  "who_its_for": "Researchers and students",
-  "try_this": "Conduct a literature review on <topic> using PubMed and arXiv.",
-  "you_get": "A structured literature review with sources.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "16a9e85bcdcb9bb859e1646bf836e51b22900445ba2e367d8d75be05b5a5cba8"
- },
- {
-  "name": "pyhealth",
-  "one_liner": "Builds and tests health-data machine learning models on patient records.",
-  "who_its_for": "Researchers working with hospital records and medical codes",
-  "try_this": "Set up a PyHealth pipeline to predict readmission on the <dataset>.",
-  "you_get": "A working PyHealth pipeline with patient-level evaluation",
-  "needs": [
-   "code execution"
-  ],
-  "level": "engineer",
-  "source_hash": "ec4de54618b71a4f8cfeb086d131c610127784a6839d842a67b3c1e87b66e161"
- },
- {
   "name": "qutip",
   "one_liner": "Model and simulate quantum systems with QuTiP.",
   "who_its_for": "Physics students and researchers",
@@ -3373,54 +3278,6 @@
   ],
   "level": "intermediate",
   "source_hash": "6b93a95eb586147b2f1639f7e669dece3182ab4ddd70b1200291073cfd533902"
- },
- {
-  "name": "scholar-evaluation",
-  "one_liner": "Review scholarly work with evidence-based, constructive feedback.",
-  "who_its_for": "Academics and students reviewing papers",
-  "try_this": "Evaluate this paper's strengths and weaknesses with evidence: <paste abstract or text>",
-  "you_get": "A structured review tied to evidence from the work.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "9abc66a9ba13f6cf0f61614ddfff17822b5be2cc7118f52ef2631323dac8c94e"
- },
- {
-  "name": "simpy",
-  "one_liner": "Simulates queues and processes to test how a system behaves.",
-  "who_its_for": "Operations analysts and researchers",
-  "try_this": "Simulate a service desk with 3 staff and see how long people wait.",
-  "you_get": "A Python simulation and analysis of repeated runs",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "027244a3587e70c3e2f1aed4bfb5d737cb24fdc6b2ad276302ed81c02e38a7fc"
- },
- {
-  "name": "neuropixels-analysis",
-  "one_liner": "Processes Neuropixels brain recordings into sorted and checked neuron signals.",
-  "who_its_for": "Neuroscience researchers",
-  "try_this": "Run spike sorting and quality checks on my recording at <folder>.",
-  "you_get": "Sorted units, quality measures and a curated result",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "65985e85e9ac2206c92291446f543505b2b568bf1d622448e162ae6255e154dc"
- },
- {
-  "name": "aeon",
-  "one_liner": "Applies machine learning to time series data such as forecasts and anomalies.",
-  "who_its_for": "Data scientists working with time-based data",
-  "try_this": "Find unusual points in my time series: <file>",
-  "you_get": "Python code and results for classification, forecasting or anomaly detection",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "e1d25cbe0ba5f849299e9e02bd339773bb41529dcece5a6ee68bb080855b97a6"
  },
  {
   "name": "pennylane",
@@ -3435,16 +3292,160 @@
   "source_hash": "7908ee374ed9bef310bd7071a175d97e0428cec184cce3e36db9fe3ae8e77c52"
  },
  {
-  "name": "cellxgene-census",
-  "one_liner": "Queries a large public collection of single-cell biology data.",
-  "who_its_for": "Bioinformatics researchers",
-  "try_this": "Get gene expression for <gene> in human <tissue> cells from the Census.",
-  "you_get": "Data slices and cell counts ready for analysis",
+  "name": "paper-lookup",
+  "one_liner": "Searches many scholarly sources for papers, citations and free full texts.",
+  "who_its_for": "Researchers and students",
+  "try_this": "Find papers on <topic> and tell me which have free full text.",
+  "you_get": "A list of papers with citation details and access info.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "fac99456ad404ff9a0d3043709b956b5d6383838ae8e8394f274a5693d8bd294"
+ },
+ {
+  "name": "neuropixels-analysis",
+  "one_liner": "Processes Neuropixels brain recordings into sorted and checked neuron signals.",
+  "who_its_for": "Neuroscience researchers",
+  "try_this": "Run spike sorting and quality checks on my recording at <folder>.",
+  "you_get": "Sorted units, quality measures and a curated result",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "123b66d6701c7c0587d0a615a2394caee52e62745b3fd31176381ea64aaa794a"
+  "source_hash": "65985e85e9ac2206c92291446f543505b2b568bf1d622448e162ae6255e154dc"
+ },
+ {
+  "name": "scholar-evaluation",
+  "one_liner": "Review scholarly work with evidence-based, constructive feedback.",
+  "who_its_for": "Academics and students reviewing papers",
+  "try_this": "Evaluate this paper's strengths and weaknesses with evidence: <paste abstract or text>",
+  "you_get": "A structured review tied to evidence from the work.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "9abc66a9ba13f6cf0f61614ddfff17822b5be2cc7118f52ef2631323dac8c94e"
+ },
+ {
+  "name": "shap",
+  "one_liner": "Explain why a machine-learning model made its predictions.",
+  "who_its_for": "Data scientists checking models",
+  "try_this": "Use SHAP to explain which features drive my model's predictions.",
+  "you_get": "Feature-importance explanations and checks that they are sound.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "9c395662e608accd60acb62158f1d25299b12ec0e40f9f94b70a46ec527d52c1"
+ },
+ {
+  "name": "neurokit2",
+  "one_liner": "Processes body signals like heart and skin data with NeuroKit2 workflows.",
+  "who_its_for": "Physiology researchers",
+  "try_this": "Process my ECG recording with NeuroKit2 and extract heart-rate measures: <file path>",
+  "you_get": "Cleaned signals and calculated measures from your recording.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "engineer",
+  "source_hash": "6f73a726bdea37723aa68bf7aaf896eb10322e875cbf3bc5ee96707643f1be35"
+ },
+ {
+  "name": "simpy",
+  "one_liner": "Simulates queues and processes to test how a system behaves.",
+  "who_its_for": "Operations analysts and researchers",
+  "try_this": "Simulate a service desk with 3 staff and see how long people wait.",
+  "you_get": "A Python simulation and analysis of repeated runs",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "027244a3587e70c3e2f1aed4bfb5d737cb24fdc6b2ad276302ed81c02e38a7fc"
+ },
+ {
+  "name": "benchling-integration",
+  "one_liner": "Automates Benchling lab data: registry, inventory, notebook entries and queries.",
+  "who_its_for": "Lab scientists and developers using Benchling",
+  "try_this": "Write a Python script that registers new entities in my Benchling workspace from <spreadsheet>.",
+  "you_get": "Python code using the Benchling SDK or API for your lab data",
+  "needs": [
+   "code execution"
+  ],
+  "level": "engineer",
+  "source_hash": "115b5418f7c42748918eed922b78010c795920b276063b8b759802eb0172d5de"
+ },
+ {
+  "name": "flowkit",
+  "one_liner": "Analyzes flow cytometry data: compensation, gating and population percentages.",
+  "who_its_for": "Immunologists and lab scientists",
+  "try_this": "Gate my FCS files and report the percentage of each cell population: <files>",
+  "you_get": "Gate counts, population percentages and a repeatable gating strategy",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "47c4dcb907dc6ec15daa4bdf1855e9c96860ef1a558507bef0084d79c2d1c57c"
+ },
+ {
+  "name": "pyhealth",
+  "one_liner": "Builds and tests health-data machine learning models on patient records.",
+  "who_its_for": "Researchers working with hospital records and medical codes",
+  "try_this": "Set up a PyHealth pipeline to predict readmission on the <dataset>.",
+  "you_get": "A working PyHealth pipeline with patient-level evaluation",
+  "needs": [
+   "code execution"
+  ],
+  "level": "engineer",
+  "source_hash": "ec4de54618b71a4f8cfeb086d131c610127784a6839d842a67b3c1e87b66e161"
+ },
+ {
+  "name": "aeon",
+  "one_liner": "Applies machine learning to time series data such as forecasts and anomalies.",
+  "who_its_for": "Data scientists working with time-based data",
+  "try_this": "Find unusual points in my time series: <file>",
+  "you_get": "Python code and results for classification, forecasting or anomaly detection",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "e1d25cbe0ba5f849299e9e02bd339773bb41529dcece5a6ee68bb080855b97a6"
+ },
+ {
+  "name": "treatment-plans",
+  "one_liner": "Formats and checks treatment-plan paperwork after a clinician has made the decisions.",
+  "who_its_for": "Clinic staff documenting decisions already made by licensed clinicians",
+  "try_this": "Format this clinician-written treatment plan into a checked document: <paste plan>",
+  "you_get": "A structured, traceable plan document with a release checklist",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "ebb509854e12d016475ee6d45834a2a72c16815d1b9d940a9d156e7f024cbed6"
+ },
+ {
+  "name": "openpiv",
+  "one_liner": "Measures fluid flow from particle image pairs and computes vorticity and strain.",
+  "who_its_for": "Fluid dynamics researchers and lab students",
+  "try_this": "Compute the velocity field from these two PIV images and plot the vorticity: <image pair>",
+  "you_get": "Velocity fields, validated vectors and flow statistics",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "dc9aeeb18ef4b4832b9405c342ce40abbb09bc8162e35f2c659dd5814b07369a"
+ },
+ {
+  "name": "pybamm",
+  "one_liner": "Simulates lithium-ion battery charge and discharge and checks it against data.",
+  "who_its_for": "Battery researchers and engineers",
+  "try_this": "Simulate a 1C discharge of a lithium-ion cell and compare it with my measured voltage data: <file>",
+  "you_get": "Voltage curves, solver checks and a comparison with measured cycling data",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "9d6f375f4d9def40072ea734f07e1a48c60a1cd906231cab1a4189a75499a1a4"
  },
  {
   "name": "last30days",
@@ -3665,18 +3666,6 @@
   "source_hash": "f59dcb0892fc615d6df8f6debedd6b08de910ad220d5ec4a18e62f076a934c00"
  },
  {
-  "name": "seo-hreflang",
-  "one_liner": "Check and generate language and region tags for multilingual sites.",
-  "who_its_for": "Teams running international sites",
-  "try_this": "Validate the hreflang tags on <my site URL>.",
-  "you_get": "A validation report and corrected tags.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "f0155054e2f589c38600098e9a934349d11dd8ac295ee0a3a4fd4bb3d3fc4ac0"
- },
- {
   "name": "seo-geo",
   "one_liner": "Improve content so AI answer engines can quote it.",
   "who_its_for": "Content marketers and site owners",
@@ -3687,6 +3676,18 @@
   ],
   "level": "intermediate",
   "source_hash": "137834346b714c8eb2fa4e017407545da01483bdfc9a8025c658701326c997b0"
+ },
+ {
+  "name": "seo-hreflang",
+  "one_liner": "Check and generate language and region tags for multilingual sites.",
+  "who_its_for": "Teams running international sites",
+  "try_this": "Validate the hreflang tags on <my site URL>.",
+  "you_get": "A validation report and corrected tags.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "f0155054e2f589c38600098e9a934349d11dd8ac295ee0a3a4fd4bb3d3fc4ac0"
  },
  {
   "name": "schema",
@@ -3725,6 +3726,18 @@
   "source_hash": "8640dd1f89da82c9bb481ef78bc330b1b1df2a501b25481143a46d1ad475d51e"
  },
  {
+  "name": "seo-sxo",
+  "one_liner": "Find why a page misses what searchers actually want.",
+  "who_its_for": "SEO marketers and content owners",
+  "try_this": "Diagnose why my page for <keyword> doesn't match search intent.",
+  "you_get": "A diagnosis of intent mismatch with persona-based scoring.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "1933e960bad2be2f56ce5411974f9e27e5fb21e5119392db1483b1240cd90003"
+ },
+ {
   "name": "seo-cluster",
   "one_liner": "Group keywords by search results and plan connected content.",
   "who_its_for": "Content marketers",
@@ -3747,18 +3760,6 @@
   ],
   "level": "intermediate",
   "source_hash": "01862ec259b24bc96c21d2aa2215d096e0c16af1ad1c689c80860725bcd8916c"
- },
- {
-  "name": "seo-sxo",
-  "one_liner": "Find why a page misses what searchers actually want.",
-  "who_its_for": "SEO marketers and content owners",
-  "try_this": "Diagnose why my page for <keyword> doesn't match search intent.",
-  "you_get": "A diagnosis of intent mismatch with persona-based scoring.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "1933e960bad2be2f56ce5411974f9e27e5fb21e5119392db1483b1240cd90003"
  },
  {
   "name": "seo-schema",

@@ -1,9 +1,0 @@
-# keyword-optimizer
-
-Vendored by skillworld from **[rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills/tree/main/skills/app-store/keyword-optimizer)** (license: MIT). Upstream owns this skill; changes belong there.
-
-| Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
-|---|---|---|---|---|---|---|
-| **77.5** | 5.6/25 | 9.9/10 | 15/15 | 30/30 | 15/15 | 2/5 |
-
-Rank 49 in Mobile Development. Beat 0 similar skill(s).

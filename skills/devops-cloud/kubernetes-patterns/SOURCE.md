@@ -6,7 +6,7 @@ Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tre
 |---|---|---|---|---|---|---|
 | **86.4** | 12.4/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 4/5 |
 
-Rank 10 in DevOps & Cloud. Beat 1 similar skill(s).
+Rank 11 in DevOps & Cloud. Beat 1 similar skill(s).
 
 Also considered:
 

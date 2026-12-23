@@ -2,6 +2,10 @@
 
 ## 2026-12-23
 
+- 5 new skills found upstream
+
+## 2026-12-23
+
 - ➕ entered final set: `expo/skills::eas-workflows`
 - ➖ left final set: `android/skills::ios-to-android`
 

@@ -6,7 +6,7 @@ Vendored by skillworld from **[Jeffallan/claude-skills](https://github.com/Jeffa
 |---|---|---|---|---|---|---|
 | **84.5** | 13.5/25 | 10.0/10 | 15/15 | 29.0/30 | 15/15 | 2/5 |
 
-Rank 2 in Mobile Development. Beat 2 similar skill(s).
+Rank 5 in Mobile Development. Beat 2 similar skill(s).
 
 Also considered:
 

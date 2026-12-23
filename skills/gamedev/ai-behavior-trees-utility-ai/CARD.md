@@ -6,7 +6,7 @@
 - **You get:** Working behavior tree or utility AI code for NPCs.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 86.0/100
+- **Score:** 86.1/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** A plain-English review of each finding in the change.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 83.5/100
+- **Score:** 83.6/100
 
 **Try this in Claude:**
 

@@ -6,4 +6,4 @@ Vendored by skillworld from **[garrytan/gstack](https://github.com/garrytan/gsta
 |---|---|---|---|---|---|---|
 | **82.2** | 20.2/25 | 10.0/10 | 15/15 | 18.0/30 | 15/15 | 4/5 |
 
-Rank 7 in Mobile Development. Beat 0 similar skill(s).
+Rank 12 in Mobile Development. Beat 0 similar skill(s).
