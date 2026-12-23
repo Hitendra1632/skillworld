@@ -6,7 +6,7 @@
 - **You get:** Code to take PayPal payments and handle refunds.
 - **Needs:** a terminal, a connected app: PayPal
 - **Level:** engineer
-- **Score:** 84.0/100
+- **Score:** 85.1/100
 
 **Try this in Claude:**
 
