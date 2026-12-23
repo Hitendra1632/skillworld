@@ -219,3 +219,12 @@ section.sec{padding:0}
 .with{margin:10px 0}.with .lbl{display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:4px}
 ul.conns{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}ul.conns li{font-size:.82rem;font-weight:500;background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:3px 10px}ul.conns li.need{background:var(--acc-soft);color:var(--acc-fg);border-color:transparent}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}.conntable{border-collapse:collapse;min-width:760px;font-size:.9rem}.conntable th,.conntable td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}.conntable ul{margin:0;padding-left:16px}
+
+/* Section separation: ruled, alternating page bands and boxed autopilot groups */
+main>section+section{border-top:2px solid var(--line)}
+#workflows,#how,#scout,#how-we-rank{background:var(--tint)}
+#list{border-top:0}
+main>section>.wrap>.eyebrow,.install>.eyebrow,.scoutbox .eyebrow{display:inline-block;background:var(--acc-soft);border-radius:99px;padding:7px 14px}
+section.sec{margin:36px 0;padding:24px 22px 26px;background:var(--tint);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:20px}
+.seccount{display:inline-block;vertical-align:middle;margin-left:12px;font:600 .85rem Inter,system-ui,sans-serif;background:var(--acc-soft);color:var(--acc-fg);border-radius:99px;padding:3px 11px}
+@media(max-width:600px){section.sec{padding:18px 12px;margin:26px 0}}
