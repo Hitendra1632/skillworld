@@ -1,16 +1,16 @@
 # ui-ux-pro-max
 
-**Gives design guidance on styles, colors, fonts and accessibility for interfaces.**
+**UI/UX design intelligence for web, mobile, and desktop**
 
-- **Who it's for:** Designers and developers building or reviewing interfaces
-- **You get:** Design recommendations and improved interface code.
+- **Who it's for:** See the description
+- **You get:** See the skill's description for what it produces.
 - **Needs:** code execution
 - **Level:** intermediate
 - **Score:** 93.7/100
 
 **Try this in Claude:**
 
-> Review my landing page design and suggest better colors and fonts.
+> Use the ui-ux-pro-max skill to help me with: <your task>
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ui-ux-pro-max.zip)
 

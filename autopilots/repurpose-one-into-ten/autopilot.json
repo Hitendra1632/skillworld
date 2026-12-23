@@ -146,7 +146,7 @@
       "id": "all-files-exist",
       "kind": "file",
       "check": "All four output files exist and are non-empty: posts-draft.md, newsletter-section.md, graphic-briefs.md and ten-pieces.md.",
-      "how_to_check": "Run ls -l in /repurpose-one-into-ten-output/ and confirm each of the four files has size greater than 0."
+      "how_to_check": "Run ls -l in ./repurpose-one-into-ten-output/ and confirm each of the four files has size greater than 0."
     },
     {
       "id": "pieces-numbered",

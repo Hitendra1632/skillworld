@@ -117,7 +117,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "d5907e45353aa67e513b800cc7c68a7f869e254f3a3bbd94e295b459e4fd9118"
+  "source_hash": "ecd0d4009acbe76cf21ab4653a928760a1ae282daacae22c12ca64e9a3829074"
  },
  {
   "name": "claude-md-improver",
@@ -276,6 +276,42 @@
   "source_hash": "b0bd8202b84952e5e117a1c2efb44a85d0df9824ab0246247ab94d46e15545d9"
  },
  {
+  "name": "hf-cloud-serving-image-selection",
+  "one_liner": "Picks the right AWS SageMaker container and current image address for a model.",
+  "who_its_for": "Engineers deploying models on AWS SageMaker",
+  "try_this": "Which serving container and image URI should I use to deploy <model> in <region>?",
+  "you_get": "A chosen container image with its current address and the reason",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "6af6adfe1cdcf7bcc061ee11e1e2cf88bae9fbb08bf79d16945ce748839c1d76"
+ },
+ {
+  "name": "huggingface-vision-trainer",
+  "one_liner": "Trains image detection, classification and segmentation models on rented cloud graphics processors.",
+  "who_its_for": "Developers fine-tuning vision models",
+  "try_this": "Fine-tune an object detection model on my Hugging Face dataset <username/dataset>.",
+  "you_get": "A checked dataset, a training job and a model saved to Hugging Face",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "719786169b26f3bb0fb78dfc729f14af5ead2c9272e04ce0a639ab3afd8c1d70"
+ },
+ {
+  "name": "huggingface-spaces",
+  "one_liner": "Builds, publishes and fixes machine-learning demo apps on Hugging Face Spaces.",
+  "who_its_for": "Developers hosting model demos on Hugging Face",
+  "try_this": "Build a Gradio demo for <model> and deploy it to my Hugging Face Space.",
+  "you_get": "A working hosted app, or a diagnosis and fix for a broken one",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "efa6506be823aaea03c31ef6cd06734485f7c451065aab43cfa5b5053c0df82b"
+ },
+ {
   "name": "preference-optimization",
   "one_liner": "Tunes a model using preference data with DPO, ORPO, KTO or SimPO.",
   "who_its_for": "Machine learning engineers",
@@ -298,6 +334,18 @@
   ],
   "level": "engineer",
   "source_hash": "0c8dcec1d171a00467eda176a0716866c5bf6c9e86fd0830a74dcabd626bc06a"
+ },
+ {
+  "name": "litert-runtime",
+  "one_liner": "Runs image, audio or embedding models directly on Android phones.",
+  "who_its_for": "Android developers adding on-device models",
+  "try_this": "Add my <model>.tflite image classifier to my Android app using LiteRT.",
+  "you_get": "Kotlin code that runs the model on the phone's processor or graphics chip",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "1d916c5a1dccbc494865c591234556be01fc9bd979baf5d945dd73418b0604f0"
  },
  {
   "name": "rag-architect",
@@ -396,6 +444,18 @@
   "source_hash": "02e8fab07e66768e32eb5c20afccd00c2c1ed52d142ec533fbe608a0037edba1"
  },
  {
+  "name": "litert-lm",
+  "one_liner": "Adds an offline text chat model to an Android app.",
+  "who_its_for": "Android developers building on-device chat or summarizing features",
+  "try_this": "Add an on-device chat screen to my Android app using a Gemma model.",
+  "you_get": "Gradle setup, model loading and a streaming chat screen in Kotlin",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "c3e1af59e63ee14df39bcd8f5383ff7b41dd06d590d5c7496ee9f42ae8d248c7"
+ },
+ {
   "name": "lora-qlora-recipes",
   "one_liner": "Sets good starting settings for LoRA and QLoRA fine-tuning.",
   "who_its_for": "Machine learning engineers",
@@ -432,79 +492,6 @@
   "source_hash": "3049880901f70761137ef8818c6e0e5c357e5d108b82be48003e98c882a31c8b"
  },
  {
-  "name": "stable-baselines3",
-  "one_liner": "Trains software to learn by trial and error using Stable Baselines3.",
-  "who_its_for": "Machine learning developers and researchers",
-  "try_this": "Train a PPO agent on CartPole and show how well it does.",
-  "you_get": "Python training code, a custom environment if needed, and saved models",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "274d5aa69544c8274506ae2c10a90bd603604895ce6591d472b266a5bf248da5"
- },
- {
-  "name": "pydicom",
-  "one_liner": "Reads, edits and anonymizes medical imaging files in DICOM format",
-  "who_its_for": "Medical imaging researchers and developers",
-  "try_this": "Read these DICOM files in <folder>, list their metadata and anonymize patient details.",
-  "you_get": "Python code and results for inspecting, converting or anonymizing DICOM images.",
-  "needs": [
-   "terminal",
-   "files"
-  ],
-  "level": "engineer",
-  "source_hash": "5ee0e26c037b15015e4dcbe40613d890ff71a9e0d2b800002a801d8baa941d07"
- },
- {
-  "name": "geopandas",
-  "one_liner": "Works with map data such as shapefiles and GeoJSON in Python.",
-  "who_its_for": "Analysts and researchers working with geographic data",
-  "try_this": "Load <my shapefile>, fix its coordinate system and make a map of it.",
-  "you_get": "Analysis code, cleaned geographic data and maps",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "d38ea575bef8ee63fea7d1c408cd64ef5b5caa28fd8da3af64fc8c84fb500344"
- },
- {
-  "name": "shap",
-  "one_liner": "Explain why a machine-learning model made its predictions.",
-  "who_its_for": "Data scientists checking models",
-  "try_this": "Use SHAP to explain which features drive my model's predictions.",
-  "you_get": "Feature-importance explanations and checks that they are sound.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "9c395662e608accd60acb62158f1d25299b12ec0e40f9f94b70a46ec527d52c1"
- },
- {
-  "name": "scikit-survival",
-  "one_liner": "Analyzes time-to-event data with survival models in Python.",
-  "who_its_for": "Data scientists and researchers",
-  "try_this": "Fit a Cox model to my survival data: <file>.",
-  "you_get": "Survival analysis code and results.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "1823dbd92e64acb2077a8c0262e3fe7045d1563035187b8d0023575a71a967ae"
- },
- {
-  "name": "pufferlib",
-  "one_liner": "Trains learning agents very fast across many simulated environments.",
-  "who_its_for": "Reinforcement learning developers",
-  "try_this": "Set up fast PPO training for <environment> with PufferLib.",
-  "you_get": "Training code and environment setup tuned for speed",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "2614a6808c5a1024ee77f5bf26aa0f788f90ddd5b7399234e59e57781e77d8dd"
- },
- {
   "name": "geniml",
   "one_liner": "Applies machine learning to genome region data in BED files.",
   "who_its_for": "Genomics researchers",
@@ -515,6 +502,18 @@
   ],
   "level": "engineer",
   "source_hash": "87aa6a1cc63da8b475a800ad417304eb8578c6a08ae50ee7454aa3737e959913"
+ },
+ {
+  "name": "cocoindex",
+  "one_liner": "Builds pipelines that turn your files and data into searchable indexes.",
+  "who_its_for": "Developers building AI search or data pipelines",
+  "try_this": "Build a CocoIndex flow that indexes my documents in <folder> for vector search.",
+  "you_get": "A Python data flow, its setup and commands to run it",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "d5f15a9e07fd7b4464b275f2724d989aeb34c3f4f53de84bbffae4c0e0de40ce"
  },
  {
   "name": "design-system",
@@ -553,16 +552,30 @@
   "source_hash": "3bc4092c09804853186524c826bc0621b940bb6122c05b84496dff95388e6eef"
  },
  {
+  "name": "web-artifacts-builder",
+  "one_liner": "Builds larger interactive pages for claude.ai with React and Tailwind.",
+  "who_its_for": "Builders making complex interactive artifacts",
+  "try_this": "Build a multi-page interactive tool for <my idea> as an artifact.",
+  "you_get": "A bundled interactive web artifact.",
+  "needs": [
+   "code execution",
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8"
+ },
+ {
   "name": "ui-ux-pro-max",
-  "one_liner": "Gives design guidance on styles, colors, fonts and accessibility for interfaces.",
-  "who_its_for": "Designers and developers building or reviewing interfaces",
-  "try_this": "Review my landing page design and suggest better colors and fonts.",
-  "you_get": "Design recommendations and improved interface code.",
+  "one_liner": "UI/UX design intelligence for web, mobile, and desktop",
+  "who_its_for": "See the description",
+  "try_this": "Use the ui-ux-pro-max skill to help me with: <your task>",
+  "you_get": "See the skill's description for what it produces.",
   "needs": [
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df"
+  "source_hash": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df",
+  "auto": true
  },
  {
   "name": "ui-styling",
@@ -589,19 +602,6 @@
   "source_hash": "b7ac835b324ecdf8f21ce790e61b6fc9bd11ca793cb130eacd3d4d10bdd16b32"
  },
  {
-  "name": "web-artifacts-builder",
-  "one_liner": "Builds larger interactive pages for claude.ai with React and Tailwind.",
-  "who_its_for": "Builders making complex interactive artifacts",
-  "try_this": "Build a multi-page interactive tool for <my idea> as an artifact.",
-  "you_get": "A bundled interactive web artifact.",
-  "needs": [
-   "code execution",
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8"
- },
- {
   "name": "accessibility-engineering",
   "one_liner": "Checks interfaces against accessibility standards and fixes the problems.",
   "who_its_for": "Web developers",
@@ -612,19 +612,6 @@
   ],
   "level": "engineer",
   "source_hash": "75890ff5b6ec110606d023905a2905294b5fd87de60ae7b5f675099ee24dcebe"
- },
- {
-  "name": "brand-landingpage",
-  "one_liner": "Interviews you about your brand, then builds a landing page.",
-  "who_its_for": "Founders and marketers",
-  "try_this": "Create a landing page for my brand: <brand name and description>.",
-  "you_get": "A polished landing page in ready-to-deploy HTML.",
-  "needs": [
-   "code execution",
-   "a connected app: Stitch"
-  ],
-  "level": "intermediate",
-  "source_hash": "ba8245d80e76189d1ed0dfa1d8bab00c47854eb5b55a34ee97bd0319b46cbe3a"
  },
  {
   "name": "visual-design-foundations",
@@ -649,6 +636,18 @@
   ],
   "level": "beginner",
   "source_hash": "ccb89ddc848f60bfe630cb19dfe3e062df94a029467a9b15259f2761019ac5c4"
+ },
+ {
+  "name": "diagram-design",
+  "one_liner": "Creates many kinds of branded diagrams and charts.",
+  "who_its_for": "Anyone making diagrams",
+  "try_this": "Make a branded flowchart of our onboarding process.",
+  "you_get": "A styled diagram in the type you choose.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "c5e94d433537e76f84a38e465fd499732e1e96e3841a7434995479b0e744ab87"
  },
  {
   "name": "theme-factory",
@@ -697,18 +696,6 @@
   ],
   "level": "beginner",
   "source_hash": "cad323126d00c70da03ea5ea2de13b3fa76d3b430788f6d8d2573a6b3ed03a06"
- },
- {
-  "name": "diagram-design",
-  "one_liner": "Creates many kinds of branded diagrams and charts.",
-  "who_its_for": "Anyone making diagrams",
-  "try_this": "Make a branded flowchart of our onboarding process.",
-  "you_get": "A styled diagram in the type you choose.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "11f8745a62594c7022661f6f84aea0465274d12333da9009262f914f0453dc08"
  },
  {
   "name": "design-taste-frontend",
@@ -780,7 +767,8 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "7115ea55a1cbcf0571fd781cb33ff7ecf3b87f63f04886ef62d80df8aeea89db"
+  "source_hash": "fc3e4794bef9803a27457a3f6c3c5b2392dea4c6f5852f16d4f2ec940482bc9e",
+  "stale": true
  },
  {
   "name": "canvas-design",
@@ -927,6 +915,18 @@
   "source_hash": "87f2765ed1deeef3f1c06f9e4338ff103c391c6c4adcdffc885f3516b7c34ff2"
  },
  {
+  "name": "playground",
+  "one_liner": "Builds an interactive web page where you adjust controls and preview results.",
+  "who_its_for": "Anyone exploring visual or hard-to-describe choices",
+  "try_this": "Make a playground for designing a pricing card, with colors, spacing and corner controls.",
+  "you_get": "A single web page with live preview and a copyable prompt.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "beginner",
+  "source_hash": "521a3d62211e5f47b65ed17b660e001b15cf8d88d058cbf31bc00e889bcb63cc"
+ },
+ {
   "name": "frontend-design",
   "one_liner": "Guides the look of new interfaces so they feel intentional, not templated.",
   "who_its_for": "People designing a new app or web page",
@@ -1047,6 +1047,18 @@
   "source_hash": "4d708ab948a19279d60e69362d953171ec4be0449d06d73ed7f2f9d7f76b240a"
  },
  {
+  "name": "hf-cloud-sagemaker-production-defaults",
+  "one_liner": "Launches AWS SageMaker model endpoints with autoscaling, alarms and tags included.",
+  "who_its_for": "Engineers putting models into production on AWS",
+  "try_this": "Create a production SageMaker endpoint for <model> with autoscaling and alarms.",
+  "you_get": "A live endpoint with autoscaling, monitoring alarms and cleanup tags",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "6a8c1aff465e548ac4476d56831f864621af83b6a0f54544637601f3ecc44f9e"
+ },
+ {
   "name": "kubernetes-patterns",
   "one_liner": "Helps write and debug Kubernetes setups for production apps.",
   "who_its_for": "Engineers running Kubernetes",
@@ -1096,27 +1108,15 @@
  },
  {
   "name": "terraform-engineer",
-  "one_liner": "Writes and organizes Terraform code that sets up cloud infrastructure.",
-  "who_its_for": "Cloud and platform engineers",
-  "try_this": "Create a reusable Terraform module for <resource> with remote state.",
-  "you_get": "Terraform modules, configuration and tests",
+  "one_liner": "Writes and checks Terraform code for cloud infrastructure, and asks before applying it.",
+  "who_its_for": "Developers managing cloud setups as code",
+  "try_this": "Write a Terraform module for <resource> and show me the plan.",
+  "you_get": "Terraform code, check results and a plan summary to approve.",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
   "source_hash": "2eec11cc3ea1b1b46b3f2da1ed748bfbc4d38910cf13c7042531d7a02d2c9cca"
- },
- {
-  "name": "cli-developer",
-  "one_liner": "Guides building command-line tools with flags, prompts and progress bars.",
-  "who_its_for": "Developers building command-line tools",
-  "try_this": "Build a command-line tool with subcommands and shell completion.",
-  "you_get": "Command-line tool code with parsing and prompts.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "af8e4b67197d6ee0955cfa1ab26f33c3497c966c02b9ec01777b6dce44ad2421"
  },
  {
   "name": "pptx",
@@ -1633,7 +1633,7 @@
    "nothing"
   ],
   "level": "engineer",
-  "source_hash": "cc5e2166c484b2c297e8253f56e7525e5031f81d66101ca4e760ef378ea6bad0"
+  "source_hash": "4c26e25ed6bdb60001aba81d5f106751fccc8e5830343c0989c7a0d04f4250db"
  },
  {
   "name": "deprecation-and-migration",
@@ -1645,7 +1645,7 @@
    "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "fc2f6ecbd3d8e23bbbc9cee8f6d0041e0b6cfce8a13942f1f18a6ef61706dba7"
+  "source_hash": "ba524b037560f03af732ee8ef3ea0bd803e9da68c6a1f22655c92bff41249f90"
  },
  {
   "name": "code-simplification",
@@ -1718,7 +1718,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "accba25e314b19d8091f11eec291b85db927100aea6e5f808994cbc26135a44f"
+  "source_hash": "accba25e314b19d8091f11eec291b85db927100aea6e5f808994cbc26135a44f",
+  "stale": true
  },
  {
   "name": "ponytail-review",
@@ -2472,6 +2473,42 @@
   "source_hash": "7f01ad2efdd8d69c6304dc0e396cfbeb4e928b257259277f7402b0ec6222cd6a"
  },
  {
+  "name": "jetpack-compose-performance",
+  "one_liner": "Finds and fixes what makes an Android Compose screen lag.",
+  "who_its_for": "Android developers with slow or janky screens",
+  "try_this": "Audit <screen file> for Compose performance problems and fix them.",
+  "you_get": "A list of performance problems with approved code fixes",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "ee512f95f861c9c9672b06fcc8231486cef77f020738177c7368ad86e1fed78c"
+ },
+ {
+  "name": "leanback-to-compose-tv-migration",
+  "one_liner": "Moves old Android TV screens from Leanback to Compose for TV.",
+  "who_its_for": "Android TV developers",
+  "try_this": "Migrate my Leanback browse screen to Jetpack Compose for TV.",
+  "you_get": "Rewritten TV screens that work with a remote control",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "77cc81a114d4f09ec279c1f75b5e46beb0ad13742c7f4ce8e638855ce63328df"
+ },
+ {
+  "name": "wear-compose-m3",
+  "one_liner": "Builds and upgrades Android watch screens using Wear Compose Material 3.",
+  "who_its_for": "Wear OS developers",
+  "try_this": "Migrate my Wear OS screen in <file> to Compose Material3.",
+  "you_get": "Updated watch screen code that follows current Wear components",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "cff6fdf12fd5726449d1181f94f8aaa096682dadceebd11ed67da06d73bd7296"
+ },
+ {
   "name": "swift-expert",
   "one_liner": "Builds and debugs Swift apps for iPhone, Mac, Watch and TV.",
   "who_its_for": "App developers on Apple platforms",
@@ -2530,6 +2567,18 @@
   ],
   "level": "engineer",
   "source_hash": "cb0aae644310547135387e297132e4bf6fe2836f3b0e8616ac7e787b0b82c4fb"
+ },
+ {
+  "name": "android-for-cars-parked-apps",
+  "one_liner": "Adapts Android video, game and browser apps for use in parked cars.",
+  "who_its_for": "Android developers targeting car screens",
+  "try_this": "Audit my video app for Android Automotive parked app requirements and fix gaps.",
+  "you_get": "App changes that meet Google's car app quality guidelines",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "c62f5219f4ce9dc6b46549bc40d7efaa68f0eb27fd5a2a390b1ef625e7186283"
  },
  {
   "name": "app-store-optimization",
@@ -2629,59 +2678,25 @@
   "source_hash": "9b4242b651e19808512bf2f14643233e298e3b1656cc1d7f0805ae3435197e6a"
  },
  {
-  "name": "expo-examples",
-  "one_liner": "Browse Expo's official example projects to add a feature.",
-  "who_its_for": "Expo app developers",
-  "try_this": "Show me the Expo example for adding Stripe to my app.",
-  "you_get": "A matching example and how to use it.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "426040df7f2bd44497e7fa37c9488fe3e9758c0bb476fdd7a2ea4444ef1b5e2c"
- },
- {
   "name": "eas-app-stores",
-  "one_liner": "Build and submit iOS and Android apps to the app stores with EAS.",
-  "who_its_for": "Mobile app developers",
-  "try_this": "Submit my Expo app to TestFlight with EAS.",
-  "you_get": "Build and submission setup.",
+  "one_liner": "Builds your mobile app with EAS and submits it to the app stores.",
+  "who_its_for": "Developers releasing Expo, React Native or native apps",
+  "try_this": "Set up EAS to send my iOS app to TestFlight.",
+  "you_get": "A release setup, a build and a submission to the track you chose.",
   "needs": [
-   "a terminal"
+   "a terminal",
+   "an Expo account",
+   "store developer accounts"
   ],
   "level": "engineer",
   "source_hash": "d313c7799b893378f490e5e0092baa98851772f723c5136d11c5e1e76ce213ea"
  },
  {
-  "name": "expo-data-fetching",
-  "one_liner": "Add or fix data fetching in Expo apps.",
-  "who_its_for": "Expo app developers",
-  "try_this": "Add data fetching with React Query to my Expo app.",
-  "you_get": "Working data fetching code with loading and error states.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "868f06c0254081ceb3bd74e42a4dd7ab8d75cb49e2f708ef31d5b14acce2c624"
- },
- {
-  "name": "dart-flutter-patterns",
-  "one_liner": "Dart and Flutter patterns: state, routing, networking and tests.",
-  "who_its_for": "Flutter developers",
-  "try_this": "Structure this Flutter feature with Riverpod and GoRouter.",
-  "you_get": "Code structure and example patterns.",
-  "needs": [
-   "a Flutter project"
-  ],
-  "level": "engineer",
-  "source_hash": "43b6e45cc3f15d8de113ed2aa9884528a9207f83f6bb1901f72a712698705706"
- },
- {
   "name": "code-review",
-  "one_liner": "Review a pull request, branch or diff for code quality.",
-  "who_its_for": "Software developers",
-  "try_this": "Review this pull request for problems: <link or branch>.",
-  "you_get": "A review with issues found.",
+  "one_liner": "Reviews a Flutter or Dart pull request against a repeatable checklist.",
+  "who_its_for": "Flutter and Dart developers",
+  "try_this": "Review the changes on this branch.",
+  "you_get": "A structured review report of the changed files.",
   "needs": [
    "a terminal"
   ],
@@ -2690,27 +2705,15 @@
  },
  {
   "name": "ui-review",
-  "one_liner": "Reviews Apple app screens against Apple's design and accessibility rules.",
+  "one_liner": "Checks SwiftUI screens against Apple's design and accessibility guidelines.",
   "who_its_for": "iOS and watchOS developers",
-  "try_this": "Review my SwiftUI screens for design guideline and accessibility problems.",
-  "you_get": "A list of problems and how to fix them",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "b30deda74af3e0fa8e3c74975244e11b5477c3f9bba169929b919a03ffea37bd"
- },
- {
-  "name": "keyword-optimizer",
-  "one_liner": "Improves your app's store title, subtitle and keywords so people find it.",
-  "who_its_for": "App developers",
-  "try_this": "Optimize the title and keywords for my app: <what it does>.",
-  "you_get": "Suggested title, subtitle and keyword set with reasons",
+  "try_this": "Review my SwiftUI views for accessibility and HIG problems.",
+  "you_get": "A list of design, font and accessibility issues with fixes.",
   "needs": [
    "nothing"
   ],
-  "level": "beginner",
-  "source_hash": "13b493d44c36113f8d91624bfc05a1f9c1c79639478f9f10c3ad810b38b946cb"
+  "level": "engineer",
+  "source_hash": "b30deda74af3e0fa8e3c74975244e11b5477c3f9bba169929b919a03ffea37bd"
  },
  {
   "name": "customer-research",
@@ -2833,6 +2836,18 @@
   "source_hash": "52c2d1d65ee4749ebd4aee3c1944a385eb36db17846882db701b2840fdb40f52"
  },
  {
+  "name": "play-billing-library-version-upgrade",
+  "one_liner": "Upgrades an Android app to the latest Google Play Billing Library.",
+  "who_its_for": "Android developers selling purchases or subscriptions",
+  "try_this": "Upgrade the Play Billing Library in my Android project to the latest version.",
+  "you_get": "A migration plan, updated code and a verification checklist",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "b1c869223ed76ef0e6de7b8c310a727d3078760eb18ab40999b6342d71bc7495"
+ },
+ {
   "name": "paypal-integration",
   "one_liner": "Adds PayPal checkout, subscriptions and refunds to a website or app.",
   "who_its_for": "Developers adding payments",
@@ -2928,18 +2943,6 @@
   ],
   "level": "intermediate",
   "source_hash": "89df3548222ba2dbce95de5a7f9929c4e23f820ca089c1a15e5f9cf3fd8d9025"
- },
- {
-  "name": "interview",
-  "one_liner": "Interviews you about one job and writes a plan for an AI assistant.",
-  "who_its_for": "Founders with an idea for an AI assistant",
-  "try_this": "Help me scope an agent that <does one job>.",
-  "you_get": "A build sheet with the plan, checked against limits, and items left for later",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "71ea2bf93c9effe1b68fad728b747a1d09f76d83bafde98e6bfe8931833c6ab9"
  },
  {
   "name": "stripe-integration",
@@ -3533,6 +3536,18 @@
   "source_hash": "13c693f24c8b8a6a23b4441e6f7528b18e735b8da4b9b5a642fef5b6969445a7"
  },
  {
+  "name": "android-permissions-security",
+  "one_liner": "Checks and fixes permission and app-to-app security gaps in Android apps.",
+  "who_its_for": "Android developers reviewing their own app's security",
+  "try_this": "Audit my AndroidManifest.xml and services for permission security problems.",
+  "you_get": "A list of gaps with code and manifest fixes",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "e32370737abea1b266a171820abdcf8dabda24a5593f97fc652ce45d741e00ab"
+ },
+ {
   "name": "secure-code-guardian",
   "one_liner": "Write code that avoids the most common web security flaws.",
   "who_its_for": "Developers writing secure code",
@@ -3629,18 +3644,6 @@
   "source_hash": "2fdefe00c34ef28671f72562cfe9f1707aff62443e549b0ebba645336f5969dc"
  },
  {
-  "name": "web-perimeter-owasp-2025-audit",
-  "one_liner": "Checks your own website's public surface for common security gaps.",
-  "who_its_for": "Developers preparing a site for launch",
-  "try_this": "Run a non-destructive perimeter security check on my site <domain>.",
-  "you_get": "Findings mapped to OWASP categories, with ways to verify each fix",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "5d17ded8c4d59e9a465fb4cd2b443a9f6cb01b92396296c476f837e785cbae87"
- },
- {
   "name": "ai-seo",
   "one_liner": "Get your content cited by AI answers like ChatGPT and Perplexity.",
   "who_its_for": "Marketers and site owners",
@@ -3666,16 +3669,16 @@
  },
  {
   "name": "seo-image-gen",
-  "one_liner": "Makes images for search and social sharing: previews, blog headers and product shots.",
-  "who_its_for": "Site owners and marketers who need SEO images",
-  "try_this": "Make a social preview image for my blog post about <topic>.",
-  "you_get": "Generated image files sized for the use you name.",
+  "one_liner": "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product…",
+  "who_its_for": "See the description",
+  "try_this": "Use the seo-image-gen skill to help me with: <your task>",
+  "you_get": "See the skill's description for what it produces.",
   "needs": [
-   "code execution",
-   "the nanobanana MCP server (Gemini images)"
+   "code execution"
   ],
-  "level": "engineer",
-  "source_hash": "c7e4f7e8e6eede6d99c47d7a446815b5737137494583e1401b1a9b48aafbf3a5"
+  "level": "intermediate",
+  "source_hash": "c7e4f7e8e6eede6d99c47d7a446815b5737137494583e1401b1a9b48aafbf3a5",
+  "auto": true
  },
  {
   "name": "seo-geo",

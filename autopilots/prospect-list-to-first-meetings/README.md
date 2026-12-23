@@ -22,7 +22,7 @@ Build a small list of likely buyers from public sources, with talking points, pe
 Every check must hold before the job counts as done:
 
 - `outputs-exist`: prospects.csv, talking-points.md, email-drafts.md and meeting-plan.md exist in ./prospect-list-to-first-meetings-output/ and are non-empty. Check it by: ls -l the output folder
-- `sources-present`: prospects.csv has 5 to 25 rows (fewer only if the file's run summary says why), and every row has an http(s) source_url and a fact. Check it by: python csv: count rows and check both columns
+- `sources-present`: prospects.csv has 5 to 25 rows (fewer only if meeting-plan.md says why), and every row has an http(s) source_url and a fact. Check it by: python csv: count rows and check both columns
 - `sources-public`: Every source_url opened without signing in during the run, and none is a LinkedIn page or another login-walled page. Check it by: open or fetch each URL; grep -i 'linkedin.com' prospects.csv returns nothing
 - `email-per-prospect`: email-drafts.md has exactly one email per prospect row, and each names the company and repeats that row's fact after 'Fact used:'. Check it by: script: match each row's company and fact to one email block
 - `emails-short`: Each email body is under 120 words and has a line saying how to stop further emails. Check it by: script: count words per body and find the opt-out line

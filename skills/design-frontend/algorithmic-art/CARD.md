@@ -6,7 +6,7 @@
 - **You get:** An interactive generative art piece.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 94.4/100
+- **Score:** 94.5/100
 
 **Try this in Claude:**
 

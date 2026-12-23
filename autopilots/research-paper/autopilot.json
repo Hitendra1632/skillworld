@@ -157,7 +157,7 @@
     {
       "id": "critique-check-table",
       "check": "critique.md has a 'Check against your original' table listing every difference between the current polished-draft.md and the user's draft and answers, and contains no numeric scores.",
-      "how_to_check": "Open critique.md and confirm the table heading exists; diff polished-draft.md against the 'Your answers (verbatim)' section of sources.md and confirm each difference is a row; grep for 'score' or 'x/10' ratings (none allowed).",
+      "how_to_check": "Open critique.md and confirm the table heading exists; diff polished-draft.md against the 'Your answers (verbatim)' section of sources.md and confirm each difference is a row; look for numeric ratings such as 7/10 or 'Score: 4' (none allowed); words like 'ACT scores' inside copied study lines are not ratings.",
       "kind": "content"
     },
     {

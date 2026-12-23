@@ -6,7 +6,7 @@
 - **You get:** Accurate code and guidance for using the Claude API.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 91.4/100
+- **Score:** 91.5/100
 
 **Try this in Claude:**
 

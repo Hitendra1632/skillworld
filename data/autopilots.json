@@ -202,8 +202,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ab-test-readout.zip",
-  "bytes": 86245,
-  "sha256": "265bfc07068daa7e28b90c749cdcd452d0b1c7c6f183a7856b23a8ff63d0df18",
+  "bytes": 86246,
+  "sha256": "e15a17030a799e96d6ea51aa90954f0111a164ef9d3a7623934eaec9a80b4a1e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ab-test-readout.zip",
   "conductor_sha256": "2905073a82123452147c55d04cb4aa1db181cde8ebee2f3a333a28f2f2222295",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-test-readout.zip"
@@ -655,8 +655,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/api-docs-from-code.zip",
-  "bytes": 55487,
-  "sha256": "9958da7f93b64a191e88f99f809b96849a0de77282d797db25cb89f4da872118",
+  "bytes": 55601,
+  "sha256": "275aaf07b17f173ae4c72eea98ac2dff56b716d3a06b521bc7635d4cc2f4293b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-api-docs-from-code.zip",
   "conductor_sha256": "e25852493ddf9ce637bf7dc402680d2db362777645522105c15aec267936ad58",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/api-docs-from-code.zip"
@@ -918,8 +918,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/app-store-launch-kit.zip",
-  "bytes": 5710151,
-  "sha256": "c8f5d40b19beab476d99a57322bff71d66b8f63f6095e7123c9a8d1008b5d8eb",
+  "bytes": 5712657,
+  "sha256": "c59cfd1b53be9bd383ebf99c09c9ea64355d9eceea7f484871189c55a1095fc2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-app-store-launch-kit.zip",
   "conductor_sha256": "7bc07834fb6e9eef55a5ab4eb9b0ce26ae56bb2158b263e6a10961b2e113406c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-launch-kit.zip"
@@ -1155,8 +1155,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/architecture-diagram-pack.zip",
-  "bytes": 1667875,
-  "sha256": "f41396fc1bc3bc39be5c3a0d1f9ddba605534b25a99a862e1e6325bec238deac",
+  "bytes": 1685408,
+  "sha256": "6471f4bef1bf890beb092a6f9dc95d2f8bb8cb210066caec0113ff8b368ecffd",
   "conductor_zip": "dist/autopilots/conductors/autopilot-architecture-diagram-pack.zip",
   "conductor_sha256": "a5100f6bcc2f369bb7c1aefa9d0116bb41f7ec6bef56e93e0b216dd37d6ae99a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/architecture-diagram-pack.zip"
@@ -1328,8 +1328,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/big-purchase-decision.zip",
-  "bytes": 237290,
-  "sha256": "c1b7539b70c782ce333c90776b5dfaa900145dc6ce2a963059e3e3b3840edec9",
+  "bytes": 237289,
+  "sha256": "8f0b228bc54525f86b68ae679caef8c71c39dee60bea1d7ba6204e2674eafef0",
   "conductor_zip": "dist/autopilots/conductors/autopilot-big-purchase-decision.zip",
   "conductor_sha256": "4775c3d539ce891ac805395bbadbb462398c48f4dace572b05af7671cee0fc02",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/big-purchase-decision.zip"
@@ -1585,8 +1585,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/brand-kit.zip",
-  "bytes": 2882535,
-  "sha256": "005c947fcc99485812e15cdae8ed70d19c82e1e241d9518b7d308915376f535b",
+  "bytes": 2882533,
+  "sha256": "9aad8550e5f2cc6c8544817aec0a3ddb14553240f8e21d583123af18d4d5b123",
   "conductor_zip": "dist/autopilots/conductors/autopilot-brand-kit.zip",
   "conductor_sha256": "3b4917881acd37ca50cf14af833f7f459ad9d5e6cddbb815b70fec428ae70c83",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/brand-kit.zip"
@@ -1799,8 +1799,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/browser-game-prototype.zip",
-  "bytes": 84948,
-  "sha256": "2863430f1a81903adfadbec4291b79342427a6464d19791daf88d2e78ec622f6",
+  "bytes": 84950,
+  "sha256": "77f174af1484ba70f160f214c86a42e847fdfa1f82f1512d0a8a26e19e1348ad",
   "conductor_zip": "dist/autopilots/conductors/autopilot-browser-game-prototype.zip",
   "conductor_sha256": "4970ed8bcd72323b54b0816ad1ad342104173dd5fc8ab82754b6c79bacf72e96",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/browser-game-prototype.zip"
@@ -2134,7 +2134,7 @@
    },
    {
     "id": "message-ready",
-    "check": "case-study-message-to-customer.md opens 'Thanks for talking with me', ends with 'The case study:' followed by the case-study.md text (only internal tags and name placeholders differ), and its only bracket tags are [quote pending approval], [YOUR NAME] and [ADD: one sentence on what you set up].",
+    "check": "case-study-message-to-customer.md opens 'Thanks for talking with me', ends with 'The case study:' followed by the case-study.md text (only internal tags and name placeholders differ), and its only bracket tags are [quote pending approval], [number pending approval], [YOUR NAME] and [ADD: one sentence on what you set up].",
     "how_to_check": "Run head -n 3 on the message, diff the text after 'The case study:' against case-study.md, and run grep -o '\\[[^]]*\\]' on the message.",
     "kind": "content"
    },
@@ -2257,7 +2257,7 @@
     ],
     "produces": "case-study-message-to-customer.md",
     "checkpoint": true,
-    "how": "Open 'Thanks for talking with me'. List numbered quotes (summaries if c is no), then numbered questions for each pending or unclear item (name, company, number scope, conflicts). End 'The case study:' plus case-study.md pasted in. In that paste only, replace name/company tags with what you know (else first name, 'your company') and strip internal tags. Keep [quote pending approval], [YOUR NAME] and the [ADD] line. Refused items stay out. List remaining brackets at the checkpoint."
+    "how": "Open 'Thanks for talking with me'. List numbered quotes (summaries if c is no), then numbered questions for each pending or unclear item (name, company, number scope, conflicts). End 'The case study:' plus case-study.md pasted in. In that paste only, replace name/company tags with what you know (else first name, 'your company') and strip internal tags. Keep [quote pending approval], [number pending approval], [YOUR NAME] and the [ADD] line; ask about each pending number. Refused items stay out. List remaining brackets at the checkpoint."
    },
    {
     "id": "posts",
@@ -2283,10 +2283,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/case-study-from-transcript.zip",
-  "bytes": 178047,
-  "sha256": "06ad918036158288153a70c5ced7de01edf4e1379d8133027e5aa4995c522ef5",
+  "bytes": 178159,
+  "sha256": "bb9314d919e9d532f10132a463f0f2250ce4bf7ea45e6e0a574c3d7ffd89a817",
   "conductor_zip": "dist/autopilots/conductors/autopilot-case-study-from-transcript.zip",
-  "conductor_sha256": "5c48de528567cd511c426ec6631f40fcaf3158d53f2deef53bc29d486daebe95",
+  "conductor_sha256": "628fcf1b8a4b242e7e40356cc199bcb08e920c96e21cf4a058341267c83be7d2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
  },
  {
@@ -2567,8 +2567,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/chatbot-over-my-docs.zip",
-  "bytes": 116314,
-  "sha256": "bbd3f44176c66c099c2e54859856f7e28bbd1ffb695c2c1119225c2417c637a7",
+  "bytes": 116311,
+  "sha256": "e32d00a383be33ba51de8494a7a4b58fd131a7f724e2f8b398a8912dd798ed80",
   "conductor_zip": "dist/autopilots/conductors/autopilot-chatbot-over-my-docs.zip",
   "conductor_sha256": "2ca3f3db3d95e51a4c2d6c18fc3ad0b2a9101058c1c3ea60cff601d870deeea9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/chatbot-over-my-docs.zip"
@@ -2649,7 +2649,7 @@
    {
     "id": "stress-test-parts",
     "kind": "content",
-    "check": "stress-test.md contains one flip line ('The lead would flip only if ...', 'No two-factor point shift would flip the lead.' or 'Too close to call.'), names a favourite or 'none', gives a wait-or-decide line and a deadline line, and ends with 'Advice to think with, not a decision for you.'",
+    "check": "stress-test.md contains one flip line ('The lead would flip if ...', 'No two-factor point shift would flip the lead.' or 'Too close to call.'), names a favourite or 'none', gives a wait-or-decide line and a deadline line, and ends with 'Advice to think with, not a decision for you.'",
     "how_to_check": "grep stress-test.md for each of those phrases and confirm the last line matches exactly."
    },
    {
@@ -2759,7 +2759,7 @@
     ],
     "produces": "stress-test.md",
     "checkpoint": true,
-    "how": "If a guessed weight cut to 10 flips the leader, or guesses exceed 25 points, line 1: 'The lead rests on my guess for [factor].' Flip line: 'The lead would flip only if N points moved from [factor] to [factor].', 'No two-factor point shift would flip the lead.' or 'Too close to call.' Favourite: 0.1+ lead, else 'none'. Case against (typed risk/figure gap), assumptions, what changes it, wait-or-decide, deadline. End 'Advice to think with, not a decision for you.'"
+    "how": "If a guessed weight cut to 10 flips the leader, or guesses exceed 25 points, line 1: 'The lead rests on my guess for [factor].' Flip line (the smallest such shift; others may also flip it): 'The lead would flip if N points moved from [factor] to [factor].', 'No two-factor point shift would flip the lead.' or 'Too close to call.' Favourite: 0.1+ lead, else 'none'. Case against (typed risk/figure gap), assumptions, what changes it, wait-or-decide, deadline. End 'Advice to think with, not a decision for you.'"
    },
    {
     "id": "memo",
@@ -2786,10 +2786,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/choose-between-job-offers.zip",
-  "bytes": 244781,
-  "sha256": "baa27f38d3ba51e83b8cee38e9a1f9f7467b6ca9674dbcb760e3b46e8510238a",
+  "bytes": 244817,
+  "sha256": "31c07f636be069867266f8bcf30d6a3b1a73137c1fa1c19c9bd264e73c2755a4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-choose-between-job-offers.zip",
-  "conductor_sha256": "520b3992c75877ca73e07f5027e9823c180c46d9fd676e657fffac17c1f75943",
+  "conductor_sha256": "6cce0dedf590c10113fba765d94aca2775c93b7c09e5b9bbea615c62f0415019",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/choose-between-job-offers.zip"
  },
  {
@@ -3048,8 +3048,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/clean-a-messy-dataset.zip",
-  "bytes": 80631,
-  "sha256": "4096d3d5266749da476f72cf59c57cf11f632f2dbabacb9d0422147b218ef7b4",
+  "bytes": 80633,
+  "sha256": "d1cd9f776332df684b02d4ece17f4d0816af7c607060d139f2466b5dcf9a8b36",
   "conductor_zip": "dist/autopilots/conductors/autopilot-clean-a-messy-dataset.zip",
   "conductor_sha256": "9e1874161a05fa67a75536aeb7006e27a2b6ff669592321c15b2037fef94b8c7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/clean-a-messy-dataset.zip"
@@ -3539,7 +3539,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/competitor-teardown.zip",
   "bytes": 109195,
-  "sha256": "43d97e5c636a0e20b3faa4525af8da471dc9978b0e03a6c2168d12f8a5822e56",
+  "sha256": "eccf438f7b5c2159c7a272c4dd3187268d51f2ad21b55440af851631145b30f8",
   "conductor_zip": "dist/autopilots/conductors/autopilot-competitor-teardown.zip",
   "conductor_sha256": "a37619352e615a98ca2800001262183bd01d60e46363ddac6f1d38c2ae6bd2f1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
@@ -3639,7 +3639,7 @@
   "done_when": [
    {
     "id": "all-outputs-exist",
-    "check": "All seven output files exist and are non-empty in ./content-week-output/.",
+    "check": "All seven output files exist and are non-empty in ./content-week-output/. Exception: if your_facts is still 'none' or blank after the one re-ask, only content-plan.md is required, and the check passes when it exists, is non-empty and no article, post, newsletter or image file was written.",
     "how_to_check": "Run ls -l content-week-output/ and confirm content-plan.md, article-brief.md, article-draft.md, article.md, social-posts.md, newsletter.md and image-briefs.md each have size > 0.",
     "kind": "file"
    },
@@ -3651,37 +3651,37 @@
    },
    {
     "id": "article-word-count",
-    "check": "article.md word count, not counting [to confirm: ...] markers, is within 10% of the number on the 'Target words: N' line in article-brief.md.",
+    "check": "article.md word count, not counting [to confirm: ...] markers, is within 10% of the number on the 'Target words: N' line in article-brief.md. If your_facts is still 'none' or blank after the one re-ask, no article is written: this check passes as not applicable.",
     "how_to_check": "grep 'Target words:' article-brief.md. Take the article.md body below the copy-ready block, strip markers with sed 's/\\[to confirm[^]]*\\]//g', run wc -w, and confirm the difference from N is at most 10% of N.",
     "kind": "length"
    },
    {
     "id": "social-five-posts",
-    "check": "social-posts.md contains exactly five numbered posts, and Post 1 is a single question sentence.",
+    "check": "social-posts.md contains exactly five numbered posts, and Post 1 is a single question sentence. If your_facts is still 'none' or blank after the one re-ask, no article is written: this check passes as not applicable.",
     "how_to_check": "grep -ciE '^#+ *post [1-5]' social-posts.md returns 5; open Post 1 and confirm it is one sentence ending in '?'.",
     "kind": "count"
    },
    {
     "id": "newsletter-length",
-    "check": "newsletter.md body has 3 to 5 sentences and exactly one [link: add the article address] placeholder; one [link: your sign-up page] line is also allowed and is not counted as a sentence.",
+    "check": "newsletter.md body has 3 to 5 sentences and exactly one [link: add the article address] placeholder; one [link: your sign-up page] line is also allowed and is not counted as a sentence. If your_facts is still 'none' or blank after the one re-ask, no article is written: this check passes as not applicable.",
     "how_to_check": "Count body sentences, excluding greeting, sign-off and the sign-up link line. grep -o '\\[link: add the article address' newsletter.md | wc -l prints 1; grep -o '\\[link: your sign-up page' newsletter.md | wc -l prints 0 or 1.",
     "kind": "length"
    },
    {
     "id": "no-invented-numbers",
-    "check": "Every factual figure (quantity, length, duration, price or result) in article.md, social-posts.md, newsletter.md and image-briefs.md appears in something the user typed (topic, facts, place or any other input) or sits in a [to confirm: ...] marker.",
+    "check": "Every factual figure (quantity, length, duration, price or result) in article.md, social-posts.md, newsletter.md and image-briefs.md appears in something the user typed (topic, facts, place or any other input) or sits in a [to confirm: ...] marker. If your_facts is still 'none' or blank after the one re-ask, no article is written: this check passes as not applicable.",
     "how_to_check": "Run grep -nE '[0-9]+' on the four files and compare each factual figure with all user inputs. Skip heading and list numbering, image pixel sizes and aspect ratios, character limits, web or link addresses and merge tags.",
     "kind": "match"
    },
    {
     "id": "hedges-and-markers-kept",
-    "check": "Every figure the user hedged (I think, about, roughly) keeps the hedge or an own-line [to confirm: ...] marker in article.md, social-posts.md and newsletter.md, and no marker was removed between article-draft.md and article.md.",
+    "check": "Every figure the user hedged (I think, about, roughly) keeps the hedge or an own-line [to confirm: ...] marker in article.md, social-posts.md and newsletter.md, and no marker was removed between article-draft.md and article.md. If your_facts is still 'none' or blank after the one re-ask, no article is written: this check passes as not applicable.",
     "how_to_check": "grep -c '\\[to confirm' article-draft.md and article.md and compare counts (article.md >= draft); grep the user's hedged figures in each output and confirm the hedge or marker is adjacent.",
     "kind": "content"
    },
    {
     "id": "must-fill-ends-image-briefs",
-    "check": "image-briefs.md ends with the sections 'Must fill before publishing', 'Optional' and 'Do this first', and the 'Do this first' action equals the first 'Must fill' item.",
+    "check": "image-briefs.md ends with the sections 'Must fill before publishing', 'Optional' and 'Do this first', and the 'Do this first' action equals the first 'Must fill' item. If your_facts is still 'none' or blank after the one re-ask, no article is written: this check passes as not applicable.",
     "how_to_check": "Open image-briefs.md, grep -n 'Must fill before publishing\\|Optional\\|Do this first' to confirm order at the end, and compare the first Must fill item with the Do this first line.",
     "kind": "format"
    }
@@ -3889,10 +3889,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/content-week.zip",
-  "bytes": 459253,
-  "sha256": "1e080b3dd21384a9ff23958e390a2056c7c00a05d0f1a257f06ef4e2e861dd19",
+  "bytes": 461137,
+  "sha256": "b59eb7b71f100653c5cde3a38536a392e9a516c59698efae23778059e2026b39",
   "conductor_zip": "dist/autopilots/conductors/autopilot-content-week.zip",
-  "conductor_sha256": "bbd2c070e6978477804957014b505d530f93dc4d68c1f3ccf41a88087cc9cb1a",
+  "conductor_sha256": "bca4d156dd6e03d7c7eed54d4b13a9af77f2239afb9575adb750d772a58e1480",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
  },
  {
@@ -3979,7 +3979,7 @@
     "id": "slides-only-from-plan",
     "kind": "match",
     "check": "Slide titles and notes introduce no topic, activity or time that is absent from lesson-one-plan.md, and any [ADD] gaps appear in notes only, not on slide bodies.",
-    "how_to_check": "Dump slide text and notes with python-pptx and compare each slide's topic and minutes against rows in lesson-one-plan.md; grep '\\[ADD\\]' in slide body text must return nothing (notes only)."
+    "how_to_check": "Dump slide text and notes with python-pptx (for the .md fallback, read lesson-one-slides.md; its 'Summary:' line is not a slide) and compare each slide's topic and minutes against rows in lesson-one-plan.md; grep '\\[ADD\\]' in slide body text must return nothing (notes only)."
    },
    {
     "id": "fallback-labelled",
@@ -4079,10 +4079,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/course-syllabus-and-slides.zip",
-  "bytes": 232677,
-  "sha256": "454f7e6a7b52875e3034abc26bede55bd416d4a8f220e6717163882e381e8bca",
+  "bytes": 232848,
+  "sha256": "4df9f4834d2efeb4d7a977424dceef744398ea1d9d72fd564a799df4df892ec2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-course-syllabus-and-slides.zip",
-  "conductor_sha256": "65418e58e7ab448c4f78b2fb042308d0040d061eec9a0051b612f8ae95b59ff8",
+  "conductor_sha256": "46a3f4466b07bec58b7992867d1379ab40909ee309541c6186813451f822e429",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/course-syllabus-and-slides.zip"
  },
  {
@@ -4302,8 +4302,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-interview-kit.zip",
-  "bytes": 114504,
-  "sha256": "4d6694992b4f475d121a35f6bdfd93e79c0f527d23dcb083a2700e4d3c6d9f66",
+  "bytes": 114503,
+  "sha256": "25c57a5cdf156c9faa0c5f013629a3476cc0b21f07a3a037b7a5018957a712a4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-interview-kit.zip",
   "conductor_sha256": "c4651096c9cfd641eddb7a7f51b864913cbd4983503d7c9af836c8b435423dab",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
@@ -4544,8 +4544,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/cut-my-cloud-bill.zip",
-  "bytes": 79480,
-  "sha256": "571af6ba2e9e9f21264d9bd73ba2b9e8dd70b12c3f2a822436ea49d64e878291",
+  "bytes": 79479,
+  "sha256": "ba4b113b0650853b41d6b1bcaa009778a45ed49444d005beea60840ab02e9a0d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cut-my-cloud-bill.zip",
   "conductor_sha256": "31e67df19dbc6b320f019e05c6ea9cfb338961c19b84dc1c14effd22a5ddb677",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cut-my-cloud-bill.zip"
@@ -4771,8 +4771,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/data-to-board-deck.zip",
-  "bytes": 548136,
-  "sha256": "701492b72de98f18c0f92bfcedb5b15cbb7db72ef77760d188125271ad77b4cd",
+  "bytes": 548134,
+  "sha256": "9274b931bc828f101ef2682e83b42ecafff585aa87447a6fc65d0d44f1d4dbd0",
   "conductor_zip": "dist/autopilots/conductors/autopilot-data-to-board-deck.zip",
   "conductor_sha256": "f8e4e1d00f289da18bd4936aa075f0f481c9a1e0c82d54ed2af28b9d572475a4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-to-board-deck.zip"
@@ -5261,8 +5261,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/design-critique-fix-list.zip",
-  "bytes": 2345319,
-  "sha256": "4b57278389072ba9e717471255314e57ef96f51f434ac525f7d604b566fc25bc",
+  "bytes": 2345318,
+  "sha256": "da08b04ee1aff1eabade6d58462b885be944785c3017a95f50583a20e939c0cd",
   "conductor_zip": "dist/autopilots/conductors/autopilot-design-critique-fix-list.zip",
   "conductor_sha256": "a882da6dd7fee7158e4714c5ce071e61cefbc88a5ea8abfdcc4b2328211d4fe1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
@@ -5505,7 +5505,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/edit-talking-head-video.zip",
   "bytes": 639793,
-  "sha256": "97a7990dfea515698c7c722cf1cc12c25ab09e73863b85ac59503ed8a3da67f3",
+  "sha256": "a43f8e22966addd247351ced02d5e59d6dc3697705e0fd95bebe043574cdd22b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-edit-talking-head-video.zip",
   "conductor_sha256": "49ebda5b763f29a527013235f5909c87c738931d00e0bf98e2fc0f287a7e9fb9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/edit-talking-head-video.zip"
@@ -5760,8 +5760,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/financial-model-starter.zip",
-  "bytes": 229291,
-  "sha256": "40a35109d43cb1af5a2700e8abd6d21bbbe84dc042db8775c43cca19ad8ecaf4",
+  "bytes": 229290,
+  "sha256": "fed707cd0495dd2c93ca8dea8452b066fd8a826ae40bd0296bf105e3baa6fc3c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-financial-model-starter.zip",
   "conductor_sha256": "9fa304d68eeea9aee1391d66d10a4a9ba1bf7dd80ff49e5610f8b5ca8842f6e0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
@@ -5852,7 +5852,7 @@
    },
    {
     "id": "paid-and-upload-consent",
-    "check": "model-card.md says for each paid machine and upload that the person said yes, or says none was used.",
+    "check": "Unless method-choice.md ends 'Decision: do not fine-tune': model-card.md says for each paid machine and upload that the person said yes, or says none was used.",
     "how_to_check": "compare with the chat and the provider's job list",
     "kind": "content"
    }
@@ -6020,10 +6020,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/fine-tune-a-small-model.zip",
-  "bytes": 81881,
-  "sha256": "1a968b78d2aa64bfd83359611fb8849b9e7a351329c43b298b5d0600012a96e8",
+  "bytes": 81996,
+  "sha256": "fd1fad8d4b3dab0b4f54a7dd008bee430dd35f59945e89d407bfbd52b1bdb8b5",
   "conductor_zip": "dist/autopilots/conductors/autopilot-fine-tune-a-small-model.zip",
-  "conductor_sha256": "ddc50565376867c053a66fff1f01c0a0c6c400808228be5ebd62fefa238fde21",
+  "conductor_sha256": "740326c9fc4125bea5f55913bdc2cce7eb3c1aa3ed3fe3b010ebb495f79bc814",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fine-tune-a-small-model.zip"
  },
  {
@@ -6497,7 +6497,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/how-was-this-video-made.zip",
   "bytes": 123946,
-  "sha256": "7796cf4d8cf6cde768b4236e4996ecce2d6492d9d765d570f27c50ced76e7491",
+  "sha256": "907f84d9072f932e3197702d0ff09b5deb1f63f017e9100790e8939ed0720ed6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-how-was-this-video-made.zip",
   "conductor_sha256": "b1f28fa1117fc3793213048026b4eaa96ed245d91d859fa4572525104afcdfe8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/how-was-this-video-made.zip"
@@ -6917,7 +6917,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/inherit-a-codebase.zip",
   "bytes": 685800,
-  "sha256": "351843b68015cfcf00c492ffc89265d393fd1d3022dac37760b55c257ab416f9",
+  "sha256": "2498717de6dda9764d04e266dc0b48ffa7ad975e48c4535a0fd8eaa57dbb9a7f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-inherit-a-codebase.zip",
   "conductor_sha256": "8833d368b213dc6b2cad8f9a93b72e03b213882f2b0bfde480e222744e3d4c36",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
@@ -7162,8 +7162,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/investor-update.zip",
-  "bytes": 251088,
-  "sha256": "7dbdfcb251be0327e63418842d4965d5e08aec85e90113a078a38c13962fdbbb",
+  "bytes": 251087,
+  "sha256": "49e5cd520a810f1b8cc69263495612b794eff6b6014c2e53c4ae2354cee249ea",
   "conductor_zip": "dist/autopilots/conductors/autopilot-investor-update.zip",
   "conductor_sha256": "1f96254a5dd93591d7f22d034b53c1e6099b9872b3eacd0f333fa973acc9aa99",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/investor-update.zip"
@@ -7400,8 +7400,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/landing-page-from-brief.zip",
-  "bytes": 96924,
-  "sha256": "b0b90f63ff2c882b0198f552ec4c3bd0f5273a6f41027a0204f2ed95e6f4571d",
+  "bytes": 96923,
+  "sha256": "12f2783db1d9dc54a9270b91f6a82c42ad7638684862065cc4a1a4ff42ff5932",
   "conductor_zip": "dist/autopilots/conductors/autopilot-landing-page-from-brief.zip",
   "conductor_sha256": "eb15d0304f6dbba4ac3223724955c4f1e33964b176663fbcbbd7bceaf50c870a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/landing-page-from-brief.zip"
@@ -7715,8 +7715,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-a-product.zip",
-  "bytes": 379621,
-  "sha256": "9395aa02aee63425276573120067f73da1b92b626ee4ba83dfd6b8a7b5fddd6c",
+  "bytes": 379620,
+  "sha256": "17f62aeaa73a2be18dcff50c462d087c34043d48a3ad8e1947b7315a70a2f3d7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-a-product.zip",
   "conductor_sha256": "2337afc2a31586ab2cc48a8aa1e813e1606ccd5524eef78bfc67f4242c643949",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
@@ -7935,7 +7935,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-video.zip",
   "bytes": 5705993,
-  "sha256": "f63e3720785e0d05a7e19f4726c1840b42c7fb0ec03de773f35b29718361533f",
+  "sha256": "313c5964247e90d0fee7e2e4656a455b1c4effba2fb1fa1af5c6a7daeea4dae4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-video.zip",
   "conductor_sha256": "c0f08a12a7d28adc10b7e0aa91fec4c4661584b8f5352e2605e7456044e20c5f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-video.zip"
@@ -8443,7 +8443,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/long-video-to-shorts.zip",
   "bytes": 117617,
-  "sha256": "ce60c403076b863fe04f12b172c57591043042d7aafa41287b885a266c9dae7b",
+  "sha256": "fc852519b5a480ea6988b8b6c4d03f20622f868c43687e1690b3539beb90e81d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-long-video-to-shorts.zip",
   "conductor_sha256": "d7cd38ca5cdc37a67ebcec4c6dd545a16cc4614df15a02ca6567c08f03e4532f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/long-video-to-shorts.zip"
@@ -8664,7 +8664,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/make-slow-queries-fast.zip",
   "bytes": 58254,
-  "sha256": "d69f4a5221ffdfda52a749891257c37512ca0b805be6bfe91fa11cf2b7e94cf6",
+  "sha256": "74e9510fb6b0e95fa153ac10b60489e616bd3e046c2dd279cbd51771380f245e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-slow-queries-fast.zip",
   "conductor_sha256": "af1ca15523829fa80bf3907e3abaa4df064ab03f87d0bcfa91260845afa3345a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-slow-queries-fast.zip"
@@ -9049,7 +9049,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/messy-spreadsheet-to-report.zip",
   "bytes": 242587,
-  "sha256": "b72f0491e1b46af2b6677031762ba8c1bbace3fcc3a40f92cfc6a627c45df6ad",
+  "sha256": "d38d17b11bd680f0210797a2dc657a3d6bba126e749b49e08e77f6f857c3f3f7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-messy-spreadsheet-to-report.zip",
   "conductor_sha256": "31036b95f1e9e3f0fe5000cd5ad38b314144d80bd405c73cadd432a5e45ee324",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/messy-spreadsheet-to-report.zip"
@@ -9280,8 +9280,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/mobile-app-health-check.zip",
-  "bytes": 103401,
-  "sha256": "24e767fe473f4369c106ac2289e3190451ee9738ccfd1ab98ee23bfff429a8aa",
+  "bytes": 103402,
+  "sha256": "073b812128c812773d4d3a9e539f4a5b9594ae01a638d229611082732850c8ba",
   "conductor_zip": "dist/autopilots/conductors/autopilot-mobile-app-health-check.zip",
   "conductor_sha256": "36c725fd330a10c2ec0049f56bcac86b16e762d3271f40412dec9a4eccbcdfdd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/mobile-app-health-check.zip"
@@ -9496,7 +9496,7 @@
   "sensitive": true,
   "zip_file": "dist/autopilots/nda-and-contract-starter.zip",
   "bytes": 217950,
-  "sha256": "fe0a5d3d8b96451dffbaaabf3ea89bb43f75071ea0594461ff0822ae57e13471",
+  "sha256": "95118fedab2d0f7b310527775bf947ceaa43648458ece1509e9ce1a210a9f04b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-nda-and-contract-starter.zip",
   "conductor_sha256": "10d2e6827fe2470cc8755db672cc42f4f60aea20ef9707eb7942def0b9f60ac4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/nda-and-contract-starter.zip"
@@ -10652,8 +10652,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/prd-from-rough-idea.zip",
-  "bytes": 73059,
-  "sha256": "f3bc03274f925107a81f3bb6b8a3d6d5bc3e51d4a777c7a4d1972231eaa1f3e9",
+  "bytes": 73058,
+  "sha256": "e38011d1b1efb5c4d19ee016920b5d669e3c9ad8a2ac71a6f53d2289943d7134",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prd-from-rough-idea.zip",
   "conductor_sha256": "a3163b9c7d4ff5f15aace849a8ddf8381cadfd92815f12c2d89993b3f0b1f2fe",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prd-from-rough-idea.zip"
@@ -10870,7 +10870,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/pre-launch-security-check.zip",
   "bytes": 699592,
-  "sha256": "6230e9079c1b9aef3192f5a8f4f8e778dcd085577c2b69a30e74019842a61e64",
+  "sha256": "29a6b00ff36cb0d5c5437cc43b6a3d381e60b57689da4dc3fde768549e19bd87",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pre-launch-security-check.zip",
   "conductor_sha256": "b964df458794b585348bf7d959ad9620548cca2681941b272888205caf0d61d1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pre-launch-security-check.zip"
@@ -11305,8 +11305,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/product-demo-video.zip",
-  "bytes": 5741024,
-  "sha256": "3992953380d802097cad5afc5ac84df961f03d2da2bed91c6a5580388cc0676d",
+  "bytes": 5741044,
+  "sha256": "9b1de24468f08be982d4d569da3cafc37a439b4254e35a25eb03d6d98ac26716",
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-demo-video.zip",
   "conductor_sha256": "b3e5df275d6403c38d9e982f75be4e6167b17877876e3f69d11b5a6a08d2514e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-demo-video.zip"
@@ -11387,7 +11387,7 @@
    },
    {
     "id": "sources-present",
-    "check": "prospects.csv has 5 to 25 rows (fewer only if the file's run summary says why), and every row has an http(s) source_url and a fact.",
+    "check": "prospects.csv has 5 to 25 rows (fewer only if meeting-plan.md says why), and every row has an http(s) source_url and a fact.",
     "how_to_check": "python csv: count rows and check both columns",
     "kind": "count"
    },
@@ -11558,7 +11558,7 @@
     ],
     "produces": "meeting-plan.md",
     "checkpoint": false,
-    "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each."
+    "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If prospects.csv has under 5 rows, say why in meeting-plan.md. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each."
    }
   ],
   "skills": [
@@ -11570,10 +11570,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/prospect-list-to-first-meetings.zip",
-  "bytes": 175658,
-  "sha256": "5b5732286b65d3d3c8d4f17569b82abd136c02db744cf627bc0f50068755aa2f",
+  "bytes": 175707,
+  "sha256": "d9fa13795d24cdc5aee81514d58a59ba6f8e33d80ee31c18ed2c5e5ba080e27d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prospect-list-to-first-meetings.zip",
-  "conductor_sha256": "318e07d73d0ac13560960bbbc9b699b0383acdfda668a5b19702eb250ee96bff",
+  "conductor_sha256": "e78b3ad65be65c13229268d2fd9ed240ffa71ba32d64e25bccc001f5f320c7f8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prospect-list-to-first-meetings.zip"
  },
  {
@@ -11645,7 +11645,7 @@
     "id": "all-files-exist",
     "kind": "file",
     "check": "All four output files exist and are non-empty: posts-draft.md, newsletter-section.md, graphic-briefs.md and ten-pieces.md.",
-    "how_to_check": "Run ls -l in /repurpose-one-into-ten-output/ and confirm each of the four files has size greater than 0."
+    "how_to_check": "Run ls -l in ./repurpose-one-into-ten-output/ and confirm each of the four files has size greater than 0."
    },
    {
     "id": "pieces-numbered",
@@ -11856,10 +11856,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/repurpose-one-into-ten.zip",
-  "bytes": 170608,
-  "sha256": "553260791fa053817f4933df3eecf2f1b77e0c562d205e2f66400d95f7fc96dc",
+  "bytes": 170610,
+  "sha256": "59f095571faf7fad02aff199329c7b26f407c8862ce55ad183a2a8a31934985c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-repurpose-one-into-ten.zip",
-  "conductor_sha256": "82736f5eb2431ea2e9c4a31055b4f0424348a43fbe8313ad5a939c4c3e403cea",
+  "conductor_sha256": "0370dc3fc8475d29d70b8c16374de4c59d6ea6ad8492198cec4aa44f1f2160a4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
  },
  {
@@ -11961,7 +11961,7 @@
    {
     "id": "critique-check-table",
     "check": "critique.md has a 'Check against your original' table listing every difference between the current polished-draft.md and the user's draft and answers, and contains no numeric scores.",
-    "how_to_check": "Open critique.md and confirm the table heading exists; diff polished-draft.md against the 'Your answers (verbatim)' section of sources.md and confirm each difference is a row; grep for 'score' or 'x/10' ratings (none allowed).",
+    "how_to_check": "Open critique.md and confirm the table heading exists; diff polished-draft.md against the 'Your answers (verbatim)' section of sources.md and confirm each difference is a row; look for numeric ratings such as 7/10 or 'Score: 4' (none allowed); words like 'ACT scores' inside copied study lines are not ratings.",
     "kind": "content"
    },
    {
@@ -12111,10 +12111,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/research-paper.zip",
-  "bytes": 292177,
-  "sha256": "74d38a7784b62b5029a448a3e69cde0679d76596588bc2bba3c55c0875283199",
+  "bytes": 292345,
+  "sha256": "8b53854b190f5b8f0d13c9663163fbeab4f39f4db905a3e6825e6f941a5c18ca",
   "conductor_zip": "dist/autopilots/conductors/autopilot-research-paper.zip",
-  "conductor_sha256": "cb44ee5354f052adf67eec7f71f4830a33d4da36f2c56a1e3bc1317707a9f281",
+  "conductor_sha256": "97dba2b29361ed4e5c68bbaaae25e57791944abaaff88765224021461f2cef87",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
  },
  {
@@ -12190,7 +12190,7 @@
    {
     "id": "metadata-matches",
     "check": "The title of every entry with a DOI matches the title registered for that DOI.",
-    "how_to_check": "fetch https://api.crossref.org/works/<doi> and compare titles ignoring case, punctuation and markup",
+    "how_to_check": "fetch https://api.crossref.org/works/<doi> and compare titles ignoring case, punctuation and markup; Crossref keeps a subtitle in a separate 'subtitle' field, so 'title' or 'title' plus 'subtitle' both count",
     "kind": "match"
    },
    {
@@ -12374,10 +12374,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/review-the-literature.zip",
-  "bytes": 276072,
-  "sha256": "9fab27e0b6cd4fec71795e1a49a850b3202b9f85bda032e08b63373d5b3f1e7c",
+  "bytes": 276288,
+  "sha256": "207f28d147ddcbad8080067c6f0ee2684e385972bb6078208cf5c959de98f982",
   "conductor_zip": "dist/autopilots/conductors/autopilot-review-the-literature.zip",
-  "conductor_sha256": "144697688c1908326e8a56ef45363f31f7455635a413dba34822d8688ade0fe2",
+  "conductor_sha256": "c4d7f3564f27bda02194b78942b88ca8509532175ade0ba8dd952367a0fc7e1e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/review-the-literature.zip"
  },
  {
@@ -12557,7 +12557,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/scholarship-or-grant-application.zip",
   "bytes": 343693,
-  "sha256": "2a50246782292a4b4626401323c8084e9ea7505f53cd0eb40ddf10a6a71b1a7f",
+  "sha256": "a3fa673c6e3fd4b445cec3112ecfee7451abf327b635d8232f54dc06c819e05b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-scholarship-or-grant-application.zip",
   "conductor_sha256": "78faf9574b588bdff8cd590f8d4794340cb7eb840226222f3585bf20f70ce3f6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/scholarship-or-grant-application.zip"
@@ -12771,7 +12771,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/security-compliance-starter.zip",
   "bytes": 708592,
-  "sha256": "76a093ee9556396659c87cc0b759e53db796c714aeaed3e33722c081b866bbd6",
+  "sha256": "b267d4b6522335993bc303f3ce16f00ad95fbfeca7e405df9cab94acfb8f1cf7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-security-compliance-starter.zip",
   "conductor_sha256": "6987128a660f06df459cbb1c5561f44e722d11dd2fad74da3cf6ad05bfd38b29",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/security-compliance-starter.zip"
@@ -13864,8 +13864,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ship-a-mobile-release.zip",
-  "bytes": 5740475,
-  "sha256": "be68e82f1297359291d04fdf99aa6cba459ba061256e7f1b4215781db312b296",
+  "bytes": 5742981,
+  "sha256": "8b879d261950bb9ff8fd5dd4d840a8dcd1b0449d922cf95cf2b27057ea9ac0db",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ship-a-mobile-release.zip",
   "conductor_sha256": "6dc421320f8ad2fb88808f70b2ad770100fda9069821e8a25dbc42983dbe73e3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-mobile-release.zip"
@@ -13933,8 +13933,8 @@
    },
    {
     "id": "glossary-consistent",
-    "check": "Wherever a source string contains a glossary term, its translation contains the glossary translation (case ignored).",
-    "how_to_check": "script over glossary.csv and translations.csv; list any mismatch and the reason in translation-notes.md counts only for grammatical forms",
+    "check": "Wherever a source string contains a glossary term, its translation contains the glossary translation (case ignored), or a short form the person approved, written in that term's note column.",
+    "how_to_check": "script over glossary.csv and translations.csv; list any mismatch and the reason in translation-notes.md counts only for grammatical forms and for a short form the person approved in the glossary note",
     "kind": "match"
    },
    {
@@ -14115,10 +14115,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/translate-and-localize.zip",
-  "bytes": 96404,
-  "sha256": "573113848f0b48020f92d0e7958ddd1595620f3696aa879b6639803fd5f149fa",
+  "bytes": 96674,
+  "sha256": "76c8532f1df06ba21d1986589cfc099d0a49b3409777130d9e44c6d1fce981e4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-translate-and-localize.zip",
-  "conductor_sha256": "d3c881514011861e1469340895430513aafb77341e00ed9040cba48a96b0147a",
+  "conductor_sha256": "c3aa732f7420c63a8188b13c504a7ed2185bd3d000c66bbf5d69f1a2c9a5b4e5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/translate-and-localize.zip"
  },
  {
@@ -14359,7 +14359,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/turn-meetings-into-actions.zip",
   "bytes": 58665,
-  "sha256": "55547797cdb30711744e06e9c4e0d7121bcd3a2daa6b51297b3e34cb6ed926a1",
+  "sha256": "9c054b8f5243042da0602e06596549dda357597d078a6b1436ce9f698780963d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-turn-meetings-into-actions.zip",
   "conductor_sha256": "28c210e0b268a6a3f43bab53b1e8f84b4c951963206bd7ac46637b61eba0a368",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/turn-meetings-into-actions.zip"
@@ -14602,8 +14602,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/user-research-synthesis.zip",
-  "bytes": 84048,
-  "sha256": "5e1882826c1eccfac03c2afb2649ba04e3cf90cc41a8d1e9bfecc3465d482128",
+  "bytes": 84047,
+  "sha256": "7a6bfb51b2a06fb810114fe61b82bc8426c71d5d3ae189215d2863c5a3d338e3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-user-research-synthesis.zip",
   "conductor_sha256": "6f345df54ef2dca0e7bbafb33df97e845ec4ad84c556fa6777ae7f5be3aff939",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/user-research-synthesis.zip"
@@ -14857,7 +14857,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/validate-an-idea.zip",
   "bytes": 86400,
-  "sha256": "611e1e83d86061b735b29571a1ae0fe2d6e230b8f93f983115635a4a48658e22",
+  "sha256": "136e0efb2c84038153b9c1378bbb02d6ce567c029fab11558cb9d09f15c0da09",
   "conductor_zip": "dist/autopilots/conductors/autopilot-validate-an-idea.zip",
   "conductor_sha256": "c962b10d4cb1bd99a1d4534db8f8878f4d6502fb046e13b7126a56a03bec2493",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/validate-an-idea.zip"
@@ -15328,7 +15328,7 @@
   "sensitive": true,
   "zip_file": "dist/autopilots/website-legal-pages.zip",
   "bytes": 72471,
-  "sha256": "f321dd3bb77425663807b65d70d59462e6d6118f47f4cba5d995798fc9da752c",
+  "sha256": "4f63c7ecc7f3b8dd7079337eedc8328a65355f27ca61bf4f3f55b9001a4afd8b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-website-legal-pages.zip",
   "conductor_sha256": "259ebc8ebbed9a95d4eda0e78c6f1d376f454b440a4e7daf8f3d6d5385ad17d5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/website-legal-pages.zip"
@@ -15636,7 +15636,7 @@
   "sensitive": true,
   "zip_file": "dist/autopilots/win-a-client.zip",
   "bytes": 312347,
-  "sha256": "6d0afb9c6fb2fc52bab45eaff230b331b25566c93f08c34715dd6275ed85e1f5",
+  "sha256": "8f5d87855ba2aaa9297c0033ea84d7019c770d6bf276ae7fbab710f57978b850",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-a-client.zip",
   "conductor_sha256": "2eaddfa4a7c8cc948fa17ab48cdc911ad859626956cd87a576f5b1d14f6badf1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-a-client.zip"
@@ -15719,7 +15719,7 @@
    },
    {
     "id": "segments-add-up",
-    "check": "churn-segments.md has 3 segments (1 to 3 when fewer than 10 customers churned), each with a 'Why' line, and their counts add up to the number of rows in churned-customers.csv.",
+    "check": "churn-segments.md has 3 segments (1 to 3 when fewer than 10 customers churned), plus a 'No reason given' group only if some rows have an empty reason, no empty-reason row sits in a reason segment, each has a 'Why' line, and their counts add up to the number of rows in churned-customers.csv.",
     "how_to_check": "count the segment headings and Why lines, sum the counts, compare with the CSV row count",
     "kind": "count"
    },
@@ -15870,7 +15870,7 @@
    {
     "id": "segments",
     "skill": "churn-prevention",
-    "goal": "Group the churned customers into 3 segments, each with a reason taken from the data.",
+    "goal": "Group the churned customers into 3 segments (plus 'No reason given' if some reasons are empty), each with a reason taken from the data.",
     "takes": [
      "churned-customers.csv",
      "product_summary",
@@ -15878,7 +15878,7 @@
     ],
     "produces": "churn-segments.md",
     "checkpoint": true,
-    "how": "Top: date range (from, to), source, number churned. Three segments, each with a rule a script can apply, a count, a 'Why' line quoting the data, and how sure you are. Every churned customer is in exactly one segment; counts add up to the total. A guess is labelled 'guess'. With fewer than 10 churned customers use 1 to 3 segments and say the group is too small for patterns. Failed payments are a payment problem, not a choice: treat them as their own segment if present. No sensitive traits."
+    "how": "Top: date range (from, to), source, number churned. Three segments by reason; rows with an empty reason go in an extra group 'No reason given', never into a reason group (its email only asks why). Each group has a rule a script can apply, a count, a 'Why' line quoting the data, and how sure you are. Every churned customer is in exactly one segment; counts add up to the total. A guess is labelled 'guess'. With fewer than 10 churned customers use 1 to 3 segments and say the group is too small for patterns. Failed payments are a payment problem, not a choice: treat them as their own segment if present. No sensitive traits."
    },
    {
     "id": "offers",
@@ -15919,10 +15919,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/win-back-churned-customers.zip",
-  "bytes": 150744,
-  "sha256": "c9bd2c217329e08e51cdef51e04aaa9a1a8b9245039539541e3d4cf54324091a",
+  "bytes": 151212,
+  "sha256": "515896474322ef447c1c09fbcc3b84347b5e5ce0e4fb46f0aee9f189e9a6a90e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-back-churned-customers.zip",
-  "conductor_sha256": "147395955fb6a8a76dd4f9b471133e031db5173a908ed3dfe9af53f7c4cd4ec0",
+  "conductor_sha256": "d87aa468899cf0b6d2479ae898aa3bf534c3408f010fe897fd73905a63e6435f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-back-churned-customers.zip"
  }
 ]

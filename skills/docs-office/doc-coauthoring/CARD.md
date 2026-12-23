@@ -6,7 +6,7 @@
 - **You get:** A finished structured document built with you.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 93.4/100
+- **Score:** 93.5/100
 
 **Try this in Claude:**
 

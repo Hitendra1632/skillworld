@@ -4,6 +4,6 @@ Vendored by skillworld from **[anthropics/skills](https://github.com/anthropics/
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **91.4** | 23.4/25 | 10.0/10 | 12/15 | 26.0/30 | 15/15 | 5/5 |
+| **91.5** | 23.5/25 | 10.0/10 | 12/15 | 26.0/30 | 15/15 | 5/5 |
 
 Rank 11 in Agents, MCP & Skill Building. Beat 0 similar skill(s).

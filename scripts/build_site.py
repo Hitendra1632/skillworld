@@ -650,7 +650,7 @@ def main():
         for rc in autopilots:  # also_in: show in a second section too (hidden duplicates in search)
             if rc not in rs and sec_of.get(rc.get("also_in", [None])[0] if rc.get("also_in") else None) == sid:
                 cards += autopilot_card(rc, "", dup=True, today=today)
-        rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a></h3><p class="sechelp">{E(helptxt)}</p><div class="rgrid">{cards}</div></section>'
+        rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a><span class="seccount">{len(rs)}</span></h3><p class="sechelp">{E(helptxt)}</p><div class="rgrid">{cards}</div></section>'
     secnav = "".join(f'<a href="#s-{sid}">{E(t.split(",")[0])}</a>' for sid, t, _, _ in secs) + ('<a href="#paths">Paths</a>' if paths else "")
     feat = [r for r in autopilots if r.get("featured")][:4]
     start_h = (f'<div class="strip" data-hide-search><h3>Start here</h3><p class="note">Four to try first.</p><div class="minis">{"".join(mini(r) for r in feat)}</div></div>' if feat else "")

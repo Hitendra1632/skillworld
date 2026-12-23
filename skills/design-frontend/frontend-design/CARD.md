@@ -6,7 +6,7 @@
 - **You get:** Design direction and a styled interface.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 83.6/100
+- **Score:** 83.7/100
 
 **Try this in Claude:**
 

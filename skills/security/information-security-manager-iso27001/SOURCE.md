@@ -6,7 +6,7 @@ Vendored by skillworld from **[alirezarezvani/claude-skills](https://github.com/
 |---|---|---|---|---|---|---|
 | **82.7** | 8.8/25 | 9.9/10 | 15/15 | 30/30 | 15/15 | 4/5 |
 
-Rank 11 in Security (defensive). Beat 1 similar skill(s).
+Rank 12 in Security (defensive). Beat 1 similar skill(s).
 
 Also considered:
 

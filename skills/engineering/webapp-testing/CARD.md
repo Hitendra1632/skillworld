@@ -6,7 +6,7 @@
 - **You get:** Test results, screenshots and browser logs.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 94.4/100
+- **Score:** 94.5/100
 
 **Try this in Claude:**
 

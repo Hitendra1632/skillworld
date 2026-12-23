@@ -6,7 +6,7 @@
 - **You get:** Working model loading and animation code
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 86.0/100
+- **Score:** 86.1/100
 
 **Try this in Claude:**
 

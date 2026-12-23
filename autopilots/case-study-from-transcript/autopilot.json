@@ -108,7 +108,7 @@
       ],
       "produces": "case-study-message-to-customer.md",
       "checkpoint": true,
-      "how": "Open 'Thanks for talking with me'. List numbered quotes (summaries if c is no), then numbered questions for each pending or unclear item (name, company, number scope, conflicts). End 'The case study:' plus case-study.md pasted in. In that paste only, replace name/company tags with what you know (else first name, 'your company') and strip internal tags. Keep [quote pending approval], [YOUR NAME] and the [ADD] line. Refused items stay out. List remaining brackets at the checkpoint."
+      "how": "Open 'Thanks for talking with me'. List numbered quotes (summaries if c is no), then numbered questions for each pending or unclear item (name, company, number scope, conflicts). End 'The case study:' plus case-study.md pasted in. In that paste only, replace name/company tags with what you know (else first name, 'your company') and strip internal tags. Keep [quote pending approval], [number pending approval], [YOUR NAME] and the [ADD] line; ask about each pending number. Refused items stay out. List remaining brackets at the checkpoint."
     },
     {
       "id": "posts",
@@ -175,7 +175,7 @@
     },
     {
       "id": "message-ready",
-      "check": "case-study-message-to-customer.md opens 'Thanks for talking with me', ends with 'The case study:' followed by the case-study.md text (only internal tags and name placeholders differ), and its only bracket tags are [quote pending approval], [YOUR NAME] and [ADD: one sentence on what you set up].",
+      "check": "case-study-message-to-customer.md opens 'Thanks for talking with me', ends with 'The case study:' followed by the case-study.md text (only internal tags and name placeholders differ), and its only bracket tags are [quote pending approval], [number pending approval], [YOUR NAME] and [ADD: one sentence on what you set up].",
       "how_to_check": "Run head -n 3 on the message, diff the text after 'The case study:' against case-study.md, and run grep -o '\\[[^]]*\\]' on the message.",
       "kind": "content"
     },

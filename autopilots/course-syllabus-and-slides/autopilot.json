@@ -138,7 +138,7 @@
       "id": "slides-only-from-plan",
       "kind": "match",
       "check": "Slide titles and notes introduce no topic, activity or time that is absent from lesson-one-plan.md, and any [ADD] gaps appear in notes only, not on slide bodies.",
-      "how_to_check": "Dump slide text and notes with python-pptx and compare each slide's topic and minutes against rows in lesson-one-plan.md; grep '\\[ADD\\]' in slide body text must return nothing (notes only)."
+      "how_to_check": "Dump slide text and notes with python-pptx (for the .md fallback, read lesson-one-slides.md; its 'Summary:' line is not a slide) and compare each slide's topic and minutes against rows in lesson-one-plan.md; grep '\\[ADD\\]' in slide body text must return nothing (notes only)."
     },
     {
       "id": "fallback-labelled",

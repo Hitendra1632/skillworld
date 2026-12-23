@@ -6,4 +6,4 @@ Vendored by skillworld from **[kajisho5/ffmpeg-skill](https://github.com/kajisho
 |---|---|---|---|---|---|---|
 | **76.0** | 16.0/25 | 10.0/10 | 15/15 | 18.0/30 | 15/15 | 2/5 |
 
-Rank 43 in Media, Video & Audio. Beat 0 similar skill(s).
+Rank 44 in Media, Video & Audio. Beat 0 similar skill(s).

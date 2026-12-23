@@ -28,7 +28,7 @@ Every check must hold before the job counts as done:
 - `baseline-scored`: Unless method-choice.md ends 'Decision: do not fine-tune': baseline.md gives a score that equals grade.py run on baseline-predictions.jsonl, with the SHA-256 of eval-set.jsonl. Check it by: run grade.py and shasum -a 256
 - `tuned-scored`: Unless method-choice.md ends 'Decision: do not fine-tune': model-card.md gives a tuned score that equals grade.py run on tuned-predictions.jsonl, on an eval-set.jsonl with the same SHA-256 as the baseline. Check it by: run grade.py and compare the hash
 - `model-card-complete`: Unless method-choice.md ends 'Decision: do not fine-tune': model-card.md exists and states base model, licence, data source, row counts, training settings, both scores and limits. Check it by: open the file and look for each item
-- `paid-and-upload-consent`: model-card.md says for each paid machine and upload that the person said yes, or says none was used. Check it by: compare with the chat and the provider's job list
+- `paid-and-upload-consent`: Unless method-choice.md ends 'Decision: do not fine-tune': model-card.md says for each paid machine and upload that the person said yes, or says none was used. Check it by: compare with the chat and the provider's job list
 
 ## Try it
 

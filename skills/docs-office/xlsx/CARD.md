@@ -6,7 +6,7 @@
 - **You get:** A cleaned or new spreadsheet file.
 - **Needs:** code execution
 - **Level:** beginner
-- **Score:** 87.4/100
+- **Score:** 87.5/100
 
 **Try this in Claude:**
 

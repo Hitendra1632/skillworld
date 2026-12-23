@@ -6,7 +6,7 @@
 - **You get:** Mobile fixes for tap flashes, viewport height and inputs.
 - **Needs:** code execution
 - **Level:** engineer
-- **Score:** 86.9/100
+- **Score:** 87.0/100
 
 **Try this in Claude:**
 

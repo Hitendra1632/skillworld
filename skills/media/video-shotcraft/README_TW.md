@@ -296,7 +296,7 @@ Video Shotcraft 的搜尋與下載 CLI 為獨立實現。
 
 如需加入 Vincent 的 AI 交流群，請先用微信掃描下方 QR code，將「宇宙常数」加為好友，再由該帳號邀請你入群，一起交流 AI 應用、程式開發和影片創作。
 
-<a href="assets/wechat-group.png?v=contact-eb806142"><img src="assets/wechat-group.png?v=contact-eb806142" alt="宇宙常数 微信加入好友 QR code" width="400"></a>
+<a href="assets/wechat-group.png?v=contact-eb806142-v2"><img src="assets/wechat-group.png?v=contact-eb806142-v2" alt="宇宙常数 微信加入好友 QR code" width="400"></a>
 
 這是加入好友的 QR code，並非直接入群碼。使用手機瀏覽時，可先儲存圖片，再在微信「掃一掃」中從相簿選取。
 

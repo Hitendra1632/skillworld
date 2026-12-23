@@ -1,16 +1,16 @@
 # terraform-engineer
 
-**Writes and organizes Terraform code that sets up cloud infrastructure.**
+**Writes and checks Terraform code for cloud infrastructure, and asks before applying it.**
 
-- **Who it's for:** Cloud and platform engineers
-- **You get:** Terraform modules, configuration and tests
+- **Who it's for:** Developers managing cloud setups as code
+- **You get:** Terraform code, check results and a plan summary to approve.
 - **Needs:** a terminal
 - **Level:** engineer
 - **Score:** 85.5/100
 
 **Try this in Claude:**
 
-> Create a reusable Terraform module for <resource> with remote state.
+> Write a Terraform module for <resource> and show me the plan.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 

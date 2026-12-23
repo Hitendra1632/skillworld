@@ -6,7 +6,7 @@
 - **You get:** A Word document file.
 - **Needs:** code execution
 - **Level:** beginner
-- **Score:** 91.4/100
+- **Score:** 91.5/100
 
 **Try this in Claude:**
 

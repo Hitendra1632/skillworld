@@ -6,7 +6,7 @@
 - **You get:** A PNG or PDF visual design.
 - **Needs:** code execution
 - **Level:** beginner
-- **Score:** 87.2/100
+- **Score:** 87.3/100
 
 **Try this in Claude:**
 

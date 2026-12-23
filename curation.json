@@ -44,7 +44,10 @@
     "alirezarezvani/claude-skills::compliance-os": "security",
     "alirezarezvani/claude-skills::syllabus": "education",
     "latent-spaces/brag::brag": "media",
-    "zhouxiaoka/autoclip::autoclip": "media"
+    "zhouxiaoka/autoclip::autoclip": "media",
+    "android/skills::device-ai/litert/litert-runtime": "mobile",
+    "android/skills::device-ai/litert/litert-lm": "mobile",
+    "android/skills::play/play-billing-library-version-upgrade": "mobile"
   },
   "exclude": {
     "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -140,7 +143,14 @@
     "Vincentwei1021/video-shotcraft::video-shotcraft",
     "zhouxiaoka/autoclip::autoclip",
     "kajisho5/ffmpeg-skill::ffmpeg-skill",
-    "alirezarezvani/claude-skills::competitive-intel"
+    "alirezarezvani/claude-skills::competitive-intel",
+    "rshankras/claude-code-apple-skills::skills/ios/ui-review",
+    "evanca/flutter-ai-rules::skills/code-review",
+    "Jeffallan/claude-skills::terraform-engineer",
+    "expo/skills::eas-app-stores",
+    "rshankras/claude-code-apple-skills::ui-review",
+    "evanca/flutter-ai-rules::code-review",
+    "expo/skills::eas-workflows"
   ],
   "extra_triggers": {
     "zero-to-launch": [
