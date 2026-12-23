@@ -11,7 +11,7 @@ Rank 3 in Data, AI & ML. Beat 5 similar skill(s).
 Also considered:
 
 - prompt-engineer (Jeffallan/claude-skills) — 85.5
-- prompt-engineering (davila7/claude-code-templates) — 79.0
 - prompt-engineer (davila7/claude-code-templates) — 72.2
 - prompt-engineering-patterns (davila7/claude-code-templates) — 80.0
+- prompt-engineering (davila7/claude-code-templates) — 79.0
 - prompt-engineer-toolkit (alirezarezvani/claude-skills) — 78.7

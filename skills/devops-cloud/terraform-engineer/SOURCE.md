@@ -6,4 +6,4 @@ Vendored by skillworld from **[Jeffallan/claude-skills](https://github.com/Jeffa
 |---|---|---|---|---|---|---|
 | **85.5** | 13.5/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
-Rank 18 in DevOps & Cloud. Beat 0 similar skill(s).
+Rank 15 in DevOps & Cloud. Beat 0 similar skill(s).

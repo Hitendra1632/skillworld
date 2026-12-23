@@ -51,8 +51,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/pptx.zip",
-  "bytes": 186928,
-  "sha256": "f442e35b9c1bd3660992c4c564607f4552899f8447a30b4a3119e61de858ac7c",
+  "bytes": 186943,
+  "sha256": "8e041a98b6dde07255cd56f4ad3d1ad4810f7e873f37893bcaf63fd2f9e948b4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pptx.zip"
  },
  {
@@ -182,6 +182,20 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/observability-and-instrumentation.zip"
  },
  {
+  "name": "shipping-and-launch",
+  "zip_name": "shipping-and-launch",
+  "vertical": "engineering",
+  "folder": "skills/engineering/shipping-and-launch",
+  "score": 95.9,
+  "repo": "addyosmani/agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/shipping-and-launch.zip",
+  "bytes": 23966,
+  "sha256": "5da6c163887e69e12d1b901e4056e8200e01540159d53da478151080b20f8c5b",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/shipping-and-launch.zip"
+ },
+ {
   "name": "performance-optimization",
   "zip_name": "performance-optimization",
   "vertical": "engineering",
@@ -192,36 +206,8 @@
   "too_large": false,
   "zip_file": "dist/zips/performance-optimization.zip",
   "bytes": 19515,
-  "sha256": "ac32a380d3526943cfd2a9815886cd7c85a355f9fc5a43079e4242423e3e355d",
+  "sha256": "891b71c340faf2483f4544f60e46453ccea4b95cf0f7d60e57fdbd687ca0d976",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/performance-optimization.zip"
- },
- {
-  "name": "debugging-and-error-recovery",
-  "zip_name": "debugging-and-error-recovery",
-  "vertical": "engineering",
-  "folder": "skills/engineering/debugging-and-error-recovery",
-  "score": 95.9,
-  "repo": "addyosmani/agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/debugging-and-error-recovery.zip",
-  "bytes": 8663,
-  "sha256": "39deac4da03b73c44b519df41e2bc6919738754a6e5523edc34d0b9130905620",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/debugging-and-error-recovery.zip"
- },
- {
-  "name": "incremental-implementation",
-  "zip_name": "incremental-implementation",
-  "vertical": "engineering",
-  "folder": "skills/engineering/incremental-implementation",
-  "score": 95.9,
-  "repo": "addyosmani/agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/incremental-implementation.zip",
-  "bytes": 7439,
-  "sha256": "59f3fc0cb30adc788c32a36223891f21bf6ab7a9a8c16391e7831258cf4b5474",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/incremental-implementation.zip"
  },
  {
   "name": "code-review-and-quality",
@@ -238,6 +224,20 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/code-review-and-quality.zip"
  },
  {
+  "name": "debugging-and-error-recovery",
+  "zip_name": "debugging-and-error-recovery",
+  "vertical": "engineering",
+  "folder": "skills/engineering/debugging-and-error-recovery",
+  "score": 95.9,
+  "repo": "addyosmani/agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/debugging-and-error-recovery.zip",
+  "bytes": 8664,
+  "sha256": "7a8dc0af59cb757f2e1f0f3e0cf865dac8bf43cebe6e7b8ee39960c71109de68",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/debugging-and-error-recovery.zip"
+ },
+ {
   "name": "doubt-driven-development",
   "zip_name": "doubt-driven-development",
   "vertical": "engineering",
@@ -248,7 +248,7 @@
   "too_large": false,
   "zip_file": "dist/zips/doubt-driven-development.zip",
   "bytes": 15636,
-  "sha256": "82fa59106b8a4556e1177c4032dc17a46005373a4d7b135eff967a5f60b7de18",
+  "sha256": "1ba3b19afa7d5a27e70684d5f0ff37960d2cae3f1cb1a3421ca6c0115ade28e1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/doubt-driven-development.zip"
  },
  {
@@ -262,36 +262,22 @@
   "too_large": false,
   "zip_file": "dist/zips/git-workflow-and-versioning.zip",
   "bytes": 9950,
-  "sha256": "d29b575748a2055826bd94c3b88239952b6699aae8f7402a104a120c4dcd3c3a",
+  "sha256": "f6e0aa94e32ce9340795c0eecfe5d7c8a07ca3d7a356a6a56b1d5771af54852f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/git-workflow-and-versioning.zip"
  },
  {
-  "name": "shipping-and-launch",
-  "zip_name": "shipping-and-launch",
+  "name": "incremental-implementation",
+  "zip_name": "incremental-implementation",
   "vertical": "engineering",
-  "folder": "skills/engineering/shipping-and-launch",
+  "folder": "skills/engineering/incremental-implementation",
   "score": 95.9,
   "repo": "addyosmani/agent-skills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/shipping-and-launch.zip",
-  "bytes": 23967,
-  "sha256": "a128cc033c88ab42cf3597ac28fcf75d87200149455a22ba273d9f644f26f582",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/shipping-and-launch.zip"
- },
- {
-  "name": "context-engineering",
-  "zip_name": "context-engineering",
-  "vertical": "productivity",
-  "folder": "skills/productivity/context-engineering",
-  "score": 95.9,
-  "repo": "addyosmani/agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/context-engineering.zip",
-  "bytes": 10358,
-  "sha256": "5ce2282bf5b33196cb1342baefcbb7da78cb74ff802de9e7efe0b448887f45d3",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/context-engineering.zip"
+  "zip_file": "dist/zips/incremental-implementation.zip",
+  "bytes": 7439,
+  "sha256": "d94b39c5e77baf147d83ff27bac9eb5aa2cfb1936e56c7c534dba166d3dc80fe",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/incremental-implementation.zip"
  },
  {
   "name": "planning-and-task-breakdown",
@@ -304,8 +290,22 @@
   "too_large": false,
   "zip_file": "dist/zips/planning-and-task-breakdown.zip",
   "bytes": 7745,
-  "sha256": "6d7f5f943a8b56518e444ccbbd23ceb99082f1f9ad073f0ed45cc9c1e1bf3ffb",
+  "sha256": "762a63a8fc0a480ad45686766ffd9248f6bc919904bcfcd5ca2f889445f56fdb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/planning-and-task-breakdown.zip"
+ },
+ {
+  "name": "context-engineering",
+  "zip_name": "context-engineering",
+  "vertical": "productivity",
+  "folder": "skills/productivity/context-engineering",
+  "score": 95.9,
+  "repo": "addyosmani/agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/context-engineering.zip",
+  "bytes": 10359,
+  "sha256": "2d71127fd1bd5ccfb57cac16ce66360800dd4399607bab7375af7cb3fceaed54",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/context-engineering.zip"
  },
  {
   "name": "codebase-design",
@@ -434,18 +434,18 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/verification-before-completion.zip"
  },
  {
-  "name": "design",
-  "zip_name": "design",
+  "name": "ui-ux-pro-max",
+  "zip_name": "ui-ux-pro-max",
   "vertical": "design-frontend",
-  "folder": "skills/design-frontend/design",
+  "folder": "skills/design-frontend/ui-ux-pro-max",
   "score": 93.7,
   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/design.zip",
-  "bytes": 120030,
-  "sha256": "7398889801da3935e9c016fc4b11835e1a49c172fda47b443b0449c19eb220e7",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design.zip"
+  "zip_file": "dist/zips/ui-ux-pro-max.zip",
+  "bytes": 717744,
+  "sha256": "c8059427fad6649a6a9a54152a77e37c8f30a5dc09c23b1000d3db41e9d6f300",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ui-ux-pro-max.zip"
  },
  {
   "name": "ui-styling",
@@ -462,32 +462,60 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ui-styling.zip"
  },
  {
-  "name": "ui-ux-pro-max",
-  "zip_name": "ui-ux-pro-max",
+  "name": "design",
+  "zip_name": "design",
   "vertical": "design-frontend",
-  "folder": "skills/design-frontend/ui-ux-pro-max",
+  "folder": "skills/design-frontend/design",
   "score": 93.7,
   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/ui-ux-pro-max.zip",
-  "bytes": 717744,
-  "sha256": "146a663a3eb772b09640037cbafe8a57c45067ed0c887188e9e97fb7183c943a",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ui-ux-pro-max.zip"
+  "zip_file": "dist/zips/design.zip",
+  "bytes": 120030,
+  "sha256": "ab1ef24d788d34e2203fce910fbaae0dc2169dbd4e2e1719b0d1eda875bc41b2",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design.zip"
  },
  {
-  "name": "ab-testing",
-  "zip_name": "ab-testing",
+  "name": "marketing-council",
+  "zip_name": "marketing-council",
   "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/ab-testing",
+  "folder": "skills/marketing-growth/marketing-council",
   "score": 93.7,
   "repo": "coreyhaines31/marketingskills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/ab-testing.zip",
-  "bytes": 16937,
-  "sha256": "476dbec147d73e700d725bf1cc10f839918eb4829a0234886a5bf62c77279d1e",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-testing.zip"
+  "zip_file": "dist/zips/marketing-council.zip",
+  "bytes": 37337,
+  "sha256": "1439db95a9efe256d78c6596b11cb281d2bb5cb12575530745dea2a2f35fdb85",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/marketing-council.zip"
+ },
+ {
+  "name": "site-architecture",
+  "zip_name": "site-architecture",
+  "vertical": "marketing-growth",
+  "folder": "skills/marketing-growth/site-architecture",
+  "score": 93.7,
+  "repo": "coreyhaines31/marketingskills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/site-architecture.zip",
+  "bytes": 21988,
+  "sha256": "bda681df6f6646dd626d5671224b798d32577aff0bc9cc692e3812dfb5a84ff5",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/site-architecture.zip"
+ },
+ {
+  "name": "content-strategy",
+  "zip_name": "content-strategy",
+  "vertical": "marketing-growth",
+  "folder": "skills/marketing-growth/content-strategy",
+  "score": 93.7,
+  "repo": "coreyhaines31/marketingskills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/content-strategy.zip",
+  "bytes": 19815,
+  "sha256": "431a4433320d9e83ccd1ff56e3958df69598073d7418a035c32c82ec763826eb",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-strategy.zip"
  },
  {
   "name": "social",
@@ -500,50 +528,22 @@
   "too_large": false,
   "zip_file": "dist/zips/social.zip",
   "bytes": 58368,
-  "sha256": "80573e7190d897d7db59b320e14432c2966db9388234c103479a7e20896b9da4",
+  "sha256": "a42a8212068fb1ff3fe063f28c84bb860f4d9eb58959979f57c2cdf8f45a89ff",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/social.zip"
  },
  {
-  "name": "launch",
-  "zip_name": "launch",
+  "name": "ab-testing",
+  "zip_name": "ab-testing",
   "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/launch",
+  "folder": "skills/marketing-growth/ab-testing",
   "score": 93.7,
   "repo": "coreyhaines31/marketingskills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/launch.zip",
-  "bytes": 18475,
-  "sha256": "114001e63a563fb9583ae7e23289be400334cdb11bb42a254c4cf736ffbd098d",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch.zip"
- },
- {
-  "name": "marketing-council",
-  "zip_name": "marketing-council",
-  "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/marketing-council",
-  "score": 93.7,
-  "repo": "coreyhaines31/marketingskills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/marketing-council.zip",
-  "bytes": 37338,
-  "sha256": "623d8404b0e0a8f1b1627cff488a3f07b84fa9beb76788730c4f83877748783e",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/marketing-council.zip"
- },
- {
-  "name": "content-strategy",
-  "zip_name": "content-strategy",
-  "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/content-strategy",
-  "score": 93.7,
-  "repo": "coreyhaines31/marketingskills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/content-strategy.zip",
-  "bytes": 19811,
-  "sha256": "835ab4333bbf0b8a113ad5a1edad8b1d7b44653db40a640060eeecce90fa589c",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-strategy.zip"
+  "zip_file": "dist/zips/ab-testing.zip",
+  "bytes": 16937,
+  "sha256": "c3803e94bb10021152dd0fd6ac61ba1a274bbfb245a827a3931dafb8b62a9e94",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-testing.zip"
  },
  {
   "name": "marketing-plan",
@@ -560,18 +560,18 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/marketing-plan.zip"
  },
  {
-  "name": "site-architecture",
-  "zip_name": "site-architecture",
+  "name": "launch",
+  "zip_name": "launch",
   "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/site-architecture",
+  "folder": "skills/marketing-growth/launch",
   "score": 93.7,
   "repo": "coreyhaines31/marketingskills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/site-architecture.zip",
-  "bytes": 21988,
-  "sha256": "0a81986f45bdd48c0a8a1fffebde0943aeb46e3fc54c35cb73719fbf9588c9c4",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/site-architecture.zip"
+  "zip_file": "dist/zips/launch.zip",
+  "bytes": 18475,
+  "sha256": "e03147c7006a8e4591447d0f18261c86d32029439b073998fad00b7b50526dd9",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch.zip"
  },
  {
   "name": "copywriting",
@@ -602,20 +602,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/video.zip"
  },
  {
-  "name": "product-marketing",
-  "zip_name": "product-marketing",
-  "vertical": "product-strategy",
-  "folder": "skills/product-strategy/product-marketing",
-  "score": 93.7,
-  "repo": "coreyhaines31/marketingskills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/product-marketing.zip",
-  "bytes": 14604,
-  "sha256": "c9a783609eff50ad83a2b89361ce127427795b3b31d9044877d74521326ccb47",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-marketing.zip"
- },
- {
   "name": "customer-research",
   "zip_name": "customer-research",
   "vertical": "product-strategy",
@@ -626,8 +612,22 @@
   "too_large": false,
   "zip_file": "dist/zips/customer-research.zip",
   "bytes": 23048,
-  "sha256": "0c34cb14256963e90e422c61ca8809406f34bf2321b4d9c4eff76254bdbc2087",
+  "sha256": "ada5edf30ea6ad8481f0033c0949e787133aba34566b35cb557485b48fbeeb0d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-research.zip"
+ },
+ {
+  "name": "product-marketing",
+  "zip_name": "product-marketing",
+  "vertical": "product-strategy",
+  "folder": "skills/product-strategy/product-marketing",
+  "score": 93.7,
+  "repo": "coreyhaines31/marketingskills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/product-marketing.zip",
+  "bytes": 14605,
+  "sha256": "4a61fdcebc7eaf3a80fc3219b775ad126b64dcc468a6d425a48debd43a5e3743",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-marketing.zip"
  },
  {
   "name": "programmatic-seo",
@@ -667,8 +667,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/web-artifacts-builder.zip",
-  "bytes": 30709,
-  "sha256": "c570fbe3809a710e098cf6f3c8cee34fcd9a0da6521ab6b41a1334e85c9aa6ce",
+  "bytes": 30713,
+  "sha256": "d441b8cc568a383ca1934e5914293758ceaad176aeb5eda040b6946e49e99ad6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/web-artifacts-builder.zip"
  },
  {
@@ -700,6 +700,20 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/reverse-engineer-marketing.zip"
  },
  {
+  "name": "triage",
+  "zip_name": "triage",
+  "vertical": "engineering",
+  "folder": "skills/engineering/triage",
+  "score": 93.0,
+  "repo": "mattpocock/skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/triage.zip",
+  "bytes": 9981,
+  "sha256": "8922b578a9105410d438c9329df8e1ecd92e3462ff993b9688e3c4a182a0ed7f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/triage.zip"
+ },
+ {
   "name": "prototype",
   "zip_name": "prototype",
   "vertical": "engineering",
@@ -710,7 +724,7 @@
   "too_large": false,
   "zip_file": "dist/zips/prototype.zip",
   "bytes": 8916,
-  "sha256": "0b419d7743d54e063c761728b4bb3c5de06f89187fb059a763655e4488ca6931",
+  "sha256": "cf3d24e3b58bb382ecd3f1ed2bd08e1667a4127cb74660efa80bb3c4f9c7d8fe",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prototype.zip"
  },
  {
@@ -724,22 +738,8 @@
   "too_large": false,
   "zip_file": "dist/zips/wizard.zip",
   "bytes": 7089,
-  "sha256": "8056007f3c057dd679fb0fc60b1b4663c58c693a6a0581d5727c424db0d72a76",
+  "sha256": "2d0502d342134524c688c0b4fcc70c94a559e4b8ac3270594817da871c380d2d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/wizard.zip"
- },
- {
-  "name": "triage",
-  "zip_name": "triage",
-  "vertical": "engineering",
-  "folder": "skills/engineering/triage",
-  "score": 93.0,
-  "repo": "mattpocock/skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/triage.zip",
-  "bytes": 9981,
-  "sha256": "305cfc7ffef3fe6412f992ec77ad65192da918884ca031a9c84e32f73780554c",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/triage.zip"
  },
  {
   "name": "pr",
@@ -756,6 +756,20 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pr.zip"
  },
  {
+  "name": "seo-image-gen",
+  "zip_name": "seo-image-gen",
+  "vertical": "seo-ai-search",
+  "folder": "skills/seo-ai-search/seo-image-gen",
+  "score": 92.9,
+  "repo": "AgriciDaniel/claude-seo",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/seo-image-gen.zip",
+  "bytes": 27012,
+  "sha256": "b170ca75f46b13c60f47cf77f21e62fcc4e06ffde9b1a433d989dc93c1420b5d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-image-gen.zip"
+ },
+ {
   "name": "seo-geo",
   "zip_name": "seo-geo",
   "vertical": "seo-ai-search",
@@ -765,8 +779,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/seo-geo.zip",
-  "bytes": 19124,
-  "sha256": "beb816c5974a0d1772349fe405ff4db9892a2c24ffd6739482783545a1f3c8e6",
+  "bytes": 19125,
+  "sha256": "c182ec81b09687362fdcbe5b7cee395b406e1465e876fee7e04cdbb81deca8b6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-geo.zip"
  },
  {
@@ -780,7 +794,7 @@
   "too_large": false,
   "zip_file": "dist/zips/seo-hreflang.zip",
   "bytes": 14435,
-  "sha256": "782eb030a72a0f03735e7dda9512fae5cbc5b47578b9a7c3a6f2bec35b5274b0",
+  "sha256": "3b3b7ba75db9005f20ff4a2eb8ab6646277f3d0a26aeb08c93c9058c9c7057dc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-hreflang.zip"
  },
  {
@@ -821,8 +835,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/schema.zip",
-  "bytes": 10725,
-  "sha256": "f2b49635595b33766510d0b015fc3eed5b454fc170f96aca2bdf67d83f243f69",
+  "bytes": 10726,
+  "sha256": "692edee8137e48469b1fc4ce5e3de34471cd5228e873bee12a04d0f1da1c97ee",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/schema.zip"
  },
  {
@@ -882,32 +896,18 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/accessibility-engineering.zip"
  },
  {
-  "name": "command-development",
-  "zip_name": "command-development",
+  "name": "agent-development",
+  "zip_name": "agent-development",
   "vertical": "agents-skills",
-  "folder": "skills/agents-skills/command-development",
+  "folder": "skills/agents-skills/agent-development",
   "score": 91.7,
   "repo": "anthropics/claude-plugins-official",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/command-development.zip",
-  "bytes": 61067,
-  "sha256": "6dc53a5b5d6ffe30b114239f24938108ae156634417aaf98c6cd2349d1d540e2",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/command-development.zip"
- },
- {
-  "name": "mcp-integration",
-  "zip_name": "mcp-integration",
-  "vertical": "agents-skills",
-  "folder": "skills/agents-skills/mcp-integration",
-  "score": 91.7,
-  "repo": "anthropics/claude-plugins-official",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/mcp-integration.zip",
-  "bytes": 22393,
-  "sha256": "6c662cf450ad76ae15404d3be767daa69b035243e9842bd3296051cd465a1575",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/mcp-integration.zip"
+  "zip_file": "dist/zips/agent-development.zip",
+  "bytes": 30251,
+  "sha256": "a76086a114dcf429dfc0485d630160e4d90bb46fa6c3a6f71001c3a598ba2ed3",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/agent-development.zip"
  },
  {
   "name": "plugin-structure",
@@ -920,8 +920,22 @@
   "too_large": false,
   "zip_file": "dist/zips/plugin-structure.zip",
   "bytes": 32152,
-  "sha256": "7280a0d8731c0dff2786c22e95552a558682b4f81ad0085ebbdcb28ae3e087cf",
+  "sha256": "b26ce49563be723f1bc8e19b8f4865b59d63f25d5b13689490812d92c4b4b1db",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/plugin-structure.zip"
+ },
+ {
+  "name": "mcp-integration",
+  "zip_name": "mcp-integration",
+  "vertical": "agents-skills",
+  "folder": "skills/agents-skills/mcp-integration",
+  "score": 91.7,
+  "repo": "anthropics/claude-plugins-official",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/mcp-integration.zip",
+  "bytes": 22392,
+  "sha256": "f721d8a7a7b8b20328a8bb87950554948a962a1b7f870f9f5b2ff55fb9ca4c67",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/mcp-integration.zip"
  },
  {
   "name": "plugin-settings",
@@ -934,22 +948,22 @@
   "too_large": false,
   "zip_file": "dist/zips/plugin-settings.zip",
   "bytes": 22439,
-  "sha256": "26baab6ced78e6262320ee4c47cc393a1d7932e6c9aa5b1621e3c8e17da5fbe5",
+  "sha256": "f4724d9c421324df0a4a5fdb4d0028543c9dc17ec49f8fec64d8a177e5fcfaf4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/plugin-settings.zip"
  },
  {
-  "name": "agent-development",
-  "zip_name": "agent-development",
+  "name": "command-development",
+  "zip_name": "command-development",
   "vertical": "agents-skills",
-  "folder": "skills/agents-skills/agent-development",
+  "folder": "skills/agents-skills/command-development",
   "score": 91.7,
   "repo": "anthropics/claude-plugins-official",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/agent-development.zip",
-  "bytes": 30250,
-  "sha256": "01d48b1e62e7d2d96583c53dc223838117131228180e52f1b7d09f37257ec074",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/agent-development.zip"
+  "zip_file": "dist/zips/command-development.zip",
+  "bytes": 61067,
+  "sha256": "858e830b77b45fdfa7f39127f5968f494ddc1d9861a9b8ecf93942026e9de3d5",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/command-development.zip"
  },
  {
   "name": "hook-development",
@@ -1031,8 +1045,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/docx.zip",
-  "bytes": 173531,
-  "sha256": "ffbea8f5406b2639416c9dbd1233afb6a9471c42271602fcc906b5144ce5a7d4",
+  "bytes": 173540,
+  "sha256": "3193d4bb590a6167a059672908c560f8e357e5ad1e167d7cc604b9755a98b36a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/docx.zip"
  },
  {
@@ -1059,8 +1073,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/seo-dataforseo.zip",
-  "bytes": 11382,
-  "sha256": "77a7b617b9cfa93bbc64a83e23fbe6b312d86a7229f02d3d5fcd21eca93b9e18",
+  "bytes": 11371,
+  "sha256": "9099bcee954291047a0f8fe18e0b3792282c8f6e366fcf9f269fa4fb8843ce0b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-dataforseo.zip"
  },
  {
@@ -1073,8 +1087,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/writing-plans.zip",
-  "bytes": 5737,
-  "sha256": "34f8b21c7e0264aa5fce56bdf6593c0a5844caa4c544cb0552767c8bf45dd79f",
+  "bytes": 5738,
+  "sha256": "38974c6bba5bff22692c968dc54164bf375d49dbb4fe38a9f0dd49f4d01e4d31",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/writing-plans.zip"
  },
  {
@@ -1102,50 +1116,22 @@
   "too_large": false,
   "zip_file": "dist/zips/executing-plans.zip",
   "bytes": 11006,
-  "sha256": "ad754b86d77c5638242c7c7a9c3a2e82ec4f6e90d9985d65ad4c88231bacdda8",
+  "sha256": "bf93306419d86daf157c50a6616a4abb0cf3560e5f97d937302cc5044a2e149c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/executing-plans.zip"
  },
  {
-  "name": "api-and-interface-design",
-  "zip_name": "api-and-interface-design",
+  "name": "source-driven-development",
+  "zip_name": "source-driven-development",
   "vertical": "engineering",
-  "folder": "skills/engineering/api-and-interface-design",
+  "folder": "skills/engineering/source-driven-development",
   "score": 90.9,
   "repo": "addyosmani/agent-skills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/api-and-interface-design.zip",
-  "bytes": 7625,
-  "sha256": "e8a218c51a539fe589b7327c54deb5f244b823bef7dc82d61581776ff41e6d67",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/api-and-interface-design.zip"
- },
- {
-  "name": "browser-testing-with-devtools",
-  "zip_name": "browser-testing-with-devtools",
-  "vertical": "engineering",
-  "folder": "skills/engineering/browser-testing-with-devtools",
-  "score": 90.9,
-  "repo": "addyosmani/agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/browser-testing-with-devtools.zip",
-  "bytes": 7150,
-  "sha256": "23d952fcf5e5b3b1815759e7e2978e717c14190edff48f0f02c4c3a06ffe060e",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/browser-testing-with-devtools.zip"
- },
- {
-  "name": "code-simplification",
-  "zip_name": "code-simplification",
-  "vertical": "engineering",
-  "folder": "skills/engineering/code-simplification",
-  "score": 90.9,
-  "repo": "addyosmani/agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/code-simplification.zip",
-  "bytes": 6998,
-  "sha256": "97950bc487263d7c3e9cfe20a4d3cc7a145847795c8d52b33aa0ac608e451562",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/code-simplification.zip"
+  "zip_file": "dist/zips/source-driven-development.zip",
+  "bytes": 5752,
+  "sha256": "aaa9e051b8d0cf3b62e185202fd368956cb260027e8b012dee528b81e8de9c15",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/source-driven-development.zip"
  },
  {
   "name": "documentation-and-adrs",
@@ -1158,22 +1144,22 @@
   "too_large": false,
   "zip_file": "dist/zips/documentation-and-adrs.zip",
   "bytes": 7376,
-  "sha256": "af1c4a281714de8274e964ca18501487222e296dea70456d4b81e53681563c84",
+  "sha256": "5424b72f2c5b5c7940a87db439d2f156a31edcddee4d02e39c606ddcf9eef530",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/documentation-and-adrs.zip"
  },
  {
-  "name": "source-driven-development",
-  "zip_name": "source-driven-development",
+  "name": "api-and-interface-design",
+  "zip_name": "api-and-interface-design",
   "vertical": "engineering",
-  "folder": "skills/engineering/source-driven-development",
+  "folder": "skills/engineering/api-and-interface-design",
   "score": 90.9,
   "repo": "addyosmani/agent-skills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/source-driven-development.zip",
-  "bytes": 5753,
-  "sha256": "9e763a32ac27ad175f5e8d3132b371cc0a6e234a0263748ccd3c9413805ec098",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/source-driven-development.zip"
+  "zip_file": "dist/zips/api-and-interface-design.zip",
+  "bytes": 7625,
+  "sha256": "1b7033727e877134df80dc63173dbd91daf18321062dfbf92252f4fb79b2c4e3",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/api-and-interface-design.zip"
  },
  {
   "name": "deprecation-and-migration",
@@ -1185,9 +1171,37 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/deprecation-and-migration.zip",
-  "bytes": 6704,
-  "sha256": "1f35e8777fc2642cf57f8f6e97512254516099f88522479125b1248ab802511c",
+  "bytes": 6703,
+  "sha256": "e2fb089a45a59e716bb482c8b13968a1c53aae880be92827961499316d86f789",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/deprecation-and-migration.zip"
+ },
+ {
+  "name": "code-simplification",
+  "zip_name": "code-simplification",
+  "vertical": "engineering",
+  "folder": "skills/engineering/code-simplification",
+  "score": 90.9,
+  "repo": "addyosmani/agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/code-simplification.zip",
+  "bytes": 6998,
+  "sha256": "c92735fe4f20b2062396ab0a691eed83eee059bea188d0f6bb895d69a7dc5aee",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/code-simplification.zip"
+ },
+ {
+  "name": "browser-testing-with-devtools",
+  "zip_name": "browser-testing-with-devtools",
+  "vertical": "engineering",
+  "folder": "skills/engineering/browser-testing-with-devtools",
+  "score": 90.9,
+  "repo": "addyosmani/agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/browser-testing-with-devtools.zip",
+  "bytes": 7151,
+  "sha256": "3e5a762116ec36b2acb9c20f49b9dc6cc4db65609419cb261e778934eca97a61",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/browser-testing-with-devtools.zip"
  },
  {
   "name": "interview-me",
@@ -1246,34 +1260,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/claude-md-improver.zip"
  },
  {
-  "name": "popups",
-  "zip_name": "popups",
-  "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/popups",
-  "score": 90.7,
-  "repo": "coreyhaines31/marketingskills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/popups.zip",
-  "bytes": 8623,
-  "sha256": "ef8474f822da47bfeef6b02f8f7550424efc643629cc1400745a4241752f84cb",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/popups.zip"
- },
- {
-  "name": "paywalls",
-  "zip_name": "paywalls",
-  "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/paywalls",
-  "score": 90.7,
-  "repo": "coreyhaines31/marketingskills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/paywalls.zip",
-  "bytes": 12245,
-  "sha256": "8f9c520baaa820f805eb06219659e5dbf031eb8469747bf39ab31d9e0d6b3d64",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/paywalls.zip"
- },
- {
   "name": "free-tools",
   "zip_name": "free-tools",
   "vertical": "marketing-growth",
@@ -1283,8 +1269,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/free-tools.zip",
-  "bytes": 11367,
-  "sha256": "0b028148ec81a4f261016d4d394aa8b7cb18e1129fc475cf3fd5823a629f3bd3",
+  "bytes": 11366,
+  "sha256": "5669bfc21e831ec6d392b5faa1a72139bae0017cc72628cc147bfb420b5563dc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/free-tools.zip"
  },
  {
@@ -1297,9 +1283,37 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/co-marketing.zip",
-  "bytes": 13531,
-  "sha256": "9d063e8e307625b5ca18a86c82cb0b57964d1eedf969f151e3ed1079c85b9286",
+  "bytes": 13532,
+  "sha256": "7794825a22e987a258a8cf617f421668f3b5f0e01f98a3a6b348614516c32b73",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/co-marketing.zip"
+ },
+ {
+  "name": "paywalls",
+  "zip_name": "paywalls",
+  "vertical": "marketing-growth",
+  "folder": "skills/marketing-growth/paywalls",
+  "score": 90.7,
+  "repo": "coreyhaines31/marketingskills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/paywalls.zip",
+  "bytes": 12245,
+  "sha256": "07c1a03e517524aaeedd18671671525feaebc9dea7b547b2cd1016995eb2d034",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/paywalls.zip"
+ },
+ {
+  "name": "popups",
+  "zip_name": "popups",
+  "vertical": "marketing-growth",
+  "folder": "skills/marketing-growth/popups",
+  "score": 90.7,
+  "repo": "coreyhaines31/marketingskills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/popups.zip",
+  "bytes": 8623,
+  "sha256": "84da34bee8ef59b21ba55db2d650d34dc1de09602a0704074b4cf4254695e6c8",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/popups.zip"
  },
  {
   "name": "pdf",
@@ -1311,37 +1325,9 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/pdf.zip",
-  "bytes": 25199,
-  "sha256": "1a9bf9219d93ca6fb3e5084095183d9b314fa6b1235602b93146f36c5deef661",
+  "bytes": 25247,
+  "sha256": "eb16cebf969d22f0de0dc6567e50db5d08d866681cd92d179e18d6b2aa9fe046",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pdf.zip"
- },
- {
-  "name": "planning-with-files",
-  "zip_name": "planning-with-files",
-  "vertical": "engineering",
-  "folder": "skills/engineering/planning-with-files",
-  "score": 90.3,
-  "repo": "OthmanAdi/planning-with-files",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/planning-with-files.zip",
-  "bytes": 234020,
-  "sha256": "1575c0888e30e46292310ca18083d3d962554096ba8d3efae39e560eda690d86",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/planning-with-files.zip"
- },
- {
-  "name": "eval-harness-first",
-  "zip_name": "eval-harness-first",
-  "vertical": "data-ai",
-  "folder": "skills/data-ai/eval-harness-first",
-  "score": 90.1,
-  "repo": "wshobson/agents",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/eval-harness-first.zip",
-  "bytes": 12649,
-  "sha256": "1d898cc691b9eebf8b1a5f4fc30d63dcbcb2ae4696b442d06b0660bc66210a9d",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/eval-harness-first.zip"
  },
  {
   "name": "dataset-curation",
@@ -1354,8 +1340,22 @@
   "too_large": false,
   "zip_file": "dist/zips/dataset-curation.zip",
   "bytes": 13676,
-  "sha256": "d433c0f2d3833593e3ea5409057778c14eb7e702eb04558407c5cc8bcfe0d19f",
+  "sha256": "cd80229b14191d6e1bc257e125110b4f7b1faab7e3ffd849d60c8e978ee44de8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/dataset-curation.zip"
+ },
+ {
+  "name": "eval-harness-first",
+  "zip_name": "eval-harness-first",
+  "vertical": "data-ai",
+  "folder": "skills/data-ai/eval-harness-first",
+  "score": 90.1,
+  "repo": "wshobson/agents",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/eval-harness-first.zip",
+  "bytes": 12649,
+  "sha256": "03de6b4afb880180489554232f6c2a4e27cd068e8a9fdb00e9f02652a092f21f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/eval-harness-first.zip"
  },
  {
   "name": "prompt-engineering-patterns",
@@ -1367,8 +1367,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/prompt-engineering-patterns.zip",
-  "bytes": 32685,
-  "sha256": "5bcac32b0dd567b82bb4e1e12d0d291759f10862daaafe0db67d86de179370d0",
+  "bytes": 32681,
+  "sha256": "2d3318cd17f48fb4cefef027e9c5eb9776a1b61b8034140e7c5b04272fb42b11",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prompt-engineering-patterns.zip"
  },
  {
@@ -1414,20 +1414,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/incident-runbook-templates.zip"
  },
  {
-  "name": "cost-optimization",
-  "zip_name": "cost-optimization",
-  "vertical": "devops-cloud",
-  "folder": "skills/devops-cloud/cost-optimization",
-  "score": 90.1,
-  "repo": "wshobson/agents",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/cost-optimization.zip",
-  "bytes": 4822,
-  "sha256": "fc4a4c668bed01fa78861313d1e437ad0fc238958efc0b23f16478abf0dd07af",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cost-optimization.zip"
- },
- {
   "name": "python-observability",
   "zip_name": "python-observability",
   "vertical": "devops-cloud",
@@ -1438,36 +1424,22 @@
   "too_large": false,
   "zip_file": "dist/zips/python-observability.zip",
   "bytes": 6399,
-  "sha256": "bb15c05f34362a68bf0e2ccd16285c44d86bc45b0c50068891cc1fc87226bd6c",
+  "sha256": "85866358f6afd7fc5e674577810ee01d34a4274ff662fac5a3c111fbf7814aea",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/python-observability.zip"
  },
  {
-  "name": "startup-financial-modeling",
-  "zip_name": "startup-financial-modeling",
-  "vertical": "product-strategy",
-  "folder": "skills/product-strategy/startup-financial-modeling",
+  "name": "cost-optimization",
+  "zip_name": "cost-optimization",
+  "vertical": "devops-cloud",
+  "folder": "skills/devops-cloud/cost-optimization",
   "score": 90.1,
   "repo": "wshobson/agents",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/startup-financial-modeling.zip",
-  "bytes": 6199,
-  "sha256": "04f30506a951cabc3ed2ad45b3f485cca983ac79265b8d2ed3a9ea2b0acbf46b",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/startup-financial-modeling.zip"
- },
- {
-  "name": "competitive-landscape",
-  "zip_name": "competitive-landscape",
-  "vertical": "product-strategy",
-  "folder": "skills/product-strategy/competitive-landscape",
-  "score": 90.1,
-  "repo": "wshobson/agents",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/competitive-landscape.zip",
-  "bytes": 6556,
-  "sha256": "74665d663a45361115efee35b570bcd280673fb32c78ab8f2c16765f0133ef4f",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitive-landscape.zip"
+  "zip_file": "dist/zips/cost-optimization.zip",
+  "bytes": 4822,
+  "sha256": "a1f5595b7a6a1b72a20ad7ca25cb94b1594c86e8bf6c9930a6180f05f97e65e4",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cost-optimization.zip"
  },
  {
   "name": "team-composition-analysis",
@@ -1480,8 +1452,22 @@
   "too_large": false,
   "zip_file": "dist/zips/team-composition-analysis.zip",
   "bytes": 5510,
-  "sha256": "e4f5e9405b033263298b39bda1a31588d5923380fbcd0d8a1f3235211e072567",
+  "sha256": "bf0dc1ceb4e155fb222e1b9532e32410769071c389ae077750009c5ccf2b5dcc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/team-composition-analysis.zip"
+ },
+ {
+  "name": "startup-financial-modeling",
+  "zip_name": "startup-financial-modeling",
+  "vertical": "product-strategy",
+  "folder": "skills/product-strategy/startup-financial-modeling",
+  "score": 90.1,
+  "repo": "wshobson/agents",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/startup-financial-modeling.zip",
+  "bytes": 6199,
+  "sha256": "3ae07f23cf0ce2b6a99d736670f03c310f328d93d94bc6b7ca0828ba434cad8a",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/startup-financial-modeling.zip"
  },
  {
   "name": "startup-metrics-framework",
@@ -1494,8 +1480,22 @@
   "too_large": false,
   "zip_file": "dist/zips/startup-metrics-framework.zip",
   "bytes": 6473,
-  "sha256": "f42f6f5d32eea5f565e41732f3d71b162a5509a5ef9e93f4c4b9d96708239d1f",
+  "sha256": "bed698a07fcc35a473d24822f6b93b0df50e771b496d5a9cac10f76c1d0e5c72",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/startup-metrics-framework.zip"
+ },
+ {
+  "name": "competitive-landscape",
+  "zip_name": "competitive-landscape",
+  "vertical": "product-strategy",
+  "folder": "skills/product-strategy/competitive-landscape",
+  "score": 90.1,
+  "repo": "wshobson/agents",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/competitive-landscape.zip",
+  "bytes": 6557,
+  "sha256": "a63b222d7dd1a022d29484b65c929542c55b274143c2af4f5d8abe2a4bb39bb1",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitive-landscape.zip"
  },
  {
   "name": "pci-compliance",
@@ -1550,8 +1550,50 @@
   "too_large": false,
   "zip_file": "dist/zips/find-docs.zip",
   "bytes": 4458,
-  "sha256": "1de94cae4ff3156f4532d3913e2e1c123b5b0d08e42d4f3a1fa37931da2bbaf1",
+  "sha256": "86858d6c884fe58fa704462dea36d5b7fb315b615557db8849ffd02232aa9685",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/find-docs.zip"
+ },
+ {
+  "name": "openpiv",
+  "zip_name": "openpiv",
+  "vertical": "science-research",
+  "folder": "skills/science-research/openpiv",
+  "score": 89.9,
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/openpiv.zip",
+  "bytes": 22771,
+  "sha256": "81d200775ef3e395b338c57d29fe49112167ada40261824d6c922c617e70426e",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/openpiv.zip"
+ },
+ {
+  "name": "pennylane",
+  "zip_name": "pennylane",
+  "vertical": "science-research",
+  "folder": "skills/science-research/pennylane",
+  "score": 89.9,
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/pennylane.zip",
+  "bytes": 26019,
+  "sha256": "195ccf03898f3de6bd409358936effcc1c948809d28fb4d5dac52d01bd8e9a87",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pennylane.zip"
+ },
+ {
+  "name": "scholar-evaluation",
+  "zip_name": "scholar-evaluation",
+  "vertical": "science-research",
+  "folder": "skills/science-research/scholar-evaluation",
+  "score": 89.9,
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/scholar-evaluation.zip",
+  "bytes": 58067,
+  "sha256": "046958798dc64b642dc0f7a8bf7fce63daef47b70611d9e42eef0820600eeb10",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/scholar-evaluation.zip"
  },
  {
   "name": "literature-review",
@@ -1563,51 +1605,23 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/literature-review.zip",
-  "bytes": 52335,
-  "sha256": "4d6896f2e2836786a6f4f73f843d4fab4ccca78516df94225f2422cfd1b86e13",
+  "bytes": 52334,
+  "sha256": "43193038edfc6daf44971e21f2c8c180c3ed4ae018bd5fbee6c541c36af657da",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/literature-review.zip"
  },
  {
-  "name": "cellxgene-census",
-  "zip_name": "cellxgene-census",
+  "name": "neurokit2",
+  "zip_name": "neurokit2",
   "vertical": "science-research",
-  "folder": "skills/science-research/cellxgene-census",
+  "folder": "skills/science-research/neurokit2",
   "score": 89.9,
   "repo": "K-Dense-AI/scientific-agent-skills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/cellxgene-census.zip",
-  "bytes": 22861,
-  "sha256": "9f8e7705bd5cf2f1051984fbbc7353f7b9eb1fc0f3b1a81f29630389480eb757",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cellxgene-census.zip"
- },
- {
-  "name": "polars-bio",
-  "zip_name": "polars-bio",
-  "vertical": "science-research",
-  "folder": "skills/science-research/polars-bio",
-  "score": 89.9,
-  "repo": "K-Dense-AI/scientific-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/polars-bio.zip",
-  "bytes": 26196,
-  "sha256": "497489077aa245f11479e11d18bb3ec32cf6f8ed5c4a1ea2caaa444946dd4466",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/polars-bio.zip"
- },
- {
-  "name": "ncats-arax",
-  "zip_name": "ncats-arax",
-  "vertical": "science-research",
-  "folder": "skills/science-research/ncats-arax",
-  "score": 89.9,
-  "repo": "K-Dense-AI/scientific-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/ncats-arax.zip",
-  "bytes": 31807,
-  "sha256": "7db06342a6c1cb70a15c0e70d1e33be6f114ccfa89f2ce068ff12493dd1a4762",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ncats-arax.zip"
+  "zip_file": "dist/zips/neurokit2.zip",
+  "bytes": 75137,
+  "sha256": "12e862b5f1266e39aae16578627c8135309813d6400a856662b0bae1133e4cec",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/neurokit2.zip"
  },
  {
   "name": "qutip",
@@ -1624,88 +1638,32 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/qutip.zip"
  },
  {
-  "name": "pennylane",
-  "zip_name": "pennylane",
+  "name": "pybamm",
+  "zip_name": "pybamm",
   "vertical": "science-research",
-  "folder": "skills/science-research/pennylane",
+  "folder": "skills/science-research/pybamm",
   "score": 89.9,
   "repo": "K-Dense-AI/scientific-agent-skills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/pennylane.zip",
-  "bytes": 26020,
-  "sha256": "1ebe6a1edcc5ff0fe6219cd4e19901491b1775fc213866a88b3e76f9a9a29679",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pennylane.zip"
+  "zip_file": "dist/zips/pybamm.zip",
+  "bytes": 13020,
+  "sha256": "a7ec4fd8a56ac40f964a05bdd0839cb01288fe94bd79605af2b344bf8a184646",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pybamm.zip"
  },
  {
-  "name": "paper-lookup",
-  "zip_name": "paper-lookup",
+  "name": "ncats-arax",
+  "zip_name": "ncats-arax",
   "vertical": "science-research",
-  "folder": "skills/science-research/paper-lookup",
+  "folder": "skills/science-research/ncats-arax",
   "score": 89.9,
   "repo": "K-Dense-AI/scientific-agent-skills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/paper-lookup.zip",
-  "bytes": 80587,
-  "sha256": "32b282c5f5cf3728d09d59d78827070b2464a71e8134b5bffb591420a05a0e84",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/paper-lookup.zip"
- },
- {
-  "name": "neuropixels-analysis",
-  "zip_name": "neuropixels-analysis",
-  "vertical": "science-research",
-  "folder": "skills/science-research/neuropixels-analysis",
-  "score": 89.9,
-  "repo": "K-Dense-AI/scientific-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/neuropixels-analysis.zip",
-  "bytes": 58655,
-  "sha256": "11ab10c3604485e9e86ce6fa17db6d1be9bff3f947e0692446773af94b80c7fe",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/neuropixels-analysis.zip"
- },
- {
-  "name": "scholar-evaluation",
-  "zip_name": "scholar-evaluation",
-  "vertical": "science-research",
-  "folder": "skills/science-research/scholar-evaluation",
-  "score": 89.9,
-  "repo": "K-Dense-AI/scientific-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/scholar-evaluation.zip",
-  "bytes": 58067,
-  "sha256": "14afbc1f6427083c39dd7149345800aa71a9c86edce4c4d086f35db08b91f04a",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/scholar-evaluation.zip"
- },
- {
-  "name": "shap",
-  "zip_name": "shap",
-  "vertical": "science-research",
-  "folder": "skills/science-research/shap",
-  "score": 89.9,
-  "repo": "K-Dense-AI/scientific-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/shap.zip",
-  "bytes": 54935,
-  "sha256": "1ef242e29c4373cd05b436b04da95f41f79df6d4eb2f2c5168a1d2d80792b6bc",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/shap.zip"
- },
- {
-  "name": "neurokit2",
-  "zip_name": "neurokit2",
-  "vertical": "science-research",
-  "folder": "skills/science-research/neurokit2",
-  "score": 89.9,
-  "repo": "K-Dense-AI/scientific-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/neurokit2.zip",
-  "bytes": 75137,
-  "sha256": "0c04c9dbbd0efbb3035e151d87b9f5b73c003b50069efacd1e3b850531c48ea6",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/neurokit2.zip"
+  "zip_file": "dist/zips/ncats-arax.zip",
+  "bytes": 31807,
+  "sha256": "0c483179366b32402eab4fdc356ca65675fd03457bad7ee6804aae9a966777e0",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ncats-arax.zip"
  },
  {
   "name": "simpy",
@@ -1717,8 +1675,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/simpy.zip",
-  "bytes": 59851,
-  "sha256": "fe3329fc186d2bdfd6edd39812ef0d58bf7007b17792f7c21f3ed57b7e722a5f",
+  "bytes": 59850,
+  "sha256": "101465d55b976628350605849f8646ee97130997b77642b23f6ec6917b0b4d9b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/simpy.zip"
  },
  {
@@ -1732,8 +1690,50 @@
   "too_large": false,
   "zip_file": "dist/zips/benchling-integration.zip",
   "bytes": 25107,
-  "sha256": "7a7c644b8548b373723953257c128fbc4f6d480819e6d3c7e5d7b6c68b1d3be8",
+  "sha256": "071ec06ff5b4ae01c0324c1710a33f004ad8e1234588733debac36379425f38c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/benchling-integration.zip"
+ },
+ {
+  "name": "paper-lookup",
+  "zip_name": "paper-lookup",
+  "vertical": "science-research",
+  "folder": "skills/science-research/paper-lookup",
+  "score": 89.9,
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/paper-lookup.zip",
+  "bytes": 80588,
+  "sha256": "d688d280d1d8f91a048f2eb827a2bc9bd3febae8cfabc20e3ba399ec35332287",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/paper-lookup.zip"
+ },
+ {
+  "name": "polars-bio",
+  "zip_name": "polars-bio",
+  "vertical": "science-research",
+  "folder": "skills/science-research/polars-bio",
+  "score": 89.9,
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/polars-bio.zip",
+  "bytes": 26197,
+  "sha256": "96855bf52adbd56ef3aa59c9069b5ecd87e17f9907355ff3e9b666b454142bf1",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/polars-bio.zip"
+ },
+ {
+  "name": "cellxgene-census",
+  "zip_name": "cellxgene-census",
+  "vertical": "science-research",
+  "folder": "skills/science-research/cellxgene-census",
+  "score": 89.9,
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/cellxgene-census.zip",
+  "bytes": 22862,
+  "sha256": "4b947588dec6c43ef91f2694732bb3f847262a4ae3a37c77c916f4e886139127",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cellxgene-census.zip"
  },
  {
   "name": "flowkit",
@@ -1746,7 +1746,7 @@
   "too_large": false,
   "zip_file": "dist/zips/flowkit.zip",
   "bytes": 13753,
-  "sha256": "4f5cb085f66dc6134d7a614a2ca9f014b1421a8dc9c7ae88476fceb214d6c11c",
+  "sha256": "e63b8fb491a10c02f58f21dd837d90b390714aa98c5c282fe0871d83e47a3573",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/flowkit.zip"
  },
  {
@@ -1759,9 +1759,23 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/pyhealth.zip",
-  "bytes": 23162,
-  "sha256": "64eb8a18b7f79eab9d6134c9ab6fb3106ee4f023644b915fbdb4a8d51ed535f2",
+  "bytes": 23161,
+  "sha256": "27ef203ba09804d6c3db0d9c4ae0a0bc8297b6baceda49198ef0219b50482860",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pyhealth.zip"
+ },
+ {
+  "name": "neuropixels-analysis",
+  "zip_name": "neuropixels-analysis",
+  "vertical": "science-research",
+  "folder": "skills/science-research/neuropixels-analysis",
+  "score": 89.9,
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/neuropixels-analysis.zip",
+  "bytes": 58655,
+  "sha256": "04aa11429227a6aae36536579be8f712d8bb18af1ba4b6ef84d3d2adb81b162f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/neuropixels-analysis.zip"
  },
  {
   "name": "aeon",
@@ -1774,8 +1788,22 @@
   "too_large": false,
   "zip_file": "dist/zips/aeon.zip",
   "bytes": 35880,
-  "sha256": "0be0d3013d1edc0e3c84bec22b04575a40ef3eb9e8538e2ae3917ccb1bb7874d",
+  "sha256": "cbec6f36a7557cfb149151b075cb4783ab13ec18615a724650cac596c9852387",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/aeon.zip"
+ },
+ {
+  "name": "shap",
+  "zip_name": "shap",
+  "vertical": "science-research",
+  "folder": "skills/science-research/shap",
+  "score": 89.9,
+  "repo": "K-Dense-AI/scientific-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/shap.zip",
+  "bytes": 54935,
+  "sha256": "9ef0a86a1380eaca79512a32bccd298f3ddeadb25d93520627ab54c7ae2290e6",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/shap.zip"
  },
  {
   "name": "treatment-plans",
@@ -1788,36 +1816,8 @@
   "too_large": false,
   "zip_file": "dist/zips/treatment-plans.zip",
   "bytes": 56964,
-  "sha256": "db5d3561beaac894e0270be332e8d33773e8680b7f1cf80664e43089288b475b",
+  "sha256": "58e9da0807ac6897ecc2f19447cf94ff9185a6cb5185085ae8450a8c07b8db36",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/treatment-plans.zip"
- },
- {
-  "name": "openpiv",
-  "zip_name": "openpiv",
-  "vertical": "science-research",
-  "folder": "skills/science-research/openpiv",
-  "score": 89.9,
-  "repo": "K-Dense-AI/scientific-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/openpiv.zip",
-  "bytes": 22772,
-  "sha256": "49abdd3ab5beeed113ab2d986f6fc988e3e1bee3b7c1e3dffeb0bab45c2cd5a1",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/openpiv.zip"
- },
- {
-  "name": "pybamm",
-  "zip_name": "pybamm",
-  "vertical": "science-research",
-  "folder": "skills/science-research/pybamm",
-  "score": 89.9,
-  "repo": "K-Dense-AI/scientific-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/pybamm.zip",
-  "bytes": 13021,
-  "sha256": "4f4f454cfdea1c2f0fb52cfc6de4ca056f2911f14b7396aa0fc2b0ff244edd92",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pybamm.zip"
  },
  {
   "name": "build-mcp-server",
@@ -1848,6 +1848,48 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/banner-design.zip"
  },
  {
+  "name": "prospecting",
+  "zip_name": "prospecting",
+  "vertical": "marketing-growth",
+  "folder": "skills/marketing-growth/prospecting",
+  "score": 89.7,
+  "repo": "coreyhaines31/marketingskills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/prospecting.zip",
+  "bytes": 73093,
+  "sha256": "9df99bf0ac661e5c007a78e32a59c961bc355a79822c5a75e7e238557084aaa5",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prospecting.zip"
+ },
+ {
+  "name": "ad-creative",
+  "zip_name": "ad-creative",
+  "vertical": "marketing-growth",
+  "folder": "skills/marketing-growth/ad-creative",
+  "score": 89.7,
+  "repo": "coreyhaines31/marketingskills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/ad-creative.zip",
+  "bytes": 102925,
+  "sha256": "fa983962212df91d236b4022cf1cd0ea22c5c5cf61086eb8ffd4d2756c7bf459",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative.zip"
+ },
+ {
+  "name": "sales-enablement",
+  "zip_name": "sales-enablement",
+  "vertical": "marketing-growth",
+  "folder": "skills/marketing-growth/sales-enablement",
+  "score": 89.7,
+  "repo": "coreyhaines31/marketingskills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/sales-enablement.zip",
+  "bytes": 35109,
+  "sha256": "9aa785f31f691c7b8ef99a65fa6a7ecd94195755c05546570e6128b52bd9d866",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/sales-enablement.zip"
+ },
+ {
   "name": "attribution",
   "zip_name": "attribution",
   "vertical": "marketing-growth",
@@ -1858,7 +1900,7 @@
   "too_large": false,
   "zip_file": "dist/zips/attribution.zip",
   "bytes": 38850,
-  "sha256": "1c6c1d902eb03c919e3c70698fc02126eeb39aff3b03c9d5ee15f7a7fa5117f7",
+  "sha256": "aaf41ca8140bbda87085e83b52b0cf069946c3e35fe4483a66cf0bf352c3d812",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/attribution.zip"
  },
  {
@@ -1872,64 +1914,8 @@
   "too_large": false,
   "zip_file": "dist/zips/pricing.zip",
   "bytes": 22686,
-  "sha256": "d65c7f3ab2ea76305bd0929f5792c842df93d52743571b9bf9d0ad3a3b24b76c",
+  "sha256": "fff206131f1394f64a29b24113a46a02d063dd568d2c7cfa3394067f58dd8f89",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing.zip"
- },
- {
-  "name": "offers",
-  "zip_name": "offers",
-  "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/offers",
-  "score": 89.7,
-  "repo": "coreyhaines31/marketingskills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/offers.zip",
-  "bytes": 37127,
-  "sha256": "0bf645607d361e524a83846780fec69b55c325d73a17a266f15e5af8beb89017",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/offers.zip"
- },
- {
-  "name": "sales-enablement",
-  "zip_name": "sales-enablement",
-  "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/sales-enablement",
-  "score": 89.7,
-  "repo": "coreyhaines31/marketingskills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/sales-enablement.zip",
-  "bytes": 35108,
-  "sha256": "370d05d4a3a7d4239aa442f16d1a4b35904b371df19181ffed09b1ba5d8e45c5",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/sales-enablement.zip"
- },
- {
-  "name": "ad-creative",
-  "zip_name": "ad-creative",
-  "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/ad-creative",
-  "score": 89.7,
-  "repo": "coreyhaines31/marketingskills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/ad-creative.zip",
-  "bytes": 102925,
-  "sha256": "88fb3178b7f3a2505e935c18469a81dfda6cb3766d36e2812946352238c23d6d",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative.zip"
- },
- {
-  "name": "prospecting",
-  "zip_name": "prospecting",
-  "vertical": "marketing-growth",
-  "folder": "skills/marketing-growth/prospecting",
-  "score": 89.7,
-  "repo": "coreyhaines31/marketingskills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/prospecting.zip",
-  "bytes": 73093,
-  "sha256": "6a0bcf2f136114435400bf30c9e69f011a97590d5c94c496bff94f6468bea1f2",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prospecting.zip"
  },
  {
   "name": "analytics",
@@ -1942,8 +1928,22 @@
   "too_large": false,
   "zip_file": "dist/zips/analytics.zip",
   "bytes": 21379,
-  "sha256": "a31db827533433c0946240f40a49ec0786d7f0f630682db44c61d16dfe7ed0a2",
+  "sha256": "c02432e8a81c821a5e30d2bf26b4663065fd13efd686f9faebd60d141c0e7675",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/analytics.zip"
+ },
+ {
+  "name": "offers",
+  "zip_name": "offers",
+  "vertical": "marketing-growth",
+  "folder": "skills/marketing-growth/offers",
+  "score": 89.7,
+  "repo": "coreyhaines31/marketingskills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/offers.zip",
+  "bytes": 37126,
+  "sha256": "cdc9f19893fbddf13c061b97f92736d795ad52926c7449273ad1d38067b0fd43",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/offers.zip"
  },
  {
   "name": "competitor-profiling",
@@ -1955,8 +1955,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/competitor-profiling.zip",
-  "bytes": 17915,
-  "sha256": "4c9bc1f7cde88183c0471865f2fac687f796d26ecb6ddca3cde24c48a77c0ac7",
+  "bytes": 17860,
+  "sha256": "6048973d4178bce5b458d7f4cef5be1a980755cb903774840d5911580b9ac8d9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-profiling.zip"
  },
  {
@@ -2054,7 +2054,7 @@
   "too_large": false,
   "zip_file": "dist/zips/seo-content-brief.zip",
   "bytes": 11775,
-  "sha256": "c9e8009af797bafec621c3bb049ea6adb06d10506bc514012bd39403f3c91a6e",
+  "sha256": "71c7504016d5c0a88c08261e2af081af45619a347f1034827f660eff1666d6f4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-content-brief.zip"
  },
  {
@@ -2068,36 +2068,8 @@
   "too_large": false,
   "zip_file": "dist/zips/seo-sxo.zip",
   "bytes": 17510,
-  "sha256": "ae4a8f9dcf3b81d2ba870a92605e271955f4cd0b936f35d005056f56c686f99b",
+  "sha256": "903b6c8adea4c016cd01188f71e1d3e66c55998ee25ba9128ed454053a0f2ec5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-sxo.zip"
- },
- {
-  "name": "seo-cluster",
-  "zip_name": "seo-cluster",
-  "vertical": "seo-ai-search",
-  "folder": "skills/seo-ai-search/seo-cluster",
-  "score": 88.9,
-  "repo": "AgriciDaniel/claude-seo",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/seo-cluster.zip",
-  "bytes": 23318,
-  "sha256": "39f3a6e0705f017dce3ccb8a5db59b6d4a6b5eff366d96033252369df0e811ff",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-cluster.zip"
- },
- {
-  "name": "seo-drift",
-  "zip_name": "seo-drift",
-  "vertical": "seo-ai-search",
-  "folder": "skills/seo-ai-search/seo-drift",
-  "score": 88.9,
-  "repo": "AgriciDaniel/claude-seo",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/seo-drift.zip",
-  "bytes": 6654,
-  "sha256": "35062082457cd7e174a697dd54a012d29b4b84f34894115c2249d78e01d63d1e",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-drift.zip"
  },
  {
   "name": "seo-schema",
@@ -2110,8 +2082,36 @@
   "too_large": false,
   "zip_file": "dist/zips/seo-schema.zip",
   "bytes": 9219,
-  "sha256": "0c1e954ae62e611a474cfa3f0931fe0d76bc84271d95259e249040d857aac496",
+  "sha256": "2677a33daf78a0770aec4bcf9a7ad6fe5729bb8094fb6dbe8ee8baca1fabc420",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-schema.zip"
+ },
+ {
+  "name": "seo-cluster",
+  "zip_name": "seo-cluster",
+  "vertical": "seo-ai-search",
+  "folder": "skills/seo-ai-search/seo-cluster",
+  "score": 88.9,
+  "repo": "AgriciDaniel/claude-seo",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/seo-cluster.zip",
+  "bytes": 23319,
+  "sha256": "c47c0239d42b742beb815f94aee60bcea77e3d1b8f7a0e5dfdd3427bc2d9824d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-cluster.zip"
+ },
+ {
+  "name": "seo-drift",
+  "zip_name": "seo-drift",
+  "vertical": "seo-ai-search",
+  "folder": "skills/seo-ai-search/seo-drift",
+  "score": 88.9,
+  "repo": "AgriciDaniel/claude-seo",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/seo-drift.zip",
+  "bytes": 6655,
+  "sha256": "f29aea6aa39819dc62a1802fa6b93439960ea51be82204ceb4f6de330f2c364d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-drift.zip"
  },
  {
   "name": "baoyu-diagram",
@@ -2151,8 +2151,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/seo-audit.zip",
-  "bytes": 39180,
-  "sha256": "2668172a731d249847c44ce91594015532f0fd90e9003f9c57fefee051410a02",
+  "bytes": 39181,
+  "sha256": "9ebfd6e77342e47a0c26991f474b46b3150bb2cb27fd2955616a2956669bb85e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-audit.zip"
  },
  {
@@ -2208,7 +2208,7 @@
   "too_large": false,
   "zip_file": "dist/zips/seo-technical.zip",
   "bytes": 13523,
-  "sha256": "a88efa90d9cb901d1b50a6fedb478b05262c295797df6fec12fbd6bba564957e",
+  "sha256": "8e09c700ba651f161e2b434ff4a938c20b4439191c822ef4a4c86ce0017d11b0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-technical.zip"
  },
  {
@@ -3024,20 +3024,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/humanizer.zip"
  },
  {
-  "name": "seo-firecrawl",
-  "zip_name": "seo-firecrawl",
-  "vertical": "seo-ai-search",
-  "folder": "skills/seo-ai-search/seo-firecrawl",
-  "score": 87.9,
-  "repo": "AgriciDaniel/claude-seo",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/seo-firecrawl.zip",
-  "bytes": 4324,
-  "sha256": "7c0f28a21af2c274a85b45d8151e6d09cfbdaae6a7061913cd776a850ae8fd45",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-firecrawl.zip"
- },
- {
   "name": "seo-sitemap",
   "zip_name": "seo-sitemap",
   "vertical": "seo-ai-search",
@@ -3050,6 +3036,20 @@
   "bytes": 4803,
   "sha256": "3144dd87f3189843d5a420b36c6167c51bcee1792efa582e61896b79773f1a39",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-sitemap.zip"
+ },
+ {
+  "name": "seo-firecrawl",
+  "zip_name": "seo-firecrawl",
+  "vertical": "seo-ai-search",
+  "folder": "skills/seo-ai-search/seo-firecrawl",
+  "score": 87.9,
+  "repo": "AgriciDaniel/claude-seo",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/seo-firecrawl.zip",
+  "bytes": 4324,
+  "sha256": "a6ae30d3a8f816081964f607619225162044c2579f57892abf52468d85e84e5f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-firecrawl.zip"
  },
  {
   "name": "hatch-pet",
@@ -3145,8 +3145,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/impeccable.zip",
-  "bytes": 862263,
-  "sha256": "6dc96c61509285b11ad980f3b0b79e72db4894f5eacbc39f69570770c34f0195",
+  "bytes": 862177,
+  "sha256": "6eb1fa9c92b9437bac49448cfecd309c059e2a528b3e2922147a1157c43eecb1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/impeccable.zip"
  },
  {
@@ -3159,23 +3159,9 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/ponytail.zip",
-  "bytes": 3016,
-  "sha256": "50e06ccce9bd4b4cd36063dd94a1eac61e7abeeab656100c45dd5c678676b555",
+  "bytes": 3015,
+  "sha256": "7459308d955feaedfa95526b8ceb78a2e343c837e99a4162120344a954a570ff",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ponytail.zip"
- },
- {
-  "name": "obsidian-bases",
-  "zip_name": "obsidian-bases",
-  "vertical": "productivity",
-  "folder": "skills/productivity/obsidian-bases",
-  "score": 87.6,
-  "repo": "obsidianmd/obsidian-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/obsidian-bases.zip",
-  "bytes": 10169,
-  "sha256": "cd8ac9de661f75155c785294f6004b3fc9904c47755f8ed108c8a493857d0b42",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/obsidian-bases.zip"
  },
  {
   "name": "obsidian-markdown",
@@ -3188,8 +3174,22 @@
   "too_large": false,
   "zip_file": "dist/zips/obsidian-markdown.zip",
   "bytes": 6798,
-  "sha256": "ba570aaf0558af4262f7cdc4bb4078c37906f388dda717ebcbe263088a55207f",
+  "sha256": "96d003a675a608f341adcb51cd0245c331532e6ed66214dbca1ef606cdbee674",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/obsidian-markdown.zip"
+ },
+ {
+  "name": "obsidian-bases",
+  "zip_name": "obsidian-bases",
+  "vertical": "productivity",
+  "folder": "skills/productivity/obsidian-bases",
+  "score": 87.6,
+  "repo": "obsidianmd/obsidian-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/obsidian-bases.zip",
+  "bytes": 10170,
+  "sha256": "c2448c46a9cbb702828167c5ca582b2b0bc33f0d30e8a72dff6b44ef781aed8e",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/obsidian-bases.zip"
  },
  {
   "name": "xlsx",
@@ -3201,8 +3201,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/xlsx.zip",
-  "bytes": 173351,
-  "sha256": "0aa21e095d7fc1593e424be88244764402c798d45e748f35abc86cd86710bfd1",
+  "bytes": 173363,
+  "sha256": "2e83e75d115413c0880ccc5c59068ef3ff20f662a0c0028829419f2f4a383657",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/xlsx.zip"
  },
  {
@@ -3220,20 +3220,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/canvas-design.zip"
  },
  {
-  "name": "setup-deploy",
-  "zip_name": "setup-deploy",
-  "vertical": "devops-cloud",
-  "folder": "skills/devops-cloud/setup-deploy",
-  "score": 87.2,
-  "repo": "garrytan/gstack",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/setup-deploy.zip",
-  "bytes": 14427,
-  "sha256": "4a17c5e3cbc093721777caff10c24ee9ec12549c6b2f41aac6382ba9d1f33663",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/setup-deploy.zip"
- },
- {
   "name": "canary",
   "zip_name": "canary",
   "vertical": "devops-cloud",
@@ -3244,7 +3230,7 @@
   "too_large": false,
   "zip_file": "dist/zips/canary.zip",
   "bytes": 18441,
-  "sha256": "674b6973f91a8178c44225093580fbbaccdee12b1653500c5144a72c4d3b504b",
+  "sha256": "81d12664097e1ddaf0f2b97d2235c574b608762f213b0132daa90c76abc48ed4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/canary.zip"
  },
  {
@@ -3258,8 +3244,22 @@
   "too_large": false,
   "zip_file": "dist/zips/land-and-deploy.zip",
   "bytes": 68074,
-  "sha256": "cc92e8c66ffd11bf67bffd7baae3bbbd0d6906c8b6985ece4c61ae4caad21ba3",
+  "sha256": "d80f71683193e3cbf18f71e47eecdf8db728b29116f5ce3617f847cc1c0eb2c4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/land-and-deploy.zip"
+ },
+ {
+  "name": "setup-deploy",
+  "zip_name": "setup-deploy",
+  "vertical": "devops-cloud",
+  "folder": "skills/devops-cloud/setup-deploy",
+  "score": 87.2,
+  "repo": "garrytan/gstack",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/setup-deploy.zip",
+  "bytes": 14427,
+  "sha256": "e82778cc009edbcaef9e11ef46a0dfb21d1034bab667ba8ae2cb50aedd3d0e08",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/setup-deploy.zip"
  },
  {
   "name": "to-spec",
@@ -3272,7 +3272,7 @@
   "too_large": false,
   "zip_file": "dist/zips/to-spec.zip",
   "bytes": 2919,
-  "sha256": "2662e7e75c10b65fe8b39aabfff0c965c9e4439e5dae3c5db686fa123edb949f",
+  "sha256": "7dab716b5b09b27847dad0d5de1afc544fc4b0a39f0fca8d25b0198685e6771a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/to-spec.zip"
  },
  {
@@ -3304,20 +3304,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-html.zip"
  },
  {
-  "name": "animation-performance",
-  "zip_name": "animation-performance",
-  "vertical": "design-frontend",
-  "folder": "skills/design-frontend/animation-performance",
-  "score": 87.0,
-  "repo": "emilkowalski/skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/animation-performance.zip",
-  "bytes": 7317,
-  "sha256": "a526a19b80fa22429f60ab255591b44b5e52712cf911bc564e16131d29e65285",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/animation-performance.zip"
- },
- {
   "name": "apple-design",
   "zip_name": "apple-design",
   "vertical": "design-frontend",
@@ -3327,9 +3313,23 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/apple-design.zip",
-  "bytes": 11188,
-  "sha256": "c4e592a54d1fbe05e76c81fdffa0296fdd4a88d28d4a484f69d74bf7c6e18b22",
+  "bytes": 11186,
+  "sha256": "a8156d1fc334f8e206ab71a6bad7b06f90370c6b2d4e8f00a16f13b197488589",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/apple-design.zip"
+ },
+ {
+  "name": "animation-performance",
+  "zip_name": "animation-performance",
+  "vertical": "design-frontend",
+  "folder": "skills/design-frontend/animation-performance",
+  "score": 87.0,
+  "repo": "emilkowalski/skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/animation-performance.zip",
+  "bytes": 7319,
+  "sha256": "92e199ab94a0376fcd3db7c81e742573901b65c844b1e7a63d1627a109b2257f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/animation-performance.zip"
  },
  {
   "name": "animate",
@@ -3374,20 +3374,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/claude-security.zip"
  },
  {
-  "name": "huggingface-spaces",
-  "zip_name": "huggingface-spaces",
-  "vertical": "data-ai",
-  "folder": "skills/data-ai/huggingface-spaces",
-  "score": 86.6,
-  "repo": "huggingface/skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/huggingface-spaces.zip",
-  "bytes": 75763,
-  "sha256": "943a81c1d161b9b521549171129e4008f11cc3970143cf536dc9b52350b6b7f8",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/huggingface-spaces.zip"
- },
- {
   "name": "hf-cloud-serving-image-selection",
   "zip_name": "hf-cloud-serving-image-selection",
   "vertical": "data-ai",
@@ -3398,7 +3384,7 @@
   "too_large": false,
   "zip_file": "dist/zips/hf-cloud-serving-image-selection.zip",
   "bytes": 19197,
-  "sha256": "f7f1a70bf25e4cc26b0544293b341417de986dd71f30b9c7d834abe5ec22622e",
+  "sha256": "f6718d5d854a7b2043f9f8203e6e4ad2bec1896718a9749428deb1fcdf03489a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/hf-cloud-serving-image-selection.zip"
  },
  {
@@ -3412,8 +3398,22 @@
   "too_large": false,
   "zip_file": "dist/zips/huggingface-vision-trainer.zip",
   "bytes": 69147,
-  "sha256": "8fdbf991b1063da8f8a98f7d95d84b85693b152aa5ae89c31c23a56cf3394152",
+  "sha256": "93f21b0805b653010c4074286f86b49db188012dc5abee262bb6736042cd8f4d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/huggingface-vision-trainer.zip"
+ },
+ {
+  "name": "huggingface-spaces",
+  "zip_name": "huggingface-spaces",
+  "vertical": "data-ai",
+  "folder": "skills/data-ai/huggingface-spaces",
+  "score": 86.6,
+  "repo": "huggingface/skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/huggingface-spaces.zip",
+  "bytes": 75763,
+  "sha256": "49c099270dafe97a8c3a394f979411c694f797767b4a61d35dede9bd906cdd68",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/huggingface-spaces.zip"
  },
  {
   "name": "design-shotgun",
@@ -3467,8 +3467,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/seo-google.zip",
-  "bytes": 33210,
-  "sha256": "6aaa22c8b211f80d29df34655821649015ca2106de415c8f910f03c8901b4544",
+  "bytes": 33211,
+  "sha256": "df68c63899f58f31684f913400d77ce6aadab61310082448d90b0c688c21b5e8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-google.zip"
  },
  {
@@ -3570,6 +3570,20 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/rails-security.zip"
  },
  {
+  "name": "planning-with-files",
+  "zip_name": "planning-with-files",
+  "vertical": "engineering",
+  "folder": "skills/engineering/planning-with-files",
+  "score": 86.3,
+  "repo": "OthmanAdi/planning-with-files",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/planning-with-files.zip",
+  "bytes": 187769,
+  "sha256": "b180f5fb791ab5454c2b07c9b670d8761daf455f069903d679d57cb89a84789a",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/planning-with-files.zip"
+ },
+ {
   "name": "design-consultation",
   "zip_name": "design-consultation",
   "vertical": "design-frontend",
@@ -3598,20 +3612,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/langchain-architecture.zip"
  },
  {
-  "name": "web-component-design",
-  "zip_name": "web-component-design",
-  "vertical": "design-frontend",
-  "folder": "skills/design-frontend/web-component-design",
-  "score": 86.1,
-  "repo": "wshobson/agents",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/web-component-design.zip",
-  "bytes": 16842,
-  "sha256": "8cfc429380c2947250ed8edd655495e8ccc2fb935be1cdef92eb48e251436f40",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/web-component-design.zip"
- },
- {
   "name": "mobile-ios-design",
   "zip_name": "mobile-ios-design",
   "vertical": "design-frontend",
@@ -3622,8 +3622,22 @@
   "too_large": false,
   "zip_file": "dist/zips/mobile-ios-design.zip",
   "bytes": 14975,
-  "sha256": "461b03c58bc1bd638441e5ceacf0956e4d318586017079c2f01cef8f89d1b094",
+  "sha256": "95fd6f27dafc984644c4d0359a68138082744c5176e2a3f233bb49fb44115fd4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/mobile-ios-design.zip"
+ },
+ {
+  "name": "web-component-design",
+  "zip_name": "web-component-design",
+  "vertical": "design-frontend",
+  "folder": "skills/design-frontend/web-component-design",
+  "score": 86.1,
+  "repo": "wshobson/agents",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/web-component-design.zip",
+  "bytes": 16843,
+  "sha256": "5db9fb52bb0c2fa768091d18a6a736cdeb595e919d6743e8ab45958c66a81d26",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/web-component-design.zip"
  },
  {
   "name": "interaction-design",
@@ -3654,18 +3668,18 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/playground.zip"
  },
  {
-  "name": "terraform-module-library",
-  "zip_name": "terraform-module-library",
+  "name": "deployment-pipeline-design",
+  "zip_name": "deployment-pipeline-design",
   "vertical": "devops-cloud",
-  "folder": "skills/devops-cloud/terraform-module-library",
+  "folder": "skills/devops-cloud/deployment-pipeline-design",
   "score": 86.1,
   "repo": "wshobson/agents",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/terraform-module-library.zip",
-  "bytes": 5195,
-  "sha256": "25ee9f4badc97f71cf9415d7a6b11aa2bc96790ac9cbdfabac91d2b85b728e49",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/terraform-module-library.zip"
+  "zip_file": "dist/zips/deployment-pipeline-design.zip",
+  "bytes": 13982,
+  "sha256": "ffce29347b6fa3b7930cfeb699d418b7cba1b93b012683e3712ab948ed42a8e3",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/deployment-pipeline-design.zip"
  },
  {
   "name": "hybrid-cloud-networking",
@@ -3682,88 +3696,18 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/hybrid-cloud-networking.zip"
  },
  {
-  "name": "deployment-pipeline-design",
-  "zip_name": "deployment-pipeline-design",
+  "name": "terraform-module-library",
+  "zip_name": "terraform-module-library",
   "vertical": "devops-cloud",
-  "folder": "skills/devops-cloud/deployment-pipeline-design",
+  "folder": "skills/devops-cloud/terraform-module-library",
   "score": 86.1,
   "repo": "wshobson/agents",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/deployment-pipeline-design.zip",
-  "bytes": 13983,
-  "sha256": "804cd3300371b25a7cec6bd5fabc938a0ade9dc90f9801faab886b229ee93db2",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/deployment-pipeline-design.zip"
- },
- {
-  "name": "performance-optimization",
-  "zip_name": "performance-optimization--gamedev-skills",
-  "vertical": "gamedev",
-  "folder": "skills/gamedev/performance-optimization",
-  "score": 86.1,
-  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/performance-optimization--gamedev-skills.zip",
-  "bytes": 16076,
-  "sha256": "988ce8086802c4c3010ac7b9c6da5e86fc4d41bb24ae8af238a8becf0f4d06c8",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/performance-optimization--gamedev-skills.zip"
- },
- {
-  "name": "ai-behavior-trees-utility-ai",
-  "zip_name": "ai-behavior-trees-utility-ai",
-  "vertical": "gamedev",
-  "folder": "skills/gamedev/ai-behavior-trees-utility-ai",
-  "score": 86.1,
-  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/ai-behavior-trees-utility-ai.zip",
-  "bytes": 25271,
-  "sha256": "341bf2d53bdc5d38638b066903c0484d8f1fa9534b9a17b0a72d3fcb10b20f2f",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ai-behavior-trees-utility-ai.zip"
- },
- {
-  "name": "godot-multiplayer",
-  "zip_name": "godot-multiplayer",
-  "vertical": "gamedev",
-  "folder": "skills/gamedev/godot-multiplayer",
-  "score": 86.1,
-  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/godot-multiplayer.zip",
-  "bytes": 13286,
-  "sha256": "4f0b1657990144632718e9dc0608a853e7599b5fd95b843df9dc9e9aa1087385",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/godot-multiplayer.zip"
- },
- {
-  "name": "godot-signals-groups",
-  "zip_name": "godot-signals-groups",
-  "vertical": "gamedev",
-  "folder": "skills/gamedev/godot-signals-groups",
-  "score": 86.1,
-  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/godot-signals-groups.zip",
-  "bytes": 11000,
-  "sha256": "058ea4fc93c08fc2443a7ab6645a24528dc6d3bf648e106ab9f2e61ce23fa934",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/godot-signals-groups.zip"
- },
- {
-  "name": "godot-nodes-scenes",
-  "zip_name": "godot-nodes-scenes",
-  "vertical": "gamedev",
-  "folder": "skills/gamedev/godot-nodes-scenes",
-  "score": 86.1,
-  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/godot-nodes-scenes.zip",
-  "bytes": 25167,
-  "sha256": "5e25777bb5f07b382054dbe38351c434faf9289444c96b1a690d16f085001bf4",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/godot-nodes-scenes.zip"
+  "zip_file": "dist/zips/terraform-module-library.zip",
+  "bytes": 5196,
+  "sha256": "59ae9932bcb2951b6a141f72e48e342a01d160aaaae41cb4733581588ff78c0e",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/terraform-module-library.zip"
  },
  {
   "name": "pixijs-rendering",
@@ -3776,7 +3720,7 @@
   "too_large": false,
   "zip_file": "dist/zips/pixijs-rendering.zip",
   "bytes": 13131,
-  "sha256": "e8136119cee98893b94c2917eaf8097b9bfc4f8218a1c5864b218bdc939fb723",
+  "sha256": "5602c2c06371c9e0d34f74ddd2f1d0144bd6863b7d9f36cac0bc2873a64ce304",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pixijs-rendering.zip"
  },
  {
@@ -3789,8 +3733,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/phaser-arcade-physics.zip",
-  "bytes": 12077,
-  "sha256": "f89bc4589bef13058d3912590b5c065ec69e891547751ebcd85cf58d15f0da97",
+  "bytes": 12076,
+  "sha256": "1e71acc1feb4d7b62d56d8502341591362132379cde94a0862447bba32a7d585",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/phaser-arcade-physics.zip"
  },
  {
@@ -3804,7 +3748,7 @@
   "too_large": false,
   "zip_file": "dist/zips/threejs-gltf-loading.zip",
   "bytes": 11732,
-  "sha256": "c1fbc9e98d8b31ee5c0e837198b13adc9c7aac3ddd9cdc1cd4834ee61063d9f7",
+  "sha256": "f41b40187e3b104a47bafe341d6c81fecf017af4f1ef98c597e194ec9630c4a0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/threejs-gltf-loading.zip"
  },
  {
@@ -3817,8 +3761,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/threejs-materials-lighting.zip",
-  "bytes": 11912,
-  "sha256": "b4e2b75f683cfa9872580a1f14c570f1debcc204ef7359aa436d6ec633be2187",
+  "bytes": 11913,
+  "sha256": "263a3840ce2da21d9752a405897eaeafdaea01ed143d8c08500aabccd18326ee",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/threejs-materials-lighting.zip"
  },
  {
@@ -3831,9 +3775,79 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/phaser-core.zip",
-  "bytes": 13922,
-  "sha256": "067f259e434fc7c743121b963054fc97e3c86bcd842f32148abf78728361e21e",
+  "bytes": 13921,
+  "sha256": "7fbeacd391b66c101a84e4fe832a55295a7d0922967b0833faad5098528f7dd1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/phaser-core.zip"
+ },
+ {
+  "name": "godot-multiplayer",
+  "zip_name": "godot-multiplayer",
+  "vertical": "gamedev",
+  "folder": "skills/gamedev/godot-multiplayer",
+  "score": 86.1,
+  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/godot-multiplayer.zip",
+  "bytes": 13286,
+  "sha256": "00552c898a8eac9adb0d2b160ffc51bf8308a70ecf32118ca9ad5df4967ee37b",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/godot-multiplayer.zip"
+ },
+ {
+  "name": "godot-nodes-scenes",
+  "zip_name": "godot-nodes-scenes",
+  "vertical": "gamedev",
+  "folder": "skills/gamedev/godot-nodes-scenes",
+  "score": 86.1,
+  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/godot-nodes-scenes.zip",
+  "bytes": 25166,
+  "sha256": "5f2083760f0142ff3d0549dbf361f20fd2c3e4e8422868c5dda8e6415f64af5f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/godot-nodes-scenes.zip"
+ },
+ {
+  "name": "godot-signals-groups",
+  "zip_name": "godot-signals-groups",
+  "vertical": "gamedev",
+  "folder": "skills/gamedev/godot-signals-groups",
+  "score": 86.1,
+  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/godot-signals-groups.zip",
+  "bytes": 10999,
+  "sha256": "5c6f615b40b744c8c25bbf536282ac3f0f340a6d90c3abe05cfdc88997c3d1da",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/godot-signals-groups.zip"
+ },
+ {
+  "name": "performance-optimization",
+  "zip_name": "performance-optimization--gamedev-skills",
+  "vertical": "gamedev",
+  "folder": "skills/gamedev/performance-optimization",
+  "score": 86.1,
+  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/performance-optimization--gamedev-skills.zip",
+  "bytes": 16076,
+  "sha256": "bcc8db083c43a45eb32675b3b96c652c742fbee10044ddd34de8d59ba04bd181",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/performance-optimization--gamedev-skills.zip"
+ },
+ {
+  "name": "ai-behavior-trees-utility-ai",
+  "zip_name": "ai-behavior-trees-utility-ai",
+  "vertical": "gamedev",
+  "folder": "skills/gamedev/ai-behavior-trees-utility-ai",
+  "score": 86.1,
+  "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/ai-behavior-trees-utility-ai.zip",
+  "bytes": 25271,
+  "sha256": "254870a98860448d6b0239d28130fd91435caf6a9ba281a5d380e7c36bfa800c",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ai-behavior-trees-utility-ai.zip"
  },
  {
   "name": "k8s-security-policies",
@@ -3860,7 +3874,7 @@
   "too_large": false,
   "zip_file": "dist/zips/seo-agentic.zip",
   "bytes": 25536,
-  "sha256": "64591a572f3d35cc0dd24ee325c18081372e2572101449a8b8a12c16bcabca21",
+  "sha256": "eb7d41feaf0fdc13120ff67743df64ca4dfe8db76b847170c0e8065874e0070a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-agentic.zip"
  },
  {
@@ -3878,18 +3892,18 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/litert-runtime.zip"
  },
  {
-  "name": "wear-compose-m3",
-  "zip_name": "wear-compose-m3",
+  "name": "jetpack-compose-performance",
+  "zip_name": "jetpack-compose-performance",
   "vertical": "mobile",
-  "folder": "skills/mobile/wear-compose-m3",
+  "folder": "skills/mobile/jetpack-compose-performance",
   "score": 85.8,
   "repo": "android/skills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/wear-compose-m3.zip",
-  "bytes": 105467,
-  "sha256": "37d3bcc1aa7efa2765ca2b2a4804e5d2d2495e6d6722a46265ebd1f2dd71710f",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/wear-compose-m3.zip"
+  "zip_file": "dist/zips/jetpack-compose-performance.zip",
+  "bytes": 56771,
+  "sha256": "4d269be0224589e4915edd5021468cf1eab23480e916d9f00f0d2dd802c12fd4",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/jetpack-compose-performance.zip"
  },
  {
   "name": "leanback-to-compose-tv-migration",
@@ -3906,18 +3920,18 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/leanback-to-compose-tv-migration.zip"
  },
  {
-  "name": "jetpack-compose-performance",
-  "zip_name": "jetpack-compose-performance",
+  "name": "wear-compose-m3",
+  "zip_name": "wear-compose-m3",
   "vertical": "mobile",
-  "folder": "skills/mobile/jetpack-compose-performance",
+  "folder": "skills/mobile/wear-compose-m3",
   "score": 85.8,
   "repo": "android/skills",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/jetpack-compose-performance.zip",
-  "bytes": 56771,
-  "sha256": "5c0f74d49b851c5b205cfb7e899eb580b0e13729bab704c5b835179ec4b7269e",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/jetpack-compose-performance.zip"
+  "zip_file": "dist/zips/wear-compose-m3.zip",
+  "bytes": 105467,
+  "sha256": "ba48a7edf59181ce8f2d571d24723f4af39ef2db95404cca3aedef85c8c8657b",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/wear-compose-m3.zip"
  },
  {
   "name": "play-billing-library-version-upgrade",
@@ -3948,34 +3962,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/android-permissions-security.zip"
  },
  {
-  "name": "fine-tuning-expert",
-  "zip_name": "fine-tuning-expert",
-  "vertical": "data-ai",
-  "folder": "skills/data-ai/fine-tuning-expert",
-  "score": 85.5,
-  "repo": "Jeffallan/claude-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/fine-tuning-expert.zip",
-  "bytes": 29975,
-  "sha256": "2c72bde5384607446bbc47e36526189c1ddc0470b9480e576fd256721e3b4775",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fine-tuning-expert.zip"
- },
- {
-  "name": "pandas-pro",
-  "zip_name": "pandas-pro",
-  "vertical": "data-ai",
-  "folder": "skills/data-ai/pandas-pro",
-  "score": 85.5,
-  "repo": "Jeffallan/claude-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/pandas-pro.zip",
-  "bytes": 25799,
-  "sha256": "34728b3f6aca1357d0069690dba359b5f2449febc52b9afcf05092ef68a485eb",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pandas-pro.zip"
- },
- {
   "name": "rag-architect",
   "zip_name": "rag-architect",
   "vertical": "data-ai",
@@ -3986,7 +3972,7 @@
   "too_large": false,
   "zip_file": "dist/zips/rag-architect.zip",
   "bytes": 36712,
-  "sha256": "36275837e208a84c4a1f1751314e9758b36fcc30d43b9aa3682dc0c4aef06270",
+  "sha256": "53ea56c495ab22b2ed451fe801adf647c6144fc0bb0aed8659f9049a95fbfb38",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/rag-architect.zip"
  },
  {
@@ -4000,7 +3986,7 @@
   "too_large": false,
   "zip_file": "dist/zips/sql-pro.zip",
   "bytes": 20177,
-  "sha256": "b84b825214cb31acaa50e9dd0b555b5e8e5a73efa6f56074f9b28dee11d9344b",
+  "sha256": "9410b5ced3aed5753347cfe576a013b2c03542fbc7bb589731ce02370d5a7af2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/sql-pro.zip"
  },
  {
@@ -4014,8 +4000,36 @@
   "too_large": false,
   "zip_file": "dist/zips/spark-engineer.zip",
   "bytes": 32220,
-  "sha256": "2fdb2214484fd647bf58222f0804cc51493f1dd4f4a9249afa35a21dfd318660",
+  "sha256": "55e193098de710d183a350ad11abd30e38b4b71d3427899fd6791c05769eea37",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/spark-engineer.zip"
+ },
+ {
+  "name": "pandas-pro",
+  "zip_name": "pandas-pro",
+  "vertical": "data-ai",
+  "folder": "skills/data-ai/pandas-pro",
+  "score": 85.5,
+  "repo": "Jeffallan/claude-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/pandas-pro.zip",
+  "bytes": 25801,
+  "sha256": "7c04e5ab4d6afc64e6ee2774a648349c0c71f66f1910c5aabe9cdfb8bc06db5b",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pandas-pro.zip"
+ },
+ {
+  "name": "fine-tuning-expert",
+  "zip_name": "fine-tuning-expert",
+  "vertical": "data-ai",
+  "folder": "skills/data-ai/fine-tuning-expert",
+  "score": 85.5,
+  "repo": "Jeffallan/claude-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/fine-tuning-expert.zip",
+  "bytes": 29976,
+  "sha256": "5e37c7bdae43eac5d53b3fb32ae2838b50c40f7bc17824c3510b2184cda6d009",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fine-tuning-expert.zip"
  },
  {
   "name": "terraform-engineer",
@@ -4027,8 +4041,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/terraform-engineer.zip",
-  "bytes": 22723,
-  "sha256": "3ea53ae39ec414bb76edf13c9bc437633cc4eee495ed1fc4beb0d71894c6f10f",
+  "bytes": 22722,
+  "sha256": "24c3ff8cdba5556e45cd32499276537047896e06d4c2b79b881bd4048629de75",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/terraform-engineer.zip"
  },
  {
@@ -4060,6 +4074,20 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/secure-code-guardian.zip"
  },
  {
+  "name": "data-quality-frameworks",
+  "zip_name": "data-quality-frameworks",
+  "vertical": "data-ai",
+  "folder": "skills/data-ai/data-quality-frameworks",
+  "score": 85.1,
+  "repo": "wshobson/agents",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/data-quality-frameworks.zip",
+  "bytes": 7923,
+  "sha256": "fc1589a51576250760c86ef060ba0e0d5ca4fcabff62ea33b753bc056e59c582",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-quality-frameworks.zip"
+ },
+ {
   "name": "evaluation-methodology",
   "zip_name": "evaluation-methodology",
   "vertical": "data-ai",
@@ -4070,22 +4098,8 @@
   "too_large": false,
   "zip_file": "dist/zips/evaluation-methodology.zip",
   "bytes": 15689,
-  "sha256": "6fdff920080edb603347d8b287f233efbc62439bacbe1a47783683f4905dcacf",
+  "sha256": "54b2119d82cf59e5f9dfe23a505c91530d13dc006b7856d22d115caf4e82855b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/evaluation-methodology.zip"
- },
- {
-  "name": "data-quality-frameworks",
-  "zip_name": "data-quality-frameworks",
-  "vertical": "data-ai",
-  "folder": "skills/data-ai/data-quality-frameworks",
-  "score": 85.1,
-  "repo": "wshobson/agents",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/data-quality-frameworks.zip",
-  "bytes": 7922,
-  "sha256": "ebd3e67db8b1ed24b0f82c18465a36c90c29d8a221aa99c04c623ff1634452a3",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-quality-frameworks.zip"
  },
  {
   "name": "hads",
@@ -4116,20 +4130,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/sast-configuration.zip"
  },
  {
-  "name": "seo-ecommerce",
-  "zip_name": "seo-ecommerce",
-  "vertical": "seo-ai-search",
-  "folder": "skills/seo-ai-search/seo-ecommerce",
-  "score": 84.9,
-  "repo": "AgriciDaniel/claude-seo",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/seo-ecommerce.zip",
-  "bytes": 20431,
-  "sha256": "2e9f6ed38bfbdc1eba14180fd3073487072dae2ab170dbb2348c203ef86559b8",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-ecommerce.zip"
- },
- {
   "name": "litert-lm",
   "zip_name": "litert-lm",
   "vertical": "data-ai",
@@ -4158,6 +4158,20 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-slide-deck.zip"
  },
  {
+  "name": "baoyu-article-illustrator",
+  "zip_name": "baoyu-article-illustrator",
+  "vertical": "writing",
+  "folder": "skills/writing/baoyu-article-illustrator",
+  "score": 84.8,
+  "repo": "JimLiu/baoyu-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/baoyu-article-illustrator.zip",
+  "bytes": 61679,
+  "sha256": "fbce1227b1d9e474818b0b1b19693e31412343b26fc95b07b0527a0548c88d49",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-article-illustrator.zip"
+ },
+ {
   "name": "baoyu-cover-image",
   "zip_name": "baoyu-cover-image",
   "vertical": "writing",
@@ -4167,8 +4181,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/baoyu-cover-image.zip",
-  "bytes": 47578,
-  "sha256": "f92bfcc64b2a45d6b7dd10b2a15215fa4c8e53947d762778fe3447ef3889cfdf",
+  "bytes": 47579,
+  "sha256": "edd8ffaba0ed92773177047daf05d9426dd952c7279b329d1087f30fb4697288",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-cover-image.zip"
  },
  {
@@ -4182,22 +4196,8 @@
   "too_large": false,
   "zip_file": "dist/zips/baoyu-post-to-wechat.zip",
   "bytes": 99294,
-  "sha256": "a3a971d72dad356d10424734c08ca3fc1c61f660f0babcd153e43ff35923c644",
+  "sha256": "c61b34c94c641ecdc41c2fe0e2956dbce660273d67c2b5660e0a60b1e75e6d05",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-post-to-wechat.zip"
- },
- {
-  "name": "baoyu-article-illustrator",
-  "zip_name": "baoyu-article-illustrator",
-  "vertical": "writing",
-  "folder": "skills/writing/baoyu-article-illustrator",
-  "score": 84.8,
-  "repo": "JimLiu/baoyu-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/baoyu-article-illustrator.zip",
-  "bytes": 61679,
-  "sha256": "6bafc3f6a61a5be3843b01d35a5bee975e40b7b07703e6d78aca45ad6804ac57",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-article-illustrator.zip"
  },
  {
   "name": "flutter-expert",
@@ -4270,20 +4270,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ml-pipeline-workflow.zip"
  },
  {
-  "name": "cocoindex",
-  "zip_name": "cocoindex",
-  "vertical": "data-ai",
-  "folder": "skills/data-ai/cocoindex",
-  "score": 84.0,
-  "repo": "davila7/claude-code-templates",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/cocoindex.zip",
-  "bytes": 25340,
-  "sha256": "6ac60f7538321ee4bef46b4f2fb48f94f9f2cf68001de3b70d8e67d3104e6612",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cocoindex.zip"
- },
- {
   "name": "geniml",
   "zip_name": "geniml",
   "vertical": "data-ai",
@@ -4296,6 +4282,20 @@
   "bytes": 16469,
   "sha256": "1b969cb93251e073f5259777eaea2450cbbe509be518592bd8e191fd7b46c51c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/geniml.zip"
+ },
+ {
+  "name": "cocoindex",
+  "zip_name": "cocoindex",
+  "vertical": "data-ai",
+  "folder": "skills/data-ai/cocoindex",
+  "score": 84.0,
+  "repo": "davila7/claude-code-templates",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/cocoindex.zip",
+  "bytes": 25339,
+  "sha256": "af599dfe2fe11640860dd000160f3d98c94f28ffaaf84097f0eb4447a0237288",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cocoindex.zip"
  },
  {
   "name": "pdf-processing-pro",
@@ -4326,18 +4326,18 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/manim-video.zip"
  },
  {
-  "name": "sora",
-  "zip_name": "sora",
+  "name": "luma-imagegen",
+  "zip_name": "luma-imagegen",
   "vertical": "media",
-  "folder": "skills/media/sora",
+  "folder": "skills/media/luma-imagegen",
   "score": 84.0,
   "repo": "davila7/claude-code-templates",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/sora.zip",
-  "bytes": 41535,
-  "sha256": "bef1ea6af91d97b54f271355d357e1b6eb87618d08610db36560408124f9aa2a",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/sora.zip"
+  "zip_file": "dist/zips/luma-imagegen.zip",
+  "bytes": 7382,
+  "sha256": "f453525bfe4aef750ea3046ebe5d8b934eaaa6f6e36f7d49ecde3df46f0639fd",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/luma-imagegen.zip"
  },
  {
   "name": "imagegen",
@@ -4354,18 +4354,18 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/imagegen.zip"
  },
  {
-  "name": "luma-imagegen",
-  "zip_name": "luma-imagegen",
+  "name": "sora",
+  "zip_name": "sora",
   "vertical": "media",
-  "folder": "skills/media/luma-imagegen",
+  "folder": "skills/media/sora",
   "score": 84.0,
   "repo": "davila7/claude-code-templates",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/luma-imagegen.zip",
-  "bytes": 7382,
-  "sha256": "7340a393a3d6d87176843aeff600ca24db77219b57efc75d55b53a5fe262e70f",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/luma-imagegen.zip"
+  "zip_file": "dist/zips/sora.zip",
+  "bytes": 41535,
+  "sha256": "78faa0ff75ae0bceea02c556613a6faf1cdcd49a54a26325fc24ec238cb5c4af",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/sora.zip"
  },
  {
   "name": "paypal-integration",
@@ -4382,20 +4382,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/paypal-integration.zip"
  },
  {
-  "name": "cto-advisor",
-  "zip_name": "cto-advisor",
-  "vertical": "product-strategy",
-  "folder": "skills/product-strategy/cto-advisor",
-  "score": 84.0,
-  "repo": "davila7/claude-code-templates",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/cto-advisor.zip",
-  "bytes": 27247,
-  "sha256": "4c0664e4705b9e786bcba2326c6e96a15eb20c3543620c59a48a7a848ac7807a",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cto-advisor.zip"
- },
- {
   "name": "ceo-advisor",
   "zip_name": "ceo-advisor",
   "vertical": "product-strategy",
@@ -4405,8 +4391,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/ceo-advisor.zip",
-  "bytes": 31722,
-  "sha256": "45de1ba7a0800080e60c8edbc27b9dda88595f8d5ea5250af95fec24ca27d8ef",
+  "bytes": 31723,
+  "sha256": "7ff72140a6a3ee0627721401317445ac06e55ac566da48c7eb4921039f0c905e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ceo-advisor.zip"
  },
  {
@@ -4419,9 +4405,23 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/product-manager-toolkit.zip",
-  "bytes": 16318,
-  "sha256": "a2c690a03391ebf2f2c20a4adb67285d76952b742c198bc6f6bc6e02b34cd42a",
+  "bytes": 16317,
+  "sha256": "f65007b89d5044af0662239d7ad86271f670a377af5fe2e078050380918c0688",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-manager-toolkit.zip"
+ },
+ {
+  "name": "cto-advisor",
+  "zip_name": "cto-advisor",
+  "vertical": "product-strategy",
+  "folder": "skills/product-strategy/cto-advisor",
+  "score": 84.0,
+  "repo": "davila7/claude-code-templates",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/cto-advisor.zip",
+  "bytes": 27247,
+  "sha256": "fa01002404b478163869930a70b5cf4df62e21c49569f69afa32cd14d2690bff",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cto-advisor.zip"
  },
  {
   "name": "seo-competitor-pages",
@@ -4504,7 +4504,7 @@
   "too_large": false,
   "zip_file": "dist/zips/ponytail-review.zip",
   "bytes": 3905,
-  "sha256": "e189e5c636419a7a33cc9f92f464e223107a79cc2ab26bdc13ca4e0f1acb0620",
+  "sha256": "5e55370d86fbd156f743760fd346e01d0366ceefd7ab3d9bed8781e553ccf697",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ponytail-review.zip"
  },
  {
@@ -4703,22 +4703,8 @@
   "too_large": false,
   "zip_file": "dist/zips/competitive-intel.zip",
   "bytes": 11635,
-  "sha256": "1f60579deb6f1a6097cb47bf3e7d67c1019e96b2e60569e0d3f4ff73fc096a24",
+  "sha256": "d1b54a5dc9d06e5750812e02842e27cc25d912224aae01e975717a28b8881675",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitive-intel.zip"
- },
- {
-  "name": "ai-security",
-  "zip_name": "ai-security",
-  "vertical": "security",
-  "folder": "skills/security/ai-security",
-  "score": 82.7,
-  "repo": "alirezarezvani/claude-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/ai-security.zip",
-  "bytes": 18166,
-  "sha256": "4de5a9ec362fd2ccdd6cc818f9bf5f907e542023d1d428f2e4a6cf66def62e73",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ai-security.zip"
  },
  {
   "name": "information-security-manager-iso27001",
@@ -4731,8 +4717,22 @@
   "too_large": false,
   "zip_file": "dist/zips/information-security-manager-iso27001.zip",
   "bytes": 26361,
-  "sha256": "d77d7aad020f0ec31e4e695308c0d4ba72f93545a1d062eaf4ed20923329d647",
+  "sha256": "d3973997338a924bdef6b98b3a69b9b44b930cbdc887588bbe17673e8c655a9c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/information-security-manager-iso27001.zip"
+ },
+ {
+  "name": "ai-security",
+  "zip_name": "ai-security",
+  "vertical": "security",
+  "folder": "skills/security/ai-security",
+  "score": 82.7,
+  "repo": "alirezarezvani/claude-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/ai-security.zip",
+  "bytes": 18166,
+  "sha256": "7ecc5300c8d9a2136dd994cc4c1cc9988c0ccc980ff9b0598a854bda60e66f8e",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ai-security.zip"
  },
  {
   "name": "auth-implementation-patterns",
@@ -4777,20 +4777,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/rea-video.zip"
  },
  {
-  "name": "ios-fix",
-  "zip_name": "ios-fix",
-  "vertical": "mobile",
-  "folder": "skills/mobile/ios-fix",
-  "score": 82.2,
-  "repo": "garrytan/gstack",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/ios-fix.zip",
-  "bytes": 6733,
-  "sha256": "935c8908ec092e3a178f4bd8ec2d5c5124a39b753a6d72e41c57fbd2cdf6a297",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ios-fix.zip"
- },
- {
   "name": "ios-clean",
   "zip_name": "ios-clean",
   "vertical": "mobile",
@@ -4801,8 +4787,22 @@
   "too_large": false,
   "zip_file": "dist/zips/ios-clean.zip",
   "bytes": 7014,
-  "sha256": "0fe54754747d30bd5d1cacbce24d1f56934530b72419d675d6026c0658655bcd",
+  "sha256": "1a08ffe9f39decd713ca4303434c0f46360a3a8a32130be1a96926168b8f2718",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ios-clean.zip"
+ },
+ {
+  "name": "ios-fix",
+  "zip_name": "ios-fix",
+  "vertical": "mobile",
+  "folder": "skills/mobile/ios-fix",
+  "score": 82.2,
+  "repo": "garrytan/gstack",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/ios-fix.zip",
+  "bytes": 6733,
+  "sha256": "1e30bf6dfca528c3bfa0c2b7ca613e1ac91f3d4b556269cf7785c7c728987416",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ios-fix.zip"
  },
  {
   "name": "transcribe",
@@ -4885,7 +4885,7 @@
   "too_large": false,
   "zip_file": "dist/zips/caveman.zip",
   "bytes": 8678,
-  "sha256": "982ae57d174b75b3bf959fbf941863e22e637024707a50439c799ea7b4b5f4ae",
+  "sha256": "a838d88039ecee340f7fbeca9b0decc790e856423ce1f4acdadda2b63fc35907",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/caveman.zip"
  },
  {
@@ -4917,20 +4917,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/tasteforge-video.zip"
  },
  {
-  "name": "cisco-ios-patterns",
-  "zip_name": "cisco-ios-patterns",
-  "vertical": "mobile",
-  "folder": "skills/mobile/cisco-ios-patterns",
-  "score": 81.4,
-  "repo": "affaan-m/ECC",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/cisco-ios-patterns.zip",
-  "bytes": 3593,
-  "sha256": "08f802dc4b5fe351960796d6613c320711f050d4ca1da765d6a3a4f584746176",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cisco-ios-patterns.zip"
- },
- {
   "name": "swift-concurrency-6-2",
   "zip_name": "swift-concurrency-6-2",
   "vertical": "mobile",
@@ -4940,9 +4926,23 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/swift-concurrency-6-2.zip",
-  "bytes": 4193,
-  "sha256": "78593b194c7f3a1e94d5c03df5303f545863305e5215f97e42d966abc8419d3e",
+  "bytes": 4192,
+  "sha256": "af2f9eef5043b44d7c86880beb19e1112d7f6ce5031f3d56f1228a4f390d2c01",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/swift-concurrency-6-2.zip"
+ },
+ {
+  "name": "cisco-ios-patterns",
+  "zip_name": "cisco-ios-patterns",
+  "vertical": "mobile",
+  "folder": "skills/mobile/cisco-ios-patterns",
+  "score": 81.4,
+  "repo": "affaan-m/ECC",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/cisco-ios-patterns.zip",
+  "bytes": 3594,
+  "sha256": "1a436d24cccec77b67322e46049db9813997ad977ac5382edda28279d2b60df7",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cisco-ios-patterns.zip"
  },
  {
   "name": "remotion-motion-graphics",
@@ -5099,20 +5099,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/eas-app-stores.zip"
  },
  {
-  "name": "portfolio-case-study-writer",
-  "zip_name": "portfolio-case-study-writer",
-  "vertical": "career",
-  "folder": "skills/career/portfolio-case-study-writer",
-  "score": 79.0,
-  "repo": "davila7/claude-code-templates",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/portfolio-case-study-writer.zip",
-  "bytes": 5493,
-  "sha256": "3a867b3b5b778e37762faea29825fb97e8a6d124d62e40980b3996b856b7bb36",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study-writer.zip"
- },
- {
   "name": "interactive-portfolio",
   "zip_name": "interactive-portfolio",
   "vertical": "career",
@@ -5123,8 +5109,22 @@
   "too_large": false,
   "zip_file": "dist/zips/interactive-portfolio.zip",
   "bytes": 3872,
-  "sha256": "8cafb64bd58fe0c920aac825f33f09f12344b4238fc8d5420fe217f07131720a",
+  "sha256": "2f24907a948dbf83980e11a4aa982c2aa4c1e806cd50519440cfcd4bbd255b62",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/interactive-portfolio.zip"
+ },
+ {
+  "name": "portfolio-case-study-writer",
+  "zip_name": "portfolio-case-study-writer",
+  "vertical": "career",
+  "folder": "skills/career/portfolio-case-study-writer",
+  "score": 79.0,
+  "repo": "davila7/claude-code-templates",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/portfolio-case-study-writer.zip",
+  "bytes": 5493,
+  "sha256": "7987e7d7b7b0e8176d6c0a11d8243418db8b959b9407a8c22abb2af7df42b1ec",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study-writer.zip"
  },
  {
   "name": "ai-writing-detector",
@@ -5306,7 +5306,7 @@
   "too_large": false,
   "zip_file": "dist/zips/ui-review.zip",
   "bytes": 14498,
-  "sha256": "c6599007289f93b38110b19c0fb7cb8d75126cb90f9e98146f4df5d89b21cf54",
+  "sha256": "6d573620c8a031031bd12bac7040cc4adeec5cb48d1b39465630f401d033bb37",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ui-review.zip"
  },
  {
@@ -5390,7 +5390,7 @@
   "too_large": false,
   "zip_file": "dist/zips/handoff.zip",
   "bytes": 2243,
-  "sha256": "841683615f1b4fdc0b62bcf832eedd55108b856353b02f134c2ccbb71f4c0255",
+  "sha256": "9405ac7855d4e7d9ac75145aaa3332592cda49d7c6d6c1e06ed3f3802f3352d7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/handoff.zip"
  },
  {
@@ -5417,8 +5417,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/grill-me.zip",
-  "bytes": 1709,
-  "sha256": "78b660db1acfb47dfa8801a1fd050e2403ea59829fb6e6c0d3236fea0e3e59f8",
+  "bytes": 1708,
+  "sha256": "9cf0bf9ee84aa5f4353ecfa91b39630a58f752d23f808e49b6c15568cd22caa4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/grill-me.zip"
  },
  {
@@ -5473,8 +5473,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/physical-safety-protocol.zip",
-  "bytes": 15214,
-  "sha256": "185e6e3c7cd51fc58e245905a16a242cd9e49cda9bb2ee050d3ed8458b27a885",
+  "bytes": 15213,
+  "sha256": "807bcd43db9ab50eff75b9051e0ac313b9859506caff775ca92a63a79c8b7c47",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/physical-safety-protocol.zip"
  }
 ]
