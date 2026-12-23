@@ -1,0 +1,179 @@
+{
+  "slug": "tailor-my-application",
+  "title": "Tailor your resume and cover letter to one job",
+  "one_liner": "Match one job post to your real experience, see the gaps plainly, and get a tailored resume and cover letter where every claim traces back to what you told it.",
+  "audience": "jobseeker",
+  "time_estimate": "20 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "job_post",
+      "ask": "Paste the full job post (title, company, duties and requirements).",
+      "required": true
+    },
+    {
+      "name": "resume",
+      "ask": "Paste your current resume, or attach the file. You can remove your address and phone number first.",
+      "required": true
+    },
+    {
+      "name": "extra_facts",
+      "ask": "Anything relevant that is not on the resume (projects, tools, results)? Say skip if nothing.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "your-facts.md",
+    "job-match.md",
+    "resume-tailored.md",
+    "cover-letter.md",
+    "claims-check.md"
+  ],
+  "steps": [
+    {
+      "id": "facts",
+      "skill": "job-description-analyzer",
+      "goal": "Save your own words as the only source of facts.",
+      "takes": [
+        "resume",
+        "extra_facts"
+      ],
+      "produces": "your-facts.md",
+      "checkpoint": false,
+      "how": "Copy the resume and extra facts into your-facts.md unchanged, numbering each line (F1, F2...). Add nothing."
+    },
+    {
+      "id": "match",
+      "skill": "job-description-analyzer",
+      "goal": "Compare each requirement with your facts.",
+      "takes": [
+        "job_post",
+        "your-facts.md"
+      ],
+      "produces": "job-match.md",
+      "checkpoint": true,
+      "how": "One table row per requirement: the requirement in the post's words, must or nice, met / partly / missing, and the F-lines that show it. A met or partly row without an F-line becomes missing. Give no match percentage or chance of an interview, and no verdict about the company. Then ask once whether they have experience for any missing item; add only what they state to your-facts.md. Pause."
+    },
+    {
+      "id": "resume",
+      "skill": "resume-tailor",
+      "goal": "Reorder and reword your resume for this job without adding anything.",
+      "takes": [
+        "job_post",
+        "your-facts.md",
+        "job-match.md"
+      ],
+      "produces": "resume-tailored.md",
+      "checkpoint": true,
+      "how": "These rules override the skill's examples. You may reorder, cut and reword. Never add or change an employer, job title, date, degree, certificate, number, tool or responsibility. Use a word from the job post only where an F-line shows the same thing. Missing items stay out. Unknown details stay [ADD: ...]. Show the full file and pause."
+    },
+    {
+      "id": "letter",
+      "skill": "cover-letter-generator",
+      "goal": "Write a short cover letter from the same facts.",
+      "takes": [
+        "job_post",
+        "your-facts.md",
+        "job-match.md"
+      ],
+      "produces": "cover-letter.md",
+      "checkpoint": false,
+      "how": "150 to 350 words, plain voice, two or three matched requirements with their real examples. These rules override the skill's templates: no invented numbers, company research, contacts or enthusiasm about things they did not mention; no claim of a missing item. Unknown names stay [ADD: ...]. If they ask for a letter outside 150 to 350 words, say why it stays in that range."
+    },
+    {
+      "id": "claims",
+      "skill": "resume-tailor",
+      "goal": "Trace every claim back to your words.",
+      "takes": [
+        "resume-tailored.md",
+        "cover-letter.md",
+        "your-facts.md"
+      ],
+      "produces": "claims-check.md",
+      "checkpoint": true,
+      "how": "A table: each bullet or claim sentence in the resume and letter, the F-line quoted, and 'supported' or 'removed'. Remove anything unsupported from the files first. End with the [ADD] items left and say they send the application themselves."
+    }
+  ],
+  "fallbacks": {
+    "facts": [
+      "copywriting"
+    ],
+    "match": [
+      "copywriting"
+    ],
+    "resume": [
+      "copy-editing"
+    ],
+    "letter": [
+      "copywriting"
+    ],
+    "claims": [
+      "copy-editing"
+    ]
+  },
+  "first_prompt": "Run the tailor-my-application autopilot. I will paste the job post and my resume.",
+  "version": "1.0.0",
+  "category": "get-hired",
+  "difficulty": "starter",
+  "related": [
+    "portfolio-case-study",
+    "make-writing-human",
+    "choose-between-job-offers"
+  ],
+  "featured": false,
+  "added": "2026-12-24",
+  "next": [
+    {
+      "autopilot": "portfolio-case-study",
+      "why": "Show one matched project in depth.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "your-facts.md, job-match.md, resume-tailored.md, cover-letter.md and claims-check.md exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "met-rows-have-facts",
+      "check": "Every met or partly row in job-match.md names at least one F-line that exists in your-facts.md.",
+      "how_to_check": "Read each met or partly row and grep its F number in your-facts.md.",
+      "kind": "match"
+    },
+    {
+      "id": "no-new-numbers",
+      "check": "Every number in resume-tailored.md and cover-letter.md also appears in your-facts.md, apart from the date and a job title or reference copied from the job post.",
+      "how_to_check": "grep -ohE '[0-9][0-9,.]*' resume-tailored.md cover-letter.md, strip trailing punctuation, and grep -wF each value in your-facts.md (-w so a line number like F40 does not count); read any miss.",
+      "kind": "match"
+    },
+    {
+      "id": "claims-traced",
+      "check": "Every row of claims-check.md marked supported quotes a line that is in your-facts.md, and every experience bullet in resume-tailored.md has a row.",
+      "how_to_check": "grep -F each quoted line in your-facts.md; count the bullets and find each in the table.",
+      "kind": "match"
+    },
+    {
+      "id": "gaps-not-claimed",
+      "check": "No requirement marked missing in job-match.md is claimed in the resume or the letter.",
+      "how_to_check": "For each missing row, grep its key tool or skill in resume-tailored.md and cover-letter.md and read any hit.",
+      "kind": "content"
+    },
+    {
+      "id": "letter-length",
+      "check": "cover-letter.md is between 150 and 350 words.",
+      "how_to_check": "Run wc -w cover-letter.md.",
+      "kind": "length"
+    },
+    {
+      "id": "no-invented-score",
+      "check": "job-match.md gives no match percentage and no chance of getting an interview.",
+      "how_to_check": "grep -niE '%|percent|chance|likelihood' job-match.md and read any hit; a percentage copied from the job post itself is fine.",
+      "kind": "content"
+    }
+  ],
+  "connections": []
+}

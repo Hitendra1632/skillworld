@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23
+
+- 1 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `Paramchoudhary/ResumeSkills::cover-letter-generator`
+- ➕ entered final set: `Paramchoudhary/ResumeSkills::job-description-analyzer`
+- ➕ entered final set: `Paramchoudhary/ResumeSkills::resume-tailor`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+
 ## 2026-12-24
 
 - Native skills: skillworld now learns how you work, on your own computer, and rewrites your installed skills and autopilots to fit, with your approval. A new autopilot keeps them fitted every day.

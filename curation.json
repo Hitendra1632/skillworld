@@ -107,6 +107,9 @@
     "Leonxlnx/taste-skill::design-taste-frontend": 3
   },
   "pin": [
+    "Paramchoudhary/ResumeSkills::job-description-analyzer",
+    "Paramchoudhary/ResumeSkills::resume-tailor",
+    "Paramchoudhary/ResumeSkills::cover-letter-generator",
     "obra/superpowers::brainstorming",
     "obra/superpowers::writing-plans",
     "obra/superpowers::executing-plans",
@@ -318,5 +321,10 @@
       "synthesise user interviews",
       "themes from interview notes"
     ]
+  },
+  "pin_reasons": {
+    "Paramchoudhary/ResumeSkills::job-description-analyzer": "Added 2026-12-24 for the tailor-my-application autopilot: no career winner covers this job. The autopilot's steps forbid the skills' embellishing examples.",
+    "Paramchoudhary/ResumeSkills::resume-tailor": "Added 2026-12-24 for the tailor-my-application autopilot: no career winner covers this job. The autopilot's steps forbid the skills' embellishing examples.",
+    "Paramchoudhary/ResumeSkills::cover-letter-generator": "Added 2026-12-24 for the tailor-my-application autopilot: no career winner covers this job. The autopilot's steps forbid the skills' embellishing examples."
   }
 }

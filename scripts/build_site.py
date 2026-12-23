@@ -453,6 +453,23 @@ def mini_flow(rc):
     return f'<div class="mflow"><ol aria-label="The run at a glance">{"".join(items)}</ol>{stop}<a href="#how">See each step &darr;</a></div>'
 
 
+def for_you_section(autopilots):
+    """Who this is for, in everyday words, and the three things you do."""
+    by = {r["slug"]: r for r in autopilots}
+    cards = "".join(f'<a class="who" href="autopilots/{s}/"><span>{who}</span><b>&ldquo;{E(want)}&rdquo;</b><small>You get: {E(get)}</small></a>' for s, who, want, get in (
+        ("tailor-my-application", "Looking for a job", "Help me apply for this role", "your CV and letter shaped to the advert"),
+        ("win-a-client", "Freelancer", "I need to win this client", "a price, an offer and a proposal"),
+        ("content-week", "Creator or shop owner", "I need a week of posts", "an article, social posts and a plan"),
+        ("course-syllabus-and-slides", "Teacher", "I have to teach this topic", "a course outline and lesson slides"),
+        ("research-paper", "Student or researcher", "I am writing a paper", "sources, a review and a better draft"),
+        ("plan-my-week", "Anyone", "My to-do list is too long", "a realistic plan for one week")) if s in by)
+    steps = "".join(f'<li><b>{h}</b>{p}</li>' for h, p in (
+        ("Copy", "Open a job and press Copy."), ("Paste", "Paste it into Claude or another AI that can open links."),
+        ("Answer", "It asks you simple questions, then saves your files.")))
+    return ('<section id="for-you" class="tight"><div class="wrap"><p class="eyebrow">Is this for me?</p><h2>If you can describe your job, yes.</h2>'
+            f'<div class="whos">{cards}</div><ol class="how3">{steps}</ol></div></section>')
+
+
 def different_section():
     """Why an autopilot is not just another prompt, as two pictures side by side."""
     x = svg('<path d="M7 7l10 10M17 7L7 17"/>')
@@ -857,12 +874,13 @@ def main():
     drift = "".join(f'<span><i></i>{E(o)}</span>' for o in ["pitch-deck.pptx", "launch-plan.md", "board-deck.pptx", "investor-update.pdf", "audit.md", "proposal.docx"][:6])
     chips = "".join(f'<button class="chip" type="button" aria-pressed="false">{E(t)}</button>' for t in ["Launch a product", "Investor update", "Win a client", "SEO audit", "Research paper"])
     home = f'''<section class="hero" id="home"><div class="drift" aria-hidden="true">{drift}</div>
-<div class="wrap"><p class="eyebrow">World’s best skills. Updated every day.</p><h1>Skills are tools. <em>Autopilots do the job.</em></h1>
-<p class="sub">One free download runs a whole job in Claude, from rough idea to finished files. The right skills, in the right order, and a judge that checks the job is really done.</p>
-<div class="cta"><a class="btn" href="#autopilots">See the {len(autopilots)} autopilots</a><a class="btn ghost" href="#different">Why it is different</a></div>
+<div class="wrap"><p class="eyebrow">World’s best skills. Updated every day.</p><h1>Pick a job. <em>AI does it with you.</em></h1>
+<p class="sub">Free, ready-made plans that tell an AI like Claude how to do a whole job. You answer plain questions and get finished files. No coding, and you do not need to know what to type.</p>
+<div class="cta"><a class="btn" href="#for-you">Pick your job</a><a class="btn ghost" href="#different">Why it is different</a></div>
 <div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What job do you want done?" aria-label="Search autopilots and skills" autocomplete="off"></div>
 <div class="chips" aria-label="Example searches">{chips}</div>
-<div class="stats"><div><b>{len(autopilots)}</b>job autopilots</div><div><b>{len(recs)}</b>skills inside</div><div><b>100%</b>free and open</div></div></div></section>
+<div class="stats"><div><b>{len(autopilots)}</b>ready-made jobs</div><div><b>0</b>code to write</div><div><b>100%</b>free and open</div></div></div></section>
+{for_you_section(autopilots)}
 {different_section()}
 <section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><p class="eyebrow">Autopilots</p><h2>Pick a job. Get the files.</h2>
 <p class="lead">Each autopilot is one pack that takes you from “I need this done” to finished results, with every handoff worked out and a real example to look at first. No install needed to try one: press <b>Copy</b> and paste into Claude or another AI that can open links.</p>

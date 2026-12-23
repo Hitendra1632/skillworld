@@ -1,0 +1,206 @@
+{
+  "slug": "ai-video-shot-plan",
+  "title": "Plan AI video clips without wasting credits",
+  "one_liner": "Before you spend credits in an AI video generator, get a shot list, a prompt for each shot, a spending cap, a one-shot test and an edit plan.",
+  "audience": "creator",
+  "time_estimate": "25 min (generating the clips is extra, in your own tool)",
+  "needs": [
+    "nothing to make the plan",
+    "to make the clips themselves: your own account in an AI video tool, which you operate; this autopilot generates no footage and spends nothing"
+  ],
+  "inputs": [
+    {
+      "name": "idea",
+      "ask": "What should the finished video show or say? Example: \"a 30 second ad for my candle shop, warm evening mood\".",
+      "required": true
+    },
+    {
+      "name": "length",
+      "ask": "How long, in seconds? Example: 30.",
+      "required": true
+    },
+    {
+      "name": "tool",
+      "ask": "Which video generator do you use? Say none if you have not picked one.",
+      "required": true
+    },
+    {
+      "name": "cost_per_clip",
+      "ask": "What does one clip cost in your plan, and how long can one clip be? Copy it from your tool's price screen. Example: \"20 credits, up to 8 seconds\". Say unknown if you cannot see it.",
+      "required": true
+    },
+    {
+      "name": "budget",
+      "ask": "The most you are willing to spend, in the same unit (credits or money).",
+      "required": true
+    },
+    {
+      "name": "references",
+      "ask": "Any pictures that must stay the same across shots (product, character, place)? Describe them or give file names. Say skip if none.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "shot-list.md",
+    "prompts.md",
+    "budget.md",
+    "test-log.md",
+    "captions.srt",
+    "edit-plan.md"
+  ],
+  "steps": [
+    {
+      "id": "shots",
+      "skill": "video",
+      "goal": "Break the idea into short shots that add up to the length.",
+      "takes": [
+        "idea",
+        "length",
+        "cost_per_clip",
+        "references"
+      ],
+      "produces": "shot-list.md",
+      "checkpoint": true,
+      "how": "shot-list.md: table of shot, seconds, what happens, camera, what must stay the same, and 'source' (generate, your own footage, still picture, or text card). Seconds add up to the length. No shot is longer than the clip limit given (8 seconds if unknown, marked [to confirm]). Put readable words, logos and exact product details in text cards or real photos, not in generated clips. Never ask for a real person's likeness without their consent. Show it and pause."
+    },
+    {
+      "id": "prompts",
+      "skill": "video",
+      "goal": "Write one prompt for each shot that needs generating.",
+      "takes": [
+        "shot-list.md",
+        "references",
+        "tool"
+      ],
+      "produces": "prompts.md",
+      "checkpoint": false,
+      "how": "One '## Shot N' block per 'generate' row: subject, action, camera, style and light, in one paragraph, plus which reference picture to attach. Repeat the fixed description of each character or product word for word in every block. Do not claim a prompt will give the same face or object each time."
+    },
+    {
+      "id": "budget",
+      "skill": "video",
+      "goal": "Cap the spending before anything is generated.",
+      "takes": [
+        "shot-list.md",
+        "cost_per_clip",
+        "budget"
+      ],
+      "produces": "budget.md",
+      "checkpoint": true,
+      "how": "budget.md: table of shot, cost per try, tries allowed, subtotal, then 'Total:' and 'Budget:'. Include the one test clip. Total must not exceed the budget; if one try per shot already exceeds it, cut or swap shots for stills and say so. Prices come only from the person; if unknown write 'Cost per clip: [to confirm]' and give the number of tries instead of money. Never quote a price from memory. Show it and pause."
+    },
+    {
+      "id": "test",
+      "skill": "video",
+      "goal": "Test the hardest shot once before making the rest.",
+      "takes": [
+        "prompts.md",
+        "budget.md"
+      ],
+      "produces": "test-log.md",
+      "checkpoint": true,
+      "how": "Name the riskiest shot and why. Ask the person to generate only that one in their tool and report back or attach it. test-log.md line 1 is 'TEST: run' or 'TEST: not run'. If run: what they reported, credits spent, pass or change. Change the prompt at most twice before suggesting a simpler shot. Never press generate, call a paid tool or spend for them, even if one is connected. Never describe a clip you have not seen."
+    },
+    {
+      "id": "captions",
+      "skill": "copywriting",
+      "goal": "Write the on-screen words and time them to the shots.",
+      "takes": [
+        "shot-list.md",
+        "idea"
+      ],
+      "produces": "captions.srt",
+      "checkpoint": false,
+      "how": "Numbered, non-overlapping cues inside the shot times, 8 words or fewer each, ending no later than the length. No claims about a product that the person did not state."
+    },
+    {
+      "id": "edit",
+      "skill": "video",
+      "goal": "Say how to put the clips together.",
+      "takes": [
+        "shot-list.md",
+        "test-log.md",
+        "captions.srt"
+      ],
+      "produces": "edit-plan.md",
+      "checkpoint": false,
+      "how": "edit-plan.md: file name expected for each shot (shot-1.mp4...), order, trim seconds, transitions, sound, captions.srt, export size, steps for a free editor, and an 'Upload check' line telling them to read the platform's current AI disclosure rule. State at the top 'No clips have been made by this autopilot.' and keep it true unless the person reports making them."
+    }
+  ],
+  "fallbacks": {
+    "shots": [
+      "social"
+    ],
+    "prompts": [
+      "copywriting"
+    ],
+    "budget": [
+      "copywriting"
+    ],
+    "test": [
+      "social"
+    ],
+    "captions": [
+      "social"
+    ],
+    "edit": [
+      "social"
+    ]
+  },
+  "first_prompt": "Run the ai-video-shot-plan autopilot. My video idea is: <idea>. I will tell you my tool, price per clip and budget.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "starter",
+  "related": [
+    "idea-to-short-video",
+    "idea-to-explainer-video",
+    "launch-video"
+  ],
+  "featured": false,
+  "added": "2026-12-24",
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "shot-list.md, prompts.md, budget.md, test-log.md, captions.srt and edit-plan.md exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "seconds-add-up",
+      "check": "The seconds in shot-list.md add up to the requested length within 1 second.",
+      "how_to_check": "Add the seconds column with awk and compare with the length input.",
+      "kind": "length"
+    },
+    {
+      "id": "every-shot-has-a-prompt",
+      "check": "prompts.md has one '## Shot' block for every row of shot-list.md whose source is generate.",
+      "how_to_check": "Count the generate rows and grep -c '^## Shot' prompts.md; the numbers match.",
+      "kind": "count"
+    },
+    {
+      "id": "within-budget",
+      "check": "In budget.md the subtotals add up to 'Total:' and Total is not above the budget, or the cost per clip is marked [to confirm] and only try counts are given.",
+      "how_to_check": "Recompute cost x tries per row and the sum; compare with the budget input. If unknown, grep 'to confirm' budget.md and check no price is stated.",
+      "kind": "count"
+    },
+    {
+      "id": "prices-come-from-you",
+      "check": "Every price or credit figure per clip in budget.md equals the cost_per_clip the person gave.",
+      "how_to_check": "Compare the cost-per-try column with the cost_per_clip input.",
+      "kind": "match"
+    },
+    {
+      "id": "test-status-honest",
+      "check": "test-log.md starts with 'TEST: run' (with what the person reported) or 'TEST: not run' (with no result described).",
+      "how_to_check": "Run head -n 1 test-log.md and read the rest against the person's messages.",
+      "kind": "content"
+    },
+    {
+      "id": "captions-valid",
+      "check": "captions.srt cues are numbered in order, do not overlap, and the last ends no later than the requested length.",
+      "how_to_check": "Read the cue numbers and times.",
+      "kind": "format"
+    }
+  ],
+  "connections": []
+}

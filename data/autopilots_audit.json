@@ -1,7 +1,7 @@
 {
- "autopilots": 67,
+ "autopilots": 71,
  "errors": 0,
- "warnings": 129,
+ "warnings": 143,
  "findings": [
   {
    "level": "WARN",
@@ -320,6 +320,90 @@
    "autopilot": "fix-signup-to-first-use",
    "code": "range",
    "message": "done_when 'flow-length' requires 3 to 5; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-explainer-video",
+   "code": "long-how",
+   "message": "step angle: how-note is 100 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-explainer-video",
+   "code": "long-how",
+   "message": "step build: how-note is 88 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-explainer-video",
+   "code": "long-how",
+   "message": "step package: how-note is 103 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-explainer-video",
+   "code": "long-how",
+   "message": "step render: how-note is 135 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-explainer-video",
+   "code": "long-how",
+   "message": "step research: how-note is 81 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-explainer-video",
+   "code": "long-how",
+   "message": "step script: how-note is 98 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-explainer-video",
+   "code": "long-how",
+   "message": "step shots: how-note is 187 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-short-video",
+   "code": "long-how",
+   "message": "step angle: how-note is 100 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-short-video",
+   "code": "long-how",
+   "message": "step build: how-note is 116 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-short-video",
+   "code": "long-how",
+   "message": "step package: how-note is 99 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-short-video",
+   "code": "long-how",
+   "message": "step render: how-note is 135 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-short-video",
+   "code": "long-how",
+   "message": "step research: how-note is 81 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-short-video",
+   "code": "long-how",
+   "message": "step script: how-note is 105 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "idea-to-short-video",
+   "code": "long-how",
+   "message": "step shots: how-note is 187 words (over 80)"
   },
   {
    "level": "WARN",

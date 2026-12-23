@@ -44,6 +44,7 @@ Note the `rule` id of each change you applied. At the end, write `native_layer` 
 Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
 - `./case-study-from-transcript-output/case-study.md` can serve as `source_piece`
 - `./content-week-output/article.md` can serve as `source_piece`
+- `./idea-to-short-video-output/script.md` can serve as `source_piece`
 - `./launch-video-output/brag-plan.md` can serve as `source_piece`
 - `./make-writing-human-output/final.md` can serve as `source_piece`
 - `./podcast-episode-kit-output/show-notes-final.md` can serve as `source_piece`

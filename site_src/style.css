@@ -287,3 +287,10 @@ section.sec{margin:36px 0;padding:24px 22px 26px;background:var(--tint);border:1
 .vs .win{border:2px solid var(--acc);border-radius:var(--r);padding:18px 18px 0}
 .fn.off .fi{border-color:var(--line);color:var(--mut)}.fn.off .fb{box-shadow:none;color:var(--mut)}
 .flow .fn{border:0}
+.whos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-top:22px}
+.who{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+.who:hover{border-color:var(--acc)}.who span{font-size:.8rem;color:var(--acc-fg);font-weight:600}.who b{display:block;margin:6px 0}.who small{color:var(--mut)}
+.how3{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;counter-reset:h}
+.how3 li{counter-increment:h;background:var(--tint);border:0;border-radius:var(--r);padding:14px 16px}
+.how3 li::before{content:counter(h);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:700;margin-right:10px}
+.how3 b{margin-right:6px}

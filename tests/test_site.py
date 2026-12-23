@@ -95,7 +95,7 @@ class BuiltSite(unittest.TestCase):
         h = rd("site", "index.html")
         self.assertLess(h.index('id="autopilots"'), h.index('id="browse"'))
         self.assertLess(h.index('id="autopilots"'), h.index('id="workflows"'))
-        self.assertIn("Skills are tools.", h); self.assertIn("Autopilots do the job.", h)
+        self.assertIn("Pick a job.", h); self.assertIn("AI does it with you.", h)
         self.assertIn("How autopilots work", h)
         for rc in autopilots():
             self.assertIn(f'aria-label="Copy the prompt for /autopilot {rc["slug"]}"', h, rc["slug"])
