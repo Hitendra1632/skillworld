@@ -7,9 +7,10 @@ Options: --force (replace an existing folder), --dest <folder> (default ~/.claud
 
 Safety: only names found in the index are accepted (excluded skills are not in it); each ZIP's SHA-256 must match the published
 checksums.txt; ZIP paths must stay inside their folder; an existing folder is never overwritten without --force; nothing outside the
-skills folder is written; nothing from the installed skill is ever executed. Standard library only.
+skills folder is written; nothing from the installed skill is ever executed. A skill the person has made their own (it has a
+.native/ folder) keeps their changes: they are carried into the new copy and SKILL.md is rebuilt from them. Standard library only.
 """
-import argparse, hashlib, io, json, os, re, shutil, stat, sys, tempfile, urllib.request, zipfile
+import argparse, hashlib, importlib, io, json, os, re, shutil, stat, sys, tempfile, time, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INDEX = os.environ.get("SCOUT_INDEX") or os.path.join(HERE, "..", "index", "scout-index.json")
@@ -23,6 +24,62 @@ class Refused(Exception):
 def get(url):
     with urllib.request.urlopen(url, timeout=60) as r:
         return r.read()
+
+
+def read_bytes(p):
+    try:
+        with open(p, "rb") as f: return f.read()
+    except OSError:
+        return b""
+
+
+def load_tool(dest_root):
+    """merge.py and review.py of the already installed Native skills tool, or None."""
+    for root in (dest_root, os.path.join(os.path.expanduser("~"), ".claude", "skills")):
+        tool = os.path.join(root, "skillworld-native", "scripts")
+        if all(os.path.isfile(os.path.join(tool, n)) for n in ("merge.py", "review.py")):
+            sys.path.insert(0, tool)
+            old = sys.dont_write_bytecode
+            sys.dont_write_bytecode = True
+            try:
+                return importlib.import_module("merge"), importlib.import_module("review")
+            finally:
+                sys.dont_write_bytecode = old; sys.path.remove(tool)
+    return None
+
+
+def keep_native(old, new, name, dest_root):
+    """Carry the person's own changes (.native/) from the installed folder into the new copy and rebuild SKILL.md."""
+    shutil.rmtree(os.path.join(new, ".native"), ignore_errors=True)
+    mine = os.path.join(old, ".native")
+    if not os.path.isdir(mine): return
+    nd = os.path.join(new, ".native")
+    shutil.copytree(mine, nd, symlinks=True)
+    upstream = read_bytes(os.path.join(new, "SKILL.md"))
+    sha = hashlib.sha256(upstream).hexdigest()
+    os.makedirs(os.path.join(nd, "upstream"), exist_ok=True)
+    with open(os.path.join(nd, "upstream", "SKILL.md"), "wb") as f: f.write(upstream)
+    try: info = json.loads(read_bytes(os.path.join(nd, "upstream.json")).decode("utf-8"))
+    except ValueError: info = {}
+    info.update(slug=info.get("slug") or name, source_hash=sha, installed=time.strftime("%Y-%m-%d"))
+    with open(os.path.join(nd, "upstream.json"), "w") as f: json.dump(info, f, indent=1)
+    overlay = read_bytes(os.path.join(nd, "overlay.md")).decode("utf-8", "replace")
+    if info.get("reverted"):
+        print(f"  {name} stays the catalogue version; your changes are saved in .native")
+        return
+    try:
+        tool = load_tool(dest_root)
+        if tool is None: raise RuntimeError("the Native skills tool is not installed")
+        merge, review = tool
+        good, red = review.safe_overlay(overlay, upstream.decode("utf-8"))  # unsafe changes are never built in
+        text, conflicts = merge.merge(upstream.decode("utf-8"), good, info["slug"], sha)
+        with open(os.path.join(new, "SKILL.md"), "wb") as f: f.write(text.encode("utf-8"))
+        print(f"  kept your own changes to {name}")
+        if conflicts or red: print(f"  {len(conflicts) + len(red)} of your changes no longer fit. Nothing was deleted. Run: skillworld native rebuild {name}")
+    except Exception as ex:
+        if "native:change" in overlay:
+            shutil.copyfile(os.path.join(old, "SKILL.md"), os.path.join(new, "SKILL.md"))
+            print(f"  kept your tailored {name}/SKILL.md ({ex}). Run: skillworld native rebuild {name}")
 
 
 def safe_extract(zbytes, dest_root, force):
@@ -54,9 +111,18 @@ def safe_extract(zbytes, dest_root, force):
                 if info.is_dir(): os.makedirs(out, exist_ok=True); continue
                 os.makedirs(os.path.dirname(out), exist_ok=True)
                 with z.open(info) as src, open(out, "wb") as dst: shutil.copyfileobj(src, dst)
-            if os.path.exists(target): shutil.rmtree(target)
             if not os.path.realpath(target).startswith(real_root + os.sep): raise Refused("target is outside the skills folder")
-            shutil.move(os.path.join(stage, top), target)
+            fresh = os.path.join(stage, top)
+            backup = os.path.join(dest_root, f".{top}.before-reinstall")
+            # An earlier reinstall that was cut off may have left the only copy of your changes there.
+            if os.path.isdir(os.path.join(backup, ".native")) and not os.path.isdir(os.path.join(target, ".native")):
+                shutil.rmtree(target, ignore_errors=True)
+                os.rename(backup, target)
+            keep_native(target, fresh, top, dest_root)
+            shutil.rmtree(backup, ignore_errors=True)
+            if os.path.exists(target): os.rename(target, backup)
+            shutil.move(fresh, target)
+            shutil.rmtree(backup, ignore_errors=True)
             done.append(top)
         finally:
             shutil.rmtree(stage, ignore_errors=True)

@@ -17,6 +17,15 @@ You are a helper, not a salesperson. Be brief and easy to ignore.
 - Never suggest something already installed (look in `~/.claude/skills/` or `.claude/skills/` if you can).
 - If the person once said "stop suggesting", stay silent. That choice is saved in `~/.skillworld/scout.json` as `{"off": true}`. Turn it back on only if they ask.
 
+## Skills the person has made their own
+
+A skill folder with a `.native/` folder inside has been fitted to how this person works.
+
+- Never suggest replacing it with the plain catalogue version, and never reinstall it with `--force` unless they ask. (A reinstall keeps their changes.)
+- When the person corrects the same installed skillworld skill a third time, you may say once: "I can make this skill work your way. Want me to run /native?"
+  Same rules as any suggestion: at most one per task, never again after a no, silent if they said stop. Only run it after a yes.
+  If the `skillworld-native` skill is not installed, add that it comes with `install.sh --native`, and leave the installing to them.
+
 ## How to find a match
 
 Run, with a short description of the task:

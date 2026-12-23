@@ -1,0 +1,17 @@
+{
+ "schema_version": "1",
+ "kind": "autopilot",
+ "slug": "ship-a-feature",
+ "finished_at": "__D1__",
+ "checks": [
+  {
+   "id": "tests-pass",
+   "verdict": "fail",
+   "evidence": "npm test failed"
+  }
+ ],
+ "user_answer": {
+  "answer": "no",
+  "why": "Save it in /docs"
+ }
+}

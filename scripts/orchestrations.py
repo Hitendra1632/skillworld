@@ -170,6 +170,7 @@ def conductor(o, rmap, names):
                + (", ".join(f"{c['name']} (`{i}`)" for i, c in union.items()) or "none")
                + ". Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. "
                "Writes still need a yes each time.\n\n")
+    native = "**Step 0.5, your way of working:** follow each autopilot's step 0.5; `known_inputs` and `output_dir` carry across stages.\n\n"   # short on purpose: conductors have a size cap
     return f"""---
 name: flow-{o['slug']}
 description: {desc}
@@ -179,7 +180,7 @@ description: {desc}
 
 {o['one_liner']} Plan for {o['duration']}. This is a conductor: it holds the map and the rules, and loads each stage's autopilot only when it gets there.
 
-{connect}## Rules
+{connect}{native}## Rules
 
 1. **Start:** if `./{o['slug']}/STATE.md` exists, read it first and offer to resume ("You're at stage N of {len(o['stages'])}. Continue?"). Never rely on chat memory.
 2. Otherwise collect these in plain language, show the map below (stages, rough time, what they get) and wait for a yes:

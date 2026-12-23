@@ -17,6 +17,8 @@ An autopilot is one free pack that runs a whole job in Claude, from rough idea t
 3. **It runs, and a judge checks it.** Claude runs the skills in order and saves your files. Then a separate judge tests every "done when" check with evidence from the files. Anything that fails is rerun (up to two times), and you are asked: "Is this what you wanted?"
 4. **Failures make it better.** If a job still fails, you can choose to send a short report with nothing private in it (`SKILLWORLD_ISSUES=never` turns this off). When three or more people hit the same failure, a draft fix is proposed, and the owner reviews and merges every change.
 
+**And then it becomes yours.** With [Native skills](INSTALL.md#make-your-skills-native), it learns your way of working on your own computer and rewrites your installed skills and autopilots to fit. You approve every change, and one command undoes it.
+
 ## Autopilots
 
 Each one shows the skills it uses, what you get, and how many reported runs worked. Only runs people report are counted; nothing is collected silently.
@@ -136,6 +138,7 @@ Plans and comparisons for life outside work.
 | Autopilot | For | What you get | Skills used | Start line | Reports |
 |---|---|---|---|---|---|
 | [Decide on a big purchase](https://hitendra1632.github.io/skillworld/autopilots/big-purchase-decision/) | everyday | Work out what you need, score your options in a spreadsheet and get a tough second opinion before you spend. | interview-me, xlsx, idea-refine | `/autopilot big-purchase-decision` | No reports yet |
+| [Keep my skills native](https://hitendra1632.github.io/skillworld/autopilots/keep-my-skills-native/) | everyday | Keep your tailored skills up to date and fitted to how you work, on your own computer. | documentation-and-adrs, writing-skills, skill-creator, doc-coauthoring | `/autopilot keep-my-skills-native` | No reports yet |
 | [Turn an overwhelming to-do list into a calm week](https://hitendra1632.github.io/skillworld/autopilots/plan-my-week/) | everyday | Break a big to-do list into small steps, get a realistic one-week plan with an easy first task each day, and a gentle plan for a bad day. | interview-me, planning-and-task-breakdown, i-have-adhd | `/autopilot plan-my-week` | No reports yet |
 | [Turn meetings into actions](https://hitendra1632.github.io/skillworld/autopilots/turn-meetings-into-actions/) | pm | From a recording or transcript, get who does what by when, each tied to the words that were said. | transcribe, planning-and-task-breakdown, doc-coauthoring | `/autopilot turn-meetings-into-actions` | No reports yet |
 

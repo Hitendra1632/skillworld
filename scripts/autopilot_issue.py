@@ -293,7 +293,8 @@ FIXED_LABELS = [(LABEL_FAILURE, "d93f0b", "The autopilot judge said an autopilot
                 ("autopilot-request", "5319e7", "Someone asked for a new autopilot"),
                 ("autopilot-review", "fbca04", "The daily build dropped an autopilot step that needs a new skill"),
                 ("workflow-feedback", "1d76db", "How a workflow went for someone"),
-                ("suggestion", "bfdadc", "A suggested skill repo")]
+                ("suggestion", "bfdadc", "A suggested skill repo"),
+                ("native-suggestion", "c2e0c6", "A change from Native skills that could help everyone")]
 
 
 def label_lines():

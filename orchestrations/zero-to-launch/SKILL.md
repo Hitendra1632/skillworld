@@ -11,6 +11,8 @@ Take an idea to a launched product with a sharp position, a brand, launch conten
 
 Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: Google Drive (`google-drive`), Google Analytics (`google-analytics`), Figma (`figma`), Notion (`notion`), Social scheduler (`social-scheduler`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
 
+**Step 0.5, your way of working:** follow each autopilot's step 0.5; `known_inputs` and `output_dir` carry across stages.
+
 ## Rules
 
 1. **Start:** if `./zero-to-launch/STATE.md` exists, read it first and offer to resume ("You're at stage N of 6. Continue?"). Never rely on chat memory.

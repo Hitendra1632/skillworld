@@ -261,6 +261,26 @@
           }
         }
       }
+    },
+    "native_layer": {
+      "type": "object",
+      "description": "Whether the person's own way-of-working file (~/.skillworld/native/autopilots/<slug>.json) was followed, and the rule ids it applied. Ids only.",
+      "required": [
+        "used",
+        "changes_applied"
+      ],
+      "properties": {
+        "used": {
+          "type": "boolean"
+        },
+        "changes_applied": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        }
+      }
     }
   }
 }

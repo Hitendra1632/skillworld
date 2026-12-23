@@ -1,7 +1,7 @@
 {
- "autopilots": 66,
+ "autopilots": 67,
  "errors": 0,
- "warnings": 128,
+ "warnings": 129,
  "findings": [
   {
    "level": "WARN",
@@ -366,6 +366,12 @@
   {
    "level": "WARN",
    "autopilot": "investor-update",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "keep-my-skills-native",
    "code": "no-path",
    "message": "in no path in paths.json"
   },

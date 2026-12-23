@@ -11,6 +11,8 @@ Deploy your app, check its security, speed up slow queries and cut your cloud bi
 
 Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: GitHub (`github`), Vercel, Netlify, Cloudflare or AWS (`hosting-cli`), Sentry (`sentry`), AWS (`cloud-aws`), Your database (read-only) (`database`), Cloud billing CSV export (`billing-export`), Your Terraform repo (`terraform-repo`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
 
+**Step 0.5, your way of working:** follow each autopilot's step 0.5; `known_inputs` and `output_dir` carry across stages.
+
 ## Rules
 
 1. **Start:** if `./run-in-production-end-to-end/STATE.md` exists, read it first and offer to resume ("You're at stage N of 4. Continue?"). Never rely on chat memory.

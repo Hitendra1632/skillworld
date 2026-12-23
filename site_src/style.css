@@ -246,3 +246,12 @@ section.sec{margin:36px 0;padding:24px 22px 26px;background:var(--tint);border:1
 }
 .secget{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 4px}.secget span{color:var(--mut);font-size:.9rem}.secget a span{color:inherit;font-size:inherit}
 .secget .btn{padding:9px 16px;font-size:.92rem}.secget .btn svg{width:15px;height:15px}
+
+/* Make it yours */
+.learns{margin:0;font-size:.85rem;color:var(--mut)}
+.exh{margin:36px 0 6px}
+.diff{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-height:420px;overflow:auto;font:500 .85rem/1.6 ui-monospace,Menlo,monospace;margin:12px 0}
+.diff span{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff .add{color:var(--ink);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.diff .del{color:var(--ink);background:var(--acc-soft);text-decoration:line-through}
+.diff .gap{color:var(--mut)}

@@ -11,6 +11,8 @@ Take a rough idea through requirements, validation, customer interviews, competi
 
 Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: Notion (`notion`), Notion, Linear or Todoist (`task-tool`), PostHog (`posthog`), Google Drive (`google-drive`), Google Analytics (`google-analytics`), HubSpot (`hubspot`), Stripe (`stripe`), Xero or QuickBooks export (`accounting-export`), Google Sheets (`google-sheets`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
 
+**Step 0.5, your way of working:** follow each autopilot's step 0.5; `known_inputs` and `output_dir` carry across stages.
+
 ## Rules
 
 1. **Start:** if `./start-and-validate-end-to-end/STATE.md` exists, read it first and offer to resume ("You're at stage N of 5. Continue?"). Never rely on chat memory.

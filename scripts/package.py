@@ -4,7 +4,7 @@
 Each ZIP has a single top-level folder named exactly like the skill's `name:` field,
 which is what the Claude app's "upload a skill" needs. Skills with risk flags are skipped.
 
-Writes dist/zips/<name>.zip and data/downloads.json.
+Writes dist/zips/<name>.zip and data/downloads.json, and dist/native.zip (Native skills, from native/).
 Usage: python3 scripts/package.py [--repo owner/name] [--tag skills-latest]
 """
 import argparse, hashlib, json, os, re, sys, zipfile
@@ -57,7 +57,7 @@ def build(zpath, name, kept):
             zi = zipfile.ZipInfo(arc, (2020, 1, 1, 0, 0, 0))   # fixed time: same input, same bytes
             zi.compress_type = zipfile.ZIP_DEFLATED
             zi.external_attr = (0o755 if os.access(p, os.X_OK) else 0o644) << 16
-            z.writestr(zi, open(p, "rb").read())
+            with open(p, "rb") as f: z.writestr(zi, f.read())
 
 JUDGE_NAME = "autopilot-judge"
 JUDGE_MUST_SAY = ["Is this what you wanted? (yes / no, and why)", "cant_check", "autopilot-run.json", "separate subagent", "PASS only if every check"]
@@ -138,6 +138,20 @@ def build_connect():
     return info, []
 
 
+def build_native(src=None, out=None):
+    """Native skills (install.sh --native): one ZIP with a single top-level folder `native/`, holding the scripts and `native/skill/`.
+    Deterministic bytes. Returns (info, errors)."""
+    src = src or os.path.join(ROOT, "native")
+    out = out or os.path.join(ROOT, "dist", "native.zip")
+    missing = [n for n in ("native.py", "merge.py", "skill/SKILL.md", "skill/README.md") if not os.path.isfile(os.path.join(src, n))]
+    if missing: return None, [f"native/{n} is missing" for n in missing]
+    with open(os.path.join(src, "skill", "SKILL.md"), encoding="utf-8") as f: text = f.read()
+    if not re.search(r"^name:\s*skillworld-native\s*$", text, re.M): return None, ["native/skill/SKILL.md frontmatter name must be skillworld-native"]
+    build(out, "native", [f for f in files_of(src) if not f[0].endswith(".pyc") and os.path.basename(f[0]) != ".DS_Store"])
+    with open(out, "rb") as f: blob = f.read()
+    return dict(name="skillworld-native", zip_file=out, bytes=len(blob), sha256=hashlib.sha256(blob).hexdigest()), []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="Hitendra1632/skillworld")
@@ -188,6 +202,11 @@ def main():
     if cerrs:
         for e in cerrs: print("ERROR connect:", e)
         sys.exit(1)
+    ninfo, nerrs = build_native()
+    if nerrs:
+        for e in nerrs: print("ERROR native:", e)
+        sys.exit(1)
+    print(f"Native skills packaged ({ninfo['bytes']} bytes)")
     for r in built:
         if r["dropped_files"]: print("  trimmed", r["name"], "dropped", len(r["dropped_files"]), "files")
         if r["bytes"] > 5 * 1024 * 1024: print("  note: large ZIP", r["name"], r["bytes"] // 1024, "KB")

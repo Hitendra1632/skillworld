@@ -265,16 +265,15 @@
  },
  {
   "name": "eval-plan",
-  "one_liner": "Run a private experiment within its approved budget, or check an eval before publishing numbers",
-  "who_its_for": "See the description",
-  "try_this": "Use the eval-plan skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Plans an AI model experiment within budget, or checks one before publishing numbers.",
+  "who_its_for": "People comparing AI models or prompts",
+  "try_this": "Plan an eval comparing two models on my task, and tell me the cost.",
+  "you_get": "A written plan, a dry run, a cost check and results beside a baseline.",
   "needs": [
-   "code execution"
+   "a terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "e839b44c40d1513a8725cbb5b9d4b858890e19a59a65f09e8ef26a9432bcde76",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "e839b44c40d1513a8725cbb5b9d4b858890e19a59a65f09e8ef26a9432bcde76"
  },
  {
   "name": "checkpoint-promotion",
@@ -554,16 +553,15 @@
  },
  {
   "name": "ui-ux-pro-max",
-  "one_liner": "UI/UX design intelligence for web, mobile, and desktop",
-  "who_its_for": "See the description",
-  "try_this": "Use the ui-ux-pro-max skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Searchable design guidance for building and reviewing web and app interfaces.",
+  "who_its_for": "Developers and designers working on interfaces",
+  "try_this": "Suggest a design system for my booking app, then review its main screen.",
+  "you_get": "Style, colour and font recommendations with usability checks.",
   "needs": [
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df",
-  "auto": true
+  "source_hash": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df"
  },
  {
   "name": "ui-styling",
@@ -768,8 +766,7 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "fc3e4794bef9803a27457a3f6c3c5b2392dea4c6f5852f16d4f2ec940482bc9e",
-  "stale": true
+  "source_hash": "7115ea55a1cbcf0571fd781cb33ff7ecf3b87f63f04886ef62d80df8aeea89db"
  },
  {
   "name": "canvas-design",
@@ -788,13 +785,12 @@
   "one_liner": "Turns a finished design into production-quality HTML and CSS.",
   "who_its_for": "Web developers and designers",
   "try_this": "Build the design: turn this mockup into HTML and CSS.",
-  "you_get": "Production-ready HTML and CSS.",
+  "you_get": "HTML and CSS whose text reflows as the screen size changes.",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "f23ffa2ac6587ffd0d53fdf1566350c6d4656a78991a7c5aa57b6dbe36e10a88",
-  "stale": true
+  "source_hash": "0720c7279162de1ea266abdb453ecc1f102becfb8300a00beb01179e2d76718b"
  },
  {
   "name": "apple-design",
@@ -849,13 +845,12 @@
   "one_liner": "Generates several design variants and collects your feedback to refine them.",
   "who_its_for": "Designers and founders",
   "try_this": "Explore design variants for <screen or page> and let me compare them.",
-  "you_get": "A comparison board of design variants.",
+  "you_get": "A comparison board of design variants, refined until you approve one.",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "2e29182677dc5d049c48c9b62b2d19a14d9a250969a1e295d5470205ba00267d",
-  "stale": true
+  "source_hash": "682c22a4b17f4f23aebf785be9b61fde9f0711c3b771e999a915b534125063ca"
  },
  {
   "name": "hallmark",
@@ -2609,16 +2604,15 @@
  },
  {
   "name": "ios-fix",
-  "one_liner": "Find and fix bugs in an iOS app on its own.",
+  "one_liner": "Finds and fixes iOS app bugs, after first reproducing them.",
   "who_its_for": "iOS developers",
   "try_this": "Fix this iOS bug: <describe bug>.",
-  "you_get": "A patched iOS app.",
+  "you_get": "A small code fix, checked on the device, with a regression test.",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "cdfdabda3c9b0645d310fe2a1efac4aafb6583e14e8f61808f4e080808d879a8",
-  "stale": true
+  "source_hash": "4214448dc6cdd9c09b13b1dc1d11c2433a4eba778939f4a82e389d1ba6273f71"
  },
  {
   "name": "expo-app-clip",
@@ -3673,16 +3667,16 @@
  },
  {
   "name": "seo-image-gen",
-  "one_liner": "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product…",
-  "who_its_for": "See the description",
-  "try_this": "Use the seo-image-gen skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Generates search and social images, such as link previews and blog headers.",
+  "who_its_for": "Website owners and marketers",
+  "try_this": "Make a social preview image for my blog post about <topic>.",
+  "you_get": "Generated images sized for the use, with an image checklist.",
   "needs": [
-   "code execution"
+   "a terminal",
+   "an image generation connection"
   ],
   "level": "intermediate",
-  "source_hash": "c7e4f7e8e6eede6d99c47d7a446815b5737137494583e1401b1a9b48aafbf3a5",
-  "auto": true
+  "source_hash": "c7e4f7e8e6eede6d99c47d7a446815b5737137494583e1401b1a9b48aafbf3a5"
  },
  {
   "name": "seo-geo",

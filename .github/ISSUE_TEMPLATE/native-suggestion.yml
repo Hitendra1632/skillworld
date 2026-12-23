@@ -1,0 +1,36 @@
+name: Native suggestion
+description: A change that worked for one person for a month and might help everyone
+title: "Native suggestion: <skill> / <operation>"
+labels: ["native-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public. Only the kind of change, the rule in general words and the numbers.
+        No files, quotes, project names, paths, links or personal details.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or autopilot
+    validations:
+      required: true
+  - type: input
+    id: op
+    attributes:
+      label: Kind of change
+      description: replace, add-before, add-after, remove, description, note, or an autopilot setting
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule, in general words
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Improvement
+      description: How long it has been live, and corrections per use before and after
+    validations:
+      required: true

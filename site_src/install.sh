@@ -2,13 +2,14 @@
 # skillworld installer for Claude Code (macOS / Linux)
 #   curl -fsSL __BASE__/install.sh | bash -s -- <skill> [<skill> ...]
 # (--recipe and --list-recipes still work: they are the old names of --autopilot and --list-autopilots)
-# Options: --list  --bundle <name>  --autopilot <slug>  --list-autopilots  --flow <slug>  --list-flows  --path <slug>  --list-paths  --section <name>  --all  --project  --force  --help
+# Options: --list  --bundle <name>  --autopilot <slug>  --list-autopilots  --flow <slug>  --list-flows  --path <slug>  --list-paths  --section <name>  --all  --native  --project  --force  --help
 # Installs into ~/.claude/skills (or ./.claude/skills with --project). Never uses sudo.
+# A skill you have made your own (it has a .native/ folder) keeps your changes when you reinstall it.
 set -euo pipefail
 
 BASE="${SKILLWORLD_BASE:-__BASE__}"
 DEST="$HOME/.claude/skills"
-FORCE=0; MODE=skills; BUNDLE=""; AUTOPILOT=""; FLOW=""; PATHSLUG=""; SLUGS=()
+FORCE=0; NATIVE=0; MODE=skills; BUNDLE=""; AUTOPILOT=""; FLOW=""; PATHSLUG=""; SLUGS=()
 
 say()  { printf '%s\n' "$*"; }
 fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
@@ -26,6 +27,7 @@ usage() {
   say "  install.sh --list-paths            show the paths"
   say "  install.sh --section <name>        install every autopilot in one section of the site"
   say "  install.sh --all                   install the whole catalogue"
+  say "  install.sh --native                install Native skills: skillworld learns how you work, on this computer only"
   say "  install.sh --project <skill>       install into ./.claude/skills (this project only)"
   say "  install.sh --force <skill>         replace a skill that is already installed"
 }
@@ -34,6 +36,7 @@ LIST=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --force) FORCE=1 ;;
+    --native) NATIVE=1 ;;
     --project) DEST="$PWD/.claude/skills" ;;
     --list) MODE=list ;;
     --all) MODE=all ;;
@@ -67,7 +70,7 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 curl -fsSL "$BASE/downloads/checksums.txt" -o "$TMP/checksums.txt" || fail "could not reach $BASE"
 
 if [ "$MODE" = list ]; then
-  awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | grep -v '^autopilots/' | grep -v '^recipes/' | grep -v '^flows/' | sed 's/\.zip$//' | sort
+  awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | grep -v '^autopilots/' | grep -v '^recipes/' | grep -v '^flows/' | grep -v '^native\.zip$' | sed 's/\.zip$//' | sort
   exit 0
 fi
 if [ "$MODE" = listautopilots ] || [ "$MODE" = autopilot ]; then
@@ -95,21 +98,108 @@ fi
 
 INSTALLED=0; SKIPPED=0
 
-# Unpack one verified zip: every top-level folder becomes a skill folder under $DEST.
-unpack() {
-  local zip="$1" ex="$TMP/ex.$RANDOM"
-  mkdir -p "$ex"
+# A Python 3.9+ that actually runs, if there is one (only Native skills needs it).
+PY=""
+for p in python3 python; do
+  if "$p" -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then PY="$p"; break; fi
+done
+
+# Where the Native skills tool lives, if it is installed (this folder first, then your home folder).
+native_tool() {
+  local d
+  for d in "$DEST" "$HOME/.claude/skills"; do
+    [ -f "$d/skillworld-native/scripts/merge.py" ] && { printf '%s' "$d/skillworld-native/scripts"; return 0; }
+  done
+  return 0
+}
+
+# Your own changes live in <skill>/.native. Carry them into the new copy and rebuild SKILL.md from them.
+# Prints the number of changes that no longer fit. Fails if it cannot rebuild.
+rebuild_native() {
+  [ -n "$PY" ] || return 1
+  "$PY" - "$1" "$(native_tool)" "$2" <<'PYEOF'
+import hashlib, json, os, sys, time
+d, tool, name = sys.argv[1:4]
+nd = os.path.join(d, ".native")
+def read(p):
+    try:
+        with open(p, "rb") as f: return f.read()
+    except OSError: return b""
+new = read(os.path.join(d, "SKILL.md"))
+sha = hashlib.sha256(new).hexdigest()
+os.makedirs(os.path.join(nd, "upstream"), exist_ok=True)
+with open(os.path.join(nd, "upstream", "SKILL.md"), "wb") as f: f.write(new)
+try: info = json.loads(read(os.path.join(nd, "upstream.json")).decode("utf-8"))
+except ValueError: info = {}
+info["slug"] = info.get("slug") or name
+info["source_hash"] = sha
+info["installed"] = time.strftime("%Y-%m-%d")
+with open(os.path.join(nd, "upstream.json"), "w") as f: json.dump(info, f, indent=1)
+overlay = read(os.path.join(nd, "overlay.md")).decode("utf-8")
+if info.get("reverted"):
+    sys.exit(print(0))
+if not tool:
+    sys.exit(1 if "native:change" in overlay else print(0))
+sys.dont_write_bytecode = True
+sys.path.insert(0, tool)
+import merge, review
+good, red = review.safe_overlay(overlay, new.decode("utf-8"))
+text, conflicts = merge.merge(new.decode("utf-8"), good, info["slug"], sha)
+with open(os.path.join(d, "SKILL.md"), "wb") as f: f.write(text.encode("utf-8"))
+print(len(conflicts) + len(red))
+PYEOF
+}
+
+# Put one unpacked skill folder into $DEST. A reinstall never loses your own changes.
+place() {
+  local dir="${1%/}" name="$2" old="$DEST/$2" conflicts="" bak
+  if [ -e "$old" ] && [ "$FORCE" -ne 1 ]; then
+    say "  skipped $name (already installed; add --force to replace)"; SKIPPED=$((SKIPPED+1)); return 0
+  fi
+  rm -rf "$dir/.native"
+  bak="$DEST/.$name.before-reinstall"
+  # An earlier reinstall that was cut off may have left the only copy of your changes here.
+  if [ -d "$bak/.native" ] && [ ! -d "$old/.native" ]; then rm -rf "$old"; mv "$bak" "$old"; fi
+  if [ -d "$old/.native" ]; then
+    cp -R "$old/.native" "$dir/.native"
+    if ! conflicts="$(rebuild_native "$dir" "$name")"; then
+      conflicts=""
+      if grep -q 'native:change' "$old/.native/overlay.md" 2>/dev/null; then
+        cp "$old/SKILL.md" "$dir/SKILL.md"
+        say "  note: $name kept your tailored SKILL.md. Run: skillworld native rebuild $name"
+      fi
+    fi
+  fi
+  rm -rf "$bak"
+  if [ -e "$old" ]; then mv "$old" "$bak"; fi
+  mv "$dir" "$old"
+  rm -rf "$bak"
+  say "  installed $name"; INSTALLED=$((INSTALLED+1))
+  if [ -d "$old/.native" ]; then say "  kept your own changes to $name"; fi
+  if [ -n "$conflicts" ] && [ "$conflicts" != 0 ]; then
+    say "  $conflicts of your changes no longer fit the new $name. Nothing was deleted. See: skillworld native review"
+    local tool; tool="$(native_tool)"
+    if [ -n "$tool" ] && [ -f "$tool/native.py" ]; then "$PY" "$tool/native.py" rebuild "$name" </dev/null >/dev/null 2>&1 || true; fi
+  fi
+}
+
+# Unpack one verified zip into a temporary folder and print that folder.
+extract() {
+  local zip="$1" ex
+  ex="$(mktemp -d "$TMP/ex.XXXXXX")"
   if unzip -Z1 "$zip" | grep -qE '(^/|(^|/)\.\.(/|$))'; then fail "unsafe path inside $zip"; fi
   unzip -q "$zip" -d "$ex"
+  printf '%s' "$ex"
+}
+
+# Every top-level folder of a verified zip becomes a skill folder under $DEST.
+unpack() {
+  local ex dir
+  ex="$(extract "$1")"
   mkdir -p "$DEST"
   for dir in "$ex"/*/; do
     [ -d "$dir" ] || continue
-    local name; name="$(basename "$dir")"
-    if [ -e "$DEST/$name" ] && [ "$FORCE" -ne 1 ]; then
-      say "  skipped $name (already installed; add --force to replace)"; SKIPPED=$((SKIPPED+1)); continue
-    fi
-    rm -rf "${DEST:?}/$name"; mv "$dir" "$DEST/$name"
-    say "  installed $name"; INSTALLED=$((INSTALLED+1))
+    place "$dir" "$(basename "$dir")"
   done
 }
 
@@ -121,8 +211,38 @@ fetch() {
   curl -fsSL "$BASE/downloads/$rel" -o "$out" || { say "  download failed: $rel"; return 1; }
   got="$(sha "$out")"
   [ "$got" = "$want" ] || fail "checksum mismatch for $rel (expected $want, got $got). Nothing was installed from it."
-  unpack "$out"
+  if [ "$rel" = native.zip ]; then install_native "$out"; else unpack "$out"; fi
 }
+
+# Native skills: the skill folder (with its scripts) plus a small "skillworld" command in ~/.skillworld/bin.
+install_native() {
+  local ex src stage tool bin="$HOME/.skillworld/bin"
+  ex="$(extract "$1")"; src="$ex/native"; stage="$ex/skillworld-native"
+  [ -f "$src/skill/SKILL.md" ] || fail "native.zip has no skill in it; nothing was installed from it"
+  cp -R "$src/skill" "$stage"
+  mkdir -p "$stage/scripts" "$DEST"
+  ( cd "$src" && for f in *; do [ "$f" = skill ] || cp -R "$f" "$stage/scripts/"; done )
+  place "$stage" skillworld-native
+  tool="$DEST/skillworld-native/scripts/native.py"
+  mkdir -p "$bin"
+  {
+    printf '#!/usr/bin/env bash\n# skillworld native <command>\n'
+    printf '[ "${1:-}" = native ] || { echo "Usage: skillworld native <command>" >&2; exit 2; }\nshift\n'
+    printf 'exec %q %q "$@"\n' "$PY" "$tool"
+  } > "$bin/skillworld"
+  chmod +x "$bin/skillworld"
+  say ""
+  say "Native skills is ready. First run:  $bin/skillworld native init"
+  say "To type just 'skillworld', add this line to your shell profile yourself (the installer never edits it):"
+  say '  export PATH="$HOME/.skillworld/bin:$PATH"'
+}
+
+if [ "$NATIVE" = 1 ]; then
+  [ -n "$PY" ] || fail "--native needs Python 3.9 or newer (python3)"
+  say "Installing Native skills into $DEST"
+  fetch native.zip || exit 1
+  if [ "$MODE" = skills ] && [ ${#SLUGS[@]} -eq 0 ]; then say ""; say "Done: $INSTALLED installed, $SKIPPED skipped."; exit 0; fi
+fi
 
 case "$MODE" in
   bundle) say "Installing bundle $BUNDLE into $DEST"; fetch "bundles/$BUNDLE.zip" || exit 1 ;;
@@ -130,7 +250,7 @@ case "$MODE" in
           while read -r name; do
             [ "$name" = "bundles" ] && continue
             fetch "$name.zip" || true
-          done < <(awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | grep -v '^autopilots/' | grep -v '^recipes/' | grep -v '^flows/' | sed 's/\.zip$//') ;;
+          done < <(awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | grep -v '^autopilots/' | grep -v '^recipes/' | grep -v '^flows/' | grep -v '^native\.zip$' | sed 's/\.zip$//') ;;
   autopilot) [[ "$AUTOPILOT" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "'$AUTOPILOT' is not a valid autopilot name (try --list-autopilots)"
           line="$(awk -F'\t' -v r="$AUTOPILOT" '$1==r' "$TMP/autopilots.tsv")"
           [ -n "$line" ] || fail "no autopilot called $AUTOPILOT (try --list-autopilots)"
@@ -177,6 +297,7 @@ case "$MODE" in
           say "Installing into $DEST"
           for s in "${SLUGS[@]}"; do
             [[ "$s" =~ ^[a-z0-9][a-z0-9._-]*$ ]] || { say "  skipped '$s' (not a valid skill name)"; continue; }
+            [ "$s" != native ] || { say "  to install Native skills use --native"; continue; }
             fetch "$s.zip" || true
           done ;;
 esac

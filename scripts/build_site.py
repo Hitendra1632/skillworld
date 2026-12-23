@@ -5,7 +5,7 @@ Inputs : data/*.json, CHANGELOG.md, curation.json, dist/zips, dist/packs, skills
 Outputs: site/index.html, site/skills/<slug>/index.html, site/downloads/*.zip (+ bundles, checksums.txt),
          site/install.sh, site/install.ps1, site/skills.json, site/sitemap.xml, site/robots.txt
 """
-import ast, datetime as dt, fnmatch, hashlib, html, json, os, re, shutil, zipfile
+import ast, datetime as dt, difflib, fnmatch, hashlib, html, json, os, re, shutil, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -466,6 +466,54 @@ def start_line(slug, label=None):
     return (f'<div class="cmd sm"><code>{E(t)}</code><button type="button" data-copy="{E(t)}" aria-label="Copy the start line {E(t)}">{I_COPY}<span>Copy</span></button></div>')
 
 
+LEARNS = "Can learn your way of working"
+# The "Make it yours" example: one skill ship-a-feature uses, and three habits. The result is produced by native/merge.py at build time.
+EXAMPLE_SKILL = os.path.join("skills", "engineering", "test-driven-development", "SKILL.md")
+EXAMPLE_OVERLAY = """<!-- native:change id=pkg-manager op=replace rule=uses-pnpm -->
+**Replace** `npm test` → `pnpm test`
+
+<!-- native:change id=rerun-tests op=add-after anchor="## Verification Checklist" rule=always-reruns-tests -->
+**Add after "## Verification Checklist"**: Before you say the work is done, run the full test suite one more time and show the result.
+
+<!-- native:change id=pr-first op=note rule=pr-not-push -->
+**Note**: Open a pull request. Do not push to main.
+"""
+
+
+def native_example():
+    """What really changes: the diff between the catalogue SKILL.md and native/merge.py's output. '' if the skill moved on."""
+    path = os.path.join(ROOT, EXAMPLE_SKILL)
+    if not os.path.exists(path): return ""
+    sys.path.insert(0, os.path.join(ROOT, "native")); sys.dont_write_bytecode = True
+    import merge
+    up = open(path, encoding="utf-8").read()
+    new, conflicts = merge.merge(up, EXAMPLE_OVERLAY, "test-driven-development", hashlib.sha256(up.encode()).hexdigest())
+    if conflicts: return ""
+    rows = []
+    for line in list(difflib.unified_diff(up.splitlines(), new.splitlines(), n=0, lineterm=""))[2:]:
+        if line.startswith("@@"): rows.append('<span class="gap">⋯</span>')
+        elif line[1:].strip(): rows.append(f'<span class="{"add" if line[0] == "+" else "del"}">{E(line[0] + " " + line[1:])}</span>')
+    return "".join(rows)
+
+
+def yours_section():
+    ex = native_example()
+    example = ('<h3 class="exh">A real before and after</h3><p class="note">Ship a feature, for someone who uses pnpm, opens pull requests and always re-runs the tests. '
+               'This is one of its skills, test-driven-development: lines marked − are the catalogue version, lines marked + are yours.</p>'
+               f'<pre class="diff" tabindex="0" aria-label="What changes in the skill">{ex}</pre>'
+               '<p class="note">The catalogue copy is kept next to yours, and <code>skillworld native revert test-driven-development</code> puts it back.</p>') if ex else ""
+    steps = "".join(f'<div class="step"><h3>{h}</h3><p>{p}</p></div>' for h, p in (
+        ("It notices how you work", "Observe: it reads your corrections in Claude Code, your autopilot run files and your project files. A habit counts only after you showed it 3 times."),
+        ("It rewrites your skills, you approve", "Tailor: the AI proposes small changes to your installed skills and autopilots. A judge compares old and new, and you say yes or no to each."),
+        ("It keeps them fitted", "A daily autopilot brings in catalogue updates and re-applies your changes. Run it yourself, or schedule it if you say yes.")))
+    return ('<section id="yours"><div class="wrap"><p class="eyebrow">Make it yours</p><h2>Skills that learn how you work.</h2>'
+            '<p class="lead"><b>Runs only on your computer. Nothing is uploaded. Every change is shown to you first. One command undoes it.</b></p>'
+            '<p class="note">The rewriting is done by the AI you already use, and the only download is the public skillworld catalogue.</p>'
+            f'<div class="steps">{steps}</div>{example}<p>Install it (Claude Code):</p>{cmd("curl -fsSL " + BASE + "/install.sh | bash -s -- --native")}'
+            f'<p class="note">Then run <code>skillworld native init</code>. <a href="{REPO}/blob/main/INSTALL.md#make-your-skills-native">All the commands</a> · '
+            f'<a href="{REPO}/blob/main/docs/PLATFORMS.md#native-skills-what-works-where">What works where</a></p></div></section>')
+
+
 def autopilot_card(rc, root="", dup=False, today=""):
     """One card: title, what you get, skills used (in order), the honest health line and the copy-paste start line."""
     used = list(dict.fromkeys(s["skill"] for s in rc["steps"]))
@@ -478,6 +526,7 @@ def autopilot_card(rc, root="", dup=False, today=""):
             f'{chips_line(rc)}'
             f'<div class="used"><span class="lbl">Skills used</span><ul class="chain" aria-label="Skills used, in order">{chain}</ul></div>'
             f'<div class="rmeta"><span>{len(rc["steps"])} steps</span><span>about {E(rc["time_estimate"])}</span><span>Free</span></div>{health_line(rc["slug"])}'
+            f'<p class="learns">{LEARNS}</p>'
             f'{start_line(rc["slug"])}'
             f'<a class="btn" href="{root}autopilots/{rc["slug"]}/#get">Get this autopilot</a></article>')
 
@@ -653,6 +702,10 @@ def main():
                 dst = os.path.join(SITE, "downloads", rel); shutil.copy(src, dst); sums.append((sha(dst), rel))
         ftsv.append("\t".join([f["slug"], f"{f['title']}: {f['one_liner']}", " ".join(f["install_items"]), f["first_prompt"]]))
     open(os.path.join(SITE, "downloads", "flows.tsv"), "w").write("\n".join(ftsv) + "\n")
+    # Native skills (install.sh --native).
+    nsrc = os.path.join(ROOT, "dist", "native.zip")
+    assert os.path.exists(nsrc), "native.zip is missing: run scripts/package.py first"
+    ndst = os.path.join(SITE, "downloads", "native.zip"); shutil.copy(nsrc, ndst); sums.append((sha(ndst), "native.zip"))
     scz = os.path.join(ROOT, "dist", "scout", "skill-scout.zip")
     if os.path.exists(scz):
         dst = os.path.join(SITE, "downloads", "skill-scout.zip"); shutil.copy(scz, dst); sums.append((sha(dst), "skill-scout.zip"))
@@ -751,6 +804,7 @@ def main():
 <div class="steps"><div class="step"><div class="art" aria-hidden="true"><div class="mock-search">{svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 16)} /autopilot brand-kit<b></b></div></div><h3>Pick one</h3><p>Choose the job, add the autopilot once, then paste its start line. It asks what you can connect (optional), so it uses your real data.</p></div>
 <div class="step"><div class="art" aria-hidden="true"><div class="mock-tog">judge <i></i></div></div><h3>It runs, a judge checks it</h3><p>Claude runs the skills in order and saves your files. A separate judge tests every “done when” check with evidence, and reruns what fails.</p></div>
 <div class="step"><div class="art" aria-hidden="true"><div class="mock-dl">{svg('<path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/>')}</div></div><h3>Failures make it better</h3><p>If a check still fails, you can send a private-by-default report. Three or more of the same failure open a proposed fix, and the owner approves every change.</p></div></div></div></section>
+{yours_section()}
 <section id="browse"><div class="wrap"><p class="eyebrow">Under the hood</p><h2>Or browse all {len(recs)} single skills.</h2><p class="lead">Every autopilot is made of these. Add one on its own if you only need a single job done.</p><div class="tiles">{tiles}</div></div></section>
 <section id="list" class="tight"><div class="wrap"><h2 id="listtitle">All skills</h2>
 <div class="pills" id="pills" role="group" aria-label="Category">{pills}</div><div class="pills sub" id="subs" role="group" aria-label="Sub-category" hidden></div>

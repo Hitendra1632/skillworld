@@ -225,3 +225,15 @@ Sources (all checked 2026-12-19):
 - Use only features each platform documents: cron/cloud tasks for Claude Code, scheduled tasks for Claude app and ChatGPT; everything else is manual.
 - Always end a stage with a "next step" line telling the person exactly what to say or run, and when to come back.
 - Ship per-platform install notes (plugin, `.agents/skills/`, extension, Project) rather than one universal package.
+
+## Native skills: what works where
+
+Native skills change your installed skills to fit how you work. Everything it learns stays on your computer.
+
+| Where you run it | What works |
+|---|---|
+| Claude Code | Everything: learns from your sessions, run files and project files; proposes, judges and applies changes; daily run |
+| Codex and Gemini CLI | Autopilots look for your personal layer in `~/.skillworld/native/`. The `skillworld native` tool only tailors skills in `.claude/skills` (your home folder or the current project), not in `~/.agents/skills` or `~/.gemini/skills`. It learns from run files and project files, not from your chats |
+| Claude app and ChatGPT | Say "remember this for next time", and carry your profile over with `skillworld native export`. It does not read your chats |
+
+We did not check the current documentation of Codex or Gemini CLI for where they keep session transcripts, so reading transcripts is off for them. The installer and tests are built around Claude Code; Native skills has not been tried inside the other tools.

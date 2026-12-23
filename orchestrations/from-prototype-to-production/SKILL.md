@@ -11,6 +11,8 @@ Take a working prototype to a tested feature, a live deployment, a security chec
 
 Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: GitHub (`github`), Sentry (`sentry`), Notion, Linear or Todoist (`task-tool`), Vercel, Netlify, Cloudflare or AWS (`hosting-cli`), Expo / EAS (`expo-eas`), App Store Connect (`app-store-connect`), Google Play Console (`google-play`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
 
+**Step 0.5, your way of working:** follow each autopilot's step 0.5; `known_inputs` and `output_dir` carry across stages.
+
 ## Rules
 
 1. **Start:** if `./from-prototype-to-production/STATE.md` exists, read it first and offer to resume ("You're at stage N of 4. Continue?"). Never rely on chat memory.
