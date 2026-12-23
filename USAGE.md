@@ -22,8 +22,6 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| market-and-grow-end-to-end-workflow.zip | 2 | 2 | 2 |
-| start-and-validate-end-to-end-workflow.zip | 1 | 1 | 1 |
 | build-software-end-to-end-workflow.zip | 0 | 0 | 0 |
 | codebase-health-workflow.zip | 0 | 0 | 0 |
 | content-engine-workflow.zip | 0 | 0 | 0 |
@@ -32,6 +30,8 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | flow-codebase-health.zip | 0 | 0 | 0 |
 | flow-content-engine.zip | 0 | 0 | 0 |
 | flow-first-ten-customers.zip | 0 | 0 | 0 |
+| flow-freelance-launch.zip | 0 | 0 | 0 |
+| flow-from-prototype-to-production.zip | 0 | 0 | 0 |
 
 ## Top packs
 

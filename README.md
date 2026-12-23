@@ -397,7 +397,7 @@ Every skill here belongs to its upstream author and keeps its upstream license. 
 
 ## The final set (334 skills)
 
-_Last updated 2026-12-23 · 8352 skills scored from 92 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
+_Last updated 2026-12-23 · 8353 skills scored from 92 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
 
 
 <details><summary><b>Mobile Development</b> — 20 skills</summary>

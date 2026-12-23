@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23
+
+- 1 new skills found upstream
+
 ## 2026-12-24
 
 - Native skills: skillworld now learns how you work, on your own computer, and rewrites your installed skills and autopilots to fit, with your approval. A new autopilot keeps them fitted every day.
