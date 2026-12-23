@@ -254,6 +254,32 @@ def used_in(r, in_autopilots, root):
     return f'<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Used in these autopilots</h3><ul class="news">{li}</ul></div>'
 
 
+def section_plugin(path, sid, title, rs):
+    """One Claude plugin ZIP holding every autopilot of a section: conductors, the judge, the connect helper and each skill once.
+    Merged from the ZIPs already built (same files, same licences). Deterministic bytes. Returns the number of skills inside."""
+    cdir = os.path.join(ROOT, "dist", "autopilots", "conductors")
+    zips = [os.path.join(ROOT, r["conductor_zip"]) for r in rs] + [os.path.join(cdir, "autopilot-judge.zip"), os.path.join(cdir, "autopilot-connect.zip")]
+    zips += [os.path.join(ROOT, "dist", "zips", n + ".zip") for n in sorted({n for r in rs for n in r["skills"]})]
+    files = {".claude-plugin/plugin.json": (json.dumps({"name": f"skillworld-{sid}", "version": "1.0.0", "description": f"{title}: {len(rs)} skillworld autopilots and the skills they use."[:200],
+                                                        "author": {"name": "skillworld", "url": BASE}}, indent=2).encode(), 0o644 << 16)}
+    for z in zips:
+        with zipfile.ZipFile(z) as src:
+            for i in src.infolist():
+                if not i.is_dir(): files["skills/" + i.filename] = (src.read(i), i.external_attr)
+    size = sum(len(d) for d, _ in files.values())
+    assert len(files) <= 5000 and size <= 200 * 1024 * 1024, f"section {sid} is over the Claude plugin upload limit: {len(files)} files, {size} bytes"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as out:
+        for name in sorted(files):
+            zi = zipfile.ZipInfo(name, (2020, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; zi.external_attr = files[name][1]
+            out.writestr(zi, files[name][0])
+    return len(zips)
+
+def section_get(sid, rs, root):
+    n = len(rs)
+    return (f'<div class="secget"><a class="btn" data-dl href="{root}downloads/sections/{sid}.zip" download>{I_DL}<span>Download all {n} autopilots</span></a>'
+            f'<span>One plugin file. In Claude: Plugins, Add, Upload plugin.</span></div>')
+
 def autopilot_install(rc, root):
     uid = "r-" + rc["slug"]
     winps = cmd("irm " + BASE + "/install.ps1 -OutFile install.ps1; .\\install.ps1 -Autopilot " + rc["slug"])
@@ -609,6 +635,11 @@ def main():
     open(os.path.join(SITE, "downloads", "autopilots.tsv"), "w").write("\n".join(tsv) + "\n")
     open(os.path.join(SITE, "downloads", "recipes.tsv"), "w").write("\n".join(tsv) + "\n")   # old name, same list
     _paths = J("data/paths.json") if os.path.exists(os.path.join(ROOT, "data/paths.json")) else []
+    stsv = []
+    for sid, title, _, rs in plan_sections(autopilots)[0]:
+        dst = os.path.join(SITE, "downloads", "sections", sid + ".zip"); section_plugin(dst, sid, title, rs); sums.append((sha(dst), f"sections/{sid}.zip"))
+        stsv.append("\t".join([sid, title, " ".join(r["slug"] for r in rs), "Run any autopilot, for example: " + rs[0]["first_prompt"]]))
+    open(os.path.join(SITE, "downloads", "sections.tsv"), "w").write("\n".join(stsv) + "\n")
     open(os.path.join(SITE, "downloads", "paths.tsv"), "w").write("\n".join("\t".join([pt["slug"], f"{pt['title']}: {pt['goal']} ({pt['total_time']})", " ".join(pt["autopilots"]), "Run " + pt["autopilots"][0] + " first, then " + ", then ".join(pt["autopilots"][1:])]) for pt in _paths) + "\n")
     ftsv = []
     for f in flows:
@@ -676,7 +707,7 @@ def main():
         for rc in autopilots:  # also_in: show in a second section too (hidden duplicates in search)
             if rc not in rs and sec_of.get(rc.get("also_in", [None])[0] if rc.get("also_in") else None) == sid:
                 cards += autopilot_card(rc, "", dup=True, today=today)
-        rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a><span class="seccount">{len(rs)}</span></h3><p class="sechelp">{E(helptxt)}</p><div class="rgrid">{cards}</div></section>'
+        rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a><span class="seccount">{len(rs)}</span></h3><p class="sechelp">{E(helptxt)}</p>{section_get(sid, rs, "")}<div class="rgrid">{cards}</div></section>'
     SIDE.update(secs=[(sid, t) for sid, t, _, _ in secs], sec_of={r["slug"]: sec_of.get(r.get("category"), "") for r in autopilots},
                 flows=[(f["slug"], f["title"]) for f in flows], count=len(autopilots))
     feat = [r for r in autopilots if r.get("featured")][:4]
@@ -821,7 +852,8 @@ def main():
         root = "../../"
         cards = "".join(autopilot_card(rc, root, today=today) for rc in rs)
         body = (f'<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}#autopilots">Autopilots</a> / {E(title)}</p>'
-                f'<div class="sp-head"><h1>{E(title)}</h1><p class="lead">{E(helptxt)}</p></div><div class="rgrid">{cards}</div>'
+                f'<div class="sp-head"><h1>{E(title)}</h1><p class="lead">{E(helptxt)}</p></div>{section_get(sid, rs, root)}'
+                f'<p class="note">Claude Code, all of them in one command:</p>{cmd("curl -fsSL " + BASE + "/install.sh | bash -s -- --section " + sid)}<div class="rgrid">{cards}</div>'
                 f'<p class="note" style="margin:30px 0 60px"><a href="{root}#autopilots">See every section</a> · <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a></p></div>')
         d = os.path.join(SITE, "autopilots", sid); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w").write(page(f"{title} autopilots · skillworld", helptxt, body, root, f"autopilots/{sid}/"))

@@ -2,7 +2,7 @@
 # skillworld installer for Claude Code (macOS / Linux)
 #   curl -fsSL __BASE__/install.sh | bash -s -- <skill> [<skill> ...]
 # (--recipe and --list-recipes still work: they are the old names of --autopilot and --list-autopilots)
-# Options: --list  --bundle <name>  --autopilot <slug>  --list-autopilots  --flow <slug>  --list-flows  --path <slug>  --list-paths  --all  --project  --force  --help
+# Options: --list  --bundle <name>  --autopilot <slug>  --list-autopilots  --flow <slug>  --list-flows  --path <slug>  --list-paths  --section <name>  --all  --project  --force  --help
 # Installs into ~/.claude/skills (or ./.claude/skills with --project). Never uses sudo.
 set -euo pipefail
 
@@ -24,11 +24,13 @@ usage() {
   say "  install.sh --list-flows            show the workflows"
   say "  install.sh --path <slug>           install every autopilot in a path (autopilots in order)"
   say "  install.sh --list-paths            show the paths"
+  say "  install.sh --section <name>        install every autopilot in one section of the site"
   say "  install.sh --all                   install the whole catalogue"
   say "  install.sh --project <skill>       install into ./.claude/skills (this project only)"
   say "  install.sh --force <skill>         replace a skill that is already installed"
 }
 
+LIST=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --force) FORCE=1 ;;
@@ -38,6 +40,7 @@ while [ $# -gt 0 ]; do
     --list-autopilots|--list-recipes) MODE=listautopilots ;;
     --list-flows) MODE=listflows ;;
     --list-paths) MODE=listpaths ;;
+    --section) shift; [ $# -gt 0 ] || fail "--section needs a name, for example launch-and-sell"; MODE=path; PATHSLUG="$1"; LIST=sections ;;
     --path) shift; [ $# -gt 0 ] || fail "--path needs a name, for example idea-to-first-customer"; MODE=path; PATHSLUG="$1" ;;
     --flow) shift; [ $# -gt 0 ] || fail "--flow needs a name, for example zero-to-launch"; MODE=flow; FLOW="$1" ;;
     --autopilot|--recipe) shift; [ $# -gt 0 ] || fail "--autopilot needs a name, for example launch-a-product"; MODE=autopilot; AUTOPILOT="$1" ;;
@@ -71,7 +74,7 @@ if [ "$MODE" = listautopilots ] || [ "$MODE" = autopilot ]; then
   curl -fsSL "$BASE/downloads/autopilots.tsv" -o "$TMP/autopilots.tsv" || fail "could not read the autopilot list from $BASE"
 fi
 if [ "$MODE" = listpaths ] || [ "$MODE" = path ]; then
-  curl -fsSL "$BASE/downloads/paths.tsv" -o "$TMP/paths.tsv" || fail "could not read the path list from $BASE"
+  curl -fsSL "$BASE/downloads/${LIST:-paths}.tsv" -o "$TMP/${LIST:-paths}.tsv" || fail "could not read the path list from $BASE"
   curl -fsSL "$BASE/downloads/autopilots.tsv" -o "$TMP/autopilots.tsv" || fail "could not read the autopilot list from $BASE"
 fi
 if [ "$MODE" = listpaths ]; then
@@ -143,9 +146,9 @@ case "$MODE" in
           done
           say ""; say "Then start Claude Code and say: $(printf '%s' "$line" | awk -F'\t' '{print $4}')" ;;
   path)   [[ "$PATHSLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "'$PATHSLUG' is not a valid path name (try --list-paths)"
-          pline="$(awk -F'\t' -v r="$PATHSLUG" '$1==r' "$TMP/paths.tsv")"
+          pline="$(awk -F'\t' -v r="$PATHSLUG" '$1==r' "$TMP/${LIST:-paths}.tsv")"
           [ -n "$pline" ] || fail "no path called $PATHSLUG (try --list-paths)"
-          say "Installing path $PATHSLUG into $DEST: every autopilot, in order"
+          say "Installing $PATHSLUG into $DEST: every autopilot in it"
           fetch "autopilots/autopilot-judge.zip" || say "  could not install the checker (autopilot-judge); the autopilots will say so and check their own work instead, which is weaker"
           fetch "autopilots/autopilot-connect.zip" || say "  could not install autopilot-connect; the autopilot will ask about connections itself"
           for rs in $(printf '%s' "$pline" | awk -F'\t' '{print $3}'); do
