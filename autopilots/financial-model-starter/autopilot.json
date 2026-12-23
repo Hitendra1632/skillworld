@@ -68,7 +68,7 @@
       ],
       "produces": "projections.md",
       "checkpoint": false,
-      "how": "Calculate by code from assumptions.md. One line per case, summary table (currency in headers), base case monthly. Revenue uses end-of-month customers, shown consistently; newcomers can stop from next month. If month 12 still falls, say cash alone won't fix it; give only a yearly 'to cover the year' top-up. 'Extra cash keeps lowest month above zero' only if month-12 change is zero or positive. No bank figure: 'change since start'. Existing sales: compare with regulars-only takings; none: say uncheckable."
+      "how": "Calculate by code from assumptions.md. One line per case, summary table (currency in headers), base case monthly. Revenue uses end-of-month customers, shown consistently; newcomers can stop from next month. If month 12 still falls, test the long run: regulars level off at new a month / stop share. If their spend then would not cover monthly and sales-linked costs, say cash alone won't fix it; if it would, say a top-up could bridge the gap, size not shown by 12 months. Either way give only a yearly 'to cover the year' top-up. 'Extra cash keeps lowest month above zero' only if month-12 change is zero or positive. No bank figure: 'change since start'. Existing sales: compare with regulars-only takings; none: say uncheckable."
     },
     {
       "id": "metrics",
@@ -103,7 +103,7 @@
     ]
   },
   "first_prompt": "Run the financial-model-starter autopilot. My business is <describe it>. Numbers I know: <price, cash, costs>. This is a draft for my accountant to review.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [

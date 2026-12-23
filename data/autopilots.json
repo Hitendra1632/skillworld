@@ -5554,7 +5554,7 @@
    "financial-model.xlsx"
   ],
   "first_prompt": "Run the financial-model-starter autopilot. My business is <describe it>. Numbers I know: <price, cash, costs>. This is a draft for my accountant to review.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -5722,7 +5722,7 @@
     ],
     "produces": "projections.md",
     "checkpoint": false,
-    "how": "Calculate by code from assumptions.md. One line per case, summary table (currency in headers), base case monthly. Revenue uses end-of-month customers, shown consistently; newcomers can stop from next month. If month 12 still falls, say cash alone won't fix it; give only a yearly 'to cover the year' top-up. 'Extra cash keeps lowest month above zero' only if month-12 change is zero or positive. No bank figure: 'change since start'. Existing sales: compare with regulars-only takings; none: say uncheckable."
+    "how": "Calculate by code from assumptions.md. One line per case, summary table (currency in headers), base case monthly. Revenue uses end-of-month customers, shown consistently; newcomers can stop from next month. If month 12 still falls, test the long run: regulars level off at new a month / stop share. If their spend then would not cover monthly and sales-linked costs, say cash alone won't fix it; if it would, say a top-up could bridge the gap, size not shown by 12 months. Either way give only a yearly 'to cover the year' top-up. 'Extra cash keeps lowest month above zero' only if month-12 change is zero or positive. No bank figure: 'change since start'. Existing sales: compare with regulars-only takings; none: say uncheckable."
    },
    {
     "id": "metrics",
@@ -5760,10 +5760,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/financial-model-starter.zip",
-  "bytes": 228930,
-  "sha256": "ded68f3d32b4651d8d12c1338712a103d6402b45b887bd4a60fbf7bdb88444a7",
+  "bytes": 229153,
+  "sha256": "4fdbb7ea26d336949d6fc68a0b5a0721d606921fa3170d377450e88d326cc674",
   "conductor_zip": "dist/autopilots/conductors/autopilot-financial-model-starter.zip",
-  "conductor_sha256": "17e45316c7c3e6c8a3e08a148d283c5d2d4ba993a07e62ff92b5e7b649b11e2b",
+  "conductor_sha256": "65562110bb2c26b033c55f18938c1340ae04b6d05973e3fb59bec396087ea8ce",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
  },
  {

@@ -36,7 +36,7 @@ Same idea: a guide, not a true install.
 
 1. Create a Gem and paste the text from [`adapters/gemini/instructions.md`](adapters/gemini/instructions.md).
 2. Ask it for a job; it suggests an autopilot or skill and links to the page.
-3. Gemini CLI users can install skills directly: `gemini skills install <git-url> --path <dir> --scope user` (it asks for your consent).
+3. Gemini CLI users can install skills directly: `gemini skills install <git-url> --path <dir> --scope user` (it asks for your consent). Google replaced Gemini CLI with Antigravity CLI for free, Google AI Pro and Ultra users on 18 June 2026; Gemini Code Assist Standard or Enterprise licences and paid API keys still have Gemini CLI. Antigravity CLI users can put skill folders in `~/.agents/skills/`.
 
 *Automatic:* suggesting only in the Gemini app; the CLI can install.
 

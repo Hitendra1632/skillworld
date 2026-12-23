@@ -293,6 +293,7 @@ git clone --depth 1 https://github.com/Hitendra1632/skillworld
 | Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
 | GitHub Copilot | `~/.copilot/skills/` | `.github/skills/` |
 | Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
+| Antigravity CLI | `~/.agents/skills/` | `.agents/skills/` |
 
 **Claude Code**
 
@@ -323,6 +324,8 @@ mkdir -p ~/.copilot/skills && cp -r skillworld/skills/engineering/systematic-deb
 ```bash
 mkdir -p ~/.gemini/skills && cp -r skillworld/skills/engineering/systematic-debugging ~/.gemini/skills/
 ```
+
+Google replaced Gemini CLI with Antigravity CLI for free, Google AI Pro and Ultra users on 18 June 2026; Gemini Code Assist Standard or Enterprise licences and paid API keys still have Gemini CLI. For Antigravity CLI, copy into the folders in its row above.
 
 **Claude app (claude.ai and desktop)**
 
