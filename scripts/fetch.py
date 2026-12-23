@@ -33,11 +33,20 @@ def meta_for(repos):
                 out[j["full_name"].lower()] = j
         except Exception as e:
             print("meta lookup failed:", e, file=sys.stderr)
+    try:  # last good rows, so a rate limit never ranks a repo as if it had no stars
+        prev = {x["repo"].lower(): x for x in json.load(open(os.path.join(ROOT, "data", "repo-meta.json")))}
+    except (OSError, ValueError):
+        prev = {}
     rows = []
     for r in repos:
         j = out.get(r.lower())
         if not j:
-            print("no metadata for", r, file=sys.stderr); continue
+            old = prev.get(r.lower())
+            if old:
+                print("using previous metadata for", r, file=sys.stderr); rows.append(old)
+            else:
+                print("no metadata for", r, file=sys.stderr)
+            continue
         rows.append(dict(repo=j["full_name"], stars=j["stargazers_count"], license=(j.get("license") or {}).get("spdx_id"),
                          pushed=j["pushed_at"], branch=j["default_branch"], desc=j.get("description"), archived=j.get("archived", False)))
     return rows
@@ -68,6 +77,8 @@ def main():
             ok = sync(s["repo"], args.cache)
             print(("ok  " if ok else "FAIL"), s["repo"])
     rows = meta_for(repos)
+    if len(rows) < 0.9 * len(repos):  # stop the run: scoring on partial data drops good skills
+        sys.exit(f"only {len(rows)}/{len(repos)} repos have metadata (rate limit? set GITHUB_TOKEN); not writing")
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
     json.dump(rows, open(os.path.join(ROOT, "data", "repo-meta.json"), "w"), indent=1)
     print(f"metadata for {len(rows)}/{len(repos)} repos")

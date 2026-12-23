@@ -101,6 +101,8 @@ jobs:
           else
             MSG=$(python3 -c "import json;s=json.load(open('data/summary.json'));print('%s skills in final set, %s scored' % (s['winners'], s['skills']))")
             git commit -m "Daily update $(date -u +%Y-%m-%d): ${MSG}"
+            # someone may have pushed while this ran; keep the freshly generated files on conflict
+            git pull --rebase -X theirs
             git push
           fi
 

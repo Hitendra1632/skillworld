@@ -166,7 +166,7 @@
     },
     {
       "id": "paid-and-upload-consent",
-      "check": "model-card.md says for each paid machine and upload that the person said yes, or says none was used.",
+      "check": "Unless method-choice.md ends 'Decision: do not fine-tune': model-card.md says for each paid machine and upload that the person said yes, or says none was used.",
       "how_to_check": "compare with the chat and the provider's job list",
       "kind": "content"
     }

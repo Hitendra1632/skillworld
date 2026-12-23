@@ -70,7 +70,7 @@
       ],
       "produces": "stress-test.md",
       "checkpoint": true,
-      "how": "If a guessed weight cut to 10 flips the leader, or guesses exceed 25 points, line 1: 'The lead rests on my guess for [factor].' Flip line: 'The lead would flip only if N points moved from [factor] to [factor].', 'No two-factor point shift would flip the lead.' or 'Too close to call.' Favourite: 0.1+ lead, else 'none'. Case against (typed risk/figure gap), assumptions, what changes it, wait-or-decide, deadline. End 'Advice to think with, not a decision for you.'"
+      "how": "If a guessed weight cut to 10 flips the leader, or guesses exceed 25 points, line 1: 'The lead rests on my guess for [factor].' Flip line (the smallest such shift; others may also flip it): 'The lead would flip if N points moved from [factor] to [factor].', 'No two-factor point shift would flip the lead.' or 'Too close to call.' Favourite: 0.1+ lead, else 'none'. Case against (typed risk/figure gap), assumptions, what changes it, wait-or-decide, deadline. End 'Advice to think with, not a decision for you.'"
     },
     {
       "id": "memo",
@@ -126,7 +126,7 @@
     {
       "id": "stress-test-parts",
       "kind": "content",
-      "check": "stress-test.md contains one flip line ('The lead would flip only if ...', 'No two-factor point shift would flip the lead.' or 'Too close to call.'), names a favourite or 'none', gives a wait-or-decide line and a deadline line, and ends with 'Advice to think with, not a decision for you.'",
+      "check": "stress-test.md contains one flip line ('The lead would flip if ...', 'No two-factor point shift would flip the lead.' or 'Too close to call.'), names a favourite or 'none', gives a wait-or-decide line and a deadline line, and ends with 'Advice to think with, not a decision for you.'",
       "how_to_check": "grep stress-test.md for each of those phrases and confirm the last line matches exactly."
     },
     {

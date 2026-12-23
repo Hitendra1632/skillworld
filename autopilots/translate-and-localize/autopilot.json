@@ -132,8 +132,8 @@
     },
     {
       "id": "glossary-consistent",
-      "check": "Wherever a source string contains a glossary term, its translation contains the glossary translation (case ignored).",
-      "how_to_check": "script over glossary.csv and translations.csv; list any mismatch and the reason in translation-notes.md counts only for grammatical forms",
+      "check": "Wherever a source string contains a glossary term, its translation contains the glossary translation (case ignored), or a short form the person approved, written in that term's note column.",
+      "how_to_check": "script over glossary.csv and translations.csv; list any mismatch and the reason in translation-notes.md counts only for grammatical forms and for a short form the person approved in the glossary note",
       "kind": "match"
     },
     {

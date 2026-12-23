@@ -60,7 +60,7 @@
     {
       "id": "segments",
       "skill": "churn-prevention",
-      "goal": "Group the churned customers into 3 segments, each with a reason taken from the data.",
+      "goal": "Group the churned customers into 3 segments (plus 'No reason given' if some reasons are empty), each with a reason taken from the data.",
       "takes": [
         "churned-customers.csv",
         "product_summary",
@@ -68,7 +68,7 @@
       ],
       "produces": "churn-segments.md",
       "checkpoint": true,
-      "how": "Top: date range (from, to), source, number churned. Three segments, each with a rule a script can apply, a count, a 'Why' line quoting the data, and how sure you are. Every churned customer is in exactly one segment; counts add up to the total. A guess is labelled 'guess'. With fewer than 10 churned customers use 1 to 3 segments and say the group is too small for patterns. Failed payments are a payment problem, not a choice: treat them as their own segment if present. No sensitive traits."
+      "how": "Top: date range (from, to), source, number churned. Three segments by reason; rows with an empty reason go in an extra group 'No reason given', never into a reason group (its email only asks why). Each group has a rule a script can apply, a count, a 'Why' line quoting the data, and how sure you are. Every churned customer is in exactly one segment; counts add up to the total. A guess is labelled 'guess'. With fewer than 10 churned customers use 1 to 3 segments and say the group is too small for patterns. Failed payments are a payment problem, not a choice: treat them as their own segment if present. No sensitive traits."
     },
     {
       "id": "offers",
@@ -130,7 +130,7 @@
     },
     {
       "id": "segments-add-up",
-      "check": "churn-segments.md has 3 segments (1 to 3 when fewer than 10 customers churned), each with a 'Why' line, and their counts add up to the number of rows in churned-customers.csv.",
+      "check": "churn-segments.md has 3 segments (1 to 3 when fewer than 10 customers churned), plus a 'No reason given' group only if some rows have an empty reason, no empty-reason row sits in a reason segment, each has a 'Why' line, and their counts add up to the number of rows in churned-customers.csv.",
       "how_to_check": "count the segment headings and Why lines, sum the counts, compare with the CSV row count",
       "kind": "count"
     },

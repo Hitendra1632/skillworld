@@ -1,7 +1,7 @@
 {
  "autopilots": 66,
  "errors": 0,
- "warnings": 125,
+ "warnings": 127,
  "findings": [
   {
    "level": "WARN",
@@ -139,7 +139,19 @@
    "level": "WARN",
    "autopilot": "case-study-from-transcript",
    "code": "long-how",
+   "message": "step message: how-note is 84 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "case-study-from-transcript",
+   "code": "long-how",
    "message": "step posts: how-note is 108 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "choose-between-job-offers",
+   "code": "long-how",
+   "message": "step stress-test: how-note is 87 words (over 80)"
   },
   {
    "level": "WARN",
@@ -745,7 +757,7 @@
    "level": "WARN",
    "autopilot": "win-back-churned-customers",
    "code": "long-how",
-   "message": "step segments: how-note is 90 words (over 80)"
+   "message": "step segments: how-note is 116 words (over 80)"
   },
   {
    "level": "WARN",

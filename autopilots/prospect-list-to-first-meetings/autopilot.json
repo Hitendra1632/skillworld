@@ -103,7 +103,7 @@
       ],
       "produces": "meeting-plan.md",
       "checkpoint": false,
-      "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each."
+      "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If prospects.csv has under 5 rows, say why in meeting-plan.md. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each."
     }
   ],
   "fallbacks": {},
@@ -131,7 +131,7 @@
     },
     {
       "id": "sources-present",
-      "check": "prospects.csv has 5 to 25 rows (fewer only if the file's run summary says why), and every row has an http(s) source_url and a fact.",
+      "check": "prospects.csv has 5 to 25 rows (fewer only if meeting-plan.md says why), and every row has an http(s) source_url and a fact.",
       "how_to_check": "python csv: count rows and check both columns",
       "kind": "count"
     },

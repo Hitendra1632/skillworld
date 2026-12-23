@@ -139,7 +139,7 @@
     {
       "id": "metadata-matches",
       "check": "The title of every entry with a DOI matches the title registered for that DOI.",
-      "how_to_check": "fetch https://api.crossref.org/works/<doi> and compare titles ignoring case, punctuation and markup",
+      "how_to_check": "fetch https://api.crossref.org/works/<doi> and compare titles ignoring case, punctuation and markup; Crossref keeps a subtitle in a separate 'subtitle' field, so 'title' or 'title' plus 'subtitle' both count",
       "kind": "match"
     },
     {
