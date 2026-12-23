@@ -6,7 +6,7 @@
 - **You get:** Token files, component specs and optional slides
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 97.7/100
+- **Score:** 97.8/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@ Vendored by skillworld from **[wshobson/agents](https://github.com/wshobson/agen
 |---|---|---|---|---|---|---|
 | **84.1** | 15.1/25 | 10.0/10 | 15/15 | 24.0/30 | 15/15 | 5/5 |
 
-Rank 26 in Data, AI & ML. Beat 1 similar skill(s).
+Rank 27 in Data, AI & ML. Beat 1 similar skill(s).
 
 Also considered:
 

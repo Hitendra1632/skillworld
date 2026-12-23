@@ -4,9 +4,9 @@ Vendored by skillworld from **[nextlevelbuilder/ui-ux-pro-max-skill](https://git
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **93.7** | 22.7/25 | 10.0/10 | 11/15 | 30/30 | 15/15 | 5/5 |
+| **93.8** | 22.8/25 | 10.0/10 | 11/15 | 30/30 | 15/15 | 5/5 |
 
-Rank 5 in Design & Frontend. Beat 2 similar skill(s).
+Rank 4 in Design & Frontend. Beat 2 similar skill(s).
 
 Also considered:
 

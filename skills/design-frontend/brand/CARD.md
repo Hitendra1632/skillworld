@@ -6,7 +6,7 @@
 - **You get:** On-brand content or a brand consistency check.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 89.3/100
+- **Score:** 89.4/100
 
 **Try this in Claude:**
 
