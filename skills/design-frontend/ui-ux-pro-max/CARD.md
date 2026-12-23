@@ -1,16 +1,16 @@
 # ui-ux-pro-max
 
-**UI/UX design intelligence for web, mobile, and desktop**
+**Searchable design guidance for building and reviewing web and app interfaces.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
+- **Who it's for:** Developers and designers working on interfaces
+- **You get:** Style, colour and font recommendations with usability checks.
 - **Needs:** code execution
 - **Level:** intermediate
 - **Score:** 93.8/100
 
 **Try this in Claude:**
 
-> Use the ui-ux-pro-max skill to help me with: <your task>
+> Suggest a design system for my booking app, then review its main screen.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ui-ux-pro-max.zip)
 

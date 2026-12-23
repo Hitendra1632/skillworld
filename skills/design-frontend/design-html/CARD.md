@@ -3,7 +3,7 @@
 **Turns a finished design into production-quality HTML and CSS.**
 
 - **Who it's for:** Web developers and designers
-- **You get:** Production-ready HTML and CSS.
+- **You get:** HTML and CSS whose text reflows as the screen size changes.
 - **Needs:** a terminal
 - **Level:** engineer
 - **Score:** 87.0/100
