@@ -3,7 +3,7 @@
 **Generates several design variants and collects your feedback to refine them.**
 
 - **Who it's for:** Designers and founders
-- **You get:** A comparison board of design variants.
+- **You get:** A comparison board of design variants, refined until you approve one.
 - **Needs:** a terminal
 - **Level:** engineer
 - **Score:** 86.6/100

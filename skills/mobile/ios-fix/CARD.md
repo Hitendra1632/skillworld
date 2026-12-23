@@ -1,9 +1,9 @@
 # ios-fix
 
-**Find and fix bugs in an iOS app on its own.**
+**Finds and fixes iOS app bugs, after first reproducing them.**
 
 - **Who it's for:** iOS developers
-- **You get:** A patched iOS app.
+- **You get:** A small code fix, checked on the device, with a regression test.
 - **Needs:** a terminal
 - **Level:** engineer
 - **Score:** 82.2/100

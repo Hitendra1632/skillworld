@@ -1,16 +1,16 @@
 # seo-image-gen
 
-**AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product…**
+**Generates search and social images, such as link previews and blog headers.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
+- **Who it's for:** Website owners and marketers
+- **You get:** Generated images sized for the use, with an image checklist.
+- **Needs:** a terminal, an image generation connection
 - **Level:** intermediate
 - **Score:** 92.9/100
 
 **Try this in Claude:**
 
-> Use the seo-image-gen skill to help me with: <your task>
+> Make a social preview image for my blog post about <topic>.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-image-gen.zip)
 

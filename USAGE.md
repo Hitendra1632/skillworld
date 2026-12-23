@@ -22,16 +22,16 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
+| market-and-grow-end-to-end-workflow.zip | 2 | 2 | 2 |
+| start-and-validate-end-to-end-workflow.zip | 1 | 1 | 1 |
+| build-software-end-to-end-workflow.zip | 0 | 0 | 0 |
 | codebase-health-workflow.zip | 0 | 0 | 0 |
 | content-engine-workflow.zip | 0 | 0 | 0 |
 | first-ten-customers-workflow.zip | 0 | 0 | 0 |
+| flow-build-software-end-to-end.zip | 0 | 0 | 0 |
 | flow-codebase-health.zip | 0 | 0 | 0 |
 | flow-content-engine.zip | 0 | 0 | 0 |
 | flow-first-ten-customers.zip | 0 | 0 | 0 |
-| flow-freelance-launch.zip | 0 | 0 | 0 |
-| flow-from-prototype-to-production.zip | 0 | 0 | 0 |
-| flow-idea-to-shipped-app.zip | 0 | 0 | 0 |
-| flow-raise-a-seed-round.zip | 0 | 0 | 0 |
 
 ## Top packs
 
@@ -77,25 +77,3 @@ Every autopilot first asks, once, what you can connect, so it works from your re
 | ChatGPT | Settings → Plugins → pick the app → Connect |
 
 Menus change; if yours differ, follow your tool's own help page.
-
-
-## Make your skills native
-
-Native skills learn how you work and rewrite your installed skills and autopilots to fit. It runs only on your computer, nothing is uploaded, every change is shown to you first, and one command undoes it. The only download is the public skillworld catalogue.
-
-```bash
-curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --native
-```
-
-The installer puts a `skillworld` command in `~/.skillworld/bin` and tells you how to add it to your PATH. It does not edit your shell settings. Then:
-
-| Command | What it does |
-|---|---|
-| `skillworld native init` | Keeps a copy of each installed skillworld skill and learns your first habits |
-| `skillworld native review` | Shows each proposed change; you accept, reject, edit or skip |
-| `skillworld native schedule` | Sets up a daily run, only after you say yes (`unschedule` removes it) |
-| `skillworld native revert <skill>` | Puts the catalogue version back |
-
-In Claude Code you can also just say "make this skill mine" or "remember this for next time". Switch it all off with `SKILLWORLD_NATIVE=off`; delete what it learned with `skillworld native forget --all`.
-
-On Windows use `.\install.ps1 -Native`, and `.\install.ps1 -Native -Schedule` for the daily run (not yet tested on Windows).
