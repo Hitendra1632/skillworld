@@ -1,7 +1,7 @@
 {
  "autopilots": 66,
  "errors": 0,
- "warnings": 125,
+ "warnings": 126,
  "findings": [
   {
    "level": "WARN",
@@ -260,6 +260,12 @@
    "autopilot": "design-critique-fix-list",
    "code": "no-path",
    "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "financial-model-starter",
+   "code": "long-how",
+   "message": "step projections: how-note is 122 words (over 80)"
   },
   {
    "level": "WARN",

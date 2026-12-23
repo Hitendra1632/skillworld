@@ -130,7 +130,7 @@ Best route for Scout (Gemini app):
 - Skills supported. Locations (low to high precedence): built-in, extension, user (`~/.gemini/skills` or `~/.agents/skills`), workspace (`.gemini/skills` or `.agents/skills`); `.agents` beats `.gemini` in the same tier.
 - Commands: `gemini skills list|install <git-url>|uninstall`, `--scope user|workspace`, `--path <subdir>`, `--consent`; in-session `/skills list|link|enable|disable|reload`.
 - Extensions: `gemini extensions install <github-url>`; bundle MCP servers, commands, hooks, sub-agents, skills.
-- Notice on the docs: Gemini CLI replaced by Antigravity CLI for unpaid-tier/Google One users on 2026-06-18 (Antigravity skills support: not checked).
+- Notice on the docs: Gemini CLI replaced by Antigravity CLI for unpaid-tier/Google One users on 2026-06-18 (checked 2026-12-23: Gemini Code Assist Standard/Enterprise licences and paid API keys keep Gemini CLI, https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/ ; Antigravity CLI reads `.agents/skills`, `~/.agents/skills` and `~/.gemini/skills`, https://antigravity.google/docs/skills ; MCP via `agy mcp add`, https://antigravity.google/docs/mcp ).
 
 Best route for an autopilot (Gemini CLI):
 1. Package as a Gemini extension (skills + commands) in a git repo, or put all skills in `.agents/skills/`.
@@ -144,7 +144,7 @@ Best route for Scout (Gemini CLI):
 - agentskills.io states a "large number" of tools adopt the format and links a Client Showcase (https://agentskills.io/clients.md); the showcase list did not render in my fetch, so I do not name clients from it.
 - Cursor: `.cursor/skills/` project folder (nested category folders ok; monorepo subfolders scope to that subtree); also loads `.agents/skills`, `.claude/skills`, `.codex/skills`, `~/.claude/skills`, `~/.codex/skills`; invoke with `/` in Agent chat. Source: search-result summary of cursor.com/docs/skills; confirm on the page. User-level Cursor path: not found in official docs.
 - VS Code / GitHub Copilot: SKILL.md folder with `name`/`description`; optional `user-invocable`, `disable-model-invocation`; Workspace vs User locations "depend on harness". Exact paths: not found in the pages opened (reference page: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference).
-- Google Antigravity: mentioned only as Gemini CLI replacement; skills support not checked.
+- Google Antigravity: Gemini CLI replacement for unpaid and Google One users; supports SKILL.md skills (see Gemini CLI above).
 
 Cursor, route for an autopilot: put all member skills in the repo `.cursor/skills/` or `.agents/skills/`; commit it. Route for Scout: Scout copies the folder into `.agents/skills/` (read by Cursor, Codex, Gemini CLI) after user approval.
 VS Code/Copilot, route for an autopilot: create via Agent Customizations editor (Workspace), then paste member skills; verify the path it offers. Route for Scout: have the user create a skill in the editor and paste/copy the folder into the path the editor shows.

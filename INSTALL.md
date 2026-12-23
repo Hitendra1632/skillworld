@@ -67,6 +67,7 @@ Every autopilot first asks, once, what you can connect, so it works from your re
 | Claude Code | `claude mcp add --transport http <name> <url>`, then `/mcp` to sign in. Command-line tools: sign in yourself, for example `gh auth login` |
 | Codex | `codex mcp add <name> --url <url>`, or `[mcp_servers.<name>]` in `config.toml` |
 | Gemini CLI | `gemini mcp add --transport http <name> <url>`, or `mcpServers` in `settings.json` |
+| Antigravity CLI | `agy mcp add --type http <name> <url>`, or `mcpServers` in `~/.gemini/config/mcp_config.json` |
 | ChatGPT | Settings → Plugins → pick the app → Connect |
 
 Menus change; if yours differ, follow your tool's own help page.
