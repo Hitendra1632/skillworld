@@ -1,0 +1,193 @@
+{
+ "slug": "market-and-grow-end-to-end",
+ "title": "Market and grow, end to end",
+ "audience": "marketer",
+ "duration": "3 weeks, about 30 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Fix your site's search problems, write an article, reuse it, plan a week of content and build a signup page.",
+ "inputs": [
+  {
+   "name": "business",
+   "ask": "In two sentences, what do you sell and who buys it?",
+   "required": true
+  },
+  {
+   "name": "website_url",
+   "ask": "Your website address, or 'none yet'.",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the market-and-grow-end-to-end workflow for: <describe my business>",
+ "stages": [
+  {
+   "id": "seo-site-audit",
+   "title": "Audit the site",
+   "goal": "Feed `website_url` to website_url. Ask for what_changed, key_pages and search_console; never invent. Skippable if they have no website.",
+   "run": [
+    {
+     "autopilot": "seo-site-audit"
+    }
+   ],
+   "saves": [
+    "audit.md",
+    "content-briefs.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "seo-site-audit-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (write one article)?",
+    "options": {
+     "continue": "seo-article-from-keyword",
+     "revise": "seo-site-audit",
+     "skip the next one": "repurpose-one-into-ten"
+    }
+   }
+  },
+  {
+   "id": "seo-article-from-keyword",
+   "title": "Write one article",
+   "goal": "Feed `business` to business_description, `website_url` to website_url, and a topic the person picks from seo-site-audit/content-briefs.md (if it exists) to keyword. Ask for my_experience; never invent.",
+   "run": [
+    {
+     "autopilot": "seo-article-from-keyword"
+    }
+   ],
+   "saves": [
+    "article.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "seo-article-from-keyword-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (reuse it)?",
+    "options": {
+     "continue": "repurpose-one-into-ten",
+     "revise": "seo-article-from-keyword",
+     "skip the next one": "content-week"
+    }
+   }
+  },
+  {
+   "id": "repurpose-one-into-ten",
+   "title": "Reuse it",
+   "goal": "Feed seo-article-from-keyword/article.md to source_piece (ask for a piece if missing) and `website_url` to website. Ask for platforms, send_rhythm and voice_sample; never invent.",
+   "run": [
+    {
+     "autopilot": "repurpose-one-into-ten"
+    }
+   ],
+   "saves": [
+    "ten-pieces.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "repurpose-one-into-ten-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (plan a week)?",
+    "options": {
+     "continue": "content-week",
+     "revise": "repurpose-one-into-ten",
+     "skip the next one": "lead-magnet-and-signup-page"
+    }
+   }
+  },
+  {
+   "id": "content-week",
+   "title": "Plan a week",
+   "goal": "Feed the article's topic (if there is no article, ask which topic) and `business` to topic_and_audience, `website_url` to website_url, and repurpose-one-into-ten/ten-pieces.md (if it exists) as material already made. Ask for your_facts, goal and channels; never invent.",
+   "run": [
+    {
+     "autopilot": "content-week"
+    }
+   ],
+   "saves": [
+    "content-plan.md",
+    "social-posts.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "content-week-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (collect sign-ups)?",
+    "options": {
+     "continue": "lead-magnet-and-signup-page",
+     "revise": "content-week",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "lead-magnet-and-signup-page",
+   "title": "Collect sign-ups",
+   "goal": "Feed `business` to business_and_buyer, `website_url` to website and seo-article-from-keyword/article.md (if it exists) to existing_material. Ask for customer_questions, channels and email_tool; never invent.",
+   "run": [
+    {
+     "autopilot": "lead-magnet-and-signup-page"
+    }
+   ],
+   "saves": [
+    "lead-magnet-plan.md",
+    "signup-page-copy.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "lead-magnet-and-signup-page-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "lead-magnet-and-signup-page"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

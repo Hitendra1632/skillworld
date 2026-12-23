@@ -1,0 +1,127 @@
+{
+ "slug": "work-with-data-end-to-end",
+ "title": "Work with data, end to end",
+ "audience": "analyst",
+ "duration": "1 week, about 45 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Clean a spreadsheet and report on it, turn it into a board deck and write your monthly investor update.",
+ "inputs": [
+  {
+   "name": "spreadsheet",
+   "ask": "Which spreadsheet or CSV file should we use? Give folder and name.",
+   "required": true
+  },
+  {
+   "name": "question",
+   "ask": "What do you want to find out or decide?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the work-with-data-end-to-end workflow for: <my file and question>",
+ "stages": [
+  {
+   "id": "messy-spreadsheet-to-report",
+   "title": "Clean and report",
+   "goal": "Feed `spreadsheet` to spreadsheet and `question` to question. Ask for date_order if dates are ambiguous; never invent data.",
+   "run": [
+    {
+     "autopilot": "messy-spreadsheet-to-report"
+    }
+   ],
+   "saves": [
+    "cleaned-data.csv",
+    "report.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "messy-spreadsheet-to-report-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (make the deck)?",
+    "options": {
+     "continue": "data-to-board-deck",
+     "revise": "messy-spreadsheet-to-report",
+     "skip the next one": "investor-update"
+    }
+   }
+  },
+  {
+   "id": "data-to-board-deck",
+   "title": "Make the deck",
+   "goal": "Feed messy-spreadsheet-to-report/cleaned-data.csv to data_file (else `spreadsheet`) and `question` to question. Ask for target; never invent.",
+   "run": [
+    {
+     "autopilot": "data-to-board-deck"
+    }
+   ],
+   "saves": [
+    "analysis.md",
+    "board-deck.pptx"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "data-to-board-deck-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (write the update)?",
+    "options": {
+     "continue": "investor-update",
+     "revise": "data-to-board-deck",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "investor-update",
+   "title": "Write the update",
+   "goal": "Feed figures found in data-to-board-deck/analysis.md (if it exists) to figures only after the person confirms month and meaning. Ask for the rest, sender and highlights; never invent. Skippable if they have no investors.",
+   "run": [
+    {
+     "autopilot": "investor-update"
+    }
+   ],
+   "saves": [
+    "investor-update.md",
+    "metrics.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "investor-update-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "investor-update"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

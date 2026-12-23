@@ -1,0 +1,160 @@
+{
+ "slug": "run-in-production-end-to-end",
+ "title": "Run in production, end to end",
+ "audience": "developer",
+ "duration": "2 weeks, about 45 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Deploy your app, check its security, speed up slow queries and cut your cloud bill, with your yes before changes.",
+ "inputs": [
+  {
+   "name": "project_path",
+   "ask": "Which folder holds your project?",
+   "required": true
+  },
+  {
+   "name": "product_and_data",
+   "ask": "What does it do, what sensitive data does it hold, and where?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the run-in-production-end-to-end workflow for: <the folder and what my app does>",
+ "stages": [
+  {
+   "id": "deploy-my-app",
+   "title": "Deploy safely",
+   "goal": "Feed `project_path` to project_path. Ask for host, health_needs and secret_names (names only, never values); never invent. No deploy or spending without an explicit yes.",
+   "run": [
+    {
+     "autopilot": "deploy-my-app"
+    }
+   ],
+   "saves": [
+    "deploy-config.md",
+    "rollback.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "deploy-my-app-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (security gaps)?",
+    "options": {
+     "continue": "security-compliance-starter",
+     "revise": "deploy-my-app",
+     "skip the next one": "make-slow-queries-fast"
+    }
+   }
+  },
+  {
+   "id": "security-compliance-starter",
+   "title": "Security gaps",
+   "goal": "Feed `project_path` and `product_and_data` to the same inputs, with deploy-my-app/deploy-config.md as context. Ask for framework and who_is_asking; never invent.",
+   "run": [
+    {
+     "autopilot": "security-compliance-starter"
+    }
+   ],
+   "saves": [
+    "findings.md",
+    "plan-30-days.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "security-compliance-starter-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (speed up queries)?",
+    "options": {
+     "continue": "make-slow-queries-fast",
+     "revise": "security-compliance-starter",
+     "skip the next one": "cut-my-cloud-bill"
+    }
+   }
+  },
+  {
+   "id": "make-slow-queries-fast",
+   "title": "Speed up queries",
+   "goal": "Feed queries found in `project_path` or pasted to queries, using deploy-my-app/deploy-config.md for database context. Ask for database_kind and safe_copy; never invent. Skippable if nothing is slow.",
+   "run": [
+    {
+     "autopilot": "make-slow-queries-fast"
+    }
+   ],
+   "saves": [
+    "plans-before.md",
+    "index-migration.sql"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "make-slow-queries-fast-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (cut the bill)?",
+    "options": {
+     "continue": "cut-my-cloud-bill",
+     "revise": "make-slow-queries-fast",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "cut-my-cloud-bill",
+   "title": "Cut the bill",
+   "goal": "Feed `project_path` to project_path with deploy-my-app/deploy-config.md as context. Ask what must not change for setup_notes (the deploy settings do not record it). Ask for billing_data and period; never invent costs. Skippable if there is no cloud bill yet.",
+   "run": [
+    {
+     "autopilot": "cut-my-cloud-bill"
+    }
+   ],
+   "saves": [
+    "savings.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "cut-my-cloud-bill-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "cut-my-cloud-bill"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

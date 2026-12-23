@@ -1,0 +1,222 @@
+{
+ "slug": "launch-and-sell-end-to-end",
+ "title": "Launch and sell, end to end",
+ "audience": "founder",
+ "duration": "3 weeks, about 45 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Take a product from launch plan and pricing through legal drafts, outreach, winning a client and a case study.",
+ "inputs": [
+  {
+   "name": "product_brief",
+   "ask": "What does your product do, who is it for, and how far along is it?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the launch-and-sell-end-to-end workflow for: <describe my product>",
+ "stages": [
+  {
+   "id": "launch-a-product",
+   "title": "Plan the launch",
+   "goal": "Feed `product_brief` to product_brief. Ask for known_competitors, target_timeline and price_idea; never invent.",
+   "run": [
+    {
+     "autopilot": "launch-a-product"
+    }
+   ],
+   "saves": [
+    "positioning.md",
+    "competitors.md",
+    "landing-page-copy.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "launch-a-product-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (set the price)?",
+    "options": {
+     "continue": "pricing-page",
+     "revise": "launch-a-product",
+     "skip the next one": "website-legal-pages"
+    }
+   }
+  },
+  {
+   "id": "pricing-page",
+   "title": "Set the price",
+   "goal": "Feed `product_brief` to product_brief and priced rivals from launch-a-product/competitors.md (checked by the person) to competitor_prices. Ask for customers, feedback and traffic; never invent.",
+   "run": [
+    {
+     "autopilot": "pricing-page"
+    }
+   ],
+   "saves": [
+    "pricing-plan.md",
+    "pricing-page-copy.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "pricing-page-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (legal page drafts)?",
+    "options": {
+     "continue": "website-legal-pages",
+     "revise": "pricing-page",
+     "skip the next one": "cold-outreach-kit"
+    }
+   }
+  },
+  {
+   "id": "website-legal-pages",
+   "title": "Legal page drafts",
+   "goal": "Feed `product_brief` to product_facts context. Ask what is collected and why, services_used, user_location, children and business_details; never invent. Drafts for a professional to review.",
+   "run": [
+    {
+     "autopilot": "website-legal-pages"
+    }
+   ],
+   "saves": [
+    "privacy-policy-draft.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "website-legal-pages-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (start conversations)?",
+    "options": {
+     "continue": "cold-outreach-kit",
+     "revise": "website-legal-pages",
+     "skip the next one": "win-a-client"
+    }
+   }
+  },
+  {
+   "id": "cold-outreach-kit",
+   "title": "Start conversations",
+   "goal": "Feed launch-a-product/positioning.md to what_i_sell and target_buyer, and pricing-page/pricing-plan.md to price_to_quote (only a price the person confirms; with no plan or no yes, ask). Ask for proof, sender_name and the rest; never invent. The person sends.",
+   "run": [
+    {
+     "autopilot": "cold-outreach-kit"
+    }
+   ],
+   "saves": [
+    "email-sequence.md",
+    "buyer-profile.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "cold-outreach-kit-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (win a client)?",
+    "options": {
+     "continue": "win-a-client",
+     "revise": "cold-outreach-kit",
+     "skip the next one": "case-study-from-transcript"
+    }
+   }
+  },
+  {
+   "id": "win-a-client",
+   "title": "Win a client",
+   "goal": "Feed `product_brief` to my_services, and to pricing_info only the price the person confirms for this job. pricing-page/pricing-plan.md, if it exists, holds draft product prices: show them, never quote them unconfirmed, and ask. Ask for client_info, discovery notes, terms and my_name; never invent. Skippable if no client has a need yet.",
+   "run": [
+    {
+     "autopilot": "win-a-client"
+    }
+   ],
+   "saves": [
+    "proposal.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "win-a-client-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (tell a customer story)?",
+    "options": {
+     "continue": "case-study-from-transcript",
+     "revise": "win-a-client",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "case-study-from-transcript",
+   "title": "Tell a customer story",
+   "goal": "Feed `product_brief` to my_product and win-a-client/proposal.md (if it exists and is for this customer) to what_you_did only after the person confirms what was delivered; a proposal is not proof of work done. Ask for transcript, permission and customer_details; never invent. Skippable if there is no customer conversation yet.",
+   "run": [
+    {
+     "autopilot": "case-study-from-transcript"
+    }
+   ],
+   "saves": [
+    "case-study.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "case-study-from-transcript-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "case-study-from-transcript"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

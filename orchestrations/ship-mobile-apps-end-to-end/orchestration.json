@@ -1,0 +1,128 @@
+{
+ "slug": "ship-mobile-apps-end-to-end",
+ "title": "Ship mobile apps, end to end",
+ "audience": "developer",
+ "duration": "2 weeks, about 45 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Health-check your mobile app, prepare a release and write the store launch kit, with your yes before anything ships.",
+ "inputs": [
+  {
+   "name": "project_path",
+   "ask": "Which folder holds your app?",
+   "required": true
+  },
+  {
+   "name": "app_brief",
+   "ask": "What does the app do, and who is it for?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the ship-mobile-apps-end-to-end workflow for: <the folder and what my app does>",
+ "stages": [
+  {
+   "id": "mobile-app-health-check",
+   "title": "Check the app",
+   "goal": "Feed `project_path` to project_path. Ask for worries, test_command and crash_export; never invent.",
+   "run": [
+    {
+     "autopilot": "mobile-app-health-check"
+    }
+   ],
+   "saves": [
+    "top-fixes.md",
+    "fix-report.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "mobile-app-health-check-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (prepare the release)?",
+    "options": {
+     "continue": "ship-a-mobile-release",
+     "revise": "mobile-app-health-check",
+     "skip the next one": "app-store-launch-kit"
+    }
+   }
+  },
+  {
+   "id": "ship-a-mobile-release",
+   "title": "Prepare the release",
+   "goal": "Feed `project_path` to project_path, with mobile-app-health-check/fix-report.md as context. Health-check fixes may sit on a copy or branch: first ask whether they are in the code being released; release notes list only what git or the person shows. Ask for release_goal, since, screen_captures and platforms; never invent. Nothing is submitted without a yes.",
+   "run": [
+    {
+     "autopilot": "ship-a-mobile-release"
+    }
+   ],
+   "saves": [
+    "release-notes.md",
+    "store-listing.md",
+    "screenshot-plan.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "ship-a-mobile-release-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (store launch kit)?",
+    "options": {
+     "continue": "app-store-launch-kit",
+     "revise": "ship-a-mobile-release",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "app-store-launch-kit",
+   "title": "Store launch kit",
+   "goal": "Feed `app_brief` to app_brief and, if the release stage ran, ship-a-mobile-release/store-listing.md to app_name and platforms and ship-a-mobile-release/screenshot-plan.md to screens (confirmed); otherwise ask. Ask for rivals, date, price and real_proof; never invent. Skippable if not a new launch.",
+   "run": [
+    {
+     "autopilot": "app-store-launch-kit"
+    }
+   ],
+   "saves": [
+    "store-listing.md",
+    "launch-checklist.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "app-store-launch-kit-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "app-store-launch-kit"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

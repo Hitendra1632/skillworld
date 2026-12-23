@@ -1,0 +1,229 @@
+{
+ "slug": "build-software-end-to-end",
+ "title": "Build software, end to end",
+ "audience": "developer",
+ "duration": "2 weeks, about 1 hour a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Map a codebase, fix a bug with tests, ship a feature, review it, document it and run a security check.",
+ "inputs": [
+  {
+   "name": "project_path",
+   "ask": "Which folder on this computer holds the code?",
+   "required": true
+  },
+  {
+   "name": "test_command",
+   "ask": "The command that runs your tests, or 'skip'.",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the build-software-end-to-end workflow for: <the folder with my code>",
+ "stages": [
+  {
+   "id": "inherit-a-codebase",
+   "title": "Map the code",
+   "goal": "Feed `project_path` to project_path. Ask for threat_model; never invent facts about the code.",
+   "run": [
+    {
+     "autopilot": "inherit-a-codebase"
+    }
+   ],
+   "saves": [
+    "architecture.md",
+    "risk-list.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "inherit-a-codebase-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (fix a bug)?",
+    "options": {
+     "continue": "bug-to-fix-with-tests",
+     "revise": "inherit-a-codebase",
+     "skip the next one": "ship-a-feature"
+    }
+   }
+  },
+  {
+   "id": "bug-to-fix-with-tests",
+   "title": "Fix a bug",
+   "goal": "Feed `project_path` to project_location and `test_command` to test_command, with inherit-a-codebase/risk-list.md as context. Ask for bug_report; never invent. Skippable if there is no bug.",
+   "run": [
+    {
+     "autopilot": "bug-to-fix-with-tests"
+    }
+   ],
+   "saves": [
+    "root-cause.md",
+    "verification.md",
+    "fix-notes.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "bug-to-fix-with-tests-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (ship a feature)?",
+    "options": {
+     "continue": "ship-a-feature",
+     "revise": "bug-to-fix-with-tests",
+     "skip the next one": "pr-review-and-cleanup"
+    }
+   }
+  },
+  {
+   "id": "ship-a-feature",
+   "title": "Ship a feature",
+   "goal": "Feed `project_path` and `test_command` to the same inputs, with inherit-a-codebase/architecture.md as context. Ask for feature_request; never invent. Skippable if there is no feature.",
+   "run": [
+    {
+     "autopilot": "ship-a-feature"
+    }
+   ],
+   "saves": [
+    "spec.md",
+    "pr-description.md",
+    "code-and-tests.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "ship-a-feature-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (review the change)?",
+    "options": {
+     "continue": "pr-review-and-cleanup",
+     "revise": "ship-a-feature",
+     "skip the next one": "api-docs-from-code"
+    }
+   }
+  },
+  {
+   "id": "pr-review-and-cleanup",
+   "title": "Review the change",
+   "goal": "Feed `project_path` to project_location, `test_command` to test_command (ask if blank), ship-a-feature/spec.md to change_goal and the diffs listed in ship-a-feature/code-and-tests.md to change (new code may not be in `project_path` yet); if there is no feature but a bug was fixed, use bug-to-fix-with-tests/root-cause.md and the diff in its fix-notes.md instead. Otherwise ask, never invent. Skippable if there is no change.",
+   "run": [
+    {
+     "autopilot": "pr-review-and-cleanup"
+    }
+   ],
+   "saves": [
+    "review.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "pr-review-and-cleanup-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (document the api)?",
+    "options": {
+     "continue": "api-docs-from-code",
+     "revise": "pr-review-and-cleanup",
+     "skip the next one": "pre-launch-security-check"
+    }
+   }
+  },
+  {
+   "id": "api-docs-from-code",
+   "title": "Document the API",
+   "goal": "Feed `project_path` to code_location, with inherit-a-codebase/architecture.md as context. Ask for public_functions and audience; never invent. Skippable if nothing is public.",
+   "run": [
+    {
+     "autopilot": "api-docs-from-code"
+    }
+   ],
+   "saves": [
+    "api-reference.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "api-docs-from-code-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (check before launch)?",
+    "options": {
+     "continue": "pre-launch-security-check",
+     "revise": "api-docs-from-code",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "pre-launch-security-check",
+   "title": "Check before launch",
+   "goal": "Feed `project_path` to project_path and inherit-a-codebase/risk-list.md to worries. Ask for app_description and launch_setup; never invent. Skippable if it is not a web app.",
+   "run": [
+    {
+     "autopilot": "pre-launch-security-check"
+    }
+   ],
+   "saves": [
+    "security-findings.md",
+    "fix-list.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "pre-launch-security-check-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "pre-launch-security-check"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

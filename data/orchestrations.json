@@ -1,5 +1,297 @@
 [
  {
+  "slug": "build-software-end-to-end",
+  "title": "Build software, end to end",
+  "one_liner": "Map a codebase, fix a bug with tests, ship a feature, review it, document it and run a security check.",
+  "audience": "developer",
+  "duration": "2 weeks, about 1 hour a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "project_path",
+    "ask": "Which folder on this computer holds the code?",
+    "required": true
+   },
+   {
+    "name": "test_command",
+    "ask": "The command that runs your tests, or 'skip'.",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the build-software-end-to-end workflow for: <the folder with my code>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "inherit-a-codebase",
+    "title": "Map the code",
+    "goal": "Feed `project_path` to project_path. Ask for threat_model; never invent facts about the code.",
+    "run": [
+     {
+      "autopilot": "inherit-a-codebase"
+     }
+    ],
+    "saves": [
+     "architecture.md",
+     "risk-list.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "inherit-a-codebase-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (fix a bug)?",
+     "options": {
+      "continue": "bug-to-fix-with-tests",
+      "revise": "inherit-a-codebase",
+      "skip the next one": "ship-a-feature"
+     }
+    }
+   },
+   {
+    "id": "bug-to-fix-with-tests",
+    "title": "Fix a bug",
+    "goal": "Feed `project_path` to project_location and `test_command` to test_command, with inherit-a-codebase/risk-list.md as context. Ask for bug_report; never invent. Skippable if there is no bug.",
+    "run": [
+     {
+      "autopilot": "bug-to-fix-with-tests"
+     }
+    ],
+    "saves": [
+     "root-cause.md",
+     "verification.md",
+     "fix-notes.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "bug-to-fix-with-tests-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (ship a feature)?",
+     "options": {
+      "continue": "ship-a-feature",
+      "revise": "bug-to-fix-with-tests",
+      "skip the next one": "pr-review-and-cleanup"
+     }
+    }
+   },
+   {
+    "id": "ship-a-feature",
+    "title": "Ship a feature",
+    "goal": "Feed `project_path` and `test_command` to the same inputs, with inherit-a-codebase/architecture.md as context. Ask for feature_request; never invent. Skippable if there is no feature.",
+    "run": [
+     {
+      "autopilot": "ship-a-feature"
+     }
+    ],
+    "saves": [
+     "spec.md",
+     "pr-description.md",
+     "code-and-tests.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "ship-a-feature-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (review the change)?",
+     "options": {
+      "continue": "pr-review-and-cleanup",
+      "revise": "ship-a-feature",
+      "skip the next one": "api-docs-from-code"
+     }
+    }
+   },
+   {
+    "id": "pr-review-and-cleanup",
+    "title": "Review the change",
+    "goal": "Feed `project_path` to project_location, `test_command` to test_command (ask if blank), ship-a-feature/spec.md to change_goal and the diffs listed in ship-a-feature/code-and-tests.md to change (new code may not be in `project_path` yet); if there is no feature but a bug was fixed, use bug-to-fix-with-tests/root-cause.md and the diff in its fix-notes.md instead. Otherwise ask, never invent. Skippable if there is no change.",
+    "run": [
+     {
+      "autopilot": "pr-review-and-cleanup"
+     }
+    ],
+    "saves": [
+     "review.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "pr-review-and-cleanup-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (document the api)?",
+     "options": {
+      "continue": "api-docs-from-code",
+      "revise": "pr-review-and-cleanup",
+      "skip the next one": "pre-launch-security-check"
+     }
+    }
+   },
+   {
+    "id": "api-docs-from-code",
+    "title": "Document the API",
+    "goal": "Feed `project_path` to code_location, with inherit-a-codebase/architecture.md as context. Ask for public_functions and audience; never invent. Skippable if nothing is public.",
+    "run": [
+     {
+      "autopilot": "api-docs-from-code"
+     }
+    ],
+    "saves": [
+     "api-reference.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "api-docs-from-code-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (check before launch)?",
+     "options": {
+      "continue": "pre-launch-security-check",
+      "revise": "api-docs-from-code",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "pre-launch-security-check",
+    "title": "Check before launch",
+    "goal": "Feed `project_path` to project_path and inherit-a-codebase/risk-list.md to worries. Ask for app_description and launch_setup; never invent. Skippable if it is not a web app.",
+    "run": [
+     {
+      "autopilot": "pre-launch-security-check"
+     }
+    ],
+    "saves": [
+     "security-findings.md",
+     "fix-list.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "pre-launch-security-check-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "pre-launch-security-check"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "inherit-a-codebase",
+   "bug-to-fix-with-tests",
+   "ship-a-feature",
+   "pr-review-and-cleanup",
+   "api-docs-from-code",
+   "pre-launch-security-check"
+  ],
+  "skills": [
+   "documentation-and-adrs",
+   "security-audit",
+   "codebase-design",
+   "doc-coauthoring",
+   "systematic-debugging",
+   "test-driven-development",
+   "verification-before-completion",
+   "to-spec",
+   "writing-plans",
+   "code-review-and-quality",
+   "pr",
+   "shipping-and-launch",
+   "code-simplification",
+   "api-and-interface-design",
+   "hads",
+   "secure-code-guardian",
+   "security-and-hardening"
+  ],
+  "install_items": [
+   "autopilots/autopilot-inherit-a-codebase",
+   "autopilots/autopilot-bug-to-fix-with-tests",
+   "autopilots/autopilot-ship-a-feature",
+   "autopilots/autopilot-pr-review-and-cleanup",
+   "autopilots/autopilot-api-docs-from-code",
+   "autopilots/autopilot-pre-launch-security-check",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "documentation-and-adrs",
+   "security-audit",
+   "codebase-design",
+   "doc-coauthoring",
+   "systematic-debugging",
+   "test-driven-development",
+   "verification-before-completion",
+   "to-spec",
+   "writing-plans",
+   "code-review-and-quality",
+   "pr",
+   "shipping-and-launch",
+   "code-simplification",
+   "api-and-interface-design",
+   "hads",
+   "secure-code-guardian",
+   "security-and-hardening"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": false,
+  "zip_file": "dist/flows/build-software-end-to-end-workflow.zip",
+  "bytes": 959967,
+  "sha256": "5d86737e038f94d1bf2b4395524b275001a31fe54434b5bc0e70b3cb3028c67a",
+  "conductor_zip": "dist/flows/conductors/flow-build-software-end-to-end.zip",
+  "conductor_sha256": "147480465853f0f0f3249330c9b47aad1743a532b5a3ea6989bb2bd636f9fc3e",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/build-software-end-to-end-workflow.zip"
+ },
+ {
   "slug": "codebase-health",
   "title": "Codebase health programme",
   "one_liner": "Map and audit a codebase, rank the risks, fix them in test-first batches, tighten CI and docs, and report health every month.",
@@ -1031,6 +1323,541 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-shipped-app-workflow.zip"
  },
  {
+  "slug": "launch-and-sell-end-to-end",
+  "title": "Launch and sell, end to end",
+  "one_liner": "Take a product from launch plan and pricing through legal drafts, outreach, winning a client and a case study.",
+  "audience": "founder",
+  "duration": "3 weeks, about 45 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "product_brief",
+    "ask": "What does your product do, who is it for, and how far along is it?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the launch-and-sell-end-to-end workflow for: <describe my product>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "launch-a-product",
+    "title": "Plan the launch",
+    "goal": "Feed `product_brief` to product_brief. Ask for known_competitors, target_timeline and price_idea; never invent.",
+    "run": [
+     {
+      "autopilot": "launch-a-product"
+     }
+    ],
+    "saves": [
+     "positioning.md",
+     "competitors.md",
+     "landing-page-copy.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "launch-a-product-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (set the price)?",
+     "options": {
+      "continue": "pricing-page",
+      "revise": "launch-a-product",
+      "skip the next one": "website-legal-pages"
+     }
+    }
+   },
+   {
+    "id": "pricing-page",
+    "title": "Set the price",
+    "goal": "Feed `product_brief` to product_brief and priced rivals from launch-a-product/competitors.md (checked by the person) to competitor_prices. Ask for customers, feedback and traffic; never invent.",
+    "run": [
+     {
+      "autopilot": "pricing-page"
+     }
+    ],
+    "saves": [
+     "pricing-plan.md",
+     "pricing-page-copy.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "pricing-page-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (legal page drafts)?",
+     "options": {
+      "continue": "website-legal-pages",
+      "revise": "pricing-page",
+      "skip the next one": "cold-outreach-kit"
+     }
+    }
+   },
+   {
+    "id": "website-legal-pages",
+    "title": "Legal page drafts",
+    "goal": "Feed `product_brief` to product_facts context. Ask what is collected and why, services_used, user_location, children and business_details; never invent. Drafts for a professional to review.",
+    "run": [
+     {
+      "autopilot": "website-legal-pages"
+     }
+    ],
+    "saves": [
+     "privacy-policy-draft.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "website-legal-pages-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (start conversations)?",
+     "options": {
+      "continue": "cold-outreach-kit",
+      "revise": "website-legal-pages",
+      "skip the next one": "win-a-client"
+     }
+    }
+   },
+   {
+    "id": "cold-outreach-kit",
+    "title": "Start conversations",
+    "goal": "Feed launch-a-product/positioning.md to what_i_sell and target_buyer, and pricing-page/pricing-plan.md to price_to_quote (only a price the person confirms; with no plan or no yes, ask). Ask for proof, sender_name and the rest; never invent. The person sends.",
+    "run": [
+     {
+      "autopilot": "cold-outreach-kit"
+     }
+    ],
+    "saves": [
+     "email-sequence.md",
+     "buyer-profile.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "cold-outreach-kit-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (win a client)?",
+     "options": {
+      "continue": "win-a-client",
+      "revise": "cold-outreach-kit",
+      "skip the next one": "case-study-from-transcript"
+     }
+    }
+   },
+   {
+    "id": "win-a-client",
+    "title": "Win a client",
+    "goal": "Feed `product_brief` to my_services, and to pricing_info only the price the person confirms for this job. pricing-page/pricing-plan.md, if it exists, holds draft product prices: show them, never quote them unconfirmed, and ask. Ask for client_info, discovery notes, terms and my_name; never invent. Skippable if no client has a need yet.",
+    "run": [
+     {
+      "autopilot": "win-a-client"
+     }
+    ],
+    "saves": [
+     "proposal.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "win-a-client-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (tell a customer story)?",
+     "options": {
+      "continue": "case-study-from-transcript",
+      "revise": "win-a-client",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "case-study-from-transcript",
+    "title": "Tell a customer story",
+    "goal": "Feed `product_brief` to my_product and win-a-client/proposal.md (if it exists and is for this customer) to what_you_did only after the person confirms what was delivered; a proposal is not proof of work done. Ask for transcript, permission and customer_details; never invent. Skippable if there is no customer conversation yet.",
+    "run": [
+     {
+      "autopilot": "case-study-from-transcript"
+     }
+    ],
+    "saves": [
+     "case-study.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "case-study-from-transcript-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "case-study-from-transcript"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "launch-a-product",
+   "pricing-page",
+   "website-legal-pages",
+   "cold-outreach-kit",
+   "win-a-client",
+   "case-study-from-transcript"
+  ],
+  "skills": [
+   "idea-refine",
+   "competitive-landscape",
+   "product-marketing",
+   "launch",
+   "copywriting",
+   "social",
+   "pptx",
+   "pricing",
+   "offers",
+   "ab-testing",
+   "doc-coauthoring",
+   "privacy-policy",
+   "copy-editing",
+   "customer-research",
+   "sales-enablement",
+   "docx",
+   "draft-nda"
+  ],
+  "install_items": [
+   "autopilots/autopilot-launch-a-product",
+   "autopilots/autopilot-pricing-page",
+   "autopilots/autopilot-website-legal-pages",
+   "autopilots/autopilot-cold-outreach-kit",
+   "autopilots/autopilot-win-a-client",
+   "autopilots/autopilot-case-study-from-transcript",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "idea-refine",
+   "competitive-landscape",
+   "product-marketing",
+   "launch",
+   "copywriting",
+   "social",
+   "pptx",
+   "pricing",
+   "offers",
+   "ab-testing",
+   "doc-coauthoring",
+   "privacy-policy",
+   "copy-editing",
+   "customer-research",
+   "sales-enablement",
+   "docx",
+   "draft-nda"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": true,
+  "zip_file": "dist/flows/launch-and-sell-end-to-end-workflow.zip",
+  "bytes": 874805,
+  "sha256": "7fb019aa04dac646482c04e77c24bac673c552bf3550b4f2b9a27977754b06c2",
+  "conductor_zip": "dist/flows/conductors/flow-launch-and-sell-end-to-end.zip",
+  "conductor_sha256": "a2c11d014788e929153482761a838fbbb4c82aefbcae2758f8afea71532b74eb",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-and-sell-end-to-end-workflow.zip"
+ },
+ {
+  "slug": "market-and-grow-end-to-end",
+  "title": "Market and grow, end to end",
+  "one_liner": "Fix your site's search problems, write an article, reuse it, plan a week of content and build a signup page.",
+  "audience": "marketer",
+  "duration": "3 weeks, about 30 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "business",
+    "ask": "In two sentences, what do you sell and who buys it?",
+    "required": true
+   },
+   {
+    "name": "website_url",
+    "ask": "Your website address, or 'none yet'.",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the market-and-grow-end-to-end workflow for: <describe my business>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "seo-site-audit",
+    "title": "Audit the site",
+    "goal": "Feed `website_url` to website_url. Ask for what_changed, key_pages and search_console; never invent. Skippable if they have no website.",
+    "run": [
+     {
+      "autopilot": "seo-site-audit"
+     }
+    ],
+    "saves": [
+     "audit.md",
+     "content-briefs.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "seo-site-audit-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (write one article)?",
+     "options": {
+      "continue": "seo-article-from-keyword",
+      "revise": "seo-site-audit",
+      "skip the next one": "repurpose-one-into-ten"
+     }
+    }
+   },
+   {
+    "id": "seo-article-from-keyword",
+    "title": "Write one article",
+    "goal": "Feed `business` to business_description, `website_url` to website_url, and a topic the person picks from seo-site-audit/content-briefs.md (if it exists) to keyword. Ask for my_experience; never invent.",
+    "run": [
+     {
+      "autopilot": "seo-article-from-keyword"
+     }
+    ],
+    "saves": [
+     "article.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "seo-article-from-keyword-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (reuse it)?",
+     "options": {
+      "continue": "repurpose-one-into-ten",
+      "revise": "seo-article-from-keyword",
+      "skip the next one": "content-week"
+     }
+    }
+   },
+   {
+    "id": "repurpose-one-into-ten",
+    "title": "Reuse it",
+    "goal": "Feed seo-article-from-keyword/article.md to source_piece (ask for a piece if missing) and `website_url` to website. Ask for platforms, send_rhythm and voice_sample; never invent.",
+    "run": [
+     {
+      "autopilot": "repurpose-one-into-ten"
+     }
+    ],
+    "saves": [
+     "ten-pieces.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "repurpose-one-into-ten-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (plan a week)?",
+     "options": {
+      "continue": "content-week",
+      "revise": "repurpose-one-into-ten",
+      "skip the next one": "lead-magnet-and-signup-page"
+     }
+    }
+   },
+   {
+    "id": "content-week",
+    "title": "Plan a week",
+    "goal": "Feed the article's topic (if there is no article, ask which topic) and `business` to topic_and_audience, `website_url` to website_url, and repurpose-one-into-ten/ten-pieces.md (if it exists) as material already made. Ask for your_facts, goal and channels; never invent.",
+    "run": [
+     {
+      "autopilot": "content-week"
+     }
+    ],
+    "saves": [
+     "content-plan.md",
+     "social-posts.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "content-week-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (collect sign-ups)?",
+     "options": {
+      "continue": "lead-magnet-and-signup-page",
+      "revise": "content-week",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "lead-magnet-and-signup-page",
+    "title": "Collect sign-ups",
+    "goal": "Feed `business` to business_and_buyer, `website_url` to website and seo-article-from-keyword/article.md (if it exists) to existing_material. Ask for customer_questions, channels and email_tool; never invent.",
+    "run": [
+     {
+      "autopilot": "lead-magnet-and-signup-page"
+     }
+    ],
+    "saves": [
+     "lead-magnet-plan.md",
+     "signup-page-copy.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "lead-magnet-and-signup-page-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "lead-magnet-and-signup-page"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "seo-site-audit",
+   "seo-article-from-keyword",
+   "repurpose-one-into-ten",
+   "content-week",
+   "lead-magnet-and-signup-page"
+  ],
+  "skills": [
+   "seo-audit",
+   "seo-technical",
+   "seo-content-brief",
+   "schema",
+   "seo-sitemap",
+   "copywriting",
+   "copy-editing",
+   "seo-schema",
+   "social",
+   "image",
+   "content-strategy",
+   "doc-coauthoring",
+   "humanizer",
+   "lead-magnets",
+   "popups"
+  ],
+  "install_items": [
+   "autopilots/autopilot-seo-site-audit",
+   "autopilots/autopilot-seo-article-from-keyword",
+   "autopilots/autopilot-repurpose-one-into-ten",
+   "autopilots/autopilot-content-week",
+   "autopilots/autopilot-lead-magnet-and-signup-page",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "seo-audit",
+   "seo-technical",
+   "seo-content-brief",
+   "schema",
+   "seo-sitemap",
+   "copywriting",
+   "copy-editing",
+   "seo-schema",
+   "social",
+   "image",
+   "content-strategy",
+   "doc-coauthoring",
+   "humanizer",
+   "lead-magnets",
+   "popups"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": false,
+  "zip_file": "dist/flows/market-and-grow-end-to-end-workflow.zip",
+  "bytes": 709881,
+  "sha256": "34d660c3e9765f70de628bfe5c91ad799c2d82baddce55b0707b7f3dac2076a6",
+  "conductor_zip": "dist/flows/conductors/flow-market-and-grow-end-to-end.zip",
+  "conductor_sha256": "79f9900edc3a53778c197f3c1c0cf00a9d2038bbbed8da0f52f7819253ac3f7f",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/market-and-grow-end-to-end-workflow.zip"
+ },
+ {
   "slug": "raise-a-seed-round",
   "title": "Raise a seed round",
   "one_liner": "Prepare to raise: model and metrics, a story, an investor deck, a data room, and monthly investor updates.",
@@ -1199,6 +2026,646 @@
   "conductor_zip": "dist/flows/conductors/flow-raise-a-seed-round.zip",
   "conductor_sha256": "6b49b65607add9df870a5cc91f6a59c513d72dd9c23355e9a4e09c5a245f44fc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/raise-a-seed-round-workflow.zip"
+ },
+ {
+  "slug": "run-in-production-end-to-end",
+  "title": "Run in production, end to end",
+  "one_liner": "Deploy your app, check its security, speed up slow queries and cut your cloud bill, with your yes before changes.",
+  "audience": "developer",
+  "duration": "2 weeks, about 45 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "project_path",
+    "ask": "Which folder holds your project?",
+    "required": true
+   },
+   {
+    "name": "product_and_data",
+    "ask": "What does it do, what sensitive data does it hold, and where?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the run-in-production-end-to-end workflow for: <the folder and what my app does>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "deploy-my-app",
+    "title": "Deploy safely",
+    "goal": "Feed `project_path` to project_path. Ask for host, health_needs and secret_names (names only, never values); never invent. No deploy or spending without an explicit yes.",
+    "run": [
+     {
+      "autopilot": "deploy-my-app"
+     }
+    ],
+    "saves": [
+     "deploy-config.md",
+     "rollback.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "deploy-my-app-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (security gaps)?",
+     "options": {
+      "continue": "security-compliance-starter",
+      "revise": "deploy-my-app",
+      "skip the next one": "make-slow-queries-fast"
+     }
+    }
+   },
+   {
+    "id": "security-compliance-starter",
+    "title": "Security gaps",
+    "goal": "Feed `project_path` and `product_and_data` to the same inputs, with deploy-my-app/deploy-config.md as context. Ask for framework and who_is_asking; never invent.",
+    "run": [
+     {
+      "autopilot": "security-compliance-starter"
+     }
+    ],
+    "saves": [
+     "findings.md",
+     "plan-30-days.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "security-compliance-starter-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (speed up queries)?",
+     "options": {
+      "continue": "make-slow-queries-fast",
+      "revise": "security-compliance-starter",
+      "skip the next one": "cut-my-cloud-bill"
+     }
+    }
+   },
+   {
+    "id": "make-slow-queries-fast",
+    "title": "Speed up queries",
+    "goal": "Feed queries found in `project_path` or pasted to queries, using deploy-my-app/deploy-config.md for database context. Ask for database_kind and safe_copy; never invent. Skippable if nothing is slow.",
+    "run": [
+     {
+      "autopilot": "make-slow-queries-fast"
+     }
+    ],
+    "saves": [
+     "plans-before.md",
+     "index-migration.sql"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "make-slow-queries-fast-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (cut the bill)?",
+     "options": {
+      "continue": "cut-my-cloud-bill",
+      "revise": "make-slow-queries-fast",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "cut-my-cloud-bill",
+    "title": "Cut the bill",
+    "goal": "Feed `project_path` to project_path with deploy-my-app/deploy-config.md as context. Ask what must not change for setup_notes (the deploy settings do not record it). Ask for billing_data and period; never invent costs. Skippable if there is no cloud bill yet.",
+    "run": [
+     {
+      "autopilot": "cut-my-cloud-bill"
+     }
+    ],
+    "saves": [
+     "savings.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "cut-my-cloud-bill-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "cut-my-cloud-bill"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "deploy-my-app",
+   "security-compliance-starter",
+   "make-slow-queries-fast",
+   "cut-my-cloud-bill"
+  ],
+  "skills": [
+   "setup-deploy",
+   "ci-cd-and-automation",
+   "observability-and-instrumentation",
+   "shipping-and-launch",
+   "canary",
+   "security-audit",
+   "information-security-manager-iso27001",
+   "security-and-hardening",
+   "sql-optimization-patterns",
+   "sql-pro",
+   "cost-optimization",
+   "terraform-engineer",
+   "kubernetes-patterns",
+   "verification-before-completion"
+  ],
+  "install_items": [
+   "autopilots/autopilot-deploy-my-app",
+   "autopilots/autopilot-security-compliance-starter",
+   "autopilots/autopilot-make-slow-queries-fast",
+   "autopilots/autopilot-cut-my-cloud-bill",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "setup-deploy",
+   "ci-cd-and-automation",
+   "observability-and-instrumentation",
+   "shipping-and-launch",
+   "canary",
+   "security-audit",
+   "information-security-manager-iso27001",
+   "security-and-hardening",
+   "sql-optimization-patterns",
+   "sql-pro",
+   "cost-optimization",
+   "terraform-engineer",
+   "kubernetes-patterns",
+   "verification-before-completion"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": false,
+  "zip_file": "dist/flows/run-in-production-end-to-end-workflow.zip",
+  "bytes": 925215,
+  "sha256": "2ed7f2300805223d49cfc69b8705f20b1691381b5fd1737f31232b0216bbe979",
+  "conductor_zip": "dist/flows/conductors/flow-run-in-production-end-to-end.zip",
+  "conductor_sha256": "5da6267a018b5ff0623bb3174e6ca5facf8743a8ba1052536ccd52d1726cb8fa",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-in-production-end-to-end-workflow.zip"
+ },
+ {
+  "slug": "ship-mobile-apps-end-to-end",
+  "title": "Ship mobile apps, end to end",
+  "one_liner": "Health-check your mobile app, prepare a release and write the store launch kit, with your yes before anything ships.",
+  "audience": "developer",
+  "duration": "2 weeks, about 45 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "project_path",
+    "ask": "Which folder holds your app?",
+    "required": true
+   },
+   {
+    "name": "app_brief",
+    "ask": "What does the app do, and who is it for?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the ship-mobile-apps-end-to-end workflow for: <the folder and what my app does>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "mobile-app-health-check",
+    "title": "Check the app",
+    "goal": "Feed `project_path` to project_path. Ask for worries, test_command and crash_export; never invent.",
+    "run": [
+     {
+      "autopilot": "mobile-app-health-check"
+     }
+    ],
+    "saves": [
+     "top-fixes.md",
+     "fix-report.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "mobile-app-health-check-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (prepare the release)?",
+     "options": {
+      "continue": "ship-a-mobile-release",
+      "revise": "mobile-app-health-check",
+      "skip the next one": "app-store-launch-kit"
+     }
+    }
+   },
+   {
+    "id": "ship-a-mobile-release",
+    "title": "Prepare the release",
+    "goal": "Feed `project_path` to project_path, with mobile-app-health-check/fix-report.md as context. Health-check fixes may sit on a copy or branch: first ask whether they are in the code being released; release notes list only what git or the person shows. Ask for release_goal, since, screen_captures and platforms; never invent. Nothing is submitted without a yes.",
+    "run": [
+     {
+      "autopilot": "ship-a-mobile-release"
+     }
+    ],
+    "saves": [
+     "release-notes.md",
+     "store-listing.md",
+     "screenshot-plan.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "ship-a-mobile-release-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (store launch kit)?",
+     "options": {
+      "continue": "app-store-launch-kit",
+      "revise": "ship-a-mobile-release",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "app-store-launch-kit",
+    "title": "Store launch kit",
+    "goal": "Feed `app_brief` to app_brief and, if the release stage ran, ship-a-mobile-release/store-listing.md to app_name and platforms and ship-a-mobile-release/screenshot-plan.md to screens (confirmed); otherwise ask. Ask for rivals, date, price and real_proof; never invent. Skippable if not a new launch.",
+    "run": [
+     {
+      "autopilot": "app-store-launch-kit"
+     }
+    ],
+    "saves": [
+     "store-listing.md",
+     "launch-checklist.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "app-store-launch-kit-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "app-store-launch-kit"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "mobile-app-health-check",
+   "ship-a-mobile-release",
+   "app-store-launch-kit"
+  ],
+  "skills": [
+   "code-review-and-quality",
+   "react-native-expert",
+   "ui-review",
+   "planning-and-task-breakdown",
+   "test-driven-development",
+   "git-workflow-and-versioning",
+   "eas-workflows",
+   "app-store-screenshots",
+   "app-store-optimization",
+   "eas-app-stores",
+   "launch"
+  ],
+  "install_items": [
+   "autopilots/autopilot-mobile-app-health-check",
+   "autopilots/autopilot-ship-a-mobile-release",
+   "autopilots/autopilot-app-store-launch-kit",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "code-review-and-quality",
+   "react-native-expert",
+   "ui-review",
+   "planning-and-task-breakdown",
+   "test-driven-development",
+   "git-workflow-and-versioning",
+   "eas-workflows",
+   "app-store-screenshots",
+   "app-store-optimization",
+   "eas-app-stores",
+   "launch"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": false,
+  "zip_file": "dist/flows/ship-mobile-apps-end-to-end-workflow.zip",
+  "bytes": 5886143,
+  "sha256": "f4d9cbc5452396a449a2918da80b524d45b16cfebfa6bb9b125493f6539459ff",
+  "conductor_zip": "dist/flows/conductors/flow-ship-mobile-apps-end-to-end.zip",
+  "conductor_sha256": "eadeab6840069185e31b8be7d63d55676880b73a31e86bb4cb58832cc4ed556c",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-mobile-apps-end-to-end-workflow.zip"
+ },
+ {
+  "slug": "start-and-validate-end-to-end",
+  "title": "Start and validate, end to end",
+  "one_liner": "Take a rough idea through requirements, validation, customer interviews, competitors and a first financial model.",
+  "audience": "founder",
+  "duration": "2 weeks, about 45 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "idea",
+    "ask": "Describe your idea, who it is for and the problem it solves.",
+    "required": true
+   },
+   {
+    "name": "business_model",
+    "ask": "How would you earn money from it? Say 'skip' if unsure.",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the start-and-validate-end-to-end workflow for: <describe my idea>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "prd-from-rough-idea",
+    "title": "Write it down",
+    "goal": "Feed `idea` to rough_idea, who_its_for and problem; ask for any it does not cover, never invent.",
+    "run": [
+     {
+      "autopilot": "prd-from-rough-idea"
+     }
+    ],
+    "saves": [
+     "idea-brief.md",
+     "prd.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "prd-from-rough-idea-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (is it worth building?)?",
+     "options": {
+      "continue": "validate-an-idea",
+      "revise": "prd-from-rough-idea",
+      "skip the next one": "customer-interview-kit"
+     }
+    }
+   },
+   {
+    "id": "validate-an-idea",
+    "title": "Is it worth building?",
+    "goal": "Feed prd-from-rough-idea/idea-brief.md to idea. Ask for known_competitors and customer_notes; never invent.",
+    "run": [
+     {
+      "autopilot": "validate-an-idea"
+     }
+    ],
+    "saves": [
+     "validation-report.md",
+     "competitors.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "validate-an-idea-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (prepare customer calls)?",
+     "options": {
+      "continue": "customer-interview-kit",
+      "revise": "validate-an-idea",
+      "skip the next one": "competitor-teardown"
+     }
+    }
+   },
+   {
+    "id": "customer-interview-kit",
+    "title": "Prepare customer calls",
+    "goal": "Feed prd-from-rough-idea/idea-brief.md to product_idea and who_to_talk_to, and the biggest risk in validate-an-idea/validation-report.md (if it exists, else ask) to biggest_doubt. Ask for anything missing, never invent.",
+    "run": [
+     {
+      "autopilot": "customer-interview-kit"
+     }
+    ],
+    "saves": [
+     "interview-script.md",
+     "outreach-message.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "customer-interview-kit-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (study the rivals)?",
+     "options": {
+      "continue": "competitor-teardown",
+      "revise": "customer-interview-kit",
+      "skip the next one": "financial-model-starter"
+     }
+    }
+   },
+   {
+    "id": "competitor-teardown",
+    "title": "Study the rivals",
+    "goal": "Feed prd-from-rough-idea/idea-brief.md to my_product and validate-an-idea/competitors.md (if it exists, confirmed by the person) to competitors. Ask for focus and missing names; never invent. Skippable if they know no rivals.",
+    "run": [
+     {
+      "autopilot": "competitor-teardown"
+     }
+    ],
+    "saves": [
+     "gap-analysis.md",
+     "competitor-profiles.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "competitor-teardown-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (first numbers)?",
+     "options": {
+      "continue": "financial-model-starter",
+      "revise": "competitor-teardown",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "financial-model-starter",
+    "title": "First numbers",
+    "goal": "Feed `business_model` and prd-from-rough-idea/idea-brief.md to business, and prices in competitor-teardown/competitor-profiles.md (if it exists) to business as labelled rival prices. Ask for numbers_i_know, cash and sales; never invent. Skippable if they have no business model yet.",
+    "run": [
+     {
+      "autopilot": "financial-model-starter"
+     }
+    ],
+    "saves": [
+     "assumptions.md",
+     "projections.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "financial-model-starter-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "financial-model-starter"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "prd-from-rough-idea",
+   "validate-an-idea",
+   "customer-interview-kit",
+   "competitor-teardown",
+   "financial-model-starter"
+  ],
+  "skills": [
+   "interview-me",
+   "product-manager-toolkit",
+   "to-spec",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring",
+   "customer-research",
+   "copywriting",
+   "to-questionnaire",
+   "competitor-profiling",
+   "competitive-intel",
+   "sales-enablement",
+   "startup-financial-modeling",
+   "startup-metrics-framework",
+   "xlsx"
+  ],
+  "install_items": [
+   "autopilots/autopilot-prd-from-rough-idea",
+   "autopilots/autopilot-validate-an-idea",
+   "autopilots/autopilot-customer-interview-kit",
+   "autopilots/autopilot-competitor-teardown",
+   "autopilots/autopilot-financial-model-starter",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "interview-me",
+   "product-manager-toolkit",
+   "to-spec",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring",
+   "customer-research",
+   "copywriting",
+   "to-questionnaire",
+   "competitor-profiling",
+   "competitive-intel",
+   "sales-enablement",
+   "startup-financial-modeling",
+   "startup-metrics-framework",
+   "xlsx"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": false,
+  "zip_file": "dist/flows/start-and-validate-end-to-end-workflow.zip",
+  "bytes": 538426,
+  "sha256": "97d40366d86cfd6adaac01ba7449a0a85c07db51b49c084866135370442d51c9",
+  "conductor_zip": "dist/flows/conductors/flow-start-and-validate-end-to-end.zip",
+  "conductor_sha256": "e5f0fa83f24826a4a811a812d5bbc9b636add5d87bc606f0ce1769ca8122717e",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/start-and-validate-end-to-end-workflow.zip"
  },
  {
   "slug": "thesis-or-long-paper",
@@ -1384,6 +2851,170 @@
   "conductor_zip": "dist/flows/conductors/flow-thesis-or-long-paper.zip",
   "conductor_sha256": "0fcd3aec4d0e745840afcf97f79c2963290d80efe277e1836f82787c77fdcdc7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/thesis-or-long-paper-workflow.zip"
+ },
+ {
+  "slug": "work-with-data-end-to-end",
+  "title": "Work with data, end to end",
+  "one_liner": "Clean a spreadsheet and report on it, turn it into a board deck and write your monthly investor update.",
+  "audience": "analyst",
+  "duration": "1 week, about 45 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "spreadsheet",
+    "ask": "Which spreadsheet or CSV file should we use? Give folder and name.",
+    "required": true
+   },
+   {
+    "name": "question",
+    "ask": "What do you want to find out or decide?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the work-with-data-end-to-end workflow for: <my file and question>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "messy-spreadsheet-to-report",
+    "title": "Clean and report",
+    "goal": "Feed `spreadsheet` to spreadsheet and `question` to question. Ask for date_order if dates are ambiguous; never invent data.",
+    "run": [
+     {
+      "autopilot": "messy-spreadsheet-to-report"
+     }
+    ],
+    "saves": [
+     "cleaned-data.csv",
+     "report.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "messy-spreadsheet-to-report-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (make the deck)?",
+     "options": {
+      "continue": "data-to-board-deck",
+      "revise": "messy-spreadsheet-to-report",
+      "skip the next one": "investor-update"
+     }
+    }
+   },
+   {
+    "id": "data-to-board-deck",
+    "title": "Make the deck",
+    "goal": "Feed messy-spreadsheet-to-report/cleaned-data.csv to data_file (else `spreadsheet`) and `question` to question. Ask for target; never invent.",
+    "run": [
+     {
+      "autopilot": "data-to-board-deck"
+     }
+    ],
+    "saves": [
+     "analysis.md",
+     "board-deck.pptx"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "data-to-board-deck-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (write the update)?",
+     "options": {
+      "continue": "investor-update",
+      "revise": "data-to-board-deck",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "investor-update",
+    "title": "Write the update",
+    "goal": "Feed figures found in data-to-board-deck/analysis.md (if it exists) to figures only after the person confirms month and meaning. Ask for the rest, sender and highlights; never invent. Skippable if they have no investors.",
+    "run": [
+     {
+      "autopilot": "investor-update"
+     }
+    ],
+    "saves": [
+     "investor-update.md",
+     "metrics.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "investor-update-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "investor-update"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "messy-spreadsheet-to-report",
+   "data-to-board-deck",
+   "investor-update"
+  ],
+  "skills": [
+   "pandas-pro",
+   "xlsx",
+   "doc-coauthoring",
+   "theme-factory",
+   "pptx",
+   "startup-metrics-framework",
+   "pdf"
+  ],
+  "install_items": [
+   "autopilots/autopilot-messy-spreadsheet-to-report",
+   "autopilots/autopilot-data-to-board-deck",
+   "autopilots/autopilot-investor-update",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "pandas-pro",
+   "xlsx",
+   "doc-coauthoring",
+   "theme-factory",
+   "pptx",
+   "startup-metrics-framework",
+   "pdf"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": true,
+  "zip_file": "dist/flows/work-with-data-end-to-end-workflow.zip",
+  "bytes": 644380,
+  "sha256": "2142964c9888e96866e261d8aa5e559a3b47a3b9643a55c54a69c3ec4604a0c5",
+  "conductor_zip": "dist/flows/conductors/flow-work-with-data-end-to-end.zip",
+  "conductor_sha256": "8577a4abefca3efa351c62ea1e10e2f4fc6ddecec0f7d318077dc3ae630b2131",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/work-with-data-end-to-end-workflow.zip"
  },
  {
   "slug": "zero-to-launch",

@@ -1,0 +1,195 @@
+{
+ "slug": "start-and-validate-end-to-end",
+ "title": "Start and validate, end to end",
+ "audience": "founder",
+ "duration": "2 weeks, about 45 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Take a rough idea through requirements, validation, customer interviews, competitors and a first financial model.",
+ "inputs": [
+  {
+   "name": "idea",
+   "ask": "Describe your idea, who it is for and the problem it solves.",
+   "required": true
+  },
+  {
+   "name": "business_model",
+   "ask": "How would you earn money from it? Say 'skip' if unsure.",
+   "required": false
+  }
+ ],
+ "first_prompt": "Run the start-and-validate-end-to-end workflow for: <describe my idea>",
+ "stages": [
+  {
+   "id": "prd-from-rough-idea",
+   "title": "Write it down",
+   "goal": "Feed `idea` to rough_idea, who_its_for and problem; ask for any it does not cover, never invent.",
+   "run": [
+    {
+     "autopilot": "prd-from-rough-idea"
+    }
+   ],
+   "saves": [
+    "idea-brief.md",
+    "prd.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "prd-from-rough-idea-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (is it worth building?)?",
+    "options": {
+     "continue": "validate-an-idea",
+     "revise": "prd-from-rough-idea",
+     "skip the next one": "customer-interview-kit"
+    }
+   }
+  },
+  {
+   "id": "validate-an-idea",
+   "title": "Is it worth building?",
+   "goal": "Feed prd-from-rough-idea/idea-brief.md to idea. Ask for known_competitors and customer_notes; never invent.",
+   "run": [
+    {
+     "autopilot": "validate-an-idea"
+    }
+   ],
+   "saves": [
+    "validation-report.md",
+    "competitors.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "validate-an-idea-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (prepare customer calls)?",
+    "options": {
+     "continue": "customer-interview-kit",
+     "revise": "validate-an-idea",
+     "skip the next one": "competitor-teardown"
+    }
+   }
+  },
+  {
+   "id": "customer-interview-kit",
+   "title": "Prepare customer calls",
+   "goal": "Feed prd-from-rough-idea/idea-brief.md to product_idea and who_to_talk_to, and the biggest risk in validate-an-idea/validation-report.md (if it exists, else ask) to biggest_doubt. Ask for anything missing, never invent.",
+   "run": [
+    {
+     "autopilot": "customer-interview-kit"
+    }
+   ],
+   "saves": [
+    "interview-script.md",
+    "outreach-message.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "customer-interview-kit-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (study the rivals)?",
+    "options": {
+     "continue": "competitor-teardown",
+     "revise": "customer-interview-kit",
+     "skip the next one": "financial-model-starter"
+    }
+   }
+  },
+  {
+   "id": "competitor-teardown",
+   "title": "Study the rivals",
+   "goal": "Feed prd-from-rough-idea/idea-brief.md to my_product and validate-an-idea/competitors.md (if it exists, confirmed by the person) to competitors. Ask for focus and missing names; never invent. Skippable if they know no rivals.",
+   "run": [
+    {
+     "autopilot": "competitor-teardown"
+    }
+   ],
+   "saves": [
+    "gap-analysis.md",
+    "competitor-profiles.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "competitor-teardown-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (first numbers)?",
+    "options": {
+     "continue": "financial-model-starter",
+     "revise": "competitor-teardown",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "financial-model-starter",
+   "title": "First numbers",
+   "goal": "Feed `business_model` and prd-from-rough-idea/idea-brief.md to business, and prices in competitor-teardown/competitor-profiles.md (if it exists) to business as labelled rival prices. Ask for numbers_i_know, cash and sales; never invent. Skippable if they have no business model yet.",
+   "run": [
+    {
+     "autopilot": "financial-model-starter"
+    }
+   ],
+   "saves": [
+    "assumptions.md",
+    "projections.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "financial-model-starter-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "financial-model-starter"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

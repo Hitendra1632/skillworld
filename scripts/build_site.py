@@ -277,7 +277,11 @@ def section_plugin(path, sid, title, rs):
 
 def section_get(sid, rs, root):
     n = len(rs)
-    return (f'<div class="secget"><a class="btn" data-dl href="{root}downloads/sections/{sid}.zip" download>{I_DL}<span>Download all {n} autopilots</span></a>'
+    names = {s[0]: s[1] for s in SECTIONS}
+    parts = [c for c in names if c == sid or any(r.get("category") == c for r in rs)]  # a merged section can hold two runs
+    runs = [c for c in parts if os.path.exists(os.path.join(ROOT, "orchestrations", f"{c}-end-to-end", "orchestration.json"))]
+    e2e = "".join(f'<a class="btn ghost" href="{root}workflows/{c}-end-to-end/">{E("Run it end to end" if len(runs) == 1 else "Run end to end: " + names[c].lower())}</a>' for c in runs)
+    return (f'<div class="secget"><a class="btn" data-dl href="{root}downloads/sections/{sid}.zip" download>{I_DL}<span>Download all {n} autopilots</span></a>{e2e}'
             f'<span>One plugin file. In Claude: Plugins, Add, Upload plugin.</span></div>')
 
 def autopilot_install(rc, root):
@@ -709,7 +713,7 @@ def main():
                 cards += autopilot_card(rc, "", dup=True, today=today)
         rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a><span class="seccount">{len(rs)}</span></h3><p class="sechelp">{E(helptxt)}</p>{section_get(sid, rs, "")}<div class="rgrid">{cards}</div></section>'
     SIDE.update(secs=[(sid, t) for sid, t, _, _ in secs], sec_of={r["slug"]: sec_of.get(r.get("category"), "") for r in autopilots},
-                flows=[(f["slug"], f["title"]) for f in flows], count=len(autopilots))
+                flows=[(f["slug"], f["title"]) for f in flows if not f["slug"].endswith("-end-to-end")], count=len(autopilots))
     feat = [r for r in autopilots if r.get("featured")][:4]
     start_h = (f'<div class="strip" data-hide-search><h3>Start here</h3><p class="note">Four to try first.</p><div class="minis">{"".join(mini(r) for r in feat)}</div></div>' if feat else "")
     pop = popular(autopilots)
