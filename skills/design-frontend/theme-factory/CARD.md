@@ -6,7 +6,7 @@
 - **You get:** Your slides or page restyled with a chosen theme.
 - **Needs:** code execution
 - **Level:** beginner
-- **Score:** 89.4/100
+- **Score:** 89.5/100
 
 **Try this in Claude:**
 

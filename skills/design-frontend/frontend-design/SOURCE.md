@@ -4,7 +4,7 @@ Vendored by skillworld from **[anthropics/skills](https://github.com/anthropics/
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **83.6** | 23.4/25 | 10.0/10 | 11/15 | 15.2/30 | 15/15 | 5/5 |
+| **83.7** | 23.5/25 | 10.0/10 | 11/15 | 15.2/30 | 15/15 | 5/5 |
 
 Rank 79 in Design & Frontend. Beat 1 similar skill(s).
 

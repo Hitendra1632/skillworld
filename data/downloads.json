@@ -9,8 +9,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/skill-creator.zip",
-  "bytes": 73394,
-  "sha256": "683e205107fa89760950b37c067a84572418fbc6d97fce827e03ffe37962f4e4",
+  "bytes": 73393,
+  "sha256": "09a8117e0140fef90c436b9ce7d2fd31b87b094cbd595d140c445e661ecbdba2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/skill-creator.zip"
  },
  {
@@ -51,8 +51,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/pptx.zip",
-  "bytes": 186943,
-  "sha256": "8e041a98b6dde07255cd56f4ad3d1ad4810f7e873f37893bcaf63fd2f9e948b4",
+  "bytes": 186929,
+  "sha256": "1170a3a9988bd321829e9bd2ea168085de83ee0b415bfb187e11769cf0859ffb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pptx.zip"
  },
  {
@@ -88,14 +88,28 @@
   "zip_name": "slack-gif-creator",
   "vertical": "media",
   "folder": "skills/media/slack-gif-creator",
-  "score": 97.6,
+  "score": 97.7,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/slack-gif-creator.zip",
-  "bytes": 16269,
-  "sha256": "5e1b9580b6c3f20730f8ed4ffbe84ea5e172da0815b9ebb3898f403b638fb243",
+  "bytes": 16268,
+  "sha256": "3eabcd6b13b1785d12bd253311e55a3c99a13c24ee4bab6d2473c9c96a38bb05",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/slack-gif-creator.zip"
+ },
+ {
+  "name": "mcp-builder",
+  "zip_name": "mcp-builder",
+  "vertical": "agents-skills",
+  "folder": "skills/agents-skills/mcp-builder",
+  "score": 96.9,
+  "repo": "anthropics/skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/mcp-builder.zip",
+  "bytes": 55578,
+  "sha256": "850e55db44a27269232e579caac4219d9293da771c8f684c3a2d712a8db94497",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/mcp-builder.zip"
  },
  {
   "name": "ai-seo",
@@ -110,20 +124,6 @@
   "bytes": 99551,
   "sha256": "c47458a4a4a0acc2bf210c0ba7ae986d60623e307efa8956650924952a1dfa84",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ai-seo.zip"
- },
- {
-  "name": "mcp-builder",
-  "zip_name": "mcp-builder",
-  "vertical": "agents-skills",
-  "folder": "skills/agents-skills/mcp-builder",
-  "score": 96.8,
-  "repo": "anthropics/skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/mcp-builder.zip",
-  "bytes": 55577,
-  "sha256": "2d60c7219ed11ae2b632de98ab0f9e82faa1c2efb6de862ce4fa96ceac745fe2",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/mcp-builder.zip"
  },
  {
   "name": "brainstorming",
@@ -396,13 +396,13 @@
   "zip_name": "algorithmic-art",
   "vertical": "design-frontend",
   "folder": "skills/design-frontend/algorithmic-art",
-  "score": 94.4,
+  "score": 94.5,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/algorithmic-art.zip",
   "bytes": 19637,
-  "sha256": "66497a53e08e6579f93673dcbfb7cc36502a1652a51c253576dc6ffa884a46f5",
+  "sha256": "7ea0b97500280e21157c4607433725b29a9472b946de07ac8e62b11c444bc25b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/algorithmic-art.zip"
  },
  {
@@ -410,13 +410,13 @@
   "zip_name": "webapp-testing",
   "vertical": "engineering",
   "folder": "skills/engineering/webapp-testing",
-  "score": 94.4,
+  "score": 94.5,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/webapp-testing.zip",
   "bytes": 10036,
-  "sha256": "070e2cbadc150092ddbc13c4cca004c96b4d7ca5a48e039f4eb34b15d9f80027",
+  "sha256": "4bfc877ecca6f9ae197601b8f2d567ea63c9e180e12076018489e61276a77892",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/webapp-testing.zip"
  },
  {
@@ -434,18 +434,32 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/verification-before-completion.zip"
  },
  {
-  "name": "ui-ux-pro-max",
-  "zip_name": "ui-ux-pro-max",
+  "name": "web-artifacts-builder",
+  "zip_name": "web-artifacts-builder",
+  "vertical": "design-frontend",
+  "folder": "skills/design-frontend/web-artifacts-builder",
+  "score": 93.7,
+  "repo": "anthropics/skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/web-artifacts-builder.zip",
+  "bytes": 30708,
+  "sha256": "225e078af71e3a7dcb372c2417bd3dbe59d40b849f59e4b3854b5bcdf23f8372",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/web-artifacts-builder.zip"
+ },
+ {
+  "name": "design",
+  "zip_name": "design",
   "vertical": "design-frontend",
   "folder": "skills/design-frontend/ui-ux-pro-max",
   "score": 93.7,
   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/ui-ux-pro-max.zip",
-  "bytes": 717744,
-  "sha256": "c8059427fad6649a6a9a54152a77e37c8f30a5dc09c23b1000d3db41e9d6f300",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ui-ux-pro-max.zip"
+  "zip_file": "dist/zips/design.zip",
+  "bytes": 120029,
+  "sha256": "fc24f14b9c267a442366a53a15e9a603b71dc802493e68084db856df947fe0ec",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design.zip"
  },
  {
   "name": "ui-styling",
@@ -458,7 +472,7 @@
   "too_large": false,
   "zip_file": "dist/zips/ui-styling.zip",
   "bytes": 2690814,
-  "sha256": "06cfac09ee44e3164e67fb4f274a2e0f10dd3aa5d7a77b9ee224ae517d193ef2",
+  "sha256": "2ba6925cd00000cf68d7234b172ba5949e2231700d737252ba56ee0d30ce4fe9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ui-styling.zip"
  },
  {
@@ -470,10 +484,10 @@
   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
   "dropped_files": [],
   "too_large": false,
-  "zip_file": "dist/zips/design.zip",
-  "bytes": 120030,
-  "sha256": "ab1ef24d788d34e2203fce910fbaae0dc2169dbd4e2e1719b0d1eda875bc41b2",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design.zip"
+  "zip_file": "dist/zips/ui-ux-pro-max.zip",
+  "bytes": 717744,
+  "sha256": "56e12b6d4e524f14534763f928fb41c17617028be0c1b577154b55ced4633f1d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ui-ux-pro-max.zip"
  },
  {
   "name": "marketing-council",
@@ -658,31 +672,17 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/copy-editing.zip"
  },
  {
-  "name": "web-artifacts-builder",
-  "zip_name": "web-artifacts-builder",
-  "vertical": "design-frontend",
-  "folder": "skills/design-frontend/web-artifacts-builder",
-  "score": 93.6,
-  "repo": "anthropics/skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/web-artifacts-builder.zip",
-  "bytes": 30713,
-  "sha256": "d441b8cc568a383ca1934e5914293758ceaad176aeb5eda040b6946e49e99ad6",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/web-artifacts-builder.zip"
- },
- {
   "name": "doc-coauthoring",
   "zip_name": "doc-coauthoring",
   "vertical": "docs-office",
   "folder": "skills/docs-office/doc-coauthoring",
-  "score": 93.4,
+  "score": 93.5,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/doc-coauthoring.zip",
   "bytes": 6312,
-  "sha256": "bc69c918ff3a683bbe52198c5e5b696d292bb37880ab9de7d98c2d948106f7e5",
+  "sha256": "df1af458188e00a49e983a4a5d04e9631b45abde4c5ef6e3b3a6935b4fe838e6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/doc-coauthoring.zip"
  },
  {
@@ -1026,13 +1026,13 @@
   "zip_name": "claude-api",
   "vertical": "agents-skills",
   "folder": "skills/agents-skills/claude-api",
-  "score": 91.4,
+  "score": 91.5,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/claude-api.zip",
   "bytes": 1103532,
-  "sha256": "a1dcfb8c1769ad93ee709a843db91cdc00412efa03503ef6c486d0348a206ccc",
+  "sha256": "59979ae74e4722a052f3ae5da2b2b78fc3783ef81d4d7e98c4c68d9415f3ec78",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/claude-api.zip"
  },
  {
@@ -1040,13 +1040,13 @@
   "zip_name": "docx",
   "vertical": "docs-office",
   "folder": "skills/docs-office/docx",
-  "score": 91.4,
+  "score": 91.5,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/docx.zip",
-  "bytes": 173540,
-  "sha256": "3193d4bb590a6167a059672908c560f8e357e5ad1e167d7cc604b9755a98b36a",
+  "bytes": 173531,
+  "sha256": "85552ec6d207d3401109e95044ee7a2ebb77732963ff5d30fc7a58ba85a75fb2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/docx.zip"
  },
  {
@@ -1320,13 +1320,13 @@
   "zip_name": "pdf",
   "vertical": "docs-office",
   "folder": "skills/docs-office/pdf",
-  "score": 90.4,
+  "score": 90.5,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/pdf.zip",
-  "bytes": 25247,
-  "sha256": "eb16cebf969d22f0de0dc6567e50db5d08d866681cd92d179e18d6b2aa9fe046",
+  "bytes": 25199,
+  "sha256": "ec0deab30e0abdd79609e87dee3507ad8379ab0243edf3dfeee225e2ab631597",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pdf.zip"
  },
  {
@@ -1992,13 +1992,13 @@
   "zip_name": "theme-factory",
   "vertical": "design-frontend",
   "folder": "skills/design-frontend/theme-factory",
-  "score": 89.4,
+  "score": 89.5,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/theme-factory.zip",
-  "bytes": 123856,
-  "sha256": "27bfd02a9b5e82c2fdd461f7a1264a2a65da75d333d294ffc8d3a68723d7b27c",
+  "bytes": 123855,
+  "sha256": "e657eb8854249f4c30ee467e71c01f76d6684b46e7f430af68c92d25b0389fd3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/theme-factory.zip"
  },
  {
@@ -3196,13 +3196,13 @@
   "zip_name": "xlsx",
   "vertical": "docs-office",
   "folder": "skills/docs-office/xlsx",
-  "score": 87.4,
+  "score": 87.5,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/xlsx.zip",
-  "bytes": 173363,
-  "sha256": "2e83e75d115413c0880ccc5c59068ef3ff20f662a0c0028829419f2f4a383657",
+  "bytes": 173349,
+  "sha256": "ff2cf4ac383cb5001278be2e8142cf5394e1122ff8bc620b11302a3007c9aa03",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/xlsx.zip"
  },
  {
@@ -3210,13 +3210,13 @@
   "zip_name": "canvas-design",
   "vertical": "design-frontend",
   "folder": "skills/design-frontend/canvas-design",
-  "score": 87.2,
+  "score": 87.3,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/canvas-design.zip",
   "bytes": 2648316,
-  "sha256": "591e11a8e8e890c9d981bb4c68006f3e63cc790e4d41760d6cc3997612400730",
+  "sha256": "b79912ed951aab4d07e88caf3024648fcce9b869b0fc149896a991cc4f36dd17",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/canvas-design.zip"
  },
  {
@@ -4484,13 +4484,13 @@
   "zip_name": "frontend-design",
   "vertical": "design-frontend",
   "folder": "skills/design-frontend/frontend-design",
-  "score": 83.6,
+  "score": 83.7,
   "repo": "anthropics/skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/frontend-design.zip",
-  "bytes": 8573,
-  "sha256": "f7b94439b79b3eae221ce5e12c46307a9fa547e25eff67d919400fab9d5c50a8",
+  "bytes": 8572,
+  "sha256": "5a10bb3e799d6ae531b2f14e42420401d4bf2d1dadd5c9cb86bcc2396a3cb6e8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/frontend-design.zip"
  },
  {

@@ -6,7 +6,7 @@
 - **You get:** A processed or new PDF file.
 - **Needs:** code execution
 - **Level:** beginner
-- **Score:** 90.4/100
+- **Score:** 90.5/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** A bundled interactive web artifact.
 - **Needs:** code execution, a terminal
 - **Level:** engineer
-- **Score:** 93.6/100
+- **Score:** 93.7/100
 
 **Try this in Claude:**
 

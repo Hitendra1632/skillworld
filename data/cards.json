@@ -552,11 +552,24 @@
   "source_hash": "3bc4092c09804853186524c826bc0621b940bb6122c05b84496dff95388e6eef"
  },
  {
-  "name": "ui-ux-pro-max",
-  "one_liner": "Gives design guidance on styles, colors, fonts and accessibility for interfaces.",
-  "who_its_for": "Designers and developers building or reviewing interfaces",
-  "try_this": "Review my landing page design and suggest better colors and fonts.",
-  "you_get": "Design recommendations and improved interface code.",
+  "name": "web-artifacts-builder",
+  "one_liner": "Builds larger interactive pages for claude.ai with React and Tailwind.",
+  "who_its_for": "Builders making complex interactive artifacts",
+  "try_this": "Build a multi-page interactive tool for <my idea> as an artifact.",
+  "you_get": "A bundled interactive web artifact.",
+  "needs": [
+   "code execution",
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8"
+ },
+ {
+  "name": "design",
+  "one_liner": "Brand identity, logos, banners, icons and slides in one design toolkit.",
+  "who_its_for": "Designers and founders",
+  "try_this": "Create a brand identity and logo set for my startup.",
+  "you_get": "Design tokens, logos, banners and mockups.",
   "needs": [
    "code execution"
   ],
@@ -586,19 +599,6 @@
   ],
   "level": "engineer",
   "source_hash": "b7ac835b324ecdf8f21ce790e61b6fc9bd11ca793cb130eacd3d4d10bdd16b32"
- },
- {
-  "name": "web-artifacts-builder",
-  "one_liner": "Builds larger interactive pages for claude.ai with React and Tailwind.",
-  "who_its_for": "Builders making complex interactive artifacts",
-  "try_this": "Build a multi-page interactive tool for <my idea> as an artifact.",
-  "you_get": "A bundled interactive web artifact.",
-  "needs": [
-   "code execution",
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8"
  },
  {
   "name": "accessibility-engineering",
