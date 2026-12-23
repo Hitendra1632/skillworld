@@ -6,4 +6,4 @@ Vendored by skillworld from **[android/skills](https://github.com/android/skills
 |---|---|---|---|---|---|---|
 | **85.8** | 13.8/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
-Rank 12 in Data, AI & ML. Beat 0 similar skill(s).
+Rank 13 in Data, AI & ML. Beat 0 similar skill(s).

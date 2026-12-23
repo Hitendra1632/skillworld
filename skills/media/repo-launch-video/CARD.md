@@ -6,7 +6,7 @@
 - **You get:** A short launch video using facts from the project.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 79.9/100
+- **Score:** 80.0/100
 
 **Try this in Claude:**
 

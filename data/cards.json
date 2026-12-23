@@ -264,6 +264,19 @@
   "source_hash": "cfe8234323daaeb47577261c96933f519004fad2f45f1460f340b883af5d7354"
  },
  {
+  "name": "eval-plan",
+  "one_liner": "Run a private experiment within its approved budget, or check an eval before publishing numbers",
+  "who_its_for": "See the description",
+  "try_this": "Use the eval-plan skill to help me with: <your task>",
+  "you_get": "See the skill's description for what it produces.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "e839b44c40d1513a8725cbb5b9d4b858890e19a59a65f09e8ef26a9432bcde76",
+  "auto": true
+ },
+ {
   "name": "checkpoint-promotion",
   "one_liner": "Decides whether a newly fine-tuned model is safe to ship.",
   "who_its_for": "Machine learning engineers",
@@ -492,18 +505,6 @@
   "source_hash": "3049880901f70761137ef8818c6e0e5c357e5d108b82be48003e98c882a31c8b"
  },
  {
-  "name": "geniml",
-  "one_liner": "Applies machine learning to genome region data in BED files.",
-  "who_its_for": "Genomics researchers",
-  "try_this": "Train region embeddings on my BED files: <file description>.",
-  "you_get": "Trained embeddings and analysis of genomic regions.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "87aa6a1cc63da8b475a800ad417304eb8578c6a08ae50ee7454aa3737e959913"
- },
- {
   "name": "cocoindex",
   "one_liner": "Builds pipelines that turn your files and data into searchable indexes.",
   "who_its_for": "Developers building AI search or data pipelines",
@@ -552,19 +553,6 @@
   "source_hash": "3bc4092c09804853186524c826bc0621b940bb6122c05b84496dff95388e6eef"
  },
  {
-  "name": "web-artifacts-builder",
-  "one_liner": "Builds larger interactive pages for claude.ai with React and Tailwind.",
-  "who_its_for": "Builders making complex interactive artifacts",
-  "try_this": "Build a multi-page interactive tool for <my idea> as an artifact.",
-  "you_get": "A bundled interactive web artifact.",
-  "needs": [
-   "code execution",
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8"
- },
- {
   "name": "ui-ux-pro-max",
   "one_liner": "UI/UX design intelligence for web, mobile, and desktop",
   "who_its_for": "See the description",
@@ -600,6 +588,19 @@
   ],
   "level": "engineer",
   "source_hash": "b7ac835b324ecdf8f21ce790e61b6fc9bd11ca793cb130eacd3d4d10bdd16b32"
+ },
+ {
+  "name": "web-artifacts-builder",
+  "one_liner": "Builds larger interactive pages for claude.ai with React and Tailwind.",
+  "who_its_for": "Builders making complex interactive artifacts",
+  "try_this": "Build a multi-page interactive tool for <my idea> as an artifact.",
+  "you_get": "A bundled interactive web artifact.",
+  "needs": [
+   "code execution",
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "81c5002c6643b0de7b8710b00e7a9038daa6fb9b68d59870ee6adb12da8d10f8"
  },
  {
   "name": "accessibility-engineering",
@@ -662,18 +663,6 @@
   "source_hash": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552"
  },
  {
-  "name": "unslop",
-  "one_liner": "Turns generic AI-looking UI into a distinctive, polished interface.",
-  "who_its_for": "Developers and designers",
-  "try_this": "Unslop this landing page so it has its own character.",
-  "you_get": "A reworked UI with better spacing, color and type.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "fba6d17aefcc4035d883821f02766e01063b46d40ac7e5a492c1d5e97c4e3daf"
- },
- {
   "name": "brand",
   "one_liner": "Keeps brand voice, visual identity and messaging consistent.",
   "who_its_for": "Marketers and brand managers",
@@ -684,6 +673,18 @@
   ],
   "level": "beginner",
   "source_hash": "1c24139633e2ebf11da4f97eaeb1c0564f8658a40b3ad779387a5b8c6cb76dbc"
+ },
+ {
+  "name": "unslop",
+  "one_liner": "Turns generic AI-looking UI into a distinctive, polished interface.",
+  "who_its_for": "Developers and designers",
+  "try_this": "Unslop this landing page so it has its own character.",
+  "you_get": "A reworked UI with better spacing, color and type.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "fba6d17aefcc4035d883821f02766e01063b46d40ac7e5a492c1d5e97c4e3daf"
  },
  {
   "name": "baoyu-diagram",
@@ -792,7 +793,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "f23ffa2ac6587ffd0d53fdf1566350c6d4656a78991a7c5aa57b6dbe36e10a88"
+  "source_hash": "f23ffa2ac6587ffd0d53fdf1566350c6d4656a78991a7c5aa57b6dbe36e10a88",
+  "stale": true
  },
  {
   "name": "apple-design",
@@ -852,7 +854,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "2e29182677dc5d049c48c9b62b2d19a14d9a250969a1e295d5470205ba00267d"
+  "source_hash": "2e29182677dc5d049c48c9b62b2d19a14d9a250969a1e295d5470205ba00267d",
+  "stale": true
  },
  {
   "name": "hallmark",
@@ -2614,7 +2617,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "cdfdabda3c9b0645d310fe2a1efac4aafb6583e14e8f61808f4e080808d879a8"
+  "source_hash": "cdfdabda3c9b0645d310fe2a1efac4aafb6583e14e8f61808f4e080808d879a8",
+  "stale": true
  },
  {
   "name": "expo-app-clip",

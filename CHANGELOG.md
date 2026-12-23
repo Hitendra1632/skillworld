@@ -2,6 +2,11 @@
 
 ## 2026-12-23
 
+- ➕ entered final set: `garrytan/gstack::eval-plan`
+- ➖ left final set: `davila7/claude-code-templates::geniml`
+
+## 2026-12-23
+
 - 4 new skills found upstream
 - ➕ entered final set: `AgriciDaniel/claude-seo::seo-image-gen`
 - ➕ entered final set: `addyosmani/agent-skills::incremental-implementation`

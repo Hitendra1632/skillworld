@@ -6,7 +6,7 @@
 - **You get:** A dated timeline of their moves with lessons to copy.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 93.3/100
+- **Score:** 93.4/100
 
 **Try this in Claude:**
 

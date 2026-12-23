@@ -6,7 +6,7 @@
 - **You get:** Design tokens, logos, banners and mockups.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 93.7/100
+- **Score:** 93.8/100
 
 **Try this in Claude:**
 

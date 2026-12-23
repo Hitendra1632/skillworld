@@ -7,6 +7,7 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
+| autopilot-ship-a-mobile-release.zip | 1 | 1 | 1 |
 | ab-test-readout.zip | 0 | 0 | 0 |
 | ad-creative-set.zip | 0 | 0 | 0 |
 | api-docs-from-code.zip | 0 | 0 | 0 |
@@ -16,7 +17,6 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | autopilot-ad-creative-set.zip | 0 | 0 | 0 |
 | autopilot-api-docs-from-code.zip | 0 | 0 | 0 |
 | autopilot-app-store-launch-kit.zip | 0 | 0 | 0 |
-| autopilot-architecture-diagram-pack.zip | 0 | 0 | 0 |
 
 ## Top workflows
 

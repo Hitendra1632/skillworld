@@ -10,4 +10,4 @@ Rank 11 in DevOps & Cloud. Beat 1 similar skill(s).
 
 Also considered:
 
-- kubernetes-skill (LukasNiessen/kubernetes-skill) — 65.9
+- kubernetes-skill (LukasNiessen/kubernetes-skill) — 65.8
