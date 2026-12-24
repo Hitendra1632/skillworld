@@ -1,7 +1,7 @@
 {
- "autopilots": 72,
+ "autopilots": 82,
  "errors": 0,
- "warnings": 143,
+ "warnings": 155,
  "findings": [
   {
    "level": "WARN",
@@ -56,6 +56,12 @@
    "autopilot": "ad-creative-set",
    "code": "range",
    "message": "done_when 'five-angles' requires 1 to 5; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "answer-new-leads",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -152,6 +158,12 @@
    "autopilot": "choose-between-job-offers",
    "code": "long-how",
    "message": "step stress-test: how-note is 87 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "clear-my-inbox",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -257,6 +269,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "customer-support-desk",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "cut-my-cloud-bill",
    "code": "long-how",
    "message": "step find: how-note is 93 words (over 80)"
@@ -320,6 +338,12 @@
    "autopilot": "fix-signup-to-first-use",
    "code": "range",
    "message": "done_when 'flow-length' requires 3 to 5; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "get-found-locally",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -527,6 +551,24 @@
   },
   {
    "level": "WARN",
+   "autopilot": "new-hire-onboarding",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "new-hire-onboarding",
+   "code": "range",
+   "message": "done_when 'faq-grounded' requires 8 to 12; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "new-hire-onboarding",
+   "code": "range",
+   "message": "done_when 'plan-sections' requires 3 to 4; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
    "autopilot": "plan-my-week",
    "code": "long-how",
    "message": "step break-down: how-note is 88 words (over 80)"
@@ -623,6 +665,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "product-listing-pack",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "prospect-list-to-first-meetings",
    "code": "long-how",
    "message": "step emails: how-note is 92 words (over 80)"
@@ -632,6 +680,18 @@
    "autopilot": "prospect-list-to-first-meetings",
    "code": "long-how",
    "message": "step list: how-note is 105 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "receipts-to-expense-sheet",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "reviews-to-fixes",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -812,6 +872,18 @@
    "autopilot": "website-legal-pages",
    "code": "range",
    "message": "done_when 'summary-carries-open-points' requires 8 to 14; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "weekly-business-report",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "weekly-newsletter",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",

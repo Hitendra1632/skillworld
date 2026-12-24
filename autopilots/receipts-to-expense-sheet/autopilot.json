@@ -1,0 +1,197 @@
+{
+  "slug": "receipts-to-expense-sheet",
+  "title": "Turn receipts into an expense sheet for your accountant",
+  "one_liner": "Paste your receipts and invoices and get a sorted expense sheet, a list of problems to fix, monthly totals and a note for your accountant.",
+  "audience": "everyday",
+  "time_estimate": "30 min",
+  "needs": [
+    "your receipts or invoices, as pasted text, PDFs or clear photos"
+  ],
+  "inputs": [
+    {
+      "name": "receipts",
+      "ask": "Paste your receipts and invoices, or attach the PDFs or photos. Cover card and bank numbers first.",
+      "required": true
+    },
+    {
+      "name": "business",
+      "ask": "What are these expenses for? Example: \"my freelance design work\". Say if some are personal.",
+      "required": true
+    },
+    {
+      "name": "period",
+      "ask": "Which months should this cover? Say skip to include everything.",
+      "required": false
+    },
+    {
+      "name": "categories",
+      "ask": "Does your accountant use set category names? Paste them, or say skip.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "receipts-log.md",
+    "expenses.csv",
+    "problems.md",
+    "monthly-summary.csv",
+    "accountant-note.md",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "collect",
+      "skill": "pdf",
+      "goal": "Read every receipt and copy down what it says.",
+      "takes": [
+        "receipts",
+        "period"
+      ],
+      "produces": "receipts-log.md",
+      "checkpoint": true,
+      "how": "Number each document R01, R02 and so on. Copy supplier, date, amount, currency, tax shown, invoice number and payment method exactly as written. Unreadable or absent becomes [to confirm]; never guess. Leave out card and bank numbers. Keep out-of-period items, marked. If a file or photo cannot be read, ask them to type it. State the document count. Pause."
+    },
+    {
+      "id": "sort",
+      "skill": "xlsx",
+      "goal": "Put every receipt into one sheet with a category.",
+      "takes": [
+        "receipts-log.md",
+        "business",
+        "categories"
+      ],
+      "produces": "expenses.csv",
+      "checkpoint": true,
+      "how": "Columns: id, date, supplier, description, amount, tax_shown, currency, category, paid_by, counted, note. One row per document. Use the accountant's categories, else a short plain list plus 'unsure'. counted is 'no' for repeats, unreadable amounts, personal or out-of-period items, with why in note. Refunds are negative. Pause on categories."
+    },
+    {
+      "id": "problems",
+      "skill": "pandas-pro",
+      "goal": "List everything that needs your attention.",
+      "takes": [
+        "receipts-log.md",
+        "expenses.csv"
+      ],
+      "produces": "problems.md",
+      "checkpoint": false,
+      "how": "List every row not counted, and why. Check for possible duplicates, missing date, amount, supplier or currency, unsure category, possibly personal, mixed currencies, and invoices with no sign of payment. Each line: id, problem, what to do. Flag, never delete. If none, say 'No problems found by these checks'. A few rows can be checked by hand."
+    },
+    {
+      "id": "summary",
+      "skill": "xlsx",
+      "goal": "Total your spending by month and category.",
+      "takes": [
+        "expenses.csv"
+      ],
+      "produces": "monthly-summary.csv",
+      "checkpoint": false,
+      "how": "Columns: month, currency, category, items, total. Add only rows with counted 'yes'. Never add or convert across currencies. Undated counted rows go under month 'unknown'. Compute totals with code or check each sum twice. A CSV opens in Excel or Google Sheets."
+    },
+    {
+      "id": "note",
+      "skill": "doc-coauthoring",
+      "goal": "Write a short cover note for your accountant.",
+      "takes": [
+        "monthly-summary.csv",
+        "problems.md",
+        "business"
+      ],
+      "produces": "accountant-note.md",
+      "checkpoint": false,
+      "how": "Write in one pass, no interview stages. Under 200 words: period, documents received, rows counted and not counted, totals per currency copied from the summary, open questions by id. Say the categories are a first sort for the accountant to confirm. No tax or deduction advice. The person sends it."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now and every week.",
+      "takes": [
+        "problems.md",
+        "accountant-note.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "Write in one pass. Headings: What happens now, Today, Every week. Name the files to open. Today: fix [to confirm] items, keep originals, send the files yourself. Every week: save new receipts in one folder and run this again with them. Invent no deadlines."
+    }
+  ],
+  "fallbacks": {
+    "collect": [
+      "docx"
+    ],
+    "sort": [
+      "pandas-pro"
+    ],
+    "problems": [
+      "xlsx"
+    ],
+    "summary": [
+      "pandas-pro"
+    ],
+    "note": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "first_prompt": "Run the receipts-to-expense-sheet autopilot. I will paste or attach my receipts.",
+  "version": "1.0.0",
+  "category": "law-and-money",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-24",
+  "related": [
+    "messy-spreadsheet-to-report",
+    "plan-my-week",
+    "big-purchase-decision"
+  ],
+  "next": [
+    {
+      "autopilot": "messy-spreadsheet-to-report",
+      "why": "When you have several months of expenses, turn them into a clear report.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "plan-my-week",
+      "why": "Fit the open receipt questions and weekly filing into your week.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All six output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "every-document-listed",
+      "check": "Every document given has one id in receipts-log.md and one row in expenses.csv.",
+      "how_to_check": "Count the documents in the input and compare with the ids in both files.",
+      "kind": "count"
+    },
+    {
+      "id": "values-match",
+      "check": "Every amount and date in expenses.csv appears in the source document, or is blank or [to confirm].",
+      "how_to_check": "Compare each row with its source document; date format and the minus sign on refunds may differ.",
+      "kind": "match"
+    },
+    {
+      "id": "totals-add-up",
+      "check": "Each total in monthly-summary.csv equals the sum of counted rows in expenses.csv for that month, currency and category.",
+      "how_to_check": "Recompute with a short script or add the rows by hand.",
+      "kind": "match"
+    },
+    {
+      "id": "gaps-listed",
+      "check": "Every row with a blank or [to confirm] date, supplier, amount or currency, or counted 'no', has its id in problems.md.",
+      "how_to_check": "Compare ids between expenses.csv and problems.md.",
+      "kind": "match"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings What happens now, Today and Every week.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "connections": []
+}

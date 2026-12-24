@@ -1,0 +1,223 @@
+{
+  "slug": "new-hire-onboarding",
+  "title": "Get a new hire through their first 30 days",
+  "one_liner": "Turn a role into a first-30-days plan, a checklist, a welcome message and an FAQ, then see what to do each week.",
+  "audience": "founder",
+  "time_estimate": "30 min",
+  "needs": [
+    "nothing: you describe the role in your own words or paste a job post"
+  ],
+  "inputs": [
+    {
+      "name": "role",
+      "ask": "What will the new person do? Paste the job post or describe it in a few lines.",
+      "required": true
+    },
+    {
+      "name": "team",
+      "ask": "Who is on the team, and who will this person report to?",
+      "required": true
+    },
+    {
+      "name": "start",
+      "ask": "Start date, hours, and office, hybrid or remote. Say skip if not fixed.",
+      "required": false
+    },
+    {
+      "name": "tools",
+      "ask": "Which tools and accounts will they need? Say skip if unsure.",
+      "required": false
+    },
+    {
+      "name": "notes",
+      "ask": "Rules, hard parts or common questions they should know. Say skip if none.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "role-brief.md",
+    "30-day-plan.md",
+    "checklist.csv",
+    "welcome-message.md",
+    "faq.md",
+    "edit-notes.md",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "role",
+      "skill": "interview-me",
+      "goal": "Agree what this person should be able to do by day 30.",
+      "takes": [
+        "role",
+        "team",
+        "start",
+        "tools",
+        "notes"
+      ],
+      "produces": "role-brief.md",
+      "checkpoint": true,
+      "how": "Ask at most three questions, one at a time, each with your guess. If skipped, mark the guess [to confirm]. Write duties, who they report to, and two or three day-30 goals. Keep given facts separate from proposals. Pause for approval."
+    },
+    {
+      "id": "plan",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Lay out the first 30 days.",
+      "takes": [
+        "role-brief.md"
+      ],
+      "produces": "30-day-plan.md",
+      "checkpoint": true,
+      "how": "Use this for people, not code; write only 30-day-plan.md. Headings: Before day 1, Day 1, Week 1, Week 2, Weeks 3 to 4, Day 30 check. Each task has an owner and a plain sign it is done. Unknown names become [NAME]. Keep week 1 light. Pause."
+    },
+    {
+      "id": "checklist",
+      "skill": "xlsx",
+      "goal": "Make one checklist everyone can tick off.",
+      "takes": [
+        "30-day-plan.md",
+        "tools"
+      ],
+      "produces": "checklist.csv",
+      "checkpoint": false,
+      "how": "A CSV with columns: when, task, owner, done. One row or more per plan section, done left empty. Add account and equipment rows; unlisted tools are [to confirm]. Never put passwords in the file. No formulas needed."
+    },
+    {
+      "id": "welcome",
+      "skill": "copywriting",
+      "goal": "Draft a warm welcome message.",
+      "takes": [
+        "role-brief.md",
+        "30-day-plan.md"
+      ],
+      "produces": "welcome-message.md",
+      "checkpoint": false,
+      "how": "Under 150 words: greeting, what day 1 looks like, who to ask, what to bring. Use [NAME], [DATE] and [TIME] where unknown. No promises about pay, promotion or perks. The person sends it themselves."
+    },
+    {
+      "id": "faq",
+      "skill": "doc-coauthoring",
+      "goal": "Answer the questions a new person will likely ask.",
+      "takes": [
+        "role-brief.md",
+        "30-day-plan.md",
+        "notes"
+      ],
+      "produces": "faq.md",
+      "checkpoint": false,
+      "how": "Write in one pass, no interview stages. 8 to 12 questions. Answer only from what the person said; otherwise write [to confirm] and who should decide. Never invent policy on pay, leave, contracts or law; suggest checking local rules."
+    },
+    {
+      "id": "edit",
+      "skill": "copy-editing",
+      "goal": "Make everything plain, consistent and easy to read.",
+      "takes": [
+        "30-day-plan.md",
+        "checklist.csv",
+        "welcome-message.md",
+        "faq.md"
+      ],
+      "produces": "edit-notes.md",
+      "checkpoint": false,
+      "how": "Light point edits in all four files: plain words, short sentences, matching names, dates and task owners. Add no new facts. Keep every [to confirm], [NAME] and [DATE]. List the changes in edit-notes.md."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now, today and every week.",
+      "takes": [
+        "30-day-plan.md",
+        "checklist.csv",
+        "faq.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "Write in one pass. Headings: How this works, Now, Today, Every week, If something slips. List every [to confirm] to fill in, which file to open, and a 20-minute weekly check-in with three questions. The person sends messages and creates accounts themselves."
+    }
+  ],
+  "fallbacks": {
+    "role": [
+      "doc-coauthoring"
+    ],
+    "plan": [
+      "doc-coauthoring"
+    ],
+    "checklist": [
+      "docx"
+    ],
+    "welcome": [
+      "copy-editing"
+    ],
+    "faq": [
+      "copywriting"
+    ],
+    "edit": [
+      "humanizer"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "first_prompt": "Run the new-hire-onboarding autopilot. I am hiring a <role>. I will describe the job and my team.",
+  "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-24",
+  "related": [
+    "turn-meetings-into-actions",
+    "plan-my-week",
+    "course-syllabus-and-slides"
+  ],
+  "next": [
+    {
+      "autopilot": "turn-meetings-into-actions",
+      "why": "After weekly check-ins, turn the notes into who does what by when.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "plan-my-week",
+      "why": "Fit your own onboarding tasks into a realistic week.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "plan-sections",
+      "check": "30-day-plan.md has headings Before day 1, Day 1, Week 1, Week 2, Weeks 3 to 4 and Day 30 check.",
+      "how_to_check": "Run grep '^#' 30-day-plan.md.",
+      "kind": "content"
+    },
+    {
+      "id": "checklist-columns",
+      "check": "checklist.csv starts with the header when, task, owner, done and every row has a task and an owner or [NAME].",
+      "how_to_check": "Open the CSV and read each row.",
+      "kind": "format"
+    },
+    {
+      "id": "welcome-short",
+      "check": "welcome-message.md has fewer than 150 words.",
+      "how_to_check": "Run wc -w welcome-message.md.",
+      "kind": "length"
+    },
+    {
+      "id": "faq-grounded",
+      "check": "faq.md has 8 to 12 questions, and each answer comes from the inputs, role-brief.md or 30-day-plan.md, or is marked [to confirm].",
+      "how_to_check": "Count the questions and match each answer to its source.",
+      "kind": "match"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Now, Today, Every week and If something slips.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "connections": []
+}

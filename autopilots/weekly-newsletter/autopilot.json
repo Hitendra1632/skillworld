@@ -1,0 +1,219 @@
+{
+  "slug": "weekly-newsletter",
+  "title": "Write this week's newsletter, with sources",
+  "one_liner": "Give a topic and links, get a sourced newsletter issue, subject lines and short posts to promote it. You send everything yourself.",
+  "audience": "creator",
+  "time_estimate": "45 min",
+  "needs": [
+    "nothing: paste your links or their text; with web search Claude can also open public pages"
+  ],
+  "inputs": [
+    {
+      "name": "topic",
+      "ask": "What is this week's issue about, and what do you think about it?",
+      "required": true
+    },
+    {
+      "name": "readers",
+      "ask": "Who reads your newsletter, and what should they get from it?",
+      "required": true
+    },
+    {
+      "name": "sources",
+      "ask": "Paste links, or better the text from them. Say skip if you have none.",
+      "required": true
+    },
+    {
+      "name": "voice",
+      "ask": "Paste a past issue or something you wrote, so it sounds like you. Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "length",
+      "ask": "How long should it be? Default is about 600 words.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "issue-plan.md",
+    "source-notes.md",
+    "newsletter.md",
+    "subject-lines.md",
+    "social-posts.md",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "skill": "content-strategy",
+      "goal": "Pick one clear angle and outline the issue.",
+      "takes": [
+        "topic",
+        "readers",
+        "length"
+      ],
+      "produces": "issue-plan.md",
+      "checkpoint": true,
+      "how": "One angle, the reader's takeaway, a short outline, and the claims that need a source. Invent no audience data or search numbers. If the topic is too broad, offer two angles. Pause."
+    },
+    {
+      "id": "research",
+      "skill": "literature-review",
+      "goal": "Note what each source really says.",
+      "takes": [
+        "issue-plan.md",
+        "sources"
+      ],
+      "produces": "source-notes.md",
+      "checkpoint": true,
+      "how": "A plain source check, not an academic review; run no script. Per claim: source link, supporting words, 'opened', 'pasted' or 'unverified'. No source for a claim: 'no source', 'unverified'. Never invent one. Unreadable link: say so, ask for its text. No sources: write 'No sources checked'. Pause."
+    },
+    {
+      "id": "draft",
+      "skill": "copywriting",
+      "goal": "Write the issue.",
+      "takes": [
+        "issue-plan.md",
+        "source-notes.md",
+        "voice",
+        "length"
+      ],
+      "produces": "newsletter.md",
+      "checkpoint": false,
+      "how": "Facts and numbers only from 'opened' or 'pasted' notes or the writer's inputs; unverified ones are cut or marked [check this]. Link sources that have links, else name them; label opinions as the writer's. Missing experience or example stays [ADD: ...]. Default 600 words. End with a Sources list; if none, say so."
+    },
+    {
+      "id": "edit",
+      "skill": "copy-editing",
+      "goal": "Tighten it and check claims against the notes.",
+      "takes": [
+        "newsletter.md",
+        "source-notes.md",
+        "voice"
+      ],
+      "produces": "newsletter.md",
+      "checkpoint": true,
+      "how": "Edit in place, keeping the writer's voice. Cut or mark '[check this]' any claim the notes do not support. Keep quotes exact and short. Tell the person what changed. Pause."
+    },
+    {
+      "id": "subjects",
+      "skill": "copywriting",
+      "goal": "Give subject lines to choose from.",
+      "takes": [
+        "newsletter.md"
+      ],
+      "produces": "subject-lines.md",
+      "checkpoint": false,
+      "how": "Five subject lines, each under 60 characters, with a preview line. Each must match what the issue delivers. No fake urgency, no claims missing from the issue. Say which you would try first and why."
+    },
+    {
+      "id": "posts",
+      "skill": "social",
+      "goal": "Turn the issue into posts you can paste.",
+      "takes": [
+        "newsletter.md"
+      ],
+      "produces": "social-posts.md",
+      "checkpoint": false,
+      "how": "One LinkedIn post, one short thread and one short post for X or similar. Use only facts in the issue. Put [LINK] for the issue address. No invented results or follower numbers. Do not post or schedule."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what happens now, today and every week.",
+      "takes": [
+        "newsletter.md",
+        "subject-lines.md",
+        "social-posts.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "Write in one pass, no interview stages. Headings: What happens now, Today, Every week. Name the file to open at each step: fix [ADD] and [check this] marks, send yourself a test, then send and post yourself. Suggest a weekly writing slot."
+    }
+  ],
+  "fallbacks": {
+    "plan": [
+      "copywriting"
+    ],
+    "research": [
+      "copywriting"
+    ],
+    "draft": [
+      "copy-editing"
+    ],
+    "edit": [
+      "humanizer"
+    ],
+    "subjects": [
+      "copy-editing"
+    ],
+    "posts": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All six files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "sources-labelled",
+      "check": "Every claim in source-notes.md has a link or 'pasted' source and an 'opened', 'pasted' or 'unverified' label, or is marked 'no source' and 'unverified'; with no sources the file says 'No sources checked'.",
+      "how_to_check": "Read each entry in source-notes.md.",
+      "kind": "content"
+    },
+    {
+      "id": "links-traced",
+      "check": "Every web address in newsletter.md also appears in source-notes.md or in what you pasted.",
+      "how_to_check": "grep -ohE 'https?://[^ )]+' newsletter.md, then find each in source-notes.md or the input.",
+      "kind": "match"
+    },
+    {
+      "id": "numbers-traced",
+      "check": "Every factual number in newsletter.md and social-posts.md is in source-notes.md or your inputs, or is marked [check this].",
+      "how_to_check": "grep -ohE '[0-9]+' on both files and find each one; read any miss (list numbering does not count).",
+      "kind": "match"
+    },
+    {
+      "id": "subjects-five",
+      "check": "subject-lines.md has five subject lines, each under 60 characters.",
+      "how_to_check": "Open subject-lines.md and count the characters of each line.",
+      "kind": "count"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings What happens now, Today and Every week.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the weekly-newsletter autopilot. This week's topic is <topic>, for <readers>. I will paste my links.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-24",
+  "connections": [],
+  "related": [
+    "repurpose-one-into-ten",
+    "lead-magnet-and-signup-page",
+    "make-writing-human"
+  ],
+  "next": [
+    {
+      "autopilot": "repurpose-one-into-ten",
+      "why": "Get more posts for other platforms from the finished issue.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "lead-magnet-and-signup-page",
+      "why": "Give new readers a reason to sign up.",
+      "feeds": {}
+    }
+  ]
+}

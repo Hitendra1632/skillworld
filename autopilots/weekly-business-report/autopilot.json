@@ -1,0 +1,184 @@
+{
+  "slug": "weekly-business-report",
+  "title": "Turn weekly numbers into a one-page report",
+  "one_liner": "Paste or attach your weekly numbers and get a one-page digest that shows what changed, what looks odd and what to do next.",
+  "audience": "analyst",
+  "time_estimate": "20 min",
+  "needs": [
+    "your weekly numbers, pasted or attached; earlier weeks help but are optional"
+  ],
+  "inputs": [
+    {
+      "name": "numbers",
+      "ask": "Paste or attach this week's numbers, with earlier weeks if you have them. Remove customer names and other private details first.",
+      "required": true
+    },
+    {
+      "name": "reader",
+      "ask": "Who reads the report, and what do they decide with it? Say skip if it is just you.",
+      "required": false
+    },
+    {
+      "name": "targets",
+      "ask": "Any targets or limits to compare against? Example: \"at least 100 orders a week\". Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "notes",
+      "ask": "Anything that happened this week, such as a holiday, a sale or a system fault? Say skip if nothing.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "numbers.csv",
+    "checks.md",
+    "changes.md",
+    "digest.md",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "table",
+      "skill": "pandas-pro",
+      "goal": "Put your numbers into one clean table and confirm what they mean.",
+      "takes": [
+        "numbers",
+        "reader"
+      ],
+      "produces": "numbers.csv",
+      "checkpoint": true,
+      "how": "Without code, write the CSV by hand. One row per week or day, as pasted, with the person's column names. Keep blanks blank; change no value. Show the table, say which week is 'this week', and ask what any unclear column or unit means. Pause."
+    },
+    {
+      "id": "checks",
+      "skill": "analytics",
+      "goal": "Check the numbers before trusting them.",
+      "takes": [
+        "numbers.csv",
+        "numbers"
+      ],
+      "produces": "checks.md",
+      "checkpoint": false,
+      "how": "List blanks, duplicate or missing weeks, part weeks, mixed units and totals or rates that do not add up. Rates divide matching periods. Each problem: where, why it matters, what to ask the data owner. Fix nothing silently. If none, say 'No problems found' and what was checked. No tracking setup."
+    },
+    {
+      "id": "changes",
+      "skill": "pandas-pro",
+      "goal": "Work out what changed and what is unusual.",
+      "takes": [
+        "numbers.csv",
+        "targets",
+        "notes",
+        "checks.md"
+      ],
+      "produces": "changes.md",
+      "checkpoint": false,
+      "how": "If rows are days, compare full weeks only and show the sums. Per measure: this week, last week, change, percent change, and target if given. Flag 'unusual' if it moved 15% or more, falls outside the range of three or more earlier weeks, or misses a target. With one week, write 'No earlier week to compare'. Blank or zero base: 'cannot calculate'."
+    },
+    {
+      "id": "digest",
+      "skill": "doc-coauthoring",
+      "goal": "Write the one-page digest with next actions.",
+      "takes": [
+        "changes.md",
+        "checks.md",
+        "reader",
+        "notes"
+      ],
+      "produces": "digest.md",
+      "checkpoint": true,
+      "how": "One pass, under 400 words. Headings: Headline, Key numbers, Unusual, Next actions, Data gaps. Up to 3 actions, each naming the number behind it, a suggested owner role and what to check. Causes are 'possible, not confirmed' unless the person's notes state them. No outside benchmarks. Pause."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what happens now and each week.",
+      "takes": [
+        "digest.md",
+        "checks.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": false,
+      "how": "One pass, short. Headings: What happens now, Today, Every week. Today: check the flagged numbers, then send digest.md yourself. Every week: paste the new week with numbers.csv and run this again. List questions still open from checks.md."
+    }
+  ],
+  "fallbacks": {
+    "table": [
+      "xlsx"
+    ],
+    "checks": [
+      "xlsx"
+    ],
+    "changes": [
+      "xlsx"
+    ],
+    "digest": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "first_prompt": "Run the weekly-business-report autopilot. I will paste this week's numbers.",
+  "version": "1.0.0",
+  "category": "work-with-data",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-24",
+  "related": [
+    "messy-spreadsheet-to-report",
+    "data-to-board-deck",
+    "ab-test-readout"
+  ],
+  "next": [
+    {
+      "autopilot": "data-to-board-deck",
+      "why": "When you need to present these numbers to leaders, turn them into slides.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "messy-spreadsheet-to-report",
+      "why": "If the checks find many problems, clean the source spreadsheet first.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "numbers.csv, checks.md, changes.md, digest.md and next-steps.md all exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "values-match",
+      "check": "Every value in numbers.csv matches the input, and blanks in the input are blank in numbers.csv.",
+      "how_to_check": "Compare numbers.csv with the pasted or attached numbers cell by cell.",
+      "kind": "match"
+    },
+    {
+      "id": "maths-right",
+      "check": "Each change and percent change in changes.md is correct, or says it cannot be calculated or has no earlier week.",
+      "how_to_check": "Recalculate from numbers.csv.",
+      "kind": "match"
+    },
+    {
+      "id": "digest-shape",
+      "check": "digest.md is under 400 words and has headings Headline, Key numbers, Unusual, Next actions and Data gaps.",
+      "how_to_check": "Run wc -w digest.md and grep '^#' digest.md.",
+      "kind": "length"
+    },
+    {
+      "id": "actions-sourced",
+      "check": "digest.md has at most 3 actions, each naming a number from changes.md or a gap from checks.md; with nothing unusual it says so.",
+      "how_to_check": "Read Next actions and find each item in the two files.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings What happens now, Today and Every week.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "connections": []
+}

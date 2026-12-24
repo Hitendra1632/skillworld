@@ -294,3 +294,12 @@ section.sec{margin:36px 0;padding:24px 22px 26px;background:var(--tint);border:1
 .how3 li{counter-increment:h;background:var(--tint);border:0;border-radius:var(--r);padding:14px 16px}
 .how3 li::before{content:counter(h);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:700;margin-right:10px}
 .how3 b{margin-right:6px}
+
+.journey{margin:0 0 18px}
+.journey h4{font:600 .95rem Inter,sans-serif;margin:0 0 8px}
+.journey ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.journey a{display:block;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;color:var(--ink);text-decoration:none}
+.journey a:hover{border-color:var(--acc)}
+.journey .jn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:.75rem;font-weight:700;margin-right:8px}
+.journey small{display:block;color:var(--mut);margin-top:6px}
+.navnew{font:700 .6rem Inter,sans-serif;font-style:normal;text-transform:uppercase;background:var(--acc);color:var(--acc-ink);border-radius:99px;padding:2px 6px;margin-left:6px;white-space:nowrap}

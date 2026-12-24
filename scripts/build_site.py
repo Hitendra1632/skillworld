@@ -136,7 +136,7 @@ def fonts_html(root):
             f'<link rel="preload" href="{root}fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>'
             f'<link rel="preload" href="{root}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>')
 FOOT = ""
-SIDE = {"secs": [], "sec_of": {}, "flows": [], "count": 0}   # left menu contents, filled by main() before any page is written
+SIDE = {"secs": [], "sec_of": {}, "flows": [], "count": 0, "new": {}, "newtopics": set()}   # left menu contents, filled by main() before any page is written
 PRERENDER = 24   # cards in the HTML; the rest are added from skills.json by app.js (keeps the DOM small)
 
 def side_menu(root, path):
@@ -146,9 +146,12 @@ def side_menu(root, path):
     if part[0] == "autopilots" and len(part) > 1: cur = "s-" + SIDE["sec_of"].get(part[1], part[1])
     elif part[0] == "workflows" and len(part) > 1: cur = "w-" + part[1]
     elif part[0] == "skills": cur = "browse"
+    def mark(key):
+        n = SIDE["new"].get(key[2:]) if key.startswith("s-") else (key in SIDE["newtopics"])
+        return f' <em class="navnew">{"New" if n is True else f"{n} new"}</em>' if n else ""
     def a(href, label, key="", extra=""):
         on = ' aria-current="page"' if key and key == cur else ""
-        return f'<a href="{href}" data-nav="{key}"{extra}{on}>{E(label)}</a>'
+        return f'<a href="{href}" data-nav="{key}"{extra}{on}>{E(label)}{mark(key)}</a>'
     ico = {"Autopilots": '<path d="M13 3L5 13h5l-1 8 8-10h-5z"/>', "Workflows": '<rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h7.5v7"/>',
            "Skills by topic": '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>', "Install": '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', "How we rank": '<path d="M5 20V11M12 20V4M19 20v-6"/>'}
     def group(label, items, is_open):
@@ -157,7 +160,7 @@ def side_menu(root, path):
         return a(href, label, key).replace('>' + E(label) + '</a>', ' class="top-link">' + svg(ico[label]) + f'<span>{E(label)}</span></a>')
     autos = "".join(a(f'{root}#s-{sid}', t, f's-{sid}') for sid, t in SIDE["secs"])
     flows = a(f'{root}#workflows', "All workflows", "workflows") + "".join(a(f'{root}workflows/{s}/', t, f'w-{s}') for s, t in SIDE["flows"])
-    topics = a(f'{root}#browse', "All skills", "browse") + "".join(a(f'{root or "./"}?g={g[0]}#list', g[1], extra=f' data-topic="{g[0]}"') for g in GROUPS)
+    topics = a(f'{root}#browse', "All skills", "browse") + "".join(f'<a href="{root or "./"}?g={g[0]}#list" data-nav="" data-topic="{g[0]}">{E(g[1])}{mark("g-" + g[0])}</a>' for g in GROUPS)
     return (f'<nav class="side" id="side" aria-label="Main">'
             + f'<a class="top-link" href="{root}#autopilots" data-nav="autopilots">{svg(ico["Autopilots"])}<span>Autopilots</span><b>{SIDE["count"]}</b></a><div class="sub">{autos}</div>'
             + group("Workflows", flows, cur.startswith("w-"))
@@ -275,6 +278,30 @@ def section_plugin(path, sid, title, rs):
             out.writestr(zi, files[name][0])
     return len(zips)
 
+# The order a person would do the jobs in, per section: (what you are doing, autopilot, what you then have).
+JOURNEYS = {
+  "start-and-validate": [("Check the idea", "validate-an-idea", "a go or no-go"), ("Talk to people", "customer-interview-kit", "what they really need"), ("Look around", "competitor-teardown", "your open space"), ("Write it down", "prd-from-rough-idea", "a plan to build from"), ("Add a person", "new-hire-onboarding", "their first 30 days")],
+  "launch-and-sell": [("Launch", "launch-a-product", "page, posts and pitch"), ("Set a price", "pricing-page", "plans and a price page"), ("Find buyers", "prospect-list-to-first-meetings", "a list and drafts"), ("Answer them", "answer-new-leads", "replies and follow-ups"), ("Close", "win-a-client", "a proposal")],
+  "market-and-grow": [("Fix your site", "seo-site-audit", "a fix list"), ("Be found nearby", "get-found-locally", "profile text and posts"), ("Publish", "content-week", "a week of content"), ("Collect emails", "lead-magnet-and-signup-page", "a sign-up page"), ("Help buyers", "customer-support-desk", "answers ready to send"), ("Listen", "reviews-to-fixes", "what to fix"), ("Keep them", "win-back-churned-customers", "win-back messages")],
+  "get-hired": [("Find openings", "find-a-job", "a checked list and a plan"), ("Apply", "tailor-my-application", "resume and letter"), ("Show your work", "portfolio-case-study", "a project story"), ("Decide", "choose-between-job-offers", "a fair comparison")],
+  "work-with-data": [("Clean it", "messy-spreadsheet-to-report", "a clean report"), ("Report weekly", "weekly-business-report", "one page each week"), ("Test a change", "ab-test-readout", "a clear verdict"), ("Present it", "data-to-board-deck", "slides")],
+  "write-and-publish": [("Plan and film", "idea-to-explainer-video", "a finished video"), ("Cut it down", "long-video-to-shorts", "short clips"), ("Send it out", "weekly-newsletter", "a newsletter issue"), ("Reuse it", "repurpose-one-into-ten", "ten pieces")],
+  "study-and-teach": [("Gather sources", "review-the-literature", "what is known"), ("Write", "research-paper", "a draft"), ("Teach it", "course-syllabus-and-slides", "a course"), ("Apply for money", "scholarship-or-grant-application", "an application")],
+  "design-and-brand": [("Name the look", "brand-kit", "colours and voice"), ("Build a page", "landing-page-from-brief", "a landing page"), ("Improve it", "design-critique-fix-list", "a fix list")],
+  "everyday-life": [("Empty the inbox", "clear-my-inbox", "priorities and replies"), ("Plan the week", "plan-my-week", "a weekly plan"), ("After meetings", "turn-meetings-into-actions", "who does what"), ("Money in order", "receipts-to-expense-sheet", "a sheet for your accountant")],
+  "build-software": [("Understand it", "inherit-a-codebase", "a map of the code"), ("Fix", "bug-to-fix-with-tests", "a tested fix"), ("Build", "ship-a-feature", "the feature"), ("Review", "pr-review-and-cleanup", "a clean change"), ("Secure it", "pre-launch-security-check", "a fix list")],
+}
+
+
+def journey(sid, sec_of, built, root):
+    """The section as a path: do this, then this. Falls back to nothing when fewer than two steps exist."""
+    steps = [x for cat, xs in JOURNEYS.items() if sec_of.get(cat) == sid for x in xs if x[1] in built]
+    if len(steps) < 2: return ""
+    li = "".join(f'<li><a href="{root}autopilots/{slug}/"><span class="jn">{n}</span><b>{E(label)}</b><small>You get {E(got)}</small></a></li>' for n, (label, slug, got) in enumerate(steps, 1))
+    return (f'<div class="journey" data-hide-search><h4>Your journey: start at 1, or jump to where you are</h4><ol>{li}</ol>'
+            '<p class="note">Each one saves files and tells you what to do next.</p></div>')
+
+
 def section_get(sid, rs, root):
     n = len(rs)
     names = {s[0]: s[1] for s in SECTIONS}
@@ -351,7 +378,7 @@ def plan_sections(autopilots):
 
 
 def is_new(rc, today):
-    try: return (dt.date.fromisoformat(today) - dt.date.fromisoformat(rc.get("added", "2000-01-01"))).days <= 7
+    try: return (dt.date.fromisoformat(today) - dt.date.fromisoformat(rc.get("added", "2000-01-01"))).days <= 1
     except Exception: return False
 
 
@@ -727,7 +754,7 @@ def main():
     seen = {k: v for k, v in seen.items() if k in live}
     json.dump(seen, open(fs_path, "w"), indent=0, sort_keys=True)
     tdate = dt.date.fromisoformat(today)
-    is_new = lambda p: bool(seen.get(p)) and 0 <= (tdate - dt.date.fromisoformat(seen[p])).days <= 7
+    skill_new = lambda p: bool(seen.get(p)) and 0 <= (tdate - dt.date.fromisoformat(seen[p])).days <= 7
 
     # --- assemble records ---
     win.sort(key=lambda s: -s["score"])
@@ -741,7 +768,7 @@ def main():
         reason = "too large to package" if d and d.get("too_large") else ("; ".join(s["risk_flags"]) if s["risk_flags"] else "it is not packaged")
         recs.append(dict(s=s, c=c, slug=slug, zip=zipf, nozip_reason=reason, name=s["name"], level=c["level"], v=s["vertical"],
                          vtitle=titles.get(s["vertical"], s["vertical"]), folder=f"{REPO}/tree/main/{s['local_path']}",
-                         summary=c["one_liner"], rank=s["vertical_rank"], score=s["score"], seen=seen.get(s["local_path"], ""), new=is_new(s["local_path"])))
+                         summary=c["one_liner"], rank=s["vertical_rank"], score=s["score"], seen=seen.get(s["local_path"], ""), new=skill_new(s["local_path"])))
 
     # --- output dirs and static files ---
     shutil.rmtree(SITE, ignore_errors=True)
@@ -876,10 +903,12 @@ def main():
         for rc in autopilots:  # also_in: show in a second section too (hidden duplicates in search)
             if rc not in rs and sec_of.get(rc.get("also_in", [None])[0] if rc.get("also_in") else None) == sid:
                 cards += autopilot_card(rc, "", dup=True, today=today)
-        rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a><span class="seccount">{len(rs)}</span></h3><p class="sechelp">{E(helptxt)}</p>{section_get(sid, rs, "")}<div class="rgrid">{cards}</div></section>'
+        rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a><span class="seccount">{len(rs)}</span></h3><p class="sechelp">{E(helptxt)}</p>{journey(sid, sec_of, built, "")}{section_get(sid, rs, "")}<div class="rgrid">{cards}</div></section>'
     PROMPTS.update({r["slug"]: portable_prompt(r) for r in autopilots})
     SIDE.update(secs=[(sid, t) for sid, t, _, _ in secs], sec_of={r["slug"]: sec_of.get(r.get("category"), "") for r in autopilots},
                 flows=[(f["slug"], f["title"]) for f in flows if not f["slug"].endswith("-end-to-end")], count=len(autopilots))
+    SIDE["new"] = {sid: sum(1 for r in rs if is_new(r, today)) for sid, _, _, rs in secs}
+    SIDE["newtopics"] = {"g-" + g[0] for g in GROUPS if any(r["new"] and r["v"] in g[3] and r["seen"] and (dt.date.fromisoformat(today) - dt.date.fromisoformat(r["seen"])).days <= 1 for r in recs)}
     feat = [r for r in autopilots if r.get("featured")][:4]
     start_h = (f'<div class="strip" data-hide-search><h3>Start here</h3><p class="note">Four to try first.</p><div class="minis">{"".join(mini(r) for r in feat)}</div></div>' if feat else "")
     pop = popular(autopilots)
@@ -1025,7 +1054,7 @@ def main():
         root = "../../"
         cards = "".join(autopilot_card(rc, root, today=today) for rc in rs)
         body = (f'<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}#autopilots">Autopilots</a> / {E(title)}</p>'
-                f'<div class="sp-head"><h1>{E(title)}</h1><p class="lead">{E(helptxt)}</p></div>{section_get(sid, rs, root)}'
+                f'<div class="sp-head"><h1>{E(title)}</h1><p class="lead">{E(helptxt)}</p></div>{journey(sid, sec_of, built, root)}{section_get(sid, rs, root)}'
                 f'<p class="note">Claude Code, all of them in one command:</p>{cmd("curl -fsSL " + BASE + "/install.sh | bash -s -- --section " + sid)}<div class="rgrid">{cards}</div>'
                 f'<p class="note" style="margin:30px 0 60px"><a href="{root}#autopilots">See every section</a> · <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a></p></div>')
         d = os.path.join(SITE, "autopilots", sid); os.makedirs(d, exist_ok=True)

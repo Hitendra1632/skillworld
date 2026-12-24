@@ -1,0 +1,225 @@
+{
+  "slug": "get-found-locally",
+  "title": "Get your local business found on the map",
+  "one_liner": "Turn a few facts about your shop or service into map profile text, a review request, a month of posts and a checklist you can follow.",
+  "audience": "founder",
+  "time_estimate": "30 min",
+  "needs": [
+    "nothing: you paste the facts and update your map profile yourself"
+  ],
+  "inputs": [
+    {
+      "name": "business",
+      "ask": "What is your business called and what do you sell or do? Say it in your own words.",
+      "required": true
+    },
+    {
+      "name": "place",
+      "ask": "Where is it? Say the area and city, and whether customers come to you, you go to them, or both.",
+      "required": true
+    },
+    {
+      "name": "customers",
+      "ask": "Who usually buys from you, and why do they pick you? Say skip if unsure.",
+      "required": false
+    },
+    {
+      "name": "facts",
+      "ask": "Opening hours, services, prices you want shown, how to order or book, anything true you are proud of. Say skip for any you do not have.",
+      "required": false
+    },
+    {
+      "name": "dates",
+      "ask": "Any offers, events or holidays in the next month? Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "current_profile",
+      "ask": "Paste your current map profile text or a few customer reviews, if you have them. Remove customer names. Say skip if none.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "business-facts.md",
+    "profile-text.md",
+    "review-request.md",
+    "month-of-posts.md",
+    "profile-checklist.md",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "facts",
+      "skill": "product-marketing",
+      "goal": "Put the true facts about your business on one page.",
+      "takes": [
+        "business",
+        "place",
+        "customers",
+        "facts",
+        "dates",
+        "current_profile"
+      ],
+      "produces": "business-facts.md",
+      "checkpoint": true,
+      "how": "Sections: Business, Area, Customers, Offer, Proof, Unknown. Only what the person said; mark guesses [to confirm] and missing items [ADD: ...]. Write this file, not .agents/, and do not read a codebase. If customers are never met in person, warn that map services may refuse a profile. Pause for corrections."
+    },
+    {
+      "id": "profile",
+      "skill": "copywriting",
+      "goal": "Write the text for your map profile.",
+      "takes": [
+        "business-facts.md"
+      ],
+      "produces": "profile-text.md",
+      "checkpoint": false,
+      "how": "A description under 750 characters, a suggested main category to confirm in the map app's own list, a services list, and five short questions and answers. Plain words. No 'best' or 'number one', no invented prices, hours, awards or keyword stuffing."
+    },
+    {
+      "id": "review",
+      "skill": "copywriting",
+      "goal": "Write how to ask real customers for a review.",
+      "takes": [
+        "business-facts.md"
+      ],
+      "produces": "review-request.md",
+      "checkpoint": false,
+      "how": "A message, an in-person line, one polite reminder and replies to a good and a bad review. Use [REVIEW LINK] and [NAME]. Ask every customer the same way; no rewards, no asking only happy ones, no writing reviews for them. The person sends them."
+    },
+    {
+      "id": "posts",
+      "skill": "social",
+      "goal": "Plan and write a month of profile posts.",
+      "takes": [
+        "business-facts.md"
+      ],
+      "produces": "month-of-posts.md",
+      "checkpoint": false,
+      "how": "Eight posts, two a week, labelled Week 1 to 4. Each: text under 100 words, photo to take, button or action. Offers, dates and stories only if given; otherwise use everyday topics or [ADD: ...]. No hashtag piles. Nothing is scheduled or posted."
+    },
+    {
+      "id": "edit",
+      "skill": "copy-editing",
+      "goal": "Check every word is clear and true.",
+      "takes": [
+        "business-facts.md",
+        "profile-text.md",
+        "review-request.md",
+        "month-of-posts.md"
+      ],
+      "produces": "profile-text.md",
+      "checkpoint": true,
+      "how": "Fix all three text files in place. Remove any claim not in business-facts.md, or mark it [to confirm]. Recheck the 750-character limit. List what the person must still fill in, then pause."
+    },
+    {
+      "id": "checklist",
+      "skill": "doc-coauthoring",
+      "goal": "Give you a checklist for setting up the profile.",
+      "takes": [
+        "business-facts.md",
+        "profile-text.md"
+      ],
+      "produces": "profile-checklist.md",
+      "checkpoint": false,
+      "how": "Write in one pass. Tick boxes for: claim or create the profile, verify, name, category, address or service area, hours, phone, photos, description, services, review link. Each says what to paste or photograph. If customers do not visit, say to hide the home address and show a service area. Say screen names and rules may differ; the person checks the map service's help."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what happens now, today and every week.",
+      "takes": [
+        "profile-checklist.md",
+        "review-request.md",
+        "month-of-posts.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": false,
+      "how": "Write in one pass. Headings: What happens now, Today, Every week. Name the file for each action. Say the person logs in, posts and sends everything themselves, and that map ranking and new customers cannot be promised."
+    }
+  ],
+  "fallbacks": {
+    "facts": [
+      "customer-research"
+    ],
+    "profile": [
+      "copy-editing"
+    ],
+    "review": [
+      "copy-editing"
+    ],
+    "posts": [
+      "content-strategy"
+    ],
+    "edit": [
+      "humanizer"
+    ],
+    "checklist": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All six output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "description-length",
+      "check": "The description in profile-text.md is under 750 characters.",
+      "how_to_check": "Copy the description alone and count with wc -m.",
+      "kind": "length"
+    },
+    {
+      "id": "facts-only",
+      "check": "Every price, time, date and number claimed about the business is in the person's input, or is marked [to confirm] or [ADD: ...].",
+      "how_to_check": "grep -nE '[0-9]' on the three text files and compare each claim with the input; ignore week numbers, list numbers and character counts.",
+      "kind": "match"
+    },
+    {
+      "id": "month-posts",
+      "check": "month-of-posts.md has eight posts across Week 1 to Week 4.",
+      "how_to_check": "Count the post headings and week labels.",
+      "kind": "count"
+    },
+    {
+      "id": "fair-reviews",
+      "check": "review-request.md contains [REVIEW LINK] or a link the person gave, and offers no reward for a review.",
+      "how_to_check": "grep for the link, then read the file for any discount, gift or prize.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings What happens now, Today and Every week.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the get-found-locally autopilot. My business is <what you do> in <area, city>.",
+  "version": "1.0.0",
+  "category": "market-and-grow",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-24",
+  "related": [
+    "content-week",
+    "landing-page-from-brief",
+    "cold-outreach-kit"
+  ],
+  "next": [
+    {
+      "autopilot": "content-week",
+      "why": "Make more posts and articles from one topic your customers ask about.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "landing-page-from-brief",
+      "why": "Give people who find you a simple page to visit.",
+      "feeds": {}
+    }
+  ],
+  "connections": []
+}

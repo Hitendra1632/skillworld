@@ -1,0 +1,221 @@
+{
+  "slug": "answer-new-leads",
+  "title": "Answer new enquiries before they go cold",
+  "one_liner": "Turn pasted enquiries into a scored lead list, reply drafts, a follow-up plan and a tracker.",
+  "audience": "sales",
+  "time_estimate": "30 min",
+  "needs": [
+    "nothing: paste your enquiries; you send the replies yourself"
+  ],
+  "inputs": [
+    {
+      "name": "business",
+      "ask": "What do you sell, where, and at what price? Leave out anything you are not sure of.",
+      "required": true
+    },
+    {
+      "name": "enquiries",
+      "ask": "Paste the new enquiries (emails, messages, form entries or call notes). Remove anything private you do not want to share.",
+      "required": true
+    },
+    {
+      "name": "good_lead",
+      "ask": "What makes an enquiry a good one for you? Say skip if unsure.",
+      "required": false
+    },
+    {
+      "name": "sign_off",
+      "ask": "What name should the replies be signed with? Say skip to fill it in later.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "offer-and-fit.md",
+    "enquiries.csv",
+    "lead-scores.csv",
+    "replies.md",
+    "follow-up-plan.md",
+    "lead-tracker.csv",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "fit",
+      "skill": "product-marketing",
+      "goal": "Write down what you sell and what makes a good lead.",
+      "takes": [
+        "business",
+        "good_lead",
+        "enquiries"
+      ],
+      "produces": "offer-and-fit.md",
+      "checkpoint": true,
+      "how": "Short sheet: what is sold, area, prices as given, good-lead rules, deal-breakers, unknowns. Without rules, propose some and label them suggestions. Save here, not under .agents; read no codebase. Unknown stays [to confirm]. Pause."
+    },
+    {
+      "id": "list",
+      "skill": "xlsx",
+      "goal": "Put every enquiry into one clean list.",
+      "takes": [
+        "enquiries"
+      ],
+      "produces": "enquiries.csv",
+      "checkpoint": false,
+      "how": "Plain CSV: id, received, name, channel, contact, request, missing. One row per enquiry. Copy details as pasted; leave blanks blank. Keep repeats and mark them 'possible duplicate of' their id. No lookups."
+    },
+    {
+      "id": "score",
+      "skill": "prospecting",
+      "goal": "Score each enquiry so you know who to answer first.",
+      "takes": [
+        "offer-and-fit.md",
+        "enquiries.csv"
+      ],
+      "produces": "lead-scores.csv",
+      "checkpoint": true,
+      "how": "Qualify pasted enquiries only: no list building, enrichment or research. CSV: id, name, score (Hot, Warm, Cold, Skip), reason, question to ask. Reasons quote the enquiry or a rule. Missing information is not a no. Pause."
+    },
+    {
+      "id": "replies",
+      "skill": "copywriting",
+      "goal": "Draft a reply for each enquiry.",
+      "takes": [
+        "offer-and-fit.md",
+        "lead-scores.csv",
+        "sign_off"
+      ],
+      "produces": "replies.md",
+      "checkpoint": false,
+      "how": "One '## id name' heading per enquiry. Under 120 words: answer what they asked, then one next step. Skip leads get a polite no. Possible duplicates share one reply. Use only known prices and dates; otherwise [to confirm]. Sign with sign_off, else [your name]. Draft only."
+    },
+    {
+      "id": "followup",
+      "skill": "sales-enablement",
+      "goal": "Plan what to do if they go quiet or push back.",
+      "takes": [
+        "offer-and-fit.md",
+        "lead-scores.csv",
+        "replies.md"
+      ],
+      "produces": "follow-up-plan.md",
+      "checkpoint": false,
+      "how": "No decks. If none are Hot or Warm, write that in the file. For Hot and Warm: two follow-up messages with suggested days, labelled suggestions. Answers to likely pushback on price, timing and trust, using known facts only. Say when to stop: after a no, or two unanswered follow-ups."
+    },
+    {
+      "id": "track",
+      "skill": "xlsx",
+      "goal": "Make one sheet to follow every enquiry.",
+      "takes": [
+        "lead-scores.csv",
+        "follow-up-plan.md"
+      ],
+      "produces": "lead-tracker.csv",
+      "checkpoint": false,
+      "how": "Plain CSV: id, name, score, status, next action, follow up on, last contact, notes. One row per id. Status 'not replied' unless the person said otherwise. Dates are suggestions; leave Skip rows without a follow-up date."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now, today and every week.",
+      "takes": [
+        "lead-scores.csv",
+        "replies.md",
+        "lead-tracker.csv"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass, no interview stages. Headings: What happens now, Today, Every week. Name who to answer first and which file to open. List every [to confirm] to fill before sending. The person checks and sends everything themselves."
+    }
+  ],
+  "fallbacks": {
+    "fit": [
+      "customer-research"
+    ],
+    "list": [
+      "copywriting"
+    ],
+    "score": [
+      "sales-enablement"
+    ],
+    "replies": [
+      "sales-enablement"
+    ],
+    "followup": [
+      "copywriting"
+    ],
+    "track": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "every-enquiry-listed",
+      "check": "Each pasted enquiry has one row in enquiries.csv, lead-scores.csv and lead-tracker.csv with the same id.",
+      "how_to_check": "Count the pasted enquiries and compare the id column of the three files.",
+      "kind": "match"
+    },
+    {
+      "id": "scores-reasoned",
+      "check": "Every row in lead-scores.csv has a score of Hot, Warm, Cold or Skip and a reason that is not empty.",
+      "how_to_check": "Read the score and reason columns with a CSV reader.",
+      "kind": "content"
+    },
+    {
+      "id": "replies-complete",
+      "check": "replies.md covers every id and each reply is under 120 words; a duplicate may point to the shared reply.",
+      "how_to_check": "Match the headings to enquiries.csv and count the words under each.",
+      "kind": "length"
+    },
+    {
+      "id": "no-invented-prices",
+      "check": "Every price, date of availability and promise in replies.md and follow-up-plan.md comes from the pasted input, or is marked [to confirm] or as a suggestion.",
+      "how_to_check": "grep -nE '[0-9]+' on both files and trace each to the input; read the replies for promises.",
+      "kind": "match"
+    },
+    {
+      "id": "tracker-columns",
+      "check": "lead-tracker.csv starts with a header row: id, name, score, status, next action, follow up on, last contact, notes.",
+      "how_to_check": "Run head -n 1 lead-tracker.csv.",
+      "kind": "format"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings What happens now, Today and Every week.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the answer-new-leads autopilot. I will paste what I sell and my new enquiries.",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-24",
+  "related": [
+    "cold-outreach-kit",
+    "prospect-list-to-first-meetings",
+    "win-a-client"
+  ],
+  "next": [
+    {
+      "autopilot": "win-a-client",
+      "why": "When a good lead wants a quote, shape the offer and write the proposal.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "cold-outreach-kit",
+      "why": "If too few enquiries arrive, start conversations with likely buyers.",
+      "feeds": {}
+    }
+  ],
+  "connections": []
+}
