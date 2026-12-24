@@ -13,4 +13,4 @@ Also considered:
 - handoff (thedotmack/claude-mem) — 82.8
 - session-handoff (davila7/claude-code-templates) — 80.0
 - session-handoff (alirezarezvani/claude-skills) — 78.7
-- handoff (alirezarezvani/claude-skills) — 66.1
+- handoff (alirezarezvani/claude-skills) — 66.0

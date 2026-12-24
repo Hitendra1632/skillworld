@@ -6,7 +6,7 @@
 - **You get:** A shot-by-shot report with the technique used per shot and a remake plan
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 82.4/100
+- **Score:** 82.5/100
 
 **Try this in Claude:**
 

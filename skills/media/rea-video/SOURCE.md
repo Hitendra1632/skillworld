@@ -4,6 +4,6 @@ Vendored by skillworld from **[JuneYaooo/rea-video](https://github.com/JuneYaooo
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **82.4** | 16.4/25 | 10.0/10 | 15/15 | 24.0/30 | 15/15 | 2/5 |
+| **82.5** | 16.5/25 | 10.0/10 | 15/15 | 24.0/30 | 15/15 | 2/5 |
 
 Rank 13 in Media, Video & Audio. Beat 0 similar skill(s).

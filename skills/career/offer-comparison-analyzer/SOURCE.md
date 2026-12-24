@@ -10,4 +10,4 @@ Rank 3 in Career & Hiring. Beat 1 similar skill(s).
 
 Also considered:
 
-- offer-comparison-analyzer (Paramchoudhary/ResumeSkills) — 68.4
+- offer-comparison-analyzer (Paramchoudhary/ResumeSkills) — 68.3

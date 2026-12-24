@@ -6,7 +6,7 @@
 - **You get:** A ready-to-edit email that you send yourself.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 67.6/100
+- **Score:** 67.5/100
 
 **Try this in Claude:**
 

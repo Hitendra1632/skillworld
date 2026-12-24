@@ -6,7 +6,7 @@
 - **You get:** New profile text to paste in yourself.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 69.2/100
+- **Score:** 69.1/100
 
 **Try this in Claude:**
 

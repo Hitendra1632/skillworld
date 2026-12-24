@@ -11,4 +11,4 @@ Rank 522 in Engineering Workflow. Beat 2 similar skill(s).
 Also considered:
 
 - grilling (mattpocock/skills) — 83.8
-- grill-me (alirezarezvani/claude-skills) — 71.9
+- grill-me (alirezarezvani/claude-skills) — 71.8

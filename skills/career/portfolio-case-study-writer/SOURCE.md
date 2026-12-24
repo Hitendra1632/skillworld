@@ -10,4 +10,4 @@ Rank 2 in Career & Hiring. Beat 1 similar skill(s).
 
 Also considered:
 
-- portfolio-case-study-writer (Paramchoudhary/ResumeSkills) — 69.2
+- portfolio-case-study-writer (Paramchoudhary/ResumeSkills) — 69.1
