@@ -6,7 +6,7 @@
 - **You get:** An onboarding plan with first steps and checklists.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 91.7/100
+- **Score:** 91.8/100
 
 **Try this in Claude:**
 

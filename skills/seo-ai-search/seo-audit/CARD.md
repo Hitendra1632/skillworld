@@ -6,7 +6,7 @@
 - **You get:** A diagnosis of SEO problems with next steps.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 88.7/100
+- **Score:** 88.8/100
 
 **Try this in Claude:**
 

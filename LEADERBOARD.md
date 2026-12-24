@@ -1,6 +1,6 @@
 # Leaderboard
 
-Updated 2026-12-23 17:41 UTC · 8353 unique skills scored from 92 repos · 337 made the final set.
+Updated 2026-12-24 02:11 UTC · 8354 unique skills scored from 92 repos · 337 made the final set.
 
 Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final set (`skills/`).
 
@@ -74,10 +74,10 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 9 |  | [single-point-rubric-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/single-point-rubric-designer) | GarethManning/education-agent-skills | **75.0** | 30 | 12 | Design a single-point rubric with one criterion and open columns for evidence. Use for student self-assessment |
 | 10 |  | [developmental-progression-synthesis](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/developmental-progression-synthesis) | GarethManning/education-agent-skills | **75.0** | 30.0 | 12 | Synthesise completed KUD charts into a developmental progression matrix and per-competency narrative sections. |
 | 11 |  | [learning-target-authoring-guide](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/learning-target-authoring-guide) | GarethManning/education-agent-skills | **74.6** | 29.5 | 12 | Author learning targets for a competency across developmental bands with precise, observable progression langu |
-| 12 |  | [self-determined-project-design-protocol](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/self-determined-project-design-protocol) | GarethManning/education-agent-skills | **73.5** | 28.4 | 12 | Structure a student's self-determined project with mentoring checkpoints, competency alignment, and reflection |
-| 13 |  | [cognitive-tutoring-architecture-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/cognitive-tutoring-architecture-designer) | GarethManning/education-agent-skills | **73.4** | 28.4 | 12 | Map knowledge components and skill hierarchies for a cognitive tutoring system or adaptive learning platform.  |
+| 12 |  | [cognitive-tutoring-architecture-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/cognitive-tutoring-architecture-designer) | GarethManning/education-agent-skills | **73.4** | 28.4 | 12 | Map knowledge components and skill hierarchies for a cognitive tutoring system or adaptive learning platform.  |
+| 13 |  | [self-determined-project-design-protocol](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/self-determined-project-design-protocol) | GarethManning/education-agent-skills | **73.4** | 28.4 | 12 | Structure a student's self-determined project with mentoring checkpoints, competency alignment, and reflection |
 | 14 |  | [individual-spacing-algorithm-explainer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/individual-spacing-algorithm-explainer) | GarethManning/education-agent-skills | **73.0** | 28.0 | 12 | Explain and configure individual spacing algorithms using student performance data and forgetting curves. Use  |
-| 15 |  | [seeds-regenerative-inquiry-cycle](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/seeds-regenerative-inquiry-cycle) | GarethManning/education-agent-skills | **72.8** | 27.7 | 12 | Design a SEEDS regenerative inquiry cycle connecting place-based learning to ecological awareness for young le |
+| 15 |  | [seeds-regenerative-inquiry-cycle](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/seeds-regenerative-inquiry-cycle) | GarethManning/education-agent-skills | **72.7** | 27.7 | 12 | Design a SEEDS regenerative inquiry cycle connecting place-based learning to ecological awareness for young le |
 | 16 |  | [technological-pedagogical-content-knowledge-developer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/professional-learning/technological-pedagogical-content-knowledge-developer) | GarethManning/education-agent-skills | **71.0** | 26.0 | 12 | Develop TPACK for integrating a specific technology or AI tool into subject teaching with pedagogical alignmen |
 | 17 |  | [systems-orchestrators-frameworks](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/systems-orchestrators-frameworks) | GarethManning/education-agent-skills | **70.2** | 29.2 | 12 | Systems-thinking icebergs and mental models, H3Uni Three Horizons, SEEDS regenerative inquiry, Manning compete |
 | 18 |  | [global-nature-montessori](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/global-nature-montessori) | GarethManning/education-agent-skills | **70.2** | 29.2 | 12 | Variation theory, CPA mathematics, culturally responsive and phenomenon-based units, outdoor ecological and pl |
@@ -110,9 +110,9 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
-| 1 | ✅ | [draft-nda](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/draft-nda) | phuryn/pm-skills | **81.9** | 25.0 | 15 | Draft a detailed Non-Disclosure Agreement between two parties covering information types, jurisdiction, and cl |
-| 2 | ✅ | [stock-analysis](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis) | alirezarezvani/claude-skills | **81.9** | 29.2 | 15 | Analyze, research or value a listed stock or company (US, global, NSE or BSE) with verified data, ratios, scor |
-| 3 | ✅ | [privacy-policy](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/privacy-policy) | phuryn/pm-skills | **79.9** | 23.0 | 15 | Draft a detailed privacy policy covering data types, jurisdiction, GDPR and compliance considerations, and cla |
+| 1 | ✅ | [stock-analysis](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis) | alirezarezvani/claude-skills | **81.9** | 29.2 | 15 | Analyze, research or value a listed stock or company (US, global, NSE or BSE) with verified data, ratios, scor |
+| 2 | ✅ | [draft-nda](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/draft-nda) | phuryn/pm-skills | **81.8** | 25.0 | 15 | Draft a detailed Non-Disclosure Agreement between two parties covering information types, jurisdiction, and cl |
+| 3 | ✅ | [privacy-policy](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/privacy-policy) | phuryn/pm-skills | **79.8** | 23.0 | 15 | Draft a detailed privacy policy covering data types, jurisdiction, GDPR and compliance considerations, and cla |
 | 4 |  | [osint-investigation](https://github.com/affaan-m/ECC/tree/main/skills/osint-investigation) | affaan-m/ECC | **77.6** | 21.2 | 15 | Sparse-clue OSINT investigation methodology for extracting overlooked leads, connecting fragmented evidence, a |
 | 5 | ✅ | [context-budget](https://github.com/affaan-m/ECC/tree/main/skills/context-budget) | affaan-m/ECC | **76.6** | 20.2 | 15 | Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bou |
 | 6 |  | [gbm-event-attribution](https://github.com/AlphaGBM/skills/tree/main/plugins/alphagbm-research-review/skills/gbm-event-attribution) | AlphaGBM/skills | **73.9** | 25.0 | 15 | AlphaGBM 财报与事件归因。用户输入 /gbm-event-attribution，或问财报为何引发涨跌、公告后的异常波动、电话会预期差时使用；核对公告时间、事前共识与同窗行情，用证据、反事实和替代解释归因。不把行 |
@@ -146,7 +146,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 34 |  | [alphagbm-data-news](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-news) | AlphaGBM/skills | **66.9** | 18.0 | 15 | Retrieve published financial news by topic or company; not research reports. |
 | 35 |  | [alphagbm-option-analysis](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-analysis) | AlphaGBM/skills | **66.8** | 17.9 | 15 | Analyze one exact option contract using AlphaGBM website scores. |
 | 36 |  | [alphagbm-data-compute](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-compute) | AlphaGBM/skills | **66.7** | 17.8 | 15 | Read H100/B200 perpetual contract data, not physical GPU rental prices. |
-| 37 |  | [contract-review](https://github.com/evolsb/claude-legal-skill/tree/main/.) | evolsb/claude-legal-skill | **66.7** | 25.4 | 15 | Review legal contracts, NDAs, employment agreements, SaaS terms, and M&A documents. Identifies unfavorable ter |
+| 37 |  | [contract-review](https://github.com/evolsb/claude-legal-skill/tree/main/.) | evolsb/claude-legal-skill | **66.6** | 25.4 | 15 | Review legal contracts, NDAs, employment agreements, SaaS terms, and M&A documents. Identifies unfavorable ter |
 | 38 |  | [alphagbm-guide](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-guide) | AlphaGBM/skills | **66.3** | 17.4 | 15 | Choose an AlphaGBM task or dataset, set up your AI host and understand account access; not an instruction to i |
 | 39 |  | [alphagbm-data-social](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-social) | AlphaGBM/skills | **65.8** | 16.9 | 15 | Availability guide (external service not released): Find technology and investing social discussion data; no c |
 | 40 |  | [ai-act-readiness](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/ai-act-readiness) | alirezarezvani/claude-skills | **65.7** | 17.0 | 15 | EU AI Act readiness: risk tier, duties, deadlines. Load whenever AI ships in the EU or the user asks if the Ac |
@@ -238,18 +238,18 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
 | 1 | ✅ | [ai-seo](https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo) | coreyhaines31/marketingskills | **96.9** | 29.2 | 15 | When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks wh |
-| 2 | ✅ | [programmatic-seo](https://github.com/coreyhaines31/marketingskills/tree/main/skills/programmatic-seo) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants SEO pages at scale from templates and data, or asks whether a page set will rank or look t |
+| 2 | ✅ | [programmatic-seo](https://github.com/coreyhaines31/marketingskills/tree/main/skills/programmatic-seo) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants SEO pages at scale from templates and data, or asks whether a page set will rank or look t |
 | 3 | ✅ | [seo-image-gen](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-image-gen) | AgriciDaniel/claude-seo | **92.9** | 30 | 15 | AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photogr |
 | 4 | ✅ | [seo-geo](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-geo) | AgriciDaniel/claude-seo | **92.9** | 27.0 | 15 | Audit and improve content for AI Overviews and answer engines, including citability, entity clarity, crawler a |
 | 5 | ✅ | [seo-hreflang](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-hreflang) | AgriciDaniel/claude-seo | **92.9** | 30 | 15 | Hreflang and international SEO audit, validation, and generation. Detects common mistakes, validates language/ |
-| 6 | ✅ | [schema](https://github.com/coreyhaines31/marketingskills/tree/main/skills/schema) | coreyhaines31/marketingskills | **92.7** | 29.0 | 15 | When the user wants to add, fix, or validate schema markup (JSON-LD), or asks which type fits a page or whethe |
+| 6 | ✅ | [schema](https://github.com/coreyhaines31/marketingskills/tree/main/skills/schema) | coreyhaines31/marketingskills | **92.8** | 29.0 | 15 | When the user wants to add, fix, or validate schema markup (JSON-LD), or asks which type fits a page or whethe |
 | 7 | ✅ | [seo-dataforseo](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-dataforseo) | AgriciDaniel/claude-seo | **91.3** | 28.4 | 15 | Live SEO data via DataForSEO MCP server: SERP analysis, keyword research (volume, difficulty, intent, trends), |
 | 8 | ✅ | [seo-content-brief](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-content-brief) | AgriciDaniel/claude-seo | **89.1** | 26.2 | 15 | Generate competitive SEO content briefs with per-section word counts, competitor scoring, keyword placement gu |
 | 9 | ✅ | [seo-sxo](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-sxo) | AgriciDaniel/claude-seo | **88.9** | 26.0 | 15 | Diagnose search-experience and intent mismatches using SERP page types, user stories, and persona scoring. Use |
 | 10 | ✅ | [seo-schema](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-schema) | AgriciDaniel/claude-seo | **88.9** | 30 | 15 | Detect, validate, or generate Schema.org JSON-LD for a supplied page or entity. Use only when structured data  |
 | 11 | ✅ | [seo-cluster](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-cluster) | AgriciDaniel/claude-seo | **88.9** | 26.0 | 15 | Cluster keywords by SERP overlap and design hub-and-spoke content architecture with internal links. Use for pl |
 | 12 | ✅ | [seo-drift](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-drift) | AgriciDaniel/claude-seo | **88.9** | 26.0 | 15 | SEO drift monitoring: capture baselines of SEO-critical elements, detect changes, and track regressions over t |
-| 13 | ✅ | [seo-audit](https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit) | coreyhaines31/marketingskills | **88.7** | 25.0 | 15 | When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a set |
+| 13 | ✅ | [seo-audit](https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit) | coreyhaines31/marketingskills | **88.8** | 25.0 | 15 | When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a set |
 | 14 | ✅ | [seo-technical](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-technical) | AgriciDaniel/claude-seo | **88.1** | 25.2 | 15 | Audit technical SEO across crawlability, indexability, security, URLs, mobile, Core Web Vitals, rendering, str |
 | 15 | ✅ | [seo-sitemap](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-sitemap) | AgriciDaniel/claude-seo | **87.9** | 25.0 | 15 | Analyze existing XML sitemaps or generate new ones with industry templates. Validates format, URLs, and struct |
 | 16 | ✅ | [seo-firecrawl](https://github.com/AgriciDaniel/claude-seo/tree/main/extensions/firecrawl/skills/seo-firecrawl) | AgriciDaniel/claude-seo | **87.9** | 25.0 | 15 | Full-site crawling, scraping, and site mapping via Firecrawl MCP. Use when user says "crawl site", "map site", |
@@ -284,46 +284,46 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
-| 1 | ✅ | [marketing-council](https://github.com/coreyhaines31/marketingskills/tree/main/skills/marketing-council) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants several expert takes on a marketing decision, or asks what a famous marketer would say abo |
-| 2 | ✅ | [site-architecture](https://github.com/coreyhaines31/marketingskills/tree/main/skills/site-architecture) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to plan or restructure a website, or asks which pages they need or where something belongs |
-| 3 | ✅ | [content-strategy](https://github.com/coreyhaines31/marketingskills/tree/main/skills/content-strategy) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why p |
-| 4 | ✅ | [social](https://github.com/coreyhaines31/marketingskills/tree/main/skills/social) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to po |
-| 5 | ✅ | [ab-testing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/ab-testing) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can  |
-| 6 | ✅ | [marketing-plan](https://github.com/coreyhaines31/marketingskills/tree/main/skills/marketing-plan) | coreyhaines31/marketingskills | **93.7** | 29.9 | 15 | When the user wants a full marketing or go-to-market plan for a client, an advised company, or their own produ |
-| 7 | ✅ | [launch](https://github.com/coreyhaines31/marketingskills/tree/main/skills/launch) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how  |
-| 8 | ✅ | [copywriting](https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headlin |
+| 1 | ✅ | [marketing-council](https://github.com/coreyhaines31/marketingskills/tree/main/skills/marketing-council) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants several expert takes on a marketing decision, or asks what a famous marketer would say abo |
+| 2 | ✅ | [site-architecture](https://github.com/coreyhaines31/marketingskills/tree/main/skills/site-architecture) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants to plan or restructure a website, or asks which pages they need or where something belongs |
+| 3 | ✅ | [content-strategy](https://github.com/coreyhaines31/marketingskills/tree/main/skills/content-strategy) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why p |
+| 4 | ✅ | [social](https://github.com/coreyhaines31/marketingskills/tree/main/skills/social) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to po |
+| 5 | ✅ | [ab-testing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/ab-testing) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can  |
+| 6 | ✅ | [launch](https://github.com/coreyhaines31/marketingskills/tree/main/skills/launch) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how  |
+| 7 | ✅ | [copywriting](https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headlin |
+| 8 | ✅ | [marketing-plan](https://github.com/coreyhaines31/marketingskills/tree/main/skills/marketing-plan) | coreyhaines31/marketingskills | **93.7** | 29.9 | 15 | When the user wants a full marketing or go-to-market plan for a client, an advised company, or their own produ |
 | 9 | ✅ | [reverse-engineer-marketing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/reverse-engineer-marketing) | coreyhaines31/marketingskills | **93.4** | 29.6 | 15 | When the user wants to know how another company grew and what to copy, or asks what a competitor did and when: |
-| 10 | ✅ | [image](https://github.com/coreyhaines31/marketingskills/tree/main/skills/image) | coreyhaines31/marketingskills | **92.7** | 29.0 | 15 | When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (g |
-| 11 | ✅ | [influencer-marketing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/influencer-marketing) | coreyhaines31/marketingskills | **92.7** | 29.0 | 15 | When the user wants creator, influencer, or ambassador partnerships, or asks which creators fit, what to pay,  |
-| 12 | ✅ | [onboarding](https://github.com/coreyhaines31/marketingskills/tree/main/skills/onboarding) | coreyhaines31/marketingskills | **91.7** | 28.0 | 15 | When the user wants better onboarding and activation, or asks why new users don't stick or what the first sess |
-| 13 | ✅ | [lead-magnets](https://github.com/coreyhaines31/marketingskills/tree/main/skills/lead-magnets) | coreyhaines31/marketingskills | **91.7** | 28.0 | 15 | When the user wants to plan or improve a lead magnet, or asks what to give away for emails or how much to ask  |
-| 14 | ✅ | [churn-prevention](https://github.com/coreyhaines31/marketingskills/tree/main/skills/churn-prevention) | coreyhaines31/marketingskills | **91.3** | 27.6 | 15 | When the user wants to reduce churn, or asks why customers cancel, whether to offer a discount or pause: cance |
-| 15 | ✅ | [free-tools](https://github.com/coreyhaines31/marketingskills/tree/main/skills/free-tools) | coreyhaines31/marketingskills | **90.7** | 27.0 | 15 | When the user wants to plan or build a free tool as marketing, or asks whether a tool idea is worth building o |
-| 16 | ✅ | [co-marketing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/co-marketing) | coreyhaines31/marketingskills | **90.7** | 27.0 | 15 | When the user wants co-marketing partners or joint campaigns, or asks whether a partner fits, a size mismatch  |
-| 17 | ✅ | [paywalls](https://github.com/coreyhaines31/marketingskills/tree/main/skills/paywalls) | coreyhaines31/marketingskills | **90.7** | 27.0 | 15 | When the user wants to create or improve in-app paywalls and upgrade moments, or asks when or how hard to ask  |
-| 18 | ✅ | [popups](https://github.com/coreyhaines31/marketingskills/tree/main/skills/popups) | coreyhaines31/marketingskills | **90.7** | 27.0 | 15 | When the user wants to create or improve popups, modals, slide-ins, sticky bars, and banners, or asks whether  |
+| 10 | ✅ | [image](https://github.com/coreyhaines31/marketingskills/tree/main/skills/image) | coreyhaines31/marketingskills | **92.8** | 29.0 | 15 | When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (g |
+| 11 | ✅ | [influencer-marketing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/influencer-marketing) | coreyhaines31/marketingskills | **92.8** | 29.0 | 15 | When the user wants creator, influencer, or ambassador partnerships, or asks which creators fit, what to pay,  |
+| 12 | ✅ | [onboarding](https://github.com/coreyhaines31/marketingskills/tree/main/skills/onboarding) | coreyhaines31/marketingskills | **91.8** | 28.0 | 15 | When the user wants better onboarding and activation, or asks why new users don't stick or what the first sess |
+| 13 | ✅ | [lead-magnets](https://github.com/coreyhaines31/marketingskills/tree/main/skills/lead-magnets) | coreyhaines31/marketingskills | **91.8** | 28.0 | 15 | When the user wants to plan or improve a lead magnet, or asks what to give away for emails or how much to ask  |
+| 14 | ✅ | [churn-prevention](https://github.com/coreyhaines31/marketingskills/tree/main/skills/churn-prevention) | coreyhaines31/marketingskills | **91.4** | 27.6 | 15 | When the user wants to reduce churn, or asks why customers cancel, whether to offer a discount or pause: cance |
+| 15 | ✅ | [free-tools](https://github.com/coreyhaines31/marketingskills/tree/main/skills/free-tools) | coreyhaines31/marketingskills | **90.8** | 27.0 | 15 | When the user wants to plan or build a free tool as marketing, or asks whether a tool idea is worth building o |
+| 16 | ✅ | [co-marketing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/co-marketing) | coreyhaines31/marketingskills | **90.8** | 27.0 | 15 | When the user wants co-marketing partners or joint campaigns, or asks whether a partner fits, a size mismatch  |
+| 17 | ✅ | [paywalls](https://github.com/coreyhaines31/marketingskills/tree/main/skills/paywalls) | coreyhaines31/marketingskills | **90.8** | 27.0 | 15 | When the user wants to create or improve in-app paywalls and upgrade moments, or asks when or how hard to ask  |
+| 18 | ✅ | [popups](https://github.com/coreyhaines31/marketingskills/tree/main/skills/popups) | coreyhaines31/marketingskills | **90.8** | 27.0 | 15 | When the user wants to create or improve popups, modals, slide-ins, sticky bars, and banners, or asks whether  |
 | 19 |  | [hermes-tweet](https://github.com/wshobson/agents/tree/main/plugins/hermes-tweet/skills/hermes-tweet) | wshobson/agents | **90.1** | 30 | 15 | Install and operate Hermes Tweet, a Hermes Agent plugin for X/Twitter research, timeline reading, tweet analys |
-| 20 | ✅ | [prospecting](https://github.com/coreyhaines31/marketingskills/tree/main/skills/prospecting) | coreyhaines31/marketingskills | **89.7** | 26.0 | 15 | When the user wants to find and qualify prospects for outbound, or asks who to target first, which signal to p |
-| 21 | ✅ | [ad-creative](https://github.com/coreyhaines31/marketingskills/tree/main/skills/ad-creative) | coreyhaines31/marketingskills | **89.7** | 26.0 | 15 | When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, |
-| 22 | ✅ | [sales-enablement](https://github.com/coreyhaines31/marketingskills/tree/main/skills/sales-enablement) | coreyhaines31/marketingskills | **89.7** | 26.0 | 15 | When the user wants sales collateral, or asks what to give a champion or rep, or how to answer an objection or |
-| 23 | ✅ | [attribution](https://github.com/coreyhaines31/marketingskills/tree/main/skills/attribution) | coreyhaines31/marketingskills | **89.7** | 26.0 | 15 | When the user wants to work out which marketing drives revenue, or asks whether a channel is really working, w |
-| 24 | ✅ | [pricing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/pricing) | coreyhaines31/marketingskills | **89.7** | 26.0 | 15 | When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to m |
-| 25 | ✅ | [analytics](https://github.com/coreyhaines31/marketingskills/tree/main/skills/analytics) | coreyhaines31/marketingskills | **89.7** | 26.0 | 15 | When the user wants to set up or audit analytics, or asks whether a metric or number is calculated right, what |
-| 26 | ✅ | [offers](https://github.com/coreyhaines31/marketingskills/tree/main/skills/offers) | coreyhaines31/marketingskills | **89.7** | 26.0 | 15 | When the user wants to design or improve the offer itself, or asks why it isn't selling or how to add urgency  |
-| 27 |  | [revops](https://github.com/coreyhaines31/marketingskills/tree/main/skills/revops) | coreyhaines31/marketingskills | **89.7** | 26.0 | 15 | When the user wants to design revenue operations, or asks when a lead is ready for sales or why sales and mark |
-| 28 |  | [aso](https://github.com/coreyhaines31/marketingskills/tree/main/skills/aso) | coreyhaines31/marketingskills | **89.7** | 26.0 | 15 | When the user wants to audit or optimize an App Store or Google Play listing, or asks which title, keywords, o |
+| 20 | ✅ | [prospecting](https://github.com/coreyhaines31/marketingskills/tree/main/skills/prospecting) | coreyhaines31/marketingskills | **89.8** | 26.0 | 15 | When the user wants to find and qualify prospects for outbound, or asks who to target first, which signal to p |
+| 21 | ✅ | [ad-creative](https://github.com/coreyhaines31/marketingskills/tree/main/skills/ad-creative) | coreyhaines31/marketingskills | **89.8** | 26.0 | 15 | When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, |
+| 22 | ✅ | [sales-enablement](https://github.com/coreyhaines31/marketingskills/tree/main/skills/sales-enablement) | coreyhaines31/marketingskills | **89.8** | 26.0 | 15 | When the user wants sales collateral, or asks what to give a champion or rep, or how to answer an objection or |
+| 23 | ✅ | [attribution](https://github.com/coreyhaines31/marketingskills/tree/main/skills/attribution) | coreyhaines31/marketingskills | **89.8** | 26.0 | 15 | When the user wants to work out which marketing drives revenue, or asks whether a channel is really working, w |
+| 24 | ✅ | [pricing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/pricing) | coreyhaines31/marketingskills | **89.8** | 26.0 | 15 | When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to m |
+| 25 | ✅ | [analytics](https://github.com/coreyhaines31/marketingskills/tree/main/skills/analytics) | coreyhaines31/marketingskills | **89.8** | 26.0 | 15 | When the user wants to set up or audit analytics, or asks whether a metric or number is calculated right, what |
+| 26 | ✅ | [offers](https://github.com/coreyhaines31/marketingskills/tree/main/skills/offers) | coreyhaines31/marketingskills | **89.8** | 26.0 | 15 | When the user wants to design or improve the offer itself, or asks why it isn't selling or how to add urgency  |
+| 27 |  | [revops](https://github.com/coreyhaines31/marketingskills/tree/main/skills/revops) | coreyhaines31/marketingskills | **89.8** | 26.0 | 15 | When the user wants to design revenue operations, or asks when a lead is ready for sales or why sales and mark |
+| 28 |  | [aso](https://github.com/coreyhaines31/marketingskills/tree/main/skills/aso) | coreyhaines31/marketingskills | **89.8** | 26.0 | 15 | When the user wants to audit or optimize an App Store or Google Play listing, or asks which title, keywords, o |
 | 29 |  | [ads](https://github.com/coreyhaines31/marketingskills/tree/main/skills/ads) | coreyhaines31/marketingskills | **89.4** | 25.7 | 15 | When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on t |
 | 30 |  | [directory-submissions](https://github.com/coreyhaines31/marketingskills/tree/main/skills/directory-submissions) | coreyhaines31/marketingskills | **89.0** | 25.2 | 15 | When the user wants to list a product in startup, SaaS, AI, MCP, and review directories, or asks which directo |
 | 31 |  | [conversion-tracking](https://github.com/coreyhaines31/marketingskills/tree/main/skills/conversion-tracking) | coreyhaines31/marketingskills | **88.9** | 25.1 | 15 | When the user wants to set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTo |
-| 32 |  | [link-building](https://github.com/coreyhaines31/marketingskills/tree/main/skills/link-building) | coreyhaines31/marketingskills | **88.7** | 25.0 | 15 | When the user wants backlinks and mentions that lift rankings and AI citations, or asks how to get sites to li |
-| 33 |  | [referrals](https://github.com/coreyhaines31/marketingskills/tree/main/skills/referrals) | coreyhaines31/marketingskills | **88.7** | 25.0 | 15 | When the user wants referral and affiliate programs or word of mouth, or asks what to reward, how much to pay, |
-| 34 |  | [signup](https://github.com/coreyhaines31/marketingskills/tree/main/skills/signup) | coreyhaines31/marketingskills | **88.7** | 25.0 | 15 | When the user wants better signup, registration, and trial start flows, or asks which fields or steps to cut o |
-| 35 |  | [events](https://github.com/coreyhaines31/marketingskills/tree/main/skills/events) | coreyhaines31/marketingskills | **88.7** | 25.0 | 15 | When the user wants to plan, run, sponsor, or speak at events, or asks whether an event or booth is worth the  |
-| 36 |  | [public-relations](https://github.com/coreyhaines31/marketingskills/tree/main/skills/public-relations) | coreyhaines31/marketingskills | **88.7** | 25.0 | 15 | When the user wants press and media coverage, or asks what to say to a reporter, whether a story is newsworthy |
-| 37 |  | [marketing-loops](https://github.com/coreyhaines31/marketingskills/tree/main/skills/marketing-loops) | coreyhaines31/marketingskills | **87.9** | 24.2 | 15 | When the user wants a recurring marketing job an AI agent runs on a cadence or trigger, or asks what a weekly  |
-| 38 |  | [emails](https://github.com/coreyhaines31/marketingskills/tree/main/skills/emails) | coreyhaines31/marketingskills | **87.7** | 24.0 | 15 | When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an  |
+| 32 |  | [link-building](https://github.com/coreyhaines31/marketingskills/tree/main/skills/link-building) | coreyhaines31/marketingskills | **88.8** | 25.0 | 15 | When the user wants backlinks and mentions that lift rankings and AI citations, or asks how to get sites to li |
+| 33 |  | [referrals](https://github.com/coreyhaines31/marketingskills/tree/main/skills/referrals) | coreyhaines31/marketingskills | **88.8** | 25.0 | 15 | When the user wants referral and affiliate programs or word of mouth, or asks what to reward, how much to pay, |
+| 34 |  | [signup](https://github.com/coreyhaines31/marketingskills/tree/main/skills/signup) | coreyhaines31/marketingskills | **88.8** | 25.0 | 15 | When the user wants better signup, registration, and trial start flows, or asks which fields or steps to cut o |
+| 35 |  | [events](https://github.com/coreyhaines31/marketingskills/tree/main/skills/events) | coreyhaines31/marketingskills | **88.8** | 25.0 | 15 | When the user wants to plan, run, sponsor, or speak at events, or asks whether an event or booth is worth the  |
+| 36 |  | [public-relations](https://github.com/coreyhaines31/marketingskills/tree/main/skills/public-relations) | coreyhaines31/marketingskills | **88.8** | 25.0 | 15 | When the user wants press and media coverage, or asks what to say to a reporter, whether a story is newsworthy |
+| 37 |  | [marketing-loops](https://github.com/coreyhaines31/marketingskills/tree/main/skills/marketing-loops) | coreyhaines31/marketingskills | **88.0** | 24.2 | 15 | When the user wants a recurring marketing job an AI agent runs on a cadence or trigger, or asks what a weekly  |
+| 38 |  | [emails](https://github.com/coreyhaines31/marketingskills/tree/main/skills/emails) | coreyhaines31/marketingskills | **87.8** | 24.0 | 15 | When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an  |
 | 39 |  | [social-evidence-research](https://github.com/wshobson/agents/tree/main/plugins/content-marketing/skills/social-evidence-research) | wshobson/agents | **87.1** | 27.0 | 15 | Research public discussion on social platforms and keep every report claim tied to the source material that su |
-| 40 |  | [baoyu-youtube-transcript](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-youtube-transcript) | JimLiu/baoyu-skills | **86.8** | 28.0 | 15 | Downloads YouTube video transcripts/subtitles and cover images by URL or video ID. Supports multiple languages |
+| 40 |  | [community-marketing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/community-marketing) | coreyhaines31/marketingskills | **86.8** | 23.0 | 15 | When the user wants to build or grow an online community, or asks whether a community is worth it, where to ho |
 
 ## Writing & Content
 
@@ -331,7 +331,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
-| 1 | ✅ | [copy-editing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/copy-editing) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or ch |
+| 1 | ✅ | [copy-editing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/copy-editing) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants to edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or ch |
 | 2 | ✅ | [writing-for-agents](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents) | mattpocock/skills | **88.6** | 18.6 | 15 | Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. |
 | 3 | ✅ | [humanizer](https://github.com/blader/humanizer/tree/main/.) | blader/humanizer | **88.0** | 22.4 | 15 | Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or review |
 | 4 | ✅ | [baoyu-article-illustrator](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-article-illustrator) | JimLiu/baoyu-skills | **84.8** | 26.0 | 15 | Analyzes article structure, identifies positions requiring visual aids, generates illustrations with Type × St |
@@ -382,8 +382,8 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 10 | ✅ | [banner-design](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/banner-design) | nextlevelbuilder/ui-ux-pro-max-skill | **89.8** | 26.0 | 15 | Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction optio |
 | 11 | ✅ | [diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design) | cathrynlavery/diagram-design | **89.6** | 26.0 | 15 | Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data |
 | 12 | ✅ | [theme-factory](https://github.com/anthropics/skills/tree/main/skills/theme-factory) | anthropics/skills | **89.5** | 25.0 | 15 | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing page |
-| 13 | ✅ | [brand](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/brand) | nextlevelbuilder/ui-ux-pro-max-skill | **89.4** | 25.6 | 15 | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded  |
-| 14 | ✅ | [unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop) | heydamir/unslop | **89.3** | 23.6 | 15 | Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the pr |
+| 13 | ✅ | [unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop) | heydamir/unslop | **89.4** | 23.6 | 15 | Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the pr |
+| 14 | ✅ | [brand](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/brand) | nextlevelbuilder/ui-ux-pro-max-skill | **89.4** | 25.6 | 15 | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded  |
 | 15 | ✅ | [baoyu-diagram](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-diagram) | JimLiu/baoyu-skills | **88.8** | 30 | 15 | Create professional diagrams with configurable dark/light theme via CSS custom properties. Use this skill when |
 | 16 |  | [quote-build](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/quote-build) | anthropics/claude-plugins-official | **88.3** | 26.6 | 15 | Produces the make-to-order quote from the intake form, comparable prior jobs and cost history, with every numb |
 | 17 | ✅ | [design-taste-frontend](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill) | Leonxlnx/taste-skill | **88.0** | 20.0 | 15 | Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashb |
@@ -393,14 +393,14 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 21 | ✅ | [deep-think-maximum-cognitive-effort-protocol-mq8kvw92](https://github.com/nexu-io/open-design/tree/main/plugins/community/deep-think-maximum-cognitive-effort-protocol-mq8kvw92) | nexu-io/open-design | **87.8** | 30 | 15 | Use this plugin when the user wants a maximum-effort reasoning workflow for a complex, high-stakes, or ambiguo |
 | 22 | ✅ | [impeccable](https://github.com/pbakaus/impeccable/tree/main/.claude/skills/impeccable) | pbakaus/impeccable | **87.6** | 16.6 | 15 | Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, a |
 | 23 | ✅ | [canvas-design](https://github.com/anthropics/skills/tree/main/skills/canvas-design) | anthropics/skills | **87.3** | 18.8 | 15 | Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when |
-| 24 | ✅ | [design-html](https://github.com/garrytan/gstack/tree/main/design-html) | garrytan/gstack | **87.0** | 22.8 | 15 | Design finalization: generates production-quality Pretext-native HTML/CSS. Use for: build the design, code the |
+| 24 | ✅ | [design-html](https://github.com/garrytan/gstack/tree/main/design-html) | garrytan/gstack | **87.0** | 22.7 | 15 | Design finalization: generates production-quality Pretext-native HTML/CSS. Use for: build the design, code the |
 | 25 | ✅ | [apple-design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design) | emilkowalski/skills | **87.0** | 25.0 | 15 | Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or  |
 | 26 | ✅ | [animation-performance](https://github.com/emilkowalski/skills/tree/main/skills/animation-performance) | emilkowalski/skills | **87.0** | 25.0 | 15 | Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thre |
 | 27 | ✅ | [animate](https://github.com/emilkowalski/skills/tree/main/skills/animate) | emilkowalski/skills | **87.0** | 25.0 | 15 | Build an animation from scratch, making the decisions in the order that determines whether it feels right — sh |
 | 28 | ✅ | [mobile-native](https://github.com/emilkowalski/skills/tree/main/skills/mobile-native) | emilkowalski/skills | **87.0** | 25.0 | 15 | Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser |
 | 29 | ✅ | [design-shotgun](https://github.com/garrytan/gstack/tree/main/design-shotgun) | garrytan/gstack | **86.6** | 22.3 | 15 | Design shotgun: generate AI design variants, open a comparison board, get feedback, iterate. Use for: explore  |
 | 30 | ✅ | [hallmark](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark) | Nutlope/hallmark | **86.4** | 22.0 | 15 | Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or  |
-| 31 | ✅ | [design-consultation](https://github.com/garrytan/gstack/tree/main/design-consultation) | garrytan/gstack | **86.2** | 22.0 | 15 | Design consultation: researches your space, proposes a complete design system, and previews fonts and colors.  |
+| 31 | ✅ | [design-consultation](https://github.com/garrytan/gstack/tree/main/design-consultation) | garrytan/gstack | **86.2** | 21.9 | 15 | Design consultation: researches your space, proposes a complete design system, and previews fonts and colors.  |
 | 32 | ✅ | [mobile-ios-design](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/mobile-ios-design) | wshobson/agents | **86.1** | 26.0 | 15 | Master iOS Human Interface Guidelines and SwiftUI patterns for building native iOS apps. Use when designing iO |
 | 33 | ↳ | [design-system-patterns](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/design-system-patterns) | wshobson/agents | **86.1** | 26.0 | 15 | Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. |
 | 34 | ✅ | [web-component-design](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/web-component-design) | wshobson/agents | **86.1** | 26.0 | 15 | Master React, Vue, and Svelte component patterns including CSS-in-JS, composition strategies, and reusable com |
@@ -464,16 +464,16 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
-| 1 | ✅ | [customer-research](https://github.com/coreyhaines31/marketingskills/tree/main/skills/customer-research) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback |
-| 2 | ✅ | [product-marketing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/product-marketing) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or a |
+| 1 | ✅ | [customer-research](https://github.com/coreyhaines31/marketingskills/tree/main/skills/customer-research) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback |
+| 2 | ✅ | [product-marketing](https://github.com/coreyhaines31/marketingskills/tree/main/skills/product-marketing) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or a |
 | 3 | ✅ | [interview-me](https://github.com/addyosmani/agent-skills/tree/main/skills/interview-me) | addyosmani/agent-skills | **90.9** | 25.0 | 15 | Extracts what the user actually wants instead of what they think they should want. Achieves this through one-q |
 | 4 | ✅ | [team-composition-analysis](https://github.com/wshobson/agents/tree/main/plugins/startup-business-analyst/skills/team-composition-analysis) | wshobson/agents | **90.1** | 30 | 15 | Design optimal team structures, hiring plans, compensation strategies, and equity allocation for early-stage s |
 | 5 | ✅ | [startup-financial-modeling](https://github.com/wshobson/agents/tree/main/plugins/startup-business-analyst/skills/startup-financial-modeling) | wshobson/agents | **90.1** | 30 | 15 | Build comprehensive 3-5 year financial models with revenue projections, cost structures, cash flow analysis, a |
 | 6 | ✅ | [startup-metrics-framework](https://github.com/wshobson/agents/tree/main/plugins/startup-business-analyst/skills/startup-metrics-framework) | wshobson/agents | **90.1** | 30 | 15 | Track, calculate, and optimize key performance metrics for SaaS, marketplace, consumer, and B2B startups from  |
 | 7 | ✅ | [competitive-landscape](https://github.com/wshobson/agents/tree/main/plugins/startup-business-analyst/skills/competitive-landscape) | wshobson/agents | **90.1** | 30 | 15 | Analyze competition, identify differentiation opportunities, and develop winning market positioning strategies |
-| 8 | ✅ | [competitor-profiling](https://github.com/coreyhaines31/marketingskills/tree/main/skills/competitor-profiling) | coreyhaines31/marketingskills | **89.7** | 26.0 | 15 | When the user wants to research competitors into dated profiles, or asks what a rival charges, claims, or is d |
+| 8 | ✅ | [competitor-profiling](https://github.com/coreyhaines31/marketingskills/tree/main/skills/competitor-profiling) | coreyhaines31/marketingskills | **89.8** | 26.0 | 15 | When the user wants to research competitors into dated profiles, or asks what a rival charges, claims, or is d |
 | 9 | ✅ | [to-questionnaire](https://github.com/mattpocock/skills/tree/main/skills/productivity/to-questionnaire) | mattpocock/skills | **89.6** | 23.6 | 15 | Turn a decision you can't fully answer into a questionnaire for someone else to fill in. |
-| 10 | ↳ | [competitors](https://github.com/coreyhaines31/marketingskills/tree/main/skills/competitors) | coreyhaines31/marketingskills | **88.7** | 25.0 | 15 | When the user wants to create or audit comparison and alternative pages ('X vs Y', 'X alternative', 'best X al |
+| 10 | ↳ | [competitors](https://github.com/coreyhaines31/marketingskills/tree/main/skills/competitors) | coreyhaines31/marketingskills | **88.8** | 25.0 | 15 | When the user wants to create or audit comparison and alternative pages ('X vs Y', 'X alternative', 'best X al |
 | 11 | ✅ | [breakdown-diagnosis](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/breakdown-diagnosis) | anthropics/claude-plugins-official | **88.7** | 27.0 | 15 | When a machine goes down, reads the sensor window before the failure, the asset's maintenance history includin |
 | 12 | ✅ | [play-billing-library-version-upgrade](https://github.com/android/skills/tree/main/play/play-billing-library-version-upgrade) | android/skills | **85.8** | 30 | 15 | Use this skill when upgrading or migrating an Android project from any legacy Google Play Billing Library (PBL |
 | 13 | ✅ | [paypal-integration](https://github.com/wshobson/agents/tree/main/plugins/payment-processing/skills/paypal-integration) | wshobson/agents | **85.1** | 25.0 | 15 | Integrate PayPal payment processing with support for express checkout, subscriptions, and refund management. U |
@@ -581,7 +581,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 21 | ✅ | [evaluation-methodology](https://github.com/wshobson/agents/tree/main/plugins/plugin-eval/skills/evaluation-methodology) | wshobson/agents | **85.1** | 25.0 | 15 | PluginEval quality methodology, covering dimensions, rubrics, and scoring formulas. Use this skill when unders |
 | 22 | ✅ | [hads](https://github.com/wshobson/agents/tree/main/plugins/documentation-standards/skills/hads) | wshobson/agents | **85.1** | 25.0 | 15 | Use when writing technical documentation that needs to be readable by both humans and AI models, converting ex |
 | 23 | ✅ | [litert-lm](https://github.com/android/skills/tree/main/device-ai/litert/litert-lm) | android/skills | **84.8** | 29.0 | 15 | Builds an Android app running an open text LLM on-device (CPU or GPU) with the LiteRT-LM Kotlin API (com.googl |
-| 24 |  | [captain](https://github.com/garrytan/gstack/tree/main/captain) | garrytan/gstack | **84.4** | 20.1 | 15 | Control a crew of coding agents (/crew): lanes send READY; controller merges trains, keeps the digest, and fix |
+| 24 |  | [captain](https://github.com/garrytan/gstack/tree/main/captain) | garrytan/gstack | **84.4** | 20.2 | 15 | Control a crew of coding agents (/crew): lanes send READY; controller merges trains, keeps the digest, and fix |
 | 25 | ✅ | [lora-qlora-recipes](https://github.com/wshobson/agents/tree/main/plugins/llm-finetuning/skills/lora-qlora-recipes) | wshobson/agents | **84.1** | 24.0 | 15 | Configure LoRA and QLoRA supervised fine-tuning with current best-practice hyperparameters. Use when writing o |
 | 26 | ✅ | [finetuning-method-selection](https://github.com/wshobson/agents/tree/main/plugins/llm-finetuning/skills/finetuning-method-selection) | wshobson/agents | **84.1** | 24.0 | 15 | Decide whether to fine-tune at all, and route to the right method (SFT, DPO/ORPO/KTO, GRPO/RLVR, continued pre |
 | 27 | ✅ | [ml-pipeline-workflow](https://github.com/wshobson/agents/tree/main/plugins/machine-learning-ops/skills/ml-pipeline-workflow) | wshobson/agents | **84.1** | 24.0 | 15 | Build end-to-end MLOps pipelines from data preparation through model training, validation, and production depl |
@@ -601,7 +601,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## DevOps & Cloud
 
-256 skills, 15 in final set. Top 40:
+257 skills, 15 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -695,7 +695,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Engineering Workflow
 
-771 skills, 40 in final set. Top 40:
+772 skills, 40 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -747,7 +747,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
 | 1 | ✅ | [slack-gif-creator](https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator) | anthropics/skills | **97.7** | 29.2 | 15 | Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools |
-| 2 | ✅ | [video](https://github.com/coreyhaines31/marketingskills/tree/main/skills/video) | coreyhaines31/marketingskills | **93.7** | 30 | 15 | When the user wants to create video with AI tools or code, or asks which approach to use (screen recording, AI |
+| 2 | ✅ | [video](https://github.com/coreyhaines31/marketingskills/tree/main/skills/video) | coreyhaines31/marketingskills | **93.8** | 30 | 15 | When the user wants to create video with AI tools or code, or asks which approach to use (screen recording, AI |
 | 3 | ✅ | [video-editing](https://github.com/affaan-m/ECC/tree/main/skills/video-editing) | affaan-m/ECC | **86.4** | 30 | 15 | AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. Covers the full pip |
 | 4 | ✅ | [videodb](https://github.com/affaan-m/ECC/tree/main/skills/videodb) | affaan-m/ECC | **86.4** | 30 | 15 | Ingest, index, search, edit, and monitor video and audio with the VideoDB Python SDK — upload from files, URLs |
 | 5 |  | [agent-wrapped](https://github.com/heygen-com/hyperframes/tree/main/skills/community/agent-wrapped) | heygen-com/hyperframes | **85.5** | 22.0 | 15 | Make a personal Wrapped video from local agent history, memories or supplied notes. Use for “make my Wrapped”, |
@@ -763,9 +763,9 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 15 |  | [style-sampling](https://github.com/heygen-com/hyperframes/tree/main/skills/style-sampling) | heygen-com/hyperframes | **81.5** | 18.0 | 15 | Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, |
 | 16 | ✅ | [tasteforge-video](https://github.com/affaan-m/ECC/tree/main/skills/tasteforge-video) | affaan-m/ECC | **81.4** | 25.0 | 15 | Use for file-driven multimodal image, video, and 3D-asset discovery; taste interviews; distill or apply workfl |
 | 17 | ✅ | [remotion-motion-graphics](https://github.com/haidrrrry/claude-remotion-skill/tree/main/remotion-motion-graphics) | haidrrrry/claude-remotion-skill | **81.1** | 30 | 15 | Create and edit professional motion graphics videos with Remotion (React-based video). Use this skill EVERY ti |
-| 18 | ✅ | [javascript-animation](https://github.com/iart-ai/motion-skills/tree/master/skills/javascript-animation) | iart-ai/motion-skills | **81.0** | 28.0 | 15 | This skill should be used when the user asks to "draw every frame in JavaScript", "make an animation with no i |
+| 18 | ✅ | [javascript-animation](https://github.com/iart-ai/motion-skills/tree/master/skills/javascript-animation) | iart-ai/motion-skills | **80.9** | 28.0 | 15 | This skill should be used when the user asks to "draw every frame in JavaScript", "make an animation with no i |
 | 19 | ✅ | [baoyu-image-gen](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-image-gen) | JimLiu/baoyu-skills | **80.8** | 22.0 | 15 | AI image generation with OpenAI GPT Image 2.5, Azure OpenAI, Google, OpenRouter, DashScope, Z.AI GLM-Image, Mi |
-| 20 | ✅ | [repo-launch-video](https://github.com/iart-ai/motion-skills/tree/master/skills/repo-launch-video) | iart-ai/motion-skills | **80.0** | 27.0 | 15 | Make a short launch or release video for a software project from its own repository. Reads the README, package |
+| 20 | ✅ | [repo-launch-video](https://github.com/iart-ai/motion-skills/tree/master/skills/repo-launch-video) | iart-ai/motion-skills | **79.9** | 27.0 | 15 | Make a short launch or release video for a software project from its own repository. Reads the README, package |
 | 21 |  | [hyperframes-cli](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes-cli) | heygen-com/hyperframes | **79.7** | 20.2 | 15 | HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSO |
 | 22 |  | [reverse-any-video](https://github.com/heygen-com/hyperframes/tree/main/skills/reverse-any-video) | heygen-com/hyperframes | **79.5** | 16.0 | 15 | Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI- |
 | 23 |  | [3d-web-experience](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/3d-web-experience) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | Expert in building 3D experiences for the web - Three.js, React Three Fiber, Spline, WebGL, and interactive 3D |
@@ -773,19 +773,19 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 25 |  | [video-director](https://github.com/alirezarezvani/claude-skills/tree/main/video/skills/video-director) | alirezarezvani/claude-skills | **78.7** | 26.0 | 15 | Use whenever the user asks you to make, plan or produce a whole video - a launch teaser, promo, explainer, tra |
 | 26 |  | [short-video-distribution](https://github.com/affaan-m/ECC/tree/main/skills/short-video-distribution) | affaan-m/ECC | **78.4** | 22.0 | 15 | Ship a finished vertical video to TikTok, YouTube Shorts, and Instagram Reels. Checks the file against each pl |
 | 27 | ✅ | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft/tree/main/.) | Vincentwei1021/video-shotcraft | **78.3** | 21.0 | 15 | Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot car |
-| 28 |  | [chart-animation](https://github.com/iart-ai/motion-skills/tree/master/skills/chart-animation) | iart-ai/motion-skills | **78.2** | 25.2 | 15 | This skill should be used when the user asks to "make a bar chart race", "turn a CSV into a video", "make a mo |
-| 29 |  | [remotion-video](https://github.com/iart-ai/motion-skills/tree/master/skills/remotion-video) | iart-ai/motion-skills | **78.2** | 25.2 | 15 | This skill should be used when the user asks to "make a video with Remotion", "create a programmatic/data-driv |
-| 30 |  | [animated-infographic](https://github.com/iart-ai/motion-skills/tree/master/skills/animated-infographic) | iart-ai/motion-skills | **78.2** | 25.2 | 15 | This skill should be used when the user asks to "make an animated infographic", "create an infographic video", |
-| 31 |  | [canopy-part-title](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/canopy-part-title) | heygen-com/hyperframes | **78.1** | 18.6 | 15 | Leaves sweep through the frame and part to reveal the headline. HyperFrames block, 1920×1080, 12s, 11 variable |
+| 28 |  | [canopy-part-title](https://github.com/heygen-com/hyperframes/tree/main/registry/blocks/canopy-part-title) | heygen-com/hyperframes | **78.1** | 18.6 | 15 | Leaves sweep through the frame and part to reveal the headline. HyperFrames block, 1920×1080, 12s, 11 variable |
+| 29 |  | [chart-animation](https://github.com/iart-ai/motion-skills/tree/master/skills/chart-animation) | iart-ai/motion-skills | **78.1** | 25.2 | 15 | This skill should be used when the user asks to "make a bar chart race", "turn a CSV into a video", "make a mo |
+| 30 |  | [remotion-video](https://github.com/iart-ai/motion-skills/tree/master/skills/remotion-video) | iart-ai/motion-skills | **78.1** | 25.2 | 15 | This skill should be used when the user asks to "make a video with Remotion", "create a programmatic/data-driv |
+| 31 |  | [animated-infographic](https://github.com/iart-ai/motion-skills/tree/master/skills/animated-infographic) | iart-ai/motion-skills | **78.1** | 25.2 | 15 | This skill should be used when the user asks to "make an animated infographic", "create an infographic video", |
 | 32 | ✅ | [video-use](https://github.com/browser-use/video-use/tree/main/.) | browser-use/video-use | **78.0** | 26.0 | 15 | Edit any video by conversation. Transcribe, cut, color grade, generate overlay animations, burn subtitles — fo |
-| 33 |  | [explainer-video](https://github.com/iart-ai/motion-skills/tree/master/skills/explainer-video) | iart-ai/motion-skills | **78.0** | 25.0 | 15 | This skill should be used when the user asks to "make an explainer video", "a 30-second explainer" (any reques |
+| 33 |  | [explainer-video](https://github.com/iart-ai/motion-skills/tree/master/skills/explainer-video) | iart-ai/motion-skills | **77.9** | 25.0 | 15 | This skill should be used when the user asks to "make an explainer video", "a 30-second explainer" (any reques |
 | 34 | ↳ | [manim-video](https://github.com/affaan-m/ECC/tree/main/skills/manim-video) | affaan-m/ECC | **77.9** | 21.5 | 15 | Build reusable Manim explainers for technical concepts, graphs, system diagrams, and product walkthroughs, the |
 | 35 |  | [camerax](https://github.com/android/skills/tree/main/camera/camerax) | android/skills | **77.8** | 22.0 | 15 | Provide technical guidance for Android camera development with CameraX. Use when implementing camera features, |
 | 36 |  | [demo-video](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/demo-video/skills/demo-video) | alirezarezvani/claude-skills | **77.7** | 25.0 | 15 | Use when asked for a demo video, product walkthrough, feature showcase or GIF from screenshots or scene descri |
 | 37 |  | [customs-trade-compliance](https://github.com/affaan-m/ECC/tree/main/skills/customs-trade-compliance) | affaan-m/ECC | **77.4** | 21.0 | 15 | Codified customs and trade compliance expertise — HS/HTS tariff classification with GRI rules, commercial invo |
 | 38 |  | [fal-ai-media](https://github.com/affaan-m/ECC/tree/main/skills/fal-ai-media) | affaan-m/ECC | **77.4** | 21.0 | 15 | Unified media generation via fal.ai MCP — image, video, and audio. Covers text-to-image (Nano Banana), text/im |
 | 39 |  | [video-podcast-maker-lite](https://github.com/Agents365-ai/video-podcast-maker/tree/main/skills/video-podcast-maker-lite) | Agents365-ai/video-podcast-maker | **76.8** | 26.0 | 15 | Minimal personal narrated-video pipeline — a topic becomes a talking-head-free explainer MP4 (1080p or 4K) via |
-| 40 |  | [hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes) | heygen-com/hyperframes | **76.5** | 17.0 | 15 | Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including lau |
+| 40 | ↳ | [explainer-video](https://github.com/doorlessai/explainer-video/tree/main/skills/explainer-video) | doorlessai/explainer-video | **76.5** | 22.0 | 15 | Replicate the visual styles of 100+ iconic YouTube 3D & animation channels including Vox, Kurzgesagt, Fern, 3B |
 
 ## Game Development
 
@@ -875,7 +875,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Productivity & Knowledge
 
-201 skills, 12 in final set. Top 40:
+200 skills, 12 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -903,7 +903,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 22 |  | [rules-distill](https://github.com/affaan-m/ECC/tree/main/skills/rules-distill) | affaan-m/ECC | **84.8** | 28.4 | 15 | Scan skills to extract cross-cutting principles and distill them into rules — append, revise, or create new ru |
 | 23 |  | [writing-hookify-rules](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/hookify/skills/writing-rules) | anthropics/claude-plugins-official | **84.7** | 25.0 | 15 | This skill should be used when the user asks to "create a hookify rule", "write a hook rule", "configure hooki |
 | 24 |  | [websocket-engineer](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/websocket-engineer) | Jeffallan/claude-skills | **84.5** | 29.0 | 15 | Use when building real-time communication systems with WebSockets or Socket.IO. Invoke for bidirectional messa |
-| 25 |  | [sync-gbrain](https://github.com/garrytan/gstack/tree/main/sync-gbrain) | garrytan/gstack | **84.4** | 20.2 | 15 | Keep gbrain current with this repo and refresh agent search guidance in CLAUDE.md and AGENTS.md. Use for: sync |
+| 25 |  | [sync-gbrain](https://github.com/garrytan/gstack/tree/main/sync-gbrain) | garrytan/gstack | **84.4** | 20.1 | 15 | Keep gbrain current with this repo and refresh agent search guidance in CLAUDE.md and AGENTS.md. Use for: sync |
 | 26 |  | [understand-knowledge](https://github.com/KnowifyLab/Understand-Anything/tree/main/understand-anything-plugin/skills/understand-knowledge) | KnowifyLab/Understand-Anything | **84.1** | 25.0 | 15 | Analyze a Karpathy-pattern LLM wiki knowledge base and generate an interactive knowledge graph with entity ext |
 | 27 |  | [task-execution-engine](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/task-execution-engine) | davila7/claude-code-templates | **83.2** | 29.2 | 15 | Execute implementation tasks from design documents using markdown checkboxes. Use when (1) implementing featur |
 | 28 |  | [teach](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) | mattpocock/skills | **83.0** | 17.0 | 15 | Teach the user a new skill or concept, within this workspace. |
@@ -924,99 +924,99 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | Repo | Found via | Skills | In final | Avg top-10 | Stars | License |
 |---|---|--:|--:|--:|--:|---|
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.9 | 126435 | MIT |
-| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.7 | 342790 | MIT |
-| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.2 | 211231 | Apache-2.0 |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 34 | 94.0 | 68027 | MIT |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 356067 | MIT |
-| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 15 | 91.1 | 50495 | Apache-2.0 |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.8 | 168262 | MIT |
-| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.3 | 36683 | MIT |
-| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 172 | 37 | 90.1 | 44061 | MIT |
-| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.0 | 89816 | MIT |
-| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 90.0 | 67563 | MIT |
-| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 61509 | MIT |
-| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 89.6 | 83764 | MIT |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.3 | 33193 | CC-BY-4.0 |
-| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.0 | 83837 | MIT |
-| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 19 | 0 | 87.7 | 123945 | Apache-2.0 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.6 | 130075 | Apache-2.0 |
-| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 71 | 11 | 87.2 | 145527 | MIT |
-| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.4 | 72304 | MIT |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 11 | 86.4 | 327343 | MIT |
-| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 86.1 | 17605 | Apache-2.0 |
-| [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 85.9 | 113216 | Apache-2.0 |
-| [android/skills](https://github.com/android/skills) | github-search | 44 | 8 | 85.5 | 11131 | Apache-2.0 |
-| [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 12 | 85.5 | 12776 | MIT |
-| [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | github-search | 23 | 8 | 85.4 | 28665 | MIT |
-| [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | editorial-list | 7 | 1 | 85.1 | 28758 | MIT |
-| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 1 | 84.6 | 66870 | MIT |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 23 | 4 | 84.5 | 67623 | MIT |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.9 | 126501 | MIT |
+| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.7 | 342927 | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.2 | 211318 | Apache-2.0 |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 34 | 94.1 | 68132 | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 356262 | MIT |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 15 | 91.1 | 50514 | Apache-2.0 |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.8 | 168610 | MIT |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.3 | 36707 | MIT |
+| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 172 | 37 | 90.1 | 44072 | MIT |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.0 | 89888 | MIT |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 90.0 | 67591 | MIT |
+| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 61534 | MIT |
+| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 89.6 | 83798 | MIT |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.4 | 33294 | CC-BY-4.0 |
+| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.0 | 83923 | MIT |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 20 | 0 | 87.7 | 123978 | Apache-2.0 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.6 | 130194 | Apache-2.0 |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 71 | 11 | 87.2 | 145569 | MIT |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.4 | 72363 | MIT |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 11 | 86.4 | 327514 | MIT |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 86.1 | 17652 | Apache-2.0 |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 85.9 | 113289 | Apache-2.0 |
+| [android/skills](https://github.com/android/skills) | github-search | 44 | 8 | 85.5 | 11133 | Apache-2.0 |
+| [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 12 | 85.5 | 12780 | MIT |
+| [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | github-search | 23 | 8 | 85.4 | 28667 | MIT |
+| [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | editorial-list | 7 | 1 | 85.1 | 28765 | MIT |
+| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 1 | 84.6 | 66882 | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 23 | 4 | 84.5 | 67731 | MIT |
 | [huggingface/skills](https://github.com/huggingface/skills) | github-search | 18 | 4 | 84.5 | 11556 | Apache-2.0 |
-| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 84.2 | 113648 | Apache-2.0 |
-| [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 801 | 14 | 84.0 | 35199 | MIT |
-| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.4 | 128418 | Apache-2.0 |
-| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 28072 | Apache-2.0 |
-| [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 83.1 | 15404 | MIT |
-| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 9 | 82.7 | 31577 | MIT |
-| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | github-search | 1 | 1 | 82.4 | 21357 | Apache-2.0 |
-| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.3 | 87026 | MIT |
-| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 9891 | MIT |
-| [expo/skills](https://github.com/expo/skills) | github-search | 25 | 4 | 81.6 | 4445 | MIT |
-| [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | github-search | 1 | 1 | 81.6 | 8355 | MIT |
-| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | github-search | 18 | 1 | 81.5 | 18596 | MIT |
-| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.2 | 17383 | MIT |
-| [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.1 | 1955 | MIT |
-| [browser-use/video-use](https://github.com/browser-use/video-use) | github-search | 2 | 2 | 81.0 | 32702 | MIT |
-| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 59721 | MIT |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.3 | 218732 | MIT |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 19 | 0 | 80.0 | 112732 | Apache-2.0 |
-| [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 80.0 | 28927 | MIT |
-| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 79.0 | 35021 | MIT |
-| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 78.9 | 18828 | Apache-2.0 |
-| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 1 | 78.3 | 28624 | Apache-2.0 |
-| [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | github-search | 1 | 1 | 78.0 | 9196 | MIT |
-| [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | github-search | 16 | 0 | 78.0 | 12452 | MIT |
-| [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 77.9 | 3764 | Apache-2.0 |
-| [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills) | github-search | 182 | 1 | 77.5 | 960 | MIT |
-| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 97467 | MIT |
-| [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 76.5 | 11468 | NOASSERTION |
-| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 76.4 | 5740 | MIT |
-| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.9 | 3590 | MIT |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.7 | 132815 | MIT |
-| [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 1 | 75.6 | 6872 | MIT |
-| [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.3 | 10035 | MIT |
-| [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3270 | MIT |
-| [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 75.1 | 5142 | MIT |
-| [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) | github-search | 173 | 0 | 75.0 | 1181 | NOASSERTION |
-| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | github-search | 1 | 0 | 74.9 | 32738 | MIT |
-| [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | github-search | 2 | 0 | 74.8 | 1761 | MIT |
-| [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4166 | 0 | 74.5 | 1603 | MIT |
+| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 84.2 | 113718 | Apache-2.0 |
+| [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 801 | 14 | 84.0 | 35203 | MIT |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.4 | 128449 | Apache-2.0 |
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 28094 | Apache-2.0 |
+| [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 83.1 | 15410 | MIT |
+| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 9 | 82.7 | 31588 | MIT |
+| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | github-search | 1 | 1 | 82.4 | 21425 | Apache-2.0 |
+| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.4 | 87115 | MIT |
+| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 9909 | MIT |
+| [expo/skills](https://github.com/expo/skills) | github-search | 25 | 4 | 81.6 | 4450 | MIT |
+| [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | github-search | 1 | 1 | 81.6 | 8357 | MIT |
+| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | github-search | 18 | 1 | 81.5 | 18617 | MIT |
+| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.2 | 17393 | MIT |
+| [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.1 | 1960 | MIT |
+| [browser-use/video-use](https://github.com/browser-use/video-use) | github-search | 2 | 2 | 81.0 | 32703 | MIT |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 59748 | MIT |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.3 | 218872 | MIT |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 19 | 0 | 80.0 | 112926 | Apache-2.0 |
+| [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 79.9 | 28932 | MIT |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 79.0 | 18850 | Apache-2.0 |
+| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 79.0 | 35035 | MIT |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 1 | 78.3 | 28666 | Apache-2.0 |
+| [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | github-search | 1 | 1 | 78.0 | 9198 | MIT |
+| [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | github-search | 16 | 0 | 78.0 | 12454 | MIT |
+| [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 77.9 | 3768 | Apache-2.0 |
+| [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills) | github-search | 182 | 1 | 77.5 | 961 | MIT |
+| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 97488 | MIT |
+| [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 76.5 | 11469 | NOASSERTION |
+| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 76.5 | 5844 | MIT |
+| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.8 | 3600 | MIT |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.7 | 132939 | MIT |
+| [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 1 | 75.6 | 6932 | MIT |
+| [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.3 | 10051 | MIT |
+| [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3272 | MIT |
+| [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 75.1 | 5163 | MIT |
+| [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) | github-search | 173 | 0 | 75.0 | 1182 | NOASSERTION |
+| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | github-search | 1 | 0 | 74.9 | 32747 | MIT |
+| [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | github-search | 2 | 0 | 74.8 | 1762 | MIT |
+| [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4166 | 0 | 74.5 | 1605 | MIT |
 | [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 7 | 74.3 | 484 | Apache-2.0 |
-| [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 1 | 73.0 | 24756 | MIT |
+| [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 1 | 73.0 | 24775 | MIT |
 | [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide) | github-search | 11 | 0 | 72.5 | 1896 | Apache-2.0 |
-| [evanca/flutter-ai-rules](https://github.com/evanca/flutter-ai-rules) | github-search | 36 | 1 | 71.8 | 685 | MIT |
-| [htdt/godogen](https://github.com/htdt/godogen) | github-search | 2 | 0 | 71.4 | 7853 | MIT |
-| [AlphaGBM/skills](https://github.com/AlphaGBM/skills) | github-search | 28 | 0 | 70.3 | 3521 | MIT |
-| [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) | github-search | 10 | 0 | 70.0 | 1751 | MIT |
-| [BagelHole/DevOps-Security-Agent-Skills](https://github.com/BagelHole/DevOps-Security-Agent-Skills) | github-search | 163 | 0 | 69.2 | 1300 | MIT |
+| [evanca/flutter-ai-rules](https://github.com/evanca/flutter-ai-rules) | github-search | 36 | 1 | 71.8 | 686 | MIT |
+| [htdt/godogen](https://github.com/htdt/godogen) | github-search | 2 | 0 | 71.4 | 7857 | MIT |
+| [AlphaGBM/skills](https://github.com/AlphaGBM/skills) | github-search | 28 | 0 | 70.3 | 3525 | MIT |
+| [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) | github-search | 10 | 0 | 70.0 | 1752 | MIT |
+| [BagelHole/DevOps-Security-Agent-Skills](https://github.com/BagelHole/DevOps-Security-Agent-Skills) | github-search | 163 | 0 | 69.2 | 1302 | MIT |
 | [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) | github-search | 22 | 3 | 69.2 | 3735 | MIT |
-| [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | github-search | 34 | 0 | 69.1 | 11985 | MIT |
-| [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | github-search | 15 | 0 | 69.1 | 2088 | MIT |
-| [anthropics/launch-your-agent](https://github.com/anthropics/launch-your-agent) | github-search | 2 | 0 | 68.9 | 1769 | Apache-2.0 |
-| [googleworkspace/cli](https://github.com/googleworkspace/cli) | github-search | 95 | 0 | 68.4 | 32895 | Apache-2.0 |
+| [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | github-search | 34 | 0 | 69.1 | 11992 | MIT |
+| [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | github-search | 15 | 0 | 69.1 | 2090 | MIT |
+| [anthropics/launch-your-agent](https://github.com/anthropics/launch-your-agent) | github-search | 2 | 0 | 68.9 | 1770 | Apache-2.0 |
+| [googleworkspace/cli](https://github.com/googleworkspace/cli) | github-search | 95 | 0 | 68.4 | 32899 | Apache-2.0 |
 | [LukasNiessen/terrashark](https://github.com/LukasNiessen/terrashark) | github-search | 1 | 0 | 68.1 | 533 | MIT |
 | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | github-search | 31 | 0 | 68.0 | 355 | Apache-2.0 |
-| [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | github-search | 2 | 1 | 67.6 | 24923 | MIT |
-| [evolsb/claude-legal-skill](https://github.com/evolsb/claude-legal-skill) | github-search | 1 | 0 | 66.7 | 543 | MIT |
-| [skydoves/compose-performance-skills](https://github.com/skydoves/compose-performance-skills) | github-search | 26 | 0 | 66.7 | 544 | Apache-2.0 |
+| [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | github-search | 2 | 1 | 67.6 | 24940 | MIT |
+| [skydoves/compose-performance-skills](https://github.com/skydoves/compose-performance-skills) | github-search | 26 | 0 | 66.7 | 545 | Apache-2.0 |
+| [evolsb/claude-legal-skill](https://github.com/evolsb/claude-legal-skill) | github-search | 1 | 0 | 66.6 | 543 | MIT |
 | [LukasNiessen/kubernetes-skill](https://github.com/LukasNiessen/kubernetes-skill) | github-search | 1 | 0 | 65.8 | 566 | MIT |
-| [sergiobanhos/generate-icons](https://github.com/sergiobanhos/generate-icons) | github-search | 1 | 0 | 65.7 | 382 | MIT |
-| [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) | github-search | 15 | 0 | 64.4 | 347 | MIT |
+| [sergiobanhos/generate-icons](https://github.com/sergiobanhos/generate-icons) | github-search | 1 | 0 | 65.7 | 383 | MIT |
+| [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) | github-search | 15 | 0 | 64.4 | 349 | MIT |
 | [shawnpang/startup-founder-skills](https://github.com/shawnpang/startup-founder-skills) | github-search | 50 | 0 | 62.9 | 412 | MIT |
-| [devcelio/resume-template](https://github.com/devcelio/resume-template) | github-search | 3 | 0 | 56.5 | 1812 | Apache-2.0 |
-| [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.3 | 4141 | MIT |
-| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 40547 | MIT |
-| [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28652 | NOASSERTION |
-| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60608 | NOASSERTION |
+| [devcelio/resume-template](https://github.com/devcelio/resume-template) | github-search | 3 | 0 | 56.4 | 1812 | Apache-2.0 |
+| [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.3 | 4142 | MIT |
+| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 40613 | MIT |
+| [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28656 | NOASSERTION |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60633 | NOASSERTION |
 | [new-silvermoon/awesome-android-agent-skills](https://github.com/new-silvermoon/awesome-android-agent-skills) | github-search | 0 | 0 | — | 1030 | Apache-2.0 |

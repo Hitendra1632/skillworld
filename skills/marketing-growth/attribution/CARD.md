@@ -6,7 +6,7 @@
 - **You get:** A plain explanation of which numbers to trust and how to credit each channel.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 89.7/100
+- **Score:** 89.8/100
 
 **Try this in Claude:**
 

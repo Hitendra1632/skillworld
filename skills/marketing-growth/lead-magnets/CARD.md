@@ -6,7 +6,7 @@
 - **You get:** A lead magnet idea and sign-up form advice.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 91.7/100
+- **Score:** 91.8/100
 
 **Try this in Claude:**
 

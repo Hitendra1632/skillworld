@@ -6,7 +6,7 @@
 - **You get:** A verified, scored lead list with compliance notes
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 89.7/100
+- **Score:** 89.8/100
 
 **Try this in Claude:**
 

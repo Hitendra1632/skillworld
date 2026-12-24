@@ -6,7 +6,7 @@
 - **You get:** A tracking plan, event names and checks on your metrics
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 89.7/100
+- **Score:** 89.8/100
 
 **Try this in Claude:**
 

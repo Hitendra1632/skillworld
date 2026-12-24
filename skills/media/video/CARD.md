@@ -6,7 +6,7 @@
 - **You get:** A recommended approach and plan for your videos.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 93.7/100
+- **Score:** 93.8/100
 
 **Try this in Claude:**
 

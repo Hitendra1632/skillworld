@@ -6,7 +6,7 @@
 - **You get:** A paywall design and timing plan.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 90.7/100
+- **Score:** 90.8/100
 
 **Try this in Claude:**
 

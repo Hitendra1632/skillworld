@@ -6,7 +6,7 @@
 - **You get:** A reworked UI with better spacing, color and type.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 89.3/100
+- **Score:** 89.4/100
 
 **Try this in Claude:**
 

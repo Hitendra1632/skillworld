@@ -6,7 +6,7 @@
 - **You get:** A prioritized topic plan or editorial calendar.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 93.7/100
+- **Score:** 93.8/100
 
 **Try this in Claude:**
 

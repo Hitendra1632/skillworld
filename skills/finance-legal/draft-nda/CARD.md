@@ -6,7 +6,7 @@
 - **You get:** A detailed NDA draft with clauses flagged for legal review.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 81.9/100
+- **Score:** 81.8/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** Popup copy and rules for when to show it.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 90.7/100
+- **Score:** 90.8/100
 
 **Try this in Claude:**
 

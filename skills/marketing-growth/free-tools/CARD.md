@@ -6,7 +6,7 @@
 - **You get:** A recommendation and a plan for the free tool.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 90.7/100
+- **Score:** 90.8/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** A cancellation flow plan with exit survey, save offers and failed-payment steps.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 91.3/100
+- **Score:** 91.4/100
 
 **Try this in Claude:**
 

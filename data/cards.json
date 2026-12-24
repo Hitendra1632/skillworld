@@ -312,7 +312,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "e839b44c40d1513a8725cbb5b9d4b858890e19a59a65f09e8ef26a9432bcde76"
+  "source_hash": "e839b44c40d1513a8725cbb5b9d4b858890e19a59a65f09e8ef26a9432bcde76",
+  "stale": true
  },
  {
   "name": "checkpoint-promotion",
@@ -700,18 +701,6 @@
   "source_hash": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552"
  },
  {
-  "name": "brand",
-  "one_liner": "Keeps brand voice, visual identity and messaging consistent.",
-  "who_its_for": "Marketers and brand managers",
-  "try_this": "Write <content> in our brand voice and check it against our style guide.",
-  "you_get": "On-brand content or a brand consistency check.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "1c24139633e2ebf11da4f97eaeb1c0564f8658a40b3ad779387a5b8c6cb76dbc"
- },
- {
   "name": "unslop",
   "one_liner": "Turns generic AI-looking UI into a distinctive, polished interface.",
   "who_its_for": "Developers and designers",
@@ -722,6 +711,18 @@
   ],
   "level": "intermediate",
   "source_hash": "fba6d17aefcc4035d883821f02766e01063b46d40ac7e5a492c1d5e97c4e3daf"
+ },
+ {
+  "name": "brand",
+  "one_liner": "Keeps brand voice, visual identity and messaging consistent.",
+  "who_its_for": "Marketers and brand managers",
+  "try_this": "Write <content> in our brand voice and check it against our style guide.",
+  "you_get": "On-brand content or a brand consistency check.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "1c24139633e2ebf11da4f97eaeb1c0564f8658a40b3ad779387a5b8c6cb76dbc"
  },
  {
   "name": "baoyu-diagram",
@@ -830,7 +831,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "39d02da2dcc5e37dc9098c5deb0690017da5735bd942d4f426e8fe0cb93bdc77"
+  "source_hash": "39d02da2dcc5e37dc9098c5deb0690017da5735bd942d4f426e8fe0cb93bdc77",
+  "stale": true
  },
  {
   "name": "apple-design",
@@ -890,7 +892,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "682c22a4b17f4f23aebf785be9b61fde9f0711c3b771e999a915b534125063ca"
+  "source_hash": "682c22a4b17f4f23aebf785be9b61fde9f0711c3b771e999a915b534125063ca",
+  "stale": true
  },
  {
   "name": "hallmark",
@@ -914,7 +917,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "8cbbd17fdd1c63a2daf78562182b9c1975fc86ae2a08b147dc0ab8626a96da10"
+  "source_hash": "8cbbd17fdd1c63a2daf78562182b9c1975fc86ae2a08b147dc0ab8626a96da10",
+  "stale": true
  },
  {
   "name": "mobile-ios-design",
@@ -1058,7 +1062,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "a220dc5a2c2f3c3e2db8ca6bf13b8e62e46e4bccf97440f546a4e2ae02e83708"
+  "source_hash": "a220dc5a2c2f3c3e2db8ca6bf13b8e62e46e4bccf97440f546a4e2ae02e83708",
+  "stale": true
  },
  {
   "name": "land-and-deploy",
@@ -1070,7 +1075,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "cddc6bb4dd689e27e0f068855934dd7dbdcd9f6872f2e743ce49a7787ad2dafe"
+  "source_hash": "cddc6bb4dd689e27e0f068855934dd7dbdcd9f6872f2e743ce49a7787ad2dafe",
+  "stale": true
  },
  {
   "name": "setup-deploy",
@@ -1082,7 +1088,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "4d708ab948a19279d60e69362d953171ec4be0449d06d73ed7f2f9d7f76b240a"
+  "source_hash": "4d708ab948a19279d60e69362d953171ec4be0449d06d73ed7f2f9d7f76b240a",
+  "stale": true
  },
  {
   "name": "hf-cloud-sagemaker-production-defaults",
@@ -1287,7 +1294,8 @@
    "terminal"
   ],
   "level": "engineer",
-  "source_hash": "aad3f2df15522ba655e4c2e9d5df9b751093b7544869de43b923f00111830114"
+  "source_hash": "aad3f2df15522ba655e4c2e9d5df9b751093b7544869de43b923f00111830114",
+  "stale": true
  },
  {
   "name": "markdown-html-orchestrator",
@@ -1796,18 +1804,6 @@
   "source_hash": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
  },
  {
-  "name": "draft-nda",
-  "one_liner": "Draft a non-disclosure agreement between two parties.",
-  "who_its_for": "Founders and teams needing an NDA",
-  "try_this": "Draft an NDA between <Company A> and <Company B> in <jurisdiction>.",
-  "you_get": "A detailed NDA draft with clauses flagged for legal review.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "e37a613bae8038220aac1e45f73596a419920015abe28d4a012d339a0e018247"
- },
- {
   "name": "stock-analysis",
   "one_liner": "Research and value a listed company with ratios and scores.",
   "who_its_for": "Individual investors researching stocks",
@@ -1818,6 +1814,18 @@
   ],
   "level": "intermediate",
   "source_hash": "e4a9e61dabb36ea50225b34a1d841f72a0e959df5b17b87ae46f56d701112fab"
+ },
+ {
+  "name": "draft-nda",
+  "one_liner": "Draft a non-disclosure agreement between two parties.",
+  "who_its_for": "Founders and teams needing an NDA",
+  "try_this": "Draft an NDA between <Company A> and <Company B> in <jurisdiction>.",
+  "you_get": "A detailed NDA draft with clauses flagged for legal review.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "e37a613bae8038220aac1e45f73596a419920015abe28d4a012d339a0e018247"
  },
  {
   "name": "privacy-policy",
@@ -2024,18 +2032,6 @@
   "source_hash": "3565cf1e080c45df995d6c4dee9b6b778a682bbd4196a225652ce6c4df47019c"
  },
  {
-  "name": "marketing-plan",
-  "one_liner": "Build a full marketing or go-to-market plan with priorities.",
-  "who_its_for": "Founders and marketing leads",
-  "try_this": "Create a go-to-market plan for <my product> with a team of <size> and a budget of <amount>.",
-  "you_get": "A sequenced marketing plan with priorities.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "36a9ecf77c664c3bcf55be48c83d453c69a99478b1c55925418606ded71cec7a"
- },
- {
   "name": "launch",
   "one_liner": "Plan a product or feature launch, from early access to announcement day.",
   "who_its_for": "Founders and product teams",
@@ -2058,6 +2054,18 @@
   ],
   "level": "beginner",
   "source_hash": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1"
+ },
+ {
+  "name": "marketing-plan",
+  "one_liner": "Build a full marketing or go-to-market plan with priorities.",
+  "who_its_for": "Founders and marketing leads",
+  "try_this": "Create a go-to-market plan for <my product> with a team of <size> and a budget of <amount>.",
+  "you_get": "A sequenced marketing plan with priorities.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "36a9ecf77c664c3bcf55be48c83d453c69a99478b1c55925418606ded71cec7a"
  },
  {
   "name": "reverse-engineer-marketing",
@@ -2604,7 +2612,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "cb0aae644310547135387e297132e4bf6fe2836f3b0e8616ac7e787b0b82c4fb"
+  "source_hash": "cb0aae644310547135387e297132e4bf6fe2836f3b0e8616ac7e787b0b82c4fb",
+  "stale": true
  },
  {
   "name": "android-for-cars-parked-apps",
@@ -2640,7 +2649,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "f06aacacfd36b773e010a7ac6d94e61f0f7e52d0c1075d13fee8188a48fee1ed"
+  "source_hash": "f06aacacfd36b773e010a7ac6d94e61f0f7e52d0c1075d13fee8188a48fee1ed",
+  "stale": true
  },
  {
   "name": "ios-fix",
@@ -2652,7 +2662,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "4214448dc6cdd9c09b13b1dc1d11c2433a4eba778939f4a82e389d1ba6273f71"
+  "source_hash": "4214448dc6cdd9c09b13b1dc1d11c2433a4eba778939f4a82e389d1ba6273f71",
+  "stale": true
  },
  {
   "name": "expo-app-clip",
@@ -4032,7 +4043,8 @@
    "code execution"
   ],
   "level": "beginner",
-  "source_hash": "cb50884d0b976ac5466c845cff1e426c7bc72c959491d14b74c11e7f7475b3bc"
+  "source_hash": "cb50884d0b976ac5466c845cff1e426c7bc72c959491d14b74c11e7f7475b3bc",
+  "stale": true
  },
  {
   "name": "content-humanizer",

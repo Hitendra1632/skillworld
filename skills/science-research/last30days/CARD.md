@@ -6,7 +6,7 @@
 - **You get:** A summary of recent discussion with sources.
 - **Needs:** web search, some sources may need keys
 - **Level:** intermediate
-- **Score:** 82.3/100
+- **Score:** 82.4/100
 
 **Try this in Claude:**
 

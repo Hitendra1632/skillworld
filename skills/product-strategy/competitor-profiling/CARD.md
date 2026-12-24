@@ -6,7 +6,7 @@
 - **You get:** A dated competitor profile you can check against sources.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 89.7/100
+- **Score:** 89.8/100
 
 **Try this in Claude:**
 

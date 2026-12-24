@@ -6,7 +6,7 @@
 - **You get:** Valid JSON-LD markup and advice on types.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 92.7/100
+- **Score:** 92.8/100
 
 **Try this in Claude:**
 

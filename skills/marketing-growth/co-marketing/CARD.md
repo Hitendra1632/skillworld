@@ -6,7 +6,7 @@
 - **You get:** A partner shortlist idea and a campaign plan with who does what.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 90.7/100
+- **Score:** 90.8/100
 
 **Try this in Claude:**
 

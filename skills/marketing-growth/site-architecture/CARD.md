@@ -6,7 +6,7 @@
 - **You get:** A page hierarchy, navigation and URL plan.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 93.7/100
+- **Score:** 93.8/100
 
 **Try this in Claude:**
 

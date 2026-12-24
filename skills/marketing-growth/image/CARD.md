@@ -6,7 +6,7 @@
 - **You get:** Marketing images, or advice on whether to generate, design or photograph.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 92.7/100
+- **Score:** 92.8/100
 
 **Try this in Claude:**
 

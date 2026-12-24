@@ -6,7 +6,7 @@
 - **You get:** A creator vetting checklist, brief and pay guidance.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 92.7/100
+- **Score:** 92.8/100
 
 **Try this in Claude:**
 
