@@ -1,7 +1,7 @@
 {
  "autopilots": 85,
  "errors": 0,
- "warnings": 158,
+ "warnings": 159,
  "findings": [
   {
    "level": "WARN",
@@ -56,6 +56,12 @@
    "autopilot": "ad-creative-set",
    "code": "range",
    "message": "done_when 'five-angles' requires 1 to 5; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ai-video-shot-plan",
+   "code": "long-how",
+   "message": "step budget: how-note is 104 words (over 80)"
   },
   {
    "level": "WARN",

@@ -87,7 +87,7 @@
       ],
       "produces": "budget.md",
       "checkpoint": true,
-      "how": "budget.md: table of shot, cost per try, tries allowed, subtotal, then 'Total:' and 'Budget:'. Include the one test clip. Total must not exceed the budget; if one try per shot already exceeds it, cut or swap shots for stills and say so. Prices come only from the person; if unknown write 'Cost per clip: [to confirm]' and give the number of tries instead of money. Never quote a price from memory. Show it and pause."
+      "how": "budget.md: table of shot, cost per try, tries allowed, subtotal, then 'Total:' and 'Budget:'. Include the one test clip. Total must not exceed the budget; if one try per shot already exceeds it, cut or swap shots for stills, say so, and update shot-list.md and prompts.md to match. Prices come only from the person; if unknown write 'Cost per clip: [to confirm]' and give the number of tries instead of money; if the budget is money, first ask for the price or a maximum number of tries, and never derive tries from the money. Never quote a price from memory. Show it and pause."
     },
     {
       "id": "test",
