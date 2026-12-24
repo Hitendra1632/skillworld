@@ -2,6 +2,19 @@
 
 ## 2026-12-24
 
+- ➕ entered final set: `Jeffallan/claude-skills::cli-developer`
+- ➖ left final set: `huggingface/skills::hf-cloud-sagemaker-production-defaults`
+
+## 2026-12-24
+
+- 8 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `lucasmarkes/hairline::hairline-create`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+- ➖ left final set: `wshobson/agents::web-component-design`
+
+## 2026-12-24
+
 - 24 new skills found upstream
 - ➕ entered final set: `AgriciDaniel/claude-seo::seo-image-gen`
 - ➖ left final set: `AgriciDaniel/claude-seo::seo-ecommerce`

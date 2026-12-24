@@ -202,8 +202,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ab-test-readout.zip",
-  "bytes": 89153,
-  "sha256": "28aee148a970ded1e2f848df7063f95ebc3f5ee32f0ab0469e2587c8ef831186",
+  "bytes": 89154,
+  "sha256": "62f6496e5fc0fe3a46432ba25139712807eafdce79cbb69b2bb056501429a3dd",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ab-test-readout.zip",
   "conductor_sha256": "aef956e381146224fe9f190b88b398d29f69e69a0bb5a5e960ab3a97d09f887c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-test-readout.zip"
@@ -469,8 +469,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ad-creative-set.zip",
-  "bytes": 223234,
-  "sha256": "c434aa65c1f074ce18ca2eb369220cf3842844a219d5a33d00ad86c64a1b433a",
+  "bytes": 223235,
+  "sha256": "0591646586700ec141b0c77a1cb34b3ccc45a24c113a094cfe61f863b4bec470",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ad-creative-set.zip",
   "conductor_sha256": "6960cbab4811794c5637ccba163b120989e0c637b618df1c702817fe7168d55f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative-set.zip"
@@ -622,7 +622,7 @@
     ],
     "produces": "budget.md",
     "checkpoint": true,
-    "how": "budget.md: table of shot, cost per try, tries allowed, subtotal, then 'Total:' and 'Budget:'. Include the one test clip. Total must not exceed the budget; if one try per shot already exceeds it, cut or swap shots for stills and say so. Prices come only from the person; if unknown write 'Cost per clip: [to confirm]' and give the number of tries instead of money. Never quote a price from memory. Show it and pause."
+    "how": "budget.md: table of shot, cost per try, tries allowed, subtotal, then 'Total:' and 'Budget:'. Include the one test clip. Total must not exceed the budget; if one try per shot already exceeds it, cut or swap shots for stills, say so, and update shot-list.md and prompts.md to match. Prices come only from the person; if unknown write 'Cost per clip: [to confirm]' and give the number of tries instead of money; if the budget is money, first ask for the price or a maximum number of tries, and never derive tries from the money. Never quote a price from memory. Show it and pause."
    },
    {
     "id": "test",
@@ -670,10 +670,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ai-video-shot-plan.zip",
-  "bytes": 98234,
-  "sha256": "91d74f7ee86af9d7f8b98bb4fe7e54ca5fd83eeac0ad9b7aabab61c4ab7a7cbc",
+  "bytes": 98397,
+  "sha256": "ec98c65a42ea0dd8dc2ee8cecde6e3f05a92a9c02a59f9cb659b1dd980c46a84",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ai-video-shot-plan.zip",
-  "conductor_sha256": "d3bd7de4a03553e64ae3d157dbe40a5bf426b4c6686b8ff06c41d2a0b7d0a94b",
+  "conductor_sha256": "7e9e0955e9d1f9c3221909dfce7107349e727089d3191313d9c1890141e42583",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ai-video-shot-plan.zip"
  },
  {
@@ -887,8 +887,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/answer-new-leads.zip",
-  "bytes": 370040,
-  "sha256": "376e65018b541c107f3d6ffd25b39e67cbc3c032424e86f9a1a83b9f2e098af0",
+  "bytes": 370032,
+  "sha256": "6bbfda433343af580c488feff6c2d50721de75add54bfd6594168763aaaa5989",
   "conductor_zip": "dist/autopilots/conductors/autopilot-answer-new-leads.zip",
   "conductor_sha256": "054140b4c64784d797d012d0d23936e164c0737d9b9135f2f2887094843ecbd7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/answer-new-leads.zip"
@@ -1074,7 +1074,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/api-docs-from-code.zip",
   "bytes": 58515,
-  "sha256": "4a47e54c604fc2afdb5b3b7bbfb802718f7fc1400cc70944f1f5a5a167f07866",
+  "sha256": "80b77e43e5df0c4904ce042ffd7d88933171339836c92424e19da4b2150a81a1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-api-docs-from-code.zip",
   "conductor_sha256": "c7cbcfe2d11b84d72418ab80f5c5c3ba956a4b67a38327fb9edc8a7f0d3d95c6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/api-docs-from-code.zip"
@@ -1336,8 +1336,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/app-store-launch-kit.zip",
-  "bytes": 5727502,
-  "sha256": "61ebf825f5e4ab849ca877a3a3abd5ffd30f6e568674d33697cd12ed833792e7",
+  "bytes": 5727501,
+  "sha256": "320421e56a0ba904e682ed1c8f5722c49b50823fe9c499f1053d69dc979b6513",
   "conductor_zip": "dist/autopilots/conductors/autopilot-app-store-launch-kit.zip",
   "conductor_sha256": "a18be7f8d6c9041be3b4c67d8323fbf52c759ab7d83d99813fed5ca15eace511",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-launch-kit.zip"
@@ -1746,8 +1746,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/big-purchase-decision.zip",
-  "bytes": 240209,
-  "sha256": "94c26afdb240248454c1605d225343c6fbd8dd4870fcbd8f6ff2fdc1adc926f5",
+  "bytes": 240201,
+  "sha256": "0629b61e22ad9c1c2328c93e2bd315b314fc4dbeb4dafad07d91e95cb9b7cd8a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-big-purchase-decision.zip",
   "conductor_sha256": "ca0172a117d5105374f354c648f62371ad05d39f2a37ff793435a1382c5009c6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/big-purchase-decision.zip"
@@ -2217,8 +2217,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/browser-game-prototype.zip",
-  "bytes": 87872,
-  "sha256": "75dd64fea1bfd85d43b7adf8cb539fcd5a4f5b76ee9a23cb1ac67d11d3a18a68",
+  "bytes": 87873,
+  "sha256": "3e7644ce71f0098ae8d40eb1fae3cd62b99fd81ddc0750992ef6cfe5b124c9de",
   "conductor_zip": "dist/autopilots/conductors/autopilot-browser-game-prototype.zip",
   "conductor_sha256": "37bc75b5caa78e26b63f2d4a0dd2d024724616229a07f215aab36f4e1e996766",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/browser-game-prototype.zip"
@@ -2701,8 +2701,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/case-study-from-transcript.zip",
-  "bytes": 181088,
-  "sha256": "a120df87629d7ec8976646db888a903620abdb80721f40e6d0b6d31e98f40306",
+  "bytes": 181089,
+  "sha256": "9cb15561675b4a13c5023fe1c777158344fde5ba1851b614e1f14d9173b8cbfe",
   "conductor_zip": "dist/autopilots/conductors/autopilot-case-study-from-transcript.zip",
   "conductor_sha256": "7c86964e779d02520c7f034a950eb0d59c4a55c68aafda5e717af9b225ed6e9f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
@@ -2843,7 +2843,7 @@
     ],
     "produces": "reminders.md",
     "checkpoint": true,
-    "how": "Ask none of its questions; no alternatives or annotations. One '## invoice number' heading each. Overdue: friendly, firmer, final, each under 100 words with amount, due date, number. Not yet due: courtesy note. Disputed or unclear: one question only. Paid: none. No threats, legal claims or unagreed fees. Unknown stays [to confirm]. Draft only. Pause."
+    "how": "Ask none of its questions; no alternatives or annotations. One '## invoice number' heading each. Overdue: friendly, firmer, final, each under 100 words with the balance still owed (and any part paid), due date, number. Not yet due: courtesy note. Disputed or unclear: one question only. Paid: none. No threats, legal claims or unagreed fees. Unknown stays [to confirm]. Draft only. Pause."
    },
    {
     "id": "calls",
@@ -2895,10 +2895,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/chase-unpaid-invoices.zip",
-  "bytes": 305260,
-  "sha256": "b8f0fbe032ca0c5195d57e5e806de41af0012a34c6859ff3ea303eabc0e660b5",
+  "bytes": 305288,
+  "sha256": "b8c7d79373d25f44834ff44e04a8da6844b0e06cb61b5482b45dcfc7a84411ea",
   "conductor_zip": "dist/autopilots/conductors/autopilot-chase-unpaid-invoices.zip",
-  "conductor_sha256": "94838d67dfde0182f263069ee1d8fc0b07a1e163b94846a83335af87c62c1bc0",
+  "conductor_sha256": "0f4f0d00a4d5e5289c3e18736a186bc25f544758d0fc08cfd07dfd1b8d8a77d6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/chase-unpaid-invoices.zip"
  },
  {
@@ -3179,8 +3179,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/chatbot-over-my-docs.zip",
-  "bytes": 119229,
-  "sha256": "5742848256fc273fbd6a30a1d8b27f2ce9d07248e69855a508dfc8a971ac3a84",
+  "bytes": 119230,
+  "sha256": "1c91afe7aefda43a5fb03cae4dc6b4cf29522d7cd0ce86c082395ac857889747",
   "conductor_zip": "dist/autopilots/conductors/autopilot-chatbot-over-my-docs.zip",
   "conductor_sha256": "0840e09fa56471c32b953750c3732f81b1e3de6f1133eeae48628ea25c8793a5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/chatbot-over-my-docs.zip"
@@ -3398,8 +3398,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/choose-between-job-offers.zip",
-  "bytes": 247747,
-  "sha256": "3ed17c0b8ead01cb7dc7f5f4c1b6191d3133584c8ad1aa24b8e6fb8b5989d590",
+  "bytes": 247738,
+  "sha256": "135f78911e590db5e14d3976454de9eed1c4bd1f75d04cf4139458b69af223c6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-choose-between-job-offers.zip",
   "conductor_sha256": "f72c0dc59d48444ee1c2d1b4eb241760391c4ffcbd465ef834ff31851de1d351",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/choose-between-job-offers.zip"
@@ -3660,8 +3660,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/clean-a-messy-dataset.zip",
-  "bytes": 83551,
-  "sha256": "d32e11b16f01b0f053c163cd0453fa2fce30ebbb015a93e687f6019a3f879895",
+  "bytes": 83553,
+  "sha256": "0331c4d153e18a3f57d3a14bb72acb1158e34352310614ac9f2064b7dcbe0fe6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-clean-a-messy-dataset.zip",
   "conductor_sha256": "48898d0a9e0ac1c26278374563fdf639e168b6b1dc1cb3ce4e694377decfa671",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/clean-a-messy-dataset.zip"
@@ -3866,8 +3866,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/clear-my-inbox.zip",
-  "bytes": 492660,
-  "sha256": "7b27b9875554c6a284c9b0cf5846efc849a014157f126375909da10160e2054a",
+  "bytes": 492652,
+  "sha256": "b53d49c6289302c64ab362b17b2c60ce0d69333bb7068ada92924fd24f2ccad6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-clear-my-inbox.zip",
   "conductor_sha256": "ccb5eef67c03c26c4f2a837176c51f43176ea92b341a9760fd372e858e05a58e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/clear-my-inbox.zip"
@@ -4128,8 +4128,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/cold-outreach-kit.zip",
-  "bytes": 173592,
-  "sha256": "cf866f86a0d081e6b62bc967964f7fae32393c4d8aae8b4d1bf38363b3aafe58",
+  "bytes": 173594,
+  "sha256": "ef44c9bc0b18543c52c475fa3d3cd87122479c4c6e69916c0c3da7d0123998b5",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cold-outreach-kit.zip",
   "conductor_sha256": "2d25e6fcd4a0a5adbfd4afadef5d0a05dd76ef4ebd7d07e4d891f3951bdef7c6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
@@ -4356,8 +4356,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/competitor-teardown.zip",
-  "bytes": 112109,
-  "sha256": "1dc43876dab9473d57d6b62c4b28d020b49ebdf6d2784f4c8510a123dcec02ff",
+  "bytes": 112108,
+  "sha256": "d8cd6dd4c4aef088faa2ff1d3132975aedaf560fa51c901ba8fdf39520e9d54a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-competitor-teardown.zip",
   "conductor_sha256": "d8c3e5e353073bd9edad82bcf242a14f31e15dc8db70bdca934332c8cbb64c9c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
@@ -4707,8 +4707,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/content-week.zip",
-  "bytes": 464039,
-  "sha256": "b227e3a10b2abc8820f1f1f66e967d644a667d735b85d12e3110347471bf9d2c",
+  "bytes": 464035,
+  "sha256": "e0ff66bd54ee3b517b7ff1aab610881a523b928b14ac296da697997e49c8d8e7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-content-week.zip",
   "conductor_sha256": "df79dc0037a383d81bc9f0c4649b06377a10e3713fd817cdc3c62eeb24a48a06",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
@@ -4897,8 +4897,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/course-syllabus-and-slides.zip",
-  "bytes": 235778,
-  "sha256": "c2d1fc204fe63180b7b90daf22e0d6640ee6819d2d9e0c0448068b9919945f34",
+  "bytes": 235765,
+  "sha256": "7de095f04d0365296c8b25f5b18ee307bbc3ae4983ef6570695ce6f20a6ad702",
   "conductor_zip": "dist/autopilots/conductors/autopilot-course-syllabus-and-slides.zip",
   "conductor_sha256": "15d2ea807de16d1161d1b99a2fb75492c5424705af1d08061bc9bb3adf393937",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/course-syllabus-and-slides.zip"
@@ -5120,8 +5120,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-interview-kit.zip",
-  "bytes": 117424,
-  "sha256": "e4d31905f6945b9e8d2780fc148df9d2a763ef14c5c87475e64a6713d9bc680d",
+  "bytes": 117426,
+  "sha256": "4239c46fecb986d7e40063101bb01fc5c3634326118eca367a9d24b5d957a066",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-interview-kit.zip",
   "conductor_sha256": "3f94be5eeef34802bf3c37d2d13c1db69080e517e6b8eb8ed8701b91fe6b3b0d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
@@ -5324,8 +5324,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-support-desk.zip",
-  "bytes": 377120,
-  "sha256": "1ce66f6d5488861b6efa6f6345f4970e79171c12854fbf8ba171dbb2def51a58",
+  "bytes": 377121,
+  "sha256": "6d95d96bbd3ae5b973b5fc1008eca7a576f580325a1e34a4480556ead66d98a4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-support-desk.zip",
   "conductor_sha256": "dab8afb2fc0aed9398891c4a2e00356a26c4a9c95831186d3ec3201a959dd93f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-support-desk.zip"
@@ -5566,8 +5566,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/cut-my-cloud-bill.zip",
-  "bytes": 82391,
-  "sha256": "ea2107485879fe3579285dd70f952b72f7909176571a95d8a092a7956df4445f",
+  "bytes": 82397,
+  "sha256": "6966ec8bcdb43af93247e72f71d33798a5f37de28b6375d3bbbb0799e9420606",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cut-my-cloud-bill.zip",
   "conductor_sha256": "2fa374632f43972feabadf2fcac4d0b077543d7cb4bce52e0174c64ed0303e71",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cut-my-cloud-bill.zip"
@@ -5793,8 +5793,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/data-to-board-deck.zip",
-  "bytes": 551047,
-  "sha256": "6619e050dcc8d09f445c5b65fd9fba2f203aa530fd8dba9f85dc9cae9614b4a7",
+  "bytes": 551027,
+  "sha256": "d558ee33774a411c6db66ab434682b25bf584e3cd709583a84d7ee5987dfed09",
   "conductor_zip": "dist/autopilots/conductors/autopilot-data-to-board-deck.zip",
   "conductor_sha256": "a9e6f57e6edf73d698e8bbe0128006e0511db748ebc1b0242531fec97b58873b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-to-board-deck.zip"
@@ -6077,8 +6077,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/deploy-my-app.zip",
-  "bytes": 111858,
-  "sha256": "be44c36a339e9f28ade8b36164369d5a30c84235f2eb0e2138094ec96f959d50",
+  "bytes": 111859,
+  "sha256": "0bcccbfb32a53014203b9352f3a8c0fac0cf59a119be0b7f851e9ce300f19ce7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-deploy-my-app.zip",
   "conductor_sha256": "8d9b14deb9c3b1a6c33ee342bd47a3e9cd15d708ea3a87495142d428d2327d5a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/deploy-my-app.zip"
@@ -6283,8 +6283,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/design-critique-fix-list.zip",
-  "bytes": 2348245,
-  "sha256": "5f77b45a8659e0f61bcf719634ab1e53d05fe7da71f9a0783be72ac1efd9e21a",
+  "bytes": 2348331,
+  "sha256": "63609236752fc4c9b5cf3ae53458211c079a66de563d1cd6758aeca95c9f30a6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-design-critique-fix-list.zip",
   "conductor_sha256": "935b9d0e3985b3ac1a59181875ddad69ec355043eb329e5324aefe6356996f6e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
@@ -6481,8 +6481,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/dispute-a-bill.zip",
-  "bytes": 303011,
-  "sha256": "8c03c73ee20ae3b3beddaf2a3333c439918dacbdc57d92420e9c95edb9c06767",
+  "bytes": 303003,
+  "sha256": "fa6012531ecf82c5164e317046a315fc1fee908a94edd4834965b5df08cff5db",
   "conductor_zip": "dist/autopilots/conductors/autopilot-dispute-a-bill.zip",
   "conductor_sha256": "5d82f6a77641b7666fe3fc37af1f6492ab5cb889a86182c00ae8025dc7b5b573",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/dispute-a-bill.zip"
@@ -6725,7 +6725,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/edit-talking-head-video.zip",
   "bytes": 642716,
-  "sha256": "070b0d63ab66f587a49f505cd150dbff743794652bf06576cafdfc5c75033b0e",
+  "sha256": "92f2fb480f3b4f4683c20ea6361827580d31e6022a4f381189d83e0660752c73",
   "conductor_zip": "dist/autopilots/conductors/autopilot-edit-talking-head-video.zip",
   "conductor_sha256": "00aed60b6f031f636646988f79274ec6f6d280fe5aef63803faf73369a47fd6c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/edit-talking-head-video.zip"
@@ -6980,8 +6980,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/financial-model-starter.zip",
-  "bytes": 232214,
-  "sha256": "ccc0930a57d6071812c1431f9f5c7d1879768eeeb20bd7496098ea4ea90e2ed5",
+  "bytes": 232206,
+  "sha256": "9fea38b19939c77c4192dc3b8f0862beab43075d87f2862fe0003e7ff27a8540",
   "conductor_zip": "dist/autopilots/conductors/autopilot-financial-model-starter.zip",
   "conductor_sha256": "3a649b3d193ac5d1d8d9bd49989eac55f5e7c8d8efa83a730ef7c48e27226953",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
@@ -7223,8 +7223,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/find-a-job.zip",
-  "bytes": 249837,
-  "sha256": "45bce6bb3ea59b261330a4f643b9217d0c6b8d95c0f901890c86b21c6b8419a8",
+  "bytes": 249829,
+  "sha256": "58e228c516adc9cc3bf406ff161099484901531f653677de9c0bedddd8d26c44",
   "conductor_zip": "dist/autopilots/conductors/autopilot-find-a-job.zip",
   "conductor_sha256": "2eefaf50c9cc2663c15762a39e3b64f122bbfdf75f22cd88dd91e630ea692257",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/find-a-job.zip"
@@ -7483,8 +7483,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/fine-tune-a-small-model.zip",
-  "bytes": 84922,
-  "sha256": "2bbed438b8df762f406c7db8ee1363cd4754b9ec9f9fa3d40a2d0be9d7689325",
+  "bytes": 84925,
+  "sha256": "95035c414c6835e65d077db794d8442c21f8911ee3f39c14219b212bc4349547",
   "conductor_zip": "dist/autopilots/conductors/autopilot-fine-tune-a-small-model.zip",
   "conductor_sha256": "743746fd0e55d05295eb73d3c41e0e18de27ac92308b2d089ab4a9cf7e99796c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fine-tune-a-small-model.zip"
@@ -7734,7 +7734,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/fix-signup-to-first-use.zip",
   "bytes": 121548,
-  "sha256": "728f9b5f1e8a74f6f6fe032a7db1e58bc434f7b0bdfae10e4c55087491ab458d",
+  "sha256": "f38dcfcc2d257296fec1e3e50a03fbeb1e40b3fc1b9a89761dd5625cc299aaa9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-fix-signup-to-first-use.zip",
   "conductor_sha256": "02a711409cde2de5adac4d0a14abd4fe4c6da1c54cc7a9e95a6edd6080c04f3e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fix-signup-to-first-use.zip"
@@ -7954,7 +7954,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/get-found-locally.zip",
   "bytes": 168291,
-  "sha256": "588c54a47d78ed21d6e499e1c1c40fd35fff916f9d1c948a4320ec98cc6d88a3",
+  "sha256": "95100c14d4169bb3d1d710055e79cb93017e917f75bdddc0bde2d21d9cd440a2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-get-found-locally.zip",
   "conductor_sha256": "5c62de99df92edfb93c227721c32d69c99b131fc42cdc574b264483fd867bc7e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/get-found-locally.zip"
@@ -8164,8 +8164,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/hire-someone.zip",
-  "bytes": 260779,
-  "sha256": "9d5eaa8097ccbd7f095b0409ae6bde1c9aa32c9c6e3c838a89cf6b160e94fd05",
+  "bytes": 260771,
+  "sha256": "b86024f2e48370dc721b203c106dcc1bf5caeeeee476f9c9d6d3a63433b3a4b0",
   "conductor_zip": "dist/autopilots/conductors/autopilot-hire-someone.zip",
   "conductor_sha256": "7249fbb2676944c3b4fc1c3effbdd0603cc62d05d0410148447f6f2954244184",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/hire-someone.zip"
@@ -8391,7 +8391,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/how-was-this-video-made.zip",
   "bytes": 126979,
-  "sha256": "3b6bb470ca85f21a94587633e22c64a4e7d284090d836b67362f0d9f356c2053",
+  "sha256": "7c9b561749c2972b7fdf3d6076f008a911d322cca5f1e0dbdeff1d1406d79728",
   "conductor_zip": "dist/autopilots/conductors/autopilot-how-was-this-video-made.zip",
   "conductor_sha256": "3a217c3b958a1994750550278726273c87a5f44c2d02b8f5467b6e25942aa843",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/how-was-this-video-made.zip"
@@ -8635,8 +8635,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-explainer-video.zip",
-  "bytes": 218344,
-  "sha256": "a899fe255cbc1521d0a0aa66bc7e87323609acc67c86dcd59dda3c1f17a1c239",
+  "bytes": 218340,
+  "sha256": "89a59b8efb0576ec140af4bd7ddbb833f8e8444de095fd440c9b4d12638ac47e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-explainer-video.zip",
   "conductor_sha256": "06f6c5c8728657c4d2ee39a2a8d9e225a466230a9cb923c4b9608eb436167a0e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-explainer-video.zip"
@@ -8882,8 +8882,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-short-video.zip",
-  "bytes": 218143,
-  "sha256": "1629aad99ac07ef9ed07d93ff93a350c703e33f2211dfa6d0a0efd39bb13e9d8",
+  "bytes": 218139,
+  "sha256": "2b32c46d2724a987deae794ef7c24e665f20f5e518b4c5e682aeeb0f157a0f24",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-short-video.zip",
   "conductor_sha256": "74fd7f88909f1e189510249d6e671611fe381fbd5b0acfa8d29c26a93de9862f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-short-video.zip"
@@ -9086,7 +9086,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/incident-postmortem-kit.zip",
   "bytes": 65599,
-  "sha256": "4470a6b248ad4102bb2cfda079adf98ffc8bc704c4b118211343458e1602336b",
+  "sha256": "fa4d83b16f0ed710d4dd2ac69f64db535fa051383262ca06b07aac6278e0551c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-incident-postmortem-kit.zip",
   "conductor_sha256": "2f1773e8fb7bcf246d4a823a89c70ba2925a1da722aa39ad447649cccbaf1fff",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/incident-postmortem-kit.zip"
@@ -9303,7 +9303,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/inherit-a-codebase.zip",
   "bytes": 688714,
-  "sha256": "2579e318bf3228a8b6ca3bbec35eb6fe6b9545321fc27e34fc7cdbd4b14399a2",
+  "sha256": "ccda4d7adef3d248a7004a389dcc2d9b9604ce43eea049595868548f7859dcd9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-inherit-a-codebase.zip",
   "conductor_sha256": "527bf27c53ba39a59097adf3bcc197c5216d010bb4dba43fde78bb41bfa3bc0b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
@@ -9548,8 +9548,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/investor-update.zip",
-  "bytes": 253995,
-  "sha256": "f91c3df51dae032cd8a475e74b311dcf231b548ccf5d68b91b588a879430764b",
+  "bytes": 253939,
+  "sha256": "88b509e6d2ad9eb0560eb3274e87503c908a501d83c6aa26a56252ac82d7454e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-investor-update.zip",
   "conductor_sha256": "9fde56cd5e0b8cfcd23509a9588f70881438de199298aa1bd0032fbf41436c9c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/investor-update.zip"
@@ -9717,8 +9717,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/keep-my-skills-native.zip",
-  "bytes": 166942,
-  "sha256": "11b3ec56b62788d378269ab73624895d881f23afe3c58c675da793383d735b4d",
+  "bytes": 166943,
+  "sha256": "3ef24bb249178691c88ca3234e566762a15808bcd4d228c7f4756965ece2682e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-keep-my-skills-native.zip",
   "conductor_sha256": "24666d8add9618afc8fff5d4929cdd07ea8e4aec481d63e7a586128443207fef",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/keep-my-skills-native.zip"
@@ -9956,7 +9956,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/landing-page-from-brief.zip",
   "bytes": 99847,
-  "sha256": "d1d67d93064fbf3375e00e5f6019d009130a2c177c946267f5b9aff83e67267b",
+  "sha256": "1a0a18df15342df2f14cf14bb3d710aceacade647655dedb8b02a433c8360440",
   "conductor_zip": "dist/autopilots/conductors/autopilot-landing-page-from-brief.zip",
   "conductor_sha256": "4b2efc85ec27f1da14dda5ab7486762daff5bba853d94fa306630b64bbd37908",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/landing-page-from-brief.zip"
@@ -10270,8 +10270,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-a-product.zip",
-  "bytes": 382529,
-  "sha256": "a334af2879a99290e0c0b5f1a6d827333c9c247b25e2e8a1b7b3b73d13da1082",
+  "bytes": 382514,
+  "sha256": "4d4e00c68cceac3f7f99c0dd3307d937f1de0f12094eca1689c5a1b282be8d4d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-a-product.zip",
   "conductor_sha256": "5a7c0ec4d11e218149bda5310436ec97439dbb209b2da6e880b28e19d376e335",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
@@ -10490,7 +10490,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-video.zip",
   "bytes": 5708895,
-  "sha256": "72ef323bb697fe61d2c9a4efd18e928dbbbabdebdc077a7dda3b8f71f45f5e28",
+  "sha256": "d3ff7f35248b3ab02c166313ec8785a5ed294dceba59e50cee7b186939c96f3c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-video.zip",
   "conductor_sha256": "d7973de23e3b4e81746977de50ee0c0b3b7ac5407f8d852a87742775e50e8cfb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-video.zip"
@@ -10728,8 +10728,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/lead-magnet-and-signup-page.zip",
-  "bytes": 165248,
-  "sha256": "48e9d8b4fc83c8719a44b2cfdafedb49d509391a9d650b6d207c2e60e2fe739a",
+  "bytes": 165249,
+  "sha256": "7eaa359a90d2236c666e158e848706c1984a306d62a145def29c09f15aa1b8cc",
   "conductor_zip": "dist/autopilots/conductors/autopilot-lead-magnet-and-signup-page.zip",
   "conductor_sha256": "3e79968e0a2de433f29e3910cf8686717625242497a2d8f913119102510fe148",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/lead-magnet-and-signup-page.zip"
@@ -10998,7 +10998,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/long-video-to-shorts.zip",
   "bytes": 120535,
-  "sha256": "b17a91aede12e719d05b84e1d5f41743df9a561fbf282a09d645ff62c5bc0408",
+  "sha256": "822556d8bfc17bc7ba98dd6bbb2cdd0db78b585a2f19bd2301dd8dbbdd28833a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-long-video-to-shorts.zip",
   "conductor_sha256": "cf59f83796d0b6a5cb4fc4e6f694e364ac3fae752714843b6735c521eddb835a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/long-video-to-shorts.zip"
@@ -11219,7 +11219,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/make-slow-queries-fast.zip",
   "bytes": 61177,
-  "sha256": "a032dd25b86860d390b522d9b2cc5e76891147a2c65ddc98d73369fc69cac7ee",
+  "sha256": "e4e4cd02ae659d67802de0ec64d54ce69867c5384f23f4c38278db40cd5736c1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-slow-queries-fast.zip",
   "conductor_sha256": "f5e752b37e2d896ef2b2dc74dcfb711e7570ed393b4fd7447dfa0f8e70c6d6e7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-slow-queries-fast.zip"
@@ -11603,8 +11603,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/messy-spreadsheet-to-report.zip",
-  "bytes": 245518,
-  "sha256": "26fe2124a1b18c55c118bb956168743f4f87544c48c49cce918086fa9bd00012",
+  "bytes": 245511,
+  "sha256": "255cdd24eef1efd296a8a5b4bf2ad069ba7b10abbe2964d7be87c7991f84b470",
   "conductor_zip": "dist/autopilots/conductors/autopilot-messy-spreadsheet-to-report.zip",
   "conductor_sha256": "036f6314d8d88a1b5e0c6336dc746807d1ea23fb5012e222ad68b43ab94fa90b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/messy-spreadsheet-to-report.zip"
@@ -11836,7 +11836,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/mobile-app-health-check.zip",
   "bytes": 106326,
-  "sha256": "58dd2c9bd753ff674ce913960b5164c9cd42279d6f50dcb90f5120b7ed926572",
+  "sha256": "5b3faccaee26e29084ace496014345ea1524845a5fee72675cec806c2f40c028",
   "conductor_zip": "dist/autopilots/conductors/autopilot-mobile-app-health-check.zip",
   "conductor_sha256": "8fe6470c446598ec8d544adba656201d20f0c5a31628fa2bc8ec190b2649251b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/mobile-app-health-check.zip"
@@ -12050,8 +12050,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/nda-and-contract-starter.zip",
-  "bytes": 220876,
-  "sha256": "de205c615005d7f6a7acaef0124c951ed47fbf2dc4ddb79af3f60d11a91fc6e0",
+  "bytes": 220867,
+  "sha256": "c12d4f5c073f9f7306e48f073cf6fdab20ae9202f2c48da26cb347f5aa0940e2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-nda-and-contract-starter.zip",
   "conductor_sha256": "48ea870c5dc3a6e1432760c0a98894a3a1268c51f76bbae1d71fb9d4d062f8d7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/nda-and-contract-starter.zip"
@@ -12269,8 +12269,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/new-hire-onboarding.zip",
-  "bytes": 283312,
-  "sha256": "19459fe206f59ac305cb4a52b2e3042872eebe5f7b472ffc2b002fecbd93c8a2",
+  "bytes": 283304,
+  "sha256": "5bd5904dcc00f6897590e49b04d417705b7d95acef0d3ca9ce074c7d0ad3b73f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-new-hire-onboarding.zip",
   "conductor_sha256": "079f0c82fd7ec6a420d9b395af0c78539b45dde5f5a96b9cd9df9533e820bb40",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/new-hire-onboarding.zip"
@@ -12716,7 +12716,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/podcast-episode-kit.zip",
   "bytes": 168081,
-  "sha256": "cbe0da9a8478dc1540e82c98737b589a086df37d6c844cf42710496cc0d9b340",
+  "sha256": "b735d9e9afe07c773f392fd692367bc9efb0a818d8be4278b2114638ad62c989",
   "conductor_zip": "dist/autopilots/conductors/autopilot-podcast-episode-kit.zip",
   "conductor_sha256": "a7be3219aed849296ad36162711124f3cc9102b403c73e3c7448cceca930b7ad",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/podcast-episode-kit.zip"
@@ -12930,7 +12930,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/portfolio-case-study.zip",
   "bytes": 320044,
-  "sha256": "7e5b779fe71457f0a868ae7b5ecddff07cb519ff802e1a83045395801b6b4f20",
+  "sha256": "81fce28b19b68d1c9d802225f4ef97452b7d1a46936e590dc8690ce6deea7271",
   "conductor_zip": "dist/autopilots/conductors/autopilot-portfolio-case-study.zip",
   "conductor_sha256": "fa7df51d1d20c08505e9f7d8232c887275d8b3432d89cb6817be3058acaa88cc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study.zip"
@@ -13143,7 +13143,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/pr-review-and-cleanup.zip",
   "bytes": 77358,
-  "sha256": "a00e5a0de04ee4643eeafe59b095844bd0dffb4aa1d68c2d39b4ef51e0290632",
+  "sha256": "92042ae8d0c746e7f48eae9c6619ed9d5369ccb35544a6eb375a39e5c544f9ec",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pr-review-and-cleanup.zip",
   "conductor_sha256": "571adad990d2b8a49bea3d49b0ee5dadea3990eb9eefa9264bfe82fbf59acddf",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pr-review-and-cleanup.zip"
@@ -13426,8 +13426,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/prd-from-rough-idea.zip",
-  "bytes": 75974,
-  "sha256": "01d0610a550147d8bbb2aa581dc323738795019c5e34a791a76715ce53096bc5",
+  "bytes": 75975,
+  "sha256": "c2f7410f511d899c2b5ce5c04d0e3fc836be62e5ea984668973acae58eadf52e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prd-from-rough-idea.zip",
   "conductor_sha256": "e9fdd6966b5ae619dd40d1838144601ccd6981ee422ab21547e2f7d1ecfa0773",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prd-from-rough-idea.zip"
@@ -13868,7 +13868,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/pricing-page.zip",
   "bytes": 150676,
-  "sha256": "3dbe18702796d2589475faf40c3a631759605fded477327dc78c57275bc7d228",
+  "sha256": "f2e7fdf2f310fb90b3ecc1eac73227de98e3ba587a04a125d066612c55e7a409",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pricing-page.zip",
   "conductor_sha256": "37d1ab083703e43ade06d870b2d02a1185aec4773353603c3fc0f9c8f0288fc7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
@@ -14080,7 +14080,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/product-demo-video.zip",
   "bytes": 5743958,
-  "sha256": "c9244757221c7df869649987a4bb265e2e2e3ed18c2fc4e852f42f1cd4d7ce60",
+  "sha256": "ee6318e540af6017ec29ad9212dc3965c529bb8a5c0843077217792ec41112aa",
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-demo-video.zip",
   "conductor_sha256": "1353a20be3a6b1cf43bfb408487b7803c525b5595784a926eeb4f57415d03984",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-demo-video.zip"
@@ -14311,8 +14311,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/product-listing-pack.zip",
-  "bytes": 204878,
-  "sha256": "40de53514892176634ebfbaee42b179715ec6d22b6e6adc713068fe30abef47e",
+  "bytes": 204874,
+  "sha256": "cafaab16fb46306d26c59cca3f4dc04a6564c5b3a67759db84ef71ac82d70cc3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-listing-pack.zip",
   "conductor_sha256": "f75dab066c5b9da7ec342e418bfb9dd316d4c1d035bbfdcba26e27a884b86e4c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-listing-pack.zip"
@@ -14577,7 +14577,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/prospect-list-to-first-meetings.zip",
   "bytes": 178645,
-  "sha256": "2008a71f70eea815c74e822fd5922936a49c7c59fa618804fd7f290a31bb3961",
+  "sha256": "30f578e3c47174ffadca34ed334f4441504c56342e0cf83e1c6d41bee87490d3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prospect-list-to-first-meetings.zip",
   "conductor_sha256": "4da44340c9fc3f78a2ce755a1674edf78e92fc1ceeef9253297190975b3282da",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prospect-list-to-first-meetings.zip"
@@ -14770,8 +14770,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/receipts-to-expense-sheet.zip",
-  "bytes": 264739,
-  "sha256": "2dd3d4c8c24b3d65658761ef20e59a960fe0130646463db812a28b8ba8926dad",
+  "bytes": 264684,
+  "sha256": "76e1a5d34ce5f5b5a3c6ffdebdd16476d79c50ce0abeed29a95c7899c2f2e960",
   "conductor_zip": "dist/autopilots/conductors/autopilot-receipts-to-expense-sheet.zip",
   "conductor_sha256": "fb4e01721a5479324c5f312c213162630942da8f6d770d6ec70007f17f40b405",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/receipts-to-expense-sheet.zip"
@@ -15057,7 +15057,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/repurpose-one-into-ten.zip",
   "bytes": 173603,
-  "sha256": "ee117ee0ddba86a60506d539fa4de63b79d891dcff292f07d522ff2276c66e51",
+  "sha256": "a128d224e19f15075b7eb4990f371254752391d8ed9f8ab06a6a130dc3888dbb",
   "conductor_zip": "dist/autopilots/conductors/autopilot-repurpose-one-into-ten.zip",
   "conductor_sha256": "2d593e71cdd4c91ed5def8b91041f9e8ab77e4c7dc2454195920646845504313",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
@@ -15311,8 +15311,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/research-paper.zip",
-  "bytes": 295251,
-  "sha256": "58aa44cfbf6cb7c891c1149fac82fba6c7da4c5be5864e7d9bab9d38b6e3334d",
+  "bytes": 295252,
+  "sha256": "0bbb7eb9c10377cf2d01faac5c1ec099c2a608f1fe6fc2fd3bc84c70deaab0f7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-research-paper.zip",
   "conductor_sha256": "651581fde705f8492d72d3238ea762fd8747c73d55e46dd9076a0c8b75521ce2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
@@ -15574,8 +15574,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/review-the-literature.zip",
-  "bytes": 279208,
-  "sha256": "f4f34886f6d815fe60833dec1f03e2a2a53e83c4430c8f12712fd22102d83770",
+  "bytes": 279209,
+  "sha256": "e2c8616da1f2b1f1886724c0ea94ab24d3650f8b8546d0f495848124103f6c04",
   "conductor_zip": "dist/autopilots/conductors/autopilot-review-the-literature.zip",
   "conductor_sha256": "1e8a7d538b0b6af0c50b961126f21d93291ca074a3c3773b80ca9c6c58ea9175",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/review-the-literature.zip"
@@ -15783,8 +15783,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/reviews-to-fixes.zip",
-  "bytes": 134418,
-  "sha256": "72ce928c42b88e2dae0eb0e6c5549363560297e8e62053c3bbd1508560906b91",
+  "bytes": 134420,
+  "sha256": "7237e2d8f2ff528a90414db69ae4e02706b9e2347e05f009a3742012201647bf",
   "conductor_zip": "dist/autopilots/conductors/autopilot-reviews-to-fixes.zip",
   "conductor_sha256": "7889f00d99d860a1de3775083c3cfed3e21539424c79e06e80078709368a3405",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/reviews-to-fixes.zip"
@@ -16180,7 +16180,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/security-compliance-starter.zip",
   "bytes": 711524,
-  "sha256": "d783472c066d47364af0ccd1672bdc988b265f86a82c7b1bc2ad09abc5293eff",
+  "sha256": "bdfc0567794a0bdbc5ab149f5bcbb7f131c72e39402e4e75eb598cf51e5d19aa",
   "conductor_zip": "dist/autopilots/conductors/autopilot-security-compliance-starter.zip",
   "conductor_sha256": "5c9ff9e33bbe53cb3cfbe3750abc5b432349117fbe286a056c92c1e4a9c43268",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/security-compliance-starter.zip"
@@ -16419,7 +16419,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-article-from-keyword.zip",
   "bytes": 118117,
-  "sha256": "bfd601e1824db7b86997a6b42bb5ca49a3afda0ea4a1783cf89d653a055a4417",
+  "sha256": "87dde82ac88442516d52aa18fb4a660859cfe7772704a19fdd98de7c135b8fc0",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-article-from-keyword.zip",
   "conductor_sha256": "bdcbe8f870952517c800f2d2b563ee74bc527c7c19b0f69d745f9f6c7b9e3d30",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-article-from-keyword.zip"
@@ -16683,8 +16683,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-site-audit.zip",
-  "bytes": 125146,
-  "sha256": "4fd5a0bdb795e01a0f89b114e1fb13475dd2560347e846b2056b0a12365799aa",
+  "bytes": 125147,
+  "sha256": "ecd86fdc4fab5d2f7ddc4e36f5e38dbbe0bfa3f7c6be568d4a316d068e8fcdf5",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-site-audit.zip",
   "conductor_sha256": "81a74fb30d9cb2541c4c1652bb1c470c787ef25ed02a42bc47e8f094076f5d07",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
@@ -16961,7 +16961,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/ship-a-feature.zip",
   "bytes": 115484,
-  "sha256": "0b90850f5158dccf96073a4eacf6c65c48b40949fbcc440f3327d7f503014e18",
+  "sha256": "795bd99137de050deff03c62f977f775b7b94d53cb3120e6371d0395d1b356b1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ship-a-feature.zip",
   "conductor_sha256": "229971197a9ec4de66baad9164c3f5a2a2ebe57cf8d8ea7db9d28c121136a1ec",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-feature.zip"
@@ -17273,8 +17273,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ship-a-mobile-release.zip",
-  "bytes": 5757828,
-  "sha256": "eddd6ffbe75d866a2f8559b143674dcc450ee3147fe6d30d4877a99121fa7850",
+  "bytes": 5757829,
+  "sha256": "716c56732e59de17dd037203bb3a6f0ded14e37c405a1785c9d1854f6f04a295",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ship-a-mobile-release.zip",
   "conductor_sha256": "b3f737b4daca623d6d54f25b127356cac0804b2f5cd4d59ad09238feae1ddc32",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-mobile-release.zip"
@@ -17452,7 +17452,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/tailor-my-application.zip",
   "bytes": 52020,
-  "sha256": "1b5adbaeb509d28013df30cd6b582cf09ac85f19998a8d2f1504d508e0ba8aa3",
+  "sha256": "c85796df331295e4046f6edca7dcaacca66557f1b8b4d40b645766f0aee0f695",
   "conductor_zip": "dist/autopilots/conductors/autopilot-tailor-my-application.zip",
   "conductor_sha256": "5e12dc9529bde62bda61db40f700c4e857eeada6def2541f0cc586337cbf2148",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/tailor-my-application.zip"
@@ -18189,8 +18189,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/user-research-synthesis.zip",
-  "bytes": 86970,
-  "sha256": "17358f25ec970a642f7583fb9d835fce7d1882c619a56efdb293d9b47d51656a",
+  "bytes": 86972,
+  "sha256": "6d33336c5e5706c77ba43dcaeee00fb25ed045d4b5fc01a589cd513ab4ed06b5",
   "conductor_zip": "dist/autopilots/conductors/autopilot-user-research-synthesis.zip",
   "conductor_sha256": "aa25a666c6a0c1f1cc68c35a1ed9b25b3c337b39512b292b8536576d75fb20c0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/user-research-synthesis.zip"
@@ -18443,8 +18443,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/validate-an-idea.zip",
-  "bytes": 89310,
-  "sha256": "0a833276a6e5c2f16f50bcc03d0454d7ee39faa657ebde790913841983d42f6b",
+  "bytes": 89308,
+  "sha256": "5ad89e96568a918067c9d017f6f8346bc63aecf21885868b7bd58e93b7de9da0",
   "conductor_zip": "dist/autopilots/conductors/autopilot-validate-an-idea.zip",
   "conductor_sha256": "87d4a3dee5da7fb57eb86eee2332b80b57df1d833ed69110671c1c082c3c9cfc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/validate-an-idea.zip"
@@ -18686,7 +18686,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/video-to-written-content.zip",
   "bytes": 178374,
-  "sha256": "f3b47e175aebcda8780aa4ed1a51bd5e29241a401aa2c2db8e2a26ab9818e721",
+  "sha256": "3704195a7175d1d00a290ab63f7fe99be9c61e3cb730240b439a458c6cdb5e83",
   "conductor_zip": "dist/autopilots/conductors/autopilot-video-to-written-content.zip",
   "conductor_sha256": "935bf2b6e8b74ab803b8d8d0a7db743244a0c1d12c7b93784fda99590ef5df95",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/video-to-written-content.zip"
@@ -19097,8 +19097,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/weekly-business-report.zip",
-  "bytes": 86346,
-  "sha256": "f1ade1924d71be86fc26ba308738fc609c49de19bba31bc0cdff6d77b020c1d5",
+  "bytes": 86348,
+  "sha256": "7d5b190c635308ffeed932ab2aadc93cd7c8743ab611f59d33b7179c9c0d2ae4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-weekly-business-report.zip",
   "conductor_sha256": "467cbf1b3ef1a67a200f2acdd47eeb04b6312c523ef4489e7bbe3194b7e2e937",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/weekly-business-report.zip"
@@ -19312,8 +19312,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/weekly-newsletter.zip",
-  "bytes": 225843,
-  "sha256": "7abe3dac05577e1f4c622e81607e93783c6b39c3870bb0a4324bc72070a6f6e0",
+  "bytes": 225840,
+  "sha256": "61fe3bc3a3db3390bf42b670d564b8e3d66c4d28439aa482048f0cd35cc863fd",
   "conductor_zip": "dist/autopilots/conductors/autopilot-weekly-newsletter.zip",
   "conductor_sha256": "0ce8189a6b30c1351769832320cd5d5f0d5794a99613316157c98768d6bca43a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/weekly-newsletter.zip"
@@ -19620,8 +19620,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/win-a-client.zip",
-  "bytes": 315247,
-  "sha256": "2f7f79e489eed84419494608e2883c7074d1fb6ba68be6e27ba094a7c344c0c8",
+  "bytes": 315239,
+  "sha256": "23306cf3d38a42b4a8cc80e6e6cffe3033113bf33676a81dd22b0c4967aa177d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-a-client.zip",
   "conductor_sha256": "a98267bb92869ca76c95891fd0157ad293290786580d4c59be9986b850462c44",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-a-client.zip"
@@ -19904,8 +19904,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/win-back-churned-customers.zip",
-  "bytes": 154141,
-  "sha256": "6816047b9a98fee815571740b2646e2d6aea04708a3b7c9094a5d22086840151",
+  "bytes": 154143,
+  "sha256": "45a5b2e88bf2b071164d50625bc6f02c25b73529ba1eb2b37c01bc20a20e8f60",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-back-churned-customers.zip",
   "conductor_sha256": "a105aaf27a9b63a534784a09a786abfb4af69287bdbb39d72ff6d1bb4cd093d5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-back-churned-customers.zip"

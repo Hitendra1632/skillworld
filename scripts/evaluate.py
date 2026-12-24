@@ -410,6 +410,18 @@ def write_outputs(skills, repos, args, now):
                 if os.path.exists(os.path.join(lic_src, lf)) and not os.path.exists(os.path.join(dst, "LICENSE.txt")) and not os.path.exists(os.path.join(dst, lf)):
                     shutil.copy(os.path.join(lic_src, lf), os.path.join(dst, "UPSTREAM-" + lf)); break
             alts = [x for x in skills if x["cluster"] == s["cluster"] and x is not s][:5]
+            # a skill's own source.md would collide with our SOURCE.md on macOS/Windows: rename it and its mentions
+            if any(f != "SOURCE.md" and f.lower() == "source.md" for f in os.listdir(dst)):
+                own = next(f for f in os.listdir(dst) if f.lower() == "source.md")
+                os.rename(os.path.join(dst, own), os.path.join(dst, "source-notes.md"))
+                for root, _, fs in os.walk(dst):
+                    for f in fs:
+                        if not f.endswith((".md", ".js", ".mjs")): continue
+                        p = os.path.join(root, f)
+                        with open(p, encoding="utf-8", errors="surrogateescape", newline="") as r: text = r.read()
+                        new = re.sub(r"(?<![\w.-])" + re.escape(own) + r"(?![\w-])", "source-notes.md", text)
+                        if new != text:
+                            with open(p, "w", encoding="utf-8", errors="surrogateescape", newline="") as w: w.write(new)
             with open(os.path.join(dst, "SOURCE.md"), "w") as f:
                 f.write(f"# {s['name']}\n\nVendored by skillworld from **[{s['repo']}]({s['url']})** "
                         f"(license: {s['license'] or 'see upstream'}). Upstream owns this skill; changes belong there.\n\n"
