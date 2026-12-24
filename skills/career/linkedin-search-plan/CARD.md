@@ -6,7 +6,7 @@
 - **You get:** Search queries and links you open yourself.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 52.5/100
+- **Score:** 52.4/100
 
 **Try this in Claude:**
 
