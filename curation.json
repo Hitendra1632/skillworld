@@ -47,7 +47,14 @@
     "zhouxiaoka/autoclip::autoclip": "media",
     "android/skills::device-ai/litert/litert-runtime": "mobile",
     "android/skills::device-ai/litert/litert-lm": "mobile",
-    "android/skills::play/play-billing-library-version-upgrade": "mobile"
+    "android/skills::play/play-billing-library-version-upgrade": "mobile",
+    "ArsenOria/tau-job-research-skills::job-search-brief": "career",
+    "ArsenOria/tau-job-research-skills::linkedin-search-plan": "career",
+    "ArsenOria/tau-job-research-skills::job-research": "career",
+    "pedrambuilds/job-search-skill::job-check": "career",
+    "Paramchoudhary/ResumeSkills::linkedin-profile-optimizer": "career",
+    "Paramchoudhary/ResumeSkills::cold-email-writer": "career",
+    "Paramchoudhary/ResumeSkills::interview-prep-generator": "career"
   },
   "exclude": {
     "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -153,7 +160,17 @@
     "expo/skills::eas-app-stores",
     "rshankras/claude-code-apple-skills::ui-review",
     "evanca/flutter-ai-rules::code-review",
-    "expo/skills::eas-workflows"
+    "expo/skills::eas-workflows",
+    "ArsenOria/tau-job-research-skills::job-search-brief",
+    "ArsenOria/tau-job-research-skills::linkedin-search-plan",
+    "ArsenOria/tau-job-research-skills::job-research",
+    "pedrambuilds/job-search-skill::job-check",
+    "Paramchoudhary/ResumeSkills::linkedin-profile-optimizer",
+    "Paramchoudhary/ResumeSkills::cold-email-writer",
+    "Paramchoudhary/ResumeSkills::interview-prep-generator",
+    "davila7/claude-code-templates::portfolio-case-study-writer",
+    "davila7/claude-code-templates::offer-comparison-analyzer",
+    "davila7/claude-code-templates::interactive-portfolio"
   ],
   "extra_triggers": {
     "zero-to-launch": [
@@ -320,11 +337,26 @@
     "user-research-synthesis": [
       "synthesise user interviews",
       "themes from interview notes"
+    ],
+    "find-a-job": [
+      "help me find a job",
+      "search for jobs",
+      "I am looking for work"
     ]
   },
   "pin_reasons": {
     "Paramchoudhary/ResumeSkills::job-description-analyzer": "Added 2026-12-24 for the tailor-my-application autopilot: no career winner covers this job. The autopilot's steps forbid the skills' embellishing examples.",
     "Paramchoudhary/ResumeSkills::resume-tailor": "Added 2026-12-24 for the tailor-my-application autopilot: no career winner covers this job. The autopilot's steps forbid the skills' embellishing examples.",
-    "Paramchoudhary/ResumeSkills::cover-letter-generator": "Added 2026-12-24 for the tailor-my-application autopilot: no career winner covers this job. The autopilot's steps forbid the skills' embellishing examples."
+    "Paramchoudhary/ResumeSkills::cover-letter-generator": "Added 2026-12-24 for the tailor-my-application autopilot: no career winner covers this job. The autopilot's steps forbid the skills' embellishing examples.",
+    "ArsenOria/tau-job-research-skills::job-search-brief": "Added 2026-12-24 for the find-a-job autopilot: no career winner covers this job search step. The autopilot forbids paid or scraping routes, sending, and invented facts.",
+    "ArsenOria/tau-job-research-skills::linkedin-search-plan": "Added 2026-12-24 for the find-a-job autopilot: no career winner covers this job search step. The autopilot forbids paid or scraping routes, sending, and invented facts.",
+    "ArsenOria/tau-job-research-skills::job-research": "Added 2026-12-24 for the find-a-job autopilot: no career winner covers this job search step. The autopilot forbids paid or scraping routes, sending, and invented facts.",
+    "pedrambuilds/job-search-skill::job-check": "Added 2026-12-24 for the find-a-job autopilot: no career winner covers this job search step. The autopilot forbids paid or scraping routes, sending, and invented facts.",
+    "Paramchoudhary/ResumeSkills::linkedin-profile-optimizer": "Added 2026-12-24 for the find-a-job autopilot: no career winner covers this job search step. The autopilot forbids paid or scraping routes, sending, and invented facts.",
+    "Paramchoudhary/ResumeSkills::cold-email-writer": "Added 2026-12-24 for the find-a-job autopilot: no career winner covers this job search step. The autopilot forbids paid or scraping routes, sending, and invented facts.",
+    "Paramchoudhary/ResumeSkills::interview-prep-generator": "Added 2026-12-24 for the find-a-job autopilot: no career winner covers this job search step. The autopilot forbids paid or scraping routes, sending, and invented facts.",
+    "davila7/claude-code-templates::portfolio-case-study-writer": "Added 2026-12-24: kept because existing career autopilots and the Job Seeker pack use it; the find-a-job skills filled the career limit.",
+    "davila7/claude-code-templates::offer-comparison-analyzer": "Added 2026-12-24: kept because existing career autopilots and the Job Seeker pack use it; the find-a-job skills filled the career limit.",
+    "davila7/claude-code-templates::interactive-portfolio": "Added 2026-12-24: kept because existing career autopilots and the Job Seeker pack use it; the find-a-job skills filled the career limit."
   }
 }

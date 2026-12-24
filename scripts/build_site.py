@@ -444,6 +444,23 @@ def autopilot_flow(rc, root, by_name):
     return f'<ol class="flow" aria-label="How this autopilot runs">{out}</ol>'
 
 
+def skill_next(r, in_autopilots, root):
+    """How using one skill goes, and where to go after it."""
+    how = (node("you", "1", "Add it to Claude", "<small>Use the buttons above. Once is enough.</small>")
+           + node("you", "2", "Ask in your own words", "<small>Or copy the line under \u201cTry this in Claude\u201d.</small>")
+           + node("work", "3", "Claude follows the skill", "<small>It may ask you a few questions first.</small>")
+           + node("done", "4", "You check the result", f"<small>You get: {E(r['c']['you_get'])}</small>"))
+    using = in_autopilots.get(r["name"], [])
+    if using:
+        rc = using[0]
+        nxt = (f'<p>This is one step of a bigger job. <a href="{root}autopilots/{rc["slug"]}/"><b>{E(rc["title"])}</b></a> '
+               f'runs all {len(rc["steps"])} steps for you and tells you what to do after.</p>')
+    else:
+        nxt = f'<p>Read the result and ask Claude for changes. For a whole job from start to finish, <a href="{root}#autopilots">pick a ready-made job</a>.</p>'
+    return (f'<h2 style="font-size:1.7rem">How it works</h2><ol class="flow" aria-label="How to use this skill">{how}</ol>'
+            f'<h2 style="font-size:1.7rem">What to do next</h2>{nxt}')
+
+
 def mini_flow(rc):
     """The whole run on one line, for the top of the page."""
     items = ["<li>You answer</li>"]
@@ -457,7 +474,7 @@ def for_you_section(autopilots):
     """Who this is for, in everyday words, and the three things you do."""
     by = {r["slug"]: r for r in autopilots}
     cards = "".join(f'<a class="who" href="autopilots/{s}/"><span>{who}</span><b>&ldquo;{E(want)}&rdquo;</b><small>You get: {E(get)}</small></a>' for s, who, want, get in (
-        ("tailor-my-application", "Looking for a job", "Help me apply for this role", "your CV and letter shaped to the advert"),
+        ("find-a-job", "Looking for a job", "Help me find work and apply", "where to search, openings checked and a weekly plan"),
         ("win-a-client", "Freelancer", "I need to win this client", "a price, an offer and a proposal"),
         ("content-week", "Creator or shop owner", "I need a week of posts", "an article, social posts and a plan"),
         ("course-syllabus-and-slides", "Teacher", "I have to teach this topic", "a course outline and lesson slides"),
@@ -948,6 +965,7 @@ def main():
 <div class="sp-grid"><div><h2 style="font-size:1.7rem">What it’s good for</h2><ul class="good">{"".join(f"<li>{E(g)}</li>" for g in good)}</ul>
 <p><b>Best for:</b> {E(c["who_its_for"])}<br><b>You get:</b> {E(c["you_get"])}</p><p><b>Try this in Claude:</b></p><pre class="try">{E(c["try_this"])}</pre>
 <button class="btn ghost" type="button" data-copy="{E(c["try_this"])}">{I_COPY}<span>Copy prompt</span></button>
+{skill_next(r, in_autopilots, root)}
 <details class="skillmd"><summary>Read the full SKILL.md</summary><p class="note">This is the skill’s own instruction file, shown as plain text for you to read. It is what Claude follows.</p><div class="md">{md}</div></details></div>
 <aside><div class="panel-box"><h3 style="font-size:1.2rem">Details</h3><dl class="kv"><dt>Author</dt><dd><a href="https://github.com/{E(owner)}">{E(owner)}</a></dd><dt>Source</dt><dd><a href="{E(s["url"])}">{E(s["repo"])}</a></dd>
 <dt>Licence</dt><dd>{E(s["license"] or "See source")}</dd><dt>Stars</dt><dd>{s["stars"]:,}</dd><dt>Updated</dt><dd>{E(pushed or "see source")}</dd><dt>Level</dt><dd>{E(c["level"])}</dd><dt>Needs</dt><dd>{E(", ".join(c["needs"]))}</dd></dl></div>

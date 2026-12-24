@@ -2,6 +2,19 @@
 
 ## 2026-12-24
 
+- 19 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `ArsenOria/tau-job-research-skills::job-research`
+- ➕ entered final set: `ArsenOria/tau-job-research-skills::job-search-brief`
+- ➕ entered final set: `ArsenOria/tau-job-research-skills::linkedin-search-plan`
+- ➕ entered final set: `Paramchoudhary/ResumeSkills::cold-email-writer`
+- ➕ entered final set: `Paramchoudhary/ResumeSkills::interview-prep-generator`
+- ➕ entered final set: `Paramchoudhary/ResumeSkills::linkedin-profile-optimizer`
+- ➕ entered final set: `pedrambuilds/job-search-skill::job-check`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+
+## 2026-12-24
+
 - 1 new skills found upstream
 
 ## 2026-12-23

@@ -3244,6 +3244,52 @@
         "/template"
       ],
       "added": "2026-12-23"
+    },
+    {
+      "repo": "ArsenOria/tau-job-research-skills",
+      "kind": "pack",
+      "found_via": "github-search",
+      "exclude_skills": [],
+      "exclude_paths": [
+        "/test/",
+        "/tests/",
+        "/examples/",
+        "/node_modules/",
+        "/.cursor/",
+        "/.gemini/",
+        "/.github/",
+        "/.codex/",
+        "/.agents/",
+        "/.opencode/",
+        "/template"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "repo": "pedrambuilds/job-search-skill",
+      "kind": "pack",
+      "found_via": "github-search",
+      "exclude_skills": [
+        "job-apply",
+        "job-morning",
+        "job-track",
+        "job-search",
+        "job-setup"
+      ],
+      "exclude_paths": [
+        "/test/",
+        "/tests/",
+        "/examples/",
+        "/node_modules/",
+        "/.cursor/",
+        "/.gemini/",
+        "/.github/",
+        "/.codex/",
+        "/.agents/",
+        "/.opencode/",
+        "/template"
+      ],
+      "added": "2026-12-24"
     }
   ]
 }
