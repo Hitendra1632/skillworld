@@ -77,3 +77,7 @@ Every autopilot first asks, once, what you can connect, so it works from your re
 | ChatGPT | Settings → Plugins → pick the app → Connect |
 
 Menus change; if yours differ, follow your tool's own help page.
+
+## Make your skills native (optional)
+
+Skills can learn how you work, on your own computer only, and change only what you approve. Install with `--native`, then `skillworld native init`, `native review`, `native schedule` and `native revert <skill>`. [All the commands](INSTALL.md#make-your-skills-native).
