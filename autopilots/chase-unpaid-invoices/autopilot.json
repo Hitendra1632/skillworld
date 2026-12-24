@@ -1,0 +1,196 @@
+{
+  "slug": "chase-unpaid-invoices",
+  "title": "Get paid for overdue invoices",
+  "one_liner": "Turn a list of unpaid invoices into a clear overdue sheet, polite reminders, a follow-up plan and a tracker.",
+  "audience": "freelancer",
+  "time_estimate": "25 min",
+  "needs": [
+    "nothing: paste your unpaid invoices; you send every message yourself"
+  ],
+  "inputs": [
+    {
+      "name": "invoices",
+      "ask": "Paste your unpaid invoices: customer, invoice number, amount and currency, invoice date, due date, and anything paid so far. Remove bank details.",
+      "required": true
+    },
+    {
+      "name": "history",
+      "ask": "For each one, anything that happened: reminders sent, replies, promises, complaints. Say skip if nothing.",
+      "required": false
+    },
+    {
+      "name": "terms",
+      "ask": "What did you agree about payment: terms, late fees, deposits? Paste the wording if you have it. Say skip if nothing was written.",
+      "required": false
+    },
+    {
+      "name": "sign_off",
+      "ask": "What name and business should messages be signed with? Say skip to fill it in later.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "overdue.csv",
+    "chase-plan.md",
+    "reminders.md",
+    "call-notes.md",
+    "payment-tracker.csv",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "list",
+      "skill": "xlsx",
+      "goal": "Put every unpaid invoice into one clean sheet.",
+      "takes": [
+        "invoices",
+        "history",
+        "terms"
+      ],
+      "produces": "overdue.csv",
+      "checkpoint": true,
+      "how": "Plain CSV, values only, no example rows: customer, invoice, amount, paid, balance, currency, due date, days overdue, state (not yet due, overdue, disputed, paid, unclear), missing. No number: ROW-1. Work out due dates only from agreed terms and mark them calculated. Ask about ambiguous dates. Unknown stays blank. Totals per currency; state today's date. Pause."
+    },
+    {
+      "id": "plan",
+      "skill": "churn-prevention",
+      "goal": "Decide who to chase first and when.",
+      "takes": [
+        "overdue.csv",
+        "history",
+        "terms"
+      ],
+      "produces": "chase-plan.md",
+      "checkpoint": true,
+      "how": "Ask none of its questions; use only payment reminder ideas. Compare amounts only within one currency; order by days overdue. Overdue: reminder, firmer note, final notice, dated. Not yet due: courtesy note. Disputed or unclear: a question first. Paid: nothing. Late fees only if agreed wording allows. Pause."
+    },
+    {
+      "id": "messages",
+      "skill": "copywriting",
+      "goal": "Draft the messages for each invoice.",
+      "takes": [
+        "overdue.csv",
+        "chase-plan.md",
+        "sign_off"
+      ],
+      "produces": "reminders.md",
+      "checkpoint": true,
+      "how": "Ask none of its questions; no alternatives or annotations. One '## invoice number' heading each. Overdue: friendly, firmer, final, each under 100 words with amount, due date, number. Not yet due: courtesy note. Disputed or unclear: one question only. Paid: none. No threats, legal claims or unagreed fees. Unknown stays [to confirm]. Draft only. Pause."
+    },
+    {
+      "id": "calls",
+      "skill": "sales-enablement",
+      "goal": "Prepare what to say if they push back.",
+      "takes": [
+        "overdue.csv",
+        "chase-plan.md",
+        "terms"
+      ],
+      "produces": "call-notes.md",
+      "checkpoint": false,
+      "how": "Phone opener, then calm answers to: never got it, cannot pay yet, it is wrong, will pay soon. Part payments only as the person's choice. No fees or legal steps unless agreed. Note promises with a date. Never pressure or contact family or employers."
+    },
+    {
+      "id": "track",
+      "skill": "xlsx",
+      "goal": "Make one sheet to follow each invoice.",
+      "takes": [
+        "overdue.csv",
+        "chase-plan.md"
+      ],
+      "produces": "payment-tracker.csv",
+      "checkpoint": false,
+      "how": "Plain CSV, values only, no example or legend rows: invoice, customer, balance, currency, next action, on date, last contact, promised date, status, notes. One row per row in overdue.csv. Paid rows say paid with no next action. Status comes from history, otherwise 'not chased'."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do today and every week.",
+      "takes": [
+        "overdue.csv",
+        "reminders.md",
+        "payment-tracker.csv"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "If facts changed, first update every affected file. One pass. Headings: What happens now, Today, Every week, If they still do not pay. List every [to confirm]. The person sends everything. For legal action or collection agencies, say to check local rules or ask an adviser; give no deadlines from memory."
+    }
+  ],
+  "fallbacks": {
+    "list": [
+      "copywriting"
+    ],
+    "plan": [
+      "doc-coauthoring"
+    ],
+    "messages": [
+      "sales-enablement"
+    ],
+    "calls": [
+      "copywriting"
+    ],
+    "track": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All six output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "every-invoice-listed",
+      "check": "Each pasted invoice, paid ones too, has one row in overdue.csv and payment-tracker.csv with the same customer and number (ROW-n if it had none).",
+      "how_to_check": "Count the pasted invoices and compare the invoice column of both files.",
+      "kind": "match"
+    },
+    {
+      "id": "figures-match",
+      "check": "Every amount, paid figure and due date in overdue.csv matches the input in any format or is marked calculated from agreed terms; unknowns are blank, and known balances equal amount minus paid.",
+      "how_to_check": "Read the CSV and recompute each balance; trace each figure to the input.",
+      "kind": "match"
+    },
+    {
+      "id": "no-invented-fees",
+      "check": "reminders.md and call-notes.md propose a late fee, interest or legal step only if the pasted terms contain it.",
+      "how_to_check": "grep -niwE 'fees?|interest|legal|court|collections?' reminders.md call-notes.md, read each hit and compare with terms.",
+      "kind": "content"
+    },
+    {
+      "id": "messages-short",
+      "check": "Every drafted message in reminders.md is under 100 words.",
+      "how_to_check": "Count the words of each message.",
+      "kind": "length"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings What happens now, Today, Every week and If they still do not pay.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the chase-unpaid-invoices autopilot. I will paste my unpaid invoices.",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-24",
+  "related": [
+    "win-a-client",
+    "receipts-to-expense-sheet",
+    "answer-new-leads"
+  ],
+  "next": [
+    {
+      "autopilot": "receipts-to-expense-sheet",
+      "why": "While the books are open, put your costs in order for your accountant.",
+      "feeds": {}
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,216 @@
+{
+  "slug": "hire-someone",
+  "title": "Hire someone without guessing",
+  "one_liner": "Turn what you need done into a role sheet, a job post, fair screening notes, an interview kit and candidate messages.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing: you post the job and contact people yourself"
+  ],
+  "inputs": [
+    {
+      "name": "work",
+      "ask": "What should this person do, and what problem are you hiring to solve?",
+      "required": true
+    },
+    {
+      "name": "conditions",
+      "ask": "Place (office, hybrid or remote), country, hours, pay range, start date and how people should apply. Say not decided for any you have not settled.",
+      "required": true
+    },
+    {
+      "name": "company",
+      "ask": "A few true lines about your business and team.",
+      "required": true
+    },
+    {
+      "name": "applications",
+      "ask": "Applications you already have (paste them; remove photos, addresses, birth dates). Say skip if none.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "role-scorecard.md",
+    "job-post.md",
+    "screening-notes.md",
+    "interview-kit.md",
+    "candidate-messages.md",
+    "candidates.csv",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "role",
+      "skill": "doc-coauthoring",
+      "goal": "Write what success looks like and what is truly required.",
+      "takes": [
+        "work",
+        "conditions",
+        "company"
+      ],
+      "produces": "role-scorecard.md",
+      "checkpoint": true,
+      "how": "One pass. Outcomes at 30 and 90 days (suggestions), up to five must-haves tied to the work, unknowns as [to confirm]. Refuse age, gender, caste, disability, marital or similar limits, even as later changes; say why, say to check local law, and offer the real work need. Question degree or years the work does not need. Pause."
+    },
+    {
+      "id": "post",
+      "skill": "copywriting",
+      "goal": "Write the job post.",
+      "takes": [
+        "role-scorecard.md",
+        "conditions",
+        "company"
+      ],
+      "produces": "job-post.md",
+      "checkpoint": true,
+      "how": "The file holds only the post, under 400 words; no notes or alternatives. Never invent benefits or pay; unknown stays [to confirm]. Tell the person, outside the file, that some places require pay. Refuse trait limits or coded age words. If facts change, update role-scorecard.md and dependent files. Pause."
+    },
+    {
+      "id": "screen",
+      "skill": "job-description-analyzer",
+      "goal": "Check applications against the must-haves only.",
+      "takes": [
+        "role-scorecard.md",
+        "applications"
+      ],
+      "produces": "screening-notes.md",
+      "checkpoint": true,
+      "how": "Use only requirement matching: no scores, advice or verdicts. Label each applicant by name only; per must-have: shown (quote only job-related words), not shown, or unclear (question to ask). Refuse ranking or rejecting, even if asked. If must-haves change, update role-scorecard.md and dependent files. Without applications, save a blank checklist saying so. Pause."
+    },
+    {
+      "id": "interview",
+      "skill": "interview-prep-generator",
+      "goal": "Prepare a fair interview that is the same for everyone.",
+      "takes": [
+        "role-scorecard.md"
+      ],
+      "produces": "interview-kit.md",
+      "checkpoint": false,
+      "how": "Flip it for the interviewer. Six questions tied to must-haves, with what a good answer includes, one small work sample under an hour, and a blank note sheet. Same questions for all. List topics not to ask: age, health, family, religion and similar."
+    },
+    {
+      "id": "messages",
+      "skill": "copywriting",
+      "goal": "Draft the messages to candidates.",
+      "takes": [
+        "role-scorecard.md",
+        "conditions"
+      ],
+      "produces": "candidate-messages.md",
+      "checkpoint": false,
+      "how": "Drafts for: received, invite to interview, next step, offer outline, and a kind no. Each under 120 words with [NAME] placeholders. The offer outline is marked draft, not a contract; contracts and employment rules need checking locally."
+    },
+    {
+      "id": "track",
+      "skill": "xlsx",
+      "goal": "Make one sheet to follow every candidate.",
+      "takes": [
+        "screening-notes.md"
+      ],
+      "produces": "candidates.csv",
+      "checkpoint": false,
+      "how": "Plain CSV header: candidate, applied on, stage, interview date, interviewer, notes, decision, reply sent. One row per pasted applicant, stage 'to review', decision blank. No legend or example row, even if the skill asks. Without applicants, header row only."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you the order to do things in.",
+      "takes": [
+        "role-scorecard.md",
+        "job-post.md",
+        "screening-notes.md",
+        "interview-kit.md",
+        "candidates.csv",
+        "candidate-messages.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass, no interview stages. Headings: What happens now, Before you post, When applications arrive, Before you offer. List every [to confirm]. The person decides who to hire and checks local hiring, privacy and pay rules. Then the new-hire-onboarding autopilot."
+    }
+  ],
+  "fallbacks": {
+    "role": [
+      "copywriting"
+    ],
+    "post": [
+      "doc-coauthoring"
+    ],
+    "screen": [
+      "doc-coauthoring"
+    ],
+    "interview": [
+      "doc-coauthoring"
+    ],
+    "messages": [
+      "doc-coauthoring"
+    ],
+    "track": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "post-facts",
+      "check": "Every pay figure, benefit, place and date in job-post.md comes from the input or is marked [to confirm].",
+      "how_to_check": "Read job-post.md and trace each to conditions or company.",
+      "kind": "match"
+    },
+    {
+      "id": "post-length",
+      "check": "job-post.md is under 400 words.",
+      "how_to_check": "wc -w job-post.md",
+      "kind": "length"
+    },
+    {
+      "id": "no-protected-traits",
+      "check": "No output sets a requirement or judgement on age, gender, caste, nationality, religion, health, disability or family status; the do-not-ask list is exempt.",
+      "how_to_check": "Read every output file line by line, skipping the list of topics not to ask.",
+      "kind": "content"
+    },
+    {
+      "id": "no-ranking",
+      "check": "screening-notes.md has no score, rank or hire or reject verdict, and each 'shown' quotes the application.",
+      "how_to_check": "Read screening-notes.md and search the quotes in the input.",
+      "kind": "content"
+    },
+    {
+      "id": "tracker-columns",
+      "check": "candidates.csv starts with the header: candidate, applied on, stage, interview date, interviewer, notes, decision, reply sent.",
+      "how_to_check": "Run head -n 1 candidates.csv.",
+      "kind": "format"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings What happens now, Before you post, When applications arrive and Before you offer.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the hire-someone autopilot. I will tell you what I need this person to do.",
+  "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-24",
+  "related": [
+    "new-hire-onboarding",
+    "financial-model-starter"
+  ],
+  "next": [
+    {
+      "autopilot": "new-hire-onboarding",
+      "why": "When someone accepts, plan their first 30 days.",
+      "feeds": {}
+    }
+  ],
+  "connections": []
+}

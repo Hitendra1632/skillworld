@@ -1,0 +1,203 @@
+{
+  "slug": "dispute-a-bill",
+  "title": "Dispute a wrong charge or get a refund",
+  "one_liner": "Turn your messy story into a timeline, an evidence list, a clear complaint letter, a call script and a tracker.",
+  "audience": "everyday",
+  "time_estimate": "25 min",
+  "needs": [
+    "nothing: paste what happened and what you have; you send everything yourself"
+  ],
+  "inputs": [
+    {
+      "name": "problem",
+      "ask": "What happened, who with, how much money, and what do you want (refund, correction, repair, cancel)?",
+      "required": true
+    },
+    {
+      "name": "evidence",
+      "ask": "Paste the bill, emails, terms or notes you have. Cover card, account and ID numbers. Say skip if you have none.",
+      "required": true
+    },
+    {
+      "name": "country",
+      "ask": "Which country or state are you in?",
+      "required": true
+    },
+    {
+      "name": "deadlines",
+      "ask": "Any deadline or reference number you were given? Has it gone to debt collection or court? Say skip if no.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "timeline.md",
+    "evidence-list.csv",
+    "complaint-letter.md",
+    "letter-check.md",
+    "call-script.md",
+    "dispute-log.csv",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "timeline",
+      "skill": "doc-coauthoring",
+      "goal": "Put the facts in date order.",
+      "takes": [
+        "problem",
+        "evidence",
+        "deadlines"
+      ],
+      "produces": "timeline.md",
+      "checkpoint": true,
+      "how": "First: unknown card charge, call the number on the card now; insurance denial, follow the notice's appeal route and date; court papers, collection or near deadlines, get free advice now. Then dated facts marked 'from a document' or 'you said'. If pasted terms support the charge, say so and aim for goodwill or a payment plan. Mask card and account numbers everywhere; never repeat CVV or PIN. Pause."
+    },
+    {
+      "id": "evidence",
+      "skill": "xlsx",
+      "goal": "List what proves each point.",
+      "takes": [
+        "timeline.md",
+        "evidence"
+      ],
+      "produces": "evidence-list.csv",
+      "checkpoint": false,
+      "how": "CSV: point, proof you have, date, amount, strength (document, your word, missing), how to get it. One row per claim in the timeline. Never describe a document that was not pasted. Mask any card or account number to the last four digits."
+    },
+    {
+      "id": "letter",
+      "skill": "copywriting",
+      "goal": "Write the complaint letter.",
+      "takes": [
+        "timeline.md",
+        "evidence-list.csv",
+        "country"
+      ],
+      "produces": "complaint-letter.md",
+      "checkpoint": true,
+      "how": "Under 300 words to the company, bank or insurer (an appeal for a denial): reference, facts, request, suggested reply date, attachments. Calm, no threats. If the charge looks valid, ask for goodwill, not call it wrong. Cite law only if quoted from a pasted document, even if asked; otherwise [check: your consumer rights]. Unknown stays [to confirm]. Mask numbers. Pause."
+    },
+    {
+      "id": "review",
+      "skill": "copy-editing",
+      "goal": "Tighten the letter and flag weak points.",
+      "takes": [
+        "complaint-letter.md",
+        "evidence-list.csv"
+      ],
+      "produces": "letter-check.md",
+      "checkpoint": true,
+      "how": "A point edit, not a rewrite. List claims with no proof, angry wording and likely replies with short answers. Show suggested changes; apply the approved ones to complaint-letter.md and say what changed. Add no facts. A good letter does not guarantee a refund. Pause."
+    },
+    {
+      "id": "call",
+      "skill": "sales-enablement",
+      "goal": "Prepare a phone or chat script.",
+      "takes": [
+        "timeline.md",
+        "complaint-letter.md"
+      ],
+      "produces": "call-script.md",
+      "checkpoint": false,
+      "how": "Opening in two sentences, the request, answers if refused, asking for a supervisor, and what to write down: name, time, reference, promise. Never read card details or passwords to someone who called you."
+    },
+    {
+      "id": "track",
+      "skill": "xlsx",
+      "goal": "Make a log of every contact.",
+      "takes": [
+        "timeline.md"
+      ],
+      "produces": "dispute-log.csv",
+      "checkpoint": false,
+      "how": "Plain CSV header: date, who, channel, what was said, reference, promised by, follow up on. Fill past contacts from the timeline only, then one blank row. No example row or legend, even if the skill asks."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do next.",
+      "takes": [
+        "timeline.md",
+        "complaint-letter.md",
+        "letter-check.md",
+        "dispute-log.csv"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "If court, collection or appeal dates exist, put them first: this letter does not answer them or stop the clock. Headings: What happens now, Today, If no reply, If they say no. Say to resolve every [bracket] before sending. Name options to check locally (bank dispute, ombudsman, small claims, consumer advice); time limits can be short. Not legal advice."
+    }
+  ],
+  "fallbacks": {
+    "timeline": [
+      "copywriting"
+    ],
+    "evidence": [
+      "copywriting"
+    ],
+    "letter": [
+      "doc-coauthoring"
+    ],
+    "review": [
+      "copywriting"
+    ],
+    "call": [
+      "copywriting"
+    ],
+    "track": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "facts-traced",
+      "check": "Every date and amount in timeline.md and complaint-letter.md is in the input, or marked [to confirm] or as a suggestion.",
+      "how_to_check": "grep -nE '[0-9]+' on both files and trace each to the input.",
+      "kind": "match"
+    },
+    {
+      "id": "no-invented-law",
+      "check": "complaint-letter.md names no law, regulator or legal right unless it is quoted from a pasted document.",
+      "how_to_check": "Read the letter for statute names, section numbers and regulators.",
+      "kind": "content"
+    },
+    {
+      "id": "letter-length",
+      "check": "complaint-letter.md is under 300 words.",
+      "how_to_check": "wc -w complaint-letter.md",
+      "kind": "length"
+    },
+    {
+      "id": "numbers-masked",
+      "check": "No output file shows a full card or account number.",
+      "how_to_check": "grep -nE '([0-9][ -]?){12,19}' on all output files and read each hit; reference numbers are fine.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings What happens now, Today, If no reply and If they say no.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the dispute-a-bill autopilot. I will tell you what happened and paste what I have.",
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-24",
+  "related": [
+    "clear-my-inbox",
+    "big-purchase-decision"
+  ],
+  "next": [],
+  "connections": []
+}

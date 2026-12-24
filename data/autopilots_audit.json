@@ -1,7 +1,7 @@
 {
- "autopilots": 82,
+ "autopilots": 85,
  "errors": 0,
- "warnings": 155,
+ "warnings": 158,
  "findings": [
   {
    "level": "WARN",
@@ -155,6 +155,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "chase-unpaid-invoices",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "choose-between-job-offers",
    "code": "long-how",
    "message": "step stress-test: how-note is 87 words (over 80)"
@@ -293,6 +299,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "dispute-a-bill",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "financial-model-starter",
    "code": "long-how",
    "message": "step projections: how-note is 122 words (over 80)"
@@ -342,6 +354,12 @@
   {
    "level": "WARN",
    "autopilot": "get-found-locally",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "hire-someone",
    "code": "no-path",
    "message": "in no path in paths.json"
   },
