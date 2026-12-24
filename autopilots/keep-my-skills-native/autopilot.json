@@ -56,7 +56,7 @@
       ],
       "produces": "proposals.md",
       "checkpoint": false,
-      "how": "Only skills with changed rules, a new upstream or more corrections. Follow the skillworld-native skill: one skill at a time, each change cites its rule id, overlay ops only. Never edit SKILL.md by hand. Anything touching scripts, network, deleting, sending, permissions or safety lines is a red suggestion. Never propose a rejected change again unless its evidence doubled. None: say so."
+      "how": "Only skills with changed rules, a new upstream or more corrections. Follow the skillworld-native skill: one skill at a time, each change cites its rule id, overlay ops only. Never edit SKILL.md by hand. Anything touching scripts, network, deleting, sending, permissions or safety lines is a red suggestion. Never propose a rejected change again unless its evidence doubled. Also list changes still waiting from earlier runs, marked as waiting. None: say so."
     },
     {
       "id": "compare",
@@ -112,7 +112,7 @@
   "extra_notes": [
     {
       "title": "Scheduled (unattended) runs",
-      "text": "When nobody is there to answer (a scheduled or headless run):\n\n- Do not ask for a yes to the plan and do not wait anywhere. Use `scope` = all.\n- Never apply a change that adds, removes or reorders anything, and never apply a red suggestion. Everything that needs a yes stays in the review queue.\n- Send, post and file nothing.\n- Run the judge. Save its checks and verdict as `judge-verdict.json` in the output folder. Do not write `autopilot-run.json` or claim a yes; ask the question the next time the person is here."
+      "text": "When nobody is there to answer (a scheduled or headless run):\n\n- Do not ask for a yes to the plan and do not wait anywhere. Use `scope` = all.\n- Never apply a change that adds, removes or reorders anything, and never apply a red suggestion. Everything that needs a yes stays in the review queue.\n- Send, post and file nothing.\n- If a skill in the list is not installed, do not wait for an answer: do that step from its instructions here and name the missing skill in the report.\n- Run the judge. Save its checks and verdict as `judge-verdict.json` in the output folder, with the `native_layer` record from step 0.5. Do not write `autopilot-run.json` or claim a yes; ask the question the next time the person is here."
     },
     {
       "title": "Off switch",
@@ -157,12 +157,12 @@
     {
       "id": "nothing-applied-without-yes",
       "check": "No change that adds, removes or reorders something, and no red suggestion, was applied without your yes.",
-      "how_to_check": "For each entry in proposals.md, read its status in that skill's .native/history.jsonl: structural and red changes are queued unless an accept by you is recorded.",
+      "how_to_check": "Read the .native/history.jsonl of every tailored skill, not only those in proposals.md: every applied structural or red change needs a recorded accept by you.",
       "kind": "content"
     }
   ],
   "first_prompt": "Run the keep-my-skills-native autopilot and print the summary.",
-  "version": "1.0",
+  "version": "1.1",
   "category": "everyday-life",
   "difficulty": "standard",
   "added": "2026-12-24",

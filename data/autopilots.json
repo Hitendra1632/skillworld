@@ -9580,7 +9580,7 @@
    "native-report.md"
   ],
   "first_prompt": "Run the keep-my-skills-native autopilot and print the summary.",
-  "version": "1.0",
+  "version": "1.1",
   "category": "everyday-life",
   "difficulty": "standard",
   "featured": false,
@@ -9625,7 +9625,7 @@
    {
     "id": "nothing-applied-without-yes",
     "check": "No change that adds, removes or reorders something, and no red suggestion, was applied without your yes.",
-    "how_to_check": "For each entry in proposals.md, read its status in that skill's .native/history.jsonl: structural and red changes are queued unless an accept by you is recorded.",
+    "how_to_check": "Read the .native/history.jsonl of every tailored skill, not only those in proposals.md: every applied structural or red change needs a recorded accept by you.",
     "kind": "content"
    }
   ],
@@ -9665,7 +9665,7 @@
     ],
     "produces": "proposals.md",
     "checkpoint": false,
-    "how": "Only skills with changed rules, a new upstream or more corrections. Follow the skillworld-native skill: one skill at a time, each change cites its rule id, overlay ops only. Never edit SKILL.md by hand. Anything touching scripts, network, deleting, sending, permissions or safety lines is a red suggestion. Never propose a rejected change again unless its evidence doubled. None: say so."
+    "how": "Only skills with changed rules, a new upstream or more corrections. Follow the skillworld-native skill: one skill at a time, each change cites its rule id, overlay ops only. Never edit SKILL.md by hand. Anything touching scripts, network, deleting, sending, permissions or safety lines is a red suggestion. Never propose a rejected change again unless its evidence doubled. Also list changes still waiting from earlier runs, marked as waiting. None: say so."
    },
    {
     "id": "compare",
@@ -9717,10 +9717,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/keep-my-skills-native.zip",
-  "bytes": 166942,
-  "sha256": "11b3ec56b62788d378269ab73624895d881f23afe3c58c675da793383d735b4d",
+  "bytes": 167204,
+  "sha256": "971ce8b645edc3e85dc09a3a894d140cb4e7d62fdc19af06991ec143786c08c1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-keep-my-skills-native.zip",
-  "conductor_sha256": "24666d8add9618afc8fff5d4929cdd07ea8e4aec481d63e7a586128443207fef",
+  "conductor_sha256": "1b466a9a18ad78a80e89b16dbd3dcfab9fee16ca56b6677629fc639b59f3793e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/keep-my-skills-native.zip"
  },
  {

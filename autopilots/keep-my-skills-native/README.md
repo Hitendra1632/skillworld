@@ -22,7 +22,7 @@ Every check must hold before the job counts as done:
 - `conflicts-all-queued`: The number of conflicts listed in updates.md equals the number of conflicts waiting in the review queue and the number in native-report.md. Check it by: Count the conflicts in updates.md and native-report.md, then count the conflict entries in the review queue under ~/.skillworld/native/ (change nothing).
 - `report-for-today`: Today's report exists in the native reports folder and lists every change applied or rolled back, or says there were none. Check it by: ls the reports folder for today's local date (date +%F); compare its applied and rolled back entries with rollbacks.md and proposals.md.
 - `signals-redacted`: signals.jsonl holds no unredacted secret. Check it by: Run python3 ~/.claude/skills/skillworld-native/scripts/redact.py --scan ~/.skillworld/native/signals.jsonl; expect 0 findings. A missing file also passes.
-- `nothing-applied-without-yes`: No change that adds, removes or reorders something, and no red suggestion, was applied without your yes. Check it by: For each entry in proposals.md, read its status in that skill's .native/history.jsonl: structural and red changes are queued unless an accept by you is recorded.
+- `nothing-applied-without-yes`: No change that adds, removes or reorders something, and no red suggestion, was applied without your yes. Check it by: Read the .native/history.jsonl of every tailored skill, not only those in proposals.md: every applied structural or red change needs a recorded accept by you.
 
 ## Try it
 
