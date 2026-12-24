@@ -4,7 +4,7 @@
 
 - **Who it's for:** Anyone needing a PDF
 - **You get:** A publication-quality PDF.
-- **Needs:** terminal
+- **Needs:** a terminal
 - **Level:** engineer
 - **Score:** 83.2/100
 
