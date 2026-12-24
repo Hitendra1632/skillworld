@@ -168,16 +168,17 @@
   "source_hash": "6bb90afd0415754e13f353ee5982d13857c14826edbcbdf5f1481fa5563cd56b"
  },
  {
-  "name": "agent-self-evaluation",
-  "one_liner": "Makes Claude grade its own work and show where it fell short.",
-  "who_its_for": "Anyone who wants a second look at AI output before using it",
-  "try_this": "Rate the answer you just gave me and show what's missing.",
-  "you_get": "A 1 to 5 scorecard on five points, with evidence and suggested improvements",
+  "name": "context7-cli",
+  "one_liner": "Use the ctx7 CLI to fetch library documentation and configure Context7 MCP",
+  "who_its_for": "See the description",
+  "try_this": "Use the context7-cli skill to help me with: <your task>",
+  "you_get": "See the skill's description for what it produces.",
   "needs": [
-   "nothing"
+   "code execution"
   ],
-  "level": "beginner",
-  "source_hash": "ae77c0c905720f86a83edbe95659e893904b2f68f1a0972d429ba344eb89618f"
+  "level": "intermediate",
+  "source_hash": "eb77d586b782cdaca22d35e66bfbf54a906a294d6063ec8dd13aab6e7ef7e7f2",
+  "auto": true
  },
  {
   "name": "interactive-portfolio",
@@ -1812,7 +1813,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "1688dcf1e2a16ed362a430415236085786a650b342f985d17caadadb6d2487d3"
+  "source_hash": "1688dcf1e2a16ed362a430415236085786a650b342f985d17caadadb6d2487d3",
+  "stale": true
  },
  {
   "name": "ponytail",

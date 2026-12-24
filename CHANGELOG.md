@@ -2,6 +2,11 @@
 
 ## 2026-12-24
 
+- ➕ entered final set: `upstash/context7::context7-cli`
+- ➖ left final set: `affaan-m/ECC::agent-self-evaluation`
+
+## 2026-12-24
+
 - 5 new skills found upstream
 - ➕ entered final set: `AgriciDaniel/claude-seo::seo-image-gen`
 - ➖ left final set: `AgriciDaniel/claude-seo::seo-ecommerce`

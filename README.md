@@ -765,7 +765,7 @@ _Last updated 2026-12-24 · 8379 skills scored from 97 repos. Full ranking: [LEA
 | [`build-mcp-server`](skills/agents-skills/build-mcp-server) | 89.7 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev/skills/build-mcp-server) | This skill should be used when the user asks to "build an MCP server", "create an MCP", "make an MCP integration", "wrap |
 | [`build-mcp-app`](skills/agents-skills/build-mcp-app) | 88.5 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev/skills/build-mcp-app) | This skill should be used when the user wants to build an "MCP app", add "interactive UI" or "widgets" to an MCP server, |
 | [`build-mcpb`](skills/agents-skills/build-mcpb) | 87.7 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev/skills/build-mcpb) | This skill should be used when the user wants to "package an MCP server", "bundle an MCP", "make an MCPB", "ship a local |
-| [`agent-self-evaluation`](skills/agents-skills/agent-self-evaluation) | 86.4 | [affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/skills/agent-self-evaluation) | Use after completing any non-trivial task. The agent self-rates its output on 5 axes — accuracy, completeness, clarity,  |
+| [`context7-cli`](skills/agents-skills/context7-cli) | 86.7 | [upstash/context7](https://github.com/upstash/context7/tree/master/skills/context7-cli) | Use the ctx7 CLI to fetch library documentation and configure Context7 MCP. Activate when the user mentions "ctx7" or "c |
 
 </details>
 
