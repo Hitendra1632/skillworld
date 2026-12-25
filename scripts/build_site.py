@@ -864,11 +864,12 @@ def main():
         if os.path.exists(src):
             os.makedirs(os.path.join(SITE, "scout", ad), exist_ok=True); shutil.copy(src, os.path.join(SITE, "scout", ad, "instructions.md"))
     os.makedirs(os.path.join(SITE, "downloads", "simple"))
-    for job in [j for j in SP.jobs() if any(r["slug"] == j["slug"] for r in autopilots)]:
-        for ext, src in ((".zip", job["slug"] + ".zip"), (".txt", "paste.txt")):
-            p_ = os.path.join(ROOT, "dist", "portable", job["slug"], src)
+    for rc in autopilots:
+        for ext, src in ((".zip", rc["slug"] + ".zip"), (".txt", "paste.txt")):
+            p_ = os.path.join(ROOT, "dist", "portable", rc["slug"], src)
+            if ext == ".zip" and not os.path.exists(p_): continue   # a licence does not allow changes
             assert os.path.exists(p_), f"{src} is missing: run scripts/build_portable.py first"
-            dst = os.path.join(SITE, "downloads", "simple", job["slug"] + ext); shutil.copy(p_, dst); sums.append((sha(dst), f"simple/{job['slug']}{ext}"))
+            dst = os.path.join(SITE, "downloads", "simple", rc["slug"] + ext); shutil.copy(p_, dst); sums.append((sha(dst), f"simple/{rc['slug']}{ext}"))
     open(os.path.join(SITE, "downloads", "checksums.txt"), "w").write("".join(f"{h}  {n}\n" for h, n in sorted(sums, key=lambda x: x[1])))
 
     # --- skills.json for client-side search ---
@@ -1026,6 +1027,7 @@ def main():
     by_name = {}
     for r in recs: by_name.setdefault(r["name"], r)
     skills_by_name = {s["name"]: s for s in win}
+    every_job = SP.all_jobs(autopilots)
     for rc in autopilots:
         root = "../../"
         flow_h = autopilot_flow(rc, root, by_name)
@@ -1065,17 +1067,16 @@ def main():
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">How did it go?</h3><p class="note"><a href="{REPO}/issues/new?template=autopilot-feedback.yml">Tell us how it went</a> · <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a></p></div></aside></div>
 {ex_h}<p class="note" style="margin:30px 0 60px">Want suggestions like this automatically? <a href="{root}browse.html#scout">Get Skill Scout</a>.</p></div>"""
-        job = next((j for j in SP.jobs() if j["slug"] == rc["slug"]), None)
-        if job:
-            top = SP.autopilot_top(rc, job, root)
-            bad = SP.plain_words(top)
-            assert not bad, f"engineer words at the top of {rc['slug']}: {bad}"
-            a_, b_ = body.index('<div class="sp-head">'), body.index('<div class="sp-grid">')
-            dev = body[a_:b_].replace(f'<h1>{E(rc["title"])}</h1>', "")
-            body = (body[:a_] + f'<div class="simple"><!--top-->{top}<!--/top--></div>'
-                    + body[b_:].replace('<p class="note" style="margin:30px 0 60px">', f'<details class="more dev"><summary>For developers</summary>{dev}</details><p class="note" style="margin:30px 0 60px">'))
+        job = every_job[rc["slug"]]
+        top = SP.autopilot_top(rc, job, root)
+        bad = SP.plain_words(top)
+        assert not bad, f"engineer words at the top of {rc['slug']}: {bad}"
+        a_, b_ = body.index('<div class="sp-head">'), body.index('<div class="sp-grid">')
+        dev = body[a_:b_].replace(f'<h1>{E(rc["title"])}</h1>', "")
+        body = (body[:a_] + f'<div class="simple"><!--top-->{top}<!--/top--></div>'
+                + body[b_:].replace('<p class="note" style="margin:30px 0 60px">', f'<details class="more dev"><summary>For developers</summary>{dev}</details><p class="note" style="margin:30px 0 60px">'))
         d = os.path.join(SITE, "autopilots", rc["slug"]); os.makedirs(d)
-        open(os.path.join(d, "index.html"), "w").write(page(f'{rc["title"]} autopilot · skillworld', rc["one_liner"], body, root, f'autopilots/{rc["slug"]}/', bare=bool(job)))
+        open(os.path.join(d, "index.html"), "w").write(page(f'{rc["title"]} autopilot · skillworld', rc["one_liner"], body, root, f'autopilots/{rc["slug"]}/', bare=True))
 
     # --- section pages ---
     for sid, title, helptxt, rs in secs:

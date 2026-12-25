@@ -2610,18 +2610,6 @@
   "source_hash": "d3bbeb19bc0e81e197d74806fba15e0a5f5694a0cdf33f0a2348bffe8472a27b"
  },
  {
-  "name": "ffmpeg-skill",
-  "one_liner": "Edits video and audio on your own computer with FFmpeg.",
-  "who_its_for": "Creators editing recordings, reels and shorts",
-  "try_this": "Cut <video file> into a 9:16 clip with captions and loudness fixed for YouTube.",
-  "you_get": "Edited video and audio files with checks on the result",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "ccb0433ac93008d8d32635306341c662cb84b77eb5016bdd8a7e16b4805d4a4b"
- },
- {
   "name": "autoclip",
   "one_liner": "Turns a long video or link into short clips, covers and post text.",
   "who_its_for": "Creators repurposing talks, podcasts and lectures",
@@ -2633,6 +2621,19 @@
   ],
   "level": "engineer",
   "source_hash": "7f01ad2efdd8d69c6304dc0e396cfbeb4e928b257259277f7402b0ec6222cd6a"
+ },
+ {
+  "name": "ffmpeg-skill",
+  "one_liner": "Edits video and audio on your own computer with FFmpeg.",
+  "who_its_for": "Creators editing recordings, reels and shorts",
+  "try_this": "Cut <video file> into a 9:16 clip with captions and loudness fixed for YouTube.",
+  "you_get": "Edited video and audio files with checks on the result",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "ccb0433ac93008d8d32635306341c662cb84b77eb5016bdd8a7e16b4805d4a4b",
+  "stale": true
  },
  {
   "name": "jetpack-compose-performance",

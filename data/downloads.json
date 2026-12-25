@@ -4518,7 +4518,7 @@
   "too_large": false,
   "zip_file": "dist/zips/ponytail-review.zip",
   "bytes": 3905,
-  "sha256": "2344a62a1b29004b88b109e8c7d482d011069bea5e5c1fc66e5dd97013ee1770",
+  "sha256": "3867c4a18d2dfda0d04f4e328c0c411091cedd30b56c9039dd75cf118c1d47de",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ponytail-review.zip"
  },
  {
@@ -4912,8 +4912,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/app-store-screenshots.zip",
-  "bytes": 5599279,
-  "sha256": "a2e4893e1f31eb251aef96fa6eb53695338ee99631f87dbb8d092963e4b839a7",
+  "bytes": 5599887,
+  "sha256": "a076d0dfba79a93fc92ea9909c03396e21a025a7885efc6762fee06857e4c496",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-screenshots.zip"
  },
  {
@@ -5376,20 +5376,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/context-budget.zip"
  },
  {
-  "name": "ffmpeg-skill",
-  "zip_name": "ffmpeg-skill",
-  "vertical": "media",
-  "folder": "skills/media/ffmpeg-skill",
-  "score": 76.0,
-  "repo": "kajisho5/ffmpeg-skill",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/ffmpeg-skill.zip",
-  "bytes": 8434,
-  "sha256": "c78198c40df855a5c1adc20306034910613977f4b7f4b615fc7cc79338de1aac",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ffmpeg-skill.zip"
- },
- {
   "name": "handoff",
   "zip_name": "handoff",
   "vertical": "engineering",
@@ -5399,8 +5385,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/handoff.zip",
-  "bytes": 2242,
-  "sha256": "2d3840b23bc7ee2ab6d3bac34e0741bb1c66df908ee453adedc2b1a1dc87a123",
+  "bytes": 2243,
+  "sha256": "3236f21f58567fc0772a5bf6aa7fce39cc74676bf469cdf59ad70245eee2b711",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/handoff.zip"
  },
  {
@@ -5442,7 +5428,7 @@
   "too_large": false,
   "zip_file": "dist/zips/grill-me.zip",
   "bytes": 1707,
-  "sha256": "00db5390d0e504c55c4429b006236cb19ba4c82c4666302ec20d74d4ca5456e3",
+  "sha256": "ccd29d4df97c2e736c1d9829af4b2660d9746170cfd7e28ecafb72c4d31f7d0d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/grill-me.zip"
  },
  {
@@ -5470,7 +5456,7 @@
   "too_large": false,
   "zip_file": "dist/zips/autoclip.zip",
   "bytes": 11224,
-  "sha256": "998239ecd8efbba17596f815264194aecc5f5dbbbb4a487fa9504045f99a39bd",
+  "sha256": "c6f00e684a5cfa372772d66ae97cec5a43fecdc86abdfa9429a1fd95883b888b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/autoclip.zip"
  },
  {
@@ -5586,17 +5572,31 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-email-writer.zip"
  },
  {
+  "name": "ffmpeg-skill",
+  "zip_name": "ffmpeg-skill",
+  "vertical": "media",
+  "folder": "skills/media/ffmpeg-skill",
+  "score": 66.0,
+  "repo": "kajisho5/ffmpeg-skill",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/ffmpeg-skill.zip",
+  "bytes": 4364,
+  "sha256": "a69f5d717bb68ac816a353b6e45b42cb3beb27f6e93f01124daf637ec5d6ba4e",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ffmpeg-skill.zip"
+ },
+ {
   "name": "job-research",
   "zip_name": "job-research",
   "vertical": "career",
   "folder": "skills/career/job-research",
-  "score": 64.9,
+  "score": 64.8,
   "repo": "ArsenOria/tau-job-research-skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/job-research.zip",
   "bytes": 6844,
-  "sha256": "2b061e2866f3fe05357ead0829eaca74ecbfad7c14dbb887609161510da9ace1",
+  "sha256": "2c199c6b8a7fd20b2106e3c321e9383ae564b8b4c0bfb253ec77ca3e459eaba8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/job-research.zip"
  },
  {
@@ -5618,13 +5618,13 @@
   "zip_name": "job-search-brief",
   "vertical": "career",
   "folder": "skills/career/job-search-brief",
-  "score": 49.7,
+  "score": 49.6,
   "repo": "ArsenOria/tau-job-research-skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/job-search-brief.zip",
   "bytes": 3071,
-  "sha256": "89402749b6e547a6044045454961b0157a32b04f032932ee439166aa5e7cd022",
+  "sha256": "5393a918f0b8fa3941334918f0001654d7142aa55c7c336d2f2dd954da24e9cd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/job-search-brief.zip"
  },
  {

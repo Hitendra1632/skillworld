@@ -29,7 +29,20 @@ if(tb)tb.addEventListener('click',function(){var d=root.getAttribute('data-theme
 var names={claude:'Claude',gemini:'Gemini','chatgpt-work':'ChatGPT','chatgpt-personal':'ChatGPT',other:'your AI',none:'your AI'};
 var urls={claude:'https://claude.ai/new',gemini:'https://gemini.google.com/app','chatgpt-work':'https://chatgpt.com/','chatgpt-personal':'https://chatgpt.com/'};
 var job=(/[?&]job=([a-z0-9-]+)/.exec(location.search)||[])[1]||'';
-if(job&&!$('.jobgo[data-job="'+job+'"]'))job='';
+var others=$('#jobs')?JSON.parse($('#jobs').textContent):{};
+function known(j){return !!(others[j]||$('.jobgo[data-job="'+j+'"]'))}
+/* the shared block takes the name, the message and the file of whichever other job was picked */
+function fill(){
+  var o=others[job];if(!o)return;
+  var g=$('.jobgo[data-job="any"]'),t=$('textarea',g),b=$('[data-paste]',g),want=job;
+  $('h2',g).textContent=o.button;$('.lead',g).textContent=o.sentence;$('.codenote',g).hidden=!o.code;
+  $('.seeit',g).href='autopilots/'+job+'/';
+  $$('a[data-file]',g).forEach(function(a){a.href='downloads/simple/'+job+'.zip';a.closest('details').hidden=!o.upload});
+  t.value='';b.disabled=true;b.textContent='Getting the message…';
+  fetch('downloads/simple/'+job+'.txt').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){if(job!==want)return;t.value=x;b.disabled=false;b.textContent='Copy the message'})
+    .catch(function(){b.textContent='Could not get the message. Reload the page.'});
+}
+if(job&&!known(job))job='';
 var ai=store.get('ai');if(ai&&!names[ai])ai=null;
 app.classList.add('js');
 
@@ -40,8 +53,9 @@ function show(screen){
   window.scrollTo(0,0);
 }
 function go(){
+  var shown=others[job]?'any':job;fill();
   $$('.jobgo',app).forEach(function(g){
-    g.hidden=g.getAttribute('data-job')!==job;
+    g.hidden=g.getAttribute('data-job')!==shown;
     $$('.keep',g).forEach(function(k){k.hidden=k.getAttribute('data-pid')!==ai});
     $$('.ainame',g).forEach(function(n){n.textContent=names[ai]||'your AI'});
     $$('a.open',g).forEach(function(a){a.hidden=!urls[ai];if(urls[ai]){a.href=urls[ai];a.textContent=' ('+urls[ai].replace('https://','').split('/')[0]+')'}});

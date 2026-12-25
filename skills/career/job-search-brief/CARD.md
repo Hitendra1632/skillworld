@@ -6,7 +6,7 @@
 - **You get:** A short brief: titles, search words, deal-breakers and unknowns.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 49.7/100
+- **Score:** 49.6/100
 
 **Try this in Claude:**
 
