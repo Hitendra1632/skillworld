@@ -6,7 +6,7 @@
 - **You get:** A small code fix, checked on the device, with a regression test.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 82.2/100
+- **Score:** 82.3/100
 
 **Try this in Claude:**
 

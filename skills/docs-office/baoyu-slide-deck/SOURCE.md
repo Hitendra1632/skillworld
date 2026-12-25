@@ -4,6 +4,6 @@ Vendored by skillworld from **[JimLiu/baoyu-skills](https://github.com/JimLiu/ba
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **84.8** | 17.3/25 | 9.4/10 | 15/15 | 26.0/30 | 15/15 | 2/5 |
+| **84.7** | 17.3/25 | 9.4/10 | 15/15 | 26.0/30 | 15/15 | 2/5 |
 
 Rank 7 in Documents & Office. Beat 0 similar skill(s).

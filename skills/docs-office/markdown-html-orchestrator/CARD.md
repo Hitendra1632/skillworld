@@ -6,7 +6,7 @@
 - **You get:** A single-file interactive HTML page.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 82.7/100
+- **Score:** 82.6/100
 
 **Try this in Claude:**
 

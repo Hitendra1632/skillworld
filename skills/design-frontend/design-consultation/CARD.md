@@ -6,7 +6,7 @@
 - **You get:** A design system proposal with font and color previews.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 86.2/100
+- **Score:** 86.3/100
 
 **Try this in Claude:**
 

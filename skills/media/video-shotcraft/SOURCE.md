@@ -4,6 +4,6 @@ Vendored by skillworld from **[Vincentwei1021/video-shotcraft](https://github.co
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **78.3** | 17.3/25 | 10.0/10 | 13/15 | 21.0/30 | 15/15 | 2/5 |
+| **78.4** | 17.4/25 | 10.0/10 | 13/15 | 21.0/30 | 15/15 | 2/5 |
 
-Rank 27 in Media, Video & Audio. Beat 0 similar skill(s).
+Rank 26 in Media, Video & Audio. Beat 0 similar skill(s).

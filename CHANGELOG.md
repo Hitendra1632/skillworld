@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25
+
+- 5 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-image-gen`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+
 ## 2026-12-25 (Build 5)
 
 Three new autopilots: audit your ads, refresh your website, and build a page that matches a design.

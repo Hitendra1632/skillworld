@@ -6,7 +6,7 @@
 - **You get:** A written plan, a dry run, a cost check and results beside a baseline.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 87.2/100
+- **Score:** 87.3/100
 
 **Try this in Claude:**
 

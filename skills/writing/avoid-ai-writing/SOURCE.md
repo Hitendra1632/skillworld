@@ -10,5 +10,5 @@ Rank 9 in Writing & Content. Beat 2 similar skill(s).
 
 Also considered:
 
-- avoid-ai-writing (conorbronsdon/avoid-ai-writing) — 77.3
+- avoid-ai-writing (conorbronsdon/avoid-ai-writing) — 77.4
 - avoid-ai-writing (davila7/claude-code-templates) — 72.0

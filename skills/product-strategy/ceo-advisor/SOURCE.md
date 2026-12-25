@@ -10,4 +10,4 @@ Rank 14 in Product & Business. Beat 1 similar skill(s).
 
 Also considered:
 
-- ceo-advisor (alirezarezvani/claude-skills) — 73.7
+- ceo-advisor (alirezarezvani/claude-skills) — 73.6

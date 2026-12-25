@@ -10,4 +10,4 @@ Rank 15 in Product & Business. Beat 1 similar skill(s).
 
 Also considered:
 
-- product-manager-toolkit (alirezarezvani/claude-skills) — 82.7
+- product-manager-toolkit (alirezarezvani/claude-skills) — 82.6

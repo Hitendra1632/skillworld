@@ -14,4 +14,4 @@ Also considered:
 - prompt-engineer (davila7/claude-code-templates) — 72.2
 - prompt-engineering-patterns (davila7/claude-code-templates) — 80.0
 - prompt-engineering (davila7/claude-code-templates) — 79.0
-- prompt-engineer-toolkit (alirezarezvani/claude-skills) — 78.7
+- prompt-engineer-toolkit (alirezarezvani/claude-skills) — 78.6

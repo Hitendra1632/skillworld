@@ -10,4 +10,4 @@ Rank 15 in Data, AI & ML. Beat 1 similar skill(s).
 
 Also considered:
 
-- rag-architect (alirezarezvani/claude-skills) — 82.7
+- rag-architect (alirezarezvani/claude-skills) — 82.6

@@ -6,7 +6,7 @@
 - **You get:** A post-deploy health check report.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 87.2/100
+- **Score:** 87.3/100
 
 **Try this in Claude:**
 

@@ -1,16 +1,16 @@
 # context7-cli
 
-**Use the ctx7 CLI to fetch library documentation and configure Context7 MCP**
+**Looks up current documentation for code libraries from your command line.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Developers who need up-to-date library instructions
+- **You get:** Relevant documentation pages and code examples
+- **Needs:** a terminal
+- **Level:** engineer
 - **Score:** 86.7/100
 
 **Try this in Claude:**
 
-> Use the context7-cli skill to help me with: <your task>
+> Use ctx7 to find the current docs for <library> about <task>.
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 

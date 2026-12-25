@@ -12,4 +12,4 @@ Also considered:
 
 - seo-audit (AgriciDaniel/claude-seo) — 83.9
 - seo-audit (davila7/claude-code-templates) — 74.0
-- seo-audit (alirezarezvani/claude-skills) — 77.7
+- seo-audit (alirezarezvani/claude-skills) — 77.6

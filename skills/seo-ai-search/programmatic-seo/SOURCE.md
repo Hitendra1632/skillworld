@@ -12,4 +12,4 @@ Also considered:
 
 - seo-programmatic (AgriciDaniel/claude-seo) — 83.9
 - programmatic-seo (davila7/claude-code-templates) — 76.0
-- programmatic-seo (alirezarezvani/claude-skills) — 82.7
+- programmatic-seo (alirezarezvani/claude-skills) — 82.6

@@ -6,7 +6,7 @@
 - **You get:** A list of design, font and accessibility issues with fixes.
 - **Needs:** nothing
 - **Level:** engineer
-- **Score:** 77.5/100
+- **Score:** 77.4/100
 
 **Try this in Claude:**
 

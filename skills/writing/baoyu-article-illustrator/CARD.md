@@ -6,7 +6,7 @@
 - **You get:** Generated illustrations placed in your article.
 - **Needs:** api-key, terminal
 - **Level:** engineer
-- **Score:** 84.8/100
+- **Score:** 84.7/100
 
 **Try this in Claude:**
 

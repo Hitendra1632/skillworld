@@ -6,7 +6,7 @@
 - **You get:** An updated debug bridge.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 83.2/100
+- **Score:** 83.3/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** A rendered product video built from real page captures, with sound design
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 78.3/100
+- **Score:** 78.4/100
 
 **Try this in Claude:**
 

@@ -4,6 +4,6 @@ Vendored by skillworld from **[alirezarezvani/claude-skills](https://github.com/
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **79.7** | 8.8/25 | 9.9/10 | 15/15 | 27.0/30 | 15/15 | 4/5 |
+| **79.6** | 8.8/25 | 9.8/10 | 15/15 | 27.0/30 | 15/15 | 4/5 |
 
 Rank 3 in Robotics & Hardware. Beat 0 similar skill(s).

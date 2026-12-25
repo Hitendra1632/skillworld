@@ -6,7 +6,7 @@
 - **You get:** Saved deployment settings for later deploys.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 87.2/100
+- **Score:** 87.3/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** HTML and CSS whose text reflows as the screen size changes.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 87.0/100
+- **Score:** 87.1/100
 
 **Try this in Claude:**
 

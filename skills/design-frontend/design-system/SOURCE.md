@@ -12,4 +12,4 @@ Also considered:
 
 - design-system-patterns (wshobson/agents) — 86.1
 - design-system (affaan-m/ECC) — 75.6
-- design-system (alirezarezvani/claude-skills) — 82.7
+- design-system (alirezarezvani/claude-skills) — 82.6

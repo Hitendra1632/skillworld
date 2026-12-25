@@ -6,4 +6,4 @@ Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tre
 |---|---|---|---|---|---|---|
 | **76.6** | 12.4/25 | 10.0/10 | 15/15 | 20.2/30 | 15/15 | 4/5 |
 
-Rank 5 in Finance & Legal. Beat 0 similar skill(s).
+Rank 6 in Finance & Legal. Beat 0 similar skill(s).

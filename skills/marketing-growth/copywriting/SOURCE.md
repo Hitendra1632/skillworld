@@ -11,4 +11,4 @@ Rank 7 in Marketing & Growth. Beat 2 similar skill(s).
 Also considered:
 
 - copywriting (davila7/claude-code-templates) — 79.0
-- copywriting (alirezarezvani/claude-skills) — 82.7
+- copywriting (alirezarezvani/claude-skills) — 82.6
