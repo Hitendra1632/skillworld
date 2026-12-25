@@ -9,7 +9,7 @@ Take a product from launch plan and pricing through legal drafts, outreach, winn
 
 ## Step 0: connect once (optional)
 
-Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: GitHub (`github`), Google Drive (`google-drive`), Stripe (`stripe`), Google Analytics (`google-analytics`), HubSpot (`hubspot`), Gmail (`gmail`), Zoom or Google Meet transcripts (`call-transcripts`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
+Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: GitHub (`github`), Stripe (`stripe`), Google Analytics (`google-analytics`), Google Drive (`google-drive`), HubSpot (`hubspot`), Gmail (`gmail`), Zoom or Google Meet transcripts (`call-transcripts`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
 
 **Step 0.5, your way of working:** follow each autopilot's step 0.5; `known_inputs` and `output_dir` carry across stages.
 
@@ -65,12 +65,12 @@ flowchart TD
 
 ## Stages
 
-1. **launch-a-product: Plan the launch.** Feed `product_brief` to product_brief. Ask for known_competitors, target_timeline and price_idea; never invent.
+1. **launch-a-product: Plan the launch.** Feed `product_brief` to product_brief. Ask for price_idea and target_timeline; never invent.
    - run the **Launch a product** autopilot (skill `autopilot-launch-a-product`)
-   Save: positioning.md, competitors.md, landing-page-copy.md into `./launch-and-sell-end-to-end/launch-a-product/` (for a repeating or looping stage, `launch-a-product-<run number>/`).
+   Save: positioning.md, landing-page-copy.md, launch.html into `./launch-and-sell-end-to-end/launch-a-product/` (for a repeating or looping stage, `launch-a-product-<run number>/`).
    **Judge checks** (`autopilot-judge`, before the gate): `files-saved`: Saved files are not empty. Check it by: Run wc -c. `launch-a-product-passed`: Autopilot verdict is PASS. Check it by: Read autopilot-run.json.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (set the price)?" and wait for an answer. continue goes to `pricing-page`; revise goes to `launch-a-product`; skip the next one goes to `website-legal-pages`.
-2. **pricing-page: Set the price.** Feed `product_brief` to product_brief and priced rivals from launch-a-product/competitors.md (checked by the person) to competitor_prices. Ask for customers, feedback and traffic; never invent.
+2. **pricing-page: Set the price.** Feed `product_brief` to product_brief and any priced rivals the person names to competitor_prices. Ask for customers, feedback and traffic; never invent.
    - run the **Build a pricing page from scratch** autopilot (skill `autopilot-pricing-page`)
    Save: pricing-plan.md, pricing-page-copy.md into `./launch-and-sell-end-to-end/pricing-page/` (for a repeating or looping stage, `pricing-page-<run number>/`).
    **Judge checks** (`autopilot-judge`, before the gate): `files-saved`: Saved files are not empty. Check it by: Run wc -c. `pricing-page-passed`: Autopilot verdict is PASS. Check it by: Read autopilot-run.json.

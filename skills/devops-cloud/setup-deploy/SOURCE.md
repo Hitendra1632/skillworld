@@ -6,4 +6,4 @@ Vendored by skillworld from **[garrytan/gstack](https://github.com/garrytan/gsta
 |---|---|---|---|---|---|---|
 | **87.3** | 20.3/25 | 10.0/10 | 15/15 | 23.0/30 | 15/15 | 4/5 |
 
-Rank 7 in DevOps & Cloud. Beat 0 similar skill(s).
+Rank 9 in DevOps & Cloud. Beat 0 similar skill(s).

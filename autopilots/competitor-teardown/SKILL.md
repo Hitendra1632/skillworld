@@ -45,6 +45,7 @@ Note the `rule` id of each change you applied. At the end, write `native_layer` 
 ## Reuse earlier work
 
 Before asking for inputs, check whether these files from an earlier autopilot already exist. If so, offer to use them instead of asking again (the person decides):
+- `./launch-a-product-output/positioning.md` can serve as `my_product`
 - `./validate-an-idea-output/competitors.md` can serve as `competitors`
 ## Talking to the person
 

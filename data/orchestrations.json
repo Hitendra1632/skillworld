@@ -286,7 +286,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/build-software-end-to-end-workflow.zip",
   "bytes": 989950,
-  "sha256": "0bb2ec8bc4b7dd306b14b7b1287c3b474ffb2358ec95c7c6826cea6ad5f947ac",
+  "sha256": "d654b7f3b8c406d73bae9656b72d23234e90b82d5f58f4a28409a76e13617c8e",
   "conductor_zip": "dist/flows/conductors/flow-build-software-end-to-end.zip",
   "conductor_sha256": "3452c4fe163d30a94fb6c80d6777c6e74ebf62b8eace94683bd7aeca79605cf1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/build-software-end-to-end-workflow.zip"
@@ -442,7 +442,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/codebase-health-workflow.zip",
   "bytes": 737406,
-  "sha256": "c607329c7c892b3b89873e7191515de743c524a63c3ab90c62ab8dcf99515fe6",
+  "sha256": "b44fc4cdea17b22248260f5b91fd52f2548d921b75905b0698beda5601b72515",
   "conductor_zip": "dist/flows/conductors/flow-codebase-health.zip",
   "conductor_sha256": "077308879985cd27d7671c00715d7fabf8bbac83e6a67891cca78935a4beb365",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/codebase-health-workflow.zip"
@@ -586,7 +586,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/content-engine-workflow.zip",
   "bytes": 633425,
-  "sha256": "cdc9e31d15b97fe069d045ef6ff745f5a2a0da6415920290cee235618c53cb9b",
+  "sha256": "8e1160f1bf51dc4232dd246591e98e66889c072eecbb4a9cee4e4280ea7009ab",
   "conductor_zip": "dist/flows/conductors/flow-content-engine.zip",
   "conductor_sha256": "1a1ea631daa114d458193aa984eb62fdbbd938a95515d6610b3f6e9700bc10ef",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-engine-workflow.zip"
@@ -772,8 +772,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/first-ten-customers-workflow.zip",
-  "bytes": 519903,
-  "sha256": "a810419e623331134242bdf1ea88dccff32a1f294bc3424f759dd4a1e78d238d",
+  "bytes": 519911,
+  "sha256": "24570cc34a484a6fd823bc8610fcc7e3a911e7dabf5edc73d5cd48d059bf7d5a",
   "conductor_zip": "dist/flows/conductors/flow-first-ten-customers.zip",
   "conductor_sha256": "f51e579571f2e7d39a9296d9bfde83bd7e4888d8cd5f3904b282288fb23bb691",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/first-ten-customers-workflow.zip"
@@ -938,8 +938,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/freelance-launch-workflow.zip",
-  "bytes": 3268483,
-  "sha256": "852432c647a79d67547b64b548d5640e605cbf89d71427c6c78f94350b30999f",
+  "bytes": 3268491,
+  "sha256": "c254f5c993fa2e61c8ddedb82ae0b191632a0cec429e9428ad7bd34ae9fbe1a2",
   "conductor_zip": "dist/flows/conductors/flow-freelance-launch.zip",
   "conductor_sha256": "4a61d587390eddf185b7e2c76ae3f0523b1f7bbae91872ddbb75fe6976969fee",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/freelance-launch-workflow.zip"
@@ -1113,7 +1113,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/from-prototype-to-production-workflow.zip",
   "bytes": 6652389,
-  "sha256": "6deb38e9762790dcb01daa9a420b244b8ed80d13c2b47ae26c3a7193ff5061a1",
+  "sha256": "2cf3c970260e05cf23c84009bf56d92d6860240193985fc2bb4431ffb8a9451f",
   "conductor_zip": "dist/flows/conductors/flow-from-prototype-to-production.zip",
   "conductor_sha256": "6c89e8883c1a1a52bee5430649799b128fbdc86263fa5b08e0ddfdae43d5cd91",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/from-prototype-to-production-workflow.zip"
@@ -1317,7 +1317,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/idea-to-shipped-app-workflow.zip",
   "bytes": 208009,
-  "sha256": "c580424e7144b4567cc4fa9fdae8ceaf8c65551fd1e3fb349e38c2d60ae8e0d1",
+  "sha256": "e06eff7970ccb40c7cdf84dda7e55fee7c1eadf8b238d55eadeb46faa2c5767b",
   "conductor_zip": "dist/flows/conductors/flow-idea-to-shipped-app.zip",
   "conductor_sha256": "d7d6051ef2d9eb11e0db323b20663bb9f0549223a855867625a6d9fdd54548cb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-shipped-app-workflow.zip"
@@ -1344,7 +1344,7 @@
    {
     "id": "launch-a-product",
     "title": "Plan the launch",
-    "goal": "Feed `product_brief` to product_brief. Ask for known_competitors, target_timeline and price_idea; never invent.",
+    "goal": "Feed `product_brief` to product_brief. Ask for price_idea and target_timeline; never invent.",
     "run": [
      {
       "autopilot": "launch-a-product"
@@ -1352,8 +1352,8 @@
     ],
     "saves": [
      "positioning.md",
-     "competitors.md",
-     "landing-page-copy.md"
+     "landing-page-copy.md",
+     "launch.html"
     ],
     "done_when": [
      {
@@ -1379,7 +1379,7 @@
    {
     "id": "pricing-page",
     "title": "Set the price",
-    "goal": "Feed `product_brief` to product_brief and priced rivals from launch-a-product/competitors.md (checked by the person) to competitor_prices. Ask for customers, feedback and traffic; never invent.",
+    "goal": "Feed `product_brief` to product_brief and any priced rivals the person names to competitor_prices. Ask for customers, feedback and traffic; never invent.",
     "run": [
      {
       "autopilot": "pricing-page"
@@ -1552,19 +1552,17 @@
    "case-study-from-transcript"
   ],
   "skills": [
-   "idea-refine",
-   "competitive-landscape",
    "product-marketing",
-   "launch",
    "copywriting",
+   "frontend-design",
+   "launch",
    "social",
-   "pptx",
+   "copy-editing",
    "pricing",
    "offers",
    "ab-testing",
    "doc-coauthoring",
    "privacy-policy",
-   "copy-editing",
    "customer-research",
    "sales-enablement",
    "docx",
@@ -1579,19 +1577,17 @@
    "autopilots/autopilot-case-study-from-transcript",
    "autopilots/autopilot-judge",
    "autopilots/autopilot-connect",
-   "idea-refine",
-   "competitive-landscape",
    "product-marketing",
-   "launch",
    "copywriting",
+   "frontend-design",
+   "launch",
    "social",
-   "pptx",
+   "copy-editing",
    "pricing",
    "offers",
    "ab-testing",
    "doc-coauthoring",
    "privacy-policy",
-   "copy-editing",
    "customer-research",
    "sales-enablement",
    "docx",
@@ -1601,10 +1597,10 @@
   "has_example": false,
   "sensitive": true,
   "zip_file": "dist/flows/launch-and-sell-end-to-end-workflow.zip",
-  "bytes": 904380,
-  "sha256": "d9c5164affe6a40a4e7d6d4f9f9aade385f73c39f59ea5ac9162e620666fa624",
+  "bytes": 693703,
+  "sha256": "9c63b96cfb8b87680377b8ae5bc2d22bde4be9c92051d08c941a8dcf3d719a93",
   "conductor_zip": "dist/flows/conductors/flow-launch-and-sell-end-to-end.zip",
-  "conductor_sha256": "4a59545e4192ee6ac6e68704a94c09e919bd8e239dc7a3a1f043416098e81d09",
+  "conductor_sha256": "cdbd92f708903c0fbafb357c46153eeeb0e5ef252c9e1f78b9cb0035c38d58bd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-and-sell-end-to-end-workflow.zip"
  },
  {
@@ -1851,8 +1847,8 @@
   "has_example": false,
   "sensitive": false,
   "zip_file": "dist/flows/market-and-grow-end-to-end-workflow.zip",
-  "bytes": 737980,
-  "sha256": "b6748eacd4420f87385e1ff00a0be247288a8c463fe883fff72fdb523d6ab4fb",
+  "bytes": 737979,
+  "sha256": "fd786a3e93fc8134386120ffaa8af7e9c7043be86f46ed8d93353ac6d6c4436d",
   "conductor_zip": "dist/flows/conductors/flow-market-and-grow-end-to-end.zip",
   "conductor_sha256": "1eb1eb3d879c696381c754f76a44958808a676a9956c4de15d9168c077a255c1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/market-and-grow-end-to-end-workflow.zip"
@@ -2021,8 +2017,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/raise-a-seed-round-workflow.zip",
-  "bytes": 694133,
-  "sha256": "9bf8e027785b9889bc0690a4db321e01d89c0049b2cbdabe1b75606e22ee4f54",
+  "bytes": 694206,
+  "sha256": "ca3c2057b7f0b0d0d1bb8af396e55ac26ce6a77c335066e020fcd7d8f5b7f489",
   "conductor_zip": "dist/flows/conductors/flow-raise-a-seed-round.zip",
   "conductor_sha256": "ef641c9efc89e74e55a365a22ffb1d4e9902b13bd422fc15a798d04e50cad2c7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/raise-a-seed-round-workflow.zip"
@@ -2235,7 +2231,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/run-in-production-end-to-end-workflow.zip",
   "bytes": 948046,
-  "sha256": "b2e9f8afe2cd054139123eee81b0db31718672980f9ed163975f3c210165a309",
+  "sha256": "50cf1d7b8242d6421394d9d666009af0dcede3132b50191a25c4db8fb6ae6b55",
   "conductor_zip": "dist/flows/conductors/flow-run-in-production-end-to-end.zip",
   "conductor_sha256": "451b6220bbc464aa711975257e5584b0e7c82da79c38810d98dbbe417f1291c9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-in-production-end-to-end-workflow.zip"
@@ -2407,8 +2403,8 @@
   "has_example": false,
   "sensitive": false,
   "zip_file": "dist/flows/ship-mobile-apps-end-to-end-workflow.zip",
-  "bytes": 5924655,
-  "sha256": "14e524f1619ffba60031f1b7b444c6ecb24c0ceae0919586a2695e58b44673c8",
+  "bytes": 5924657,
+  "sha256": "f75640d17b9bfbc54e8bf4b4b65037a74a2f7a85b78ead2d704309af00e556fa",
   "conductor_zip": "dist/flows/conductors/flow-ship-mobile-apps-end-to-end.zip",
   "conductor_sha256": "c9d1d256b8a75eb4c036ebefe5341b049db2c49188a3924f9f46da7ca9974314",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-mobile-apps-end-to-end-workflow.zip"
@@ -2661,8 +2657,8 @@
   "has_example": false,
   "sensitive": false,
   "zip_file": "dist/flows/start-and-validate-end-to-end-workflow.zip",
-  "bytes": 563896,
-  "sha256": "1a2aed913f35f9c873951cc088c24faa09e8bbdb271a0094d77185c1f8883e2a",
+  "bytes": 563922,
+  "sha256": "6c86855b9603202e9001f68d8eecfb6864c70129e7d2b842edd0725a5edc541a",
   "conductor_zip": "dist/flows/conductors/flow-start-and-validate-end-to-end.zip",
   "conductor_sha256": "cb6000e9439983ca77ebb51bc4eaccaa5c0e7b999152651b189da1d6da7e96d3",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/start-and-validate-end-to-end-workflow.zip"
@@ -2846,8 +2842,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/thesis-or-long-paper-workflow.zip",
-  "bytes": 849181,
-  "sha256": "91e4c02dc4c0c79f5d837c7370de30858bfc8e0da2338389950758b080657ab7",
+  "bytes": 849194,
+  "sha256": "c07f21daae9e398cc7dd97c025c35ea753d618ab9cd0d88b55a79d9e529253b0",
   "conductor_zip": "dist/flows/conductors/flow-thesis-or-long-paper.zip",
   "conductor_sha256": "c472f5d8db8748d4131ad3d1dc693a61a341dc5c54f7a36e9b243cc98831c572",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/thesis-or-long-paper-workflow.zip"
@@ -3010,8 +3006,8 @@
   "has_example": false,
   "sensitive": true,
   "zip_file": "dist/flows/work-with-data-end-to-end-workflow.zip",
-  "bytes": 660707,
-  "sha256": "bbf6a1c3190279c983beb021db01b71ddf5bf6173cebe67c8ebb0f287298b945",
+  "bytes": 660780,
+  "sha256": "06be21da1cfb0c904c5cdabce333b6608fc0d8f9cca4bc114cb164b2d1f8dd23",
   "conductor_zip": "dist/flows/conductors/flow-work-with-data-end-to-end.zip",
   "conductor_sha256": "14d6fa869bdc1c3d466498d7bc786e3a2bd2c440b95245c54991c58a93cdcffd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/work-with-data-end-to-end-workflow.zip"
@@ -3207,8 +3203,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/zero-to-launch-workflow.zip",
-  "bytes": 3464536,
-  "sha256": "71192e2705be7a00c61b378f454a6749e0baa01298b7709b791f4ad7ef0568c8",
+  "bytes": 3464539,
+  "sha256": "914460bee584c7207f9a31384e31a768c72d8fd79e4a3dc7ddb629589d3e7916",
   "conductor_zip": "dist/flows/conductors/flow-zero-to-launch.zip",
   "conductor_sha256": "02362e1c23e2922aac75d4182ca2ee3dd2c90dca8f6cd3e43b4caad32b56f628",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/zero-to-launch-workflow.zip"

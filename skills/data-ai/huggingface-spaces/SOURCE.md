@@ -6,4 +6,4 @@ Vendored by skillworld from **[huggingface/skills](https://github.com/huggingfac
 |---|---|---|---|---|---|---|
 | **86.6** | 14.6/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
-Rank 8 in Data, AI & ML. Beat 0 similar skill(s).
+Rank 10 in Data, AI & ML. Beat 0 similar skill(s).
