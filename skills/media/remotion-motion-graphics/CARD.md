@@ -6,7 +6,7 @@
 - **You get:** A Remotion video project and rendered clip.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 81.1/100
+- **Score:** 81.2/100
 
 **Try this in Claude:**
 
