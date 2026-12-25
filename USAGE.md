@@ -14,9 +14,9 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | api-docs-from-code.zip | 0 | 0 | 0 |
 | app-store-launch-kit.zip | 0 | 0 | 0 |
 | architecture-diagram-pack.zip | 0 | 0 | 0 |
+| audit-my-ads.zip | 0 | 0 | 0 |
 | autopilot-ab-test-readout.zip | 0 | 0 | 0 |
 | autopilot-ad-creative-set.zip | 0 | 0 | 0 |
-| autopilot-ai-video-shot-plan.zip | 0 | 0 | 0 |
 
 ## Top workflows
 
@@ -59,9 +59,9 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | ab-testing.zip | 0 | 0 | 0 |
 | accessibility-engineering.zip | 0 | 0 | 0 |
 | ad-creative.zip | 0 | 0 | 0 |
+| ads.zip | 0 | 0 | 0 |
 | aeon.zip | 0 | 0 | 0 |
 | agent-development.zip | 0 | 0 | 0 |
-| agent-self-evaluation.zip | 0 | 0 | 0 |
 
 ## Connecting your tools (optional)
 

@@ -4,6 +4,6 @@ Vendored by skillworld from **[iart-ai/motion-skills](https://github.com/iart-ai
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **80.0** | 11.0/25 | 9.9/10 | 15/15 | 27.0/30 | 15/15 | 2/5 |
+| **80.0** | 11.1/25 | 9.9/10 | 15/15 | 27.0/30 | 15/15 | 2/5 |
 
 Rank 20 in Media, Video & Audio. Beat 0 similar skill(s).
