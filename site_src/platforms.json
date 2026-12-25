@@ -1,0 +1,107 @@
+{
+  "_about": "How to start a job on each AI. Menus change often: re-open the source before editing a step, then update last_checked. scripts/platform_check.py opens an issue when a date is over 30 days old. Text in <kbd> is a button name in that app, copied from the source.",
+  "platforms": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "upload": true,
+      "steps": [
+        "Press <b>Download the file for your AI</b>. Do not open or unzip it.",
+        "In Claude, press <kbd>Plugins</kbd>, then <kbd>Add</kbd>, then <kbd>Upload plugin</kbd>. If you see <kbd>Customize</kbd> instead: <kbd>Customize</kbd>, <kbd>Skills</kbd>, <kbd>+</kbd>, <kbd>Create skill</kbd>, <kbd>Upload a skill</kbd>.",
+        "Choose the file you downloaded."
+      ],
+      "note": "Turn on <kbd>Create and edit files</kbd> in <kbd>Settings</kbd>, <kbd>Capabilities</kbd> first. On a work plan an owner may need to allow this.",
+      "path": ["Plugins", "Add", "Upload plugin"],
+      "stuck": [
+        ["I can't see <kbd>Plugins</kbd>", "Look for <kbd>Customize</kbd> instead. On a work account your admin may have turned it off."],
+        ["The upload failed", "Check that you chose the file exactly as downloaded, without opening it."],
+        ["It replied but did not ask me anything", "Send: “Ask me your first question.”"]
+      ],
+      "source": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "last_checked": "2026-12-25"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "upload": true,
+      "steps": [
+        "Press <b>Download the file for your AI</b>. Do not open or unzip it.",
+        "On gemini.google.com, press <kbd>Customize</kbd> (or <kbd>More</kbd> first), <kbd>Skills</kbd>, <kbd>Create</kbd>, <kbd>Upload</kbd>.",
+        "Choose the file, press <kbd>Open</kbd>, then <kbd>Upload</kbd>, then <kbd>Create</kbd>."
+      ],
+      "note": "You need to be 18 or over and signed in. Work and school accounts can differ.",
+      "path": ["Skills", "Create", "Upload"],
+      "stuck": [
+        ["I can't find <kbd>Skills</kbd>", "Use gemini.google.com in a browser, then <kbd>More</kbd>, <kbd>Customize</kbd>, <kbd>Skills</kbd>."],
+        ["The upload failed", "Choose the file exactly as downloaded. A security check can also refuse a file."],
+        ["It replied but did not ask me anything", "Send: “Ask me your first question.”"]
+      ],
+      "source": "https://support.google.com/gemini/answer/17094296?hl=en",
+      "last_checked": "2026-12-25"
+    },
+    {
+      "id": "chatgpt-work",
+      "name": "ChatGPT (work account)",
+      "upload": true,
+      "steps": [
+        "Press <b>Download the file for your AI</b>. Do not open or unzip it.",
+        "In ChatGPT, press <kbd>Plugins</kbd>, open the <kbd>Skills</kbd> tab, then <kbd>Add</kbd>, then <kbd>Upload from your computer</kbd>.",
+        "Choose the file you downloaded."
+      ],
+      "note": "Only for Business, Enterprise, Healthcare and Edu accounts, and only if your admin allows it.",
+      "path": ["Plugins", "Skills", "Add", "Upload from your computer"],
+      "stuck": [
+        ["I can't see <kbd>Skills</kbd>", "Your account or admin may not allow it. Use the copy and paste way above."],
+        ["It says <kbd>Blocked</kbd> or <kbd>Needs Review</kbd>", "Your company checks uploads first. Use the copy and paste way meanwhile."],
+        ["It replied but did not ask me anything", "Send: “Ask me your first question.”"]
+      ],
+      "source": "https://help.openai.com/en/articles/20001066-skills-in-chatgpt",
+      "last_checked": "2026-12-25"
+    },
+    {
+      "id": "chatgpt-personal",
+      "name": "ChatGPT (personal account)",
+      "upload": false,
+      "steps": [],
+      "note": "OpenAI does not list adding files like this for personal accounts, so copy and paste is the way to do it.",
+      "path": [],
+      "stuck": [
+        ["The message is cut off", "Press Copy again and paste into a new chat."],
+        ["It explained the plan instead of starting", "Send: “Ask me your first question.”"],
+        ["It stopped half way", "Send: “Carry on with the next step.”"]
+      ],
+      "source": "https://help.openai.com/en/articles/20001066-skills-in-chatgpt",
+      "last_checked": "2026-12-25"
+    },
+    {
+      "id": "other",
+      "name": "Something else",
+      "upload": false,
+      "steps": [],
+      "note": "Copy and paste works in any chat. We have not checked adding files to Copilot or other apps.",
+      "path": [],
+      "stuck": [
+        ["The message is too long to send", "Send it in two halves, and ask it to wait for the second half."],
+        ["It explained the plan instead of starting", "Send: “Ask me your first question.”"],
+        ["It can't search the web", "That is fine. It will ask you to paste what it needs."]
+      ],
+      "source": "https://agentskills.io/clients.md",
+      "last_checked": "2026-12-25"
+    },
+    {
+      "id": "none",
+      "name": "I don't have one yet",
+      "upload": false,
+      "steps": [],
+      "note": "Open a free account at claude.ai, chatgpt.com or gemini.google.com, then copy and paste.",
+      "path": [],
+      "stuck": [
+        ["Which one should I pick?", "Any of the three. The copy and paste way is the same for all."],
+        ["It asks me to pay", "You do not need to. Stay on the free option and paste the message."],
+        ["It explained the plan instead of starting", "Send: “Ask me your first question.”"]
+      ],
+      "source": "https://agentskills.io/clients.md",
+      "last_checked": "2026-12-25"
+    }
+  ]
+}

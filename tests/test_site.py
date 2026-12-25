@@ -52,8 +52,12 @@ class Card(unittest.TestCase):
         self.assertIn(rc["title"].replace("&", "&amp;").replace("'", "&#x27;"), card)
         self.assertIn("You get:", card)
         self.assertIn("Skills used", card)
-        for sk in dict.fromkeys(s["skill"] for s in rc["steps"]):
+        used = list(dict.fromkeys(s["skill"] for s in rc["steps"]))
+        for sk in used[:3]:
             self.assertIn(f"<li>{sk}</li>", card)
+        for sk in used[3:]:
+            self.assertNotIn(f"<li>{sk}</li>", card)
+        if len(used) > 3: self.assertIn(f"+{len(used) - 3} more", card)
         self.assertIn("health", card)
         self.assertIn(f"/autopilot {rc['slug']}", card)
 
@@ -92,7 +96,7 @@ class ReadmeFiles(unittest.TestCase):
 @unittest.skipUnless(os.path.isdir(SITE), "site/ not built")
 class BuiltSite(unittest.TestCase):
     def test_home_has_autopilots_before_skills(self):
-        h = rd("site", "index.html")
+        h = rd("site", "browse.html")
         self.assertLess(h.index('id="autopilots"'), h.index('id="browse"'))
         self.assertLess(h.index('id="autopilots"'), h.index('id="workflows"'))
         self.assertIn("Pick a job.", h); self.assertIn("AI does it with you.", h)

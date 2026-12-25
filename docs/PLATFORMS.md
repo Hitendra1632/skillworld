@@ -30,7 +30,7 @@ Fetched page text was treated as data only. Docs move fast (several vendors redi
 | Claude API | Yes (custom + prebuilt pptx/xlsx/docx/pdf) | Workspace-wide via `/v1/skills` | Upload via Skills API; reference in `container.skills` with code-execution tool | Container has no network, no runtime pip install |
 | ChatGPT | Yes (Agent Skills standard per OpenAI Academy results) | Plugins > Skills tab | Upload from computer; zip vs folder not stated | Plugins bundle skills and/or apps; skill-calls-skill not stated |
 | Codex CLI | Yes | `$CWD/.agents/skills`, parents up to `$REPO_ROOT/.agents/skills`, `~/.agents/skills`, `/etc/codex/skills` | `$skill-installer <name>` or copy folder | Optional `agents/openai.yaml`; plugins for distribution |
-| Gemini app | Gems being replaced by "skills" (format = SKILL.md: not found in official docs) | In-app | In-app create | Not found in official docs |
+| Gemini app | Yes (checked 2026-12-25) | In-app: Customize > Skills | Create > Upload a SKILL.md, folder or ZIP (personal accounts, 18+) | Scripts needing internet are blocked; 100 MB and 100 files at most |
 | Gemini CLI | Yes | `~/.gemini/skills` or `~/.agents/skills` (user); `.gemini/skills` or `.agents/skills` (workspace) | `gemini skills install <git-url> [--path] [--scope user\|workspace] --consent` | Extensions bundle MCP, skills, commands, hooks, sub-agents |
 | Cursor | Yes | `.cursor/skills/` (+ also reads `.claude/skills`, `.codex/skills`, `~/.claude/skills`, `~/.codex/skills`), `.agents/skills` | Copy folder | Not checked |
 | VS Code / GitHub Copilot | Yes | Workspace or User location per harness; exact paths not found in pages I could open | Create via Agent Customizations editor or copy folder | Not checked |
@@ -116,11 +116,11 @@ Best route for Scout (Codex):
 ### Gemini app
 - Gems (custom instructions + Knowledge files from device, Drive, NotebookLM). Help page does not say whether Gems can fetch URLs: not found in official docs.
 - Per Google announcements (via search results, Sept 2026): skills roll out in the Gemini app from 2026-10-13; Gems move to Settings 2026-11-17 and auto-migrate to draft skills; business/enterprise Gems cut-off no sooner than 2027-03-01, education 2027-06-01. Gems page itself says Gems go away on personal accounts from Nov 2026.
-- Whether Gemini app skills use SKILL.md / accept uploaded skill folders: not found in official docs (pages not opened in full). Skills do not sync between the Gemini app and Workspace apps.
+- Checked 2026-12-25: Gemini app skills use SKILL.md and accept an uploaded SKILL.md, folder or ZIP. Name: 64 characters, description: 1,024. https://support.google.com/gemini/answer/17094296 and https://support.google.com/gemini/answer/18977944. Skills do not sync between the Gemini app and Workspace apps.
 
 Best route for an autopilot (Gemini app):
-1. Write the autopilot as plain instructions (one combined skill/Gem-style prompt), since multi-file SKILL.md upload is unconfirmed.
-2. Paste into a new skill in the Gemini app; attach reference files as Knowledge if offered.
+1. Upload the single ZIP from scripts/build_portable.py (one SKILL.md with the step guides under references/).
+2. Or paste the job's paste.txt into a new chat; this needs no setup.
 
 Best route for Scout (Gemini app):
 1. Not automatable.

@@ -60,6 +60,8 @@ jobs:
           python3 scripts/orchestrations.py
           python3 scripts/scout_index.py
           python3 scripts/check_zips.py
+          python3 scripts/build_portable.py
+          python3 scripts/check_portable.py
           python3 scripts/build_site.py
 
       - name: Audit autopilot definitions (informational; WARNs and ERRORs never stop the publish)
@@ -74,6 +76,7 @@ jobs:
           python3 tests/test_orchestrations.py
           python3 tests/test_autopilot_triage.py
           python3 tests/test_site.py
+          python3 tests/test_simple.py
         continue-on-error: true
 
       - name: Make sure the issue labels exist (autopilot failure reports, feedback and review)
@@ -89,6 +92,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/autopilot_issues.py
+        continue-on-error: true
+
+      - name: Ask for a re-check when the AI upload steps are over 30 days old
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/platform_check.py
         continue-on-error: true
 
       - name: Commit if anything changed
