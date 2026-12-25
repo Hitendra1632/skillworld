@@ -184,7 +184,7 @@ Deploy, speed up, secure and cut costs.
 | [Make slow queries fast](https://hitendra1632.github.io/skillworld/autopilots/make-slow-queries-fast/) | developer | See why each query is slow, get a faster version that returns the same results, and an index migration you apply yourself. | sql-optimization-patterns, sql-pro | `/autopilot make-slow-queries-fast` | No reports yet |
 | [Security compliance starter](https://hitendra1632.github.io/skillworld/autopilots/security-compliance-starter/) | developer | See where your app and setup fall short of ISO 27001 or SOC 2, with evidence for each gap and a 30-day plan. | security-audit, information-security-manager-iso27001, security-and-hardening | `/autopilot security-compliance-starter` | No reports yet |
 
-### Data and ML, law and money, science and research, build games and robots
+### Specialist fields
 
 Clean data, search your documents and train small models. Plain drafts for a professional to review, never advice. Find, compare and cite real papers. Prototypes you can run, tested in simulation first.
 

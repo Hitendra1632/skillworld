@@ -377,7 +377,8 @@ def plan_sections(autopilots):
     for sid in ids:
         if sid not in groups: continue
         parts = sorted(groups[sid], key=ids.index)
-        title = info[parts[0]][1] + "".join(", " + info[p][1][0].lower() + info[p][1][1:] for p in parts[1:])
+        # three or more merged names would fill the left menu, so they share one short label
+        title = "Specialist fields" if len(parts) > 2 else info[parts[0]][1] + "".join(", " + info[p][1][0].lower() + info[p][1][1:] for p in parts[1:])
         helptxt = " ".join(info[p][2] for p in parts)
         out.append((sid, title, helptxt, [r for r in autopilots if target.get(r.get("category")) == sid]))
     return out, target
