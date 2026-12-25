@@ -1,0 +1,221 @@
+{
+  "slug": "cut-no-shows",
+  "title": "Stop losing money to no-shows and late cancellations",
+  "one_liner": "Get fair booking rules, reminder messages, a way to fill empty slots and a simple sheet to see whether no-shows drop.",
+  "audience": "freelancer",
+  "time_estimate": "30 min",
+  "needs": [
+    "nothing: describe how you take bookings; you send every message yourself"
+  ],
+  "inputs": [
+    {
+      "name": "business",
+      "ask": "What do you do, and how do appointments work? Example: \"I cut hair alone, Tuesday to Saturday\".",
+      "required": true
+    },
+    {
+      "name": "problem",
+      "ask": "What goes wrong and roughly how often? Say 'not sure' if you have not counted.",
+      "required": true
+    },
+    {
+      "name": "booking",
+      "ask": "How do people book now: phone, text, chat app, a booking tool, a paper diary?",
+      "required": true
+    },
+    {
+      "name": "country",
+      "ask": "Which country are you in?",
+      "required": true
+    },
+    {
+      "name": "bookings",
+      "ask": "Recent bookings with who came and who did not. Use initials and no health details. Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "rules",
+      "ask": "Anything you will or will not do, such as deposits or fees? Say skip if unsure.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "booking-picture.md",
+    "booking-rules.md",
+    "messages.md",
+    "fill-gaps.md",
+    "bookings-tracker.csv",
+    "setup-guide.md",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "picture",
+      "skill": "xlsx",
+      "goal": "See how big the problem is.",
+      "takes": [
+        "business",
+        "problem",
+        "booking",
+        "bookings"
+      ],
+      "produces": "booking-picture.md",
+      "checkpoint": true,
+      "how": "With bookings, count total, attended, late cancel and no-show, with a rate and counted rows; exclude rows without an outcome. Without them, repeat their estimate, labelled 'your estimate', or write 'not counted yet'. Invent no rate, price or average. Lost money only if they gave a price. Note where bookings slip. Keep initials only, no health details. Pause."
+    },
+    {
+      "id": "rules",
+      "skill": "doc-coauthoring",
+      "goal": "Agree fair rules for booking and cancelling.",
+      "takes": [
+        "booking-picture.md",
+        "rules",
+        "country"
+      ],
+      "produces": "booking-rules.md",
+      "checkpoint": true,
+      "how": "Offer 2-3 choices for notice, lateness, missed visits and deposits, within their limits; they pick. Write under 120 plain words, with illness and emergency exceptions. If a fee seems above the real loss, warn it may be unenforceable; offer milder. Health, insured or public-funded work: [check contract or regulator] before fees. Say [check local rules]; show terms before booking; apply only to new bookings. Unchosen: [to confirm]. Pause."
+    },
+    {
+      "id": "messages",
+      "skill": "copywriting",
+      "goal": "Write the messages you will send.",
+      "takes": [
+        "booking-rules.md",
+        "business",
+        "booking"
+      ],
+      "produces": "messages.md",
+      "checkpoint": false,
+      "how": "Booking confirmation, reminder two days before, reminder same day, missed visit, late cancellation, first notice of new rules to regulars. Each under 60 words, warm, using [NAME], [DATE], [TIME], and [HOW TO PAY] for deposits. Include how to move or cancel. Match chosen rules exactly. No shaming, health details, marketing offers or sending."
+    },
+    {
+      "id": "gaps",
+      "skill": "copywriting",
+      "goal": "Fill slots that open at short notice.",
+      "takes": [
+        "booking-rules.md",
+        "business"
+      ],
+      "produces": "fill-gaps.md",
+      "checkpoint": false,
+      "how": "A waiting-list method using the diary or phone they already use: who to ask, permission to message them, order, how long to hold a slot. Two short messages: offer a freed slot, and it is taken. A line to stop messages. No discount unless they agreed one. No bulk or unrequested texts."
+    },
+    {
+      "id": "track",
+      "skill": "xlsx",
+      "goal": "Make a sheet to see whether it works.",
+      "takes": [
+        "booking-picture.md"
+      ],
+      "produces": "bookings-tracker.csv",
+      "checkpoint": false,
+      "how": "Columns: date, time, client_initials, service, confirmed, reminded, outcome, deposit, note. Header plus three rows with EXAMPLE in note, to delete before use. Outcome is came, moved, late cancel or no-show. For health work, service is just 'appointment' and note holds no health details or reasons. CSV opens in Excel or Google Sheets."
+    },
+    {
+      "id": "setup",
+      "skill": "doc-coauthoring",
+      "goal": "Set up reminders with what you already use.",
+      "takes": [
+        "booking",
+        "messages.md"
+      ],
+      "produces": "setup-guide.md",
+      "checkpoint": false,
+      "how": "Steps for their current way of booking: saved replies, calendar or phone reminders, or the reminder setting in their booking tool. Name menus only if checked with web search, else say 'look in settings'. Require no new or paid tool. Say reminders reduce but do not end no-shows, with no percentages. They do the setup."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do and when.",
+      "takes": [
+        "setup-guide.md",
+        "bookings-tracker.csv",
+        "fill-gaps.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "Write in one pass. Headings: What happens now, Today, Every day, Every month. Today: post the rules where people book, tell regulars they apply to new bookings, save messages. Every day: send tomorrow's reminders, mark outcomes. Every month: add no-shows and late cancels, divide by bookings with an outcome, skip EXAMPLE rows, compare months, change one thing. Name files. Promise no result."
+    }
+  ],
+  "first_prompt": "Run the cut-no-shows autopilot. I will tell you how my appointments work.",
+  "version": "1.0.0",
+  "category": "market-and-grow",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-25",
+  "related": [
+    "answer-new-leads",
+    "customer-support-desk",
+    "chase-unpaid-invoices"
+  ],
+  "next": [
+    {
+      "autopilot": "get-found-locally",
+      "why": "With fewer empty slots, help new people nearby find and book you.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "no-invented-numbers",
+      "check": "Every rate, price and count in booking-picture.md comes from the person's words or bookings, and estimates are labelled 'your estimate'.",
+      "how_to_check": "Trace each number to the inputs or the listed rows.",
+      "kind": "match"
+    },
+    {
+      "id": "rules-match-messages",
+      "check": "Notice periods, fees and deposits in messages.md and fill-gaps.md are the same as in booking-rules.md.",
+      "how_to_check": "Find each notice period, fee and deposit (digits or words) from messages.md and fill-gaps.md in booking-rules.md; ignore reminder timing and slot-hold time.",
+      "kind": "match"
+    },
+    {
+      "id": "messages-short",
+      "check": "Each message in messages.md is under 60 words.",
+      "how_to_check": "Count the words of each message.",
+      "kind": "count"
+    },
+    {
+      "id": "tracker-columns",
+      "check": "bookings-tracker.csv starts with date, time, client_initials, service, confirmed, reminded, outcome, deposit, note.",
+      "how_to_check": "Run head -n 1 bookings-tracker.csv.",
+      "kind": "format"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings What happens now, Today, Every day and Every month.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "connections": [],
+  "fallbacks": {
+    "picture": [
+      "pandas-pro"
+    ],
+    "rules": [
+      "copywriting"
+    ],
+    "messages": [
+      "copy-editing"
+    ],
+    "gaps": [
+      "copy-editing"
+    ],
+    "track": [
+      "pandas-pro"
+    ],
+    "setup": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  }
+}

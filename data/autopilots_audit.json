@@ -1,7 +1,7 @@
 {
- "autopilots": 88,
+ "autopilots": 90,
  "errors": 0,
- "warnings": 166,
+ "warnings": 168,
  "findings": [
   {
    "level": "WARN",
@@ -146,6 +146,12 @@
    "autopilot": "browser-game-prototype",
    "code": "long-how",
    "message": "step perf: how-note is 110 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cancel-unused-subscriptions",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -302,6 +308,12 @@
    "autopilot": "cut-my-cloud-bill",
    "code": "long-how",
    "message": "step find: how-note is 93 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cut-no-shows",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",

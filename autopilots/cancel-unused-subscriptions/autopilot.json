@@ -1,0 +1,208 @@
+{
+  "slug": "cancel-unused-subscriptions",
+  "title": "Find and cancel the subscriptions you are wasting money on",
+  "one_liner": "Paste your bank or card lines and get every repeating charge, what it costs a year, what to cancel and how to prove you cancelled.",
+  "audience": "everyday",
+  "time_estimate": "30 min",
+  "needs": [
+    "your bank or card statement lines, as pasted text, CSV or PDF; you cancel everything yourself"
+  ],
+  "inputs": [
+    {
+      "name": "statements",
+      "ask": "Paste or attach bank and card statement lines, ideally 12 months. Cover account and card numbers, names and addresses first.",
+      "required": true
+    },
+    {
+      "name": "country",
+      "ask": "Which country are you in?",
+      "required": true
+    },
+    {
+      "name": "usage",
+      "ask": "Anything you already know you do or do not use? Say skip if not.",
+      "required": false
+    },
+    {
+      "name": "goal",
+      "ask": "Is there an amount you want to save each month? Say skip if not.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "charges-found.md",
+    "subscriptions.csv",
+    "decisions.md",
+    "cancel-kit.md",
+    "savings.md",
+    "cancel-tracker.csv",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "find",
+      "skill": "pdf",
+      "goal": "Pick out every charge that repeats.",
+      "takes": [
+        "statements"
+      ],
+      "produces": "charges-found.md",
+      "checkpoint": true,
+      "how": "State months and accounts covered and unread lines. Each candidate: merchant, every date, amount and currency; 'repeating' (twice or more) or 'possible' (once). Note price changes, refunds and credits; refunded charges are not costs. One month or less: ask for more; yearly charges are missed. PayPal or app-store lines may hide several services. Never copy card or account numbers; warn if pasted. Never log in. Pause."
+    },
+    {
+      "id": "sheet",
+      "skill": "xlsx",
+      "goal": "Put them in one sheet with the yearly cost.",
+      "takes": [
+        "charges-found.md"
+      ],
+      "produces": "subscriptions.csv",
+      "checkpoint": false,
+      "how": "Columns: name, amount, currency, frequency, last_charged, times_seen, yearly_cost, status. amount is the latest charge; yearly_cost is amount times 12, 4, 52 or 1, only where dates or the person show the frequency; one charge alone is [to confirm]. Fully refunded latest charge: [to confirm]. Status 'repeating' or 'possible'. Never add or convert across currencies. Compute with code or check twice."
+    },
+    {
+      "id": "decide",
+      "skill": "doc-coauthoring",
+      "goal": "Decide what to keep and what to cancel.",
+      "takes": [
+        "subscriptions.csv",
+        "usage",
+        "goal"
+      ],
+      "produces": "decisions.md",
+      "checkpoint": true,
+      "how": "Ask about each row: keep, cancel, cheaper plan, or unsure; for cheaper plan ask the new price. A statement cannot show use; never call one unused unless they said so. Joint account: check with the other holder first. Unrecognised: check email receipts, then ask the bank. Loans, insurance, rent, utilities: flag, do not suggest dropping. Unanswered stays 'unsure'. Changes of mind: update later files. Pause."
+    },
+    {
+      "id": "cancel",
+      "skill": "copywriting",
+      "goal": "Show how to cancel each one and what to say.",
+      "takes": [
+        "decisions.md",
+        "country"
+      ],
+      "produces": "cancel-kit.md",
+      "checkpoint": false,
+      "how": "For each cancel or cheaper plan: where to look, a short message to send, proof to keep, notice or exit fee as [check your terms]. With web search, link the official help page; otherwise say 'check your account page' and invent no steps, links or numbers. Stopping a bank payment may not end the contract. Cite no law."
+    },
+    {
+      "id": "savings",
+      "skill": "xlsx",
+      "goal": "Total what you would save.",
+      "takes": [
+        "subscriptions.csv",
+        "decisions.md"
+      ],
+      "produces": "savings.md",
+      "checkpoint": false,
+      "how": "Per currency: yearly total of all rows with status 'repeating', of those marked cancel, of those unsure. Cheaper plan with a stated new price: saving is yearly_cost minus the new yearly cost, listed separately. Call it possible savings until confirmed. [to confirm] costs are listed, not added; marked-cancel 'possible' rows are listed too. Compare with goal if given. Recompute."
+    },
+    {
+      "id": "track",
+      "skill": "xlsx",
+      "goal": "Make a sheet to follow each cancellation.",
+      "takes": [
+        "decisions.md",
+        "cancel-kit.md"
+      ],
+      "produces": "cancel-tracker.csv",
+      "checkpoint": false,
+      "how": "Columns: name, action, asked_on, confirmation, access_ends, check_statement_on, status. One row per cancel or cheaper-plan item, status 'not started'. Leave dates and confirmations blank for them to fill. If nothing is to be cancelled, write the header only and say so in next-steps.md."
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now and later.",
+      "takes": [
+        "savings.md",
+        "cancel-tracker.csv",
+        "cancel-kit.md",
+        "decisions.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "Write in one pass. Headings: What happens now, Today, Next month, Every few months. Today: ring the bank about unrecognised charges, list unsure items, cancel the biggest yearly cost first, save confirmations. Next month: check for the charge; if taken after confirmation, contact the company then bank, or run dispute-a-bill. They cancel and send everything themselves. Invent no dates."
+    }
+  ],
+  "first_prompt": "Run the cancel-unused-subscriptions autopilot. I will paste my bank and card lines with numbers covered.",
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-25",
+  "related": [
+    "dispute-a-bill",
+    "receipts-to-expense-sheet",
+    "plan-my-week"
+  ],
+  "next": [
+    {
+      "autopilot": "dispute-a-bill",
+      "why": "If a charge was taken after you cancelled, or you never agreed to it.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "amounts-match",
+      "check": "Every charge amount and date in charges-found.md, and each amount and last_charged in subscriptions.csv, appears in the statements (yearly_cost is calculated).",
+      "how_to_check": "Compare each row with the pasted or attached lines.",
+      "kind": "match"
+    },
+    {
+      "id": "every-row-decided",
+      "check": "Every name in subscriptions.csv appears in decisions.md as keep, cancel, cheaper plan or unsure.",
+      "how_to_check": "Match names between the two files.",
+      "kind": "match"
+    },
+    {
+      "id": "totals-add-up",
+      "check": "Each total in savings.md equals the sum of yearly_cost, per currency, over status 'repeating' rows (all, cancel, unsure); cheaper-plan savings equal old yearly_cost minus the stated new yearly cost.",
+      "how_to_check": "Recompute with a short script or by hand.",
+      "kind": "match"
+    },
+    {
+      "id": "tracker-matches",
+      "check": "cancel-tracker.csv has its header and one row for each item marked cancel or cheaper plan in decisions.md.",
+      "how_to_check": "Count and match the names.",
+      "kind": "count"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings What happens now, Today, Next month and Every few months.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "connections": [],
+  "fallbacks": {
+    "find": [
+      "docx"
+    ],
+    "sheet": [
+      "pandas-pro"
+    ],
+    "decide": [
+      "copywriting"
+    ],
+    "cancel": [
+      "copy-editing"
+    ],
+    "savings": [
+      "pandas-pro"
+    ],
+    "track": [
+      "pandas-pro"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  }
+}
