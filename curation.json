@@ -56,7 +56,8 @@
     "Paramchoudhary/ResumeSkills::cold-email-writer": "career",
     "Paramchoudhary/ResumeSkills::interview-prep-generator": "career",
     "lucasmarkes/hairline::hairline-create": "design-frontend",
-    "HKUDS/Vibe-Trading::dividend-analysis": "finance-legal"
+    "HKUDS/Vibe-Trading::dividend-analysis": "finance-legal",
+    "android/skills::projected-hardware": "mobile"
   },
   "exclude": {
     "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -175,7 +176,8 @@
     "davila7/claude-code-templates::offer-comparison-analyzer",
     "davila7/claude-code-templates::interactive-portfolio",
     "lucasmarkes/hairline::hairline-create",
-    "coreyhaines31/marketingskills::ads"
+    "coreyhaines31/marketingskills::ads",
+    "android/skills::projected-hardware"
   ],
   "extra_triggers": {
     "zero-to-launch": [
@@ -363,6 +365,7 @@
     "davila7/claude-code-templates::portfolio-case-study-writer": "Added 2026-12-24: kept because existing career autopilots and the Job Seeker pack use it; the find-a-job skills filled the career limit.",
     "davila7/claude-code-templates::offer-comparison-analyzer": "Added 2026-12-24: kept because existing career autopilots and the Job Seeker pack use it; the find-a-job skills filled the career limit.",
     "davila7/claude-code-templates::interactive-portfolio": "Added 2026-12-24: kept because existing career autopilots and the Job Seeker pack use it; the find-a-job skills filled the career limit.",
-    "coreyhaines31/marketingskills::ads": "Added 2026-12-24 for the audit-my-ads autopilot: it works on its own and carries the audit references the job needs. The marketing cap went from 25 to 26 so it does not push out sales-enablement."
+    "coreyhaines31/marketingskills::ads": "Added 2026-12-24 for the audit-my-ads autopilot: it works on its own and carries the audit references the job needs. The marketing cap went from 25 to 26 so it does not push out sales-enablement.",
+    "android/skills::projected-hardware": "Added 2026-12-25 at the owner's request: kept published after moving from robotics to mobile, where its score misses the 20-skill cap."
   }
 }
