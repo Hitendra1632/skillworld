@@ -10,6 +10,10 @@
 
 An autopilot is one free pack that runs a whole job in Claude, from rough idea to finished files, using the right skills in the right order. An independent judge then checks the job is really done. Every autopilot has a worked example you can read first. Everything is free, and nothing is tracked.
 
+**Try this first: [Launch a product](https://hitendra1632.github.io/skillworld/autopilots/launch-a-product/).** Say what you are building and get a web page, a Product Hunt listing, posts for X and a 30-second pitch. Copy, paste, answer three questions.
+
+![A scripted example of the launch autopilot](docs/screenshots/launch-kit/demo.gif)
+
 ## How autopilots work
 
 1. **Pick one.** Choose the job on the [website](https://hitendra1632.github.io/skillworld/#autopilots), add the autopilot once, and start it with one line, for example `/autopilot launch-a-product`.

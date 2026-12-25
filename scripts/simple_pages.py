@@ -156,7 +156,7 @@ def examples(slug, outputs):
     """[(file name, first lines)] from the made-up example, finished files first."""
     d = os.path.join(ROOT, "autopilots", slug, "examples")
     if not os.path.isdir(d): return []
-    have = [f for f in os.listdir(d) if f not in ("input.md", "RUN-NOTES.md") and os.path.isfile(os.path.join(d, f))]
+    have = [f for f in os.listdir(d) if f not in ("input.md", "RUN-NOTES.md") and not f.endswith(".html") and os.path.isfile(os.path.join(d, f))]
     have.sort(key=lambda f: (next((i for i, o in enumerate(outputs) if f.startswith(o.rsplit(".", 1)[0])), 99), f))
     out = []
     for f in have[:3]:
@@ -174,6 +174,8 @@ def autopilot_top(rc, job, root):
     chat = "".join(f'<li class="{w}"><span>{"AI" if w == "ai" else "You"}:</span> {E(t)}</li>' for w, t in job["replay"])
     what = f'<h2>What you get</h2><div class="previews">{prev}</div>' if prev else (
         '<h2>What you get</h2><ul>' + "".join(f'<li><span class="ui">{E(o)}</span></li>' for o in rc["outputs"]) + "</ul>")
+    if os.path.exists(os.path.join(ROOT, "autopilots", rc["slug"], "examples", "launch.html")):
+        what += '<p><a href="example.html">Open the finished example page</a></p>'
     title = job["button"] if BANNED.search(rc["title"]) else rc["title"]
     upload = os.path.exists(os.path.join(ROOT, "dist", "portable", rc["slug"], rc["slug"] + ".zip"))
     return (f'<h1>{E(title)}</h1><p class="lead">{E(job["sentence"])}</p>'

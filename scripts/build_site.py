@@ -1076,6 +1076,8 @@ def main():
         body = (body[:a_] + f'<div class="simple"><!--top-->{top}<!--/top--></div>'
                 + body[b_:].replace('<p class="note" style="margin:30px 0 60px">', f'<details class="more dev"><summary>For developers</summary>{dev}</details><p class="note" style="margin:30px 0 60px">'))
         d = os.path.join(SITE, "autopilots", rc["slug"]); os.makedirs(d)
+        page_ = os.path.join(exd, "launch.html")
+        if os.path.exists(page_): shutil.copy(page_, os.path.join(d, "example.html"))
         open(os.path.join(d, "index.html"), "w").write(page(f'{rc["title"]} autopilot · skillworld', rc["one_liner"], body, root, f'autopilots/{rc["slug"]}/', bare=True))
 
     # --- section pages ---
