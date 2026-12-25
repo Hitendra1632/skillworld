@@ -41,6 +41,10 @@ document.addEventListener('click',function(e){
       var r=a.getBoundingClientRect(),s=side.getBoundingClientRect();if(r.height&&(r.top<s.top||r.bottom>s.bottom))side.scrollTop+=r.top-s.top-s.height/2}else a.removeAttribute('aria-current')})}
   addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(paint)}},{passive:true});paint()})();
 
+/* a link into a folded block opens it */
+function unfold(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(!t)return;var d=t.querySelector('details.fold')||t.closest('details');if(d&&!d.open){d.open=true;t.scrollIntoView({behavior:'instant'})}}
+addEventListener('hashchange',unfold);unfold();
+
 /* home: search, filters, sort */
 var grid=$('#grid');if(!grid)return;
 var cards=$$('.sk',grid),data=null,state={q:'',g:'',v:'',lim:24,sig:''},PAGE=24;

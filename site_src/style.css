@@ -214,9 +214,7 @@ main>section+section{border-top:2px solid var(--line)}
 #workflows,#how,#scout,#how-we-rank{background:var(--tint)}
 #list{border-top:0}
 main>section>.wrap>.eyebrow,.install>.eyebrow,.scoutbox .eyebrow{display:inline-block;background:var(--acc-soft);border-radius:99px;padding:7px 14px}
-section.sec{margin:36px 0;padding:24px 22px 26px;background:var(--tint);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:20px}
 .seccount{display:inline-block;vertical-align:middle;margin-left:12px;font:600 .85rem Inter,system-ui,sans-serif;background:var(--acc-soft);color:var(--acc-fg);border-radius:99px;padding:3px 11px}
-@media(max-width:600px){section.sec{padding:18px 12px;margin:26px 0}}
 
 /* left menu: fixed column on wide screens, slide-out drawer below 1000px */
 .side{position:fixed;top:65px;bottom:0;left:0;width:256px;overflow-y:auto;overscroll-behavior:contain;padding:16px 12px 32px;border-right:1px solid var(--line);background:var(--surface);z-index:9}
@@ -303,3 +301,58 @@ section.sec{margin:36px 0;padding:24px 22px 26px;background:var(--tint);border:1
 .journey .jn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:.75rem;font-weight:700;margin-right:8px}
 .journey small{display:block;color:var(--mut);margin-top:6px}
 .navnew{font:700 .6rem Inter,sans-serif;font-style:normal;text-transform:uppercase;background:var(--acc);color:var(--acc-ink);border-radius:99px;padding:2px 6px;margin-left:6px;white-space:nowrap}
+
+/* v4: a catalogue you can scan. One job, one row. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body{font-size:16px;line-height:1.55}
+section{padding:40px 0}section.tight{padding:20px 0}main>section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(1.5rem,2.6vw,2rem)}.lead{font-size:1rem;margin-top:8px}
+#home.hero{padding:32px 0 4px;text-align:left}#home h1{font-size:clamp(2rem,4.4vw,3.2rem);max-width:none;margin:0 0 20px}
+#home .search{max-width:none;margin:0}#home .search input{padding:16px 20px 16px 52px;border-radius:12px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.jump a{font-size:.9rem;color:var(--ink);text-decoration:none;padding:6px 11px;border-radius:8px;background:var(--tint)}.jump a:hover{background:var(--acc-soft);color:var(--acc-fg)}
+.jump b{font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums;margin-left:3px}
+section.sec{margin:40px 0 0;padding:0;background:none;border:0;border-radius:0}
+.sec .sech{font-size:1.7rem}.seccount{background:none;color:var(--mut);padding:0;font-size:1rem;margin-left:8px}
+.sechelp{margin:0 0 10px}
+.journey{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 8px}
+.journey h4{margin:0;color:var(--mut)}
+.journey ol{display:flex;flex-wrap:wrap;gap:6px}
+.journey a{display:flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px 4px 4px;font-size:.88rem;height:auto}
+.journey .jn{width:20px;height:20px;margin:0;font-size:.7rem}
+.secget{margin:6px 0 10px;gap:6px 14px;font-size:.88rem}
+.secget .btn{background:none;color:var(--acc-fg);padding:0;font-size:.88rem}.secget .btn:hover{transform:none;text-decoration:underline}
+.sec .rgrid{display:block;margin:0;border-top:2px solid var(--ink)}
+.rc.row{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem auto;grid-template-areas:"title when copy" "one when copy" "peek peek peek";align-items:center;gap:0 16px;padding:12px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.rc.row:hover{transform:none;border-color:var(--line)}
+.rc.row[hidden]{display:none}
+.rc.row h3{grid-area:title;font:600 1.02rem/1.35 Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:0;text-wrap:pretty}
+.rc.row h3 a:before{content:none}.rc.row h3 a:hover{color:var(--acc-fg);text-decoration:underline}
+.rc.row .newb{position:static;margin-left:8px;font-size:.6rem;padding:2px 7px}
+.rc.row .one{grid-area:one;font-size:.9rem}
+.rc.row .when{grid-area:when;color:var(--mut);font-size:.85rem;font-variant-numeric:tabular-nums}
+.rc.row>.cmd{grid-area:copy;margin:0;background:none;overflow:visible}
+.rc.row>.cmd code{display:none}
+.rc.row>.cmd button{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:8px 14px;min-height:38px}
+.rc.row>.cmd button:hover{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.rc.row>.cmd button.done{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+.peek{grid-area:peek;font-size:.88rem}.peek summary{cursor:pointer;color:var(--mut);width:max-content;padding:2px 0}.peek summary:hover{color:var(--acc-fg)}
+.peek>div{display:grid;gap:8px;padding:10px 0 4px;max-width:720px}
+@media(max-width:600px){.rc.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title copy" "one copy" "peek peek"}.rc.row .when{display:none}}
+.fc .tl{display:none}
+#browse .tiles{gap:8px;margin-top:16px}#browse .tile{padding:12px 14px;border-radius:12px}#browse .tile small{display:none}#browse .tile .ti{margin-bottom:4px}#browse .tile b{font:600 .95rem Inter,system-ui,sans-serif}#browse .tile:hover{transform:none}
+details.fold>summary{cursor:pointer;font:600 1.25rem Fraunces,Georgia,serif;letter-spacing:-.01em;padding:4px 0}
+details.fold>summary:hover{color:var(--acc-fg)}details.fold[open]>summary{margin-bottom:16px}
+#why,#how,#yours,#scout,#how-we-rank{padding:18px 0;background:none}
+/* autopilot pages: drawings of other apps' screens added height, not help */
+.ol .shot{display:none}.ol>div{padding:14px 16px}
+.rc.row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title copy" "one copy" "peek copy";align-content:start}
+.rc.row .when{display:none}
+.rc.row .one{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:1180px){.sec .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;gap:0 32px}}
+@media(min-width:1000px){.jump{display:none}}
+#workflows .rgrid{gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));margin-top:16px}
+#workflows .fc{padding:14px 0;gap:4px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+#workflows .fc:hover{transform:none}#workflows .fc h3{font:600 1.02rem Inter,system-ui,sans-serif}#workflows .fc h3 a:before{content:none}
+#workflows .fc .aud,#workflows .fc .btn{display:none}#workflows .fc p{font-size:.9rem}
+#workflows .levels{display:none}

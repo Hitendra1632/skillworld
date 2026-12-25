@@ -303,9 +303,9 @@ def journey(sid, sec_of, built, root):
     """The section as a path: do this, then this. Falls back to nothing when fewer than two steps exist."""
     steps = [x for cat, xs in JOURNEYS.items() if sec_of.get(cat) == sid for x in xs if x[1] in built]
     if len(steps) < 2: return ""
-    li = "".join(f'<li><a href="{root}autopilots/{slug}/"><span class="jn">{n}</span><b>{E(label)}</b><small>You get {E(got)}</small></a></li>' for n, (label, slug, got) in enumerate(steps, 1))
-    return (f'<div class="journey" data-hide-search><h4>Your journey: start at 1, or jump to where you are</h4><ol>{li}</ol>'
-            '<p class="note">Each one saves files and tells you what to do next.</p></div>')
+    li = "".join(f'<li><a href="{root}autopilots/{slug}/" title="You get {E(got)}"><span class="jn">{n}</span><b>{E(label)}</b></a></li>' for n, (label, slug, got) in enumerate(steps, 1))
+    return (f'<div class="journey" data-hide-search><h4>In order</h4><ol>{li}</ol>'
+            '</div>')
 
 
 def section_get(sid, rs, root):
@@ -652,12 +652,12 @@ def yours_section():
         ("It notices how you work", "Observe: it reads your corrections in Claude Code, your autopilot run files and your project files. A habit counts only after you showed it 3 times."),
         ("It rewrites your skills, you approve", "Tailor: the AI proposes small changes to your installed skills and autopilots. A judge compares old and new, and you say yes or no to each."),
         ("It keeps them fitted", "A daily autopilot brings in catalogue updates and re-applies your changes. Run it yourself, or schedule it if you say yes.")))
-    return ('<section id="yours"><div class="wrap"><p class="eyebrow">Make it yours</p><h2>Skills that learn how you work.</h2>'
+    return ('<section id="yours"><div class="wrap"><details class="fold"><summary>Make it yours: skills that learn how you work</summary><p class="eyebrow">Make it yours</p><h2>Skills that learn how you work.</h2>'
             '<p class="lead"><b>Runs only on your computer. Nothing is uploaded. Every change is shown to you first. One command undoes it.</b></p>'
             '<p class="note">The rewriting is done by the AI you already use, and the only download is the public skillworld catalogue.</p>'
             f'<div class="steps">{steps}</div>{example}<p>Install it (Claude Code):</p>{cmd("curl -fsSL " + BASE + "/install.sh | bash -s -- --native")}'
             f'<p class="note">Then run <code>skillworld native init</code>. <a href="{REPO}/blob/main/INSTALL.md#make-your-skills-native">All the commands</a> · '
-            f'<a href="{REPO}/blob/main/docs/PLATFORMS.md#native-skills-what-works-where">What works where</a></p></div></section>')
+            f'<a href="{REPO}/blob/main/docs/PLATFORMS.md#native-skills-what-works-where">What works where</a></p></details></div></section>')
 
 
 def autopilot_card(rc, root="", dup=False, today=""):
@@ -667,14 +667,15 @@ def autopilot_card(rc, root="", dup=False, today=""):
     outs = ", ".join(rc["outputs"][:5]) + (f" and {len(rc['outputs']) - 5} more" if len(rc["outputs"]) > 5 else "")
     text = " ".join([rc["title"], rc["one_liner"], rc["audience"], " ".join(rc["skills"]), " ".join(rc["outputs"])]).lower()
     newb = '<span class="newb">New</span>' if today and is_new(rc, today) else ""
-    return (f'<article class="rc" data-t="{E(text)}"{" data-dup=1" if dup else ""}><span class="aud" data-aud="{E(rc["audience"])}">{E(rc["audience"])}</span>{newb}<h3><a href="{root}autopilots/{rc["slug"]}/">{E(rc["title"])}</a></h3><p>{E(rc["one_liner"])}</p>'
-            f'<p class="gets"><b>You get:</b> {E(outs)}</p>'
+    return (f'<article class="rc row" data-t="{E(text)}"{" data-dup=1" if dup else ""}><h3><a href="{root}autopilots/{rc["slug"]}/">{E(rc["title"])}</a>{newb}</h3><p class="one">{E(rc["one_liner"])}</p>'
+            f'<span class="when">{E(rc["time_estimate"])}</span>'
+            f'{start_line(rc["slug"])}'
+            f'<details class="peek"><summary>What you get</summary><div><p class="gets"><b>You get:</b> {E(outs)}</p>'
             f'{chips_line(rc)}'
             f'<div class="used"><span class="lbl">Skills used</span><ul class="chain" aria-label="Skills used, in order">{chain}</ul></div>'
-            f'<div class="rmeta"><span>{len(rc["steps"])} steps</span><span>about {E(rc["time_estimate"])}</span><span>Free</span></div>{health_line(rc["slug"])}'
+            f'<div class="rmeta"><span>For {E(rc["audience"])}</span><span>{len(rc["steps"])} steps</span><span>Free</span></div>{health_line(rc["slug"])}'
             f'<p class="learns">{LEARNS}</p>'
-            f'{start_line(rc["slug"])}'
-            f'<a class="btn" href="{root}autopilots/{rc["slug"]}/#get">Get this autopilot</a></article>')
+            f'<a href="{root}autopilots/{rc["slug"]}/#get">Get this autopilot</a></div></details></article>')
 
 
 def health_text(slug):
@@ -935,18 +936,12 @@ def main():
     fcards = "".join(flow_card(f) for f in flows)
     drift = "".join(f'<span><i></i>{E(o)}</span>' for o in ["pitch-deck.pptx", "launch-plan.md", "board-deck.pptx", "investor-update.pdf", "audit.md", "proposal.docx"][:6])
     chips = "".join(f'<button class="chip" type="button" aria-pressed="false">{E(t)}</button>' for t in ["Launch a product", "Investor update", "Win a client", "SEO audit", "Research paper"])
-    home = f'''<section class="hero" id="home"><div class="drift" aria-hidden="true">{drift}</div>
-<div class="wrap"><p class="eyebrow">World’s best skills. Updated every day.</p><h1>Pick a job. <em>AI does it with you.</em></h1>
-<p class="sub">Free, ready-made plans that tell an AI like Claude how to do a whole job. You answer plain questions and get finished files. No coding, and you do not need to know what to type.</p>
-<div class="cta"><a class="btn" href="#for-you">Pick your job</a><a class="btn ghost" href="#different">Why it is different</a></div>
+    jump = "".join(f'<a href="#s-{sid}">{E(t)} <b>{len(rs)}</b></a>' for sid, t, _, rs in secs)
+    home = f'''<section class="hero" id="home"><div class="wrap"><h1>Pick a job. <em>AI does it with you.</em></h1>
 <div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What job do you want done?" aria-label="Search autopilots and skills" autocomplete="off"></div>
-<div class="chips" aria-label="Example searches">{chips}</div>
-<div class="stats"><div><b>{len(autopilots)}</b>ready-made jobs</div><div><b>0</b>code to write</div><div><b>100%</b>free and open</div></div></div></section>
-{for_you_section(autopilots)}
-{different_section()}
-<section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><p class="eyebrow">Autopilots</p><h2>Pick a job. Get the files.</h2>
-<p class="lead">Each autopilot is one pack that takes you from “I need this done” to finished results, with every handoff worked out and a real example to look at first. No install needed to try one: press <b>Copy</b> and paste into Claude or another AI that can open links.</p>
-{start_h}{pop_h}
+<nav class="jump" aria-label="Jump to a section">{jump}<a href="#workflows">Workflows</a><a href="#browse">Single skills</a></nav></div></section>
+<section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><h2 class="vh">Autopilots</h2>
+<p class="lead">Press <b>Copy</b> and paste into Claude or another AI that can open links. Nothing to install.</p>
 <div id="rgrid">{rsections}</div>
 {paths_h}
 <div class="empty" id="rempty" hidden>No autopilot for that yet. <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a>, or look at the single skills <a href="#list">further down</a>.</div>
@@ -955,22 +950,22 @@ def main():
 <p class="lead">An autopilot does one job. A workflow runs the whole system: autopilots and skills in stages, with decisions you make, progress it saves, and a weekly or monthly rhythm where it fits.</p>
 <div class="levels" aria-label="Skill, Autopilot, Workflow"><div><b>Skill</b><span>One ability</span></div><i>→</i><div><b>Autopilot</b><span>One job</span></div><i>→</i><div class="on"><b>Workflow</b><span>The whole system</span></div></div>
 <div class="rgrid">{fcards}</div></div></section>
-<section id="why"><div class="wrap"><p class="eyebrow">Why autopilots</p><h2>A skill is a tool. An autopilot is the finished job.</h2>
+<section id="why"><div class="wrap"><details class="fold"><summary>Why autopilots</summary><p class="eyebrow">Why autopilots</p><h2>A skill is a tool. An autopilot is the finished job.</h2>
 <p class="lead">Most people do not want a skill. They want the pitch deck, the audit, the proposal. An autopilot is built around that result.</p>
 <div class="vs"><div class="vs-a"><h3>Loose skills</h3><ul><li>Hundreds to choose from, and you have to know which</li><li>Each one does a small piece of the job</li><li>You work out the order and what to hand over between them</li><li>Results end up scattered across chats</li><li>You only find a missing step when something breaks</li></ul></div>
-<div class="vs-b"><h3>An autopilot</h3><ul><li>You pick the job, not the tools</li><li>Skills chosen and ordered for you</li><li>Handoffs worked out, with checkpoints where you approve</li><li>Everything saved as files in one folder</li><li>A real worked example you can read before you start</li></ul></div></div></div></section>
-<section id="how"><div class="wrap"><p class="eyebrow">How autopilots work</p><h2>Pick one. Connect what you like. A judge checks it.</h2>
+<div class="vs-b"><h3>An autopilot</h3><ul><li>You pick the job, not the tools</li><li>Skills chosen and ordered for you</li><li>Handoffs worked out, with checkpoints where you approve</li><li>Everything saved as files in one folder</li><li>A real worked example you can read before you start</li></ul></div></div></details></div></section>
+<section id="how"><div class="wrap"><details class="fold"><summary>How autopilots work</summary><p class="eyebrow">How autopilots work</p><h2>Pick one. Connect what you like. A judge checks it.</h2>
 <p class="lead">No agent to build and nothing to configure. Claude does the work, a separate checker decides if it is done, and every failure makes the autopilot better.</p>
 <div class="steps"><div class="step"><div class="art" aria-hidden="true"><div class="mock-search">{svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 16)} /autopilot brand-kit<b></b></div></div><h3>Pick one</h3><p>Choose the job, add the autopilot once, then paste its start line. It asks what you can connect (optional), so it uses your real data.</p></div>
 <div class="step"><div class="art" aria-hidden="true"><div class="mock-tog">judge <i></i></div></div><h3>It runs, a judge checks it</h3><p>Claude runs the skills in order and saves your files. A separate judge tests every “done when” check with evidence, and reruns what fails.</p></div>
-<div class="step"><div class="art" aria-hidden="true"><div class="mock-dl">{svg('<path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/>')}</div></div><h3>Failures make it better</h3><p>If a check still fails, you can send a private-by-default report. Three or more of the same failure open a proposed fix, and the owner approves every change.</p></div></div></div></section>
-{yours_section()}
-<section id="browse"><div class="wrap"><p class="eyebrow">Under the hood</p><h2>Or browse all {len(recs)} single skills.</h2><p class="lead">Every autopilot is made of these. Add one on its own if you only need a single job done.</p><div class="tiles">{tiles}</div></div></section>
+<div class="step"><div class="art" aria-hidden="true"><div class="mock-dl">{svg('<path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/>')}</div></div><h3>Failures make it better</h3><p>If a check still fails, you can send a private-by-default report. Three or more of the same failure open a proposed fix, and the owner approves every change.</p></div></div></details></div></section>
+<section id="browse"><div class="wrap"><h2>Or browse all {len(recs)} single skills.</h2><p class="lead">Every autopilot is made of these. Add one on its own if you only need a single job done.</p><div class="tiles">{tiles}</div></div></section>
 <section id="list" class="tight"><div class="wrap"><h2 id="listtitle">All skills</h2>
 <div class="pills" id="pills" role="group" aria-label="Category">{pills}</div><div class="pills sub" id="subs" role="group" aria-label="Sub-category" hidden></div>
 <div class="count" id="count" aria-live="polite">{len(recs)} skills</div>
 <div class="grid" id="grid">{"".join(card(r) for r in recs[:PRERENDER])}</div><div class="morewrap"><button class="btn ghost" id="more" type="button" hidden>Show more</button></div><div class="empty" id="empty" hidden>No skill matches that yet. Try a simpler word, or <a href="{REPO}/issues/new?template=suggest-a-repo.md">suggest a repo</a>.</div></div></section>
-<section id="scout"><div class="wrap"><div class="scoutbox"><div><p class="eyebrow">Skill Scout</p><h2>Get the right autopilot, right when you need it.</h2>
+{yours_section()}
+<section id="scout"><div class="wrap"><details class="fold"><summary>Skill Scout: the right autopilot when you need it</summary><div class="scoutbox"><div><p class="eyebrow">Skill Scout</p><h2>Get the right autopilot, right when you need it.</h2>
 <p class="lead">A tiny free skill that notices when you start a big job an autopilot already covers, and offers it once. It never pushes, and it installs only after you say yes.</p>
 <div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="btn" data-dl href="downloads/skill-scout.zip" download>{I_DL}<span>Download Skill Scout</span></a></div></div>
 <div class="demo" aria-hidden="true"><div class="d-you">Help me put together a pitch deck for my startup.</div><div class="d-tip">Tip: skillworld has a free autopilot for this whole job, <b>Launch a product</b>. Want me to add it? <i>yes / not now / stop suggesting</i></div></div></div>
@@ -979,12 +974,12 @@ def main():
 <div id="p2-scout" role="tabpanel" aria-labelledby="t2-scout" class="panel" hidden><h3>ChatGPT</h3><p><b>Work accounts</b> that allow it can upload the ZIP above: Plugins, Skills tab, Add, Upload from your computer. On a <b>personal account</b>, paste <a href="scout/chatgpt/instructions.md">these instructions</a> into a Project instead.</p></div>
 <div id="p3-scout" role="tabpanel" aria-labelledby="t3-scout" class="panel" hidden><h3>Gemini</h3><p>Upload the ZIP above on gemini.google.com: Skills, Create, Upload. If your account does not show Skills, paste <a href="scout/gemini/instructions.md">these instructions</a> into a chat. In a terminal, <code>gemini skills install</code> also works where Gemini CLI is still offered; Antigravity CLI users can put skill folders in <code>~/.agents/skills/</code>.</p></div>
 <div id="p4-scout" role="tabpanel" aria-labelledby="t4-scout" class="panel" hidden><h3>Codex CLI, Cursor and others</h3><p>Unzip <code>skill-scout</code> into the tool's skills folder, for example <code>~/.agents/skills/</code> or <code>.cursor/skills/</code>. The index it searches is public: <a href="scout-index.json">scout-index.json</a>.</p></div>
-</div></section>
+</details></div></section>
 <section id="install"><div class="wrap"><div class="install"><p class="eyebrow">Install in 60 seconds</p><h2>Add an autopilot or a single skill.</h2>{install_block(None, packs, bundle_info)}</div></div></section>
-<section id="how-we-rank"><div class="wrap"><p class="eyebrow">How we rank</p><h2>Scored the same way, every day.</h2>
+<section id="how-we-rank"><div class="wrap"><details class="fold"><summary>How we rank</summary><p class="eyebrow">How we rank</p><h2>Scored the same way, every day.</h2>
 <p class="lead">Every skill gets a score out of 100. We compare skills that do the same job and keep only the best one, so you are not wading through copies.</p>
 <div class="two"><div class="panel-box"><h3>What counts</h3><div class="bars">{rbars}</div><p class="note" style="margin-top:16px"><a href="{REPO}/blob/main/METHODOLOGY.md">Read the full method</a>. People review the list too, and can remove or pin skills.</p></div>
-<div class="panel-box"><h3>What’s new · {E(news_h)}</h3><ul class="news">{news or "<li>No changes today.</li>"}</ul><p class="note"><a href="{REPO}/blob/main/CHANGELOG.md">See the full changelog</a></p></div></div></div></section>'''
+<div class="panel-box"><h3>What’s new · {E(news_h)}</h3><ul class="news">{news or "<li>No changes today.</li>"}</ul><p class="note"><a href="{REPO}/blob/main/CHANGELOG.md">See the full changelog</a></p></div></div></details></div></section>'''
     open(os.path.join(SITE, "browse.html"), "w").write(page("Browse everything · skillworld", "Every free autopilot, workflow and skill: ready-made plans that run a whole job from idea to finished files.", home, "", "browse.html"))
     start = SP.start_body(autopilots)
     bad = SP.plain_words(start)
