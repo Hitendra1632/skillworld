@@ -79,8 +79,8 @@ class Built(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(SITE, "browse.html")))
         self.assertTrue(os.path.exists(os.path.join(SITE, "data", "platforms.json")))
 
-    def test_pilot_pages_have_the_plain_top(self):
-        for job in SP.jobs():
+    def test_every_autopilot_page_has_the_plain_top(self):
+        for job in json.loads(rd("data", "autopilots.json")):
             p = rd("site", "autopilots", job["slug"], "index.html")
             top = p.split("<!--top-->")[1].split("<!--/top-->")[0]
             self.assertEqual(SP.plain_words(top), [], job["slug"])
