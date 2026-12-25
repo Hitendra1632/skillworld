@@ -51,21 +51,20 @@ def paste_problems(text):
 
 
 def main():
-    jobs = json.load(open(os.path.join(ROOT, "site_src", "simple.json"), encoding="utf-8"))["jobs"]
-    with open(os.path.join(ROOT, "data", "autopilots.json"), encoding="utf-8") as f: built = {r["slug"] for r in json.load(f)}
-    jobs = [j for j in jobs if j["slug"] in built]
+    with open(os.path.join(ROOT, "data", "autopilots.json"), encoding="utf-8") as f: slugs = [r["slug"] for r in json.load(f)]
     n = 0
-    for job in jobs:
-        slug = job["slug"]; d = os.path.join(OUT, slug)
+    for slug in slugs:
+        d = os.path.join(OUT, slug)
         try:
-            probs = zip_problems(open(os.path.join(d, slug + ".zip"), "rb").read(), slug)
-            probs += paste_problems(open(os.path.join(d, "paste.txt"), encoding="utf-8").read())
+            with open(os.path.join(d, "paste.txt"), encoding="utf-8") as f: probs = paste_problems(f.read())
+            z = os.path.join(d, slug + ".zip")   # absent only where a licence forbids changes
+            if os.path.exists(z):
+                with open(z, "rb") as f: probs += zip_problems(f.read(), slug)
         except OSError as e:
             probs = [f"missing: {e.filename}"]
         for p in probs: print(f"ERROR {slug}: {p}"); n += 1
-    print(f"checked {len(jobs)} portable jobs, {n} problems")
+    print(f"checked {len(slugs)} portable jobs, {n} problems")
     sys.exit(1 if n else 0)
-
 
 if __name__ == "__main__":
     main()

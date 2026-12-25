@@ -3,9 +3,11 @@
 build_site.py calls these. Wording for each job is in site_src/simple.json, per-AI steps in site_src/platforms.json.
 Text inside <kbd> is a button name copied from that AI's own app, so the plain-word check skips it.
 """
-import html, json, os, re
+import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import build_portable as BP  # noqa: E402
 E = html.escape
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 
@@ -21,8 +23,28 @@ AIS = [("claude", "Claude", "claude", "https://claude.ai/new"), ("chatgpt", "Cha
 SUPPORT_ROWS = [("claude", "Claude"), ("gemini", "Gemini"), ("chatgpt-work", "ChatGPT (work)"), ("chatgpt-personal", "ChatGPT (personal)"), ("other", "Copilot and others")]
 
 
+CODE_NOTE = "This job works on your own code, so use an AI that can open your project files."
+
+
 def jobs():
     return J("site_src/simple.json")["jobs"]
+
+
+def all_jobs(autopilots):
+    """Every autopilot: the hand-written pilots, the rest worded from their own definition."""
+    data = J("site_src/simple.json"); out = {j["slug"]: j for j in data["jobs"]}
+    for r in autopilots:
+        if r["slug"] in out: continue
+        job = BP.job_for(r, data)
+        # A replay with no made-up answers: the real questions, then where it stops.
+        asks = [re.split(r"(?<=[.?]) ", BP.neutral(i["ask"]))[0] for i in r["inputs"] if i["required"]]
+        chat = []
+        for q in [q for q in asks if not BANNED.search(q)][:3] or ["What would you like done? Say it in your own words."]:
+            chat += [["ai", q], ["you", "(your answer)"]]
+        if any(st["checkpoint"] for st in r["steps"]): chat += [["ai", "Here is the first part. Shall I go on?"], ["you", "Yes."]]
+        chat.append(["ai", "Done. Your files are ready to read."])
+        out[r["slug"]] = dict(job, replay=chat)
+    return out
 
 
 def platforms():
@@ -49,17 +71,19 @@ def tested(slug, platform_id):
     return best
 
 
-def support_table(slug):
+def support_table(slug, code=False, upload=True):
     ps = platforms(); rows = ""
     for pid, label in SUPPORT_ROWS:
         t = tested(slug, pid)
         if pid == "other": paste, up = "Should work", "Not yet"
         else: paste, up = "Should work", "Should work" if ps[pid]["upload"] else "Not yet"
+        if not upload: up = "Not yet"
         if t and t[1] == "paste": paste = f"Tested {t[0]}"
         if t and t[1] == "upload": up = f"Tested {t[0]}"
         rows += f'<tr><th scope="row">{E(label)}</th><td>{paste}</td><td>{up}</td></tr>'
     return (f'<h2>Which AI it works on</h2><div class="tablewrap" tabindex="0"><table class="support"><thead><tr><th scope="col">AI</th><th scope="col">Copy and paste</th>'
             f'<th scope="col">Keep it for next time</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            + (f'<p class="note">{CODE_NOTE}</p>' if code else "") +
             '<p class="note">“Should work” means we followed the maker’s own instructions but have not yet tried it ourselves.</p>')
 
 
@@ -73,16 +97,16 @@ def stuck(p, uid):
     return f'<details class="stuck" id="{uid}"><summary>Stuck?</summary><dl>{items}</dl></details>'
 
 
-def keep_block(p, job):
+def keep_block(p, job, upload=True):
     """The second way: add it to the AI once. Only for AIs that take the file."""
     pre = f'data-pid="{p["id"]}"'
-    if not p["upload"]:
+    if not p["upload"] or not upload:
         return f'<div class="keep" {pre} hidden><p class="note">{p["note"]}</p>{stuck(p, "st-" + p["id"] + "-" + job["slug"])}</div>'
     steps = ""
     for n, s in enumerate(p["steps"], 1):
         steps += f'<li><span>{s}</span> <a href="#st-{p["id"]}-{job["slug"]}" data-open>Stuck?</a></li>'
     return (f'<div class="keep" {pre} hidden><details><summary>Keep it for next time</summary>'
-            f'<p><a class="btn ghost" href="downloads/simple/{job["slug"]}.zip" download>Download the file for your AI</a></p>'
+            f'<p><a class="btn ghost" data-file href="downloads/simple/{job["slug"]}.zip" download>Download the file for your AI</a></p>'
             f'<ol>{steps}</ol>{drawing(p["path"])}<p class="note">{p["note"]}</p><p class="note">Steps last checked {p["last_checked"]}.</p>'
             f'{stuck(p, "st-" + p["id"] + "-" + job["slug"])}</details></div>')
 
@@ -106,7 +130,19 @@ def start_body(autopilots):
                  '<li>Start a new chat, paste, and send.</li><li>Answer its questions one at a time.</li></ol>'
                  '<p class="note">This is the short version: it follows the same steps without the longer guides.</p>'
                  f'{keeps}<p><a href="autopilots/{j["slug"]}/">See what it does, with an example</a></p></div>')
-    return (f'<div class="start"><section id="job" class="screen"><h1>What do you need done?</h1><div class="choices">{cards}</div>'
+    other = {"slug": "any", "button": "", "sentence": ""}
+    index = {s: {"button": j["button"], "sentence": j["sentence"], "upload": os.path.exists(os.path.join(ROOT, "dist", "portable", s, s + ".zip")),
+                 "code": have[s]["audience"] == "developer"} for s, j in all_jobs(autopilots).items() if s in have and s not in {x["slug"] for x in js}}
+    goes += (f'<div class="jobgo" data-job="any" hidden><h2></h2><p class="lead"></p><p class="note codenote" hidden>{CODE_NOTE}</p>'
+             '<h3>Just try it: copy and paste</h3><p><button type="button" class="btn main" data-paste="p-any">Copy the message</button></p>'
+             '<textarea id="p-any" readonly aria-label="The message to paste" hidden></textarea>'
+             '<ol class="next"><li>Open <span class="ainame">your AI</span><a class="open" target="_blank" rel="noopener" hidden> (opens in a new tab)</a>.</li>'
+             '<li>Start a new chat, paste, and send.</li><li>Answer its questions one at a time.</li></ol>'
+             '<p class="note">This is the short version: it follows the same steps without the longer guides.</p>'
+             f'{"".join(keep_block(p, other) for p in ps.values())}<p><a class="seeit" href="#">See what it does, with an example</a></p></div>')
+    data = json.dumps(index, ensure_ascii=False).replace("<", chr(92) + "u003c")
+    return (f'<script type="application/json" id="jobs">{data}</script>'
+            f'<div class="start"><section id="job" class="screen"><h1>What do you need done?</h1><div class="choices">{cards}</div>'
             '<label class="find">Or type what you need<input id="need" type="search" autocomplete="off" placeholder="For example: invoices, interview, logo"></label>'
             f'<ul class="found" aria-live="polite">{every}</ul><p class="none" hidden>Nothing matches yet. <a href="browse.html#autopilots">Browse everything</a>.</p></section>'
             f'<section id="ai" class="screen"><p class="back"><a href="./" data-back="job">← Change the job</a></p><h2>Which AI do you use?</h2><div class="choices small">{ais}</div>'
@@ -134,11 +170,15 @@ def autopilot_top(rc, job, root):
     n = sum(1 for i in rc["inputs"] if i["required"])
     boxes = [f"You answer {n} question{'' if n == 1 else 's'}", "AI does the work", "You check it", "You get your files"]
     flow = '<ol class="four">' + "".join(f"<li>{E(b)}</li>" for b in boxes) + "</ol>"
-    prev = "".join(f'<figure><figcaption>{E(f)} <em>Example</em></figcaption>' + "".join(f"<p>{E(l)}</p>" for l in ls) + "</figure>" for f, ls in examples(rc["slug"], rc["outputs"]))
+    prev = "".join(f'<figure><figcaption><span class="ui">{E(f)}</span> <em>Example</em></figcaption>' + "".join(f"<p>{E(l)}</p>" for l in ls) + "</figure>" for f, ls in examples(rc["slug"], rc["outputs"]))
     chat = "".join(f'<li class="{w}"><span>{"AI" if w == "ai" else "You"}:</span> {E(t)}</li>' for w, t in job["replay"])
-    return (f'<h1>{E(rc["title"])}</h1><p class="lead">{E(job["sentence"])}</p>'
+    what = f'<h2>What you get</h2><div class="previews">{prev}</div>' if prev else (
+        '<h2>What you get</h2><ul>' + "".join(f'<li><span class="ui">{E(o)}</span></li>' for o in rc["outputs"]) + "</ul>")
+    title = job["button"] if BANNED.search(rc["title"]) else rc["title"]
+    upload = os.path.exists(os.path.join(ROOT, "dist", "portable", rc["slug"], rc["slug"] + ".zip"))
+    return (f'<h1>{E(title)}</h1><p class="lead">{E(job["sentence"])}</p>'
             f'<p class="note">An autopilot is a ready-made plan your AI follows.</p>{flow}<p><a href="#how">See every step</a></p>'
-            f'<h2>What you get</h2><div class="previews">{prev}</div>'
+            f'{what}'
             f'<h2>Watch how it goes</h2><div class="replay" data-replay><p><span class="ui">Example run</span>, about 30 seconds. '
             f'<button type="button" class="btn ghost" data-play aria-pressed="false">Play</button></p><ol>{chat}</ol></div>'
-            f'<p><a class="btn main" href="{root}?job={rc["slug"]}#ai">Start this job</a></p>{support_table(rc["slug"])}')
+            f'<p><a class="btn main" href="{root}?job={rc["slug"]}#ai">Start this job</a></p>{support_table(rc["slug"], rc["audience"] == "developer", upload)}')
