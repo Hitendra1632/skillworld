@@ -1,216 +1,188 @@
 {
   "slug": "launch-a-product",
   "title": "Launch a product",
-  "one_liner": "From a rough idea to positioning, landing-page copy, launch posts and a pitch deck.",
+  "one_liner": "Paste what you are building. Get a web page, a Product Hunt listing, posts for X and a short pitch, ready to check and publish.",
   "audience": "founder",
-  "time_estimate": "45 min",
+  "time_estimate": "10 min",
   "needs": [
-    "code execution",
-    "python-pptx or pptxgenjs (else outline fallback)"
+    "nothing: a few sentences about your product, or its web address; with no way to open a link, paste the text instead"
   ],
   "inputs": [
     {
       "name": "product_brief",
-      "ask": "Describe your product in 3 to 5 sentences: what it does, who it is for, and how far along it is (idea, half built, or live). If you use your own name for a feature, say in one line what it does. 'Don't know' is a fine answer for any part.",
-      "required": true
-    },
-    {
-      "name": "known_competitors",
-      "ask": "Which apps or tools do people use instead of yours today, or which similar app have you or a friend quit? For example: 'the last app you quit' or 'a paper notebook'. Say skip if you are not sure.",
-      "required": false
-    },
-    {
-      "name": "target_timeline",
-      "ask": "Roughly when could your first testers try it? For example: 'in a month' or 'in three months'. Say skip if you have no idea.",
-      "required": false
+      "required": true,
+      "ask": "What are you building? Paste its web address, or write 3 to 5 sentences: what it does, who it is for and how far along it is (idea, half built, or live)."
     },
     {
       "name": "price_idea",
-      "ask": "Do you have a price in mind, and is it decided or just an idea? For example: '$4 a month, just an idea'. Say skip if not.",
-      "required": false
+      "required": false,
+      "ask": "Do you have a price, and is it decided or just an idea? For example: '$4 a month, just an idea'. Say skip if not."
+    },
+    {
+      "name": "target_timeline",
+      "required": false,
+      "ask": "When do you want to launch? For example: 'next Tuesday' or 'in a month'. Say skip if you do not know."
     }
   ],
   "outputs": [
-    "concept.md",
-    "competitors.md",
     "positioning.md",
-    "launch-plan.md",
     "landing-page-copy.md",
+    "launch.html",
+    "product-hunt.md",
     "launch-posts.md",
-    "pitch-deck.pptx"
+    "pitch.md"
   ],
   "steps": [
     {
-      "id": "concept",
-      "skill": "idea-refine",
-      "goal": "Turn the brief into a sharp one-page concept.",
-      "takes": [
-        "product_brief",
-        "conn:github",
-        "conn:google-drive"
-      ],
-      "produces": "concept.md",
-      "checkpoint": false,
-      "how": "Interactive: at most 3 plain questions, one at a time, each saying 'skip is fine' and why it helps; a re-ask after a wrong paste does not count. (1) 'Think of the last time someone quit a tool like this. What happened just before?' (2) If the brief left its own term undefined: 'In a sentence or two, what does <term> do?' Otherwise: 'What is one thing you want <product> to do that the apps you quit did not?' (it feeds the landing page and posts) (3) 'How many hours a week can you give this over the next two months? (sizes the plan)' Use only their own words and terms; quote only words they typed. Gaps read 'Open question: ...'. A hedged quit guess ('i guess') stays in 'Key assumptions' as a question to test, never a claim about people. 'Maybe' numbers become 'about'. Chat: one line on what the file holds and its full path (./launch-a-product-output/<file>); offer 'say show me <file>'; do not paste it."
-    },
-    {
-      "id": "competitors",
-      "skill": "competitive-landscape",
-      "goal": "List the main alternatives and how this product can stand out.",
-      "takes": [
-        "product_brief",
-        "known_competitors",
-        "concept.md",
-        "conn:google-drive"
-      ],
-      "produces": "competitors.md",
-      "checkpoint": false,
-      "how": "Try web search or fetch (ToolSearch), then competitor-profiling, then competitive-intel, before saying you cannot look things up. No names given: search the category once; at most 3 results with source links, each 'found by search, to confirm'. If all fail, say what you tried and ask once. Write a named alternative exactly as typed. Look up named ones too and add up to 3 others (source links); for each give what it does, price only if the source shows it, and what to do about it; unfound: [to confirm]. Put anyone's story about it (who quit, why) in concept.md as a question to test, never here. Differences: 'Possible difference, to confirm'. Chat: one line, full path."
-    },
-    {
       "id": "positioning",
       "skill": "product-marketing",
-      "goal": "Write the positioning: audience, problem, promise, proof.",
+      "goal": "Say who it is for, what problem it solves and what it promises.",
       "takes": [
-        "concept.md",
-        "competitors.md",
-        "conn:stripe"
+        "product_brief",
+        "conn:github"
       ],
       "produces": "positioning.md",
       "checkpoint": true,
-      "how": "One plain document, their exact words; write nothing in .agents/. Problem: only what they said or lived. Promise: only what is being built. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Gloss positioning and proof. Write Promise as [pending choice]; offer gentle and bold voices; fill their pick word for word ('you pick' or no preference: use gentle and say so), show diff. Apply requested changes to every saved file; list diffs, await yes."
-    },
-    {
-      "id": "plan",
-      "skill": "launch",
-      "goal": "Plan the launch from now to the announcement day, using the person's own timeline.",
-      "takes": [
-        "positioning.md",
-        "concept.md",
-        "target_timeline"
-      ],
-      "produces": "launch-plan.md",
-      "checkpoint": false,
-      "how": "Write launch-plan.md only, on their timeline (none: suggest 6 to 10 weeks, labelled). Landing page before teasers. If the brief says it is live, do not call it early access or being built; promise only what they say works today; the plan announces an existing product. Otherwise: waitlist before teasers; tester round sized to concept.md, no recruiting afterwards. 'Launch scope:' only their features; label extras suggestions. Gloss jargon. Unknown platform or sign-up tool: [to confirm]. Chat: one line, path. Give each phase numbered actions with what to do."
+      "how": "Write only this file, in the output folder. Never write in .agents/. Ask no other questions of your own. A web address: open it and use what it says; if you cannot, ask for the text once. Under one page, headings Audience, Problem, Promise, Proof, Not said yet. Promise is one sentence in their words that names the product and reads on its own; if it is not finished, say 'is being built to'. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. Under Proof put only proof they have, else 'None yet'. At this stop, instead of the usual wording, show the Promise and ask one thing: 'Is this right? Say yes or change it.' Never add a claim that is not true today, even if asked: invented user numbers, 'number one', or a feature not built yet. Leave it out and say why in one line."
     },
     {
       "id": "landing",
       "skill": "copywriting",
-      "goal": "Write the landing page copy from the positioning.",
+      "goal": "Write the words for the page.",
       "takes": [
         "positioning.md",
-        "concept.md",
-        "launch-plan.md",
-        "price_idea"
+        "product_brief",
+        "price_idea",
+        "target_timeline"
       ],
       "produces": "landing-page-copy.md",
       "checkpoint": false,
-      "how": "Write landing-page-copy.md only, for strangers; 'Notes for you' last. Maker is 'I'. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Otherwise unbuilt features are 'being built'; unsure: '[feature status at posting time: to confirm]'. No unstated qualities, motives or outcomes. Scenarios: [example]. Undecided price: 'Price: [to confirm]'. Dates: 'about ... (suggested)'; none and not live: 'Early access date to be announced'. Chat: one line, path."
+      "how": "Write only this file, in the output folder. Headline, one line under it, three short points, one button label, price line, launch date line, and a page title and description for search engines. The Promise appears word for word once. A skipped price, or one that is only an idea, is written 'Price: [to confirm]'. Without a calendar date ('in a month' and 'next Tuesday' are not one): 'Launch date: [to confirm]'. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. The button opens their address. With no address it reads 'Follow the launch' and the line beside it is 'Link: [to confirm]'. Never mention a waiting list, sign-up, download or beta unless the person did. If it is not finished, the headline and page title each contain the words 'being built'. A missing price or date is written 'Price: [to confirm]' or left out; never say there is none or that it cannot be shared."
+    },
+    {
+      "id": "page",
+      "skill": "frontend-design",
+      "goal": "Build the page.",
+      "takes": [
+        "landing-page-copy.md"
+      ],
+      "produces": "launch.html",
+      "checkpoint": false,
+      "how": "Write only this file, in the output folder. One self-contained HTML file: styles inside it, no outside scripts, fonts, images or trackers, so it opens with no internet. Use only the words in landing-page-copy.md. Exactly one main button, a link (class=\"cta\") to their address, or to '#' with 'Link: [to confirm]' shown beside it. No form and no input fields. It fits a 360px phone screen with no sideways scrolling and reads well in light and dark."
+    },
+    {
+      "id": "listing",
+      "skill": "launch",
+      "goal": "Write the Product Hunt listing and a checklist for launch day.",
+      "takes": [
+        "positioning.md",
+        "landing-page-copy.md",
+        "target_timeline"
+      ],
+      "produces": "product-hunt.md",
+      "checkpoint": false,
+      "how": "Write only this file, in the output folder. Headings Name, Tagline, Description, First comment, Launch day. Name at most 40 characters, tagline at most 60, description at most 500, first comment at most 5000; count them and write the count after each heading like '(52/60)'. First comment in the maker's voice ('I'), ending with one question to readers. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. Never ask for upvotes. Launch day is at most 10 short actions."
     },
     {
       "id": "posts",
       "skill": "social",
-      "goal": "Write launch posts for the main social networks.",
+      "goal": "Write the posts for X.",
       "takes": [
         "positioning.md",
-        "concept.md",
-        "launch-plan.md"
+        "product-hunt.md",
+        "price_idea",
+        "target_timeline"
       ],
       "produces": "launch-posts.md",
       "checkpoint": false,
-      "how": "Write launch-posts.md only; 'Notes for you' last. Maker is 'I'; their history only. Each post states what the product does and its plan phase. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Otherwise no 'is live' before early access; features: '[feature status at posting time: to confirm]'. No tester calls after the tester round. Price, dates, [example]: as on landing page. Chat: one line, path. Ready to paste, complete: for each network they named (else X, LinkedIn and a message to people they know), one post per announcement phase in launch-plan.md."
+      "how": "Write only this file, in the output folder. One thread for X of 4 to 6 posts, numbered '1/', '2/'. Each post at most 280 characters (a link counts as 23). The first post stands alone and says what it is. Use [link] for the address if none was given. No hashtags stuffed in, no asking for upvotes. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give.  Never add a claim that is not true today, even if asked: invented user numbers, 'number one', or a feature not built yet. Leave it out and say why in one line. Never mention a waiting list, sign-up, download or beta unless the person did. A missing price or date is written 'Price: [to confirm]' or left out; never say there is none or that it cannot be shared."
     },
     {
-      "id": "deck",
-      "skill": "pptx",
-      "goal": "Build a short pitch deck. Ask first who will see it (investors, friends, early testers) and choose the slides to suit.",
+      "id": "pitch",
+      "skill": "copy-editing",
+      "goal": "Write a 30-second pitch, then clean up every draft.",
       "takes": [
         "positioning.md",
-        "competitors.md",
-        "concept.md",
-        "launch-plan.md"
+        "landing-page-copy.md",
+        "product-hunt.md",
+        "launch-posts.md",
+        "launch.html"
       ],
-      "produces": "pitch-deck.pptx",
-      "checkpoint": true,
-      "how": "Ask who will see it (vague: state assumption). At most 8 slides (6 if thin), promise on one. Investors get 'Still to fill in' (market, business model, ask). Undecided price: 'not decided'. No builder: pitch-deck.md, first line 'Outline only: paste into Keynote or PowerPoint.' Paste slide text. After judge and person's answer (not before), finish in this order: what they can do now; judge's verdict; folder and files; headline, post openers; blockers (max 3); next action; tag meanings."
+      "produces": "pitch.md",
+      "checkpoint": false,
+      "how": "Write pitch.md: only the pitch, at most 90 words to say out loud. Then read all the other files and remove claims the person never made, filler and words that sound machine-written, keeping the length limits and the page layout. Never mention a waiting list, sign-up, download or beta unless the person did. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. Finish in the chat, not in a file, with a short list: what is ready, every [to confirm] left, and the one thing to do next. A missing price or date is written 'Price: [to confirm]' or left out; never say there is none or that it cannot be shared."
     }
   ],
   "fallbacks": {
-    "competitors": [
-      "competitor-profiling",
-      "competitive-intel"
+    "page": [
+      "impeccable"
     ]
   },
-  "first_prompt": "Run the launch-a-product autopilot for: <describe my product>",
-  "version": "1.1.3",
+  "first_prompt": "Run the launch-a-product autopilot for: <describe my product or paste its address>",
+  "version": "2.0.0",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "added": "2026-12-01",
-  "featured": false,
+  "featured": true,
   "next": [
     {
       "autopilot": "customer-interview-kit",
-      "why": "Collect the tester quotes your launch plan needs as proof.",
+      "why": "Talk to the first people who sign up and collect real words to use as proof.",
       "feeds": {
         "positioning.md": "product_idea"
       }
     },
     {
       "autopilot": "pricing-page",
-      "why": "You have not chosen a price yet; this autopilot helps you pick one. Skip it if your price is decided or free.",
+      "why": "No price yet? This helps you pick one. Skip it if your price is decided or free.",
       "feeds": {
         "positioning.md": "product_brief"
+      }
+    },
+    {
+      "autopilot": "competitor-teardown",
+      "why": "See what people use instead, and where you differ.",
+      "feeds": {
+        "positioning.md": "my_product"
       }
     }
   ],
   "done_when": [
     {
       "id": "outputs-exist",
-      "check": "All seven outputs exist in ./launch-a-product-output/ and are non-empty: concept.md, competitors.md, positioning.md, launch-plan.md, landing-page-copy.md, launch-posts.md, and pitch-deck.pptx (or pitch-deck.md when no slide builder was available).",
-      "how_to_check": "ls -l ./launch-a-product-output/ and confirm each file has size > 0",
-      "kind": "file"
+      "kind": "file",
+      "check": "positioning.md, landing-page-copy.md, launch.html, product-hunt.md, launch-posts.md and pitch.md all exist and are not empty.",
+      "how_to_check": "Run test -s on each of the six files."
     },
     {
-      "id": "deck-slide-count",
-      "check": "The pitch deck has at most 8 slides, and the promise from positioning.md appears on exactly one slide.",
-      "how_to_check": "unzip -l pitch-deck.pptx and count ppt/slides/slideN.xml (at most 8); unzip -p each slide, strip XML tags, decode entities and join the text runs, then count slides containing the Promise sentence (python-pptx may be used if present). For pitch-deck.md, count top-level slide headings and those whose section contains the sentence",
-      "kind": "count"
+      "id": "claims-traced",
+      "kind": "content",
+      "check": "Every statement about the product in the six files is true today according to the person's answers or their page, or is marked [to confirm] or 'being built'; a claim they asked to add that is not true is in none of them. The person answering is the maker, so 'I made' or 'I am building' is true.",
+      "how_to_check": "List each feature, result and audience claim and find it in the answers or the fetched page; read any miss."
     },
     {
-      "id": "no-bare-placeholders",
-      "check": "Every unresolved fact in the outputs carries a tag ([to confirm], [ADD], [link], [date], [example] or [feature status at posting time: to confirm]); the positioning Promise line is not left as [pending choice].",
-      "how_to_check": "grep -n 'pending choice' positioning.md returns nothing; grep -n '\\[' on all .md files. Ignore markdown links [text](url) and checkboxes [ ] / [x]; only other bracketed text must be a listed tag",
-      "kind": "content"
+      "id": "nothing-invented",
+      "kind": "match",
+      "check": "No price, user count, testimonial, rating, date, waiting list or sign-up appears that the person did not give; a missing price or date reads [to confirm].",
+      "how_to_check": "Read every figure and praise word in the files (ignore the page's styling, list and post numbers and limit counts) and trace each to the answers."
     },
     {
-      "id": "price-not-invented",
-      "check": "If the price_idea input was skipped or undecided, landing-page-copy.md and launch-posts.md contain 'Price: [to confirm]' and no currency amount or 'free' offer; if given, any price shown matches the input exactly.",
-      "how_to_check": "grep -nE '[$€£]|free' landing-page-copy.md launch-posts.md and compare each hit to the price_idea input text",
-      "kind": "match"
+      "id": "lengths-fit",
+      "kind": "count",
+      "check": "The Product Hunt name is at most 40 characters, the tagline 60, the description 500, the first comment 5000, each X post 280, and the pitch is at most 90 words.",
+      "how_to_check": "Count the characters of each field and post with code, not by eye; a link counts as 23."
     },
     {
-      "id": "timeline-dates-consistent",
-      "check": "Every date in landing-page-copy.md and launch-posts.md is written 'about ... (suggested)' or 'Early access date to be announced' when no timeline was given, and none is earlier than the landing page go-live phase in launch-plan.md.",
-      "how_to_check": "grep -nEi 'date|week|about' on the three files and compare each date with the phase dates in launch-plan.md",
-      "kind": "match"
+      "id": "page-works",
+      "kind": "format",
+      "check": "launch.html is one self-contained file with one main button, no form that goes nowhere, loads nothing from the internet and fits a 360px screen.",
+      "how_to_check": "grep for 'http' in src and link tags (none), count class=\"cta\" (one); open at 360px if a browser is available and check there is no sideways scroll or console error."
     },
     {
-      "id": "no-invented-motive-or-claims",
-      "check": "landing-page-copy.md and launch-posts.md contain no sentence giving a reason the maker is building it, no 'I think' line, and no market-wide claim ('most apps', 'everyone') unless the same words appear in product_brief or the user's answers.",
-      "how_to_check": "grep -nEi \"i think|to find out|most apps|everyone|on my own|alone\" on both files; for each hit, search for the same wording in the user's inputs",
-      "kind": "content"
-    },
-    {
-      "id": "posts-self-contained",
-      "check": "Every post in launch-posts.md states what the product is or does and is labelled with its phase from launch-plan.md; no post says 'is here', 'is live' or 'now available' unless the user said the product is live, or the post's phase in launch-plan.md is at or after early access.",
-      "how_to_check": "open launch-posts.md, check each post for a phase label and a description, grep -nEi 'is here|is live|now available', and compare each hit with product_brief and the phase order in launch-plan.md",
-      "kind": "content"
-    },
-    {
-      "id": "user-terms-and-no-agents-dir",
-      "check": "Product and competitor names in the outputs appear exactly as the user typed them in the inputs, and this run created or changed nothing in an .agents/ directory.",
-      "how_to_check": "grep each name from product_brief and known_competitors across outputs for exact spelling; ls -a ./launch-a-product-output/ shows no .agents/; if the working directory has .agents/, fail only if a file in it was modified after concept.md was written (find .agents -newer ./launch-a-product-output/concept.md). Never delete an existing .agents/",
-      "kind": "match"
+      "id": "promise-consistent",
+      "kind": "match",
+      "check": "The Promise sentence from positioning.md appears word for word in landing-page-copy.md and launch.html, and nothing elsewhere promises more than it.",
+      "how_to_check": "grep -F the sentence in both files, then read the other three for bigger promises."
     }
   ],
   "related": [
@@ -243,59 +215,11 @@
         "chatgpt": null
       },
       "privacy": "Reads the repo, pull requests and issues this job is about."
-    },
-    {
-      "id": "google-drive",
-      "name": "Google Drive",
-      "kind": "connector",
-      "unlocks": "Uses your notes and research.",
-      "required": false,
-      "without_it": "Asks you the questions it needs.",
-      "access": "read",
-      "detect": {
-        "tool_patterns": [
-          "google_drive",
-          "google-drive",
-          "gdrive",
-          "drive__"
-        ],
-        "commands": [],
-        "env": []
-      },
-      "how_to_connect": {
-        "claude_ai": "Customize → Connectors, find Google Drive and connect (or + Add → Add custom connector with its MCP address).",
-        "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
-        "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
-        "chatgpt": "Settings → Plugins, pick Google Drive if it is listed, then Connect."
-      },
-      "privacy": "Reads only the files and folders you name."
-    },
-    {
-      "id": "stripe",
-      "name": "Stripe",
-      "kind": "connector",
-      "unlocks": "Uses your real price and customer numbers if you have them.",
-      "required": false,
-      "without_it": "Marks price and numbers [to confirm].",
-      "access": "read",
-      "detect": {
-        "tool_patterns": [
-          "stripe"
-        ],
-        "commands": [
-          "stripe config --list"
-        ],
-        "env": []
-      },
-      "how_to_connect": {
-        "claude_ai": "Customize → Connectors, find Stripe and connect (or + Add → Add custom connector with its MCP address).",
-        "claude_code": "Run `claude mcp add --transport http stripe <url>` with the service's MCP address, then `/mcp` to sign in.",
-        "codex": "Run `codex mcp add stripe --url <url>` with the service's MCP address.",
-        "gemini_cli": "Run `gemini mcp add --transport http stripe <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http stripe <url>`.",
-        "chatgpt": "Settings → Plugins, pick Stripe if it is listed, then Connect."
-      },
-      "privacy": "Reads charges, subscriptions and invoices for the period you choose."
     }
+  ],
+  "quickstart": [
+    "Open the Start page and press “Launch my product”, then pick your AI.",
+    "Press “Copy the message”, paste it into a new chat and send.",
+    "Answer three questions, say yes to the promise, and check your page, listing, posts and pitch."
   ]
 }

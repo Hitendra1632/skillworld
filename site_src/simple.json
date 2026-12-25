@@ -2,6 +2,52 @@
  "_about": "Everyday wording for the jobs on the Start page (BUILD-PLAN-6). build_portable.py and build_site.py both read this. 'how' replaces a step's 'how' text where the original only makes sense with the detailed guide beside it.",
  "jobs": [
   {
+   "slug": "launch-a-product",
+   "button": "Launch my product",
+   "sentence": "You say what you are building. You get a web page, a Product Hunt listing, posts for X and a 30-second pitch to check and publish.",
+   "gets": "a web page, a Product Hunt listing, posts and a pitch",
+   "replay": [
+    [
+     "ai",
+     "What are you building? Paste its address or write a few sentences."
+    ],
+    [
+     "you",
+     "A habit tracker for freelancers. It reminds you to send invoices. Early prototype."
+    ],
+    [
+     "ai",
+     "Do you have a price? Say skip if not."
+    ],
+    [
+     "you",
+     "About 8 dollars a month, just an idea."
+    ],
+    [
+     "ai",
+     "When do you want to launch?"
+    ],
+    [
+     "you",
+     "In a month."
+    ],
+    [
+     "ai",
+     "Here is what it promises, in your words. Is this right?"
+    ],
+    [
+     "you",
+     "Yes."
+    ],
+    [
+     "ai",
+     "Done. Your page, Product Hunt listing, posts and pitch are ready for you to check."
+    ]
+   ],
+   "how": {},
+   "checks": {}
+  },
+  {
    "slug": "find-a-job",
    "button": "Find me a job",
    "sentence": "You give it your resume and the job you want. You get a list of openings to check, messages to send and a weekly plan.",
@@ -47,55 +93,6 @@
    "how": {
     "check": "For each opening, look for warning signs: asks for money, bank or ID details; no real company or website; pay far above normal; contact only by chat app; pressure to decide today. Mark each opening keep, look closer or drop, with the reason. Say that a clean result is not proof.",
     "profile": "New headline, About and skills the person pastes in themselves. Only facts from the resume; missing numbers stay [ADD: ...]. Quote no statistics you cannot source."
-   }
-  },
-  {
-   "slug": "launch-a-product",
-   "button": "Launch my product",
-   "sentence": "You describe your idea in a few sentences. You get the positioning, a launch plan, page words, ready posts and a slide deck.",
-   "gets": "a launch plan, page words, posts and slides",
-   "replay": [
-    [
-     "ai",
-     "Describe your product in 3 to 5 sentences: what it does, who it is for and how far along it is."
-    ],
-    [
-     "you",
-     "A habit tracker for freelancers. It reminds you to send invoices. Early prototype."
-    ],
-    [
-     "ai",
-     "Which tools do people use instead today? Say skip if unsure."
-    ],
-    [
-     "you",
-     "A paper notebook."
-    ],
-    [
-     "ai",
-     "Here is your positioning in two voices, gentle and bold. Which one?"
-    ],
-    [
-     "you",
-     "Gentle."
-    ],
-    [
-     "ai",
-     "Done. I wrote your launch plan, page words, posts and a slide outline."
-    ]
-   ],
-   "how": {
-    "concept": "Interactive: at most 3 plain questions, one at a time, each saying 'skip is fine' and why it helps; a re-ask after a wrong paste does not count. (1) 'Think of the last time someone quit a tool like this. What happened just before?' (2) If the brief left its own term undefined: 'In a sentence or two, what does <term> do?' Otherwise: 'What is one thing you want <product> to do that the apps you quit did not?' (it feeds the landing page and posts) (3) 'How many hours a week can you give this over the next two months? (sizes the plan)' Use only their own words and terms; quote only words they typed. Gaps read 'Open question: ...'. A hedged quit guess ('i guess') stays in 'Key assumptions' as a question to test, never a claim about people. 'Maybe' numbers become 'about'. Chat: one line on what the file holds; offer 'say show me <file>'.",
-    "competitors": "Search the web if you can, before saying you cannot look things up. No names given: search the category once; at most 3 results with source links, each 'found by search, to confirm'. If all fail, say what you tried and ask once. Write a named alternative exactly as typed. Look up named ones too and add up to 3 others (source links); for each give what it does, price only if the source shows it, and what to do about it; unfound: [to confirm]. Put anyone's story about it (who quit, why) in concept.md as a question to test, never here. Differences: 'Possible difference, to confirm'. Chat: one line, file name.",
-    "positioning": "One plain document, their exact words; Problem: only what they said or lived. Promise: only what is being built. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Gloss positioning and proof. Write Promise as [pending choice]; offer gentle and bold voices; fill their pick word for word ('you pick' or no preference: use gentle and say so), show diff. Apply requested changes to every saved file; list diffs, await yes.",
-    "deck": "Ask who will see it (vague: state assumption). At most 8 slides (6 if thin), promise on one. Investors get 'Still to fill in' (market, business model, ask). Undecided price: 'not decided'. If you cannot make slide files: pitch-deck.md, first line 'Outline only: paste into Keynote or PowerPoint.' Paste slide text. After the final check and the person's answer (not before), finish in this order: what they can do now; the check result; the files; headline, post openers; blockers (max 3); next action; tag meanings.",
-    "plan": "Write launch-plan.md only, on their timeline (none: suggest 6 to 10 weeks, labelled). Landing page before teasers. If the brief says it is live, do not call it early access or being built; promise only what they say works today; the plan announces an existing product. Otherwise: waitlist before teasers; tester round sized to concept.md, no recruiting afterwards. 'Launch scope:' only their features; label extras suggestions. Gloss jargon. Unknown platform or sign-up tool: [to confirm]. Say one line about what you made. Give each phase numbered actions with what to do.",
-    "landing": "Write landing-page-copy.md only, for strangers; 'Notes for you' last. Maker is 'I'. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Otherwise unbuilt features are 'being built'; unsure: '[feature status at posting time: to confirm]'. No unstated qualities, motives or outcomes. Scenarios: [example]. Undecided price: 'Price: [to confirm]'. Dates: 'about ... (suggested)'; none and not live: 'Early access date to be announced'. Say one line about what you made.",
-    "posts": "Write launch-posts.md only; 'Notes for you' last. Maker is 'I'; their history only. Each post states what the product does and its plan phase. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Otherwise no 'is live' before early access; features: '[feature status at posting time: to confirm]'. No tester calls after the tester round. Price, dates, [example]: as on landing page. Say one line about what you made. Ready to paste, complete: for each network they named (else X, LinkedIn and a message to people they know), one post per announcement phase in launch-plan.md."
-   },
-   "checks": {
-    "outputs-exist": "All seven results have been made and none is empty: concept.md, competitors.md, positioning.md, launch-plan.md, landing-page-copy.md, launch-posts.md and the slide deck or its outline.",
-    "user-terms-and-no-agents-dir": "Product and competitor names appear exactly as the person typed them."
    }
   },
   {
