@@ -6,7 +6,7 @@
 - **You get:** Edited video and audio files with checks on the result
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 76.0/100
+- **Score:** 66.0/100
 
 **Try this in Claude:**
 

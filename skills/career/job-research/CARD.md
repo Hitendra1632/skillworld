@@ -6,7 +6,7 @@
 - **You get:** A shortlist with links, dates checked and fit concerns.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 64.9/100
+- **Score:** 64.8/100
 
 **Try this in Claude:**
 

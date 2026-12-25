@@ -415,7 +415,7 @@ Every skill here belongs to its upstream author and keeps its upstream license. 
 
 ## The final set (346 skills)
 
-_Last updated 2026-12-25 · 8380 skills scored from 98 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
+_Last updated 2026-12-25 · 8362 skills scored from 98 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
 
 
 <details><summary><b>Mobile Development</b> — 20 skills</summary>
@@ -478,9 +478,9 @@ _Last updated 2026-12-25 · 8380 skills scored from 98 repos. Full ranking: [LEA
 | [`cover-letter-generator`](skills/career/cover-letter-generator) | 69.1 | [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/cover-letter-generator) | Create personalized, compelling cover letters from resume and job description |
 | [`interview-prep-generator`](skills/career/interview-prep-generator) | 69.1 | [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/interview-prep-generator) | Generate STAR stories, practice questions, and talking points from resume |
 | [`cold-email-writer`](skills/career/cold-email-writer) | 67.5 | [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/cold-email-writer) | Write personalized cold outreach emails to hiring managers and founders — specific, human, not a pitch deck |
-| [`job-research`](skills/career/job-research) | 64.9 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/job-research) | Research current job opportunities from a user's search brief using connected Scout tools, available public-web search o |
+| [`job-research`](skills/career/job-research) | 64.8 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/job-research) | Research current job opportunities from a user's search brief using connected Scout tools, available public-web search o |
 | [`linkedin-search-plan`](skills/career/linkedin-search-plan) | 52.4 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/linkedin-search-plan) | Translate a job-search brief into focused role and location queries, ordinary LinkedIn search links and a bounded Scout  |
-| [`job-search-brief`](skills/career/job-search-brief) | 49.7 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/job-search-brief) | Turn a CV, experience summary and stated preferences into an evidence-based job-search brief. Use when the user wants to |
+| [`job-search-brief`](skills/career/job-search-brief) | 49.6 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/job-search-brief) | Turn a CV, experience summary and stated preferences into an evidence-based job-search brief. Use when the user wants to |
 | [`job-check`](skills/career/job-check) | 45.8 | [pedrambuilds/job-search-skill](https://github.com/pedrambuilds/job-search-skill/tree/main/skills/job-check) | Keeps fake and risky job postings off the list: asks for money or bank details, interviews only by chat app, a personal  |
 
 </details>
@@ -846,8 +846,8 @@ _Last updated 2026-12-25 · 8380 skills scored from 98 repos. Full ranking: [LEA
 | [`repo-launch-video`](skills/media/repo-launch-video) | 80.0 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills/tree/master/skills/repo-launch-video) | Make a short launch or release video for a software project from its own repository. Reads the README, package manifest, |
 | [`video-shotcraft`](skills/media/video-shotcraft) | 78.4 | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft/tree/main/.) | Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the In |
 | [`video-use`](skills/media/video-use) | 77.9 | [browser-use/video-use](https://github.com/browser-use/video-use/tree/main/.) | Edit any video by conversation. Transcribe, cut, color grade, generate overlay animations, burn subtitles — for talking  |
-| [`ffmpeg-skill`](skills/media/ffmpeg-skill) | 76.0 | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/main/skills/ffmpeg-skill) | Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence removal, sync, loudness,  |
 | [`autoclip`](skills/media/autoclip) | 73.9 | [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip/tree/main/skills/autoclip) | 用 AutoClip 把一条 YouTube / B 站链接，或本地长视频（讲座、访谈、播客、课程），做成各平台成片、封面、发布文案和 ZIP 发布包。 当用户要「出片」「做封面」「写发布文案」「打包发布」「从这个链接做短视频」时使用。 只 |
+| [`ffmpeg-skill`](skills/media/ffmpeg-skill) | 66.0 | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/main/skills/ffmpeg-skill) | Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that fol |
 
 </details>
 
