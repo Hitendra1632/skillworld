@@ -104,7 +104,7 @@ jobs:
         run: |
           git config user.name "skillworld-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A skills data LEADERBOARD.md CHANGELOG.md README.md USAGE.md autopilots orchestrations scout/index
+          git add -A skills data LEADERBOARD.md CHANGELOG.md README.md docs/README.head.md USAGE.md autopilots orchestrations scout/index
           if git diff --cached --quiet; then
             echo "No changes today."
           else
