@@ -1,0 +1,1 @@
+I am building tinylog, a command line tool for solo developers running small apps. It is being built to turn messy server logs into a one-screen summary. It is half built: parsing works, and the summary screen is not done yet. It is free, open source, and works on Linux and macOS.

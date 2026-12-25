@@ -391,11 +391,13 @@ Skills used keep their own licences; see the credits at https://hitendra1632.git
 
 def readme(r, steps, authors):
     rows = "\n".join(f"{i}. **{s['skill']}** ({authors[s['skill']]}): {s['goal']}" for i, s in enumerate(steps, 1))
+    quick = "".join(f"{i}. {line}\n" for i, line in enumerate(r.get("quickstart", []), 1))
+    quick = f"## Start in 60 seconds\n\n{quick}\nSee a finished example in [`examples/`](examples/).\n\n" if quick else ""
     dwl = done_when_lines(r)
     done = ("## Done when\n\nEvery check must hold before the job counts as done:\n\n" + "\n".join(dwl) + "\n\n") if dwl else ""
     if r["connections"]:
         done = "## Works better connected (optional)\n\n" + "\n".join(f"- **{c['name']}**: {c['unlocks']} Without it: {c['without_it']}" for c in r["connections"]) + "\n\n" + done
-    return f"# {r['title']}\n\n{r['one_liner']}\n\n**For:** {r['audience']} · **Time:** {r['time_estimate']} · **Needs:** {', '.join(r['needs'])}\n\n## Steps\n\n{rows}\n\n{done}## Try it\n\n> {r['first_prompt']}\n"
+    return f"# {r['title']}\n\n{r['one_liner']}\n\n**For:** {r['audience']} · **Time:** {r['time_estimate']} · **Needs:** {', '.join(r['needs'])}\n\n{quick}## Steps\n\n{rows}\n\n{done}## Try it\n\n> {r['first_prompt']}\n"
 
 
 def graph_errors(defs):

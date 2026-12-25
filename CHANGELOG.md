@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26 Launch kit
+
+- `launch-a-product` rebuilt (2.0.0): a web page, Product Hunt listing, posts for X and a pitch from three questions. It no longer makes a competitor list, launch plan or slide deck; `competitor-teardown` is offered next.
+
 ## 2026-12-25
 
 - 2 new skills found upstream

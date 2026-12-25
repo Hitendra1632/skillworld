@@ -1,0 +1,1 @@
+Do you have a few house plants and keep forgetting to water them? PlantPal is a phone app for that. You take a photo once, and it tells you when to water each plant. It is live on iPhone. There is a free plan for up to 3 plants, and the price is $3 a month.

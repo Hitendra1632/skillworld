@@ -1,0 +1,1 @@
+I'm building StreakDesk, a habit tracker for freelancers. It's for the work that gets skipped, like sending invoices, chasing leads and planning the week. I'm building routines around those jobs, with reminders that follow your calendar and invoice status. It's an early web prototype with no paying users yet. Which of those three do you put off most?

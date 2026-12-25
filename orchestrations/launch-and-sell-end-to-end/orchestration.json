@@ -19,7 +19,7 @@
   {
    "id": "launch-a-product",
    "title": "Plan the launch",
-   "goal": "Feed `product_brief` to product_brief. Ask for known_competitors, target_timeline and price_idea; never invent.",
+   "goal": "Feed `product_brief` to product_brief. Ask for price_idea and target_timeline; never invent.",
    "run": [
     {
      "autopilot": "launch-a-product"
@@ -27,8 +27,8 @@
    ],
    "saves": [
     "positioning.md",
-    "competitors.md",
-    "landing-page-copy.md"
+    "landing-page-copy.md",
+    "launch.html"
    ],
    "done_when": [
     {
@@ -54,7 +54,7 @@
   {
    "id": "pricing-page",
    "title": "Set the price",
-   "goal": "Feed `product_brief` to product_brief and priced rivals from launch-a-product/competitors.md (checked by the person) to competitor_prices. Ask for customers, feedback and traffic; never invent.",
+   "goal": "Feed `product_brief` to product_brief and any priced rivals the person names to competitor_prices. Ask for customers, feedback and traffic; never invent.",
    "run": [
     {
      "autopilot": "pricing-page"

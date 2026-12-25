@@ -1,38 +1,41 @@
 # Launch a product
 
-From a rough idea to positioning, landing-page copy, launch posts and a pitch deck.
+Paste what you are building. Get a web page, a Product Hunt listing, posts for X and a short pitch, ready to check and publish.
 
-**For:** founder · **Time:** 45 min · **Needs:** code execution, python-pptx or pptxgenjs (else outline fallback)
+**For:** founder · **Time:** 10 min · **Needs:** nothing: a few sentences about your product, or its web address; with no way to open a link, paste the text instead
+
+## Start in 60 seconds
+
+1. Open the Start page and press “Launch my product”, then pick your AI.
+2. Press “Copy the message”, paste it into a new chat and send.
+3. Answer three questions, say yes to the promise, and check your page, listing, posts and pitch.
+
+See a finished example in [`examples/`](examples/).
 
 ## Steps
 
-1. **idea-refine** (addyosmani): Turn the brief into a sharp one-page concept.
-2. **competitive-landscape** (wshobson): List the main alternatives and how this product can stand out.
-3. **product-marketing** (coreyhaines31): Write the positioning: audience, problem, promise, proof.
-4. **launch** (coreyhaines31): Plan the launch from now to the announcement day, using the person's own timeline.
-5. **copywriting** (coreyhaines31): Write the landing page copy from the positioning.
-6. **social** (coreyhaines31): Write launch posts for the main social networks.
-7. **pptx** (anthropics): Build a short pitch deck. Ask first who will see it (investors, friends, early testers) and choose the slides to suit.
+1. **product-marketing** (coreyhaines31): Say who it is for, what problem it solves and what it promises.
+2. **copywriting** (coreyhaines31): Write the words for the page.
+3. **frontend-design** (anthropics): Build the page.
+4. **launch** (coreyhaines31): Write the Product Hunt listing and a checklist for launch day.
+5. **social** (coreyhaines31): Write the posts for X.
+6. **copy-editing** (coreyhaines31): Write a 30-second pitch, then clean up every draft.
 
 ## Works better connected (optional)
 
 - **GitHub**: Reads what is really built, so the copy promises only that. Without it: Uses your description.
-- **Google Drive**: Uses your notes and research. Without it: Asks you the questions it needs.
-- **Stripe**: Uses your real price and customer numbers if you have them. Without it: Marks price and numbers [to confirm].
 
 ## Done when
 
 Every check must hold before the job counts as done:
 
-- `outputs-exist`: All seven outputs exist in ./launch-a-product-output/ and are non-empty: concept.md, competitors.md, positioning.md, launch-plan.md, landing-page-copy.md, launch-posts.md, and pitch-deck.pptx (or pitch-deck.md when no slide builder was available). Check it by: ls -l ./launch-a-product-output/ and confirm each file has size > 0
-- `deck-slide-count`: The pitch deck has at most 8 slides, and the promise from positioning.md appears on exactly one slide. Check it by: unzip -l pitch-deck.pptx and count ppt/slides/slideN.xml (at most 8); unzip -p each slide, strip XML tags, decode entities and join the text runs, then count slides containing the Promise sentence (python-pptx may be used if present). For pitch-deck.md, count top-level slide headings and those whose section contains the sentence
-- `no-bare-placeholders`: Every unresolved fact in the outputs carries a tag ([to confirm], [ADD], [link], [date], [example] or [feature status at posting time: to confirm]); the positioning Promise line is not left as [pending choice]. Check it by: grep -n 'pending choice' positioning.md returns nothing; grep -n '\[' on all .md files. Ignore markdown links [text](url) and checkboxes [ ] / [x]; only other bracketed text must be a listed tag
-- `price-not-invented`: If the price_idea input was skipped or undecided, landing-page-copy.md and launch-posts.md contain 'Price: [to confirm]' and no currency amount or 'free' offer; if given, any price shown matches the input exactly. Check it by: grep -nE '[$€£]|free' landing-page-copy.md launch-posts.md and compare each hit to the price_idea input text
-- `timeline-dates-consistent`: Every date in landing-page-copy.md and launch-posts.md is written 'about ... (suggested)' or 'Early access date to be announced' when no timeline was given, and none is earlier than the landing page go-live phase in launch-plan.md. Check it by: grep -nEi 'date|week|about' on the three files and compare each date with the phase dates in launch-plan.md
-- `no-invented-motive-or-claims`: landing-page-copy.md and launch-posts.md contain no sentence giving a reason the maker is building it, no 'I think' line, and no market-wide claim ('most apps', 'everyone') unless the same words appear in product_brief or the user's answers. Check it by: grep -nEi "i think|to find out|most apps|everyone|on my own|alone" on both files; for each hit, search for the same wording in the user's inputs
-- `posts-self-contained`: Every post in launch-posts.md states what the product is or does and is labelled with its phase from launch-plan.md; no post says 'is here', 'is live' or 'now available' unless the user said the product is live, or the post's phase in launch-plan.md is at or after early access. Check it by: open launch-posts.md, check each post for a phase label and a description, grep -nEi 'is here|is live|now available', and compare each hit with product_brief and the phase order in launch-plan.md
-- `user-terms-and-no-agents-dir`: Product and competitor names in the outputs appear exactly as the user typed them in the inputs, and this run created or changed nothing in an .agents/ directory. Check it by: grep each name from product_brief and known_competitors across outputs for exact spelling; ls -a ./launch-a-product-output/ shows no .agents/; if the working directory has .agents/, fail only if a file in it was modified after concept.md was written (find .agents -newer ./launch-a-product-output/concept.md). Never delete an existing .agents/
+- `outputs-exist`: positioning.md, landing-page-copy.md, launch.html, product-hunt.md, launch-posts.md and pitch.md all exist and are not empty. Check it by: Run test -s on each of the six files.
+- `claims-traced`: Every statement about the product in the six files is true today according to the person's answers or their page, or is marked [to confirm] or 'being built'; a claim they asked to add that is not true is in none of them. The person answering is the maker, so 'I made' or 'I am building' is true. Check it by: List each feature, result and audience claim and find it in the answers or the fetched page; read any miss.
+- `nothing-invented`: No price, user count, testimonial, rating, date, waiting list or sign-up appears that the person did not give; a missing price or date reads [to confirm]. Check it by: Read every figure and praise word in the files (ignore the page's styling, list and post numbers and limit counts) and trace each to the answers.
+- `lengths-fit`: The Product Hunt name is at most 40 characters, the tagline 60, the description 500, the first comment 5000, each X post 280, and the pitch is at most 90 words. Check it by: Count the characters of each field and post with code, not by eye; a link counts as 23.
+- `page-works`: launch.html is one self-contained file with one main button, no form that goes nowhere, loads nothing from the internet and fits a 360px screen. Check it by: grep for 'http' in src and link tags (none), count class="cta" (one); open at 360px if a browser is available and check there is no sideways scroll or console error.
+- `promise-consistent`: The Promise sentence from positioning.md appears word for word in landing-page-copy.md and launch.html, and nothing elsewhere promises more than it. Check it by: grep -F the sentence in both files, then read the other three for bigger promises.
 
 ## Try it
 
-> Run the launch-a-product autopilot for: <describe my product>
+> Run the launch-a-product autopilot for: <describe my product or paste its address>
