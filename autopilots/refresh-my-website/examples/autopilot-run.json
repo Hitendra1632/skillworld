@@ -1,0 +1,72 @@
+{
+  "schema_version": "1",
+  "kind": "autopilot",
+  "slug": "refresh-my-website",
+  "version": "1.0.0",
+  "finished_at": "2026-12-25",
+  "goal": "Redesign a sample bike repair page so visitors book a repair, keeping its words and links.",
+  "skills_used": [
+    "unslop",
+    "hairline-create",
+    "impeccable"
+  ],
+  "output_files": [
+    "original.html",
+    "site-audit.md",
+    "index.html",
+    "signature.md",
+    "before-after.md"
+  ],
+  "judge": {
+    "name": "autopilot-judge",
+    "version": "1.3",
+    "mode": "separate-subagent",
+    "independent": true
+  },
+  "checks": [
+    {
+      "id": "original-untouched",
+      "check": "original.html has the same content as the input page.",
+      "verdict": "pass",
+      "evidence": "sha256 of sample-site.html and original.html are both 0528cf06a26a8c3dd201f337d42ee8f21ba134f6443acd7c0c9b401e7154b4a5."
+    },
+    {
+      "id": "links-kept",
+      "check": "Every link and form target in original.html exists in index.html, or is listed as an approved change. Form field names and methods are unchanged.",
+      "verdict": "pass",
+      "evidence": "Parsed both files with python: 9 href/action values in each, none lost or added. Form method post and fields name, phone, postcode, service (required flags and tel type) are the same."
+    },
+    {
+      "id": "no-new-numbers",
+      "check": "Every price and number in index.html's visible text appears in original.html or in the person's answers.",
+      "verdict": "pass",
+      "evidence": "Extracted numbers from visible text with python: index.html has 07700, 900123, 2026, 35, 48, 65, 95, all in original.html; only 500 was removed."
+    },
+    {
+      "id": "no-sideways-scroll",
+      "check": "There is no sideways scrolling at 375, 768 and 1280 px.",
+      "verdict": "pass",
+      "evidence": "Loaded index.html in headless Chromium: scrollWidth 375, 768 and 1280 at those widths (original.html gave 701, 897, 1280)."
+    },
+    {
+      "id": "text-contrast",
+      "check": "Body text contrast is at least 4.5 to 1.",
+      "verdict": "pass",
+      "evidence": "Computed contrast for every element with its own text from computed colours at all three widths: lowest 6.05 to 1."
+    },
+    {
+      "id": "every-sign-resolved",
+      "check": "Every numbered sign in site-audit.md is marked Fixed, or Kept with a reason.",
+      "verdict": "pass",
+      "evidence": "Read site-audit.md: all 18 numbered signs end in Fixed. Spot-checked index.html: no gradient, uppercase, animation, emoji or removed focus outline."
+    }
+  ],
+  "judge_verdict": "PASS",
+  "retries": 0,
+  "retry_log": [],
+  "user_answer": {
+    "answer": "no",
+    "why": "Example run with a simulated person: nobody was asked, so this is not counted as a yes."
+  },
+  "final_verdict": "FAIL"
+}

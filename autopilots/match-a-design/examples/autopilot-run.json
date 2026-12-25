@@ -1,0 +1,73 @@
+{
+  "schema_version": "1",
+  "kind": "autopilot",
+  "slug": "match-a-design",
+  "version": "1.0.0",
+  "finished_at": "2026-12-25",
+  "goal": "Rebuild the first screen of the person's own home page and compare it at three widths.",
+  "skills_used": [
+    "webapp-testing",
+    "frontend-design"
+  ],
+  "output_files": [
+    "design-spec.md",
+    "index.html",
+    "match-report.md",
+    "compare-1280.jpg"
+  ],
+  "judge": {
+    "name": "autopilot-judge",
+    "version": "1.3",
+    "mode": "separate-subagent",
+    "independent": true
+  },
+  "checks": [
+    {
+      "id": "rounds-recorded",
+      "check": "match-report.md records between 1 and 3 rounds, with the number of mismatches in each.",
+      "verdict": "fail",
+      "evidence": "Read the table: 2 rounds, both recorded as 0/0/0 mismatches. Round 1's own row lists wrong headline breaks, a cut-off button, wrapped labels and misplaced badges, so its 0 is not the number of mismatches; round 2 also lists missing parts under 'Still different'.",
+      "step": "compare",
+      "skill": "webapp-testing",
+      "fix_hint": "In match-report.md, count line breaks, cut-off text and missing parts as mismatches, so round 1 and round 2 show their real numbers."
+    },
+    {
+      "id": "elements-present",
+      "check": "Every element in design-spec.md exists in index.html.",
+      "verdict": "pass",
+      "evidence": "Matched with python and Chromium: all 12 spec names have a visible data-spec element at 375, 768 and 1280 (navigation is on 2 elements, one per layout)."
+    },
+    {
+      "id": "within-tolerance",
+      "check": "At each captured width every main element is within 8 px or 2% of its place and size in the spec, whichever is larger, or is listed as a known difference with a reason. No text wraps differently or is cut off compared with the design.",
+      "verdict": "pass",
+      "evidence": "Measured design and build in headless Chromium: all 12 element boxes within 1px of the spec at each width, and the screenshots show no changed wrapping or clipped text. The design at 768 also shows the next section from y=757 ('If you can describe your job, yes.'), absent from the build; it is not a spec element and match-report.md lists it with a reason."
+    },
+    {
+      "id": "colours-exact",
+      "check": "Colours match the spec exactly wherever the spec has a measured value.",
+      "verdict": "pass",
+      "evidence": "Compared computed text, background and border colours of the 12 elements with the spec, and of painted boxes and text lines with the design: no difference."
+    },
+    {
+      "id": "no-scroll-no-errors",
+      "check": "No sideways scrolling and no console errors at the three widths.",
+      "verdict": "pass",
+      "evidence": "Loaded index.html in headless Chromium: scrollWidth 375, 768 and 1280, no console errors, no outside or missing requests."
+    },
+    {
+      "id": "rights-recorded",
+      "check": "design-spec.md records the rights answer on its first line.",
+      "verdict": "pass",
+      "evidence": "head of design-spec.md: first line is \"Rights: yes, it's my own site\"."
+    }
+  ],
+  "judge_verdict": "FAIL",
+  "retries": 0,
+  "retry_log": [],
+  "user_answer": {
+    "answer": "no",
+    "why": "Example run with a simulated person: nobody was asked, so this is not counted as a yes."
+  },
+  "final_verdict": "FAIL"
+}

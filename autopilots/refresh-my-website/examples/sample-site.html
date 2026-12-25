@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spokewise (sample business) - Mobile Bike Repair</title>
+<style>
+body{margin:0;font-family:Inter,sans-serif;background:#0f0a1f;color:#8b84a8}
+.note{background:#fde68a;color:#3f2d00;text-align:center;padding:6px;font-size:13px}
+nav{display:flex;justify-content:space-between;padding:17px 31px}
+.logo{font-weight:900;font-size:22px;background:linear-gradient(90deg,#8b5cf6,#ec4899);-webkit-background-clip:text;color:transparent}
+nav a{color:#b7aee0;margin-left:19px;text-decoration:none}
+.hero{text-align:center;padding:90px 20px;background:radial-gradient(circle at 50% 0%,#4c1d95,#0f0a1f 70%)}
+.badge{display:inline-block;border:1px solid #a855f7;border-radius:999px;padding:5px 13px;color:#d8b4fe;box-shadow:0 0 20px #a855f7}
+h1{font-size:58px;font-weight:900;letter-spacing:-2px;background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;color:transparent;margin:23px 0}
+.hero p{font-size:18px;color:#6f6890}
+.btn{display:inline-block;margin:7px;padding:13px 27px;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;text-decoration:none;box-shadow:0 0 30px #7c3aed;transition:all .3s;animation:pulse 2s infinite}
+.btn.ghost{background:none;border:1px solid #7c3aed;animation:none}
+@keyframes pulse{50%{transform:scale(1.05)}}
+h2{text-align:center;text-transform:uppercase;letter-spacing:5px;font-size:15px;color:#c4b5fd}
+.cards{display:grid;grid-template-columns:repeat(3,330px);gap:18px;justify-content:center;padding:21px}
+.card{background:rgba(255,255,255,.04);border:1px solid #6d28d9;border-radius:24px;padding:29px;text-align:center}
+.card h3{color:#fff}
+.price{font-size:40px;font-weight:900;color:#f472b6}
+.how{max-width:700px;margin:auto;padding:30px;text-align:center}
+form{max-width:420px;margin:30px auto;padding:20px}
+input,select{width:100%;box-sizing:border-box;margin:6px 0;padding:11px;background:#1b1433;border:1px solid #3b2a6b;color:#fff;border-radius:11px;outline:none}
+button{width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff}
+footer{text-align:center;padding:33px;font-size:12px;color:#5b5478}
+footer a{color:#7c6fb0}
+</style>
+</head>
+<body>
+<div class="note">SAMPLE PAGE: Spokewise is a made-up business.</div>
+<nav>
+  <div class="logo">🚲 Spokewise</div>
+  <div><a href="#services">Services</a><a href="#how">How it works</a><a href="#book">Book</a></div>
+</nav>
+<header class="hero">
+  <span class="badge">✨ New: E-bike servicing 🚀</span>
+  <h1>Supercharge Your Ride!</h1>
+  <p>Seamless mobile bike repair that comes to your door. Unlock the joy of cycling.</p>
+  <a class="btn" href="#book">Get Started 🔥</a>
+  <a class="btn ghost" href="#services">Learn More</a>
+  <p>⭐⭐⭐⭐⭐ Loved by 500+ riders</p>
+</header>
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card"><h3>🔧 Safety check</h3><div class="price">£35</div><p>Brakes, tyres, chain and bolts checked and adjusted.</p></div>
+    <div class="card"><h3>⚙️ Full service</h3><div class="price">£65</div><p>Safety check plus gear tuning, wheel truing and a drivetrain clean.</p></div>
+    <div class="card"><h3>⚡ E-bike service</h3><div class="price">£95</div><p>Full service plus battery contacts and wiring check.</p></div>
+  </div>
+  <p style="text-align:center;font-size:13px">Parts are extra. We tell you the cost before we fit them.</p>
+</section>
+<section id="how" class="how">
+  <h2>How It Works</h2>
+  <p>📅 Book a slot. We usually visit within 48 hours.</p>
+  <p>🏠 We fix your bike outside your home or office.</p>
+  <p>💳 Pay after the work is done.</p>
+</section>
+<section id="book">
+  <h2>Book Now!</h2>
+  <form action="https://example.com/spokewise/book" method="post">
+    <input name="name" placeholder="Your name" required>
+    <input name="phone" type="tel" placeholder="Phone number" required>
+    <input name="postcode" placeholder="Postcode" required>
+    <select name="service"><option>Safety check</option><option>Full service</option><option>E-bike service</option></select>
+    <button type="submit">Unlock My Booking ✨</button>
+  </form>
+</section>
+<footer>
+  Questions? <a href="mailto:hello@spokewise.example">hello@spokewise.example</a> · <a href="tel:+447700900123">07700 900123</a> · <a href="https://example.com/spokewise/privacy">Privacy</a><br>
+  © 2026 Spokewise (sample)
+</footer>
+</body>
+</html>

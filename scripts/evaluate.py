@@ -259,6 +259,11 @@ def cluster(skills):
     return merged
 
 # ---------------------------------------------------------------- main
+def wanted(src, name):
+    """A source with "only_skills" contributes those names and nothing else, so new upstream skills never arrive unreviewed."""
+    only = src.get("only_skills")
+    return only is None or name in only
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default=os.path.join(ROOT, ".cache"))
@@ -290,6 +295,7 @@ def main():
             md = open(os.path.join(root, sk_file), errors="ignore").read()
             fm, body = parse(md)
             name = (fm.get("name") or os.path.basename(root)).strip()
+            if not wanted(src, name): continue
             if name in src.get("exclude_skills", []) or os.path.basename(root) in src.get("exclude_skills", []): continue
             # within a repo keep the shallowest copy of each name
             if name in found and found[name]["rel"].count("/") <= rel.count("/"): continue
@@ -343,7 +349,7 @@ def main():
                 if not s["excluded"] and s["score"] >= args.min_score and s["safety"] >= 10:
                     s["status"] = "winner"; break
     # final set: cluster winners above the bar, capped per vertical
-    CAP = {"engineering": 40, "design-frontend": 35, "marketing-growth": 25, "data-ai": 25, "science-research": 20,
+    CAP = {"engineering": 40, "design-frontend": 35, "marketing-growth": 26, "data-ai": 25, "science-research": 20,
            "product-strategy": 20, "seo-ai-search": 20, "devops-cloud": 15, "security": 15, "writing": 12,
            "agents-skills": 15, "docs-office": 12, "productivity": 12, "gamedev": 10, "media": 20, "robotics": 10,
            "mobile": 20, "education": 12, "finance-legal": 15, "career": 8}

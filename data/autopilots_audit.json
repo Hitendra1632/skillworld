@@ -1,7 +1,7 @@
 {
- "autopilots": 85,
+ "autopilots": 88,
  "errors": 0,
- "warnings": 159,
+ "warnings": 166,
  "findings": [
   {
    "level": "WARN",
@@ -92,6 +92,18 @@
    "autopilot": "app-store-launch-kit",
    "code": "range",
    "message": "done_when 'screenshot-plan-shape' requires 3 to 5; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "audit-my-ads",
+   "code": "long-how",
+   "message": "step read: how-note is 111 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "audit-my-ads",
+   "code": "long-how",
+   "message": "step waste: how-note is 219 words (over 80)"
   },
   {
    "level": "WARN",
@@ -296,12 +308,6 @@
    "autopilot": "deploy-my-app",
    "code": "long-how",
    "message": "step rollback: how-note is 83 words (over 80)"
-  },
-  {
-   "level": "WARN",
-   "autopilot": "design-critique-fix-list",
-   "code": "no-path",
-   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -557,6 +563,24 @@
   },
   {
    "level": "WARN",
+   "autopilot": "match-a-design",
+   "code": "long-how",
+   "message": "step compare: how-note is 115 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "match-a-design",
+   "code": "long-how",
+   "message": "step study: how-note is 207 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "match-a-design",
+   "code": "range",
+   "message": "done_when 'rounds-recorded' requires 1 to 3; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
    "autopilot": "mobile-app-health-check",
    "code": "long-how",
    "message": "step fix: how-note is 107 words (over 80)"
@@ -710,6 +734,24 @@
    "autopilot": "receipts-to-expense-sheet",
    "code": "no-path",
    "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "refresh-my-website",
+   "code": "long-how",
+   "message": "step audit: how-note is 150 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "refresh-my-website",
+   "code": "long-how",
+   "message": "step check: how-note is 99 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "refresh-my-website",
+   "code": "long-how",
+   "message": "step copy: how-note is 81 words (over 80)"
   },
   {
    "level": "WARN",

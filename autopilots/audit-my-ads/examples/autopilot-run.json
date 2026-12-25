@@ -1,0 +1,80 @@
+{
+  "schema_version": "1",
+  "kind": "autopilot",
+  "slug": "audit-my-ads",
+  "version": "1.0.0",
+  "finished_at": "2026-12-25",
+  "goal": "Audit a sample Google Ads export: where the money goes, what is wasted and what to fix first.",
+  "skills_used": [
+    "pandas-pro",
+    "ads",
+    "attribution",
+    "ad-creative",
+    "docx"
+  ],
+  "output_files": [
+    "data-check.md",
+    "ads-audit.md",
+    "tracking-check.md",
+    "new-ads.md",
+    "ads-audit-report.docx"
+  ],
+  "judge": {
+    "name": "autopilot-judge",
+    "version": "1.3",
+    "mode": "separate-subagent",
+    "independent": true
+  },
+  "checks": [
+    {
+      "id": "files-exist",
+      "check": "data-check.md, ads-audit.md, tracking-check.md, new-ads.md and ads-audit-report.docx exist and are not empty.",
+      "verdict": "pass",
+      "evidence": "Ran ls -l: all five exist; data-check.md 1731, ads-audit.md 3921, tracking-check.md 1590, new-ads.md 1753, ads-audit-report.docx 3642 bytes."
+    },
+    {
+      "id": "total-spend-matches",
+      "check": "Total spend in the report equals the sum of the export's cost column, within 0.01.",
+      "verdict": "pass",
+      "evidence": "Summed the Cost column of sample-export.csv with python, leaving out 'Total: Account': 10950.00. The text extracted from the docx says 10,950.00."
+    },
+    {
+      "id": "fails-name-campaigns",
+      "check": "Every 'FAIL |' line in ads-audit.md names a campaign that appears in the export, with its spend.",
+      "verdict": "pass",
+      "evidence": "Matched the 3 'FAIL |' lines to the export with python: Generic 5400, PMax 3900, Competitor 1200, each name and spend equal."
+    },
+    {
+      "id": "top-campaigns-recompute",
+      "check": "Cost per conversion and return for the top 5 campaigns by spend match a recomputation, within rounding.",
+      "verdict": "pass",
+      "evidence": "Recomputed all 4 campaigns (there are only 4): Generic 300.00/0.28, PMax 97.50/0.74, Competitor n/a/0.00, Brand 7.50/12.00, same as data-check.md."
+    },
+    {
+      "id": "no-invented-negatives",
+      "check": "If no search terms report was given, no file suggests a word to block or exclude.",
+      "verdict": "pass",
+      "evidence": "Searched the four .md outputs and the docx text for negative, block and exclude: 2 hits (ads-audit.md line 44 and the report), both saying no negative keywords are suggested."
+    },
+    {
+      "id": "missing-columns-listed",
+      "check": "Every column under 'Missing columns:' in data-check.md also appears under 'What I couldn't check' in the report.",
+      "verdict": "pass",
+      "evidence": "data-check.md says 'Missing columns: none'; the report's 'What I couldn't check' section says 'Missing columns: none'."
+    },
+    {
+      "id": "five-fixes-at-most",
+      "check": "The report lists at most 5 fixes, each with a campaign (or 'All campaigns'), an action and a reason.",
+      "verdict": "pass",
+      "evidence": "Extracted the docx text: 5 numbered fixes, each with Campaign, Action and Reason. Fix 1 lists all four campaigns by name instead of writing 'All campaigns'."
+    }
+  ],
+  "judge_verdict": "PASS",
+  "retries": 0,
+  "retry_log": [],
+  "user_answer": {
+    "answer": "no",
+    "why": "Example run with a simulated person: nobody was asked, so this is not counted as a yes."
+  },
+  "final_verdict": "FAIL"
+}

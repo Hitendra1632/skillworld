@@ -17,7 +17,7 @@ Every `SKILL.md` found in a tracked repo gets a score out of **100** from six pa
 2. **Classify** each skill into one of 20 verticals using keyword matching on its name, path and description.
 3. **Cluster** skills that do the same job: same normalised name, or strongly overlapping descriptions in the same vertical.
 4. **Pick one winner per cluster:** the top scorer, if it scores ≥ 72 and has safety ≥ 10.
-5. **Cap per vertical** (40 engineering, 35 design, 25 marketing and data, 20 for the rest, 6–12 for small verticals) so the final set stays installable.
+5. **Cap per vertical** (40 engineering, 35 design, 26 marketing, 25 data, 20 for the rest, 6–12 for small verticals) so the final set stays installable.
 6. **Apply the review layer** ([`curation.json`](curation.json)):
    - `vertical` fixes a wrong category
    - `exclude` removes skills that only work inside their own framework
@@ -37,5 +37,7 @@ Every vendored skill carries a `SOURCE.md` with its full scorecard and the alter
 - Keyword classification misfiles some skills; fixes go in `curation.json`.
 
 ## Daily pipeline
+
+A source in `sources.json` may list `only_skills` (names from SKILL.md). Only those skills are taken from that repo, so new upstream skills never arrive unreviewed. `exclude_skills` and `exclude_paths` still apply.
 
 `scripts/fetch.py` pulls every repo in `sources.json` and refreshes stars, license and last-push data, then `scripts/evaluate.py` rebuilds everything. A GitHub Action runs both every day at 02:17 UTC and commits any change, with `CHANGELOG.md` noting which skills entered or left the final set. A separate daily review pass looks for new repos worth tracking and updates `sources.json` and `curation.json`.

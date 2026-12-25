@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-25 (Build 5)
+
+Three new autopilots: audit your ads, refresh your website, and build a page that matches a design.
+
+- Added the `ads` skill (marketing limit 25 → 26) and one Vibe-Trading skill, `dividend-analysis`, using a new `only_skills` source field.
+
+Looked at, not added:
+
+- Open-Generative-AI: an app with no skills; hosted models need a paid key and it advertises no content filters.
+- Fincept Terminal: an app with no skills, under AGPL-3.0, not on our licence list.
+- Camofox Browser: no skills; built to get past bot blocking, which our rules exclude.
+- HyperFrames: already excluded as tied to its own tool.
+- Vibe-Trading, everything except `dividend-analysis`: needs its own tools, and the product can place live trades.
+- Craft Anything: its skill only drives its own app. We reuse the loop idea.
+- Astryx and 21st.dev skills: scored, but not in the final set; each depends on its maker's tool or service.
+
+
+## 2026-12-25
+
+- 5 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `HKUDS/Vibe-Trading::dividend-analysis`
+- ➕ entered final set: `android/skills::projected-hardware`
+- ➕ entered final set: `coreyhaines31/marketingskills::ads`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+- ➖ left final set: `arpitg1304/robotics-agent-skills::physical-safety-protocol`
+
 ## 2026-12-24
 
 - ➕ entered final set: `upstash/context7::context7-cli`

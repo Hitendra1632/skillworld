@@ -58,8 +58,10 @@ def sync(repo, cache):
         cmds = [["git", "-C", d, "fetch", "-q", "--depth", "1", "origin"], ["git", "-C", d, "reset", "-q", "--hard", "FETCH_HEAD"]]
     else:
         cmds = [["git", "clone", "-q", "--depth", "1", "--filter=blob:limit=8m", url, d]]
+    # git gives up on a stalled download itself: killing it on timeout leaves git-remote-https holding the pipes, and run() then waits for ever
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_HTTP_LOW_SPEED_LIMIT="1000", GIT_HTTP_LOW_SPEED_TIME="60")
     for c in cmds:
-        r = subprocess.run(c, capture_output=True, text=True, timeout=600)
+        r = subprocess.run(c, capture_output=True, text=True, timeout=600, env=env)
         if r.returncode:
             print(f"git failed for {repo}: {r.stderr.strip()[:200]}", file=sys.stderr)
             return False
