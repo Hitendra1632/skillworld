@@ -6,7 +6,7 @@
 - **You get:** Working movement and collision code
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 86.1/100
+- **Score:** 86.2/100
 
 **Try this in Claude:**
 

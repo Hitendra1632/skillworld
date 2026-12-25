@@ -7,31 +7,31 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| ab-test-readout.zip | 1 | 1 | 1 |
-| ad-creative-set.zip | 1 | 1 | 1 |
-| ai-video-shot-plan.zip | 1 | 1 | 1 |
-| answer-new-leads.zip | 1 | 1 | 1 |
-| api-docs-from-code.zip | 1 | 1 | 1 |
-| app-store-launch-kit.zip | 1 | 1 | 1 |
-| architecture-diagram-pack.zip | 1 | 1 | 1 |
-| audit-my-ads.zip | 1 | 1 | 1 |
-| autopilot-ab-test-readout.zip | 1 | 1 | 1 |
-| autopilot-ad-creative-set.zip | 1 | 1 | 1 |
+| seo-site-audit.zip | 1 | 1 | 1 |
+| ab-test-readout.zip | 0 | 0 | 0 |
+| ad-creative-set.zip | 0 | 0 | 0 |
+| ai-video-shot-plan.zip | 0 | 0 | 0 |
+| answer-new-leads.zip | 0 | 0 | 0 |
+| api-docs-from-code.zip | 0 | 0 | 0 |
+| app-store-launch-kit.zip | 0 | 0 | 0 |
+| architecture-diagram-pack.zip | 0 | 0 | 0 |
+| audit-my-ads.zip | 0 | 0 | 0 |
+| autopilot-ab-test-readout.zip | 0 | 0 | 0 |
 
 ## Top workflows
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| build-software-end-to-end-workflow.zip | 1 | 1 | 1 |
-| codebase-health-workflow.zip | 1 | 1 | 1 |
-| content-engine-workflow.zip | 1 | 1 | 1 |
-| first-ten-customers-workflow.zip | 1 | 1 | 1 |
-| flow-build-software-end-to-end.zip | 1 | 1 | 1 |
-| flow-codebase-health.zip | 1 | 1 | 1 |
-| flow-content-engine.zip | 1 | 1 | 1 |
-| flow-first-ten-customers.zip | 1 | 1 | 1 |
-| flow-freelance-launch.zip | 1 | 1 | 1 |
-| flow-from-prototype-to-production.zip | 1 | 1 | 1 |
+| build-software-end-to-end-workflow.zip | 0 | 0 | 0 |
+| codebase-health-workflow.zip | 0 | 0 | 0 |
+| content-engine-workflow.zip | 0 | 0 | 0 |
+| first-ten-customers-workflow.zip | 0 | 0 | 0 |
+| flow-build-software-end-to-end.zip | 0 | 0 | 0 |
+| flow-codebase-health.zip | 0 | 0 | 0 |
+| flow-content-engine.zip | 0 | 0 | 0 |
+| flow-first-ten-customers.zip | 0 | 0 | 0 |
+| flow-freelance-launch.zip | 0 | 0 | 0 |
+| flow-from-prototype-to-production.zip | 0 | 0 | 0 |
 
 ## Top packs
 
@@ -40,28 +40,28 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | designer.zip | 1 | 1 | 1 |
 | developer.zip | 1 | 1 | 1 |
 | founder.zip | 1 | 1 | 1 |
-| job-seeker.zip | 1 | 1 | 1 |
 | lawyer-finance.zip | 1 | 1 | 1 |
 | marketer.zip | 1 | 1 | 1 |
 | product-manager.zip | 1 | 1 | 1 |
 | researcher.zip | 1 | 1 | 1 |
 | teacher.zip | 1 | 1 | 1 |
 | writer.zip | 1 | 1 | 1 |
+| job-seeker.zip | 0 | 0 | 0 |
 
 ## Top skills
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| ab-testing.zip | 1 | 1 | 1 |
-| accessibility-engineering.zip | 1 | 1 | 1 |
-| ad-creative.zip | 1 | 1 | 1 |
-| ads.zip | 1 | 1 | 1 |
-| aeon.zip | 1 | 1 | 1 |
-| agent-development.zip | 1 | 1 | 1 |
-| ai-behavior-trees-utility-ai.zip | 1 | 1 | 1 |
-| ai-security.zip | 1 | 1 | 1 |
-| ai-seo.zip | 1 | 1 | 1 |
-| ai-writing-detector.zip | 1 | 1 | 1 |
+| springboot-security.zip | 1 | 1 | 1 |
+| vpe-advisor.zip | 1 | 1 | 1 |
+| 13c-metabolic-flux.zip | 0 | 0 | 0 |
+| 3d-web-experience.zip | 0 | 0 | 0 |
+| ab-testing.zip | 0 | 0 | 0 |
+| accessibility-engineering.zip | 0 | 0 | 0 |
+| ad-creative.zip | 0 | 0 | 0 |
+| ads.zip | 0 | 0 | 0 |
+| aeon.zip | 0 | 0 | 0 |
+| agent-development.zip | 0 | 0 | 0 |
 
 ## Connecting your tools (optional)
 

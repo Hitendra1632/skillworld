@@ -2,6 +2,11 @@
 
 ## 2026-12-25
 
+- ➕ entered final set: `arpitg1304/robotics-agent-skills::code-as-policy`
+- ➖ left final set: `affaan-m/ECC::swift-concurrency-6-2`
+
+## 2026-12-25
+
 - 5 new skills found upstream
 - ➕ entered final set: `AgriciDaniel/claude-seo::seo-image-gen`
 - ➖ left final set: `AgriciDaniel/claude-seo::seo-ecommerce`

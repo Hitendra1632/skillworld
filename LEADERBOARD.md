@@ -1,6 +1,6 @@
 # Leaderboard
 
-Updated 2026-12-25 11:32 UTC · 8380 unique skills scored from 98 repos · 346 made the final set.
+Updated 2026-12-25 14:46 UTC · 8380 unique skills scored from 98 repos · 346 made the final set.
 
 Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final set (`skills/`).
 
@@ -12,7 +12,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Mobile Development
 
-304 skills, 20 in final set. Top 40:
+305 skills, 20 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -30,7 +30,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 12 | ✅ | [ios-fix](https://github.com/garrytan/gstack/tree/main/ios-fix) | garrytan/gstack | **82.3** | 18.0 | 15 | Autonomous iOS bug fixer. Use for: fix this ios bug, patch the iphone app. (gstack) |
 | 13 | ✅ | [expo-app-clip](https://github.com/expo/skills/tree/main/plugins/expo/skills/expo-app-clip) | expo/skills | **82.0** | 28.4 | 15 | Add an iOS App Clip target to an Expo app. Use when the user mentions App Clip, AASA, apple-app-site-associati |
 | 14 | ✅ | [app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots/tree/main/skills/app-store-screenshots) | ParthJadhav/app-store-screenshots | **81.6** | 26.0 | 15 | Use when building App Store or Google Play screenshot pages, generating exportable marketing screenshots for i |
-| 15 | ✅ | [swift-concurrency-6-2](https://github.com/affaan-m/ECC/tree/main/skills/swift-concurrency-6-2) | affaan-m/ECC | **81.4** | 25.0 | 15 | Swift 6.2 Approachable Concurrency — single-threaded by default, @concurrent for explicit background offloadin |
+| 15 |  | [swift-concurrency-6-2](https://github.com/affaan-m/ECC/tree/main/skills/swift-concurrency-6-2) | affaan-m/ECC | **81.4** | 25.0 | 15 | Swift 6.2 Approachable Concurrency — single-threaded by default, @concurrent for explicit background offloadin |
 | 16 | ✅ | [cisco-ios-patterns](https://github.com/affaan-m/ECC/tree/main/skills/cisco-ios-patterns) | affaan-m/ECC | **81.4** | 25.0 | 15 | Cisco IOS and IOS-XE review patterns for show commands, config hierarchy, wildcard masks, ACL placement, inter |
 | 17 |  | [ios-to-android](https://github.com/android/skills/tree/main/migration/ios-to-android) | android/skills | **81.1** | 28.4 | 15 | Use for ANY task that ports or implements Android functionality from\ \ an iOS/Swift codebase \u2014 including |
 | 18 |  | [compose-m2-to-m3-migration](https://github.com/android/skills/tree/main/jetpack-compose/migration/compose-m2-to-m3-migration) | android/skills | **80.8** | 25.0 | 15 | Migrates Android Jetpack Compose code, themes, tokens, and UI components from Material 2 (androidx.compose.mat |
@@ -403,7 +403,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 27 | ✅ | [animate](https://github.com/emilkowalski/skills/tree/main/skills/animate) | emilkowalski/skills | **87.0** | 25.0 | 15 | Build an animation from scratch, making the decisions in the order that determines whether it feels right — sh |
 | 28 | ✅ | [mobile-native](https://github.com/emilkowalski/skills/tree/main/skills/mobile-native) | emilkowalski/skills | **87.0** | 25.0 | 15 | Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser |
 | 29 | ✅ | [design-shotgun](https://github.com/garrytan/gstack/tree/main/design-shotgun) | garrytan/gstack | **86.7** | 22.3 | 15 | Design shotgun: generate AI design variants, open a comparison board, get feedback, iterate. Use for: explore  |
-| 30 | ✅ | [hallmark](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark) | Nutlope/hallmark | **86.4** | 22.0 | 15 | Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or  |
+| 30 | ✅ | [hallmark](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark) | Nutlope/hallmark | **86.3** | 22.0 | 15 | Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or  |
 | 31 | ✅ | [design-consultation](https://github.com/garrytan/gstack/tree/main/design-consultation) | garrytan/gstack | **86.3** | 21.9 | 15 | Design consultation: researches your space, proposes a complete design system, and previews fonts and colors.  |
 | 32 | ✅ | [mobile-ios-design](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/mobile-ios-design) | wshobson/agents | **86.1** | 26.0 | 15 | Master iOS Human Interface Guidelines and SwiftUI patterns for building native iOS apps. Use when designing iO |
 | 33 | ↳ | [design-system-patterns](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/design-system-patterns) | wshobson/agents | **86.1** | 26.0 | 15 | Build scalable design systems with design tokens, theming infrastructure, and component architecture patterns. |
@@ -797,50 +797,50 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
-| 1 | ✅ | [pixijs-rendering](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/pixijs-rendering) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Builds and debugs 2D browser game rendering with PixiJS v8: async init, Assets loading, the Container and Spri |
-| 2 | ✅ | [phaser-arcade-physics](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/phaser-arcade-physics) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Phaser 4 Arcade Physics movement and collision: bodies, velocity, gravity, colliders vs overlaps, groups and b |
-| 3 | ✅ | [threejs-gltf-loading](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/threejs-gltf-loading) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Loads glTF/GLB models into three.js r187 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2 decod |
-| 4 | ✅ | [threejs-materials-lighting](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/threejs-materials-lighting) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Lights and shades three.js r187 scenes: standard, physical and unlit materials, lights, shadows, HDR environme |
-| 5 | ✅ | [phaser-core](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/phaser-core) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Sets up and debugs Phaser 4 games (and pinned Phaser 3.90): Game config, Scene lifecycle, the loader, scene tr |
-| 6 | ✅ | [godot-multiplayer](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-multiplayer) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Godot 4 high-level multiplayer: ENet host and join, @rpc with rpc_id(), MultiplayerSpawner and MultiplayerSync |
-| 7 | ✅ | [godot-nodes-scenes](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-nodes-scenes) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Godot 4 scene-tree structure: reusable .tscn scenes, instantiate(), autoloads and a checker for broken res://  |
-| 8 | ✅ | [godot-signals-groups](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-signals-groups) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Godot 4 signals and node groups: typed signals, connect() with Callables, one-shot and deferred connections, e |
-| 9 | ✅ | [performance-optimization](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/performance-optimization) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Finds and fixes game frame-rate problems by measurement in Godot, Unity, Unreal or Roblox: CPU- vs GPU-bound,  |
-| 10 | ✅ | [ai-behavior-trees-utility-ai](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/ai-behavior-trees-utility-ai) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Engine-neutral behavior tree and utility AI code for NPCs in any language: Blackboard, reactive composites, de |
-| 11 |  | [camera-systems](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/camera-systems) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Builds game camera rigs with engine-neutral math, Godot and Cinemachine 3 examples. Use for 2D follow, deadzon |
-| 12 |  | [physics-tuning](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/physics-tuning) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Engine-neutral physics tuning with Godot checks: fixed timestep and interpolation, CCD against tunnelling, dam |
-| 13 |  | [roblox-datastores](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/other-engines/roblox-datastores) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Roblox DataStoreService persistence: load on join, save on leave and BindToClose, UpdateAsync vs SetAsync, ses |
-| 14 |  | [roblox-luau](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/other-engines/roblox-luau) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Writes and debugs Roblox Luau scripts, services and modules. Use for LocalScript execution, task scheduling, n |
-| 15 |  | [defold-core](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/other-engines/defold-core) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Builds and debugs Defold 1.14 games in Lua: collections, game objects, input focus, msg.post messaging, factor |
-| 16 |  | [love2d-core](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/other-engines/love2d-core) | gamedev-skills/awesome-gamedev-agent-skills | **86.1** | 30 | 15 | Builds and debugs LÖVE (Love2D) 11.x games in Lua: main.lua callbacks, conf.lua, fixed steps, crisp pixel-art  |
+| 1 | ✅ | [pixijs-rendering](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/pixijs-rendering) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Builds and debugs 2D browser game rendering with PixiJS v8: async init, Assets loading, the Container and Spri |
+| 2 | ✅ | [phaser-arcade-physics](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/phaser-arcade-physics) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Phaser 4 Arcade Physics movement and collision: bodies, velocity, gravity, colliders vs overlaps, groups and b |
+| 3 | ✅ | [threejs-gltf-loading](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/threejs-gltf-loading) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Loads glTF/GLB models into three.js r187 and plays their animations: GLTFLoader, DRACO, Meshopt and KTX2 decod |
+| 4 | ✅ | [threejs-materials-lighting](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/threejs-materials-lighting) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Lights and shades three.js r187 scenes: standard, physical and unlit materials, lights, shadows, HDR environme |
+| 5 | ✅ | [phaser-core](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/phaser-core) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Sets up and debugs Phaser 4 games (and pinned Phaser 3.90): Game config, Scene lifecycle, the loader, scene tr |
+| 6 | ✅ | [godot-multiplayer](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-multiplayer) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Godot 4 high-level multiplayer: ENet host and join, @rpc with rpc_id(), MultiplayerSpawner and MultiplayerSync |
+| 7 | ✅ | [godot-nodes-scenes](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-nodes-scenes) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Godot 4 scene-tree structure: reusable .tscn scenes, instantiate(), autoloads and a checker for broken res://  |
+| 8 | ✅ | [godot-signals-groups](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-signals-groups) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Godot 4 signals and node groups: typed signals, connect() with Callables, one-shot and deferred connections, e |
+| 9 | ✅ | [performance-optimization](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/performance-optimization) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Finds and fixes game frame-rate problems by measurement in Godot, Unity, Unreal or Roblox: CPU- vs GPU-bound,  |
+| 10 | ✅ | [ai-behavior-trees-utility-ai](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/ai-behavior-trees-utility-ai) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Engine-neutral behavior tree and utility AI code for NPCs in any language: Blackboard, reactive composites, de |
+| 11 |  | [camera-systems](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/camera-systems) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Builds game camera rigs with engine-neutral math, Godot and Cinemachine 3 examples. Use for 2D follow, deadzon |
+| 12 |  | [physics-tuning](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/physics-tuning) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Engine-neutral physics tuning with Godot checks: fixed timestep and interpolation, CCD against tunnelling, dam |
+| 13 |  | [roblox-datastores](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/other-engines/roblox-datastores) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Roblox DataStoreService persistence: load on join, save on leave and BindToClose, UpdateAsync vs SetAsync, ses |
+| 14 |  | [roblox-luau](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/other-engines/roblox-luau) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Writes and debugs Roblox Luau scripts, services and modules. Use for LocalScript execution, task scheduling, n |
+| 15 |  | [defold-core](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/other-engines/defold-core) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Builds and debugs Defold 1.14 games in Lua: collections, game objects, input focus, msg.post messaging, factor |
+| 16 |  | [love2d-core](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/other-engines/love2d-core) | gamedev-skills/awesome-gamedev-agent-skills | **86.2** | 30 | 15 | Builds and debugs LÖVE (Love2D) 11.x games in Lua: main.lua callbacks, conf.lua, fixed steps, crisp pixel-art  |
 | 17 |  | [game-developer](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/game-developer) | Jeffallan/claude-skills | **85.5** | 30 | 15 | Use when building game systems, implementing Unity/Unreal Engine features, or optimizing game performance. Inv |
 | 18 |  | [chaos-engineer](https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/chaos-engineer) | Jeffallan/claude-skills | **85.5** | 30 | 15 | Designs chaos experiments, creates failure injection frameworks, and facilitates game day exercises for distri |
-| 19 |  | [ebitengine-game](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/ebitengine/ebitengine-game) | gamedev-skills/awesome-gamedev-agent-skills | **85.3** | 29.2 | 15 | Creates, debugs and packages 2D games in Go with Ebitengine v2: a play-and-retry loop, input, pixel-art scalin |
-| 20 |  | [godot-shaders](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-shaders) | gamedev-skills/awesome-gamedev-agent-skills | **85.3** | 29.2 | 15 | Godot 4 Shading Language syntax and pipeline: canvas_item, spatial and particle shaders, built-ins, ShaderMate |
-| 21 |  | [game-feel](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/game-feel) | gamedev-skills/awesome-gamedev-agent-skills | **85.3** | 29.2 | 15 | Adds engine-neutral juice to a working mechanic: trauma-based screen shake, hit-stop, eased tweens, squash and |
-| 22 |  | [unity-build-pipeline](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unity/unity-build-pipeline) | gamedev-skills/awesome-gamedev-agent-skills | **85.1** | 29.0 | 15 | Builds and ships Unity 6.7 and 6.3 LTS players: Build Profiles, IL2CPP vs Mono, managed stripping with link.xm |
-| 23 |  | [godot-resources](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-resources) | gamedev-skills/awesome-gamedev-agent-skills | **85.1** | 29.0 | 15 | Godot 4 data-driven design with custom Resources: class_name and @export fields, .tres files, shared reference |
-| 24 |  | [godot-audio](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-audio) | gamedev-skills/awesome-gamedev-agent-skills | **85.1** | 29.0 | 15 | Godot 4 audio APIs: AudioStreamPlayer 2D and 3D, the bus layout, AudioServer volume and mute, polyphony, loopi |
-| 25 |  | [godot-ui-control](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-ui-control) | gamedev-skills/awesome-gamedev-agent-skills | **85.1** | 29.0 | 15 | Godot 4 Control-node API for menus and HUDs: anchors, Containers, Theme and StyleBox, focus neighbours and str |
-| 26 |  | [game-ui-ux](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/game-ui-ux) | gamedev-skills/awesome-gamedev-agent-skills | **85.1** | 29.0 | 15 | Designs a game's HUD and menu flow. Use for scaling between screens, readable health bars, accessible controll |
-| 27 |  | [input-systems](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/input-systems) | gamedev-skills/awesome-gamedev-agent-skills | **85.1** | 29.0 | 15 | Engine-neutral input architecture with Godot InputMap code: named actions, stick deadzones, buffered presses a |
-| 28 |  | [save-systems](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/save-systems) | gamedev-skills/awesome-gamedev-agent-skills | **85.1** | 29.0 | 15 | Engine-neutral save and load with Godot and Python code: what to serialize, slots and autosave, atomic writes  |
-| 29 |  | [web-game-playtest](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/web-game-playtest) | gamedev-skills/awesome-gamedev-agent-skills | **84.3** | 28.2 | 15 | Playtests a browser game through real inputs and verifies the result with screenshots, game state and browser  |
-| 30 |  | [unity-physics](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unity/unity-physics) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Unity 6.7 and 6.3 LTS dynamic bodies in 3D and 2D. Use when an enemy or object falls through the floor, OnTrig |
-| 31 |  | [unity-input-system](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unity/unity-input-system) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Wires Unity 6.7 and 6.3 LTS player input with the Input System package: .inputactions assets, action maps, Pla |
-| 32 |  | [unreal-blueprints](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unreal/unreal-blueprints) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Unreal Engine 5 Blueprint visual scripting: Blueprint Classes vs the Level Blueprint, Event Graph, and Cast, I |
-| 33 |  | [unreal-enhanced-input](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unreal/unreal-enhanced-input) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Unreal Engine 5 player input with Enhanced Input: Input Actions (IA_), Mapping Contexts (IMC_), ETriggerEvent  |
-| 34 |  | [unreal-cpp-gameplay](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unreal/unreal-cpp-gameplay) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Unreal Engine 5 C++ gameplay code: UCLASS and UPROPERTY reflection, the Gameplay Framework, GC-safe pointers,  |
-| 35 |  | [godot-tilemap](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-tilemap) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Godot 4 tile maps with TileMapLayer and TileSet: atlas sources, data layers, terrain autotiling and set_cell o |
-| 36 |  | [godot-physics](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-physics) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Godot 4 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area signals for hurtbox |
-| 37 |  | [procedural-gen](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/procedural-gen) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Engine-neutral procedural generation in Python with Godot and Unity mappings: seeded RNG, dungeon layouts, wav |
-| 38 |  | [audio-design](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/audio-design) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Engine-neutral game audio technique: bus layout, volume sliders in decibels, loudness, ducking music under dia |
-| 39 |  | [dialogue-systems](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/dialogue-systems) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Implements branching dialogue in Ink, Yarn Spinner or JSON. Use for conversation trees, choices, conditions, v |
-| 40 |  | [shader-programming](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/shader-programming) | gamedev-skills/awesome-gamedev-agent-skills | **84.1** | 28.0 | 15 | Engine-neutral shader technique in GLSL with HLSL equivalents: how dissolve, outline, fresnel rim and post eff |
+| 19 |  | [ebitengine-game](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/ebitengine/ebitengine-game) | gamedev-skills/awesome-gamedev-agent-skills | **85.4** | 29.2 | 15 | Creates, debugs and packages 2D games in Go with Ebitengine v2: a play-and-retry loop, input, pixel-art scalin |
+| 20 |  | [godot-shaders](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-shaders) | gamedev-skills/awesome-gamedev-agent-skills | **85.4** | 29.2 | 15 | Godot 4 Shading Language syntax and pipeline: canvas_item, spatial and particle shaders, built-ins, ShaderMate |
+| 21 |  | [game-feel](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/game-feel) | gamedev-skills/awesome-gamedev-agent-skills | **85.4** | 29.2 | 15 | Adds engine-neutral juice to a working mechanic: trauma-based screen shake, hit-stop, eased tweens, squash and |
+| 22 |  | [unity-build-pipeline](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unity/unity-build-pipeline) | gamedev-skills/awesome-gamedev-agent-skills | **85.2** | 29.0 | 15 | Builds and ships Unity 6.7 and 6.3 LTS players: Build Profiles, IL2CPP vs Mono, managed stripping with link.xm |
+| 23 |  | [godot-resources](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-resources) | gamedev-skills/awesome-gamedev-agent-skills | **85.2** | 29.0 | 15 | Godot 4 data-driven design with custom Resources: class_name and @export fields, .tres files, shared reference |
+| 24 |  | [godot-audio](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-audio) | gamedev-skills/awesome-gamedev-agent-skills | **85.2** | 29.0 | 15 | Godot 4 audio APIs: AudioStreamPlayer 2D and 3D, the bus layout, AudioServer volume and mute, polyphony, loopi |
+| 25 |  | [godot-ui-control](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-ui-control) | gamedev-skills/awesome-gamedev-agent-skills | **85.2** | 29.0 | 15 | Godot 4 Control-node API for menus and HUDs: anchors, Containers, Theme and StyleBox, focus neighbours and str |
+| 26 |  | [game-ui-ux](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/game-ui-ux) | gamedev-skills/awesome-gamedev-agent-skills | **85.2** | 29.0 | 15 | Designs a game's HUD and menu flow. Use for scaling between screens, readable health bars, accessible controll |
+| 27 |  | [input-systems](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/input-systems) | gamedev-skills/awesome-gamedev-agent-skills | **85.2** | 29.0 | 15 | Engine-neutral input architecture with Godot InputMap code: named actions, stick deadzones, buffered presses a |
+| 28 |  | [save-systems](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/save-systems) | gamedev-skills/awesome-gamedev-agent-skills | **85.2** | 29.0 | 15 | Engine-neutral save and load with Godot and Python code: what to serialize, slots and autosave, atomic writes  |
+| 29 |  | [web-game-playtest](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/web-game-playtest) | gamedev-skills/awesome-gamedev-agent-skills | **84.4** | 28.2 | 15 | Playtests a browser game through real inputs and verifies the result with screenshots, game state and browser  |
+| 30 |  | [unity-physics](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unity/unity-physics) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Unity 6.7 and 6.3 LTS dynamic bodies in 3D and 2D. Use when an enemy or object falls through the floor, OnTrig |
+| 31 |  | [unity-input-system](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unity/unity-input-system) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Wires Unity 6.7 and 6.3 LTS player input with the Input System package: .inputactions assets, action maps, Pla |
+| 32 |  | [unreal-blueprints](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unreal/unreal-blueprints) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Unreal Engine 5 Blueprint visual scripting: Blueprint Classes vs the Level Blueprint, Event Graph, and Cast, I |
+| 33 |  | [unreal-enhanced-input](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unreal/unreal-enhanced-input) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Unreal Engine 5 player input with Enhanced Input: Input Actions (IA_), Mapping Contexts (IMC_), ETriggerEvent  |
+| 34 |  | [unreal-cpp-gameplay](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/unreal/unreal-cpp-gameplay) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Unreal Engine 5 C++ gameplay code: UCLASS and UPROPERTY reflection, the Gameplay Framework, GC-safe pointers,  |
+| 35 |  | [godot-tilemap](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-tilemap) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Godot 4 tile maps with TileMapLayer and TileSet: atlas sources, data layers, terrain autotiling and set_cell o |
+| 36 |  | [godot-physics](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/godot/godot-physics) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Godot 4 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area signals for hurtbox |
+| 37 |  | [procedural-gen](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/procedural-gen) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Engine-neutral procedural generation in Python with Godot and Unity mappings: seeded RNG, dungeon layouts, wav |
+| 38 |  | [audio-design](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/audio-design) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Engine-neutral game audio technique: bus layout, volume sliders in decibels, loudness, ducking music under dia |
+| 39 |  | [dialogue-systems](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/dialogue-systems) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Implements branching dialogue in Ink, Yarn Spinner or JSON. Use for conversation trees, choices, conditions, v |
+| 40 |  | [shader-programming](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/disciplines/shader-programming) | gamedev-skills/awesome-gamedev-agent-skills | **84.2** | 28.0 | 15 | Engine-neutral shader technique in GLSL with HLSL equivalents: how dissolve, outline, fresnel rim and post eff |
 
 ## Robotics & Hardware
 
-32 skills, 10 in final set. Top 40:
+31 skills, 10 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -849,33 +849,32 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 3 | ✅ | [embedded-iot-mentor](https://github.com/alirezarezvani/claude-skills/tree/main/engineering-team/skills/embedded-iot-mentor) | alirezarezvani/claude-skills | **79.6** | 27.0 | 15 | Use for any embedded or IoT hardware project (ESP32, STM32, Arduino, Pico, firmware, PCB, MQTT, Home Assistant |
 | 4 | ✅ | [robot-reinforcement-learning](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-reinforcement-learning) | arpitg1304/robotics-agent-skills | **76.8** | 30 | 15 | Reinforcement learning for robots: when RL beats imitation or classical control, MDP design (observations, act |
 | 5 | ✅ | [mujoco](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/mujoco) | arpitg1304/robotics-agent-skills | **76.8** | 30 | 15 | MuJoCo physics simulation for robotics: writing and debugging MJCF models, importing URDF, simulating, control |
-| 6 | ✅ | [projected-hardware](https://github.com/android/skills/tree/main/xr/projected-hardware) | android/skills | **75.8** | 20.0 | 15 | Provides instructions and workflows for accessing and managing hardware on Android XR projected devices, such  |
-| 7 | ✅ | [imitation-learning](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/imitation-learning) | arpitg1304/robotics-agent-skills | **75.8** | 29.0 | 15 | Practical imitation learning (learning from demonstration) for robot manipulation: deciding whether IL fits, d |
-| 8 | ✅ | [robot-data-quality](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-data-quality) | arpitg1304/robotics-agent-skills | **74.8** | 28.0 | 15 | Judge and improve the quality of robot-learning datasets (teleoperated demonstrations, episodes) and use forge |
-| 9 | ✅ | [lerobot](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/lerobot) | arpitg1304/robotics-agent-skills | **74.8** | 30 | 13 | Hugging Face LeRobot end to end: install, hardware bring-up, dataset recording, training, and deploying robot  |
-| 10 | ✅ | [trial-evaluation](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/trial-evaluation) | arpitg1304/robotics-agent-skills | **73.8** | 27.0 | 15 | How to decide whether a robot program works, or whether a change helped, without fooling yourself: choose the  |
-| 11 |  | [physical-safety-protocol](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/physical-safety-protocol) | arpitg1304/robotics-agent-skills | **72.8** | 26.0 | 15 | How a coding agent behaves around real robot hardware: asking for consent before each motion, previewing a mot |
-| 12 |  | [code-as-policy](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/code-as-policy) | arpitg1304/robotics-agent-skills | **72.8** | 26.0 | 15 | Entry point for writing robot behaviour as an executable program (a code policy): a program of named steps tha |
-| 13 |  | [step-structured-programs](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/step-structured-programs) | arpitg1304/robotics-agent-skills | **72.8** | 26.0 | 15 | How to write a robot program so that every failure says where and why it happened: named semantic steps (locat |
-| 14 |  | [policy-perception](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/policy-perception) | arpitg1304/robotics-agent-skills | **71.8** | 25.0 | 15 | How a code policy turns camera data into object positions it can act on: choosing a view, getting segments or  |
-| 15 |  | [policy-motion](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/policy-motion) | arpitg1304/robotics-agent-skills | **71.8** | 25.0 | 15 | How a code policy moves a robot arm through motion primitives: pose-target moves that report whether they conv |
-| 16 |  | [task-contracts](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/task-contracts) | arpitg1304/robotics-agent-skills | **71.8** | 25.0 | 15 | How to define what success means for a robot task before writing the program: goal relations, the verifier tha |
-| 17 |  | [rig-onboarding](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/rig-onboarding) | arpitg1304/robotics-agent-skills | **71.8** | 25.0 | 15 | How a coding agent gets to know a robot setup (a rig: robot plus cameras and other devices) before writing pro |
-| 18 |  | [isaac-sim](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/isaac-sim) | arpitg1304/robotics-agent-skills | **71.8** | 30 | 10 | NVIDIA Isaac Sim and Isaac Lab for robot learning: install (uv, pip, binary, Docker, cloud), RTX GPU and drive |
-| 19 |  | [policy-monitoring](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/policy-monitoring) | arpitg1304/robotics-agent-skills | **71.8** | 25.0 | 15 | How a code policy watches its own execution and how an agent watches a rollout: a measured check at the end of |
-| 20 |  | [robot-app-harness](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-app-harness) | arpitg1304/robotics-agent-skills | **71.0** | 24.2 | 15 | Closed-loop workflow for writing robot application software against a rig (a robot plus its sensors and actuat |
-| 21 |  | [failure-repair](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/failure-repair) | arpitg1304/robotics-agent-skills | **71.0** | 24.2 | 15 | How to diagnose and repair a failing robot program from evidence instead of guesses: find the earliest step th |
-| 22 |  | [robotics-design-patterns](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-design-patterns) | arpitg1304/robotics-agent-skills | **68.8** | 22.0 | 15 | Architecture patterns, design principles, and proven recipes for building robust robotics software. Use this s |
-| 23 |  | [ros1](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/ros1) | arpitg1304/robotics-agent-skills | **67.8** | 21.0 | 15 | Best practices, design patterns, and common pitfalls for ROS1 (Robot Operating System 1) development. Use this |
-| 24 |  | [robot-perception](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-perception) | arpitg1304/robotics-agent-skills | **66.9** | 20.1 | 15 | Comprehensive best practices for robot perception systems covering cameras, LiDARs, depth sensors, IMUs, and m |
-| 25 |  | [ros2](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/ros2) | arpitg1304/robotics-agent-skills | **66.8** | 22.0 | 13 | Comprehensive best practices, design patterns, and common pitfalls for ROS2 (Robot Operating System 2) develop |
-| 26 |  | [robotics-security](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-security) | arpitg1304/robotics-agent-skills | **66.8** | 22.0 | 13 | Security hardening and best practices for robotic systems, covering SROS2 DDS security, network segmentation,  |
-| 27 |  | [docker-ros2-development](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/docker-ros2-development) | arpitg1304/robotics-agent-skills | **66.7** | 21.9 | 13 | Best practices for Docker-based ROS2 development including multi-stage Dockerfiles, docker-compose for multi-c |
-| 28 |  | [ros2-web-integration](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/ros2-web-integration) | arpitg1304/robotics-agent-skills | **65.5** | 20.7 | 13 | Patterns and best practices for integrating ROS2 systems with web technologies including REST APIs, WebSocket  |
-| 29 |  | [robot-bringup](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-bringup) | arpitg1304/robotics-agent-skills | **65.1** | 20.2 | 13 | Bringing up a complete ROS2 system on a robot's onboard computer: systemd services, launch file composition, o |
-| 30 |  | [robotics-software-principles](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-software-principles) | arpitg1304/robotics-agent-skills | **64.8** | 18.0 | 15 | Foundational software design principles applied specifically to robotics module development. Use this skill wh |
-| 31 |  | [armature-authoring](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/armature-authoring) | arpitg1304/robotics-agent-skills | **63.8** | 17.0 | 15 | Create, patch, preflight and run ARMATURE Studio workcells and scripted tasks from JSON with rah author. Use f |
-| 32 |  | [robotics-testing](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-testing) | arpitg1304/robotics-agent-skills | **60.8** | 14.0 | 15 | Testing strategies, patterns, and tools for robotics software. Use this skill when writing unit tests, integra |
+| 6 | ✅ | [imitation-learning](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/imitation-learning) | arpitg1304/robotics-agent-skills | **75.8** | 29.0 | 15 | Practical imitation learning (learning from demonstration) for robot manipulation: deciding whether IL fits, d |
+| 7 | ✅ | [robot-data-quality](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-data-quality) | arpitg1304/robotics-agent-skills | **74.8** | 28.0 | 15 | Judge and improve the quality of robot-learning datasets (teleoperated demonstrations, episodes) and use forge |
+| 8 | ✅ | [lerobot](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/lerobot) | arpitg1304/robotics-agent-skills | **74.8** | 30 | 13 | Hugging Face LeRobot end to end: install, hardware bring-up, dataset recording, training, and deploying robot  |
+| 9 | ✅ | [trial-evaluation](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/trial-evaluation) | arpitg1304/robotics-agent-skills | **73.8** | 27.0 | 15 | How to decide whether a robot program works, or whether a change helped, without fooling yourself: choose the  |
+| 10 |  | [physical-safety-protocol](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/physical-safety-protocol) | arpitg1304/robotics-agent-skills | **72.8** | 26.0 | 15 | How a coding agent behaves around real robot hardware: asking for consent before each motion, previewing a mot |
+| 11 | ✅ | [code-as-policy](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/code-as-policy) | arpitg1304/robotics-agent-skills | **72.8** | 26.0 | 15 | Entry point for writing robot behaviour as an executable program (a code policy): a program of named steps tha |
+| 12 |  | [step-structured-programs](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/step-structured-programs) | arpitg1304/robotics-agent-skills | **72.8** | 26.0 | 15 | How to write a robot program so that every failure says where and why it happened: named semantic steps (locat |
+| 13 |  | [policy-perception](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/policy-perception) | arpitg1304/robotics-agent-skills | **71.8** | 25.0 | 15 | How a code policy turns camera data into object positions it can act on: choosing a view, getting segments or  |
+| 14 |  | [policy-motion](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/policy-motion) | arpitg1304/robotics-agent-skills | **71.8** | 25.0 | 15 | How a code policy moves a robot arm through motion primitives: pose-target moves that report whether they conv |
+| 15 |  | [task-contracts](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/task-contracts) | arpitg1304/robotics-agent-skills | **71.8** | 25.0 | 15 | How to define what success means for a robot task before writing the program: goal relations, the verifier tha |
+| 16 |  | [rig-onboarding](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/rig-onboarding) | arpitg1304/robotics-agent-skills | **71.8** | 25.0 | 15 | How a coding agent gets to know a robot setup (a rig: robot plus cameras and other devices) before writing pro |
+| 17 |  | [isaac-sim](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/isaac-sim) | arpitg1304/robotics-agent-skills | **71.8** | 30 | 10 | NVIDIA Isaac Sim and Isaac Lab for robot learning: install (uv, pip, binary, Docker, cloud), RTX GPU and drive |
+| 18 |  | [policy-monitoring](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/policy-monitoring) | arpitg1304/robotics-agent-skills | **71.8** | 25.0 | 15 | How a code policy watches its own execution and how an agent watches a rollout: a measured check at the end of |
+| 19 |  | [robot-app-harness](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-app-harness) | arpitg1304/robotics-agent-skills | **71.0** | 24.2 | 15 | Closed-loop workflow for writing robot application software against a rig (a robot plus its sensors and actuat |
+| 20 |  | [failure-repair](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/failure-repair) | arpitg1304/robotics-agent-skills | **71.0** | 24.2 | 15 | How to diagnose and repair a failing robot program from evidence instead of guesses: find the earliest step th |
+| 21 |  | [robotics-design-patterns](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-design-patterns) | arpitg1304/robotics-agent-skills | **68.8** | 22.0 | 15 | Architecture patterns, design principles, and proven recipes for building robust robotics software. Use this s |
+| 22 |  | [ros1](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/ros1) | arpitg1304/robotics-agent-skills | **67.8** | 21.0 | 15 | Best practices, design patterns, and common pitfalls for ROS1 (Robot Operating System 1) development. Use this |
+| 23 |  | [robot-perception](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-perception) | arpitg1304/robotics-agent-skills | **66.9** | 20.1 | 15 | Comprehensive best practices for robot perception systems covering cameras, LiDARs, depth sensors, IMUs, and m |
+| 24 |  | [ros2](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/ros2) | arpitg1304/robotics-agent-skills | **66.8** | 22.0 | 13 | Comprehensive best practices, design patterns, and common pitfalls for ROS2 (Robot Operating System 2) develop |
+| 25 |  | [robotics-security](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-security) | arpitg1304/robotics-agent-skills | **66.8** | 22.0 | 13 | Security hardening and best practices for robotic systems, covering SROS2 DDS security, network segmentation,  |
+| 26 |  | [docker-ros2-development](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/docker-ros2-development) | arpitg1304/robotics-agent-skills | **66.7** | 21.9 | 13 | Best practices for Docker-based ROS2 development including multi-stage Dockerfiles, docker-compose for multi-c |
+| 27 |  | [ros2-web-integration](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/ros2-web-integration) | arpitg1304/robotics-agent-skills | **65.5** | 20.7 | 13 | Patterns and best practices for integrating ROS2 systems with web technologies including REST APIs, WebSocket  |
+| 28 |  | [robot-bringup](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robot-bringup) | arpitg1304/robotics-agent-skills | **65.1** | 20.2 | 13 | Bringing up a complete ROS2 system on a robot's onboard computer: systemd services, launch file composition, o |
+| 29 |  | [robotics-software-principles](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-software-principles) | arpitg1304/robotics-agent-skills | **64.8** | 18.0 | 15 | Foundational software design principles applied specifically to robotics module development. Use this skill wh |
+| 30 |  | [armature-authoring](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/armature-authoring) | arpitg1304/robotics-agent-skills | **63.8** | 17.0 | 15 | Create, patch, preflight and run ARMATURE Studio workcells and scripted tasks from JSON with rah author. Use f |
+| 31 |  | [robotics-testing](https://github.com/arpitg1304/robotics-agent-skills/tree/main/skills/robotics-testing) | arpitg1304/robotics-agent-skills | **60.8** | 14.0 | 15 | Testing strategies, patterns, and tools for robotics software. Use this skill when writing unit tests, integra |
 
 ## Productivity & Knowledge
 
@@ -928,105 +927,105 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | Repo | Found via | Skills | In final | Avg top-10 | Stars | License |
 |---|---|--:|--:|--:|--:|---|
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.9 | 126687 | MIT |
-| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.7 | 343505 | MIT |
-| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.2 | 212123 | Apache-2.0 |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 35 | 94.1 | 68383 | MIT |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 357221 | MIT |
-| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 15 | 91.1 | 50581 | Apache-2.0 |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.8 | 171038 | MIT |
-| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.3 | 36826 | MIT |
-| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 172 | 36 | 90.1 | 44105 | MIT |
-| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.0 | 90169 | MIT |
-| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.9 | 67719 | MIT |
-| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 61702 | MIT |
-| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 89.6 | 83984 | MIT |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.4 | 33694 | CC-BY-4.0 |
-| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 20 | 0 | 88.0 | 124086 | Apache-2.0 |
-| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.0 | 84315 | MIT |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.6 | 130780 | Apache-2.0 |
-| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 68 | 11 | 87.3 | 145739 | MIT |
-| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | editorial-list | 1 | 1 | 86.8 | 43613 | MIT |
-| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.4 | 72675 | MIT |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 10 | 86.4 | 328441 | MIT |
-| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 2 | 86.2 | 66943 | MIT |
-| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 86.1 | 17958 | Apache-2.0 |
-| [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 85.9 | 113491 | Apache-2.0 |
-| [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 13 | 85.5 | 12794 | MIT |
-| [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | github-search | 23 | 8 | 85.3 | 28719 | MIT |
-| [android/skills](https://github.com/android/skills) | github-search | 46 | 9 | 85.2 | 11169 | Apache-2.0 |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.9 | 126710 | MIT |
+| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.7 | 343565 | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.2 | 212156 | Apache-2.0 |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 35 | 94.1 | 68406 | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 357318 | MIT |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 15 | 91.1 | 50596 | Apache-2.0 |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.8 | 171254 | MIT |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.3 | 36847 | MIT |
+| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 172 | 36 | 90.1 | 44108 | MIT |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.0 | 90194 | MIT |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.9 | 67739 | MIT |
+| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 61710 | MIT |
+| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 89.6 | 84006 | MIT |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.4 | 33729 | CC-BY-4.0 |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 20 | 0 | 88.0 | 124103 | Apache-2.0 |
+| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.0 | 84354 | MIT |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.6 | 130819 | Apache-2.0 |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 68 | 11 | 87.3 | 145760 | MIT |
+| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | editorial-list | 1 | 1 | 86.8 | 43664 | MIT |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 9 | 86.4 | 328548 | MIT |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.3 | 72688 | MIT |
+| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 2 | 86.2 | 66948 | MIT |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 86.2 | 18009 | Apache-2.0 |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 85.9 | 113508 | Apache-2.0 |
+| [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 13 | 85.5 | 12796 | MIT |
+| [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | github-search | 23 | 8 | 85.3 | 28722 | MIT |
+| [android/skills](https://github.com/android/skills) | github-search | 46 | 9 | 85.2 | 11172 | Apache-2.0 |
 | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | editorial-list | 7 | 1 | 85.1 | 28793 | MIT |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 23 | 4 | 84.5 | 68060 | MIT |
-| [huggingface/skills](https://github.com/huggingface/skills) | github-search | 18 | 3 | 84.5 | 11562 | Apache-2.0 |
-| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 84.2 | 113997 | Apache-2.0 |
-| [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 801 | 14 | 84.0 | 35223 | MIT |
-| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.4 | 128679 | Apache-2.0 |
-| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 28230 | Apache-2.0 |
-| [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 83.0 | 15448 | MIT |
-| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 9 | 82.6 | 31624 | MIT |
-| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | github-search | 1 | 1 | 82.5 | 21754 | Apache-2.0 |
-| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.4 | 87478 | MIT |
-| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 9974 | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 23 | 4 | 84.6 | 68088 | MIT |
+| [huggingface/skills](https://github.com/huggingface/skills) | github-search | 18 | 3 | 84.5 | 11563 | Apache-2.0 |
+| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 84.2 | 114026 | Apache-2.0 |
+| [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 801 | 14 | 84.0 | 35225 | MIT |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.4 | 128708 | Apache-2.0 |
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 28249 | Apache-2.0 |
+| [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 83.0 | 15450 | MIT |
+| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 9 | 82.6 | 31625 | MIT |
+| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | github-search | 1 | 1 | 82.5 | 21790 | Apache-2.0 |
+| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.4 | 87508 | MIT |
+| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 9983 | MIT |
 | [expo/skills](https://github.com/expo/skills) | github-search | 25 | 4 | 81.6 | 4459 | MIT |
-| [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | github-search | 1 | 1 | 81.6 | 8369 | MIT |
-| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | github-search | 19 | 1 | 81.5 | 18697 | MIT |
-| [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.2 | 1983 | MIT |
-| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.2 | 17430 | MIT |
-| [browser-use/video-use](https://github.com/browser-use/video-use) | github-search | 2 | 2 | 80.9 | 32746 | MIT |
-| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 59880 | MIT |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.3 | 219517 | MIT |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 19 | 0 | 80.1 | 113626 | Apache-2.0 |
-| [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 79.9 | 28966 | MIT |
-| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 79.0 | 18964 | Apache-2.0 |
-| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 79.0 | 35102 | MIT |
-| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 1 | 78.4 | 28946 | Apache-2.0 |
-| [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | github-search | 1 | 1 | 78.0 | 9222 | MIT |
-| [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | github-search | 16 | 0 | 78.0 | 12475 | MIT |
-| [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 77.9 | 3780 | Apache-2.0 |
+| [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | github-search | 1 | 1 | 81.6 | 8372 | MIT |
+| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | github-search | 19 | 1 | 81.5 | 18709 | MIT |
+| [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.2 | 1989 | MIT |
+| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.2 | 17431 | MIT |
+| [browser-use/video-use](https://github.com/browser-use/video-use) | github-search | 2 | 2 | 80.9 | 32750 | MIT |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 59893 | MIT |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.3 | 219570 | MIT |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 19 | 0 | 80.1 | 113681 | Apache-2.0 |
+| [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 79.9 | 28971 | MIT |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 79.0 | 18975 | Apache-2.0 |
+| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 79.0 | 35108 | MIT |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 1 | 78.4 | 28967 | Apache-2.0 |
+| [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | github-search | 1 | 1 | 78.0 | 9225 | MIT |
+| [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | github-search | 16 | 0 | 78.0 | 12477 | MIT |
+| [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 77.9 | 3783 | Apache-2.0 |
 | [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills) | github-search | 182 | 1 | 77.4 | 963 | MIT |
-| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | github-search | 1 | 0 | 76.7 | 32821 | MIT |
-| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 97612 | MIT |
-| [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 76.5 | 11488 | NOASSERTION |
-| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.9 | 3691 | MIT |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.7 | 133427 | MIT |
-| [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 1 | 75.6 | 7041 | MIT |
-| [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.3 | 10121 | MIT |
-| [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3280 | MIT |
-| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 75.1 | 6304 | MIT |
-| [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 75.1 | 5219 | MIT |
-| [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) | github-search | 173 | 0 | 75.0 | 1183 | NOASSERTION |
-| [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | github-search | 2 | 0 | 74.8 | 1764 | MIT |
-| [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4166 | 0 | 74.4 | 1610 | MIT |
-| [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 6 | 74.3 | 486 | Apache-2.0 |
-| [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 1 | 73.0 | 24844 | MIT |
+| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | github-search | 1 | 0 | 76.7 | 32828 | MIT |
+| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 97620 | MIT |
+| [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 76.5 | 11492 | NOASSERTION |
+| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.9 | 3700 | MIT |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.7 | 133469 | MIT |
+| [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 1 | 75.6 | 7043 | MIT |
+| [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.3 | 10129 | MIT |
+| [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3284 | MIT |
+| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 75.1 | 6344 | MIT |
+| [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 75.1 | 5229 | MIT |
+| [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) | github-search | 173 | 0 | 75.0 | 1184 | NOASSERTION |
+| [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | github-search | 2 | 0 | 74.8 | 1765 | MIT |
+| [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4166 | 0 | 74.4 | 1611 | MIT |
+| [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 7 | 74.3 | 486 | Apache-2.0 |
+| [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 1 | 73.0 | 24851 | MIT |
 | [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide) | github-search | 11 | 0 | 72.5 | 1899 | Apache-2.0 |
-| [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline) | editorial-list | 2 | 1 | 72.1 | 5378 | MIT |
+| [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline) | editorial-list | 2 | 1 | 72.1 | 5381 | MIT |
 | [evanca/flutter-ai-rules](https://github.com/evanca/flutter-ai-rules) | github-search | 36 | 1 | 71.8 | 687 | MIT |
-| [htdt/godogen](https://github.com/htdt/godogen) | github-search | 2 | 0 | 71.3 | 7889 | MIT |
-| [AlphaGBM/skills](https://github.com/AlphaGBM/skills) | github-search | 28 | 0 | 70.3 | 3546 | MIT |
+| [htdt/godogen](https://github.com/htdt/godogen) | github-search | 2 | 0 | 71.3 | 7892 | MIT |
+| [AlphaGBM/skills](https://github.com/AlphaGBM/skills) | github-search | 28 | 0 | 70.3 | 3547 | MIT |
 | [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) | github-search | 10 | 0 | 70.0 | 1758 | MIT |
 | [21st-dev/skill](https://github.com/21st-dev/skill) | editorial-list | 4 | 0 | 69.4 | 68 | Apache-2.0 |
-| [BagelHole/DevOps-Security-Agent-Skills](https://github.com/BagelHole/DevOps-Security-Agent-Skills) | github-search | 163 | 0 | 69.2 | 1309 | MIT |
-| [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | github-search | 34 | 0 | 69.1 | 12030 | MIT |
-| [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) | github-search | 22 | 6 | 69.1 | 3745 | MIT |
+| [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | github-search | 34 | 0 | 69.1 | 12033 | MIT |
+| [BagelHole/DevOps-Security-Agent-Skills](https://github.com/BagelHole/DevOps-Security-Agent-Skills) | github-search | 163 | 0 | 69.1 | 1310 | MIT |
+| [Paramchoudhary/ResumeSkills](https://github.com/Paramchoudhary/ResumeSkills) | github-search | 22 | 6 | 69.1 | 3747 | MIT |
 | [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | github-search | 15 | 0 | 69.0 | 2091 | MIT |
 | [anthropics/launch-your-agent](https://github.com/anthropics/launch-your-agent) | github-search | 2 | 0 | 68.9 | 1774 | Apache-2.0 |
 | [googleworkspace/cli](https://github.com/googleworkspace/cli) | github-search | 95 | 0 | 68.4 | 32932 | Apache-2.0 |
 | [LukasNiessen/terrashark](https://github.com/LukasNiessen/terrashark) | github-search | 1 | 0 | 68.1 | 533 | MIT |
 | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | github-search | 31 | 0 | 68.0 | 355 | Apache-2.0 |
-| [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | github-search | 2 | 1 | 67.6 | 25030 | MIT |
+| [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | github-search | 2 | 1 | 67.6 | 25038 | MIT |
 | [skydoves/compose-performance-skills](https://github.com/skydoves/compose-performance-skills) | github-search | 26 | 0 | 66.7 | 545 | Apache-2.0 |
 | [evolsb/claude-legal-skill](https://github.com/evolsb/claude-legal-skill) | github-search | 1 | 0 | 66.6 | 544 | MIT |
 | [LukasNiessen/kubernetes-skill](https://github.com/LukasNiessen/kubernetes-skill) | github-search | 1 | 0 | 65.8 | 566 | MIT |
-| [sergiobanhos/generate-icons](https://github.com/sergiobanhos/generate-icons) | github-search | 1 | 0 | 65.8 | 390 | MIT |
+| [sergiobanhos/generate-icons](https://github.com/sergiobanhos/generate-icons) | github-search | 1 | 0 | 65.7 | 390 | MIT |
 | [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) | github-search | 15 | 0 | 64.5 | 354 | MIT |
-| [meta/astryx](https://github.com/meta/astryx) | editorial-list | 1 | 0 | 63.4 | 37429 | MIT |
-| [shawnpang/startup-founder-skills](https://github.com/shawnpang/startup-founder-skills) | github-search | 50 | 0 | 62.8 | 413 | MIT |
+| [meta/astryx](https://github.com/meta/astryx) | editorial-list | 1 | 0 | 63.4 | 37468 | MIT |
+| [shawnpang/startup-founder-skills](https://github.com/shawnpang/startup-founder-skills) | github-search | 50 | 0 | 62.8 | 414 | MIT |
 | [devcelio/resume-template](https://github.com/devcelio/resume-template) | github-search | 3 | 0 | 56.4 | 1813 | Apache-2.0 |
 | [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.2 | 4152 | MIT |
 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills) | github-search | 6 | 3 | 54.7 | 115 | MIT |
 | [pedrambuilds/job-search-skill](https://github.com/pedrambuilds/job-search-skill) | github-search | 12 | 1 | 51.0 | 22 | MIT |
-| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 40836 | MIT |
-| [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28666 | NOASSERTION |
-| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60716 | NOASSERTION |
+| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 40859 | MIT |
+| [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28667 | NOASSERTION |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 60726 | NOASSERTION |
 | [new-silvermoon/awesome-android-agent-skills](https://github.com/new-silvermoon/awesome-android-agent-skills) | github-search | 0 | 0 | — | 1030 | Apache-2.0 |

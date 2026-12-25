@@ -4,6 +4,6 @@ Vendored by skillworld from **[gamedev-skills/awesome-gamedev-agent-skills](http
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **86.1** | 14.1/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
+| **86.2** | 14.2/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
 Rank 1 in Game Development. Beat 0 similar skill(s).

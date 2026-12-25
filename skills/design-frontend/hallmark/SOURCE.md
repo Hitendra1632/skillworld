@@ -4,7 +4,7 @@ Vendored by skillworld from **[Nutlope/hallmark](https://github.com/Nutlope/hall
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **86.4** | 20.2/25 | 9.2/10 | 15/15 | 22.0/30 | 15/15 | 5/5 |
+| **86.3** | 20.2/25 | 9.1/10 | 15/15 | 22.0/30 | 15/15 | 5/5 |
 
 Rank 30 in Design & Frontend. Beat 1 similar skill(s).
 

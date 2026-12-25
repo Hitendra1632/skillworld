@@ -2809,18 +2809,6 @@
   "stale": true
  },
  {
-  "name": "swift-concurrency-6-2",
-  "one_liner": "Swift 6.2 concurrency patterns: @concurrent and main-actor isolation.",
-  "who_its_for": "Swift developers moving to 6.2",
-  "try_this": "Help me adopt Swift 6.2 concurrency in this file.",
-  "you_get": "Code changes and an explanation of the isolation rules.",
-  "needs": [
-   "a Swift project"
-  ],
-  "level": "engineer",
-  "source_hash": "00aed6a804ff7dc9b37d119cdb115d0869643dd84caf3c01d7f058398ab1955a"
- },
- {
   "name": "cisco-ios-patterns",
   "one_liner": "Review Cisco IOS and IOS-XE configs and plan safe changes.",
   "who_its_for": "Network engineers",
@@ -2881,6 +2869,18 @@
   ],
   "level": "engineer",
   "source_hash": "b30deda74af3e0fa8e3c74975244e11b5477c3f9bba169929b919a03ffea37bd"
+ },
+ {
+  "name": "projected-hardware",
+  "one_liner": "Guides using camera and microphone on Android smart glasses apps.",
+  "who_its_for": "Android developers building for smart glasses",
+  "try_this": "Add camera access for connected glasses to my Android app.",
+  "you_get": "Code and permission steps for glasses hardware",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "8b1fea53d3d31d7b188dc82a7b35aa0f39a46de68ac0807f6f13887464a56138"
  },
  {
   "name": "customer-research",
@@ -3333,18 +3333,6 @@
   "source_hash": "2a35b9d15a3515c990a78f373a697af895663d3484810c7ee72e441e69f61578"
  },
  {
-  "name": "projected-hardware",
-  "one_liner": "Guides using camera and microphone on Android smart glasses apps.",
-  "who_its_for": "Android developers building for smart glasses",
-  "try_this": "Add camera access for connected glasses to my Android app.",
-  "you_get": "Code and permission steps for glasses hardware",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "8b1fea53d3d31d7b188dc82a7b35aa0f39a46de68ac0807f6f13887464a56138"
- },
- {
   "name": "imitation-learning",
   "one_liner": "Helps decide if teaching a robot by demonstration fits, and how to collect demos.",
   "who_its_for": "Robotics researchers and engineers",
@@ -3391,6 +3379,19 @@
   ],
   "level": "engineer",
   "source_hash": "a60e2edc6e2e37157150fb58eaf00df0d34980280eae858b2d40b4867978f147"
+ },
+ {
+  "name": "code-as-policy",
+  "one_liner": "Entry point for writing robot behaviour as an executable program (a code policy): a program…",
+  "who_its_for": "See the description",
+  "try_this": "Use the code-as-policy skill to help me with: <your task>",
+  "you_get": "See the skill's description for what it produces.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "69b0f237dd84a236a2ab228f4d269f47b323e8839c8260c5da58207a8f486417",
+  "auto": true
  },
  {
   "name": "openpiv",
