@@ -7,7 +7,6 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| seo-site-audit.zip | 1 | 1 | 1 |
 | ab-test-readout.zip | 0 | 0 | 0 |
 | ad-creative-set.zip | 0 | 0 | 0 |
 | ai-video-shot-plan.zip | 0 | 0 | 0 |
@@ -17,6 +16,7 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | architecture-diagram-pack.zip | 0 | 0 | 0 |
 | audit-my-ads.zip | 0 | 0 | 0 |
 | autopilot-ab-test-readout.zip | 0 | 0 | 0 |
+| autopilot-ad-creative-set.zip | 0 | 0 | 0 |
 
 ## Top workflows
 
@@ -37,16 +37,16 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| designer.zip | 1 | 1 | 1 |
-| developer.zip | 1 | 1 | 1 |
-| founder.zip | 1 | 1 | 1 |
-| lawyer-finance.zip | 1 | 1 | 1 |
-| marketer.zip | 1 | 1 | 1 |
-| product-manager.zip | 1 | 1 | 1 |
-| researcher.zip | 1 | 1 | 1 |
-| teacher.zip | 1 | 1 | 1 |
-| writer.zip | 1 | 1 | 1 |
+| designer.zip | 0 | 0 | 0 |
+| developer.zip | 0 | 0 | 0 |
+| founder.zip | 0 | 0 | 0 |
 | job-seeker.zip | 0 | 0 | 0 |
+| lawyer-finance.zip | 0 | 0 | 0 |
+| marketer.zip | 0 | 0 | 0 |
+| product-manager.zip | 0 | 0 | 0 |
+| researcher.zip | 0 | 0 | 0 |
+| teacher.zip | 0 | 0 | 0 |
+| writer.zip | 0 | 0 | 0 |
 
 ## Top skills
 
