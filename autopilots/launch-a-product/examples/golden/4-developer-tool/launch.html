@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>tinylog, a log summary tool being built</title>
+<meta name="description" content="A command line tool for server logs, being built for solo developers. Open source, for Linux and macOS.">
+<style>
+:root{--bg:#eef1f4;--ink:#17202a;--soft:#4a5868;--line:#8695a6;--accent:#1d4e89;--on:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#121a24;--ink:#e6ebf1;--soft:#aab7c6;--line:#62758b;--accent:#9cc4f5;--on:#0e1a2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:44rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+h1,ul,.meta{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+h1{font-size:clamp(1.75rem,7vw,2.9rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 1.25rem}
+.lead{color:var(--soft);font-size:1.15rem;margin:0 0 2rem}
+.logs{margin:0 0 2rem}
+.logs i{display:block;height:.45rem;margin:.4rem 0;background:var(--line);opacity:.6}
+.logs i:nth-child(1){width:92%}
+.logs i:nth-child(2){width:47%;margin-left:9%}
+.logs i:nth-child(3){width:78%;margin-left:2%}
+.logs i:nth-child(4){width:64%;margin-left:17%}
+.logs i:nth-child(5){width:85%}
+.logs b{display:block;height:4.5rem;margin-top:1.25rem;border:2px dashed var(--accent)}
+ul{list-style:none;margin:0 0 2.5rem;padding:0;font-size:.95rem}
+li{padding:.8rem 0;border-top:1px solid var(--line)}
+.action{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.cta{display:inline-block;background:var(--accent);color:var(--on);padding:.85rem 1.4rem;font-weight:700;text-decoration:none}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.meta{color:var(--soft);font-size:.9rem;margin:.25rem 0}
+</style>
+</head>
+<body>
+<main>
+<h1>tinylog: a server log summary tool being built</h1>
+<p class="lead">tinylog is being built to turn messy server logs into a one-screen summary for solo developers running small apps.</p>
+<div class="logs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+<ul>
+<li>Parsing works today.</li>
+<li>The summary screen is not done yet.</li>
+<li>An open source command line tool for Linux and macOS.</li>
+</ul>
+<div class="action"><a class="cta" href="#">Follow the launch</a><span class="meta">Link: [to confirm]</span></div>
+<p class="meta">Price: free and open source</p>
+<p class="meta">Launch date: [to confirm]</p>
+</main>
+</body>
+</html>

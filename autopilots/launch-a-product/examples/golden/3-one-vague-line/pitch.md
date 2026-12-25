@@ -1,0 +1,1 @@
+[ADD: app name] is an app for students who only have one pan. The aim is simple: to help them cook more. If that is you, or someone you know, I would like to hear what makes cooking with one pan hard.

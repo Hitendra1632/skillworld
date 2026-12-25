@@ -1,32 +1,29 @@
-# Landing page copy: StreakDesk
+# Landing page words
 
-## Hero
-**Headline:** Send the invoice. Chase the lead. Plan Friday.
-**Sub:** StreakDesk is the habit tracker for freelancers that nudges the admin that gets you paid, right when it matters.
-**CTA:** Join the beta  (secondary: See how it works)
-Small print: Early access. Founding price $8/month, locked in.
+## Page title
+StreakDesk: a habit tracker for freelancers, being built
 
-## The problem
-You are great at the work. The invoice sits in drafts for a week. The lead you meant to follow up goes cold. Sunday night you plan the week you are already in.
+## Search description
+StreakDesk is an early web prototype of a habit tracker for freelancers, covering invoices, leads and weekly planning.
 
-## How it works
-1. **Pick your rituals.** Four ready-made ones: invoice within 48h, one follow-up a day, Friday plan, Monday deep-work block.
-2. **Connect your calendar.** Read-only. StreakDesk notices when a project wraps.
-3. **Get nudged at the right moment.** "Delivered the logo files yesterday. Send the invoice now?" One tap.
+## Headline
+A habit tracker for freelancers, being built around the work you skip
 
-## Why not a normal habit app?
-Normal habit apps ask for a daily tick. StreakDesk reacts to your actual work and scores your week by money tasks done, not days in a row.
+## Line under it
+StreakDesk is a habit tracker being built to create routines around the work freelancers skip: sending invoices, chasing leads and weekly planning.
 
-## What you will see
-"This week: 3 of 4 invoices sent within 48 hours. 5 leads followed up."
+## Three points
+- Routines for sending invoices, chasing leads and weekly planning.
+- Reminders are being built to follow your calendar and invoice status.
+- An early prototype, web only, with no paying users yet.
 
-## Founding member offer
-First 30 beta seats get $8/month for life and a direct line to the founder. Honest status: this is an early product; expect rough edges and fast fixes.
+## Button
+Follow the launch
 
-## FAQ
-- **Do you see my client data?** Calendar events only, read-only. No invoice access in the beta.
-- **Does it send invoices?** No. It makes sure you do.
-- **Can I cancel?** Any time, one click.
+Link: [to confirm]
 
-## Final CTA
-Stop meaning to send it. **Join the beta.**
+## Price line
+Price: [to confirm]
+
+## Launch date line
+Launch date: [to confirm]
