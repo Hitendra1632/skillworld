@@ -12,7 +12,7 @@
   "inputs": [
     {
       "name": "video",
-      "ask": "Where is the video file on your computer? Give the full path, for example: ~/Movies/reference.mp4. Use a video you are allowed to study. Under 3 minutes works best: every extra shot adds to the shot list.",
+      "ask": "Where is the video file on your computer? Give the full path, for example: ~/Movies/reference.mp4. Use a video you are allowed to study. Under 3 minutes works best: every extra shot adds to the shot list. In many apps you can drag the file into this window to get its path.",
       "required": true
     },
     {
@@ -49,7 +49,7 @@
       ],
       "produces": "video-facts.md",
       "checkpoint": false,
-      "how": "Follow SKILL.md but use plain ffprobe and ffmpeg (loudness: ffmpeg -i <video> -af ebur128 -f null -). Its helper scripts are not needed; if missing, do not stop. Check ffmpeg, python3 (3.10+) and rea-video; write what is missing at the top of the file. If rea-video is missing, say it needs Python 3.10+ and ffmpeg and ask before installing it (free, from GitHub); if declined or impossible, continue. No API key. Copy numbers from tool output, never guess."
+      "how": "Follow SKILL.md but use plain ffprobe and ffmpeg (loudness: ffmpeg -i <video> -af ebur128 -f null -). Its helper scripts are not needed; if missing, do not stop. Check ffmpeg, python3 (3.10+) and rea-video; write what is missing at the top of the file. If rea-video is missing, say it needs Python 3.10+ and ffmpeg and ask before installing it (free, from GitHub); if declined or impossible, continue. No API key. Copy numbers from tool output, never guess. If ffmpeg or ffprobe is missing, or the file does not open, stop: say so plainly, how to install ffmpeg (macOS: brew install ffmpeg) or what to resend, and wait; never guess measurements. Given a web link, ask for a file; do not download it."
     },
     {
       "id": "shotlist",
@@ -116,7 +116,7 @@
     ]
   },
   "first_prompt": "Run the how-was-this-video-made autopilot. My reference video is at: <path to the file>. I want to make something similar about: <your topic>.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [

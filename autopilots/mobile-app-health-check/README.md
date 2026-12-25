@@ -24,7 +24,7 @@ Every check must hold before the job counts as done:
 - `stack-detected`: code-findings.md starts with a 'Stack:' line naming a file in the project that shows that stack. Check it by: open that file and confirm it declares the framework
 - `findings-cite-lines`: Every finding in code-findings.md, stack-findings.md and ui-findings.md has a path:line that exists in the project. Check it by: script: for each path:line, the file exists and has at least that many lines; open a sample and compare
 - `top-fixes-ranked`: top-fixes.md has a numbered list of at most 5 fixes, each naming a finding ID that exists, and fewer than 5 only if the file says there are no more worth ranking. Check it by: count the numbered headings and grep each ID in the findings files
-- `tests-pass`: The '## Tests after' section of fix-report.md shows a test run with no failures after the last change, or fix-report.md says no code was changed. Check it by: run the test command again and compare
+- `tests-pass`: The '## Tests after' section of fix-report.md shows a test run after the last change with no failure that is not already in '## Tests before', or fix-report.md says no code was changed. Check it by: run the test command again and compare the failing test names with '## Tests before'
 - `fixes-listed`: Every changed file is listed in fix-report.md with the fix number it belongs to. Check it by: git diff --stat (or diff against the copy) and compare with fix-report.md
 
 ## Try it

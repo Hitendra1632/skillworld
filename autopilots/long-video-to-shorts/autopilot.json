@@ -57,7 +57,7 @@
       ],
       "produces": "tools-check.md",
       "checkpoint": false,
-      "how": "Follow SKILL.md. Run check_environment or get_version, or the version commands for autoclip, ffmpeg, ffprobe and python3. Write each version beside the command or tool that produced it, or 'not installed'; never guess. Name the path: AutoClip or FFmpeg only. If AutoClip is missing, offer uvx autoclip-mcp. FFmpeg only with a link: say FFmpeg cannot download it and ask for the video file's full path. Without FFmpeg no clips can be made: point to https://ffmpeg.org/download.html and stop."
+      "how": "Follow SKILL.md. Run check_environment or get_version, or the version commands for autoclip, ffmpeg, ffprobe and python3. Write each version beside the command or tool that produced it, or 'not installed'; never guess. Name the path: AutoClip or FFmpeg only. If AutoClip is missing, offer uvx autoclip-mcp. FFmpeg only with a link: say FFmpeg cannot download it and ask for the video file's full path. Without FFmpeg no clips can be made: explain it is a free video program, give the one command for their computer (Mac with Homebrew: brew install ffmpeg; Windows: winget install ffmpeg; else https://ffmpeg.org/download.html), say where to type it and what to send back, then stop. uvx needs uv first (https://docs.astral.sh/uv/). Install nothing without a yes."
     },
     {
       "id": "transcript",
@@ -145,7 +145,7 @@
     ]
   },
   "first_prompt": "Run the long-video-to-shorts autopilot. My long video is: <YouTube link or full file path>. I will say where I will post the clips when asked.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [

@@ -48,7 +48,7 @@
       ],
       "produces": "receipts-log.md",
       "checkpoint": true,
-      "how": "Number each document R01, R02 and so on. Copy supplier, date, amount, currency, tax shown, invoice number and payment method exactly as written. Unreadable or absent becomes [to confirm]; never guess. Leave out card and bank numbers. Keep out-of-period items, marked. If a file or photo cannot be read, ask them to type it. State the document count. Pause."
+      "how": "Number each document R01, R02 and so on. Copy supplier, date, amount, currency, tax shown, invoice number and payment method exactly as written. Unreadable or absent becomes [to confirm]; never guess. Leave out card and bank numbers. Keep out-of-period items, marked. If a file or photo cannot be read, ask them to type it. State the document count. Pause. If a date could be day-month or month-day (03/04), ask once which; no answer: [to confirm]."
     },
     {
       "id": "sort",
@@ -109,7 +109,7 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "Write in one pass. Headings: What happens now, Today, Every week. Name the files to open. Today: fix [to confirm] items, keep originals, send the files yourself. Every week: save new receipts in one folder and run this again with them. Invent no deadlines."
+      "how": "Write in one pass. Headings: What happens now, Today, Every week. Name the files to open. Today: fix [to confirm] items, keep originals, send the files yourself. Every week: save new receipts in one folder and run this again with them. Invent no deadlines. In chat, give the folder's full path and say which file to send the accountant."
     }
   ],
   "fallbacks": {
@@ -133,7 +133,7 @@
     ]
   },
   "first_prompt": "Run the receipts-to-expense-sheet autopilot. I will paste or attach my receipts.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "law-and-money",
   "difficulty": "starter",
   "featured": false,

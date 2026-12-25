@@ -20,7 +20,7 @@
     },
     {
       "name": "my_experience",
-      "ask": "In your own words, as if talking to a customer: what usually causes this, what you do about it (the steps you take, in order), how long it takes, and what it costs the customer (include the currency, for example 50 pounds, not just 50)? A few plain sentences is fine. Say 'not sure' for anything you do not know. I will leave it out or mark a gap, and I will not ask again.",
+      "ask": "In your own words, as if talking to a customer: what usually causes this problem or what people get wrong about it, what you do about it (the steps you take, in order), how long it takes, and what it costs the customer (include the currency, for example 50 pounds, not just 50)? A few plain sentences is fine. Say 'not sure' for anything you do not know. I will leave it out or mark a gap, and I will not ask again.",
       "required": true
     },
     {
@@ -60,7 +60,7 @@
       ],
       "produces": "article-brief.md",
       "checkpoint": true,
-      "how": "Follow the seo-content-brief SKILL.md. Say once: 'This will not guarantee a ranking, check Google, invent facts or publish anything.' Claim no check you did not run; say a skill is installed or a file is absent only if you checked. No web access: write 'Not checked (no web access)' at the top, use only competitor_notes, invent no URLs, rankings or volumes. Price with no currency: ask now. Before showing the file, give a 3-line chat glossary (search intent, meta description, H2) with a one-line example each; repeat the gloss where the term first appears in the file. Outline sections only from facts the person gave; never add a section whose only content is an [ADD]. Write what searchers want as 'my assumption, not checked'. Count words from the saved file; say once: 'about N words from your facts; a page needs about 120.' Title 60 characters or fewer, description 155 or fewer; give counts. If the phrase asks how to fix something but the facts describe what they do for customers, ask which reader they want; if hiring, add one line: most people typing a fix-it phrase want to do it themselves, so a hire-me page may rank less well; ask whether to keep the phrase. Call step 4 'Hidden page data'; name no autopilot steps in the file. Checkpoint: summarise title, sections, word target; ask for changes."
+      "how": "Follow the seo-content-brief SKILL.md. Say once: 'This will not guarantee a ranking, check Google, invent facts or publish anything.' Claim no check you did not run; say a skill is installed or a file is absent only if you checked. No web access: write 'Not checked (no web access)' at the top, use only competitor_notes, invent no URLs, rankings or volumes. Price with no currency: ask now. Before showing the file, give a 3-line chat glossary (search intent, meta description, H2) with a one-line example each; repeat the gloss where the term first appears in the file. Outline sections only from facts the person gave; never add a section whose only content is an [ADD]. Write what searchers want as 'my assumption, not checked'. Count words from the saved file; say once: 'About N words from your facts. That is short for an article; more real detail from you will make it stronger.' (only if under 300). Title 60 characters or fewer, description 155 or fewer; give counts. If the phrase asks how to fix something but the facts describe what they do for customers, ask which reader they want; if hiring, add one line: most people typing a fix-it phrase want to do it themselves, so a hire-me page may rank less well; ask whether to keep the phrase. Call step 4 'Hidden page data'; name no autopilot steps in the file. Checkpoint: summarise title, sections, word target; ask for changes."
     },
     {
       "id": "draft",
@@ -73,7 +73,7 @@
       ],
       "produces": "article-draft.md",
       "checkpoint": true,
-      "how": "Follow the copywriting SKILL.md. Write the whole article in one pass, first-person, at the length the facts support; do not call it short. Use only the person's own nouns, adjectives, qualifiers and hedges (add no 'new', 'worn', 'about'; keep 'often', 'I think'); no advice, bio, statistics, quotes or phrases like 'the way I do it for customers'. Search phrase word for word in the H1 and first sentence only. Unsure or missing: no number, [ADD: what is needed]. Count prose from the saved file and recount after every applied answer, stating the change ('was 53, now 59'); never call a count unchanged after adding words. Checkpoint: numbered questions (up to 5), the lead-in count matching the list, about what the person does or sees ('How do you tell it is X? What do you see or feel?'); format example a blank frame like 'I look at ... and I see ...', never a claim. Skip gaps answered 'not sure'; ask each once. On 'not sure' or 'skip', offer to delete that sentence and its placeholder; 'later' is kept and handled at edit. Apply answers in their words to article-draft.md."
+      "how": "Follow the copywriting SKILL.md. Write the whole article in one pass, first-person, at the length the facts support; never pad. Use only the person's own nouns, adjectives, qualifiers and hedges (add no 'new', 'worn', 'about'; keep 'often', 'I think'); no advice, bio, statistics, quotes or phrases like 'the way I do it for customers'. Search phrase word for word in the H1 and first sentence only. Unsure or missing: no number, [ADD: what is needed]. Count prose from the saved file and recount after every applied answer, stating the change ('was 53, now 59'); never call a count unchanged after adding words. Checkpoint: numbered questions (up to 5), the lead-in count matching the list, about what the person does or sees ('How do you tell it is X? What do you see or feel?'); format example a blank frame like 'I look at ... and I see ...', never a claim. Skip gaps answered 'not sure'; ask each once. On 'not sure' or 'skip', offer to delete that sentence and its placeholder; 'later' is kept and handled at edit. Apply answers in their words to article-draft.md."
     },
     {
       "id": "edit",
@@ -85,7 +85,7 @@
       ],
       "produces": "article.md",
       "checkpoint": true,
-      "how": "Follow copy-editing; save only article.md. Keep the search phrase word for word in the H1 and first sentence. Cut repeats; keep hedges; add no facts or examples. Re-check sums; contradictions become [ADD: ...]. Report changes, or 'the draft was already plain'. Under the brief's minimum, say once: 'about 120 words is the next mark'. Checkpoint; if gaps remain: 'Not ready to publish until the [ADD] gaps are filled'. Ask about deferred gaps once, offering deletion (never call the page short); then never list or re-ask them, even in the final summary; only step 4's publish warning may mention them. Put sums, gap needs and prose count under '---' 'Edit notes'. Say: 'Delete everything from the --- line down before you publish.'"
+      "how": "Follow copy-editing; save only article.md. Keep the search phrase word for word in the H1 and first sentence. Cut repeats; keep hedges; add no facts or examples. Re-check sums; contradictions become [ADD: ...]. Report changes, or 'the draft was already plain'. Under the brief's target, say once the word count and that more real facts would help. Checkpoint; if gaps remain: 'Not ready to publish until the [ADD] gaps are filled'. Ask about deferred gaps once, offering deletion (do not nag about length); then never list or re-ask them, even in the final summary; only step 4's publish warning may mention them. Put sums, gap needs and prose count under '---' 'Edit notes'. Say: 'Delete everything from the --- line down before you publish.'"
     },
     {
       "id": "schema",
@@ -111,7 +111,7 @@
     ]
   },
   "first_prompt": "Run the seo-article-from-keyword autopilot. My keyword is: <search phrase>. My business: <one sentence>.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [

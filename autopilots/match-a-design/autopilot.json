@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "added": "2026-12-25",
   "difficulty": "standard",
   "fallbacks": {},
@@ -83,13 +83,13 @@
       ],
       "produces": "match-report.md",
       "checkpoint": false,
-      "how": "Measure in a real headless browser at each captured width, save a screenshot, fix the biggest differences, measure again. At most 3 rounds. Record a table: round, mismatches found, what changed. A mismatch is a main element more than 8 px or 2% of that spec value (whichever is larger) off in place or size, a measured colour that differs, or different line breaks, cut-off text or a missing part. Look at the screenshots beside the design at every width before counting: numbers alone are not a match. After round 3 stop and list what is still different with a reason. Never report a match that was not measured: without a browser write 'not measured'."
+      "how": "Measure in a real headless browser at each captured width, save a screenshot, fix the biggest differences, measure again. At most 3 rounds. Record a table: round, mismatches found, what changed. A mismatch is a main element more than 8 px or 2% of that spec value (whichever is larger) off in place or size, a measured colour that differs, or different line breaks, cut-off text or a missing part. Look at the screenshots beside the design at every width before counting: numbers alone are not a match. After round 3 stop and list what is still different with a reason. Never report a match that was not measured: without a browser write 'not measured', why, and 0 rounds. End the report and chat with how to open the page (double-click index.html) and that it is not published."
     }
   ],
   "done_when": [
     {
       "id": "rounds-recorded",
-      "check": "match-report.md records between 1 and 3 rounds, with the number of mismatches in each.",
+      "check": "match-report.md records between 1 and 3 rounds, with the number of mismatches in each; without a browser it says 'not measured' and why, with 0 rounds.",
       "how_to_check": "Read the table.",
       "kind": "count"
     },

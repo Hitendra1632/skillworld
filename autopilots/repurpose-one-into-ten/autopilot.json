@@ -66,7 +66,7 @@
       ],
       "produces": "posts-draft.md",
       "checkpoint": true,
-      "how": "Say once: 'I only write files; nothing is posted or sent. [Square brackets] need your answer.' Ask 2 questions max. Use only source facts; never widen counts or outcomes; else cut or mark [to confirm: ...]. Rewrite 4-word runs shared with the source. Show a 'Part of your piece' table. Too few ideas: write fewer, say why. Gloss carousel and quote post. Changes: edit only what was named, keep markers, list changes, show file. Ask 'Fine to go on?'."
+      "how": "Say once: 'I only write files; nothing is posted or sent. [Square brackets] need your answer.' Ask 2 questions max. Use only source facts; never widen counts or outcomes; else cut or mark [to confirm: ...]. Rewrite 4-word runs shared with the source. Show a 'Part of your piece' table. Too few ideas: write fewer, say why. Gloss carousel and quote post. Changes: edit only what was named, keep markers, list changes, show file. Ask 'Fine to go on?'. Only a link given and you cannot open it: ask them to paste the text; never write from the title or address."
     },
     {
       "id": "newsletter",
@@ -87,7 +87,7 @@
     {
       "id": "graphics",
       "skill": "image",
-      "goal": "Write short briefs for the pictures that go with the posts, only where she has a place to use them.",
+      "goal": "Write short briefs for the pictures that go with the posts, only where you have a place to use them.",
       "takes": [
         "posts-draft.md",
         "newsletter-section.md",
@@ -117,7 +117,7 @@
       ],
       "produces": "ten-pieces.md",
       "checkpoint": true,
-      "how": "Head pieces 'Piece 1' to 'Piece K', no gaps; K is ten, or fewer (say why). Volume N: order min(N, K), rest 'Saved for later issues'; maximum ten. Schedule: Day 1 is earliest day given, else [to confirm: start date]; no platform on consecutive days. Cut contrasts, promises. Changes: edit only named pieces; keep markers. Ask 'Fine, or changes?' and stop. After judge, send: 'Done' only on PASS, verdict, count, folder, files, markers, Day 1 action."
+      "how": "Head pieces 'Piece 1' to 'Piece K', no gaps; K is ten, or fewer (say why). Volume N: order min(N, K), rest 'Saved for later issues'; maximum ten. Schedule: Day 1 is earliest day given, else [to confirm: start date]; no platform on consecutive days. Cut contrasts, promises. Changes: edit only named pieces; keep markers. Ask 'Fine, or changes?' and stop. After judge, send: 'Done' only on PASS, verdict, count, folder, files, markers, Day 1 action. Under each piece heading say where to post it."
     }
   ],
   "fallbacks": {
@@ -130,7 +130,7 @@
     ]
   },
   "first_prompt": "Run the repurpose-one-into-ten autopilot. I post on: <platforms>. I will paste the piece I want to reuse.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -187,7 +187,7 @@
     {
       "id": "graphics-conditional",
       "kind": "content",
-      "check": "If the user posts newsletter only, graphic-briefs.md contains the line 'No pictures needed for a newsletter-only plan.' (or one cover brief if she sends a separate issue); otherwise it is titled 'Instructions for making the pictures yourself' and briefs only a carousel, quote post and cover image.",
+      "check": "If the user posts newsletter only, graphic-briefs.md contains the line 'No pictures needed for a newsletter-only plan.' (or one cover brief if they send a separate issue); otherwise it is titled 'Instructions for making the pictures yourself' and briefs only a carousel, quote post and cover image.",
       "how_to_check": "Run grep -n 'No pictures needed' and grep -n 'Instructions for making the pictures yourself' graphic-briefs.md and compare with the platforms input; confirm no image files exist in the folder with ls."
     }
   ],

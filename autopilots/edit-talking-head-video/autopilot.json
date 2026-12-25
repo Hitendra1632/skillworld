@@ -54,7 +54,7 @@
       ],
       "produces": "cut-plan.md",
       "checkpoint": true,
-      "how": "Check ffmpeg, Python 3.10+, ffmpeg-skill's export.py, caption.py, check.py, loudness.py (missing scripts: say clone kajisho5/ffmpeg-skill); stop if missing. Words only from video-use (never print the key) or their word-timed JSON/.srt; else say video-use is required, stop. Output: <video folder>/edit/. cut-plan.md: length, pauses to cut (natural 0.8 s+, tight 0.4 s+), fillers, retakes, threshold (-35 dB), expected length, Kept pauses (asked/approved; edited time, reason). .srt: cut only between cues; in-cue pauses Kept, fillers stay; say so. Wait for yes."
+      "how": "Check ffmpeg, Python 3.10+, ffmpeg-skill's export.py, caption.py, check.py, loudness.py (missing scripts: say clone kajisho5/ffmpeg-skill); stop if missing. Words only from video-use or their word-timed JSON/.srt. Never ask for the key in chat, write it to a file or print it. No key and no timed file: stop; say which of the two is needed. Output: <video folder>/edit/. cut-plan.md: length, pauses to cut (natural 0.8 s+, tight 0.4 s+), fillers, retakes, threshold (-35 dB), expected length, Kept pauses (asked/approved; edited time, reason). .srt: cut only between cues; in-cue pauses Kept, fillers stay; say so. Wait for yes."
     },
     {
       "id": "cut",
@@ -159,7 +159,7 @@
     },
     {
       "id": "length-matches-plan",
-      "check": "edited-master.mp4 is shorter than the original recording and its duration is within 2 seconds of the expected new length written in cut-plan.md.",
+      "check": "edited-master.mp4 is shorter than the original recording (or the same length when cut-plan.md lists nothing to cut) and its duration is within 2 seconds of the expected new length written in cut-plan.md.",
       "how_to_check": "ffprobe -v error -show_entries format=duration on both videos; open cut-plan.md for the expected new length and compare.",
       "kind": "length"
     },
@@ -195,7 +195,7 @@
     }
   ],
   "first_prompt": "Run the edit-talking-head-video autopilot on my recording: <full path to your video file>",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [

@@ -10,17 +10,17 @@
   "inputs": [
     {
       "name": "work",
-      "ask": "What should this person do, and what problem are you hiring to solve?",
+      "ask": "What should this person do, and what problem are you hiring to solve? Example: \"Answer customer messages and book jobs, because I miss calls while working.\"",
       "required": true
     },
     {
       "name": "conditions",
-      "ask": "Place (office, hybrid or remote), country, hours, pay range, start date and how people should apply. Say not decided for any you have not settled.",
+      "ask": "Place (office, hybrid or remote), country, hours, pay range, start date and how people should apply. Say not decided for any you have not settled. Example: \"Remote, India, 20 hours a week, pay not decided, start next month, apply by email.\"",
       "required": true
     },
     {
       "name": "company",
-      "ask": "A few true lines about your business and team.",
+      "ask": "A few true lines about your business and team. Example: \"We are a two-person bakery that takes cake orders online.\"",
       "required": true
     },
     {
@@ -98,7 +98,7 @@
       ],
       "produces": "candidate-messages.md",
       "checkpoint": false,
-      "how": "Drafts for: received, invite to interview, next step, offer outline, and a kind no. Each under 120 words with [NAME] placeholders. The offer outline is marked draft, not a contract; contracts and employment rules need checking locally."
+      "how": "Drafts for: received, invite to interview, next step, offer outline, and a kind no. Each under 120 words with [NAME] placeholders. The offer outline is marked draft, not a contract; contracts and employment rules need checking locally. Pay, dates, hours and benefits only from the inputs; else [to confirm]."
     },
     {
       "id": "track",
@@ -125,7 +125,7 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "One pass, no interview stages. Headings: What happens now, Before you post, When applications arrive, Before you offer. List every [to confirm]. The person decides who to hire and checks local hiring, privacy and pay rules. Then the new-hire-onboarding autopilot."
+      "how": "One pass, no interview stages. Headings: What happens now, Before you post, When applications arrive, Before you offer. List every [to confirm]. Under Before you post, suggest kinds of places to post (labelled suggestions). Under When applications arrive, say: paste them back here and ask to screen them against role-scorecard.md, same rules, no ranking. The person decides who to hire and checks local hiring, privacy and pay rules. Then the new-hire-onboarding autopilot."
     }
   ],
   "fallbacks": {
@@ -196,7 +196,7 @@
     }
   ],
   "first_prompt": "Run the hire-someone autopilot. I will tell you what I need this person to do.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "start-and-validate",
   "difficulty": "starter",
   "featured": false,

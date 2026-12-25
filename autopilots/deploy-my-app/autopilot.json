@@ -78,7 +78,7 @@
       ],
       "produces": "health-and-logging.md",
       "checkpoint": true,
-      "how": "Add the smallest health endpoint (show the diff, wait for a yes before editing their code). Start the app locally and record the request and the answer. Logs never include secrets or personal data. Alerts: say what to set up; create nothing in their tools without a yes."
+      "how": "Add the smallest health endpoint (show the diff, wait for a yes before editing their code). Start the app locally and record the request and the answer. If it cannot start (such as a missing setting), say which setting name and write 'Not run'; never ask for the value. Logs never include secrets or personal data. Alerts: say what to set up; create nothing in their tools without a yes."
     },
     {
       "id": "rollback",
@@ -104,7 +104,7 @@
       ],
       "produces": "watch-report.md",
       "checkpoint": false,
-      "how": "Only an address the person gave or that this run deployed. Request the health check and main page several times; record time, status and response time; check the browser console if a browser tool exists. No deployed address: watch the local run and label it so. Never claim monitoring continues after this session."
+      "how": "Only an address the person gave or that this run deployed. Request the health check and main page several times; record time, status and response time; check the browser console if a browser tool exists. No deployed address: watch the local run and label it so. List every deploy made in this run (preview, local or production, with the yes given), or 'none'. End with the ci.yml check used and 'Do next': numbered steps left to the person (hosting account, where to type each secret value, putting ci.yml in .github/workflows/). Never claim monitoring continues after this session."
     }
   ],
   "fallbacks": {
@@ -116,7 +116,7 @@
     ]
   },
   "first_prompt": "Run the deploy-my-app autopilot for: <my app folder and where I want it to run>",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "category": "run-in-production",
   "difficulty": "standard",
   "added": "2026-12-22",

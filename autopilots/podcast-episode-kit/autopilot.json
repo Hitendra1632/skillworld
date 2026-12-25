@@ -62,7 +62,7 @@
       ],
       "produces": "clips-and-posts.md",
       "checkpoint": false,
-      "how": "Five clips, each with a start time from transcript.txt or inputs.txt (if neither has one, [to confirm] plus quoted opening words), why it works, a standalone caption, length [to confirm]. Under the list, unquoted: I only know where each moment starts; listen and choose where it ends. Only the speaker's claims: no added benefits, judgements, lessons or cause and effect. Quote marks only for verbatim text. One LinkedIn or X post; recount any number. No engagement bait or calendar."
+      "how": "Five clips (fewer only if the transcript does not hold five distinct moments; then say so, never pad), each with a start time from transcript.txt or inputs.txt (if neither has one, [to confirm] plus quoted opening words), why it works, a standalone caption, length [to confirm]. Under the list, unquoted: I only know where each moment starts; listen and choose where it ends. Only the speaker's claims: no added benefits, judgements, lessons or cause and effect. Quote marks only for verbatim text. One LinkedIn or X post; recount any number. No engagement bait or calendar."
     },
     {
       "id": "cover",
@@ -101,7 +101,7 @@
     ]
   },
   "first_prompt": "Run the podcast-episode-kit autopilot. My show: <name and who it is for>. I will paste the episode transcript when asked.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -145,7 +145,7 @@
     },
     {
       "id": "five-clips-no-end-times",
-      "check": "clips-and-posts.md lists exactly five clips, each with a length marked [to confirm], no end time, and a start that is a time written in transcript.txt or inputs.txt or, only where neither gives one, [to confirm] followed by quoted opening words.",
+      "check": "clips-and-posts.md lists exactly five clips (or fewer, with a line saying the transcript does not hold five distinct moments), each with a length marked [to confirm], no end time, and a start that is a time written in transcript.txt or inputs.txt or, only where neither gives one, [to confirm] followed by quoted opening words.",
       "how_to_check": "Count the clips; grep each start time in transcript.txt and inputs.txt (for [to confirm] starts, grep the opening words and check no time is given for them); check each length and that no end time appears.",
       "kind": "count"
     },

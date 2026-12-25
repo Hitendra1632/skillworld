@@ -10,12 +10,12 @@
   "inputs": [
     {
       "name": "role",
-      "ask": "What will the new person do? Paste the job post or describe it in a few lines.",
+      "ask": "What will the new person do? Paste the job post or describe it in a few lines. For example: \"Shop assistant: serves customers, takes payments, restocks shelves.\"",
       "required": true
     },
     {
       "name": "team",
-      "ask": "Who is on the team, and who will this person report to?",
+      "ask": "Who is on the team, and who will this person report to? For example: \"Just me and one part-timer; they report to me.\"",
       "required": true
     },
     {
@@ -92,7 +92,7 @@
       ],
       "produces": "welcome-message.md",
       "checkpoint": false,
-      "how": "Under 150 words: greeting, what day 1 looks like, who to ask, what to bring. Use [NAME], [DATE] and [TIME] where unknown. No promises about pay, promotion or perks. The person sends it themselves."
+      "how": "Under 150 words: greeting, what day 1 looks like, who to ask, what to bring (only if the person said; else [to confirm]). Use [NAME], [DATE] and [TIME] where unknown. No promises about pay, promotion or perks. The person sends it themselves."
     },
     {
       "id": "faq",
@@ -132,7 +132,7 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "Write in one pass. Headings: How this works, Now, Today, Every week, If something slips. List every [to confirm] to fill in, which file to open, and a 20-minute weekly check-in with three questions. The person sends messages and creates accounts themselves."
+      "how": "Write in one pass. Headings: How this works, Now, Today, Every week, If something slips. List every [to confirm] to fill in, which file to open, and a 20-minute weekly check-in with three questions. The person sends messages and creates accounts themselves. Say that checklist.csv opens in Excel or Google Sheets."
     }
   ],
   "fallbacks": {
@@ -159,7 +159,7 @@
     ]
   },
   "first_prompt": "Run the new-hire-onboarding autopilot. I am hiring a <role>. I will describe the job and my team.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "start-and-validate",
   "difficulty": "starter",
   "featured": false,

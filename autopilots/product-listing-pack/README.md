@@ -20,7 +20,7 @@ Every check must hold before the job counts as done:
 
 - `files-exist`: All seven files exist and are not empty. Check it by: Run test -s on each file.
 - `shops-covered`: listings.md has a section with a title and description for each shop named (one general section if none was named). Check it by: Run grep '^#' listings.md and compare with the shops input.
-- `no-invented-numbers`: Every price, size, weight or quantity in listings.md and launch-posts.md appears in the input, or is an [ADD: ...] gap. Check it by: grep -nE '[0-9]' both files and find each figure in facts.md as 'you said'; ignore list numbering.
+- `no-invented-numbers`: Every price, size, weight or quantity in listings.md and launch-posts.md appears in the input, or is an [ADD: ...] gap. Check it by: grep -nE '[0-9]' both files and find each figure in facts.md as 'you said'; ignore list numbering and limits pasted in shop_rules.
 - `words-labelled`: search-words.md says its phrases are ideas, not measured, and gives no search volumes. Check it by: Open the file; grep -i 'not measured'.
 - `shots-listed`: image-brief.md lists 5 shots, each with alt text. Check it by: Count the shot headings and 'Alt text' lines.
 - `gaps-listed`: Every [ADD: ...] left in listings.md or launch-posts.md is also listed in listing-check.md. Check it by: grep -oh '\[ADD:[^]]*\]' on the files and find each in listing-check.md.

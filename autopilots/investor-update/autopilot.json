@@ -11,7 +11,7 @@
     {
       "name": "figures",
       "required": true,
-      "ask": "Paste this month's numbers, rough is fine, and write \"don't know\" for any you lack. 1) Monthly recurring revenue (MRR) at the start and end of the month. 2) MRR from new customers, MRR from upgrades, MRR lost from customers who left, and MRR lost from customers who downgraded but stayed (refunds do not count; \"none\" is fine). 3) Customers at the start, how many joined, how many left, customers at the end. 4) Cash in the bank today. 5) Net burn: how much cash went down this month (cash out minus cash in). 6) Sales and marketing cost: ads, tools, contractors and salaries. 7) Gross margin % if known. Example: \"MRR 41,800 (was 36,500); new 4,300 from 22 customers; left 950 from 6; no downgrades; cash 612,000; net burn 31,000.\""
+      "ask": "Paste this month's numbers, rough is fine, and write \"don't know\" for any you lack. No subscriptions? Just give this month's and last month's sales for 1), and skip 2). 1) Monthly recurring revenue (MRR, the money subscriptions bring in each month) at the start and end of the month. 2) MRR from new customers, MRR from upgrades, MRR lost from customers who left, and MRR lost from customers who downgraded but stayed (refunds do not count; \"none\" is fine). 3) Customers at the start, how many joined, how many left, customers at the end. 4) Cash in the bank today. 5) Net burn: how much cash went down this month (cash out minus cash in). 6) Sales and marketing cost: ads, tools, contractors and salaries. 7) Gross margin % if known. Example: \"MRR 41,800 (was 36,500); new 4,300 from 22 customers; left 950 from 6; no downgrades; cash 612,000; net burn 31,000.\""
     },
     {
       "name": "sender",
@@ -48,7 +48,7 @@
       ],
       "produces": "metrics.md",
       "checkpoint": false,
-      "how": "Calculate yourself, showing arithmetic. Never back-solve; ask once for missing new/lost counts (else CAC, logo churn \"not computed\"). Unmentioned contraction: 0 [to confirm]. Burn multiple = net burn / (net new MRR x 12), \"this month only\"; net new MRR <= 0: \"not computed (MRR did not grow)\". Net burn <= 0: runway, burn multiple \"not computed (cash did not fall)\". Zero denominator, Rule of 40: \"not computed\". quarter_totals: 3-month margin, (in - spent) / in. Add plain meanings."
+      "how": "Calculate yourself, showing arithmetic. Never back-solve. Ask once for missing new/lost counts (else CAC, logo churn \"not computed\"), or if MRR or customer figures don't add up; note any remaining gap. No subscriptions: call it revenue, MRR metrics \"not computed\". Unmentioned contraction: 0 [to confirm]. Burn multiple = net burn / (net new MRR x 12), \"this month only\"; net new MRR <= 0: \"not computed (MRR did not grow)\". Net burn <= 0: runway, burn multiple \"not computed (cash did not fall)\". Zero denominator, Rule of 40: \"not computed\". quarter_totals: 3-month margin, (in - spent) / in. Add plain meanings."
     },
     {
       "id": "sheet",
@@ -74,7 +74,7 @@
       ],
       "produces": "investor-update.md",
       "checkpoint": true,
-      "how": "Draft in one pass, skipping interactive stages; 1-2 pages. Use the sender's name, company, currency and month; a missing month is [to confirm], never today's date. Neutral headline: MRR growth plus one key fact. The Numbers table has a Meaning column. \"Notes on these numbers\": only assumptions readers need. Use their nouns. Missing figures or highlights: [to confirm]. Asked to soften a figure: keep it, say why, offer a plan line. End: \"Draft for review. Figures have not been audited.\""
+      "how": "Draft in one pass, skipping interactive stages; 1-2 pages. Use the sender's name, company, currency and month; a missing month is [to confirm], never today's date. Neutral headline: MRR growth (no subscriptions: revenue change) plus one key fact. The Numbers table has a Meaning column. \"Notes on these numbers\": only assumptions readers need. Use their nouns. Missing figures or highlights: [to confirm]. Asked to soften a figure: keep it, say why, offer a plan line. End: \"Draft for review. Figures have not been audited.\""
     },
     {
       "id": "pdf",
@@ -140,7 +140,7 @@
     }
   ],
   "first_prompt": "Run the investor-update autopilot. Here are my numbers: <paste figures>",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "added": "2026-12-01",

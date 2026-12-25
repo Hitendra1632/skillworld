@@ -7,7 +7,7 @@ Read the code, list what each public function really does, and write a reference
 ## Steps
 
 1. **api-and-interface-design** (addyosmani): List every public function, what it returns, how it fails, and where it behaves inconsistently.
-2. **documentation-and-adrs** (addyosmani): Write a one-page reference with a short example for each function.
+2. **documentation-and-adrs** (addyosmani): Write a reference page with a short example for each function.
 3. **hads** (wshobson): Make a compact version that both people and AI tools can read quickly.
 
 ## Works better connected (optional)

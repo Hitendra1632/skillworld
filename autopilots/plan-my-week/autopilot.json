@@ -15,12 +15,12 @@
     },
     {
       "name": "fixed_dates",
-      "ask": "Is anything fixed in time this week: a deadline, appointment, bill or renewal, a guest arriving, a gift or birthday, or work or classes at set times? Example: \"dentist Wed 5 pm, rent due Fri, sister arrives Thu around 6 pm, cafe shift Tue and Thu 4 to 9 pm\". Include shift start and end times, guest arrival times, and the time a deadline closes. You can paste a rota or email and I will pick out the dates. For a gift, say whether you hand it over in person or post it, and by when. Say if you will be away or shops and offices are shut. If you are not sure of a date, say \"not sure\" and I will ask you to check it first. Skip it if nothing is fixed.",
+      "ask": "Is anything fixed in time this week? Example: \"dentist Wed 5 pm, rent due Fri, sister arrives Thu around 6 pm, cafe shift Tue and Thu 4 to 9 pm\". Deadlines, appointments, bills, visitors, birthdays, work or class hours, days you are away. You can paste a rota or email. Write \"not sure\" next to any date you doubt, or skip if nothing is fixed.",
       "required": false
     },
     {
       "name": "free_time",
-      "ask": "How much time and energy do you have on a normal day this week, and what time do you finish classes or work? Say if weekends are different, and whether any daytime slot is free for calls or errands such as the post office or a shop. Example: \"about 2 hours after classes, classes end at 3 pm, weekends 4 hours, tired by 9 pm, can call or shop on a lunch break\". Skip it and I will plan 30 minutes a day and mark that as a guess, written [to confirm] (a gap only you can fill).",
+      "ask": "How much free time do you have on a normal day this week? Example: \"about 2 hours after 3 pm, 4 hours at weekends, tired by 9 pm, can make calls at lunch\". Skip it and I will plan 30 minutes a day and mark that as a guess.",
       "required": false
     },
     {
@@ -60,7 +60,7 @@
       ],
       "produces": "small-steps.md",
       "checkpoint": true,
-      "how": "Follow the skill for small ordered steps only; no files, tests or tasks/ folders. Include a block for every todo_list item; never leave any for the person to repeat. Per item: 5 to 30 minute steps, a 'done looks like' line, smallest first step marked. Only their places, people and routines; else [to confirm]. Send or post items: check the last send date first, end with hand-over or post. Dated items ready a day early. Unknown date: 'deadline [to confirm]'; unknown count: 'How many are left: [to confirm]'."
+      "how": "Follow the skill for small ordered steps only; no files, tests or tasks/ folders. Include a block for every todo_list item; never leave any for the person to repeat. Per item: 5 to 30 minute steps, a 'done looks like' line, smallest first step marked, 5 to 9 minutes so it can start a day. Only their places, people and routines; else [to confirm]. Send or post items: check the last send date first, end with hand-over or post. Dated items ready a day early. Unknown date: 'deadline [to confirm]'; unknown count: 'How many are left: [to confirm]'."
     },
     {
       "id": "week-plan",
@@ -74,7 +74,7 @@
       ],
       "produces": "week-plan.md",
       "checkpoint": true,
-      "how": "Do not start i-have-adhd as a command: read its SKILL.md and apply it (file exists = installed). Never mention ADHD. Head: 'Written outline only: not added to any calendar', 'Plan starts: <weekday date>'. No number in free_time: 30 minutes, 'guess [to confirm]', 'This is a guess: tell me your real time and I will redo the week'. Days: starter, unfinished top-3 first, 'Budget total: N min'. Never exceed budget: list unfitted steps by item under 'Not this week'; dated item short: say so at top, with minutes. Calls and errands: stated daytime slot, else 'Needs daytime: <day> [to confirm]' outside budget. Top-3 item with unknown last date: Day 1 starter checks it; post earliest. Dates beyond the plan: 'Later dates'. Chat ends: first job, max 3 urgent [to confirm], no Next-autopilot line."
+      "how": "Do not start i-have-adhd as a command: read its SKILL.md and apply it (file exists = installed). Never mention ADHD. Head: 'Written outline only: not added to any calendar', 'Plan starts: <weekday date>'. No number in free_time: 30 minutes, 'guess [to confirm]', 'This is a guess: tell me your real time and I will redo the week'. Days: starter (under 10 minutes), unfinished top-3 first, 'Budget total: N min'. Never exceed budget: list unfitted steps by item under 'Not this week'; dated item short: say so at top, with minutes. Calls and errands: stated daytime slot, else 'Needs daytime: <day> [to confirm]' outside budget. Top-3 item with unknown last date: Day 1 starter checks it; post earliest. Dates beyond the plan: 'Later dates'. Add 'Bad day': exactly 3 one-action steps, no calls. The file ends with a one-line result, the absolute folder path, 'Your first job:' (Day 1 starter). Chat ends: first job, max 3 urgent [to confirm], no Next-autopilot line."
     }
   ],
   "fallbacks": {
@@ -89,7 +89,7 @@
     ]
   },
   "first_prompt": "Run the plan-my-week autopilot. Here is everything on my to-do list, in any order: <paste it here>",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [],

@@ -16,7 +16,7 @@
     },
     {
       "name": "project_location",
-      "ask": "Which folder on your computer holds the code? Example: projects/splitter",
+      "ask": "Which folder on your computer holds the code? Example: projects/splitter If you are not sure, say what the project is called and I will show matching folders to pick from.",
       "required": true
     },
     {
@@ -44,7 +44,7 @@
       ],
       "produces": "root-cause.md",
       "checkpoint": true,
-      "how": "Edit no code. Find folder and test command yourself; report mismatches or missing tests. Run the code to reproduce, else report 'cannot reproduce' and stop. root-cause.md: symptom, reproduction, root cause, proposed fix; unknowns [to confirm]. No expected result: ask once at checkpoint, else 'Expected: the error no longer happens [to confirm]'. Only if behaviour needs an unstated choice, ask, with default: 'Rule: <choice> (my default, not yet confirmed)'; once answered, mark '(chosen by you)' and update the fix."
+      "how": "Edit no code. Find folder and test command yourself (folder unclear: list matches and wait); report mismatches or missing tests. Run the code to reproduce, else report 'cannot reproduce' (or 'cannot run code here'), say what you tried and exactly what to send next, and stop. Several bugs: ask which first and list the rest. root-cause.md: symptom, reproduction, root cause, proposed fix; unknowns [to confirm]. No expected result: ask once at checkpoint, else 'Expected: the error no longer happens [to confirm]'. Only if behaviour needs an unstated choice, ask, with default: 'Rule: <choice> (my default, not yet confirmed)'; once answered, mark '(chosen by you)' and update the fix."
     },
     {
       "id": "fix",
@@ -85,7 +85,7 @@
     ]
   },
   "first_prompt": "Run the bug-to-fix-with-tests autopilot. The bug is: <what goes wrong>. The code is in <folder> and the tests run with <command>.",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "build-software",
   "difficulty": "standard",
   "related": [

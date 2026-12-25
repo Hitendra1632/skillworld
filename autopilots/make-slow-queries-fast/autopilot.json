@@ -45,7 +45,7 @@
       ],
       "produces": "plans-before.md",
       "checkpoint": true,
-      "how": "Read only: open a READ ONLY transaction with a statement timeout. Plain EXPLAIN by default. EXPLAIN ANALYZE runs the query: only for a SELECT, after a yes. Never run INSERT, UPDATE or DELETE. No database: ask for their EXPLAIN output. Label each plan Q1, Q2 with where it came from."
+      "how": "Read only: open a READ ONLY transaction with a statement timeout. Plain EXPLAIN by default. EXPLAIN ANALYZE runs the query: only for a SELECT, after a yes. Never run INSERT, UPDATE or DELETE. No database: ask for their EXPLAIN output. Label each plan Q1, Q2 with where it came from. When asking for EXPLAIN output, give the exact line to paste (EXPLAIN followed by their query, without ANALYZE) and where to run it; swap any placeholder such as ? or $1 for a real example value first. If they cannot get it, write 'no plan available' with why under that query and mark the cause [to confirm]."
     },
     {
       "id": "rewrite",
@@ -84,12 +84,12 @@
       ],
       "produces": "plans-after.md",
       "checkpoint": false,
-      "how": "Try indexes only on the safe copy they named. Label each after plan: safe copy, real database (no index), or not measured with why. Checksum old and new results on the same sample, ordered, and show both values and row counts. A mismatch means drop that rewrite."
+      "how": "Try indexes only on the safe copy they named. Label each after plan: safe copy, real database (no index), or not measured with why. Checksum old and new results on the same sample, ordered, and show both values and row counts. A mismatch means drop that rewrite. Start plans-after.md with a plain summary per query, slowest first: cause, what changed, measured result or 'not measured', and what the person does next, including how to apply and roll back index-migration.sql (CONCURRENTLY cannot run inside a transaction)."
     }
   ],
   "fallbacks": {},
   "first_prompt": "Run the make-slow-queries-fast autopilot on these queries: <paste SQL>",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "category": "run-in-production",
   "difficulty": "standard",
   "added": "2026-12-22",
@@ -106,7 +106,7 @@
   "done_when": [
     {
       "id": "before-plan-each",
-      "check": "plans-before.md has an EXPLAIN plan for every query given, each labelled with where it was taken.",
+      "check": "plans-before.md has an EXPLAIN plan for every query given, each labelled with where it was taken, or, where the person could not supply one and no database was available, the words 'no plan available' with a reason.",
       "how_to_check": "count the queries in the input and the labelled plans",
       "kind": "count"
     },
@@ -125,7 +125,7 @@
     {
       "id": "migration-not-applied",
       "check": "index-migration.sql exists with a rollback line per index, and none of its indexes was created on the real database by this run.",
-      "how_to_check": "open the file; list the indexes on the real database and compare with the list in plans-before.md",
+      "how_to_check": "open the file; list the indexes on the real database and compare with the list in plans-before.md (with no database access, the run could create none)",
       "kind": "file"
     },
     {

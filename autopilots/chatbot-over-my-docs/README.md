@@ -24,7 +24,7 @@ Build a chatbot that runs on your computer, answers from your documents with sou
 Every check must hold before the job counts as done:
 
 - `runs-locally`: python3 chatbot.py with one question exits with code 0 and prints an answer. Check it by: run it from the output folder
-- `eval-size`: eval-set.jsonl has at least 20 lines with different questions, and every expected_source is a document that exists and contains each must_contain phrase. Check it by: parse the file and search each source document
+- `eval-size`: eval-set.jsonl has at least 20 lines with different questions (fewer only if eval-report.md says the documents cannot support 20, and why), and on every answerable line expected_source is a document that exists and contains each must_contain phrase. Check it by: parse the file and search each source document
 - `scores-reported`: eval-report.md states answer accuracy and citation rate as counts and percentages that equal a fresh run of evaluate.py. Check it by: run evaluate.py again and compare
 - `every-answer-cites`: Every answer in eval-results.jsonl either names a source document that exists or says it is not in the documents. Check it by: check each result line against the document list
 - `limits-stated`: eval-report.md names the model or says no model was used, lists every missed question id, and says where document text was sent. Check it by: open the report and compare missed ids with eval-results.jsonl

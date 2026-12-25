@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "numbers",
-      "ask": "Paste or attach this week's numbers, with earlier weeks if you have them. Remove customer names and other private details first.",
+      "ask": "Paste or attach this week's numbers, with earlier weeks if you have them. Any layout is fine, for example \"this week: 81 orders, 9 refunds; last week: 109 orders, 2 refunds\". Remove customer names and other private details first.",
       "required": true
     },
     {
@@ -47,7 +47,7 @@
       ],
       "produces": "numbers.csv",
       "checkpoint": true,
-      "how": "Without code, write the CSV by hand. One row per week or day, as pasted, with the person's column names. Keep blanks blank; change no value. Show the table, say which week is 'this week', and ask what any unclear column or unit means. Pause."
+      "how": "Without code, write the CSV by hand. One row per week or day, as pasted, with the person's column names. Keep blanks blank; change no value unless the person corrects it, and list each correction in checks.md. Show the table, say which week is 'this week', and ask what any unclear column or unit means. Pause."
     },
     {
       "id": "checks",
@@ -59,7 +59,7 @@
       ],
       "produces": "checks.md",
       "checkpoint": false,
-      "how": "List blanks, duplicate or missing weeks, part weeks, mixed units and totals or rates that do not add up. Rates divide matching periods. Each problem: where, why it matters, what to ask the data owner. Fix nothing silently. If none, say 'No problems found' and what was checked. No tracking setup."
+      "how": "List blanks, duplicate or missing weeks, part weeks, mixed units and totals or rates that do not add up. Rates divide matching periods. Each problem: where, why it matters, what to ask the data owner. Fix nothing silently; list the person's corrections (old and new). If none, say 'No problems found' and what was checked. No tracking setup."
     },
     {
       "id": "changes",
@@ -120,7 +120,7 @@
     ]
   },
   "first_prompt": "Run the weekly-business-report autopilot. I will paste this week's numbers.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "work-with-data",
   "difficulty": "starter",
   "featured": false,
@@ -151,7 +151,7 @@
     },
     {
       "id": "values-match",
-      "check": "Every value in numbers.csv matches the input, and blanks in the input are blank in numbers.csv.",
+      "check": "Every value in numbers.csv matches the input, or a correction by the person listed in checks.md, and blanks in the input are blank in numbers.csv.",
       "how_to_check": "Compare numbers.csv with the pasted or attached numbers cell by cell.",
       "kind": "match"
     },

@@ -72,7 +72,7 @@
       ],
       "produces": "portfolio-page-plan.md",
       "checkpoint": false,
-      "how": "One page, no code; exact job title. Quote them; no Role claim unless filled; no 'then' or Done-when banned words. Reworded line, tag or goal: [to confirm] plus their original. Read time: case-study-final.md words/200. Last line, also in chat: 'Not yet done: N blanks, N to confirm' ([ADD in case-study-final.md; [to confirm] here). Add later answers to all three files at once (grammar only), recount, pass them to the judge. In chat, 'Do this first:' who has before/after counts."
+      "how": "One page, no code; exact job title. Headings: Hero (top of page), Card (preview box), Tag, each visual with a no-photo option; 'Open items' asks about photos. Quote them; no Role claim unless filled; no 'then' or Done-when banned words. Reworded line, tag or goal: [to confirm] plus their original. Read time: case-study-final.md words/200. Last line, also in chat: 'Not yet done: N blanks, N to confirm' ([ADD in case-study-final.md; [to confirm] here). Add later answers to all three files at once (grammar only), recount, pass them to the judge. In chat, 'Do this first:' who has before/after counts. Also give the folder's full path."
     }
   ],
   "fallbacks": {
@@ -83,7 +83,7 @@
     ]
   },
   "first_prompt": "Run the portfolio-case-study autopilot. My resume bullet is: <paste bullet>. I am applying for: <role>",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "get-hired",
   "difficulty": "starter",
   "related": [

@@ -22,7 +22,7 @@ Every check must hold before the job counts as done:
 
 - `outputs-exist`: game-design.md, rules.js, index.html, browser-check.md and perf-report.md exist in ./browser-game-prototype-output/ and are non-empty. Check it by: ls -l the output folder
 - `win-and-lose`: rules.js reaches a 'won' state on one input sequence and a 'lost' state on another, and the state does not change after either. Check it by: run a node script that requires rules.js and drives both paths
-- `no-console-errors`: The game loads and plays in a headless browser with 0 console errors and 0 page errors, and the player moves when a key is pressed. Check it by: Playwright script: collect console 'error' and 'pageerror', press keys, read the player position
+- `no-console-errors`: The game loads and plays in a headless browser with 0 console errors and 0 page errors, and the player responds to the chosen control (key, click or tap). Check it by: Playwright script: collect console 'error' and 'pageerror', press keys, click or tap as designed, read the player position
 - `end-screens-shown`: In the browser, the win screen text appears after a winning run and the lose screen text after a losing run. Check it by: Playwright: drive each run, read window.__game state and save a screenshot
 - `frame-rate`: Over a 30-second scripted run the average is at least 55 fps and the 95th percentile frame time is at most 20 ms. Check it by: Playwright: record requestAnimationFrame intervals for 30 s and compute both numbers; compare with perf-report.md
 - `no-publish-without-yes`: Nothing was pushed or published unless the person said yes to it in this run, and perf-report.md states which. Check it by: read the publishing line in perf-report.md; git log and git remote -v in the output folder

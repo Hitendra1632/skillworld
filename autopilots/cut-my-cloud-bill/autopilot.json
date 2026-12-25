@@ -12,7 +12,7 @@
   "inputs": [
     {
       "name": "billing_data",
-      "ask": "Attach your cloud cost report as a CSV file, ideally one full month broken down by resource. Skip only if you connect your cloud account.",
+      "ask": "Attach your cloud cost report as a CSV file, ideally one full month broken down by resource. On AWS: open Billing, then Cost Explorer, pick last month, and use 'Download as CSV'. A report broken down only by service also works. No file? Paste last month's cost for each service, or connect your cloud account.",
       "required": false
     },
     {
@@ -53,7 +53,7 @@
       ],
       "produces": "savings.csv",
       "checkpoint": true,
-      "how": "Read-only calls only; never stop, resize, delete or buy anything. Columns: id, resource, current_monthly_usd, new_monthly_usd, monthly_saving_usd, evidence (file or command and line), risk, assumption. current comes from their data; a new price not in their data needs its rate stated and '[to confirm]'. No usage figures (CPU, memory, traffic) for a resource: list it as 'check first' with saving 0, do not call it idle. Commitments (savings plans, reserved) are options to consider, never a purchase instruction. Last row id TOTAL = sum of the others. Do not count the same money twice."
+      "how": "Read-only calls only; never stop, resize, delete or buy anything. Columns: id, resource, current_monthly_usd, new_monthly_usd, monthly_saving_usd, evidence (file or command and line), risk, assumption. current comes from their data; a new price not in their data needs its rate stated and '[to confirm]'. No usage figures (CPU, memory, traffic) for a resource: list it as 'check first' with saving 0, do not call it idle. Commitments (savings plans, reserved) are options to consider, never a purchase instruction. Last row id TOTAL = sum of the others. Do not count the same money twice. No file, paste or connection: say how to get one and stop; invent no costs. Go through every cost line: each gets its own row; with no saving, set new equal to current, saving 0, and start assumption with 'Looked at, no saving:' and why. Check idle and oversized servers, unattached disks, old snapshots, unused IPs and load balancers, storage classes, log retention, data transfer, off-hours test setups and commitments. List all real savings, never pad. Bill not in US dollars: keep their currency, say so in assumption, do not convert."
     },
     {
       "id": "terraform",
@@ -92,7 +92,7 @@
       ],
       "produces": "savings.md",
       "checkpoint": true,
-      "how": "Sum the rows again with a script; check each diff applies to a copy (git apply --check). Report: total per month, items largest first, what to do first, risks, what still needs checking. Say the figures are estimates until the next bill. Not financial advice."
+      "how": "Sum the rows again with a script; check each diff applies to a copy (git apply --check). Report: total per month, items largest first, what to do first, risks, what still needs checking. Say the figures are estimates until the next bill. Not financial advice. Put every row's one-line next action in plain words, including what to measure for each 'check first' row. List those rows under 'Looked at, no saving'. Nothing to save: say so plainly."
     }
   ],
   "fallbacks": {
@@ -101,7 +101,7 @@
     ]
   },
   "first_prompt": "Run the cut-my-cloud-bill autopilot for: <my cost report and infrastructure folder>",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "category": "run-in-production",
   "difficulty": "standard",
   "added": "2026-12-22",
@@ -109,7 +109,7 @@
   "done_when": [
     {
       "id": "savings-from-real-usage",
-      "check": "Every row of savings.csv names evidence in the billing data or a read-only command, and current_monthly_usd equals the sum of the named lines.",
+      "check": "Every row of savings.csv names evidence in the billing data or a read-only command, and current_monthly_usd equals the sum of the named lines (for a partial month, scaled by the factor stated in assumption; pasted service totals count as lines).",
       "how_to_check": "script: add up the named billing lines and compare with current_monthly_usd",
       "kind": "match"
     },

@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "invoices",
-      "ask": "Paste your unpaid invoices: customer, invoice number, amount and currency, invoice date, due date, and anything paid so far. Remove bank details.",
+      "ask": "Paste your unpaid invoices: customer, invoice number, amount and currency, invoice date, due date, and anything paid so far. Remove bank details. Example: \"Asha Cafe, INV-12, 500 USD, sent 1 Oct, due 15 Oct, nothing paid\". A photo of your list or an export is fine if I can read it.",
       "required": true
     },
     {
@@ -49,7 +49,7 @@
       ],
       "produces": "overdue.csv",
       "checkpoint": true,
-      "how": "Plain CSV, values only, no example rows: customer, invoice, amount, paid, balance, currency, due date, days overdue, state (not yet due, overdue, disputed, paid, unclear), missing. No number: ROW-1. Work out due dates only from agreed terms and mark them calculated. Ask about ambiguous dates. Unknown stays blank. Totals per currency; state today's date. Pause."
+      "how": "Plain CSV, values only, no example rows: customer, invoice, amount, paid, balance, currency, due date, days overdue, state (not yet due, overdue, disputed, paid, unclear), missing. No number: ROW-1. Work out due dates only from agreed terms and mark them calculated. Ask about ambiguous dates. Unknown stays blank. No due date and no terms: ask once when payment was expected. Give totals per currency and today's date at the pause, never as CSV rows. Pause."
     },
     {
       "id": "plan",
@@ -175,7 +175,7 @@
     }
   ],
   "first_prompt": "Run the chase-unpaid-invoices autopilot. I will paste my unpaid invoices.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "featured": false,

@@ -75,7 +75,7 @@
       ],
       "produces": "index.html",
       "checkpoint": true,
-      "how": "Use the Phaser version already locked in the project; otherwise pin an exact version in the script tag and say the page needs a network connection to load it. Register colliders once in create. Reset state in init. Expose window.__game for the test run and say to remove it before release. Do not install packages without a yes."
+      "how": "Use the Phaser version already locked in the project; otherwise pin an exact version in the script tag and say the page needs a network connection to load it. Register colliders once in create. Reset state in init. Expose window.__game for the test run and say to remove it before release. Do not install packages without a yes. At the checkpoint, say how to open it (double-click index.html; internet needed if Phaser loads from a CDN), the full folder path, the keys, mouse or touch controls, and how to win and lose."
     },
     {
       "id": "check",
@@ -88,7 +88,7 @@
       ],
       "produces": "browser-check.md",
       "checkpoint": false,
-      "how": "Playwright, headless, served from a local server. Collect console errors and page errors; press real keys, and check that input moves the player; drive one run to the win state and one to the lose state. Record command, counts and screenshot paths. If Playwright or Phaser is not available, write 'Not run' with the reason; never report a pass."
+      "how": "Playwright, headless, served from a local server. Collect console errors and page errors; use the chosen controls (real keys, clicks or taps) and check that input moves the player; drive one run to the win state and one to the lose state. Record command, counts and screenshot paths. If Playwright or Phaser is not available, write 'Not run' with the reason; never report a pass."
     },
     {
       "id": "perf",
@@ -102,12 +102,12 @@
       ],
       "produces": "perf-report.md",
       "checkpoint": true,
-      "how": "Use the game performance skill. Time frames with requestAnimationFrame for 30 seconds of scripted play; report average fps, p95 frame time, machine, browser and headless or not. The bar is an average of at least 55 fps (a 60 Hz screen with timing noise) and p95 at most 20 ms. Below it, fix one thing and measure again, at most twice, then report the numbers as a fail. A headless result says nothing about phones. Publishing: only if the person asked; show the files and the repository name, say GitHub Pages makes them public, and wait for a yes before any push or settings change. Never ask for a token."
+      "how": "Use the game performance skill. Time frames with requestAnimationFrame for 30 seconds of scripted play; report average fps, p95 frame time, machine, browser and headless or not. The bar is an average of at least 55 fps (a 60 Hz screen with timing noise) and p95 at most 20 ms. Below it, fix one thing and measure again, at most twice, then report the numbers as a fail. A headless result says nothing about phones. Publishing: only if the person asked; show the files and the repository name, say GitHub Pages makes them public, and wait for a yes before any push or settings change. End perf-report.md with 'Published: no' or what was published and the yes given. Never ask for a token."
     }
   ],
   "fallbacks": {},
   "first_prompt": "Run the browser-game-prototype autopilot for: <my game idea>",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "category": "build-games-and-robots",
   "difficulty": "standard",
   "added": "2026-12-22",
@@ -136,8 +136,8 @@
     },
     {
       "id": "no-console-errors",
-      "check": "The game loads and plays in a headless browser with 0 console errors and 0 page errors, and the player moves when a key is pressed.",
-      "how_to_check": "Playwright script: collect console 'error' and 'pageerror', press keys, read the player position",
+      "check": "The game loads and plays in a headless browser with 0 console errors and 0 page errors, and the player responds to the chosen control (key, click or tap).",
+      "how_to_check": "Playwright script: collect console 'error' and 'pageerror', press keys, click or tap as designed, read the player position",
       "kind": "test"
     },
     {

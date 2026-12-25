@@ -62,7 +62,7 @@
       ],
       "produces": "eval-set.jsonl",
       "checkpoint": false,
-      "how": "One JSON per line: id, question, expected_source, must_contain (short exact facts), answerable. Include a few questions the documents cannot answer. Each fact must appear in its source. Ask the person to check them. Do not tune on these; use other questions for that."
+      "how": "One JSON per line: id, question, expected_source, must_contain (short exact facts), answerable. Include a few questions the documents cannot answer. Each fact must appear in its source. Unanswerable lines leave expected_source and must_contain empty. Ask the person to check them. Do not tune on these; use other questions for that. If they cannot support 20 different questions, write as many as they honestly can and say why in eval-report.md."
     },
     {
       "id": "build",
@@ -100,12 +100,12 @@
       ],
       "produces": "eval-report.md",
       "checkpoint": false,
-      "how": "Save evaluate.py and eval-results.jsonl. Accuracy: answerable questions whose answer has every must_contain; unanswerable ones count only if refused. Citation rate: answers naming the expected source. Report counts, the model, and each miss. A phrase match is a rough test: read the misses. Never edit questions to raise a score."
+      "how": "Save evaluate.py and eval-results.jsonl. Accuracy: answerable questions whose answer has every must_contain; unanswerable ones count only if refused. Citation rate: answers naming the expected source. Report counts, the model, and each miss; with fewer than 20 questions, say why. Citation rate counts answerable questions only. A phrase match is a rough test: read the misses. Never edit questions to raise a score. End in chat with the output folder, the exact command to ask a question, and what to fix first."
     }
   ],
   "fallbacks": {},
   "first_prompt": "Run the chatbot-over-my-docs autopilot on: <folder of documents>",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "category": "data-and-ml",
   "difficulty": "standard",
   "added": "2026-12-22",
@@ -128,7 +128,7 @@
     },
     {
       "id": "eval-size",
-      "check": "eval-set.jsonl has at least 20 lines with different questions, and every expected_source is a document that exists and contains each must_contain phrase.",
+      "check": "eval-set.jsonl has at least 20 lines with different questions (fewer only if eval-report.md says the documents cannot support 20, and why), and on every answerable line expected_source is a document that exists and contains each must_contain phrase.",
       "how_to_check": "parse the file and search each source document",
       "kind": "count"
     },

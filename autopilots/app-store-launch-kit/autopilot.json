@@ -71,7 +71,7 @@
       ],
       "produces": "store-listing.md",
       "checkpoint": true,
-      "how": "Apple: title, subtitle, keywords, description. Google Play: title, short description, description. Both: all, headed per store. Show character counts. Top note: 'Store limits from general knowledge; check the store [to confirm]'. Use only brief features and words ('reminds you', not 'never forget'); subtitle repeats no title word. Never save rival names; at checkpoint say in chat 'Because of <rival>, the listing stresses <user's words>'. Price only if given. Unnamed: [ADD: app name]. One-sentence brief: ask what else. Description under 400 characters: flag short under '## Gaps'. Explain Apple's hidden keyword box once."
+      "how": "Apple: title, subtitle, keywords, description. Google Play: title, short description, description. Both: all, headed per store. Show character counts; keep each field within the store's usual limit and shorten any that is over. Top note: 'Store limits from general knowledge; check the store [to confirm]'. Use only brief features and words ('reminds you', not 'never forget'); subtitle repeats no title word. Never save rival names; at checkpoint say in chat 'Because of <rival>, the listing stresses <user's words>'. Price only if given. Unnamed: [ADD: app name]. One-sentence brief: ask what else. Description under 400 characters: flag short under '## Gaps'. Explain Apple's hidden keyword box once."
     },
     {
       "id": "screenshots",
@@ -118,7 +118,7 @@
     ]
   },
   "first_prompt": "Run the app-store-launch-kit autopilot. My app is: <describe what it does and who it is for>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [

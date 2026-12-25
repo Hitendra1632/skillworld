@@ -69,7 +69,7 @@
       ],
       "produces": "privacy-policy-draft.md",
       "checkpoint": true,
-      "how": "Skip web research and 3-part output. Only markers: [ADD], [to confirm]. First line: 'Draft only, not legal advice; have a lawyer review before you publish.' Only facts from data-map.md and inputs, in their words; never 'only X' or 'no one else'. Keep 'anything else you collect'. Add 'Where users live' and 'Children' lines (skipped/unsure: [to confirm]). No blank for withheld address. Rights: law may let them see or delete data; contact email; depends on location: [to confirm]. Gloss terms. No cookie text unless they named cookies; then their words plus [to confirm]. Last line: 'Last updated: [ADD] (date you publish)'."
+      "how": "Skip web research and 3-part output. Only markers: [ADD], [to confirm]. First line: 'Draft only, not legal advice; have a lawyer review before you publish.' Only facts from data-map.md and inputs, in their words; never 'only X' or 'no one else'. Keep 'anything else you collect'. New facts from the person at a checkpoint: update data-map.md too. Add 'Where users live' and 'Children' lines (skipped/unsure: [to confirm]). No blank for withheld address. Rights: law may let them see or delete data; contact email; depends on location: [to confirm]. Gloss terms. No cookie text unless they named cookies; then their words plus [to confirm]. Last line: 'Last updated: [ADD] (date you publish)'."
     },
     {
       "id": "summary",
@@ -103,7 +103,7 @@
     ]
   },
   "first_prompt": "Run the website-legal-pages autopilot. My site or app is: <describe it and what it collects from people>",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [

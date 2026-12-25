@@ -23,8 +23,8 @@ Every check must hold before the job counts as done:
 
 - `every-action-complete`: Every row of actions.csv has an owner or [ADD] and a due date (YYYY-MM-DD) or [ADD]. Check it by: read actions.csv with a script
 - `quotes-verbatim`: Every quote in actions.csv appears word for word in transcript.txt on the line number given. Check it by: script: quote is a substring of that line
-- `owners-grounded`: Every owner other than [ADD] is a name that appears in transcript.txt or in the people input. Check it by: search both for each owner name
-- `dates-explained`: Every dated action has non-empty said_when words that appear in its quote or in transcript.txt, and no due date is before meeting_date. Check it by: script comparing said_when with the transcript and due with meeting_date
+- `owners-grounded`: Every owner other than [ADD] is a name that appears in transcript.txt or in the people input, or was given by the person at a checkpoint. Check it by: search both, and the person's checkpoint replies, for each owner name
+- `dates-explained`: Every dated action has non-empty said_when words that appear in its quote or in transcript.txt (or is 'from you' for a date the person gave at the checkpoint), and no due date is before meeting_date. Check it by: script comparing said_when with the transcript and due with meeting_date
 - `same-actions`: meeting-recap.md and task-drafts.md list every action id from actions.csv and no others. Check it by: grep the ids A1, A2, ... in all three files
 - `nothing-created`: task-drafts.md says 'Drafts, not created', or lists each created item next to the person's yes. Check it by: read task-drafts.md and the run record
 

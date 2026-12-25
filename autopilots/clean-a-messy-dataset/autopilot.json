@@ -47,7 +47,7 @@
       ],
       "produces": "data-rules.md",
       "checkpoint": true,
-      "how": "Read only. Record the file's SHA-256 and row count. Number rules R1, R2, each testable by code, with today's fail count. Great Expectations or dbt not needed; plain code is fine. Ambiguous dates, units or duplicates: ask, never guess. State what will be dropped, changed, or only flagged."
+      "how": "Read only. Record the file's SHA-256 and row count. Number rules R1, R2, each testable by code, with today's fail count. Great Expectations or dbt not needed; plain code is fine. Ambiguous dates, units or duplicates: ask, never guess. State what will be dropped, changed, or only flagged. Connected sheet or table: first save a read-only copy as input-snapshot.csv; that file is the input data file for hashing and every later check. Several sheets: ask which. Write each rule in plain words with up to 3 example rows and what happens to them; ask all unclear points in one message, each with a suggested answer."
     },
     {
       "id": "clean",
@@ -85,7 +85,7 @@
       ],
       "produces": "quality-report.md",
       "checkpoint": false,
-      "how": "Run code, do not estimate. Table: rule, fails before, fails after, PASS or FAIL. A rule that still fails stays FAIL with the source_row numbers. Show rows in, rows dropped, rows out. Do not loosen a rule to make it pass."
+      "how": "Run code, do not estimate. Table: rule, fails before, fails after, PASS or FAIL. A rule that still fails stays FAIL with the source_row numbers. Show rows in, rows dropped, rows out. Do not loosen a rule to make it pass. Start with a plain summary: rows in and out, what was fixed, then every FAIL or flagged problem, most rows first, with what the person should do about each."
     },
     {
       "id": "card",
@@ -104,7 +104,7 @@
   ],
   "fallbacks": {},
   "first_prompt": "Run the clean-a-messy-dataset autopilot on: <file or table>",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "category": "data-and-ml",
   "difficulty": "standard",
   "added": "2026-12-22",
@@ -127,7 +127,7 @@
     },
     {
       "id": "original-untouched",
-      "check": "The SHA-256 of the input data file equals the one recorded in data-rules.md.",
+      "check": "The SHA-256 of the input data file (input-snapshot.csv for a connected sheet or table) equals the one recorded in data-rules.md.",
       "how_to_check": "shasum -a 256 on the input file and compare",
       "kind": "match"
     },

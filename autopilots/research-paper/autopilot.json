@@ -98,7 +98,7 @@
       ],
       "produces": "critique.md",
       "checkpoint": true,
-      "how": "Developmental feedback, no scores; name skipped skill checks. Include a 'Check against your original' table (every difference from 'Your answers' in sources.md), grep -o tag counts, a short claim-evidence map, and uncited or conflicting studies in their exact review lines. Name gaps; never praise the design. Checkpoint: ask what to change, or go ahead. After any change to polished-draft.md, append their words to 'Your answers', rerun the counts and update the table before the talk step. Unattended: say auto-approved."
+      "how": "Developmental feedback, no scores; name skipped skill checks. Include a 'Check against your original' table (every difference from 'Your answers' in sources.md), grep -o tag counts, a short claim-evidence map, and uncited or conflicting studies in their exact review lines. Name gaps; never praise the design. Checkpoint: ask what to change, or go ahead. After any change to polished-draft.md, append their words to 'Your answers', rerun the counts and update the table before the talk step. No answer: do not say it was approved. List every real weakness, most serious first, each with what to do about it."
     },
     {
       "id": "talk",
@@ -168,7 +168,7 @@
     }
   ],
   "first_prompt": "Run the research-paper autopilot for the topic: <my topic>",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "study-and-teach",
   "difficulty": "standard",
   "added": "2026-12-01",

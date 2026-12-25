@@ -53,7 +53,7 @@
       ],
       "produces": "shot-plan.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md (it is in Chinese; follow it, answer in English). The person has chosen its free-creation route: do not ask which mode or pause between its phases. Look at the pages read-only. Write shot-plan.md as a table: shot, start s, end s, seconds, page URL, page state, what it shows, camera move, caption. Every row is a capture of a real page: no mock-ups, no title or end slides; words go on top of captures. Seconds add up to the stated length. Show the table and pause."
+      "how": "Read the skill's SKILL.md (it is in Chinese; follow it, answer in English). The person has chosen its free-creation route: do not ask which mode or pause between its phases. Look at the pages read-only. Write shot-plan.md as a table: shot, start s, end s, seconds, page URL, page state, what it shows, camera move, caption. Every row is a capture of a real page: no mock-ups, no title or end slides; words go on top of captures. Length outside 15 to 60: say the range, ask, and write 'Agreed length: N s' above the table. More than 5 things: ask which 3 to 5. Fewer than 3, or one not on the pages: say so and ask (parts or states of one page count); never fake it. Every shot has visible camera movement, with no still hold of 3 seconds or more. Seconds add up to the stated length. Show the table and pause."
     },
     {
       "id": "capture",
@@ -91,7 +91,7 @@
       ],
       "produces": "shot-check.md",
       "checkpoint": true,
-      "how": "Measure duration, size and frame rate with ffprobe; run ffmpeg blackdetect and freezedetect. Save one mid-shot frame per planned shot as frames/shot-N.png. Write shot-check.md: the numbers, then one row per shot: planned seconds, frame file, capture file, 'shows page' (only yes or no), 'title seen' (the page title you can read). Report failures plainly and name the step to rerun; do not edit the video. If Python 3.10 is missing, call ffmpeg and ffprobe directly."
+      "how": "Measure duration, size and frame rate with ffprobe; run ffmpeg blackdetect and freezedetect. Save one mid-shot frame per planned shot as frames/shot-N.png. Write shot-check.md: the numbers, then one row per shot: planned seconds, frame file, capture file, 'shows page' (only yes or no), 'title seen' (the page title you can read). Report failures plainly and name the step to rerun; do not edit the video. If Python 3.10 is missing, call ffmpeg and ffprobe directly. End in chat with the full path of product-demo.mp4 (or why there is none) and what to do next."
     }
   ],
   "fallbacks": {
@@ -110,7 +110,7 @@
     ]
   },
   "first_prompt": "Run the product-demo-video autopilot. The page to film is: <web address or project folder>. I will say what to show, how long, and whether the data is safe.",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "related": [
@@ -152,13 +152,13 @@
     },
     {
       "id": "plan-adds-up-to-length",
-      "check": "The seconds column of shot-plan.md adds up to the length the person asked for (30 seconds if they skipped), within 0.5 seconds.",
-      "how_to_check": "Add up the seconds column of the table with awk or by hand and compare it with the length input (or 30).",
+      "check": "The seconds column of shot-plan.md adds up to the length the person asked for (30 seconds if they skipped; the 'Agreed length' line in shot-plan.md if their number was outside 15 to 60), within 0.5 seconds.",
+      "how_to_check": "Add up the seconds column of the table with awk or by hand and compare it with the 'Agreed length' line, else the length input (or 30).",
       "kind": "count"
     },
     {
       "id": "video-length-matches",
-      "check": "product-demo.mp4 lasts the stated length (30 seconds if skipped), within 0.5 seconds, at 1920x1080 or larger and 30 frames per second.",
+      "check": "product-demo.mp4 lasts the stated length (30 seconds if skipped, or the 'Agreed length' in shot-plan.md), within 0.5 seconds, at 1920x1080 or larger and 30 frames per second.",
       "how_to_check": "Run ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of default=nw=1 product-demo.mp4 and compare duration, size and rate with the stated values.",
       "kind": "media"
     },

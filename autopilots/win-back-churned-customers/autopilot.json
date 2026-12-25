@@ -16,7 +16,7 @@
     },
     {
       "name": "churn_data",
-      "ask": "Attach your billing export of cancelled subscriptions (a CSV), or connect your billing tool. Customer id, start date, cancel date, plan and price help most; a cancel reason if you have it.",
+      "ask": "Attach a list of cancelled subscriptions (a CSV file exported from your billing tool, such as Stripe), paste the list, or connect the tool. Customer id, start date, cancel date, plan and price help most; a cancel reason if you have it.",
       "required": true
     },
     {
@@ -55,12 +55,12 @@
       ],
       "produces": "churned-customers.csv",
       "checkpoint": false,
-      "how": "Work from real rows only, with a script, not by eye. Churned means a cancellation date inside the range and no active subscription on the same customer. Columns: customer_id, plan, monthly_price, started, cancelled, months_stayed, reason (empty if unknown), source. Leave out names, card data and addresses; keep an email only if drafts will be made. Print rows read, rows kept and why the rest were left out, and state the range and source in churn-segments.md. Analytics totals are context, not proof about one customer, unless ids match. Keep the file on this computer."
+      "how": "Work from real rows only, with a script, not by eye. Churned means a cancellation date inside the range and no active subscription on the same customer. No id in the data: customer_id is the email, else the row number in their file (say which). Columns: customer_id, plan, monthly_price, started, cancelled, months_stayed, reason (empty if unknown), source. Leave out names, card data and addresses; keep an email only if drafts will be made. Print rows read, rows kept and why the rest were left out, and state the range and source in churn-segments.md. Analytics totals are context, not proof about one customer, unless ids match. Keep the file on this computer. Export has no active rows: say re-subscribers could not be checked, verify before emailing. None in range: show the file's cancel-date span and ask."
     },
     {
       "id": "segments",
       "skill": "churn-prevention",
-      "goal": "Group the churned customers into 3 segments (plus 'No reason given' if some reasons are empty), each with a reason taken from the data.",
+      "goal": "Group the churned customers by why they left (up to 3 reason segments, plus failed payments and 'No reason given' where present), using only reasons in the data.",
       "takes": [
         "churned-customers.csv",
         "product_summary",
@@ -68,7 +68,7 @@
       ],
       "produces": "churn-segments.md",
       "checkpoint": true,
-      "how": "Top: date range (from, to), source, number churned. Three segments by reason; rows with an empty reason go in an extra group 'No reason given', never into a reason group (its email only asks why). Each group has a rule a script can apply, a count, a 'Why' line quoting the data, and how sure you are. Every churned customer is in exactly one segment; counts add up to the total. A guess is labelled 'guess'. With fewer than 10 churned customers use 1 to 3 segments and say the group is too small for patterns. Failed payments are a payment problem, not a choice: treat them as their own segment if present. No sensitive traits."
+      "how": "Top: date range (from, to), source, number churned. 1 to 3 segments by reason, only as many as the data supports (group minor reasons as 'Other'; none if every reason is empty); rows with an empty reason go in an extra group 'No reason given', never into a reason group (its email only asks why). Each group has a rule a script can apply, a count, a 'Why' line quoting the data, and how sure you are. Every churned customer is in exactly one segment; counts add up to the total. A guess is labelled 'guess'. With fewer than 10 churned customers say the group is too small for patterns. Failed payments are a payment problem, not a choice: treat them as their own segment if present. Add a 'segment' column to churned-customers.csv so they know who gets which email. No sensitive traits."
     },
     {
       "id": "offers",
@@ -96,12 +96,12 @@
       ],
       "produces": "win-back-emails.md",
       "checkpoint": true,
-      "how": "One email per segment: subject, body under 150 words, one action, an easy way to say no more emails, the sender as [ADD] if unknown. Say only what_changed items are new. First line of the file: 'Drafts only. Nothing has been sent.' and a reminder to email only people who may be contacted and to leave out anyone who opted out. If Gmail is connected, show each draft and ask before creating it as a draft; never send, never add recipients in bulk."
+      "how": "One email per segment: subject, body under 150 words, one action, an easy way to say no more emails, the sender as [ADD] if unknown. Say only what_changed items are new. First line of the file: 'Drafts only. Nothing has been sent.' and a reminder to email only people who may be contacted and to leave out anyone who opted out. If Gmail is connected, show each draft and ask before creating it as a draft; never send, never add recipients in bulk. In chat, give the folder's full path and say to copy each draft into their email tool after checking the list."
     }
   ],
   "fallbacks": {},
   "first_prompt": "Run the win-back-churned-customers autopilot for: <my product and my cancellation export>",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "category": "market-and-grow",
   "difficulty": "standard",
   "added": "2026-12-22",
@@ -124,13 +124,13 @@
     },
     {
       "id": "list-from-data",
-      "check": "churn-segments.md states the date range and source, and every row of churned-customers.csv has a cancel date inside that range and a customer id found in the input data.",
+      "check": "churn-segments.md states the date range and source, and every row of churned-customers.csv has a cancel date inside that range and a customer id found in the input data (with no id column: the email or the input row number).",
       "how_to_check": "script: compare ids and dates with the export (or the connected tool's result)",
       "kind": "match"
     },
     {
       "id": "segments-add-up",
-      "check": "churn-segments.md has 3 segments (1 to 3 when fewer than 10 customers churned), plus a 'No reason given' group only if some rows have an empty reason, no empty-reason row sits in a reason segment, each has a 'Why' line, and their counts add up to the number of rows in churned-customers.csv.",
+      "check": "churn-segments.md has at most 3 reason segments (none if every reason is empty; never padded), plus 'Failed payments' and 'No reason given' groups only where such rows exist, no empty-reason row sits in a reason segment, each has a 'Why' line, and their counts add up to the number of rows in churned-customers.csv.",
       "how_to_check": "count the segment headings and Why lines, sum the counts, compare with the CSV row count",
       "kind": "count"
     },

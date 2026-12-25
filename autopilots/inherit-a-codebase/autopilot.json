@@ -50,7 +50,7 @@
       ],
       "produces": "risk-list.md",
       "checkpoint": false,
-      "how": "Read-only: run no scripts, change no files. Run the test command only if the approved plan named it and the person said yes; else write [tests not run]. Use security-audit's SKILL.md as a checklist; state the threat model assumed. Read the whole CI workflow and every script handling untrusted text. Number findings under Confirmed (\"the code does X at line N\", with workflow step name) and To confirm (attacker reach, or \"can\", \"could\", \"may\"; each ends [to confirm]). Re-open each cited range; if the quoted code is not on those lines, fix the number, or move the item to To confirm. For any claim about what a tool or git flag does (for example --filter, --depth, continue-on-error defaults), write it as To confirm with [to confirm], or leave it out. Do not state tool behaviour you did not see in the files, and do not put a Confirmed-style assertion inside a To confirm item. \"Only/never/always\" needs a search of all files, else \"mostly\". Reuse architecture.md's git results. Working safeguards go under \"What is already good\". End with a count line."
+      "how": "Read-only: run no scripts, change no files. Run the test command only if the approved plan named it and the person said yes; else write [tests not run]. Use security-audit's SKILL.md as a checklist; state the threat model assumed. Read the whole CI workflow and every script handling untrusted text. Number findings under Confirmed (\"the code does X at line N\", with workflow step name) and To confirm (attacker reach, or \"can\", \"could\", \"may\"; each ends [to confirm]). Re-open each cited range; if the quoted code is not on those lines, fix the number, or move the item to To confirm. For any claim about what a tool or git flag does (for example --filter, --depth, continue-on-error defaults), write it as To confirm with [to confirm], or leave it out. Do not state tool behaviour you did not see in the files, and do not put a Confirmed-style assertion inside a To confirm item. \"Only/never/always\" needs a search of all files, else \"mostly\". Reuse architecture.md's git results. Working safeguards go under \"What is already good\". End with a count line. Under each heading put the most serious first. Each finding has High, Medium or Low and one 'What to do:' line written as an instruction, without the words can, could or may. List every real finding, not just a few; never pad."
     },
     {
       "id": "ideas",
@@ -130,7 +130,7 @@
     }
   ],
   "first_prompt": "Run the inherit-a-codebase autopilot for the project at: <path>",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "build-software",
   "difficulty": "standard",
   "added": "2026-12-01",

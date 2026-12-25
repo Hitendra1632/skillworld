@@ -62,7 +62,7 @@
       ],
       "produces": "blog-outline.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it. No web searches, fetches or competitor tables; start the file with SIMULATED, no web data. Plan 4 to 6 headings; if there are fewer than 250 transcript words, plan 1 to 6 and do not pad. Cite transcript lines under each. Write the blurb only from transcript claims, no 'most people' or general facts. Show title, blurb and headings in chat; carry the blurb into blog-post-final.md. Mark needed gaps [ADD: ...]."
+      "how": "Read the skill's SKILL.md and follow it. No web searches, fetches or competitor tables; start the file with SIMULATED, no web data. Plan 4 to 6 headings; if there are fewer than 250 transcript words, plan 1 to 6 and do not pad. Cite transcript lines under each. Write the blurb only from transcript claims, no 'most people' or general facts. Show title, blurb and headings in chat; carry the blurb into blog-post-final.md. Mark needed gaps [ADD: ...]. Use '## ' only for the post's section headings (title is '# ')."
     },
     {
       "id": "draft",
@@ -76,7 +76,7 @@
       ],
       "produces": "blog-draft.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it. Explain the situation in chat, never in the file. Every sentence traces to a transcript line: no linking sentences, reasons, or words like most, many, habits, tips. No assumed gender; use the name or 'they'. Drop greetings; merge one-line paragraphs. Keep the outline's headings: 4 to 6, or fewer if there are under 250 transcript words. Quote only spoken words. At the checkpoint, paste the full draft."
+      "how": "Read the skill's SKILL.md and follow it. Explain the situation in chat, never in the file. Every sentence traces to a transcript line: no linking sentences, reasons, or words like most, many, habits, tips. No assumed gender; use the name or 'they'. Drop greetings; merge one-line paragraphs. Keep the outline's headings: 4 to 6, or fewer if there are under 250 transcript words. Quote only spoken words. At the checkpoint, paste the full draft. Same heading levels as the outline."
     },
     {
       "id": "posts",
@@ -103,7 +103,7 @@
       ],
       "produces": "blog-post-final.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it. Check post, summary, posts, title and blurb against clean-transcript.md; remove claims or words not said. Put them first in blog-post-final.md, then 'Notes for you, delete before publishing': Verdict (matching the edits), wording fixes (say what was removed), and open items the person can act on now. Answered items are closed; update every saved file. End with one Next: offer, e.g. 'Is 12 years right? I will remove the tag.'"
+      "how": "Read the skill's SKILL.md and follow it. Check post, summary, posts, title and blurb against clean-transcript.md; remove claims or words not said. Put them first in blog-post-final.md, then 'Notes for you, delete before publishing': Verdict (matching the edits), wording fixes (say what was removed), and open items the person can act on now. Answered items are closed; update every saved file. End with one Next: offer, e.g. 'Is 12 years right? I will remove the tag.' In chat, say the file path, that only the title and post go into their blog (not the summary or social posts), and that they paste each social post from this same file, which has the fixes."
     }
   ],
   "fallbacks": {
@@ -118,7 +118,7 @@
     ]
   },
   "first_prompt": "Run the video-to-written-content autopilot. My talk or video is about: <topic>. I will paste the transcript when asked.",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [

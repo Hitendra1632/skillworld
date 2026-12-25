@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "product_facts",
-      "ask": "What are you selling? Paste everything you know: what it is, size, materials, what is included. Rough notes are fine.",
+      "ask": "What are you selling? Paste everything you know: what it is, size, materials, what is included. Rough notes are fine, like: \"soy candle, lavender, 200 g, glass jar, I pour them at home\".",
       "required": true
     },
     {
@@ -165,7 +165,7 @@
     ]
   },
   "first_prompt": "Run the product-listing-pack autopilot. I am selling <product> on <shop>. I will paste what I know about it.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "featured": false,
@@ -203,7 +203,7 @@
     {
       "id": "no-invented-numbers",
       "check": "Every price, size, weight or quantity in listings.md and launch-posts.md appears in the input, or is an [ADD: ...] gap.",
-      "how_to_check": "grep -nE '[0-9]' both files and find each figure in facts.md as 'you said'; ignore list numbering.",
+      "how_to_check": "grep -nE '[0-9]' both files and find each figure in facts.md as 'you said'; ignore list numbering and limits pasted in shop_rules.",
       "kind": "match"
     },
     {

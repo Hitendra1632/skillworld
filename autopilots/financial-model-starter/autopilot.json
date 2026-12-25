@@ -16,7 +16,7 @@
     },
     {
       "name": "numbers_i_know",
-      "ask": "Say \"skip\" or \"none\" for any of (a) to (f); rough guesses are fine and will be marked as guesses.\n(a) Monthly bills you expect to pay every month for this business alone (the new place only, if you already run another): rent, staff wages, everything else, a total is fine. Say whether it includes your own pay, and whether it includes what you buy to sell (coffee, milk, food). This is not your takings.\n(b) What one regular customer spends in a month, and in which currency.\n(c) How many new regulars you win a month.\n(d) What share of regulars stop coming each month (10 of 100 stopping is 10%).\n(e) What you spend on marketing a month. 'none' or 0 is a fine answer.\n(f) What you plan to pay yourself each month. 'none' or 0 is a fine answer.",
+      "ask": "You do not need all of these. Answer in your own words; I will ask about anything important that is missing, one question at a time.\nSay \"skip\" or \"none\" for any of (a) to (f); rough guesses are fine and will be marked as guesses.\n(a) Monthly bills you expect to pay every month for this business alone (the new place only, if you already run another): rent, staff wages, everything else, a total is fine. Say whether it includes your own pay, and whether it includes what you buy to sell (coffee, milk, food). This is not your takings.\n(b) What one regular customer spends in a month, and in which currency.\n(c) How many new regulars you win a month.\n(d) What share of regulars stop coming each month (10 of 100 stopping is 10%).\n(e) What you spend on marketing a month. 'none' or 0 is a fine answer.\n(f) What you plan to pay yourself each month. 'none' or 0 is a fine answer.",
       "required": true
     },
     {
@@ -57,7 +57,7 @@
       ],
       "produces": "assumptions.md",
       "checkpoint": true,
-      "how": "Cases cautious/middle/hopeful, 12 months: new regulars -/+25%, stop share +/-25%. Ask missing items singly (new-place-only bills, own pay, marketing, sales-linked costs). Missing (a)-(d): ask once, offering an easy estimate; still missing, propose an EXAMPLE, used only if approved at checkpoint. Stop share 0: ask a realistic figure, else no lifetime value. Cash timing 'not sure': subtract one-off costs. Row wording: see Done when. Quote only the owner's exact words. End with the 2-3 key rows."
+      "how": "Cases cautious/middle/hopeful, 12 months: new regulars -/+25%, stop share +/-25%. Ask missing items singly (new-place-only bills, own pay, marketing, sales-linked costs). Missing (a)-(d): ask once, offering an easy estimate; still missing, propose an EXAMPLE, used only if approved at checkpoint. Stop share 0: ask a realistic figure, else no lifetime value. Cash timing 'not sure': subtract one-off costs. Row wording: see Done when. Quote only the owner's exact words. End with the 2-3 key rows. An impossible figure (negative cost or count, share over 100%): say so and ask again. No repeat customers: monthly sales x average sale, stop share 100% in every case; say so."
     },
     {
       "id": "projections",
@@ -103,7 +103,7 @@
     ]
   },
   "first_prompt": "Run the financial-model-starter autopilot. My business is <describe it>. Numbers I know: <price, cash, costs>. This is a draft for my accountant to review.",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [

@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "screen",
-      "ask": "Describe the page from top to bottom, or paste its HTML. For each part give the exact text, the size in px, the text colour and the background colour, as far as you know them: (1) heading, (2) the line under it, (3) each card or section with its button text, button colour, the colour of the text inside the button, and its font-weight (400 = regular, 700 = bold; Inspect shows the number), (4) footer, (5) the width in px of each card, the gap in px between cards, and the width of the box that holds the cards. Also give the page background and each card's background colour; I will not assume white. If a number sits beside a name or title (such as 'Wheel Night 45'), say what it is (price, minutes, spots) or write 'I do not know'; I will not call it a price myself. For every padding, margin or gap number, say which element it belongs to (card, button, page box) and what each number is for, such as padding 20 / 32 / 20 on the button. If you do not know the element, write 'I do not know' and I will not name one. Example: 'Heading: Pick your plan, 44px bold, #111111 on white.' Write 'I do not know' for anything you cannot tell. If two of your answers do not match, I will repeat both and ask which is right. For a short first pass the three lookups that matter most are: footer size and colour, button colour with its text colour, and card width. To look up a detail in a minute: right-click the element in your browser, choose Inspect, and read it in the Styles panel. You can answer one part at a time.",
+      "ask": "Show me the screen. Easiest: attach a screenshot. Or paste the page's code (HTML), or describe it from top to bottom with the exact words you see on headings, buttons, cards and the footer. Sizes and colours help but are optional: write 'I do not know' for anything you cannot tell. Example: \"Heading: Pick your plan, large bold black on white. Three cards, each with a blue button saying Start. Small grey footer.\"",
       "required": true
     },
     {
@@ -55,7 +55,7 @@
       ],
       "produces": "critique-report.md",
       "checkpoint": true,
-      "how": "Review from the description only; nothing was rendered. No sub-agents, browser or closing questions. P0 blocks the goal, P1 serious, P2 moderate, P3 minor; ids F1, F2 by severity. Contrast to one decimal; unstated fill is [background not stated]; unstated card gap is 'fit not known'. Name a spacing value's element only if the user did. Unexplained numbers beside titles go under Questions [to confirm]. If brand or constraint answers arrive later, update Constraints and delete that question at once."
+      "how": "Nothing is rendered. Review from the description or HTML only; if a screenshot was attached and you can see it, say 'from your screenshot' and tag sizes and colours read from it [inferred]; otherwise the report says 'Reviewed from the description only'. No sub-agents, browser or closing questions. P0 blocks the goal, P1 serious, P2 moderate, P3 minor; ids F1, F2 by severity. Contrast to one decimal; unstated fill is [background not stated]; unstated card gap is 'fit not known'. Name a spacing value's element only if the user did. Unexplained numbers beside titles go under Questions [to confirm]. If brand or constraint answers arrive later, update Constraints and delete that question at once. Never assume a white background. If two answers conflict, repeat both and ask which is right. At the checkpoint ask, optionally, for up to 3 missing details that would change fixes (e.g. button and text colour, footer size, card width), explaining: right-click the item, choose Inspect. 'Skip' is fine."
     },
     {
       "id": "audit",
@@ -67,7 +67,7 @@
       ],
       "produces": "slop-audit.md",
       "checkpoint": false,
-      "how": "Audit only the tell-tale-signs list; no scripts, images or redesign. List a sign and its place only when its look or behaviour is stated; bare labels go under 'Not stated, so not checked'. Skip off-list critique findings. If none: 'No unslop signs found from the description.' Note off-scale spacing (0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64), and type sizes only if they hurt reading. Name elements only if the user did. Mark guesses [inferred]."
+      "how": "Audit only the tell-tale-signs list; no scripts, images or redesign. List a sign and its place only when its look or behaviour is stated or visible in their screenshot; bare labels go under 'Not stated, so not checked'. Skip off-list critique findings. If none: 'No unslop signs found from the description.' Note off-scale spacing (0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64), and type sizes only if they hurt reading. Name elements only if the user did. Mark guesses [inferred]."
     },
     {
       "id": "words",
@@ -97,7 +97,7 @@
       ],
       "produces": "fix-list.md",
       "checkpoint": true,
-      "how": "Override the skill's live-user, sub-agent, render flow. Show 3-line audit/copy previews. Verdict with fix count (no 'nearly there'), Next action, fixes (spacing, colour, type, icons, copy), Open points. Spacing/type: 'current: 18px | new: 24px'. One option each, [assumed]. Unnamed element: conditional, under Open points. If the person wants, or must keep, values outside the scale or 400-500, say the range once, use theirs, mark [your choice]. Apply answers to every file. End message: Next action, pricing-page, fix-signup-to-first-use."
+      "how": "Override the skill's live-user, sub-agent, render flow. Show 3-line audit/copy previews. Verdict with fix count (no 'nearly there'), Next action, fixes (spacing, colour, type, icons, copy), Open points. Spacing/type: 'current: 18px | new: 24px'. One option each, [assumed]. Unnamed element: conditional, under Open points. If the person wants, or must keep, values outside the scale or 400-500, say the range once, use theirs, mark [your choice]. Apply answers to every file. End message: Next action, pricing-page, fix-signup-to-first-use. List every problem found, none dropped to keep it short. Unknown current value: 'current: not stated'. Give each fix in plain words first, then the numbers."
     }
   ],
   "fallbacks": {
@@ -110,7 +110,7 @@
     ]
   },
   "first_prompt": "Run the design-critique-fix-list autopilot. The screen is: <paste HTML or describe it>. Visitors are: <who>. They should: <one action>.",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [
@@ -128,8 +128,8 @@
     },
     {
       "id": "no-render-claims",
-      "check": "critique-report.md states that nothing was rendered and reviews from the description only, and fix-list.md ends with the exact line 'Nothing was rendered; colour ratios computed by hand.'",
-      "how_to_check": "grep -i 'description only' critique-report.md; tail -n 3 fix-list.md and confirm the closing line is present word for word.",
+      "check": "critique-report.md states that nothing was rendered and reviews from the description only (or from the user's screenshot), and fix-list.md ends with the exact line 'Nothing was rendered; colour ratios computed by hand.'",
+      "how_to_check": "grep -i -E 'description only|from your screenshot' critique-report.md; tail -n 3 fix-list.md and confirm the closing line is present word for word.",
       "kind": "content"
     },
     {
@@ -152,7 +152,7 @@
     },
     {
       "id": "no-invented-facts",
-      "check": "Every fact the four outputs state about the user's screen (current sizes, colours, spacing, on-screen text and claims) matches the user's answers or is tagged [assumed] or [inferred], and no bare number beside a title is called a price. Exempt: computed contrast ratios and the 4.5:1 threshold, counts and scores, finding and severity ids, list numbering, the spacing scale, the autopilot's fixed sentences and headings, and new values or labels marked [assumed] or [your choice].",
+      "check": "Every fact the four outputs state about the user's screen (current sizes, colours, spacing, on-screen text and claims) matches the user's answers or screenshot, or is tagged [assumed] or [inferred], and no bare number beside a title is called a price. Exempt: computed contrast ratios and the 4.5:1 threshold, counts and scores, finding and severity ids, list numbering, the spacing scale, the autopilot's fixed sentences and headings, and new values or labels marked [assumed] or [your choice].",
       "how_to_check": "Compare only two things with the user's answers (screen input and later replies): values reported as current (after 'current:', in a Before column, or described as what the screen has now) and quoted on-screen text. Ignore tagged ones and the exempt items. grep -in 'price' the outputs and confirm none labels a number the user did not call a price.",
       "kind": "match"
     },

@@ -15,7 +15,7 @@
     },
     {
       "name": "visitor_action",
-      "ask": "Visitor action: what should a visitor DO on the page (join a list, write to you, buy), and where should the button lead (an email address or a form link)? Example: \"join the waitlist; send them to mailto:hello@sproutswap.example\". Skip and the button will say 'Get in touch' with an [ADD] note for where it leads.",
+      "ask": "Visitor action: what should a visitor DO on the page (join a list, write to you, buy), and where should the button lead (an email address or a form link)? Example: \"join the waitlist; send them to my email hello@sproutswap.example\". Skip and the button will say 'Get in touch' with an [ADD] note for where it leads.",
       "required": false
     },
     {
@@ -66,7 +66,7 @@
       ],
       "produces": "page-layout.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write page-layout.md: one entry per section of the page text in landing-copy.md, in order, with a text sketch, then 4 to 6 named hex colours and system fonts only. Invent no content; mark gaps [ADD]. Give any design term its plain meaning where it first appears, headings included (\"Top section (first screen a visitor sees)\", not \"Hero\"). No skill internals. No images given: describe empty slots, no stock photos."
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write page-layout.md: one entry per section of the page text in landing-copy.md, in order, with a text sketch, then 4 to 6 named hex colours and system fonts only. Invent no content; mark gaps [ADD]. Give any design term its plain meaning where it first appears, headings included (\"Top section (first screen a visitor sees)\", not \"Hero\"). No skill internals. No images given: describe empty slots, no stock photos. A change asked at a checkpoint goes into landing-copy.md too, so later files match."
     },
     {
       "id": "build",
@@ -94,7 +94,7 @@
       ],
       "produces": "publish-checklist.md",
       "checkpoint": true,
-      "how": "Follow the skill, this file only; say what you couldn't measure offline. Check title, description, headings, share tags, alt text, phone view. Contrast: compute text/background ratios if code runs, else write \"not measured\". Report only what files show; never repeat unconfirmed figures. One-line verdict first. Explain tags plainly; h1, viewport, og: in one \"for a developer\" line. Name a free host (Netlify Drop); suggest brand-kit, pricing-page, website-legal-pages if fitting. Next action: answer visible [ADD]s, then host. Mark gaps [to confirm]."
+      "how": "Follow the skill, this file only; say what you couldn't measure offline. Check title, description, headings, share tags, alt text, phone view. Contrast: compute text/background ratios if code runs, else write \"not measured\". Report only what files show; never repeat unconfirmed figures. One-line verdict first. Explain tags plainly; h1, viewport, og: in one \"for a developer\" line. Name a free host (Netlify Drop); suggest brand-kit, pricing-page, website-legal-pages if fitting. End with numbered steps in plain words: double-click index.html to view it; send me answers to each [ADD] (list them as questions) and I update the page; then drag its folder onto the host. Mark gaps [to confirm]."
     }
   ],
   "fallbacks": {
@@ -114,7 +114,7 @@
     ]
   },
   "first_prompt": "Run the landing-page-from-brief autopilot. My product is: <describe what it is, who it is for and what problem it solves>",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "design-and-brand",
   "difficulty": "standard",
   "related": [

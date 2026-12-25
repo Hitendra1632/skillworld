@@ -47,7 +47,7 @@
       ],
       "produces": "security-findings.md",
       "checkpoint": true,
-      "how": "Guidance mode: no full or unit audit, advise.cjs, extra agents or mode question; the only report is security-findings.md. Never run the app or probe live sites. Number findings F1, F2... with file, line and harm example, tracing what is saved and returned. Unseen effects (server settings): 'could', [to confirm]. Distrust client file type and name. Gloss terms. Label facts (from you), (from the code) or [to confirm]. List Not checked. Save pasted files unchanged in ./pre-launch-security-check-output/pasted/; cite their lines."
+      "how": "Guidance mode: no full or unit audit, advise.cjs, extra agents or mode question; the only report is security-findings.md. Never run the app or probe live sites. Number findings F1, F2... with file, line and harm example, tracing what is saved and returned. Unseen effects (server settings): 'could', [to confirm]. Distrust client file type and name. Gloss terms. Label facts (from you), (from the code) or [to confirm]. List Not checked. Save pasted files unchanged in ./pre-launch-security-check-output/pasted/; cite their lines. Cover login, access to others' records, injection, XSS, uploads, secrets, sessions, rate limits, error leaks, headers/CORS and dependencies; report every real instance, not a few, and say which were checked and clean."
     },
     {
       "id": "fixes",
@@ -90,7 +90,7 @@
     ]
   },
   "first_prompt": "Run the pre-launch-security-check autopilot on my web app, which is in this folder: <path>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "build-software",
   "difficulty": "standard",
   "related": [

@@ -1,7 +1,7 @@
 {
   "slug": "brand-kit",
   "title": "Brand kit",
-  "one_liner": "A voice guide, visual rules, a colour and font theme, a banner and a poster.",
+  "one_liner": "A voice guide, visual rules, a colour and font theme, a banner design sheet (to build in Canva) and a printable poster.",
   "audience": "founder",
   "time_estimate": "40 min",
   "needs": [
@@ -95,7 +95,7 @@
       ],
       "produces": "banner-brief.md",
       "checkpoint": true,
-      "how": "A written instruction sheet for a designer or Canva, not images. Cover every platform they name; Instagram with no handle: no handle, no button. Blank, \"skip\" or \"idk\": a website header if they gave a website; else an Instagram post if they gave an Instagram name; else say \"No banner needed yet. I saved a simple website-header sheet for later\" and ask no checkpoint question. Add no other platform. Only theme-choice.md colours and fonts (with its free Canva font); say \"coloured strip\". No [to confirm] for skipped details. Button: \"Message us on Instagram: @handle\" if people message them, else \"Find us on Instagram: @handle\", else none. Before showing, gloss: big line = business name (or what they sell), smaller line = accepted tagline, button = short what-to-do line (not clickable). Ask only: are the big lines fine?"
+      "how": "A written instruction sheet, not an image: say so, ending with short steps to build it in Canva. Cover every platform they name; Instagram with no handle: no handle, no button. Blank, \"skip\" or \"idk\": a website header if they gave a website; else an Instagram post if they gave an Instagram name; else say \"No banner needed yet. I saved a simple website-header sheet for later\" and ask no checkpoint question. Add no other platform. Only theme-choice.md colours and fonts (with its free Canva font); say \"coloured strip\". No [to confirm] for skipped details. Button: \"Message us on Instagram: @handle\" if people message them, else \"Find us on Instagram: @handle\", else none. Before showing, gloss: big line = business name (or what they sell), smaller line = accepted tagline, button = short what-to-do line (not clickable). Ask only: are the big lines fine?"
     },
     {
       "id": "poster",
@@ -166,7 +166,7 @@
     }
   ],
   "first_prompt": "Run the brand-kit autopilot for: <my business>",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "design-and-brand",
   "difficulty": "starter",
   "added": "2026-12-01",

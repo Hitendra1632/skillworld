@@ -2,7 +2,7 @@
 
 Keep your tailored skills up to date and fitted to how you work, on your own computer.
 
-**For:** everyday · **Time:** 20 min · **Needs:** Claude Code or another tool that can run Python, skillworld native (install.sh --native)
+**For:** everyday · **Time:** 20 min · **Needs:** Claude Code or another tool that can run Python, skillworld native installed (if it is missing, you get the one command to run)
 
 ## Steps
 

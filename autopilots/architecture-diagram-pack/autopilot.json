@@ -64,7 +64,7 @@
       ],
       "produces": "system-diagram.html",
       "checkpoint": false,
-      "how": "Architecture type, components.md names only. One file, at most 9 nodes and 12 arrows: if there are more, keep the 9 most important for the chosen flow and list those left out beside it. Look skip: shipped default, and say so. No font link: any brand font goes first in each font stack, then system fallbacks; state the fallback beside the files. Run the skill's self_check.py and verify_geometry.py and fix what they report."
+      "how": "Architecture type, components.md names only. One file, at most 9 nodes and 12 arrows: if there are more, keep the 9 most important for the chosen flow and list those left out beside it. Look skip, or a website you cannot open: shipped default, and say so; never guess brand colours. No font link: any brand font goes first in each font stack, then system fallbacks; state the fallback beside the files. Run the skill's self_check.py and verify_geometry.py and fix what they report."
     },
     {
       "id": "sequence",
@@ -88,7 +88,7 @@
       ],
       "produces": "data-flow-diagram.html",
       "checkpoint": false,
-      "how": "Use the Data flow type. Lanes are layers of this project (inputs, code, stored data, outputs), not invented teams. Each node is in the components.md name column or is an outside actor or system; each file or store is also a Data moved row. A step that moves nothing is left out. At most 9 nodes. Same file checks, look and fonts as the other two. Never invent a data store: no evidence means [to confirm] and not drawn."
+      "how": "Use the Data flow type. Lanes are layers of this project (inputs, code, stored data, outputs), not invented teams. Each node is in the components.md name column or is an outside actor or system; each file or store is also a Data moved row. A step that moves nothing is left out. At most 9 nodes and 12 arrows; list what you left out beside it. Same file checks, look and fonts as the other two. Never invent a data store: no evidence means [to confirm] and not drawn."
     },
     {
       "id": "names",
@@ -176,7 +176,7 @@
     }
   ],
   "first_prompt": "Run the architecture-diagram-pack autopilot for the project at: <path>",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "build-software",
   "difficulty": "standard",
   "added": "2026-12-22",

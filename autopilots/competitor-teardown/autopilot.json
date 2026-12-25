@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "my_product",
-      "ask": "First about you, not your rivals: what is your product, who is it for (and roughly how many people are on the teams you sell to) and what makes it different? A few sentences. If you have your own price, add it and say if you are not sure of it. Example: \"Jotly turns call recordings into action items, for small teams of 2 to 10 people, $8 a month per person (not sure).\"",
+      "ask": "First about you, not your rivals: what is your product, who is it for (if you sell to teams, roughly how big they are) and what makes it different? A few sentences. If you have your own price, add it and say if you are not sure of it. Example: \"Jotly turns call recordings into action items, for small teams of 2 to 10 people, $8 a month per person (not sure).\"",
       "required": true
     },
     {
@@ -43,7 +43,7 @@
       ],
       "produces": "competitor-profiles.md",
       "checkpoint": true,
-      "how": "One file. Rivals 2 to 4: over four, ask which four; if one, ask for another; never pick. Mostly bare names? Offer before planning: (a) they look up basics, (b) they send addresses, (c) go on, no map. Wait. Open only given addresses. Unreadable page or price: say which, ask for text or mark [to confirm]; never use memory/search. Page facts: Reported (address, date). Use Done-when headings. Gloss [to confirm], [ADD], map, battlecard. Keep hedges; changes update everywhere."
+      "how": "One file. Rivals 2 to 4: over four, ask which four; if one, ask for another; never pick. Mostly bare names? Offer before planning: (a) they look up basics, (b) they send addresses, (c) go on, no map. Wait. Open only given addresses. Unreadable page or price: say which, ask for text or mark [to confirm]; never use memory/search. Page facts: Reported (address, date). Use Done-when headings. 'What to check' lists, per rival, every missing item (price, features, audience, how they describe themselves) and where to look, in priority order. Gloss [to confirm], [ADD], map, battlecard. Keep hedges; changes update everywhere."
     },
     {
       "id": "gaps",
@@ -97,7 +97,7 @@
     ]
   },
   "first_prompt": "Run the competitor-teardown autopilot. My product is: <describe it>. The competitors are: <names and what you know>",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [

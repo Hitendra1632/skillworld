@@ -96,7 +96,7 @@
       ],
       "produces": "article-brief.md",
       "checkpoint": false,
-      "how": "No web access: skip competitor scoring; mark gaps [to confirm: need]. State one line 'Target words: N' (default 700), counting only words your_facts can fill. Under 420: say 'Your facts cover about N words, not 700.' Offer more facts, seo-article-from-keyword first, or a short article (narrower title, her OK; update N). Top block 'Paste into your blog settings' (meta title, meta description, URL slug) and 'For the article only' (FAQ once), glossed. Never say what she did not try or how many she tested unprompted."
+      "how": "No web access: skip competitor scoring; mark gaps [to confirm: need]. State one line 'Target words: N' (default 700), counting only words your_facts can fill. Under 420: say 'Your facts cover about N words, not 700.' Offer more facts, seo-article-from-keyword first, or a short article (narrower title, their OK; update N). Top block 'Paste into your blog settings' (meta title, meta description, URL slug) and 'For the article only' (FAQ once), glossed. Never say what they did not try or how many they tested unprompted."
     },
     {
       "id": "draft",
@@ -109,7 +109,7 @@
       ],
       "produces": "article-draft.md",
       "checkpoint": true,
-      "how": "One pass; read the skill's SKILL.md, no interactive stages. Keep the brief's copy-ready block on top. Stay within 10% of 'Target words', markers not counted. Each sentence restates a brief point or your_facts; add no reasons, advice, order or counts. A hedged figure (I think, about) keeps her hedge or own-line [to confirm: is it exactly <her figure>?] everywhere, FAQ included; list it first under 'needed before publishing'. Other gaps: own-line [to confirm: need]. Show draft and markers; offer 'Send your numbers, or reply \"suggest\"'."
+      "how": "One pass; read the skill's SKILL.md, no interactive stages. Keep the brief's copy-ready block on top. Stay within 10% of 'Target words', markers not counted. Each sentence restates a brief point or your_facts; add no reasons, advice, order or counts. A hedged figure (I think, about) keeps their hedge or own-line [to confirm: is it exactly <their figure>?] everywhere, FAQ included; list it first under 'needed before publishing'. Other gaps: own-line [to confirm: need]. Show draft and markers; offer 'Send your numbers, or reply \"suggest\"'."
     },
     {
       "id": "human",
@@ -120,7 +120,7 @@
       ],
       "produces": "article.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it; no runnable script means a pass by hand, say so. Add no numbers, claims or durations; delete claims about what was not tried. A hedged figure (I think, about) keeps her hedge or its [to confirm] marker; never make it certain. Cut first/next/last chains, slogans, bold lead-ins. Never pad an under-85% section. List each changed sentence, before and after. Keep placeholders, markers, FAQ, copy-ready block. Write 'this article'. Over half outline-style: recommend seo-article-from-keyword."
+      "how": "Read the skill's SKILL.md and follow it; no runnable script means a pass by hand, say so. Add no numbers, claims or durations; delete claims about what was not tried. A hedged figure (I think, about) keeps their hedge or its [to confirm] marker; never make it certain. Cut first/next/last chains, slogans, bold lead-ins. Never pad an under-85% section. List each changed sentence, before and after. Keep placeholders, markers, FAQ, copy-ready block. Write 'this article'. Over half outline-style: recommend seo-article-from-keyword."
     },
     {
       "id": "social",
@@ -136,7 +136,7 @@
       ],
       "produces": "social-posts.md",
       "checkpoint": false,
-      "how": "Use only the plan's channels. Tense (coming soon or now live) follows the plan's article day. Post 1 is one question sentence, no answer. Add no number, length, advice or timing not in article.md or your_facts; restate results in her words, hedges included: a hedged figure (I think, about), most of all in first-person Post 4, keeps her hedge or an own-line [to confirm: is it exactly <her figure>?]. No 'clearly', 'winner' or counts of what she tried. Say 'the article'; share no 6-word run with it or another post. Sign-up goal: Post 5 asks with [link: your sign-up page]. One [link: where you will put the article address]."
+      "how": "Use only the plan's channels. Tense (coming soon or now live) follows the plan's article day. Post 1 is one question sentence, no answer. Add no number, length, advice or timing not in article.md or your_facts; restate results in their words, hedges included: a hedged figure (I think, about), most of all in first-person Post 4, keeps their hedge or an own-line [to confirm: is it exactly <their figure>?]. No 'clearly', 'winner' or counts of what they tried. Say 'the article'; share no 6-word run with it or another post. Sign-up goal: Post 5 asks with [link: your sign-up page]. One [link: where you will put the article address]. Head the posts '## Post 1' to '## Post 5'."
     },
     {
       "id": "news",
@@ -151,7 +151,7 @@
       ],
       "produces": "newsletter.md",
       "checkpoint": false,
-      "how": "3 to 5 short sentences: why open it, one article.md point reworded (no shared 6-word run or count of her tries), one [link: add the article address]. Sign-up goal: plus one [link: your sign-up page] line, not counted; say in chat newsletters mostly reach existing readers. 'New post' only if article is final. No email list (ask once): write a blog note. Greeting: Mailchimp *|FNAME|*, else [first name] plus Must fill item. No unsupplied feelings. Use plan title; sign product_name if given."
+      "how": "3 to 5 short sentences: why open it, one article.md point reworded (no shared 6-word run or count of their tries), one [link: add the article address]. Sign-up goal: plus one [link: your sign-up page] line, not counted; say in chat newsletters mostly reach existing readers. 'New post' only if article is final. No email list (ask once): write a blog note. Greeting: Mailchimp *|FNAME|*, else [first name] plus Must fill item. No unsupplied feelings. Use article.md's title; sign product_name if given."
     },
     {
       "id": "images",
@@ -166,7 +166,7 @@
       ],
       "produces": "image-briefs.md",
       "checkpoint": false,
-      "how": "No image tool: say in one line these are text descriptions; else ask once whether to generate (may use credits). Describe only objects in article.md, tense from the plan's article day, results in her words; hedged figures keep hedge or marker. End the file with 'Must fill before publishing (blanks only you can fill)', 'Optional', then 'Do this first: <one action>' equal to the first Must fill item (sign-up goal without a page: make the sign-up page)."
+      "how": "No image tool: say in one line these are text descriptions; else ask once whether to generate (may use credits). Describe only objects in article.md, tense from the plan's article day, results in their words; hedged figures keep hedge or marker. End the file with 'Must fill before publishing (blanks only you can fill)', 'Optional', then 'Do this first: <one action>' equal to the first Must fill item (sign-up goal without a page: make the sign-up page)."
     }
   ],
   "fallbacks": {
@@ -176,7 +176,7 @@
     ]
   },
   "first_prompt": "Run the content-week autopilot for: <topic and audience>",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "market-and-grow",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -189,7 +189,7 @@
     },
     {
       "autopilot": "seo-article-from-keyword",
-      "why": "Recommend when the goal is not sign-ups, or a sign-up page exists, and article.md is under 600 words or has more than three needed blanks, and you have more experience to add: its questions draw that out to deepen the article before repurposing. Offer it only after the judge verdict and your answer. Never add a second to-do the person cannot do (for example asking who made something she made herself). (The list of next autopilots is for choosing from: name only the first one whose rule fits, as one line, never several.)",
+      "why": "Recommend when the goal is not sign-ups, or a sign-up page exists, and article.md is under 600 words or has more than three needed blanks, and you have more experience to add: its questions draw that out to deepen the article before repurposing. Offer it only after the judge verdict and your answer. Never add a second to-do the person cannot do (for example asking who made something they made themselves). (The list of next autopilots is for choosing from: name only the first one whose rule fits, as one line, never several.)",
       "feeds": {
         "article.md": "extra_material"
       }

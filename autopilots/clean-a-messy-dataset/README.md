@@ -23,7 +23,7 @@ Agree the quality rules, clean a copy of your data, and get a log of every chang
 Every check must hold before the job counts as done:
 
 - `cleaned-exists`: cleaned-data.csv exists, parses as CSV and has a source_row column with no repeated number. Check it by: read it with a CSV parser
-- `original-untouched`: The SHA-256 of the input data file equals the one recorded in data-rules.md. Check it by: shasum -a 256 on the input file and compare
+- `original-untouched`: The SHA-256 of the input data file (input-snapshot.csv for a connected sheet or table) equals the one recorded in data-rules.md. Check it by: shasum -a 256 on the input file and compare
 - `rows-reconciled`: Input data rows equal cleaned-data.csv rows plus the rows marked dropped in change-log.csv, and no source_row is in both. Check it by: count both files with a CSV parser and compare the source_row sets
 - `every-change-logged`: Each cell that differs between the input and cleaned-data.csv, and each missing row, has a change-log.csv line with a non-empty rule and reason. Check it by: script a cell by cell comparison by source_row and look each difference up in change-log.csv
 - `no-invented-values`: No cell that was empty in the input is filled in cleaned-data.csv unless its change-log.csv line names an approved rule that derives it from other data. Check it by: compare empty input cells to the output

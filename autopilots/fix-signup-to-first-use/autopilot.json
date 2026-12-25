@@ -50,7 +50,7 @@
       ],
       "produces": "dropoff-map.md",
       "checkpoint": false,
-      "how": "Use their numbers and words only; tag gaps and guesses [to confirm]. One quote is one person; never say they felt something. Use their exact word for the main action; if hedged (\"i guess\", \"maybe\"), put [to confirm] right after the action word in the counts table and the \"What you told me\" line. Name counts in plain words, not letters: 'sign-ups', 'added a first <action>', 'back a week later' (assumed: opened the app 7+ days after sign-up [to confirm]). Chat summary: counts, caveats, baseline ('your starting number to compare against later'). No numbers: a 3-count plan."
+      "how": "Use their numbers and words only; tag gaps and guesses [to confirm]. One quote is one person; never say they felt something. Use their exact word for the main action; if hedged (\"i guess\", \"maybe\"), put [to confirm] right after the action word in the counts table and the \"What you told me\" line. Name counts in plain words, not letters: 'sign-ups', 'added a first <action>', 'back a week later' (assumed: opened the app 7+ days after sign-up [to confirm]). Chat summary: counts, caveats, baseline ('your starting number to compare against later'). No numbers: a 3-count plan. If first-use exceeds sign-ups, or week-later exceeds first-use, ask which is right; unresolved: [to confirm], no share."
     },
     {
       "id": "flow",
@@ -76,7 +76,7 @@
       ],
       "produces": "win-back-messages.md",
       "checkpoint": true,
-      "how": "3 short messages from the skill's re-engagement advice; no cancel-flow or discount parts. Group: 'signed up [ADD: N] days ago, not yet at the first win'. Describe only what exists today in their own words; phrase any proposed flow change as a question or tag that sentence [ADD: confirm built]. Never offer to do work for the reader (book, set up, call, send a sample) unless they gave that offer; the only asks are a reply with a reason, or a link. No invented offers, numbers or proof. [ADD: confirm] timing, links, sender. Avoid 'all it takes', account-closure or last-email wording. Flag unknown email permission first. End each with a stop line (unsubscribe), glossed once."
+      "how": "3 short messages from the skill's re-engagement advice; no cancel-flow or discount parts. Group: 'signed up [ADD: N] days ago, not yet at the first win'. Describe only what exists today in their own words; phrase any proposed flow change as a question or tag that sentence [ADD: confirm built]. Never offer to do work for the reader (book, set up, call, send a sample) unless they gave that offer; the only asks are a reply with a reason, or a link. No invented offers, numbers or proof. [ADD: confirm] timing, links, sender. Avoid 'all it takes', account-closure or last-email wording. Flag unknown email permission first. End each with a stop line (unsubscribe), glossed once. No email addresses: say first that these cannot be sent until addresses are collected with permission."
     },
     {
       "id": "test",
@@ -90,7 +90,7 @@
       ],
       "produces": "test-plan.md",
       "checkpoint": true,
-      "how": "One-line summary. Baseline: last month's share, never 'today'; if sign-ups or first-use count is missing, write 'Baseline: [to confirm], count it first', no share. Gloss 'split test'. Too few sign-ups to halve (unknown: say 'a few hundred a month is too few'): give no number; use before-and-after plus 5 walkthroughs, direction not proof. End 'Do this week:' naming where to look; no tracking: check 20 recent sign-ups for first <action>, 7+ day return. Then decide on first screen. Max 3 open items."
+      "how": "One-line summary. Baseline: last month's share, never 'today'; if sign-ups or first-use count is missing or they conflict, write 'Baseline: [to confirm], count it first', no share. Gloss 'split test'. Too few sign-ups to halve (unknown: say 'a few hundred a month is too few'): give no number; use before-and-after plus 5 walkthroughs, direction not proof. End 'Do this week:' naming where to look; no tracking: check 20 recent sign-ups for first <action>, 7+ day return. Then decide on first screen. Max 3 open items. In chat, give the folder's full path and which file to open first."
     }
   ],
   "fallbacks": {
@@ -108,7 +108,7 @@
     ]
   },
   "first_prompt": "Run the fix-signup-to-first-use autopilot. My product is: <what it does>, and after sign-up people <what happens next>.",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [
@@ -162,8 +162,8 @@
     },
     {
       "id": "test-plan-baseline",
-      "check": "test-plan.md uses last month's share as the baseline, or, when the user did not give both the sign-up and first-use counts, marks the baseline [to confirm] with no share; never 'today'. It gives no invented sample-size number, ends with a 'Do this week:' action naming where to look, and lists at most 3 open items.",
-      "how_to_check": "Read the baseline line: with both counts in drop_off_numbers it shows last month's share, otherwise [to confirm] and no share; it is never 'today'. Confirm any quoted last-month counts or shares match, or are calculated from, drop_off_numbers; the planned 20 sign-ups to check and 5 walkthroughs are not last-month counts or sample sizes. grep -n 'Do this week' test-plan.md and read that line for a named place. Count the open items (3 or fewer).",
+      "check": "test-plan.md uses last month's share as the baseline, or, when the user did not give both the sign-up and first-use counts, or first-use exceeds sign-ups and was not corrected, marks the baseline [to confirm] with no share; never 'today'. It gives no invented sample-size number, ends with a 'Do this week:' action naming where to look, and lists at most 3 open items.",
+      "how_to_check": "Read the baseline line: with both counts in drop_off_numbers and no unresolved conflict it shows last month's share, otherwise [to confirm] and no share; it is never 'today'. Confirm any quoted last-month counts or shares match, or are calculated from, drop_off_numbers; the planned 20 sign-ups to check and 5 walkthroughs are not last-month counts or sample sizes. grep -n 'Do this week' test-plan.md and read that line for a named place. Count the open items (3 or fewer).",
       "kind": "content"
     }
   ],

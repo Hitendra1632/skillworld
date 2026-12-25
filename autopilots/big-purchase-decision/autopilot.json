@@ -16,7 +16,7 @@
     },
     {
       "name": "options",
-      "ask": "For each option give: the name you use, price with its currency symbol, memory and storage (or size), guarantee, delivery time in days, returns, and anything extra you would have to buy (say if there is nothing extra to buy, or I will mark extras UNKNOWN). For example: 'Acer Aspire 3, £349, 8 GB memory, 256 GB storage, 1 yr guarantee, 3 days, 30-day returns, Office +£60'. Add any yearly running costs. Leave out what you do not know; I will mark it UNKNOWN, not guess.",
+      "ask": "No options picked yet? Say 'none yet' and I will tell you what to look for. Otherwise, for each option give: the name you use, price with its currency symbol, memory and storage (or size), guarantee, delivery time in days, returns, and anything extra you would have to buy (say if there is nothing extra to buy, or I will mark extras UNKNOWN). For example: 'Acer Aspire 3, £349, 8 GB memory, 256 GB storage, 1 yr guarantee, 3 days, 30-day returns, Office +£60'. Add any yearly running costs. Leave out what you do not know; I will mark it UNKNOWN, not guess.",
       "required": true
     },
     {
@@ -41,7 +41,7 @@
       ],
       "produces": "needs.md",
       "checkpoint": true,
-      "how": "Open: 'Anything you do not tell me I mark UNKNOWN; each thing gets a share out of 100.' Max 3 single questions with best guess; skip answered ones. Copy replies verbatim under 'Your answers'. Why cells: exact quote of inputs or answers, or 'Proposed by me, you said fine' / 'Proposed by me, not yet answered'. Put reasoned guesses under Assumed. List must-haves, need-by date, limits, shares totalling 100, one scale line each. Final limit: drop stretch notes, say so."
+      "how": "Open: 'Anything you do not tell me I mark UNKNOWN; each thing gets a share out of 100.' Max 3 single questions with best guess; skip answered ones. Copy replies verbatim under 'Your answers'. Why cells: exact quote of inputs or answers, or 'Proposed by me, you said fine' / 'Proposed by me, not yet answered'. Put reasoned guesses under Assumed. List must-haves, need-by date, limits, shares totalling 100, one scale line each. Final limit: drop stretch notes, say so. 'None yet' or one option: after needs.md, give a short plain list of what to note for 2 to 4 items (price, size, guarantee, delivery, returns, extras) and wait; never make up products or prices. If they can only offer one, score it and say there is nothing to compare it with."
     },
     {
       "id": "matrix",
@@ -78,7 +78,7 @@
     ]
   },
   "first_prompt": "Run the big-purchase-decision autopilot. I am thinking of buying: <item> and my options are: <list>",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "everyday-life",
   "difficulty": "starter",
   "related": [],

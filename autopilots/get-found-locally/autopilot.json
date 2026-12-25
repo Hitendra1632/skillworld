@@ -35,7 +35,7 @@
     },
     {
       "name": "current_profile",
-      "ask": "Paste your current map profile text or a few customer reviews, if you have them. Remove customer names. Say skip if none.",
+      "ask": "Paste what your business listing on Google Maps (or another map app) says now, or a few customer reviews, if you have them. Remove customer names. Say skip if none.",
       "required": false
     }
   ],
@@ -121,7 +121,7 @@
       ],
       "produces": "profile-checklist.md",
       "checkpoint": false,
-      "how": "Write in one pass. Tick boxes for: claim or create the profile, verify, name, category, address or service area, hours, phone, photos, description, services, review link. Each says what to paste or photograph. If customers do not visit, say to hide the home address and show a service area. Say screen names and rules may differ; the person checks the map service's help."
+      "how": "Write in one pass. Tick boxes for: claim or create the profile, verify, name, category, address or service area, hours, phone, photos, description, services, review link. Each says what to paste or photograph. If customers do not visit, say to hide the home address and show a service area. For the review link, say to copy it from the verified profile's ask-for-reviews option and put it in place of [REVIEW LINK]. Say screen names and rules may differ; the person checks the map service's help."
     },
     {
       "id": "next",
@@ -199,7 +199,7 @@
     }
   ],
   "first_prompt": "Run the get-found-locally autopilot. My business is <what you do> in <area, city>.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "market-and-grow",
   "difficulty": "starter",
   "featured": false,

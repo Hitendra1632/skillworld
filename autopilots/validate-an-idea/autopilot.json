@@ -55,7 +55,7 @@
       ],
       "produces": "demand-check.md",
       "checkpoint": true,
-      "how": "2-line key at the top. Label every claim not backed by the idea or customer_notes [to confirm] or [hypothesis]; never \"(from the idea)\". Add no detail they did not state: name an item such as a house key only if they did, else 'something valuable'. Do not quote an \"accepted suggestion\" as their words; do not call a feature essential unless they did. A loose number (a neighbour pays 12 pounds) goes under 'Single remarks, not evidence', [to confirm], and is the only price anchor. Headings: Who wants this, Why they would pay, Single remarks, not evidence, Risks, Questions to ask customers, First 3 things to find out. No risk rating. Show the whole file and say \"tell me if anything is wrong\"."
+      "how": "2-line key at the top. Label every claim not backed by the idea or customer_notes [to confirm] or [hypothesis]; never \"(from the idea)\". Add no detail they did not state: name an item such as a house key only if they did, else 'something valuable'. Do not quote an \"accepted suggestion\" as their words; do not call a feature essential unless they did. A loose number (a neighbour pays 12 pounds) goes under 'Single remarks, not evidence', [to confirm], and is the only price anchor. Headings: Who wants this, Why they would pay, Single remarks, not evidence, Risks, Questions to ask customers, First 3 things to find out. No risk rating. Show the whole file and say \"tell me if anything is wrong\". If you can search, look for public signs of demand (people describing the problem, paid alternatives): cite only pages you opened, with web address and date, and keep each tagged [to confirm]. If you cannot, say once that demand is untested."
     },
     {
       "id": "competitors",
@@ -67,7 +67,7 @@
       ],
       "produces": "competitors.md",
       "checkpoint": false,
-      "how": "2-line key at top. List known_competitors under \"You named\", [to confirm] until looked up. If you can search, offer to look up names and prices. Put each looked-up name or price on one line with its web address and date; cite only pages you opened. If you cannot search, say so once. Invent no names, prices or numbers: list ways of solving the problem (word of mouth, noticeboards, doing it themselves), then \"Names to confirm\". Never mention skills or swaps."
+      "how": "2-line key at top. List known_competitors under \"You named\", [to confirm] until looked up. If you can search, look up names and prices without waiting to be asked. Put each looked-up name or price on one line with its web address and date; cite only pages you opened. If you cannot search, say so once. Invent no names, prices or numbers: list ways of solving the problem (word of mouth, noticeboards, doing it themselves), then \"Names to confirm\". Never mention skills or swaps."
     },
     {
       "id": "pricing",
@@ -151,7 +151,7 @@
     }
   ],
   "first_prompt": "Run the validate-an-idea autopilot for: <my idea>",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "start-and-validate",
   "difficulty": "standard",
   "added": "2026-12-01",

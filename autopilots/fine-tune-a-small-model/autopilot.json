@@ -17,7 +17,7 @@
     },
     {
       "name": "examples_data",
-      "ask": "Which examples can it learn from? Attach a file or name a dataset. Under about 1,000 examples, training often does not help; I will say so and you decide.",
+      "ask": "Which examples can it learn from? Attach a file or name a dataset. With fewer than about 40 I cannot test a trained model fairly, so I will help you improve the prompt instead. Under about 1,000, training often does not help; I will say so and you decide.",
       "required": true
     },
     {
@@ -47,7 +47,7 @@
       ],
       "produces": "method-choice.md",
       "checkpoint": true,
-      "how": "Say why not prompting or document search. Name the method, base model and its licence (read from its page or mark [to confirm]). End with one line: 'Decision: fine-tune' or 'Decision: do not fine-tune'. Try a better prompt first. If not fine-tuning, stop here and help with the cheaper fix."
+      "how": "Say why not prompting or document search. Name the method, base model and its licence (read from its page or mark [to confirm]). End with one line: 'Decision: fine-tune' or 'Decision: do not fine-tune'. Try a better prompt first. If not fine-tuning, stop here and help with the cheaper fix. Count usable examples first: under about 40 (30 must be held out for the test), or none, end 'Decision: do not fine-tune', say how many more are needed and what each should look like, and help with a better prompt. Explain GPU (the graphics chip training needs) and other terms once."
     },
     {
       "id": "eval-set",
@@ -101,7 +101,7 @@
       ],
       "produces": "train.py",
       "checkpoint": true,
-      "how": "Set seed, rank, alpha and target modules in train.py. Before a paid machine, show machine, price per hour and expected hours, and wait for a yes; stop it afterwards, also with a yes. No upload without a yes, private by default. No GPU: give the script and the command."
+      "how": "Set seed, rank, alpha and target modules in train.py. Before a paid machine, show machine, price per hour and expected hours, and wait for a yes; stop it afterwards, also with a yes. No upload without a yes, private by default. No GPU: give the script and the command. Not run here: say where the files are, the exact command, and what to bring back (tuned-predictions.jsonl) so the scoring can finish."
     },
     {
       "id": "card",
@@ -121,7 +121,7 @@
   ],
   "fallbacks": {},
   "first_prompt": "Run the fine-tune-a-small-model autopilot for: <what the model should do better>",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "category": "data-and-ml",
   "difficulty": "standard",
   "added": "2026-12-22",

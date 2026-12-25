@@ -30,7 +30,7 @@
     },
     {
       "name": "platforms",
-      "ask": "Where will the ads run? Pick any of: Facebook/Instagram (Meta ads), Google search, LinkedIn, TikTok.",
+      "ask": "Where will the ads run? Pick any of: Facebook/Instagram (Meta ads), Google search, LinkedIn, TikTok. Not sure? Say 'you pick' and I will use Facebook/Instagram.",
       "required": true
     },
     {
@@ -102,7 +102,7 @@
       ],
       "produces": "ad-angles-and-copy.md",
       "checkpoint": true,
-      "how": "Mode 1. Open with a 5-line summary (angle, source, strongest line) and 'Run today:' one ad without customer words. Label each field 'Platform field: text' (e.g. 'Meta headline: ...'), chosen platforms only. Limits, counted by script: Meta main text/headline/description 125/40/30; Google headline/description 30/90; LinkedIn intro/headline/description 150/70/100; TikTok ad text 80. Sections: 'Use today' (owner-stated facts only, no Q numbers); 'Ready to use' (quote authors agreed); 'After permission' (not agreed; skipped permission counts as not asked). Never put an unknown author's quote in any ad. Offer facts in at most 2 angles; add no unstated claim. If After permission has ads, end with: 'Hello, you wrote \"[their exact words]\". May we use those words in a [chosen platforms] ad for our [product]? We would show them with your first name / with no name. Reply yes or no.' With 'none': Use today only, marked untested ideas."
+      "how": "Mode 1. Open with a 5-line summary (angle, source, strongest line) and 'Run today:' one ad without customer words. Label each field 'Platform field: text' (e.g. 'Meta headline: ...'), chosen platforms only. Limits, counted by script: Meta main text/headline/description 125/40/30; Google headline/description 30/90; LinkedIn intro/headline/description 150/70/100; TikTok ad text 80. Sections: 'Use today' (owner-stated facts only, no Q numbers); 'Ready to use' (quote authors agreed); 'After permission' (not agreed; skipped permission counts as not asked). Never put an unknown author's quote in any ad. Offer facts in at most 2 angles; add no unstated claim. If After permission has ads, end with: 'Hello, you wrote \"[their exact words]\". May we use those words in a [chosen platforms] ad for our [product]? We would show them with your first name / with no name. Reply yes or no.' Fill every bracket, one message per person. With 'none': Use today only, marked untested ideas."
     },
     {
       "id": "pictures",
@@ -142,7 +142,7 @@
     ]
   },
   "first_prompt": "Run the ad-creative-set autopilot. I am advertising: <product and price>. I will paste my customer reviews when asked.",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "market-and-grow",
   "difficulty": "standard",
   "related": [

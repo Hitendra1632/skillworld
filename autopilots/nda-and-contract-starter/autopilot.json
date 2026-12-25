@@ -10,12 +10,12 @@
   "inputs": [
     {
       "name": "parties",
-      "ask": "Who are the two sides? Give each legal name, address, and the name and job title of the person who would sign. Say 'don't know' for any part; it will show as [ADD].",
+      "ask": "Who are the two sides? Give each legal name, address, and the name and job title of the person who would sign. Say 'don't know' for any part; it will show as [ADD]. Example: 'Priya Nair, 12 High St, signs as owner; Spice Lane Ltd, 4 Mill Rd, Tom Lee, director.'",
       "required": true
     },
     {
       "name": "purpose",
-      "ask": "Why are you sharing information, and what kinds of information? Who is sharing: only you, only them, or both?",
+      "ask": "Why are you sharing information, and what kinds of information? Who is sharing: only you, only them, or both? Example: 'To discuss building their website; we both share: their sales figures and my designs.'",
       "required": true
     },
     {
@@ -61,7 +61,7 @@
       ],
       "produces": "nda-draft.md",
       "checkpoint": false,
-      "how": "Start nda-draft.md with the exact line 'Not legal advice, have a lawyer review this draft before anyone signs.' Fill only from terms-sheet.md; everything else is [ADD]. No $VARIABLE names. Mark sensitive clauses [LEGAL REVIEW REQUIRED]. End with a signature block for each party with four lines: 'Signature: ______', 'Name:', 'Title:', 'Date:'. Never tell the person to sign. Do not say the draft is valid or enforceable."
+      "how": "Start nda-draft.md with the exact line 'Not legal advice, have a lawyer review this draft before anyone signs.' Fill only from terms-sheet.md; everything else is [ADD]. The file is the agreement only: no cover note or clause explanations (questions go to lawyer-notes.md). No $VARIABLE names. Mark sensitive clauses [LEGAL REVIEW REQUIRED]. End with a signature block for each party with four lines: 'Signature: ______', 'Name:', 'Title:', 'Date:'. Never tell the person to sign. Do not say the draft is valid or enforceable."
     },
     {
       "id": "review",
@@ -73,7 +73,7 @@
       ],
       "produces": "lawyer-notes.md",
       "checkpoint": false,
-      "how": "Reader test on nda-draft.md with no other context (a subagent if available, otherwise reread it cold and say so). lawyer-notes.md: every [ADD], every [LEGAL REVIEW REQUIRED] with one plain question for the lawyer, and unclear sentences. Fix plain wording in nda-draft.md; change no term without the person's yes."
+      "how": "Reader test on nda-draft.md with no other context (a subagent if available, otherwise reread it cold and say so). lawyer-notes.md (keep any questions already saved there): every [ADD], every [LEGAL REVIEW REQUIRED] with one plain question for the lawyer, and unclear sentences. Fix plain wording in nda-draft.md; change no term without the person's yes."
     },
     {
       "id": "word",
@@ -86,12 +86,12 @@
       ],
       "produces": "nda.docx",
       "checkpoint": true,
-      "how": "Build nda.docx from nda-draft.md, same text, note as the first paragraph, signature lines for both parties left blank. Rendering tools missing: say the layout was not checked. If DocuSign or Dropbox Sign is connected, you may offer to create an unsent draft envelope with signature fields, only after the person says yes to the file and recipient list; never send it, never sign. After the person confirms, finish with: where the files are, the count of [ADD] left, and 'have a lawyer review'."
+      "how": "Build nda.docx from nda-draft.md, same text, note as the first paragraph, signature lines for both parties left blank. Rendering tools missing: say the layout was not checked. No Word file possible at all: say so and tell them to paste nda-draft.md into Word or Google Docs. If DocuSign or Dropbox Sign is connected, you may offer to create an unsent draft envelope with signature fields, only after the person says yes to the file and recipient list; never send it, never sign. After the person confirms, finish with: where the files are, the count of [ADD] left, and 'have a lawyer review'."
     }
   ],
   "fallbacks": {},
   "first_prompt": "Run the nda-and-contract-starter autopilot: <who the two sides are and what you want to share>",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "category": "law-and-money",
   "difficulty": "starter",
   "added": "2026-12-22",

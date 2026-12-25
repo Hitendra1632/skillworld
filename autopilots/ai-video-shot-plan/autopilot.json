@@ -21,18 +21,18 @@
     },
     {
       "name": "tool",
-      "ask": "Which video generator do you use? Say none if you have not picked one.",
-      "required": true
+      "ask": "Which AI video app do you use (the website or app that makes the clips)? Say skip if you have not picked one.",
+      "required": false
     },
     {
       "name": "cost_per_clip",
-      "ask": "What does one clip cost in your plan, and how long can one clip be? Copy it from your tool's price screen. Example: \"20 credits, up to 8 seconds\". Say unknown if you cannot see it.",
-      "required": true
+      "ask": "What does one clip cost in your plan, and how long can one clip be? Copy it from your tool's price screen. Example: \"20 credits, up to 8 seconds\". Say skip if you cannot see it; the plan then counts tries instead of money.",
+      "required": false
     },
     {
       "name": "budget",
-      "ask": "The most you are willing to spend, in the same unit (credits or money).",
-      "required": true
+      "ask": "The most you want to spend, in credits or money. Example: \"500 credits\" or \"10 dollars\". Say skip and I will suggest a number of tries.",
+      "required": false
     },
     {
       "name": "references",
@@ -87,7 +87,7 @@
       ],
       "produces": "budget.md",
       "checkpoint": true,
-      "how": "budget.md: table of shot, cost per try, tries allowed, subtotal, then 'Total:' and 'Budget:'. Include the one test clip. Total must not exceed the budget; if one try per shot already exceeds it, cut or swap shots for stills, say so, and update shot-list.md and prompts.md to match. Prices come only from the person; if unknown write 'Cost per clip: [to confirm]' and give the number of tries instead of money; if the budget is money, first ask for the price or a maximum number of tries, and never derive tries from the money. Never quote a price from memory. Show it and pause."
+      "how": "budget.md: table of shot, cost per try, tries allowed, subtotal, then 'Total:' and 'Budget:'. Include the one test clip. Total must not exceed the budget; if one try per shot already exceeds it, cut or swap shots for stills, say so, and update shot-list.md and prompts.md to match. Prices come only from the person; if unknown write 'Cost per clip: [to confirm]' and give the number of tries instead of money; if the budget is money, first ask for the price or a maximum number of tries, and never derive tries from the money. Budget skipped: suggest at most 2 tries per generated shot, write 'Budget: <n> tries (suggested)' and get a yes. If price and budget use different units (credits and money), ask; never convert. Never quote a price from memory. Show it and pause."
     },
     {
       "id": "test",
@@ -148,7 +148,7 @@
     ]
   },
   "first_prompt": "Run the ai-video-shot-plan autopilot. My video idea is: <idea>. I will tell you my tool, price per clip and budget.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
@@ -179,7 +179,7 @@
     },
     {
       "id": "within-budget",
-      "check": "In budget.md the subtotals add up to 'Total:' and Total is not above the budget, or the cost per clip is marked [to confirm] and only try counts are given.",
+      "check": "In budget.md the subtotals add up to 'Total:' and Total is not above the budget (the one given, or the suggested one the person agreed to), or the cost per clip is marked [to confirm] and only try counts are given.",
       "how_to_check": "Recompute cost x tries per row and the sum; compare with the budget input. If unknown, grep 'to confirm' budget.md and check no price is stated.",
       "kind": "count"
     },

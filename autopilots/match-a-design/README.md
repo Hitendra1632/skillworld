@@ -19,7 +19,7 @@ Give it a design you own and get a working page, compared with the original at t
 
 Every check must hold before the job counts as done:
 
-- `rounds-recorded`: match-report.md records between 1 and 3 rounds, with the number of mismatches in each. Check it by: Read the table.
+- `rounds-recorded`: match-report.md records between 1 and 3 rounds, with the number of mismatches in each; without a browser it says 'not measured' and why, with 0 rounds. Check it by: Read the table.
 - `elements-present`: Every element in design-spec.md exists in index.html. Check it by: Match spec names with data-spec attributes with python.
 - `within-tolerance`: At each captured width every main element is within 8 px or 2% of its place and size in the spec, whichever is larger, or is listed as a known difference with a reason. No text wraps differently or is cut off compared with the design. Check it by: Measure element boxes in a headless browser, compare with the spec, and look at the screenshots beside the design.
 - `colours-exact`: Colours match the spec exactly wherever the spec has a measured value. Check it by: Compare computed styles with the spec.

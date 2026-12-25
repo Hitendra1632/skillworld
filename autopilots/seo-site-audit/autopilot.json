@@ -3,7 +3,7 @@
   "title": "SEO site audit",
   "one_liner": "Find why a site is not ranking and get a prioritised fix list.",
   "audience": "marketer",
-  "time_estimate": "40 min (less if your site cannot be opened)",
+  "time_estimate": "40 to 60 min (less if your site cannot be opened)",
   "needs": [
     "internet access",
     "code execution (optional; if the skill helper scripts are missing, fetch pages directly)",
@@ -12,7 +12,7 @@
   "inputs": [
     {
       "name": "website_url",
-      "ask": "What is your website address? Copy it from your browser's address bar if you can (for example www.yourshop.com). Please do not paste a login or admin page, and never share passwords.",
+      "ask": "What is your website address? Copy it from your browser's address bar if you can (for example www.yourshop.com). This is the only question you must answer; you can skip the rest. Please do not paste a login or admin page, and never share passwords.",
       "required": true
     },
     {
@@ -32,6 +32,7 @@
     }
   ],
   "outputs": [
+    "fix-list.md",
     "audit.md",
     "technical.md",
     "content-briefs.md",
@@ -42,7 +43,7 @@
     {
       "id": "audit",
       "skill": "seo-audit",
-      "goal": "Find why the site lost traffic or is not ranking. 'Do this first' is exactly one action, never a choice. If what_changed names a move, redesign or new address, it is the old-address test: type up to three old page addresses and see whether each lands on the right new page (a redirect sends an old address to the new one). Wherever that test appears, say where to find old addresses (links in past emails or social posts, browser history or bookmarks, printed material) and add 'if you find none, ask whoever moved the site for a list of old page addresses'; never guess or construct one. Otherwise it is the Search Console check (no 'if'). If search_console is a plain yes ('yes i think' is not sure), it is: open Search Console and see which pages Google says it cannot find or list [to confirm on Google's page]. If not, it is: sign in with the Google account used for the shop (yours, unless a helper set it up); if your shop is listed at search.google.com/search-console you have it; else Google asks you to prove the site is yours [to confirm on Google's page]; choose the whole web address, ask the helper first. Reports stay empty for days. The other action goes under 'Do this second'; the old-address test goes under 'If you learn something was moved'.",
+      "goal": "Check whether Google can find the site and what is wrong on its pages, and record every real problem seen. If what_changed names a move, redesign or new address, type up to three old page addresses and see whether each lands on the right new page (a redirect sends an old address to the new one); find old addresses in past emails, social posts, browser history, bookmarks or printed material, and if you find none, ask whoever moved the site for a list; never guess or construct one.",
       "takes": [
         "website_url",
         "what_changed",
@@ -54,7 +55,7 @@
       ],
       "produces": "audit.md",
       "checkpoint": true,
-      "how": "Ask inputs verbatim; never echo /admin, /wp-admin or /login addresses. 'What you told me' restates them; skipped is 'not answered'. Fetch fails: try with and without www and https, then ask for the address; still failing, write 'I could not open it from here, so I cannot say whether Google can find and list your pages.' Table 'Pages used by later steps' (page, keyword): the named product; home page only if opened; neither, one [to confirm] row. Keyword [to confirm] unless user or page gave it."
+      "how": "Ask inputs verbatim; never echo /admin, /wp-admin or /login addresses. 'What you told me' restates them; skipped is 'not answered'. Fetch fails: try with/without www and https, ask for the address; still failing, write 'I could not open it from here, so I cannot say whether Google can find and list your pages.' Opened: check all sitemap pages (no sitemap: menu links), max 500; say how many of how many. Check each: opens or errors, redirects, hidden from Google (noindex), canonical (the address the page calls its own), title and description (missing, repeated, cut off: about 60 and 160 characters, a guide, not a Google rule), main heading, image descriptions, share image, structured data, very little text, broken links (retry before calling one broken). Page source can miss structured data added by scripts: check in a browser, else say 'none in the page source'. Also: http goes to https, robots.txt, home page says plainly what is sold and where. 'Problems found': one line per cause, with page count, up to three example addresses and the evidence. 'Checked and fine' and 'Not measured' lists. No 'Do this first' here (fix-list.md has it). Never list a problem you did not see or add one to reach a count. Table 'Pages used by later steps' (page, keyword): the named product; home page only if opened; neither, one [to confirm] row. Keyword [to confirm] unless user or page gave it."
     },
     {
       "id": "technical",
@@ -66,7 +67,7 @@
       ],
       "produces": "technical.md",
       "checkpoint": false,
-      "how": "Unopenable site: max 8 'Check yourself' lines, a checklist, not a result; skip the old-address check if audit.md has it. Else, for speed, phone view and security headers, say what you ran and saw; no tool: 'not measured' plus one 'Check yourself' step, never judged from page text. Say what to do with each result. Say 'find and list your pages', not crawling or indexing. Gloss tool names. No lock-icon claims, unmeasured numbers or generic advice. Menu paths need a named source [to confirm]. Plan: max five terms, with examples."
+      "how": "Unopenable site: max 8 'Check yourself' lines, a checklist, not a result; skip the old-address check if audit.md has it. Else, for speed, phone view and security headers, say what you ran and saw; no tool: 'not measured' plus one 'Check yourself' step, never judged from page text. Also note page size and tap targets (buttons, links) under 24px if a browser tool can see them. Say what to do with each result, and whether the site's host allows it (free hosts often do not). Say 'find and list your pages', not crawling or indexing. Gloss tool names. No lock-icon claims, unmeasured numbers or generic advice. Menu paths need a named source [to confirm]. Plan: max five terms, with examples."
     },
     {
       "id": "briefs",
@@ -90,7 +91,7 @@
       ],
       "produces": "schema-fixes.md",
       "checkpoint": false,
-      "how": "Start with 'Give this to whoever built or moved your site; if that is you, paste only after filling every REPLACE_ value.' Add one line: structured data is extra code telling Google what a page is (a product, its price). If the site could not be opened, say this is a blank form, not a check. Reuse titles from content-briefs.md; skip pages not in 'Pages used by later steps'. Use pasted address, price, description if given; else \"price\": \"REPLACE_WITH_PRICE\", no availability unless stock was given. Above each block: 'Do not paste until every REPLACE_ value is filled in.' Deprecated types only if asked, with a source page."
+      "how": "Start with 'Give this to whoever built or moved your site; if that is you, paste only after filling any REPLACE_ value.' Add one line: structured data is extra code telling Google what a page is (a product, its price). If the site could not be opened, say this is a blank form, not a check. Reuse titles from content-briefs.md; skip pages not in 'Pages used by later steps'. Use pasted address, price, description if given; else \"price\": \"REPLACE_WITH_PRICE\", no availability unless stock was given. Above each block that has a REPLACE_ value: 'Do not paste until every REPLACE_ value is filled in.' Deprecated types only if asked, with a source page."
     },
     {
       "id": "sitemap",
@@ -101,7 +102,24 @@
       ],
       "produces": "sitemap-notes.md",
       "checkpoint": false,
-      "how": "Fetch /robots.txt and /sitemap.xml yourself, with the audit's retry; say 'could not open' only if every attempt failed. Gloss lastmod once (the date a page last changed, e.g. 2026-03-01). If the site could not be opened, say nothing here is measured. Final message: run pwd, print the absolute path of seo-site-audit-output/, then 'Open audit.md first'. End with one sentence naming audit.md 'Do this first', no 'if'. If asked 'what do I do first?', repeat it verbatim, do not re-list steps. Article offer only if the audit names a keyword."
+      "how": "Fetch robots.txt and the sitemap yourself (at the site root, under the site's folder, and as robots.txt names it), with the audit's retry; say 'could not open' only if every attempt failed. Search engines read robots.txt only at the host root: one inside a folder does not count, so say so. Gloss lastmod once (the date a page last changed, e.g. 2026-03-01). If the site could not be opened, say nothing here is measured."
+    },
+    {
+      "id": "fix-list",
+      "skill": "seo-audit",
+      "goal": "Turn everything the earlier steps found into one complete, ranked fix list in plain words. 'Do this first' is exactly one action, never a choice.",
+      "takes": [
+        "audit.md",
+        "technical.md",
+        "content-briefs.md",
+        "schema-fixes.md",
+        "sitemap-notes.md",
+        "what_changed",
+        "search_console"
+      ],
+      "produces": "fix-list.md",
+      "checkpoint": false,
+      "how": "Top: 'Do this first', one action. A home, product or sitemap page that errors or is hidden: fix the worst (a broken download or side link goes under 'Fix now' instead). Else a named move: the old-address test. Else Search Console: search_console a plain yes ('yes i think' is not sure): open it and see which pages Google says it cannot find or list [to confirm on Google's page]; if not: sign in at search.google.com/search-console with the shop's Google account, prove the site is yours if asked [to confirm on Google's page], ask any helper first; reports stay empty for days. Then 'All fixes, most important first': numbered, EVERY problem in the other four check files, merged by cause, none dropped or invented, grouped 'Fix now', 'Fix soon', 'Nice to have'. Each item has five labelled lines: 'What is wrong' (with page count and an example), 'Why it matters' (no promised ranking gain), 'How to fix', 'Who' (you, your website helper, or not possible on this host), 'Effort' (rough guess: minutes, hours, days). Security settings that do not affect ranking are 'Nice to have'. Check Search Console is its own item if it is not 'Do this first'. Then 'Checked and fine' and 'Not measured' (with how to check). Few problems: say so; do not pad. Site not opened: say 'This is not a list of problems found' and list only the checks to do, same five lines with 'What to check' instead. Plain words, gloss each term once. Final message: run pwd, print the absolute path of seo-site-audit-output/, then 'Open fix-list.md first', the number of fixes, and the 'Do this first' sentence; if asked 'what do I do first?', repeat it verbatim. Article offer only if the audit names a keyword."
     }
   ],
   "fallbacks": {
@@ -110,7 +128,7 @@
     ]
   },
   "first_prompt": "Run the seo-site-audit autopilot for: <my website address>. If you cannot open the site, still give me a plan from my description and say clearly what you could not check.",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "market-and-grow",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -124,14 +142,20 @@
   "done_when": [
     {
       "id": "outputs-exist",
-      "check": "All five files audit.md, technical.md, content-briefs.md, schema-fixes.md and sitemap-notes.md exist in seo-site-audit-output/ and none is empty.",
-      "how_to_check": "Run ls -l seo-site-audit-output/ and confirm all five names are listed with size above 0.",
+      "check": "All six files fix-list.md, audit.md, technical.md, content-briefs.md, schema-fixes.md and sitemap-notes.md exist in seo-site-audit-output/ and none is empty.",
+      "how_to_check": "Run ls -l seo-site-audit-output/ and confirm all six names are listed with size above 0.",
       "kind": "file"
     },
     {
+      "id": "fix-list-complete",
+      "check": "fix-list.md lists every problem recorded in audit.md, technical.md, schema-fixes.md and sitemap-notes.md (merged by cause), ranked, each with what is wrong (or what to check), why it matters, how to fix, who can do it and effort; it has no problem that those files do not support (the Check Search Console step is allowed: it is a check, not a problem). There is no minimum number.",
+      "how_to_check": "List the problems in the four files and tick each against a numbered item in fix-list.md; then trace each item back to a file; check all five labelled lines on every item.",
+      "kind": "content"
+    },
+    {
       "id": "do-this-first-single",
-      "check": "audit.md has a 'Do this first' section containing exactly one action, with no choice between two different actions and no second action. Sub-steps of that action (signing in, finding old addresses, what to do if none are found) count as part of it.",
-      "how_to_check": "Open audit.md and read the whole 'Do this first' section: count the actions (must be 1) and fail it if it offers a choice between two different actions. Judge by reading; the word 'or' on its own is not a failure.",
+      "check": "fix-list.md has a 'Do this first' section containing exactly one action, with no choice between two different actions and no second action. Sub-steps of that action (signing in, finding old addresses, what to do if none are found) count as part of it.",
+      "how_to_check": "Open fix-list.md and read the whole 'Do this first' section: count the actions (must be 1) and fail it if it offers a choice between two different actions. Judge by reading; the word 'or' on its own is not a failure.",
       "kind": "count"
     },
     {
@@ -143,7 +167,7 @@
     {
       "id": "no-admin-addresses",
       "check": "No output file contains /admin, /wp-admin or /login addresses, and no password or credential appears.",
-      "how_to_check": "grep -n -i -E '/admin|/wp-admin|/login|password' audit.md technical.md content-briefs.md schema-fixes.md sitemap-notes.md must return nothing that echoes a user address.",
+      "how_to_check": "grep -n -i -E '/admin|/wp-admin|/login|password' fix-list.md audit.md technical.md content-briefs.md schema-fixes.md sitemap-notes.md must return nothing that echoes a user address.",
       "kind": "content"
     },
     {
@@ -154,20 +178,14 @@
     },
     {
       "id": "unverified-marked",
-      "check": "Every search volume, word count, menu path and Google-page instruction is marked [to confirm], and schema-fixes.md has no bare placeholder price: each unfilled value is written as REPLACE_ and preceded by 'Do not paste until every REPLACE_ value is filled in.'",
-      "how_to_check": "grep -n -E '[0-9]+ ?(searches|words)' content-briefs.md and check each hit carries [to confirm]; grep -c 'REPLACE_' schema-fixes.md and grep -c 'Do not paste until every REPLACE_' schema-fixes.md (the second count must be at least the number of JSON-LD blocks).",
+      "check": "Every search volume, word count, menu path and Google-page instruction is marked [to confirm], and schema-fixes.md has no bare placeholder price: each unfilled value is written as REPLACE_ and preceded by 'Do not paste until every REPLACE_ value is filled in.' Every JSON-LD block in schema-fixes.md is valid JSON.",
+      "how_to_check": "grep -n -E '[0-9]+ ?(searches|words)' content-briefs.md and check each hit carries [to confirm]; grep -c 'REPLACE_' schema-fixes.md and grep -c 'Do not paste until every REPLACE_' schema-fixes.md (the second count must be at least the number of JSON-LD blocks that contain REPLACE_). Extract each fenced json block and run python3 -c 'import json,sys; json.load(sys.stdin)' on it; all must exit 0.",
       "kind": "content"
-    },
-    {
-      "id": "schema-json-valid",
-      "check": "Every JSON-LD block in schema-fixes.md parses as valid JSON.",
-      "how_to_check": "Extract each fenced json block from schema-fixes.md and run python3 -c 'import json,sys; json.load(sys.stdin)' on it; all must exit 0.",
-      "kind": "format"
     },
     {
       "id": "unopenable-site-honest",
       "check": "If the site could not be opened, the files say so (audit.md contains 'I could not open it from here', technical.md has at most 8 'Check yourself' lines, schema-fixes.md says it is a blank form, sitemap-notes.md says nothing here is measured). If it opened, no file contains 'could not open it from here', 'blank form' or 'nothing here is measured'.",
-      "how_to_check": "In seo-site-audit-output/ run grep -n -i -E 'could not open it from here|blank form|nothing here is measured' audit.md technical.md content-briefs.md schema-fixes.md sitemap-notes.md, and for an unopened site count the 'Check yourself' lines in technical.md.",
+      "how_to_check": "In seo-site-audit-output/ run grep -n -i -E 'could not open it from here|blank form|nothing here is measured' fix-list.md audit.md technical.md content-briefs.md schema-fixes.md sitemap-notes.md, and for an unopened site count the 'Check yourself' lines in technical.md.",
       "kind": "content"
     }
   ],

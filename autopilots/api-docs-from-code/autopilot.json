@@ -53,7 +53,7 @@
     {
       "id": "reference",
       "skill": "documentation-and-adrs",
-      "goal": "Write a one-page reference with a short example for each function.",
+      "goal": "Write a reference page with a short example for each function.",
       "takes": [
         "api-notes.md",
         "code_location",
@@ -61,7 +61,7 @@
       ],
       "produces": "api-reference.md",
       "checkpoint": false,
-      "how": "Write only api-reference.md. Each function: a '## name(params)' heading (no backticks), an example, one line starting 'Errors:'. '## Known quirks' keeps every Q ID. Run examples on a scratch copy with test data, no real credentials or network. Never run one touching real data or outside services; put '[not run: reason]' above it, also if code cannot run. Catch expected errors (try/except) and print the type. Blank audience: write 'For developers who have not read the code'; invent no team."
+      "how": "Write only api-reference.md. Each function: a '## name(params)' heading (no backticks), an example, one line starting 'Errors:'. '## Known quirks' keeps every Q ID. Run examples on a scratch copy with test data, no real credentials or network. Never run one touching real data or outside services; put '[not run: reason]' above it, also if code cannot run. Catch expected errors (try/except) and print the type. Blank audience: write 'For developers who have not read the code'; invent no team. Give every public function its full section, however many."
     },
     {
       "id": "ai-version",
@@ -134,7 +134,7 @@
     }
   ],
   "first_prompt": "Run the api-docs-from-code autopilot. The code is in <folder>. The people who will use it are <describe them>.",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "category": "build-software",
   "difficulty": "standard",
   "related": [

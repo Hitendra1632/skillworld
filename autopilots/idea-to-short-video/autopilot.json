@@ -88,7 +88,7 @@
       ],
       "produces": "script.md",
       "checkpoint": true,
-      "how": "For each scene write a '## Scene N' heading, one 'Voice:' line (all spoken words on that line, plain talk, about 2.3 words per second of the chosen length), and one 'Facts:' line listing the research ids used, 'YOU', or 'none'. At least one scene is marked 'Facts: YOU' and says the person's take in their words (skip only if brief.md says none given). Every number spoken appears in research-notes.md, written in digits. Scene 1 lasts 3 seconds or less, and its Voice line is the hook: the surprising point or question, never 'in this video'. One idea only. Show the whole script and pause."
+      "how": "For each scene write a '## Scene N' heading, one 'Voice:' line (all spoken words on that line, plain talk, about 2.3 words per second of the chosen length), and one 'Facts:' line listing the research ids used, 'YOU', or 'none'. At least one scene is marked 'Facts: YOU' and says the person's take in their words (skip only if brief.md says none given). Never voice a '[to confirm]' claim as fact: leave it out, or ask the person for its source. Every number spoken appears in research-notes.md, written in digits. Scene 1 lasts 3 seconds or less, and its Voice line is the hook: the surprising point or question, never 'in this video'. One idea only. Show the whole script and pause."
     },
     {
       "id": "shots",
@@ -100,7 +100,7 @@
       ],
       "produces": "shot-list.md",
       "checkpoint": false,
-      "how": "Settle the voice first. 'own': ask for one recording per scene (scene-1.m4a, scene-2.m4a...) and time each scene from its file with ffprobe (or afinfo on a Mac). 'computer': on a Mac, say -o voice/scene-N.aiff makes it for free; it sounds robotic, and Apple's licence limits its system voices to personal, non-commercial use, so say it is for drafts. 'none', or no tool: captions only, at 2.3 words per second. shot-list.md: table of scene, start s, end s, seconds, what is drawn, on-screen words (6 or fewer), and one line 'Timing: measured from audio' or 'Timing: estimated'. A scene is never shorter than its audio. The seconds add up to the length, within 2 seconds: if the voice is shorter, hold scenes on screen a little longer; if longer, say so and set 'Agreed length: N', staying within 20 to 60. If it would pass 60, or scene 1 runs over 3 seconds, show a shorter line, get a yes, update script.md and record that scene again. Draw only shapes, icons, charts from research-notes.md and words; no footage, photos of real people or logos you were not given."
+      "how": "Settle the voice first. 'own': ask for one recording per scene (scene-1.m4a, scene-2.m4a...) give the full path of the voice/ folder to put them in, wait for the files (if they cannot record, offer captions only), and time each scene from its file with ffprobe (or afinfo on a Mac). 'computer': on a Mac, say -o voice/scene-N.aiff makes it for free; it sounds robotic, and Apple's licence limits its system voices to personal, non-commercial use, so say it is for drafts. 'none', or no tool: captions only, at 2.3 words per second. shot-list.md: table of scene, start s, end s, seconds, what is drawn, on-screen words (6 or fewer), and one line 'Timing: measured from audio' or 'Timing: estimated'. A scene is never shorter than its audio. The seconds add up to the length, within 2 seconds: if the voice is shorter, hold scenes on screen a little longer; if longer, say so and set 'Agreed length: N', staying within 20 to 60. If it would pass 60, or scene 1 runs over 3 seconds, show a shorter line, get a yes, update script.md and record that scene again. Draw only shapes, icons, charts from research-notes.md and words; no footage, photos of real people or logos you were not given."
     },
     {
       "id": "captions",
@@ -151,7 +151,7 @@
       ],
       "produces": "upload-pack.md",
       "checkpoint": false,
-      "how": "upload-pack.md with headings: '## Title' (one line, 100 characters or fewer), '## Description' (with the source URLs from research-notes.md), '## Caption' for TikTok or Reels, '## Thumbnail brief' (cover frame: which second, and 5 words or fewer), '## AI disclosure' (say plainly what was made by AI here: script help, computer voice if used, drawn animation; the platform's own current rules decide, so tell them to check the upload form; do not assert the legal answer), '## Before you post' (your take present yes or no; unsure facts left). Use only facts from the script. Publish and upload nothing."
+      "how": "upload-pack.md with headings: '## Title' (one line, 100 characters or fewer), '## Description' (with the source URLs from research-notes.md), '## Caption' for TikTok or Reels, '## Thumbnail brief' (cover frame: which second, and 5 words or fewer), '## AI disclosure' (say plainly what was made by AI here: script help, computer voice if used, drawn animation; the platform's own current rules decide, so tell them to check the upload form; do not assert the legal answer), '## Before you post' (your take present yes or no; unsure facts left). Use only facts from the script. Publish and upload nothing. End in chat with the output folder and next action: upload video.mp4 with this text, or, if no video was made, open animation.html in a browser to preview and follow video-status.md."
     }
   ],
   "fallbacks": {
@@ -181,7 +181,7 @@
     ]
   },
   "first_prompt": "Run the idea-to-short-video autopilot. My idea is: <your idea>. My own take is: <what you have seen or think>.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -210,7 +210,7 @@
     },
     {
       "id": "facts-have-sources",
-      "check": "Every 'Facts:' line in script.md holds only ids found in research-notes.md, 'YOU' or 'none', and every number on a 'Voice:' line also appears in research-notes.md.",
+      "check": "Every 'Facts:' line in script.md holds only ids found in research-notes.md, 'YOU' or 'none', no listed id is a '[to confirm]' row, and every number on a 'Voice:' line also appears in research-notes.md.",
       "how_to_check": "Run grep '^Facts:' script.md and match each id to a row; run grep '^Voice:' script.md | grep -oE '[0-9][0-9,.]*' and grep -F each value (without trailing punctuation) in research-notes.md.",
       "kind": "match"
     },

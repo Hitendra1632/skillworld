@@ -60,7 +60,7 @@
       ],
       "produces": "prospects.csv",
       "checkpoint": true,
-      "how": "Columns: company, contact_role, contact_name, email, fact, source_url, fact_date, score, confidence. One fact per company, copied or closely stated from the page you opened at source_url. Only public pages you can open without signing in: no LinkedIn or other login-walled pages, no paywall or bot-check bypass, no bulk scraping, no bought or leaked lists, no guessed email addresses (leave [ADD]). Work contacts only; no sensitive traits. If you cannot search the web, ask for the person's own list and pages; never invent a company. Fewer real prospects beats padding: say so if under 5. Remove do_not_contact and, if HubSpot is connected, existing customers and open deals."
+      "how": "Columns: company, contact_role, contact_name, email, fact, source_url, fact_date, score, confidence. One fact per company, copied or closely stated from the page you opened at source_url. Only public pages you can open without signing in: no LinkedIn or other login-walled pages, no paywall or bot-check bypass, no bulk scraping, no bought or leaked lists, no guessed email addresses (leave [ADD]). Work contacts only; no sensitive traits. If you cannot search the web, ask for the person's own list and pages; never invent a company. Fewer real prospects beats padding: say so if under 5. Remove do_not_contact and, if HubSpot is connected, existing customers and open deals. score is fit to the ideal customer, 1 (weak) to 5 (strong), rows sorted best first. At the checkpoint show a readable table with one line on why each scored so, not raw CSV."
     },
     {
       "id": "points",
@@ -103,12 +103,12 @@
       ],
       "produces": "meeting-plan.md",
       "checkpoint": false,
-      "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If prospects.csv has under 5 rows, say why in meeting-plan.md. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each."
+      "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If prospects.csv has under 5 rows, say why in meeting-plan.md. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each. Start meeting-plan.md with 'What to do now' in plain steps: fill each [ADD] (say where on the company's site to look for a contact address), read the draft, send it yourself, follow up on the listed days."
     }
   ],
   "fallbacks": {},
   "first_prompt": "Run the prospect-list-to-first-meetings autopilot for: <what I sell and who buys it>",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "added": "2026-12-22",

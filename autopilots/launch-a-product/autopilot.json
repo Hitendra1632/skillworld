@@ -65,7 +65,7 @@
       ],
       "produces": "competitors.md",
       "checkpoint": false,
-      "how": "Try web search or fetch (ToolSearch), then competitor-profiling, then competitive-intel, before saying you cannot look things up. No names given: search the category once; at most 3 results with source links, each 'found by search, to confirm'. If all fail, say what you tried and ask once. Record a named alternative as the name only, exactly as typed. Put anyone's story about it (who quit, why) in concept.md as a question to test, never here. Differences: 'Possible difference, to confirm'. Chat: one line, full path."
+      "how": "Try web search or fetch (ToolSearch), then competitor-profiling, then competitive-intel, before saying you cannot look things up. No names given: search the category once; at most 3 results with source links, each 'found by search, to confirm'. If all fail, say what you tried and ask once. Write a named alternative exactly as typed. Look up named ones too and add up to 3 others (source links); for each give what it does, price only if the source shows it, and what to do about it; unfound: [to confirm]. Put anyone's story about it (who quit, why) in concept.md as a question to test, never here. Differences: 'Possible difference, to confirm'. Chat: one line, full path."
     },
     {
       "id": "positioning",
@@ -78,7 +78,7 @@
       ],
       "produces": "positioning.md",
       "checkpoint": true,
-      "how": "One plain document, their exact words; write nothing in .agents/. Problem: only what they said or lived. Promise: only what is being built. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Gloss positioning and proof. Write Promise as [pending choice]; offer gentle and bold voices; fill their pick word for word, show diff. Apply requested changes to every saved file; list diffs, await yes."
+      "how": "One plain document, their exact words; write nothing in .agents/. Problem: only what they said or lived. Promise: only what is being built. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Gloss positioning and proof. Write Promise as [pending choice]; offer gentle and bold voices; fill their pick word for word ('you pick' or no preference: use gentle and say so), show diff. Apply requested changes to every saved file; list diffs, await yes."
     },
     {
       "id": "plan",
@@ -91,7 +91,7 @@
       ],
       "produces": "launch-plan.md",
       "checkpoint": false,
-      "how": "Write launch-plan.md only, on their timeline (none: suggest 6 to 10 weeks, labelled). Landing page before teasers. If the brief says it is live, do not call it early access or being built; promise only what they say works today; the plan announces an existing product. Otherwise: waitlist before teasers; tester round sized to concept.md, no recruiting afterwards. 'Launch scope:' only their features; label extras suggestions. Gloss jargon. Unknown platform or sign-up tool: [to confirm]. Chat: one line, path."
+      "how": "Write launch-plan.md only, on their timeline (none: suggest 6 to 10 weeks, labelled). Landing page before teasers. If the brief says it is live, do not call it early access or being built; promise only what they say works today; the plan announces an existing product. Otherwise: waitlist before teasers; tester round sized to concept.md, no recruiting afterwards. 'Launch scope:' only their features; label extras suggestions. Gloss jargon. Unknown platform or sign-up tool: [to confirm]. Chat: one line, path. Give each phase numbered actions with what to do."
     },
     {
       "id": "landing",
@@ -118,7 +118,7 @@
       ],
       "produces": "launch-posts.md",
       "checkpoint": false,
-      "how": "Write launch-posts.md only; 'Notes for you' last. Maker is 'I'; their history only. Each post states what the product does and its plan phase. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Otherwise no 'is live' before early access; features: '[feature status at posting time: to confirm]'. No tester calls after the tester round. Price, dates, [example]: as on landing page. Chat: one line, path."
+      "how": "Write launch-posts.md only; 'Notes for you' last. Maker is 'I'; their history only. Each post states what the product does and its plan phase. If the brief says it is live, do not call it early access or being built; promise only what they say works today. Otherwise no 'is live' before early access; features: '[feature status at posting time: to confirm]'. No tester calls after the tester round. Price, dates, [example]: as on landing page. Chat: one line, path. Ready to paste, complete: for each network they named (else X, LinkedIn and a message to people they know), one post per announcement phase in launch-plan.md."
     },
     {
       "id": "deck",
@@ -142,7 +142,7 @@
     ]
   },
   "first_prompt": "Run the launch-a-product autopilot for: <describe my product>",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "launch-and-sell",
   "difficulty": "standard",
   "added": "2026-12-01",

@@ -11,7 +11,7 @@
   "inputs": [
     {
       "name": "offers",
-      "ask": "Paste the details of each offer (two or three is ideal): company name as you would write it, and role, pay with the currency and whether it is per year or per month, bonus, shares, health or retirement benefits, time off, hours, location, commute time each way if the job needs one, how many weeks of notice you must give your current employer, the start date each company proposes, and anything promised in interviews (for example promotion speed, team size, a raise), saying where each promise was made (for example \"a WhatsApp message, pasted below\" or \"said in the interview\"), and your current pay in the same currency and period if you want it compared. One line per offer is fine. If you are unsure of a number, write \"not sure\" next to it; I will not guess it. Include each company's name as you would write it.",
+      "ask": "Paste your job offers (two or three is ideal), messy notes are fine. Example: \"Brightwell, Analyst, INR 90,000 a month, 20 days off, 3 office days, 45 min each way, start 1 March, manager said a raise in a year (said in the interview)\". Add what you know: company, role, pay (currency, per month or year), bonus, shares, benefits, time off, hours, location and commute, your notice period, start date, promises and where each was made, and your current pay if you want it compared. Only one offer? Describe your current job the same way and I will compare the two. Write \"not sure\" for anything you do not know; I will not guess it.",
       "required": true
     },
     {
@@ -43,7 +43,7 @@
       ],
       "produces": "priorities.md",
       "checkpoint": true,
-      "how": "This step overrides the skill. Say once: no claim-checking, tax, legal, market-pay advice or emails. Ask at most 4 questions, singly, including numbers for growth, time off and shares if they matter. Weights are points of 100. Tags: [confirmed] typed number/ranking; [assumed] guess; [to confirm] unanswered. Unnumbered factors get at most 10, [assumed]; leftovers go to numbered factors or 'unallocated'. Write priorities.md directly, ending 'Total: 100 points' and 'Assumed: N of 100 points'; state N."
+      "how": "This step overrides the skill. Say once: no claim-checking, tax, legal, market-pay advice or emails. Ask at most 4 questions, singly, including numbers for growth, time off and shares if they matter. Weights are points of 100. Tags: [confirmed] typed number/ranking; [assumed] guess; [to confirm] unanswered. Unnumbered factors get at most 10, [assumed]; leftovers go to numbered factors or 'unallocated'. Write priorities.md directly, ending 'Total: 100 points' and 'Assumed: N of 100 points'; state N. Only one offer: compare it with their current job if they describe it; else ask for a second and stop."
     },
     {
       "id": "compare",
@@ -132,7 +132,7 @@
     {
       "id": "memo-format",
       "kind": "length",
-      "check": "decision-memo is under 350 words, has exactly 3 questions each with one question mark and no 'and', and opens with the flip line copied exactly from stress-test.md.",
+      "check": "decision-memo is under 350 words, has exactly 3 questions each with one question mark and no 'and' (a company name containing it aside), and opens with the flip line copied exactly from stress-test.md.",
       "how_to_check": "Extract text (unzip -p decision-memo.docx word/document.xml, strip tags) and wc -w; count '?' characters in the questions section; diff the opening sentence against the flip line in stress-test.md."
     },
     {
@@ -143,7 +143,7 @@
     }
   ],
   "first_prompt": "Run the choose-between-job-offers autopilot. My offers are: <paste each offer>. Savings and who depends on me (optional): <...>. Deadline (optional): <...>",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "get-hired",
   "difficulty": "starter",
   "related": [

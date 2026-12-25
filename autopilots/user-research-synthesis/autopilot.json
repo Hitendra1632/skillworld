@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "interview_notes",
-      "ask": "Paste your notes or transcripts from 3 or more user conversations; rough notes are fine. Label each person (P1, P2 ...) with their role if you know it. Use quotation marks only on their exact words, and mark anything written later or unsure.",
+      "ask": "Paste your notes or transcripts from 3 or more user conversations; rough notes are fine. Label each person (P1, P2 ...) with their role if you know it; if you do not, I will suggest labels. Use quotation marks only on their exact words, and mark anything written later or unsure.",
       "required": true
     },
     {
@@ -43,7 +43,7 @@
       ],
       "produces": "research-themes.md",
       "checkpoint": true,
-      "how": "Use analyze-existing-research mode. Unlabelled notes: propose P1, P2 lines; confirm before counting; unclear lines: [to confirm], uncounted. Top: label key, then '(your words)' with the question copied exactly. Each theme: one claim, 'Raised by N of M: P1, P3', counting only supporting words. High: 5+ people; medium: 2-4; low: 1; never high under 6 interviewed. One-person points: '(low confidence: only one person said it)'. Quote verbatim only. List late, unsure or mixed notes separately, uncounted."
+      "how": "Use analyze-existing-research mode. Unlabelled notes: propose P1, P2 lines; confirm before counting; unclear lines: [to confirm], uncounted. Top: label key, then '(your words)' with the question copied exactly. Each theme: one claim, 'Raised by N of M: P1, P3', counting only supporting words. High: 5+ people; medium: 2-4; low: 1; never high under 6 interviewed. One-person points: '(low confidence: only one person said it)'. Quote verbatim only. List late, unsure or mixed notes separately, uncounted. Fewer than 3 people: say the result will be weak and ask for more notes or a yes to go on; if they continue, label every theme low confidence."
     },
     {
       "id": "opportunities",
@@ -55,7 +55,7 @@
       ],
       "produces": "opportunities.md",
       "checkpoint": true,
-      "how": "Rank with RICE yourself; explain RICE and 'job to be done' on first use. Show numbered titles, then ask once which matters most and each one's effort (days or weeks). Mark every Impact 'guess', top pick included; show their priority separately; 'set by you' only for typed values. Reach lists P-IDs; Confidence: high 80%, medium 50%, low 30%. Inferred wants: [to confirm]. Liked features: 'Strength to keep', unscored. Add 'what would prove this wrong'. Flag rank-priority differences; re-show after changes."
+      "how": "Score every pain and unmet goal in the themes, none dropped; rank with RICE yourself; explain RICE and 'job to be done' on first use. Show numbered titles, then ask once which matters most and each one's effort (days or weeks; 'not sure' is fine, then mark your effort 'guess'). Mark every Impact 'guess', top pick included; show their priority separately; 'set by you' only for typed values. Reach lists P-IDs; Confidence: high 80%, medium 50%, low 30%. Inferred wants: [to confirm]. Liked features: 'Strength to keep', unscored. Add 'what would prove this wrong'. Flag rank-priority differences; re-show after changes. Invent none; each gets one next action."
     },
     {
       "id": "readout",
@@ -80,7 +80,7 @@
     ]
   },
   "first_prompt": "Run the user-research-synthesis autopilot. I was trying to find out: <your research question>. My notes are: <paste notes>",
-  "version": "1.1.1",
+  "version": "1.1.4",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [

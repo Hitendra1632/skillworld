@@ -10,12 +10,12 @@
   "inputs": [
     {
       "name": "problem",
-      "ask": "What happened, who with, how much money, and what do you want (refund, correction, repair, cancel)?",
+      "ask": "What happened, who with, how much money, and what do you want (refund, correction, repair, cancel)? For example: \"My internet company charged me 60 dollars for a router I returned. I want the money back.\"",
       "required": true
     },
     {
       "name": "evidence",
-      "ask": "Paste the bill, emails, terms or notes you have. Cover card, account and ID numbers. Say skip if you have none.",
+      "ask": "Paste the bill, emails, terms or notes you have. Cover card, account and ID numbers. Say skip if you have none. A photo or screenshot of the bill is fine too.",
       "required": true
     },
     {
@@ -120,11 +120,12 @@
         "timeline.md",
         "complaint-letter.md",
         "letter-check.md",
+        "evidence-list.csv",
         "dispute-log.csv"
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "If court, collection or appeal dates exist, put them first: this letter does not answer them or stop the clock. Headings: What happens now, Today, If no reply, If they say no. Say to resolve every [bracket] before sending. Name options to check locally (bank dispute, ombudsman, small claims, consumer advice); time limits can be short. Not legal advice."
+      "how": "If court, collection or appeal dates exist, put them first: this letter does not answer them or stop the clock. Headings: What happens now, Today, If no reply, If they say no. Say to resolve every [bracket] before sending. Name options to check locally (bank dispute, ombudsman, small claims, consumer advice); time limits can be short. Not legal advice. Number the actions. Today says where and how to send the letter (address only from pasted text, else [to confirm: where to send it]), which proof to attach and to keep proof of sending. End with the folder path and the file to open first."
     }
   ],
   "fallbacks": {
@@ -189,7 +190,7 @@
     }
   ],
   "first_prompt": "Run the dispute-a-bill autopilot. I will tell you what happened and paste what I have.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "category": "everyday-life",
   "difficulty": "starter",
   "featured": false,

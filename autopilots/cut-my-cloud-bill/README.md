@@ -21,7 +21,7 @@ A list of savings in dollars per month worked out from your own usage, with each
 
 Every check must hold before the job counts as done:
 
-- `savings-from-real-usage`: Every row of savings.csv names evidence in the billing data or a read-only command, and current_monthly_usd equals the sum of the named lines. Check it by: script: add up the named billing lines and compare with current_monthly_usd
+- `savings-from-real-usage`: Every row of savings.csv names evidence in the billing data or a read-only command, and current_monthly_usd equals the sum of the named lines (for a partial month, scaled by the factor stated in assumption; pasted service totals count as lines). Check it by: script: add up the named billing lines and compare with current_monthly_usd
 - `arithmetic`: In every row monthly_saving_usd equals current_monthly_usd minus new_monthly_usd, and no saving is negative. Check it by: recompute with a script, to the cent
 - `total-matches-sum`: The TOTAL row in savings.csv equals the sum of the item rows, and savings.md states the same total. Check it by: sum with a script and grep the figure in savings.md
 - `diffs-apply`: Each non-empty diff file applies cleanly to an unchanged copy of the project. Check it by: git apply --check on a copy; a one-line 'no changes' file is skipped

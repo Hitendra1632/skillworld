@@ -48,7 +48,7 @@
       ],
       "produces": "findings.md",
       "checkpoint": false,
-      "how": "Guidance mode only: a focused, read-only source review. Do not start a full audit, sub-agents or the skill's audit scripts; never run the target code, contact a live service or write exploit code, attack payloads or reproduction steps. Look at: sign-in, access checks, secrets handling, encryption, logging, backups, dependencies, CI and branch rules. Each finding: id F-1, F-2..., one plain sentence, evidence as path:line (path relative to the project) or 'setting: <name> = <value> (source, date)', severity, fix. Never copy a secret value; write the variable or file name only. What could not be seen is listed under 'Not checked'. GitHub and AWS: read commands only, never a change."
+      "how": "Guidance mode only: a focused, read-only source review. Do not start a full audit, sub-agents or the skill's audit scripts; never run the target code, contact a live service or write exploit code, attack payloads or reproduction steps. Look at: sign-in, access checks, secrets handling, encryption, logging, backups, dependencies, CI and branch rules. Each finding: id F-1, F-2..., one plain sentence, evidence as path:line (path relative to the project) or 'setting: <name> = <value> (source, date)', severity, fix. Never copy a secret value; write the variable or file name only. What could not be seen is listed under 'Not checked'. GitHub and AWS: read commands only, never a change. Cover every area listed: for each give all findings (not only the top few), 'nothing found', or put it under 'Not checked'; never pad. Describe code and commands in words; do not paste script tags or command lines."
     },
     {
       "id": "map",
@@ -62,7 +62,7 @@
       ],
       "produces": "gap-list.md",
       "checkpoint": true,
-      "how": "Table: Gap id (G-1...), Control, Finding, Evidence, Status (gap, partly, cannot tell from the code), Priority. ISO ids are Annex A of ISO/IEC 27001:2022; SOC 2 ids are Trust Services Criteria (CC...). Mark every control id you are not sure of [to confirm]; the skill has no SOC 2 reference. Do NOT run the skill's compliance_checker.py or risk_assessment.py as evidence: compliance_checker.py assigns a random status to any control it is given no status for. Evidence is only what you read. Missing policies are gaps with evidence 'not found: searched <names>'. Top of file: 'Not legal advice. Not an audit opinion or a certification.' and what was and was not checked."
+      "how": "Table: Gap id (G-1...), Control, Finding, Evidence, Status (gap, partly, cannot tell from the code), Priority. ISO ids are Annex A of ISO/IEC 27001:2022; SOC 2 ids are Trust Services Criteria (CC...). Mark every control id you are not sure of [to confirm]; the skill has no SOC 2 reference. Do NOT run the skill's compliance_checker.py or risk_assessment.py as evidence: compliance_checker.py assigns a random status to any control it is given no status for. Evidence is only what you read. Missing policies are gaps with evidence 'not found: searched <names>'. Go through every area so none is silently skipped: access, encryption, logging, backups, change control, incident response, suppliers, data retention, staff training, risk review. An area with no gap gets one line under the table ('no gap found' or 'cannot tell'), not an invented row. Top of file: 'Not legal advice. Not an audit opinion or a certification.' and what was and was not checked. Before the table, list the most serious gaps in everyday words, one line each with what to do; explain ISO 27001, SOC 2 and 'control' once."
     },
     {
       "id": "plan",
@@ -88,7 +88,7 @@
     ]
   },
   "first_prompt": "Run the security-compliance-starter autopilot for: <my project folder and what it does>",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "category": "run-in-production",
   "difficulty": "standard",
   "added": "2026-12-22",

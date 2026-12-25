@@ -26,7 +26,7 @@
     },
     {
       "name": "test_command",
-      "ask": "What command runs the tests? For example: npm test, pytest, or python3 -m unittest. If you do not know, say so and I will look for one in the project. I will run it once to check it works before I plan.",
+      "ask": "What command runs the tests? For example: npm test, pytest, or python3 -m unittest. If you do not know, say so and I will look for one in the project. I will run it once to check it works before I plan. If the project has no tests, say none.",
       "required": true
     }
   ],
@@ -63,7 +63,7 @@
       ],
       "produces": "cleanup-notes.md",
       "checkpoint": true,
-      "how": "Run tests first (tests-before.txt). Fix each approved Critical or Required item. If a test can show it: see it fail (tests-red.txt), fix, see it pass (tests-green-after-fix.txt). Otherwise, or with no fix, note 'no red test: <reason>'. Then only approved simplifications, same behaviour, no unrelated code. Rerun (tests-final.txt): no new failures. Unanswered items: 'not asked, left as is'. cleanup-notes.md: results, real before/after per changed function (plain loops/ifs), full changed paths, real project or copy (how to apply, no git diff). At checkpoint ask once: plainer or shorter?"
+      "how": "Run tests first (tests-before.txt; with no tests, write 'no tests to run' there and in tests-final.txt, and say behaviour is unverified). Fix each approved Critical or Required item. If a test can show it: see it fail (tests-red.txt), fix, see it pass (tests-green-after-fix.txt). Otherwise, or with no fix, note 'no red test: <reason>'. Then only approved simplifications, same behaviour, no unrelated code. Rerun (tests-final.txt): no new failures. Unanswered items: 'not asked, left as is'. cleanup-notes.md: results, real before/after per changed function (plain loops/ifs), full changed paths, real project or copy (how to apply, no git diff). At checkpoint ask once: plainer or shorter?"
     },
     {
       "id": "pr",
@@ -86,7 +86,7 @@
     ]
   },
   "first_prompt": "Run the pr-review-and-cleanup autopilot. The change is <branch or files>. It is meant to <goal>. The code is in <folder>. Tests run with <command>.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "build-software",
   "difficulty": "standard",
   "related": [

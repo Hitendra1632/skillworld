@@ -6,7 +6,7 @@
   "time_estimate": "20 min",
   "needs": [
     "Claude Code or another tool that can run Python",
-    "skillworld native (install.sh --native)"
+    "skillworld native installed (if it is missing, you get the one command to run)"
   ],
   "inputs": [
     {
@@ -33,7 +33,7 @@
       ],
       "produces": "updates.md",
       "checkpoint": false,
-      "how": "Run python3 ~/.claude/skills/skillworld-native/scripts/native.py daily, then native.py rebuild --all. List each skill and autopilot updated and each conflict (a change whose text or step is gone), with a conflict count. Conflicts stay in the queue: never guess where a change goes. If the tools are missing, say: install.sh --native. Stop there."
+      "how": "Run python3 ~/.claude/skills/skillworld-native/scripts/native.py daily, then native.py rebuild --all. List each skill and autopilot updated and each conflict (a change whose text or step is gone), with a conflict count. Conflicts stay in the queue: never guess where a change goes. If the tools are missing, stop and give the command for the person to run in a terminal: curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --native"
     },
     {
       "id": "learn",
@@ -95,7 +95,7 @@
       ],
       "produces": "native-report.md",
       "checkpoint": false,
-      "how": "Skip the interview stages. Keep what native.py daily already wrote in ~/.skillworld/native/reports/<today>.md (<today> is this computer's local date: date +%F) and add: updated, proposed, auto-applied, rolled back, conflicts waiting (number), top 3 rules this week. Copy it to native-report.md. Print 3 to 5 lines. A macOS notification only if native.json has notify true."
+      "how": "Skip the interview stages. Keep what native.py daily already wrote in ~/.skillworld/native/reports/<today>.md (<today> is this computer's local date: date +%F) and add: updated, proposed, auto-applied, rolled back, conflicts waiting (number), top 3 rules this week. Copy it to native-report.md. Print 3 to 5 lines. If changes wait, end with: say 'review my skillworld changes' to accept, reject or skip each. A macOS notification only if native.json has notify true."
     }
   ],
   "fallbacks": {
@@ -162,7 +162,7 @@
     }
   ],
   "first_prompt": "Run the keep-my-skills-native autopilot and print the summary.",
-  "version": "1.1",
+  "version": "1.1.2",
   "category": "everyday-life",
   "difficulty": "standard",
   "added": "2026-12-24",

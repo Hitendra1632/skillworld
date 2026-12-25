@@ -41,7 +41,7 @@
       ],
       "produces": "clean-data.xlsx",
       "checkpoint": false,
-      "how": "Not a table: ask for the right file. Put every change, with exact counts ('none' if nothing changed) and order-number gaps, in a second sheet, 'Changes'. No .xlsx possible: save clean-data.csv; say so in the plan and analysis.md, with a 'Cleaning changes' section there. Ask each guess (region abbreviations, date format, blanks) as a short numbered question. Unknown blanks stay blank under 'Still open' (unanswered items); on '?', explain their effect on totals. Name a currency only if shown."
+      "how": "Not a table: ask for the right file. List every change with exact counts (or 'none') and order-number gaps in a 'Changes' sheet. No .xlsx possible: save clean-data.csv; say so in the plan and analysis.md, with a 'Cleaning changes' section there. Ask each guess (region abbreviations, date format, blanks) as a short numbered question. Unknown blanks stay blank under 'Still open' (unanswered items); on '?', explain their effect on totals. Name a currency only if shown. Rows not single orders (monthly totals): say so; never call them orders."
     },
     {
       "id": "analyse",
@@ -54,7 +54,7 @@
       ],
       "produces": "analysis.md",
       "checkpoint": true,
-      "how": "Line one: plain answer, or 'cannot answer yet' and why; budget leans are candidates, 'revenue only, no cost data'. Table region, product, quarter where columns allow; group blanks as '(blank)', left-out rows as 'Excluded' (orders, revenue). Exclude unfinished months; line one says which looks unfinished (order counts), asks if exported mid-month. Unmatched volunteered figure: ask; unsure means [to confirm]. Thin group: 'cannot say yet (only N orders)'. Keep any 'Cleaning changes' section. End: 'Still open', last line 'First action:'."
+      "how": "Line one: plain answer, or 'cannot answer yet' and why; budget leans are candidates, 'revenue only, no cost data'. Table region, product, quarter where columns allow; group blanks as '(blank)', left-out rows as 'Excluded' (orders, revenue). Exclude unfinished months; line one says which looks unfinished (order counts), asks if exported mid-month. Unmatched volunteered figure: ask; unsure means [to confirm]. Thin group: 'cannot say yet (only N orders)'. Keep any 'Cleaning changes' section. Before the end, 'Findings': up to 6 the data supports, biggest first, each with numbers and what to do; no padding. End: 'Still open', last line 'First action:'."
     },
     {
       "id": "theme",
@@ -78,12 +78,12 @@
       ],
       "produces": "board-deck.pptx",
       "checkpoint": true,
-      "how": "Copy figures exactly from analysis.md (no new rounding, K/M or percentages; add any there first). Notes state only what it shows: no partial-period trends, no disputing their figures. Unconfirmed figures carry [to confirm] on slide and notes; gloss once. Last slide: their question as decision line; budget lean [to confirm with cost per region]. No .pptx: write board-deck.md (notes under each slide) for PowerPoint/Google Slides; say so in analysis.md. Keep analysis.md ending 'Still open', 'First action:'."
+      "how": "Copy figures exactly from analysis.md (no new rounding, K/M or percentages; add any there first). Notes state only what it shows: no partial-period trends, no disputing their figures. Unconfirmed figures carry [to confirm] on slide and notes; gloss once. Show every finding and its action. Last slide: their question as decision line; budget lean [to confirm with cost per region]. No .pptx: write board-deck.md (notes under each slide) for PowerPoint/Google Slides; say so in analysis.md. Keep analysis.md ending 'Still open', 'First action:'. In chat, give the file's full path and say it opens in PowerPoint or Google Slides."
     }
   ],
   "fallbacks": {},
   "first_prompt": "Run the data-to-board-deck autopilot. The question is: <my question>",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "work-with-data",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -119,7 +119,7 @@
     },
     {
       "id": "analysis-totals-match",
-      "check": "analysis.md has a region, product and quarter table wherever the data's columns support it, and each table, including any 'Excluded' row (unfinished month or other rows left out) and '(blank)' group, sums to the order and revenue totals of the cleaned data.",
+      "check": "analysis.md has a region, product and quarter table wherever the data's columns support it, and each table, including any 'Excluded' row (unfinished month or other rows left out) and '(blank)' group, sums to the order and revenue totals of the cleaned data. When rows are not single orders (such as monthly totals), only the money or value totals are compared and no order count is required.",
       "how_to_check": "Recompute order and revenue totals and group sums with python3 (pandas or csv module) from clean-data.xlsx (or clean-data.csv); for each table in analysis.md, add its groups and 'Excluded' row and compare; figures must match exactly after rounding.",
       "kind": "match"
     },

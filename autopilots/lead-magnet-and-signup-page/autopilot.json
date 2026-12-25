@@ -10,22 +10,22 @@
   "inputs": [
     {
       "name": "business_and_buyer",
-      "ask": "In two or three sentences: what does your business sell, and who buys it? Example pattern: \"I [run/offer] [what you sell] for [who buys it] in [where].\" Say it in your own words.",
+      "ask": "In two or three sentences: what does your business sell, and who buys it? For example, for a different business: \"I run a dog grooming salon for busy pet owners in Leeds.\" Say it in your own words.",
       "required": true
     },
     {
       "name": "customer_questions",
-      "ask": "What do your customers (or patients, clients, members) ask you most before or after they buy? Things people say to you, not prices or hours. Paste their real words, all of them. Example pattern: \"[a question a customer really asks you, in their words]\". Skip this and I will suggest ideas from your description, marked as untested.",
+      "ask": "What do your customers (or patients, clients, members) ask you most before or after they buy? Things people say to you, not prices or hours. Paste their real words, all of them. For example, a dog groomer might hear: \"How often should my puppy be brushed?\" Use only your own customers' questions. Skip this and I will suggest ideas from your description, marked as untested.",
       "required": false
     },
     {
       "name": "existing_material",
-      "ask": "Do you already have anything that could become the download, such as a checklist you use, a guide, notes or photos? Example pattern: \"[a one-page thing you already give clients]\". Skip if not; I will not assume you have any.",
+      "ask": "Do you already have anything that could become the download, such as a checklist you use, a guide, notes or photos? For example, a dog groomer might say: \"a one-page brushing guide I give new clients\". Skip if not; I will not assume you have any.",
       "required": false
     },
     {
       "name": "channels",
-      "ask": "Where do you post, and which of those do you actually use? Example pattern: \"[the apps or sites you post on]\". Skip and I will write for Instagram and Facebook.",
+      "ask": "Where do you post, and which of those do you actually use? For example: \"Instagram and a local Facebook group\". Skip and I will write for Instagram and Facebook.",
       "required": false
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "email_tool",
-      "ask": "Do you have a way to collect email addresses yet, such as an email service (a tool that stores addresses and sends your emails) or a form on your site? Example pattern: \"[the tool you use]\". Say \"none yet\" or skip; the page will then carry a note saying where to connect one.",
+      "ask": "Do you have a way to collect email addresses yet, such as an email service (a tool that stores addresses and sends your emails) or a form on your site? For example: \"Mailchimp\" or \"a contact form on my site\". Say \"none yet\" or skip; the page will then carry a note saying where to connect one.",
       "required": false
     }
   ],
@@ -120,7 +120,7 @@
     ]
   },
   "first_prompt": "Run the lead-magnet-and-signup-page autopilot. My business is: <what you sell and who buys it>",
-  "version": "1.1.1",
+  "version": "1.1.3",
   "category": "market-and-grow",
   "difficulty": "starter",
   "related": [

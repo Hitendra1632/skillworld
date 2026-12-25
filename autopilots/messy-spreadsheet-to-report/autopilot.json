@@ -11,7 +11,7 @@
   "inputs": [
     {
       "name": "spreadsheet",
-      "ask": "Which spreadsheet or CSV file should we use? Give the folder and file name, for example Downloads/coffee-sales.csv. If you only know roughly where it is (for example \"the sales file in Downloads\"), say that and I will show you the matching file names to pick from.",
+      "ask": "Which spreadsheet or CSV file should we use? Give the folder and file name, for example Downloads/coffee-sales.csv, or attach it. If you only know roughly where it is (for example \"the sales file in Downloads\"), say that and I will show you the matching file names to pick from.",
       "required": true
     },
     {
@@ -44,7 +44,7 @@
       ],
       "produces": "data-issues.md",
       "checkpoint": true,
-      "how": "Change no data. Open data-issues.md with '[to confirm] means I am guessing; please say yes or no.' Table, max 8 rows: number, issue, row numbers, proposed fix, Effect if put back (code-computed signed money, units or rows; 'unknown' if blank or unreadable). Judgement items first; say if the answer changes. Below, 'Rows to leave out': each file line, reason, effect. End 'Approved choices: (awaiting approval)'. After the reply, replace that with their quoted words, update that list; re-read."
+      "how": "Change no data. Open data-issues.md with '[to confirm] means I am guessing; please say yes or no.' Table of every kind of problem found, one row per kind (group alike cells), biggest effect first, none dropped: number, issue, row numbers, proposed fix, Effect if put back (code-computed signed money, units or rows; 'unknown' if blank or unreadable). Judgement items first; say if the answer changes. Below, 'Rows to leave out': each file line, reason, effect. End 'Approved choices: (awaiting approval)'. After the reply, replace that with their quoted words, update that list; re-read. In chat, say how to reply: 'yes to all', or 'yes except number 2'."
     },
     {
       "id": "clean",
@@ -93,7 +93,7 @@
     ]
   },
   "first_prompt": "Run the messy-spreadsheet-to-report autopilot. My file is <path>. I want to know: <your question>.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [
@@ -123,8 +123,8 @@
     },
     {
       "id": "no-unmarked-guesses",
-      "check": "data-issues.md opens with the line explaining that [to confirm] means a guess and lists at most 8 issue rows.",
-      "how_to_check": "Read the first lines of data-issues.md for the '[to confirm] means I am guessing' sentence, and count the numbered issue rows in the table (expect 8 or fewer)."
+      "check": "data-issues.md opens with the line explaining that [to confirm] means a guess, and its table has one numbered row per kind of problem found.",
+      "how_to_check": "Read the first lines of data-issues.md for the '[to confirm] means I am guessing' sentence; profile the input file with python3 (blanks, duplicates, mixed formats, spelling variants) and confirm each kind found appears in the table."
     },
     {
       "id": "cleaned-csv-shape",

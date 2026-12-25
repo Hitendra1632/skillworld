@@ -82,7 +82,7 @@
       ],
       "produces": "openings.md",
       "checkpoint": true,
-      "how": "With web search, use public pages; no scraping, no Scout or Apify. Each row: title, employer, link, date seen, 'checked' or 'unverified', why it fits. Never invent a posting. Without search or pasted posts, say so, ask the person to paste 3 to 5, and leave 'No openings collected yet'. Pause."
+      "how": "With web search, use public pages; no scraping, no Scout or Apify. Aim for 10 to 20 openings across all titles and sites, best fit first, and list every suitable one found; never pad. Under 10: say how many, what was searched and what to try next (wider place, more titles). Each row: title, employer, link, date seen, 'checked' or 'unverified', why it fits. Never invent a posting. Without search or pasted posts, say so, ask the person to paste 5 or more (job title, company and text is enough; if they send fewer, use those), and leave 'No openings collected yet'. Pause."
     },
     {
       "id": "check",
@@ -153,7 +153,7 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "Write in one pass, no interview stages. Headings: How this works (find, check, apply, follow up, interview, offer), Today, This week, Every week, If you hear nothing. Name the file to open at each step and say they apply and send everything themselves. Point to the tailor-my-application autopilot for each real application."
+      "how": "Write in one pass, no interview stages. Headings: How this works (find, check, apply, follow up, interview, offer), Today, This week, Every week, If you hear nothing. Under Today, list the best openings to apply to first (up to 5, with links, from the tracker), or how to collect some if there are none. Name the file to open at each step and say they apply and send everything themselves. Point to the tailor-my-application autopilot for each real application."
     }
   ],
   "fallbacks": {
@@ -186,7 +186,7 @@
     ]
   },
   "first_prompt": "Run the find-a-job autopilot. I want a job as <role> in <place>. I will paste my resume.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "category": "get-hired",
   "difficulty": "starter",
   "featured": true,
@@ -230,7 +230,7 @@
     {
       "id": "no-invented-facts",
       "check": "profile-update.md and interview-prep.md use no employer, number or tool that is not in the resume.",
-      "how_to_check": "grep -ohE '[0-9]+' on both files and find each in the resume or job-brief.md; read any miss.",
+      "how_to_check": "grep -ohE '[0-9]+' on both files and find each in the resume or job-brief.md; read any miss. List numbering and question counts are not figures.",
       "kind": "match"
     },
     {
