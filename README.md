@@ -419,7 +419,7 @@ Every skill here belongs to its upstream author and keeps its upstream license. 
 
 ## The final set (346 skills)
 
-_Last updated 2026-12-25 · 8362 skills scored from 98 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
+_Last updated 2026-12-26 · 8362 skills scored from 98 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
 
 
 <details><summary><b>Mobile Development</b> — 20 skills</summary>
@@ -609,7 +609,7 @@ _Last updated 2026-12-25 · 8362 skills scored from 98 repos. Full ranking: [LEA
 | [`unslop`](skills/design-frontend/unslop) | 89.4 | [heydamir/unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop) | Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itse |
 | [`brand`](skills/design-frontend/brand) | 89.4 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/brand) | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, t |
 | [`baoyu-diagram`](skills/design-frontend/baoyu-diagram) | 88.7 | [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-diagram) | Create professional diagrams with configurable dark/light theme via CSS custom properties. Use this skill whenever the u |
-| [`design-taste-frontend`](skills/design-frontend/design-taste-frontend) | 88.0 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill) | Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use |
+| [`design-taste-frontend`](skills/design-frontend/design-taste-frontend) | 88.1 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill) | Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use |
 | [`hatch-pet`](skills/design-frontend/hatch-pet) | 87.8 | [nexu-io/open-design](https://github.com/nexu-io/open-design/tree/main/skills/hatch-pet) | Create, repair, validate, preview, and package Codex-compatible animated pet spritesheets from character art, screenshot |
 | [`gsap-scrolltrigger`](skills/design-frontend/gsap-scrolltrigger) | 87.8 | [nexu-io/open-design](https://github.com/nexu-io/open-design/tree/main/skills/gsap-scrolltrigger) | Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers. Use when building or recomme |
 | [`pptx-html-fidelity-audit`](skills/design-frontend/pptx-html-fidelity-audit) | 87.8 | [nexu-io/open-design](https://github.com/nexu-io/open-design/tree/main/skills/pptx-html-fidelity-audit) | Audit a python-pptx export against its source HTML deck, identify layout/content drift (footer overflow, cropped content |

@@ -1,12 +1,13 @@
 # Usage
 
-Download counts for the `skills-latest` release assets, recorded daily (last update 2026-12-25).
+Download counts for the `skills-latest` release assets, recorded daily (last update 2026-12-26).
 Counts are totals reported by GitHub for each file. No individual is tracked, and there are no cookies or analytics on the site.
 
 ## Top autopilots
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
+| plan-my-week.zip | 1 | 1 | 1 |
 | ab-test-readout.zip | 0 | 0 | 0 |
 | ad-creative-set.zip | 0 | 0 | 0 |
 | ai-video-shot-plan.zip | 0 | 0 | 0 |
@@ -16,7 +17,6 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | architecture-diagram-pack.zip | 0 | 0 | 0 |
 | audit-my-ads.zip | 0 | 0 | 0 |
 | autopilot-ab-test-readout.zip | 0 | 0 | 0 |
-| autopilot-ad-creative-set.zip | 0 | 0 | 0 |
 
 ## Top workflows
 

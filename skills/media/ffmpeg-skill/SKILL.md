@@ -1,6 +1,6 @@
 ---
 name: ffmpeg-skill
-description: Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that follows the speaker, captions and subtitle files (from a file or from the speech), text, music, noise and hum removal, loudness, speed, chapters, GIF, thumbnail, smaller files - and turns a talk into a finished short. Use for any request about a video or audio file.
+description: Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that follows a face, captions and subtitle files (from a file or from the speech), text, music, noise and hum removal, loudness, speed, chapters, GIF, thumbnail, smaller files - and turns a talk into a finished short. Use for any request about a video or audio file.
 ---
 
 # ffmpeg-skill
@@ -64,7 +64,8 @@ to ask of a long one. `ffmpeg-skill review IN` lets the person edit by hand in t
 
 Only when nothing above does it. Before you run it: `ffmpeg-skill prove "ffmpeg -i in.mp4 ... out.mp4"`. In a second or
 two it says which second of which file is seen and heard when, which part of the picture, how long and how large it gets,
-and what is likely not meant (`!`: out of step, squeezed, no end). No file is touched. Several with `&&` are one proof.
+what is likely not meant (`!`: out of step, squeezed, no end), and how small a slip it would have seen. No file is
+touched. Several with `&&` are one proof.
 
 ## A long video, or many: several agents at the same time
 
