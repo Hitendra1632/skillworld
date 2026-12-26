@@ -137,7 +137,7 @@ The draft has exactly these fields, the same as the issue form `.github/ISSUE_TE
 | Failing step, Skill that ran that step | The step id and skill name that produced the file that failed (from the failing check) |
 | Failed checks and what the judge saw | One entry per failed or `cant_check` check: its `id`, the check sentence from the autopilot, and the judge's evidence paraphrased to one or two plain sentences |
 | Why it was not what you wanted | The person's reason from Part 2, paraphrased in one or two sentences. Never their own words if those hold anything private |
-| Runtime, Model, Operating system | For example "Claude Code", the model name, and only the OS family (macOS, Linux or Windows). No versions, no machine names |
+| Runtime, Model, Operating system | For example "Claude Code", the model name, and only the OS family (macOS, Linux or Windows). No versions, no machine names. If the run file has `models`, give under Model every model the failing step was tried on, in order |
 | Connections used or skipped | Ids only, from the run file, for example `used: github; skipped: stripe`, or `none` |
 | Fingerprint | `<slug>:<step>:<check-id>` of the first failed check, for example `launch-a-product:positioning:outputs-exist` |
 | Upstream | "No, or not sure", or "Yes, it looks like a problem in the upstream skill itself" if the failing skill itself looks at fault (a bug or a wrong instruction in a catalogue skill). Say so in the issue and leave the decision to the owner; never act on it yourself |

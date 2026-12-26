@@ -262,6 +262,20 @@
         }
       }
     },
+    "models": {
+      "type": "array",
+      "description": "Where the app let the autopilot choose a model: what each step ran on. Absent everywhere else.",
+      "items": {
+        "type": "object",
+        "required": ["step", "level", "model"],
+        "properties": {
+          "step": {"type": "string"},
+          "level": {"type": "string", "enum": ["fast", "standard", "deep"]},
+          "model": {"type": "string"},
+          "stepped_up": {"type": "boolean"}
+        }
+      }
+    },
     "native_layer": {
       "type": "object",
       "description": "Whether the person's own way-of-working file (~/.skillworld/native/autopilots/<slug>.json) was followed, and the rule ids it applied. Ids only.",
