@@ -45,6 +45,35 @@ document.addEventListener('click',function(e){
 function unfold(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(!t)return;var d=t.querySelector('details.fold')||t.closest('details');if(d&&!d.open){d.open=true;t.scrollIntoView({behavior:'instant'})}}
 addEventListener('hashchange',unfold);unfold();
 
+/* browse page as a flow: one view at a time, then area, then job, then three steps to start it */
+(function(){if(!$('.areas'))return;
+  var VIEW={workflows:'workflows',browse:'skills',list:'skills',install:'help',why:'help',how:'help',yours:'help',scout:'help','how-we-rank':'help'};
+  $$('#main>section').forEach(function(s){s.setAttribute('data-in',VIEW[s.id]||'jobs')});
+  document.body.classList.add('app');
+  var q=$('#q');
+  function route(){var h=location.hash.slice(1),t=h&&document.getElementById(h);
+    var view=VIEW[h]||(!h&&/[?&]g=/.test(location.search)?'skills':'jobs'),area=t&&t.classList.contains('sec')?h:'';
+    document.body.setAttribute('data-view',view);document.body.classList.toggle('in-area',!!area);
+    $$('#rgrid .sec').forEach(function(s){s.classList.toggle('on',s.id===area)});
+    $$('.views a').forEach(function(a){if(a.getAttribute('data-view')===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    if(h&&h!=='list')scrollTo({top:0,behavior:'instant'})}
+  addEventListener('hashchange',function(){if(q.value){q.value='';q.dispatchEvent(new Event('input'))}route()});route();
+  q.addEventListener('input',function(){document.body.classList.toggle('searching',!!q.value.trim())});
+  $$('#rgrid .sec').forEach(function(s){var a=document.createElement('a');a.className='back';a.href='#autopilots';a.textContent='← All areas';s.insertBefore(a,s.firstChild)});
+
+  var dlg=document.createElement('dialog');dlg.className='start';document.body.appendChild(dlg);
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function open(row){var a=$('h3 a',row),text=$('[data-copy]',row).getAttribute('data-copy'),gets=$('.gets',row).textContent.replace(/^You get:\s*/,'');
+    dlg.innerHTML='<form method="dialog"><button class="x" aria-label="Close">×</button></form><h2>'+esc(a.firstChild.textContent)+'</h2><p>'+esc($('.one',row).textContent)+'</p>'+
+      '<ol><li><b>Copy the message</b><button type="button" class="btn" data-copy="'+esc(text)+'"><span>Copy</span></button></li>'+
+      '<li><b>Paste it into your AI</b><span class="ais"><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></span><small>It needs to be able to open links.</small></li>'+
+      '<li><b>Answer its questions</b><small>You get: '+esc(gets)+'</small></li></ol><a href="'+esc(a.getAttribute('href'))+'">See every step and an example</a>';
+    dlg.showModal()}
+  $$('#rgrid .rc.row').forEach(function(row){var b=document.createElement('button');b.type='button';b.className='go';b.textContent='Start';b.setAttribute('aria-label','Start: '+$('h3 a',row).textContent);row.appendChild(b)});
+  $('#rgrid').addEventListener('click',function(e){var hit=e.target.closest('.go,.rc.row h3 a');if(!hit||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(hit.closest('.rc'))});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+})();
+
 /* home: search, filters, sort */
 var grid=$('#grid');if(!grid)return;
 var cards=$$('.sk',grid),data=null,state={q:'',g:'',v:'',lim:24,sig:''},PAGE=24;

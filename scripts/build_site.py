@@ -356,6 +356,23 @@ SECTIONS = [("start-and-validate", "Start and validate", "Test an idea before yo
             ("build-games-and-robots", "Build games and robots", "Prototypes you can run, tested in simulation first.")]
 
 
+STAGES = [("start", "Start and grow a business", ["start-and-validate", "launch-and-sell", "market-and-grow"]),
+          ("build", "Build a product", ["build-software", "run-in-production", "everyday-life", "design-and-brand"]),
+          ("career", "Your career and study", ["get-hired", "study-and-teach"]),
+          ("work", "Everyday work", ["work-with-data", "write-and-publish", "data-and-ml"])]
+
+def area_picker(secs):
+    """Step 1 of the browse page: the areas, grouped by what a person is trying to do. A section missing from STAGES joins the last group."""
+    by = {sid: (title, helptxt, rs) for sid, title, helptxt, rs in secs}
+    placed = {x for _, _, ids in STAGES for x in ids}
+    out = ""
+    for key, label, ids in STAGES:
+        ids = [x for x in ids if x in by] + ([x for x in by if x not in placed] if key == STAGES[-1][0] else [])
+        cards = "".join(f'<a class="area" href="#s-{x}"><b>{E(by[x][0])}</b><small>{E(by[x][1].split(". ")[0].rstrip("."))}</small><span>{len(by[x][2])} jobs</span></a>' for x in ids)
+        out += f'<div class="ag ag-{key}"><h3>{label}</h3><div>{cards}</div></div>'
+    return f'<div class="areas" data-hide-search><h2>What are you working on?</h2>{out}</div>'
+
+
 def plan_sections(autopilots):
     """Sections with fewer than 3 autopilots merge into their larger neighbour. Returns [(id, title, help, [autopilots])] and a category->section map."""
     ids = [s[0] for s in SECTIONS]; info = {s[0]: s for s in SECTIONS}
@@ -936,12 +953,12 @@ def main():
     fcards = "".join(flow_card(f) for f in flows)
     drift = "".join(f'<span><i></i>{E(o)}</span>' for o in ["pitch-deck.pptx", "launch-plan.md", "board-deck.pptx", "investor-update.pdf", "audit.md", "proposal.docx"][:6])
     chips = "".join(f'<button class="chip" type="button" aria-pressed="false">{E(t)}</button>' for t in ["Launch a product", "Investor update", "Win a client", "SEO audit", "Research paper"])
-    jump = "".join(f'<a href="#s-{sid}">{E(t)} <b>{len(rs)}</b></a>' for sid, t, _, rs in secs)
-    home = f'''<section class="hero" id="home"><div class="wrap"><h1>Pick a job. <em>AI does it with you.</em></h1>
-<div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What job do you want done?" aria-label="Search autopilots and skills" autocomplete="off"></div>
-<nav class="jump" aria-label="Jump to a section">{jump}<a href="#workflows">Workflows</a><a href="#browse">Single skills</a></nav></div></section>
+    home = f'''<nav class="views" aria-label="Browse"><a href="#autopilots" data-view="jobs">Jobs</a><a href="#workflows" data-view="workflows">Workflows</a><a href="#browse" data-view="skills">Single skills</a><a href="#install" data-view="help">Install and help</a></nav>
+<section class="hero" id="home"><div class="wrap"><h1>Pick a job. <em>AI does it with you.</em></h1>
+<div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What job do you want done?" aria-label="Search autopilots and skills" autocomplete="off"></div></div></section>
 <section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><h2 class="vh">Autopilots</h2>{SP.switching_line()}
 <p class="lead">Press <b>Copy</b> and paste into Claude or another AI that can open links. Nothing to install.</p>
+{area_picker(secs)}
 <div id="rgrid">{rsections}</div>
 {paths_h}
 <div class="empty" id="rempty" hidden>No autopilot for that yet. <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a>, or look at the single skills <a href="#list">further down</a>.</div>
