@@ -58,7 +58,8 @@
       ],
       "produces": "lead-magnet-plan.md",
       "checkpoint": true,
-      "how": "Follow the skill's SKILL.md. Write lead-magnet-plan.md: three ideas, one reasoned pick, its text outline (title, 5 to 7 sections); no PDFs or designs, say so. Prefer their questions: use each or name it left out; never rank 'most common'. No questions given: mark each idea and the pick 'untested: guessed from your description'; never say what customers ask. Use their word for customers; times only if given. No health, legal or money advice: [ADD: your own wording] if the owner is qualified, else [ADD: qualified person to approve]."
+      "how": "Follow the skill's SKILL.md. Write lead-magnet-plan.md: three ideas, one reasoned pick, its text outline (title, 5 to 7 sections); no PDFs or designs, say so. Prefer their questions: use each or name it left out; never rank 'most common'. No questions given: mark each idea and the pick 'untested: guessed from your description'; never say what customers ask. Use their word for customers; times only if given. No health, legal or money advice: [ADD: your own wording] if the owner is qualified, else [ADD: qualified person to approve].",
+      "model_tier": "standard"
     },
     {
       "id": "page",
@@ -73,7 +74,8 @@
       ],
       "produces": "signup-page-copy.md",
       "checkpoint": true,
-      "how": "Follow the skill's SKILL.md. Write signup-page-copy.md in two parts. 'Page text (paste this)': headline, three outline-only bullets, email-only box, button, 'We will email you the file; unsubscribe any time.', [ADD: privacy page link]. No counts, times, proof, urgency or internal labels. 'Notes for you (do not paste)', no bullets: do not publish until the file exists and is set to send; no email tool: [ADD: where the form sends the file]; say what a privacy page is (website-legal-pages writes one); not legal advice, get professional review; UK business: UK data-protection and email-marketing rules, else your country's."
+      "how": "Follow the skill's SKILL.md. Write signup-page-copy.md in two parts. 'Page text (paste this)': headline, three outline-only bullets, email-only box, button, 'We will email you the file; unsubscribe any time.', [ADD: privacy page link]. No counts, times, proof, urgency or internal labels. 'Notes for you (do not paste)', no bullets: do not publish until the file exists and is set to send; no email tool: [ADD: where the form sends the file]; say what a privacy page is (website-legal-pages writes one); not legal advice, get professional review; UK business: UK data-protection and email-marketing rules, else your country's.",
+      "model_tier": "standard"
     },
     {
       "id": "popup",
@@ -86,7 +88,8 @@
       ],
       "produces": "popup-text.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write popup-text.md: one headline, one line, one button, and a neutral close such as 'No thanks'. Trigger on the visitor's own action (scrolling halfway, clicking a link), once per visit. No exit-intent, cookie or tracking advice, shaming wording or fake timers. No website yet: write the text, add 'use when you have a site' and skip choosing pages. Mark other gaps [to confirm]."
+      "how": "Read the skill's SKILL.md and follow it with the inputs given. Write popup-text.md: one headline, one line, one button, and a neutral close such as 'No thanks'. Trigger on the visitor's own action (scrolling halfway, clicking a link), once per visit. No exit-intent, cookie or tracking advice, shaming wording or fake timers. No website yet: write the text, add 'use when you have a site' and skip choosing pages. Mark other gaps [to confirm].",
+      "model_tier": "standard"
     },
     {
       "id": "posts",
@@ -101,7 +104,8 @@
       ],
       "produces": "promo-posts.md",
       "checkpoint": true,
-      "how": "Follow the skill's SKILL.md. Write promo-posts.md: one line on what is ready; three posts, different angles, named channels only, earlier-file facts only ([ADD] gaps). No finished download: posts say 'coming'; first action: write the file from the outline, filling [ADD] blanks, then pick a free email service, set it to send the file, publish only the 'Page text' part, change 'coming' to 'ready' in the posts, then share its link. File finished: start at the service. Then up to six single-blank open items. Image ideas: text only."
+      "how": "Follow the skill's SKILL.md. Write promo-posts.md: one line on what is ready; three posts, different angles, named channels only, earlier-file facts only ([ADD] gaps). No finished download: posts say 'coming'; first action: write the file from the outline, filling [ADD] blanks, then pick a free email service, set it to send the file, publish only the 'Page text' part, change 'coming' to 'ready' in the posts, then share its link. File finished: start at the service. Then up to six single-blank open items. Image ideas: text only.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

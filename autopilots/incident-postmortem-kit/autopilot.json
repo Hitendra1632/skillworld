@@ -48,7 +48,8 @@
       ],
       "produces": "postmortem.md",
       "checkpoint": true,
-      "how": "Follow the skill. Third person; add no role, tool or severity. Name only the user's actors; if none, go passive ('Priya was asked for help'). State when errors began only if the user did; else write 'start not known', never began, started or 'after <deploy>' for errors. If cause_evidence is skipped or 'not yet', include the exact line 'Cause not yet confirmed'; list each given theory (and any deploy) as unconfirmed, inventing no evidence or tests. Gloss 'blameless' once. List every open question the notes leave (cause, detection, response, recovery, prevention, follow-up), not only the cause, under an 'Open questions' heading."
+      "how": "Follow the skill. Third person; add no role, tool or severity. Name only the user's actors; if none, go passive ('Priya was asked for help'). State when errors began only if the user did; else write 'start not known', never began, started or 'after <deploy>' for errors. If cause_evidence is skipped or 'not yet', include the exact line 'Cause not yet confirmed'; list each given theory (and any deploy) as unconfirmed, inventing no evidence or tests. Gloss 'blameless' once. List every open question the notes leave (cause, detection, response, recovery, prevention, follow-up), not only the cause, under an 'Open questions' heading.",
+      "model_tier": "standard"
     },
     {
       "id": "runbook",
@@ -60,7 +61,8 @@
       ],
       "produces": "runbook.md",
       "checkpoint": true,
-      "how": "Follow the skill. Sections: how to spot it, first checks, numbered fixes. Unsourced commands, dashboards, thresholds: [ADD]. Spotting: quote the first alert or report, timed; deploys only if listed; no computed intervals. Number only fixes recovery followed; if several preceded it, label 'done before recovery', add 'Which of these helped is not confirmed'. Unhelpful: 'Did not help last time'. Escalate only those asked for help, once: 'Name (was asked for help last time)', else [ADD]. Prior runbook only if given. Edit in place, re-show all; no copies."
+      "how": "Follow the skill. Sections: how to spot it, first checks, numbered fixes. Unsourced commands, dashboards, thresholds: [ADD]. Spotting: quote the first alert or report, timed; deploys only if listed; no computed intervals. Number only fixes recovery followed; if several preceded it, label 'done before recovery', add 'Which of these helped is not confirmed'. Unhelpful: 'Did not help last time'. Escalate only those asked for help, once: 'Name (was asked for help last time)', else [ADD]. Prior runbook only if given. Edit in place, re-show all; no copies.",
+      "model_tier": "standard"
     },
     {
       "id": "actions",
@@ -74,7 +76,8 @@
       ],
       "produces": "action-items.md",
       "checkpoint": true,
-      "how": "Follow the skill. Verdict line first, e.g. 'Cause not yet confirmed; action 1 looks for it.' Table: action, why, owner [to confirm], due [to confirm]; one row for every open question in the postmortem, none dropped, most urgent first; the only other rows allowed are a promised follow-up; docs to update go above the last line; invent no owners, dates or tickets. If a follow-up was promised, add '<Name> writes the follow-up [to confirm what it covers]'. End with 'Next action:' naming action 1. Closing: result line, folder, files, still open, 'Do this first: <Next action>', then exactly: 'To do that next, send: run the bug-to-fix-with-tests autopilot (find a bug's real cause and fix it with tests).' If they say yes, reply once with that exact phrase and nothing else."
+      "how": "Follow the skill. Verdict line first, e.g. 'Cause not yet confirmed; action 1 looks for it.' Table: action, why, owner [to confirm], due [to confirm]; one row for every open question in the postmortem, none dropped, most urgent first; the only other rows allowed are a promised follow-up; docs to update go above the last line; invent no owners, dates or tickets. If a follow-up was promised, add '<Name> writes the follow-up [to confirm what it covers]'. End with 'Next action:' naming action 1. Closing: result line, folder, files, still open, 'Do this first: <Next action>', then exactly: 'To do that next, send: run the bug-to-fix-with-tests autopilot (find a bug's real cause and fix it with tests).' If they say yes, reply once with that exact phrase and nothing else.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

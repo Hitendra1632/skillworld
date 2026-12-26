@@ -44,7 +44,8 @@
       ],
       "produces": "data-issues.md",
       "checkpoint": true,
-      "how": "Change no data. Open data-issues.md with '[to confirm] means I am guessing; please say yes or no.' Table of every kind of problem found, one row per kind (group alike cells), biggest effect first, none dropped: number, issue, row numbers, proposed fix, Effect if put back (code-computed signed money, units or rows; 'unknown' if blank or unreadable). Judgement items first; say if the answer changes. Below, 'Rows to leave out': each file line, reason, effect. End 'Approved choices: (awaiting approval)'. After the reply, replace that with their quoted words, update that list; re-read. In chat, say how to reply: 'yes to all', or 'yes except number 2'."
+      "how": "Change no data. Open data-issues.md with '[to confirm] means I am guessing; please say yes or no.' Table of every kind of problem found, one row per kind (group alike cells), biggest effect first, none dropped: number, issue, row numbers, proposed fix, Effect if put back (code-computed signed money, units or rows; 'unknown' if blank or unreadable). Judgement items first; say if the answer changes. Below, 'Rows to leave out': each file line, reason, effect. End 'Approved choices: (awaiting approval)'. After the reply, replace that with their quoted words, update that list; re-read. In chat, say how to reply: 'yes to all', or 'yes except number 2'.",
+      "model_tier": "standard"
     },
     {
       "id": "clean",
@@ -56,7 +57,8 @@
       ],
       "produces": "cleaned-data.csv",
       "checkpoint": false,
-      "how": "Read data-issues.md from disk first; if Approved choices is empty or still '(awaiting approval)', ask the person instead of working from memory. Apply only approved fixes; never change or delete the original. Save cleaned-data.csv with every column under the person's own names (trimmed; rename only if approved). Two decimals on money columns only; blanks stay blank. Leave out exactly the lines under 'Rows to leave out'."
+      "how": "Read data-issues.md from disk first; if Approved choices is empty or still '(awaiting approval)', ask the person instead of working from memory. Apply only approved fixes; never change or delete the original. Save cleaned-data.csv with every column under the person's own names (trimmed; rename only if approved). Two decimals on money columns only; blanks stay blank. Leave out exactly the lines under 'Rows to leave out'.",
+      "model_tier": "standard"
     },
     {
       "id": "workbook",
@@ -70,7 +72,8 @@
       ],
       "produces": "summary.xlsx",
       "checkpoint": false,
-      "how": "Sheets: cleaned data; formula totals by the columns the question needs (counts if nothing's numeric); 'Left out' with File line, original columns (from spreadsheet), why left out and Effect if put back (copied from data-issues.md, including 'unknown'). Use openpyxl/LibreOffice, else zipfile. Re-read sheet XML for misplaced cells or formulas; say 'checked for structure only'. If all fails: summary.xlsx.md starting 'SIMULATED:', with '## Left out', one '- File line N' bullet per row."
+      "how": "Sheets: cleaned data; formula totals by the columns the question needs (counts if nothing's numeric); 'Left out' with File line, original columns (from spreadsheet), why left out and Effect if put back (copied from data-issues.md, including 'unknown'). Use openpyxl/LibreOffice, else zipfile. Re-read sheet XML for misplaced cells or formulas; say 'checked for structure only'. If all fails: summary.xlsx.md starting 'SIMULATED:', with '## Left out', one '- File line N' bullet per row.",
+      "model_tier": "standard"
     },
     {
       "id": "report",
@@ -84,7 +87,8 @@
       ],
       "produces": "report.md",
       "checkpoint": false,
-      "how": "One pass, no interactive stages, about 25 lines. Line 1 answers the question (or sums up problems, if asked), flagging judgement calls. Dated data: 'in this file (1 to 7 March 2026)', never 'this week'. Source fixes; left-out rows by reason: counts, known total effect, unknowns; name rows only if 5 or fewer. State 'checked for structure' or 'No Excel file was built here.' End 'Draft for you to check before using for decisions.' Give folder path."
+      "how": "One pass, no interactive stages, about 25 lines. Line 1 answers the question (or sums up problems, if asked), flagging judgement calls. Dated data: 'in this file (1 to 7 March 2026)', never 'this week'. Source fixes; left-out rows by reason: counts, known total effect, unknowns; name rows only if 5 or fewer. State 'checked for structure' or 'No Excel file was built here.' End 'Draft for you to check before using for decisions.' Give folder path.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

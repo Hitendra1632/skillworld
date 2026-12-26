@@ -43,7 +43,8 @@
       ],
       "produces": "transcript.txt",
       "checkpoint": false,
-      "how": "A transcript given: save it as transcript.txt with every word unchanged, one speaker turn per line (join wrapped caption lines), and skip transcription. A recording only: transcribe it if the key is already set up on their computer; never ask them to paste a key. Not set up: ask for the Zoom or Meet transcript. Tell them audio goes to OpenAI and ask before sending it. No transcript possible: use their typed notes as transcript.txt, unchanged, and say in chat and the recap that quotes come from notes, not the spoken words. Unknown speakers stay 'Speaker 1'."
+      "how": "A transcript given: save it as transcript.txt with every word unchanged, one speaker turn per line (join wrapped caption lines), and skip transcription. A recording only: transcribe it if the key is already set up on their computer; never ask them to paste a key. Not set up: ask for the Zoom or Meet transcript. Tell them audio goes to OpenAI and ask before sending it. No transcript possible: use their typed notes as transcript.txt, unchanged, and say in chat and the recap that quotes come from notes, not the spoken words. Unknown speakers stay 'Speaker 1'.",
+      "model_tier": "fast"
     },
     {
       "id": "actions",
@@ -57,7 +58,8 @@
       ],
       "produces": "actions.csv",
       "checkpoint": true,
-      "how": "Ignore the skill's code planning and its tasks/plan.md, tasks/todo.md and tracker writes. actions.csv: id,action,owner,due,said_when,line,quote; ids A1, A2 and so on. List every promised action in the whole meeting. quote is copied word for word from line number 'line' of transcript.txt. Owner only if a person was named or said 'I'; else [ADD]. due is YYYY-MM-DD from meeting_date and said_when; vague ('soon', 'next sprint') or no meeting date: [ADD]. Ideas nobody took on are not actions. At the checkpoint apply their changes; a date they give gets said_when 'from you'; an action never said goes only in the recap under 'Added by you', without an id. Calendar is read only, used to check dates. No actions found: keep only the header and say so."
+      "how": "Ignore the skill's code planning and its tasks/plan.md, tasks/todo.md and tracker writes. actions.csv: id,action,owner,due,said_when,line,quote; ids A1, A2 and so on. List every promised action in the whole meeting. quote is copied word for word from line number 'line' of transcript.txt. Owner only if a person was named or said 'I'; else [ADD]. due is YYYY-MM-DD from meeting_date and said_when; vague ('soon', 'next sprint') or no meeting date: [ADD]. Ideas nobody took on are not actions. At the checkpoint apply their changes; a date they give gets said_when 'from you'; an action never said goes only in the recap under 'Added by you', without an id. Calendar is read only, used to check dates. No actions found: keep only the header and say so.",
+      "model_tier": "standard"
     },
     {
       "id": "recap",
@@ -70,7 +72,8 @@
       ],
       "produces": "meeting-recap.md",
       "checkpoint": false,
-      "how": "Aim for one page, but never drop an action to fit: decisions (only ones stated as agreed), actions table matching actions.csv, open questions, what was not decided. Skip the skill's long interview. No opinions about people."
+      "how": "Aim for one page, but never drop an action to fit: decisions (only ones stated as agreed), actions table matching actions.csv, open questions, what was not decided. Skip the skill's long interview. No opinions about people.",
+      "model_tier": "standard"
     },
     {
       "id": "drafts",
@@ -82,7 +85,8 @@
       ],
       "produces": "task-drafts.md",
       "checkpoint": true,
-      "how": "task-drafts.md: one block per action (title, owner, due, quote), headed 'Drafts, not created'. If a task tool is connected, search for likely duplicates, show the list and create only the ones the person says yes to, as drafts or in triage status, no notifications or assignment emails where that can be avoided. No yes: create nothing. Send no messages or invites. In chat, give the folder's full path; say to check meeting-recap.md, then send it themselves."
+      "how": "task-drafts.md: one block per action (title, owner, due, quote), headed 'Drafts, not created'. If a task tool is connected, search for likely duplicates, show the list and create only the ones the person says yes to, as drafts or in triage status, no notifications or assignment emails where that can be avoided. No yes: create nothing. Send no messages or invites. In chat, give the folder's full path; say to check meeting-recap.md, then send it themselves.",
+      "model_tier": "fast"
     }
   ],
   "fallbacks": {},

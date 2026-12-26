@@ -55,7 +55,8 @@
       ],
       "produces": "data-map.md",
       "checkpoint": false,
-      "how": "Organise only; skip document-type questions; no web. Columns: collected, why, who else receives it, how long kept. Only what they named; no Payment row unless they named payment or a payment company. Use their words; add no care or watering schedule or tracking. Unclear purpose: [to confirm]. Form without fields: [ADD]. Who else: [ADD] unless linked to a service; 'only to me', hedges, service without purpose: [to confirm]. Add one open point, not a row: 'Anything else you collect: [to confirm]'."
+      "how": "Organise only; skip document-type questions; no web. Columns: collected, why, who else receives it, how long kept. Only what they named; no Payment row unless they named payment or a payment company. Use their words; add no care or watering schedule or tracking. Unclear purpose: [to confirm]. Form without fields: [ADD]. Who else: [ADD] unless linked to a service; 'only to me', hedges, service without purpose: [to confirm]. Add one open point, not a row: 'Anything else you collect: [to confirm]'.",
+      "model_tier": "deep", "needs": ["long_context"]
     },
     {
       "id": "policy",
@@ -69,7 +70,8 @@
       ],
       "produces": "privacy-policy-draft.md",
       "checkpoint": true,
-      "how": "Skip web research and 3-part output. Only markers: [ADD], [to confirm]. First line: 'Draft only, not legal advice; have a lawyer review before you publish.' Only facts from data-map.md and inputs, in their words; never 'only X' or 'no one else'. Keep 'anything else you collect'. New facts from the person at a checkpoint: update data-map.md too. Add 'Where users live' and 'Children' lines (skipped/unsure: [to confirm]). No blank for withheld address. Rights: law may let them see or delete data; contact email; depends on location: [to confirm]. Gloss terms. No cookie text unless they named cookies; then their words plus [to confirm]. Last line: 'Last updated: [ADD] (date you publish)'."
+      "how": "Skip web research and 3-part output. Only markers: [ADD], [to confirm]. First line: 'Draft only, not legal advice; have a lawyer review before you publish.' Only facts from data-map.md and inputs, in their words; never 'only X' or 'no one else'. Keep 'anything else you collect'. New facts from the person at a checkpoint: update data-map.md too. Add 'Where users live' and 'Children' lines (skipped/unsure: [to confirm]). No blank for withheld address. Rights: law may let them see or delete data; contact email; depends on location: [to confirm]. Gloss terms. No cookie text unless they named cookies; then their words plus [to confirm]. Last line: 'Last updated: [ADD] (date you publish)'.",
+      "model_tier": "deep"
     },
     {
       "id": "summary",
@@ -80,7 +82,8 @@
       ],
       "produces": "plain-summary.md",
       "checkpoint": true,
-      "how": "Use the skill's rebuild-from-facts mode on the draft. Write about 10 short lines in the draft's own plain words. Add nothing the draft lacks; carry every [ADD] and [to confirm]. Never introduce a legal term the draft does not use (such as retention). Gloss a draft term customers may not know in the same line, and keep the rights line's 'depends on where you live'. Any example is labelled 'Example' and uses a different business. Show it in full."
+      "how": "Use the skill's rebuild-from-facts mode on the draft. Write about 10 short lines in the draft's own plain words. Add nothing the draft lacks; carry every [ADD] and [to confirm]. Never introduce a legal term the draft does not use (such as retention). Gloss a draft term customers may not know in the same line, and keep the rights line's 'depends on where you live'. Any example is labelled 'Example' and uses a different business. Show it in full.",
+      "model_tier": "standard"
     },
     {
       "id": "checklist",
@@ -94,7 +97,8 @@
       ],
       "produces": "lawyer-checklist.md",
       "checkpoint": true,
-      "how": "Use only the skill's legal-review and before-you-publish parts. Open 'N open points' (draft markers, not 'Last updated'). Lawyer questions first: withheld address, laws, anything else collected, rights; cookies only if cookies, analytics or ads named. Then one plain bullet per point, never '[ ]' or other bracket tags, plus 'Last updated: fill in publish date'. Where to look: from answers, else 'ask whoever built it'. End: resolved absolute output path; groups Answer now / Find out then tell me / Leave for the lawyer; last line 'Next: answer the open points here; have a lawyer review before publishing.'"
+      "how": "Use only the skill's legal-review and before-you-publish parts. Open 'N open points' (draft markers, not 'Last updated'). Lawyer questions first: withheld address, laws, anything else collected, rights; cookies only if cookies, analytics or ads named. Then one plain bullet per point, never '[ ]' or other bracket tags, plus 'Last updated: fill in publish date'. Where to look: from answers, else 'ask whoever built it'. End: resolved absolute output path; groups Answer now / Find out then tell me / Leave for the lawyer; last line 'Next: answer the open points here; have a lawyer review before publishing.'",
+      "model_tier": "deep"
     }
   ],
   "fallbacks": {

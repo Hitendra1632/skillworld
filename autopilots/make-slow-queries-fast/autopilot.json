@@ -45,7 +45,8 @@
       ],
       "produces": "plans-before.md",
       "checkpoint": true,
-      "how": "Read only: open a READ ONLY transaction with a statement timeout. Plain EXPLAIN by default. EXPLAIN ANALYZE runs the query: only for a SELECT, after a yes. Never run INSERT, UPDATE or DELETE. No database: ask for their EXPLAIN output. Label each plan Q1, Q2 with where it came from. When asking for EXPLAIN output, give the exact line to paste (EXPLAIN followed by their query, without ANALYZE) and where to run it; swap any placeholder such as ? or $1 for a real example value first. If they cannot get it, write 'no plan available' with why under that query and mark the cause [to confirm]."
+      "how": "Read only: open a READ ONLY transaction with a statement timeout. Plain EXPLAIN by default. EXPLAIN ANALYZE runs the query: only for a SELECT, after a yes. Never run INSERT, UPDATE or DELETE. No database: ask for their EXPLAIN output. Label each plan Q1, Q2 with where it came from. When asking for EXPLAIN output, give the exact line to paste (EXPLAIN followed by their query, without ANALYZE) and where to run it; swap any placeholder such as ? or $1 for a real example value first. If they cannot get it, write 'no plan available' with why under that query and mark the cause [to confirm].",
+      "model_tier": "deep"
     },
     {
       "id": "rewrite",
@@ -57,7 +58,8 @@
       ],
       "produces": "queries-after.sql",
       "checkpoint": false,
-      "how": "Keep the same columns, rows and order. Watch NULLs, duplicates from joins, and date boundaries. A query that needs no rewrite stays as it is, with a comment saying so. If a change alters results on purpose, do not make it: describe it and ask."
+      "how": "Keep the same columns, rows and order. Watch NULLs, duplicates from joins, and date boundaries. A query that needs no rewrite stays as it is, with a comment saying so. If a change alters results on purpose, do not make it: describe it and ask.",
+      "model_tier": "deep"
     },
     {
       "id": "indexes",
@@ -69,7 +71,8 @@
       ],
       "produces": "index-migration.sql",
       "checkpoint": false,
-      "how": "Write the file only, never apply it to the real database. Each index names the query it helps and its write cost, has a rollback line, and uses CONCURRENTLY where the database supports it. Check existing indexes first. No useful index: say so in a comment."
+      "how": "Write the file only, never apply it to the real database. Each index names the query it helps and its write cost, has a rollback line, and uses CONCURRENTLY where the database supports it. Check existing indexes first. No useful index: say so in a comment.",
+      "model_tier": "deep"
     },
     {
       "id": "verify",
@@ -84,7 +87,8 @@
       ],
       "produces": "plans-after.md",
       "checkpoint": false,
-      "how": "Try indexes only on the safe copy they named. Label each after plan: safe copy, real database (no index), or not measured with why. Checksum old and new results on the same sample, ordered, and show both values and row counts. A mismatch means drop that rewrite. Start plans-after.md with a plain summary per query, slowest first: cause, what changed, measured result or 'not measured', and what the person does next, including how to apply and roll back index-migration.sql (CONCURRENTLY cannot run inside a transaction)."
+      "how": "Try indexes only on the safe copy they named. Label each after plan: safe copy, real database (no index), or not measured with why. Checksum old and new results on the same sample, ordered, and show both values and row counts. A mismatch means drop that rewrite. Start plans-after.md with a plain summary per query, slowest first: cause, what changed, measured result or 'not measured', and what the person does next, including how to apply and roll back index-migration.sql (CONCURRENTLY cannot run inside a transaction).",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {},

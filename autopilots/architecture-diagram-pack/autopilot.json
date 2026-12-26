@@ -52,7 +52,8 @@
       ],
       "produces": "components.md",
       "checkpoint": true,
-      "how": "Read-only: run nothing, change nothing, skip .env and key files. Start with what you covered and did not read. Table: name exactly as in the code, file:line, one-line role. Every file, store, input or output in Calls or Data moved also gets a table row. Then Calls (A to B, file:line; from an outside actor, the receiving line), Data moved (what, from, to, file:line) and the sequence flow. Unproven ones go under [to confirm]. Stop to confirm list and flow."
+      "how": "Read-only: run nothing, change nothing, skip .env and key files. Start with what you covered and did not read. Table: name exactly as in the code, file:line, one-line role. Every file, store, input or output in Calls or Data moved also gets a table row. Then Calls (A to B, file:line; from an outside actor, the receiving line), Data moved (what, from, to, file:line) and the sequence flow. Unproven ones go under [to confirm]. Stop to confirm list and flow.",
+      "model_tier": "deep", "needs": ["long_context"]
     },
     {
       "id": "system",
@@ -64,7 +65,8 @@
       ],
       "produces": "system-diagram.html",
       "checkpoint": false,
-      "how": "Architecture type, components.md names only. One file, at most 9 nodes and 12 arrows: if there are more, keep the 9 most important for the chosen flow and list those left out beside it. Look skip, or a website you cannot open: shipped default, and say so; never guess brand colours. No font link: any brand font goes first in each font stack, then system fallbacks; state the fallback beside the files. Run the skill's self_check.py and verify_geometry.py and fix what they report."
+      "how": "Architecture type, components.md names only. One file, at most 9 nodes and 12 arrows: if there are more, keep the 9 most important for the chosen flow and list those left out beside it. Look skip, or a website you cannot open: shipped default, and say so; never guess brand colours. No font link: any brand font goes first in each font stack, then system fallbacks; state the fallback beside the files. Run the skill's self_check.py and verify_geometry.py and fix what they report.",
+      "model_tier": "standard"
     },
     {
       "id": "sequence",
@@ -76,7 +78,8 @@
       ],
       "produces": "sequence-diagram.html",
       "checkpoint": false,
-      "how": "Sequence type, for the flow chosen in components.md. Actors are components listed there, or outside actors in its Calls. Each call message is a Calls or Data moved row with file:line. A dashed return traces to the row of the call it answers, or to the return line. At most 5 actors and 12 messages; if longer, draw the first half and say where it stops. Same file checks, look and fonts as the system diagram."
+      "how": "Sequence type, for the flow chosen in components.md. Actors are components listed there, or outside actors in its Calls. Each call message is a Calls or Data moved row with file:line. A dashed return traces to the row of the call it answers, or to the return line. At most 5 actors and 12 messages; if longer, draw the first half and say where it stops. Same file checks, look and fonts as the system diagram.",
+      "model_tier": "standard"
     },
     {
       "id": "dataflow",
@@ -88,7 +91,8 @@
       ],
       "produces": "data-flow-diagram.html",
       "checkpoint": false,
-      "how": "Use the Data flow type. Lanes are layers of this project (inputs, code, stored data, outputs), not invented teams. Each node is in the components.md name column or is an outside actor or system; each file or store is also a Data moved row. A step that moves nothing is left out. At most 9 nodes and 12 arrows; list what you left out beside it. Same file checks, look and fonts as the other two. Never invent a data store: no evidence means [to confirm] and not drawn."
+      "how": "Use the Data flow type. Lanes are layers of this project (inputs, code, stored data, outputs), not invented teams. Each node is in the components.md name column or is an outside actor or system; each file or store is also a Data moved row. A step that moves nothing is left out. At most 9 nodes and 12 arrows; list what you left out beside it. Same file checks, look and fonts as the other two. Never invent a data store: no evidence means [to confirm] and not drawn.",
+      "model_tier": "standard"
     },
     {
       "id": "names",
@@ -103,7 +107,8 @@
       ],
       "produces": "name-check.md",
       "checkpoint": false,
-      "how": "For each node and actor label in the three HTML files, run grep -rnF --exclude-dir=architecture-diagram-pack-output --exclude-dir=.git --exclude='.env*' --exclude='*.pem' --exclude='*.key' -- \"<label>\" <project_path> (use your output folder's name). Record file:line, a matching file or folder path (find), or MISSING; output-folder hits never count. Actors or external systems not in code go under 'Outside the code' with a reason. Fix or delete MISSING ones, re-check. List components left out of the system diagram. End: total, found, outside, missing (expect 0)."
+      "how": "For each node and actor label in the three HTML files, run grep -rnF --exclude-dir=architecture-diagram-pack-output --exclude-dir=.git --exclude='.env*' --exclude='*.pem' --exclude='*.key' -- \"<label>\" <project_path> (use your output folder's name). Record file:line, a matching file or folder path (find), or MISSING; output-folder hits never count. Actors or external systems not in code go under 'Outside the code' with a reason. Fix or delete MISSING ones, re-check. List components left out of the system diagram. End: total, found, outside, missing (expect 0).",
+      "model_tier": "standard"
     },
     {
       "id": "export",
@@ -117,7 +122,8 @@
       ],
       "produces": "diagrams-png/",
       "checkpoint": false,
-      "how": "Run python3 -c \"import playwright\" first. If it fails, show the skill's exact message, stop, and ask the person to set it up (never install it yourself); offer export_svg.py meanwhile, which needs no browser, and say the job is not done without PNGs. Otherwise run the skill's export_png.py on each file into diagrams-png/, same base names, scale 2. Never create PNGs any other way and never invent one."
+      "how": "Run python3 -c \"import playwright\" first. If it fails, show the skill's exact message, stop, and ask the person to set it up (never install it yourself); offer export_svg.py meanwhile, which needs no browser, and say the job is not done without PNGs. Otherwise run the skill's export_png.py on each file into diagrams-png/, same base names, scale 2. Never create PNGs any other way and never invent one.",
+      "model_tier": "fast"
     }
   ],
   "fallbacks": {

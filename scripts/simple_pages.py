@@ -71,6 +71,14 @@ def tested(slug, platform_id):
     return best
 
 
+def switching_line():
+    """The model-switching promise, only for apps where it was really tried (models.json). Empty when none was."""
+    tried = [x["name"] for x in J("models.json")["platforms"] if x.get("tested")]
+    if not tried: return ""
+    return (f'<p class="switching"><b>Picks the right AI model for you.</b> Tested in {E(" and ".join(tried))}. '
+            "In every other app it uses the model you're already on.</p>")
+
+
 def support_table(slug, code=False, upload=True):
     ps = platforms(); rows = ""
     for pid, label in SUPPORT_ROWS:
@@ -183,4 +191,4 @@ def autopilot_top(rc, job, root):
             f'{what}'
             f'<h2>Watch how it goes</h2><div class="replay" data-replay><p><span class="ui">Example run</span>, about 30 seconds. '
             f'<button type="button" class="btn ghost" data-play aria-pressed="false">Play</button></p><ol>{chat}</ol></div>'
-            f'<p><a class="btn main" href="{root}?job={rc["slug"]}#ai">Start this job</a></p>{support_table(rc["slug"], rc["audience"] == "developer", upload)}')
+            f'<p><a class="btn main" href="{root}?job={rc["slug"]}#ai">Start this job</a></p>{switching_line()}{support_table(rc["slug"], rc["audience"] == "developer", upload)}')

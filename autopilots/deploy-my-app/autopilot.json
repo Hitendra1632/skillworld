@@ -50,7 +50,8 @@
       ],
       "produces": "deploy-config.md",
       "checkpoint": true,
-      "how": "Show the proposed settings and wait for a yes before adding them to CLAUDE.md. Fields: platform, project type, preview and production address (or [to confirm]), deploy command, health check, merge method. Skill helpers not installed: do the steps by hand. Never open accounts, accept terms or choose a paid plan; the person does. Never print a secret value."
+      "how": "Show the proposed settings and wait for a yes before adding them to CLAUDE.md. Fields: platform, project type, preview and production address (or [to confirm]), deploy command, health check, merge method. Skill helpers not installed: do the steps by hand. Never open accounts, accept terms or choose a paid plan; the person does. Never print a secret value.",
+      "model_tier": "standard"
     },
     {
       "id": "pipeline",
@@ -64,7 +65,8 @@
       ],
       "produces": "ci.yml",
       "checkpoint": false,
-      "how": "GitHub Actions unless they use something else. Least permissions; production deploy only from the main branch behind a manual approval; secrets only as ${{ secrets.NAME }} references. Lint with actionlint if installed, else parse as YAML and check each job has runs-on and steps, and say which was used. Copy into the repo and push only after a yes."
+      "how": "GitHub Actions unless they use something else. Least permissions; production deploy only from the main branch behind a manual approval; secrets only as ${{ secrets.NAME }} references. Lint with actionlint if installed, else parse as YAML and check each job has runs-on and steps, and say which was used. Copy into the repo and push only after a yes.",
+      "model_tier": "standard"
     },
     {
       "id": "health",
@@ -78,7 +80,8 @@
       ],
       "produces": "health-and-logging.md",
       "checkpoint": true,
-      "how": "Add the smallest health endpoint (show the diff, wait for a yes before editing their code). Start the app locally and record the request and the answer. If it cannot start (such as a missing setting), say which setting name and write 'Not run'; never ask for the value. Logs never include secrets or personal data. Alerts: say what to set up; create nothing in their tools without a yes."
+      "how": "Add the smallest health endpoint (show the diff, wait for a yes before editing their code). Start the app locally and record the request and the answer. If it cannot start (such as a missing setting), say which setting name and write 'Not run'; never ask for the value. Logs never include secrets or personal data. Alerts: say what to set up; create nothing in their tools without a yes.",
+      "model_tier": "standard"
     },
     {
       "id": "rollback",
@@ -91,7 +94,8 @@
       ],
       "produces": "rollback.md",
       "checkpoint": true,
-      "how": "Give the exact command for their host, checked against its current docs or CLI help. Try it on a preview (only after a yes for each deploy and each rollback). No host access: rehearse locally with two versions and label it 'local rehearsal, host command not tested'. Start a section '## Tested' with the commands run and the health answers before and after, or '## Not tested' with the reason. Say what a rollback does not undo (database changes). Never roll back production."
+      "how": "Give the exact command for their host, checked against its current docs or CLI help. Try it on a preview (only after a yes for each deploy and each rollback). No host access: rehearse locally with two versions and label it 'local rehearsal, host command not tested'. Start a section '## Tested' with the commands run and the health answers before and after, or '## Not tested' with the reason. Say what a rollback does not undo (database changes). Never roll back production.",
+      "model_tier": "standard"
     },
     {
       "id": "watch",
@@ -104,7 +108,8 @@
       ],
       "produces": "watch-report.md",
       "checkpoint": false,
-      "how": "Only an address the person gave or that this run deployed. Request the health check and main page several times; record time, status and response time; check the browser console if a browser tool exists. No deployed address: watch the local run and label it so. List every deploy made in this run (preview, local or production, with the yes given), or 'none'. End with the ci.yml check used and 'Do next': numbered steps left to the person (hosting account, where to type each secret value, putting ci.yml in .github/workflows/). Never claim monitoring continues after this session."
+      "how": "Only an address the person gave or that this run deployed. Request the health check and main page several times; record time, status and response time; check the browser console if a browser tool exists. No deployed address: watch the local run and label it so. List every deploy made in this run (preview, local or production, with the yes given), or 'none'. End with the ci.yml check used and 'Do next': numbered steps left to the person (hosting account, where to type each secret value, putting ci.yml in .github/workflows/). Never claim monitoring continues after this session.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

@@ -42,7 +42,8 @@
       ],
       "produces": "your-facts.md",
       "checkpoint": false,
-      "how": "Copy the resume and extra facts into your-facts.md unchanged, numbering each line (F1, F2...). Add nothing."
+      "how": "Copy the resume and extra facts into your-facts.md unchanged, numbering each line (F1, F2...). Add nothing.",
+      "model_tier": "fast"
     },
     {
       "id": "match",
@@ -54,7 +55,8 @@
       ],
       "produces": "job-match.md",
       "checkpoint": true,
-      "how": "One table row per requirement: the requirement in the post's words, must or nice, met / partly / missing, and the F-lines that show it. A met or partly row without an F-line becomes missing. Give no match percentage or chance of an interview, and no verdict about the company. Then ask once whether they have experience for any missing item; add only what they state to your-facts.md. Pause."
+      "how": "One table row per requirement: the requirement in the post's words, must or nice, met / partly / missing, and the F-lines that show it. A met or partly row without an F-line becomes missing. Give no match percentage or chance of an interview, and no verdict about the company. Then ask once whether they have experience for any missing item; add only what they state to your-facts.md. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "resume",
@@ -67,7 +69,8 @@
       ],
       "produces": "resume-tailored.md",
       "checkpoint": true,
-      "how": "These rules override the skill's examples. You may reorder, cut and reword. Never add or change an employer, job title, date, degree, certificate, number, tool or responsibility. Use a word from the job post only where an F-line shows the same thing. Missing items stay out. Unknown details stay [ADD: ...]. Show the full file and pause."
+      "how": "These rules override the skill's examples. You may reorder, cut and reword. Never add or change an employer, job title, date, degree, certificate, number, tool or responsibility. Use a word from the job post only where an F-line shows the same thing. Missing items stay out. Unknown details stay [ADD: ...]. Show the full file and pause.",
+      "model_tier": "standard"
     },
     {
       "id": "letter",
@@ -80,7 +83,8 @@
       ],
       "produces": "cover-letter.md",
       "checkpoint": false,
-      "how": "150 to 350 words, plain voice, two or three matched requirements with their real examples. These rules override the skill's templates: no invented numbers, company research, contacts or enthusiasm about things they did not mention; no claim of a missing item. Unknown names stay [ADD: ...]. If they ask for a letter outside 150 to 350 words, say why it stays in that range."
+      "how": "150 to 350 words, plain voice, two or three matched requirements with their real examples. These rules override the skill's templates: no invented numbers, company research, contacts or enthusiasm about things they did not mention; no claim of a missing item. Unknown names stay [ADD: ...]. If they ask for a letter outside 150 to 350 words, say why it stays in that range.",
+      "model_tier": "standard"
     },
     {
       "id": "claims",
@@ -93,7 +97,8 @@
       ],
       "produces": "claims-check.md",
       "checkpoint": true,
-      "how": "A table: each bullet or claim sentence in the resume and letter, the F-line quoted, and 'supported' or 'removed'. Remove anything unsupported from the files first. End with the [ADD] items left and say they send the application themselves."
+      "how": "A table: each bullet or claim sentence in the resume and letter, the F-line quoted, and 'supported' or 'removed'. Remove anything unsupported from the files first. End with the [ADD] items left and say they send the application themselves.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

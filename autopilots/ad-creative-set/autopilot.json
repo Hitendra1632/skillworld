@@ -74,7 +74,8 @@
       ],
       "produces": "product-context.md",
       "checkpoint": true,
-      "how": "Write product-context.md in the output folder from the inputs only; never mention codebases or skill defaults. Top line: '[to confirm] = only you can fill this in, later'; use that mark only where the owner gave nothing. Keep the owner's audience, price and product words; add no eco, natural, reusable or similar word. One line per skipped optional ('Brand notes: skipped'). Ask about currency only if a price was given. Unless customer_words is 'none', add 'What makes it different: [to confirm] - from step 2'."
+      "how": "Write product-context.md in the output folder from the inputs only; never mention codebases or skill defaults. Top line: '[to confirm] = only you can fill this in, later'; use that mark only where the owner gave nothing. Keep the owner's audience, price and product words; add no eco, natural, reusable or similar word. One line per skipped optional ('Brand notes: skipped'). Ask about currency only if a price was given. Unless customer_words is 'none', add 'What makes it different: [to confirm] - from step 2'.",
+      "model_tier": "standard"
     },
     {
       "id": "language",
@@ -86,7 +87,8 @@
       ],
       "produces": "customer-language.md",
       "checkpoint": false,
-      "how": "If customer_words is 'none': write that no quotes were given, remove any difference line from product-context.md, ask nothing. Otherwise use only the pasted words: quote verbatim as Q1, Q2...; add no feeling or gender; under 5 quotes, call conclusions thin. Tag each 'usable', 'price: use product part only' or 'complaint: not for ads'. Offer 2-4 'One customer says...' difference lines, checking who does what. Ask once to approve them; approved lines replace the blank, otherwise remove that line."
+      "how": "If customer_words is 'none': write that no quotes were given, remove any difference line from product-context.md, ask nothing. Otherwise use only the pasted words: quote verbatim as Q1, Q2...; add no feeling or gender; under 5 quotes, call conclusions thin. Tag each 'usable', 'price: use product part only' or 'complaint: not for ads'. Offer 2-4 'One customer says...' difference lines, checking who does what. Ask once to approve them; approved lines replace the blank, otherwise remove that line.",
+      "model_tier": "standard"
     },
     {
       "id": "ads",
@@ -102,7 +104,8 @@
       ],
       "produces": "ad-angles-and-copy.md",
       "checkpoint": true,
-      "how": "Mode 1. Open with a 5-line summary (angle, source, strongest line) and 'Run today:' one ad without customer words. Label each field 'Platform field: text' (e.g. 'Meta headline: ...'), chosen platforms only. Limits, counted by script: Meta main text/headline/description 125/40/30; Google headline/description 30/90; LinkedIn intro/headline/description 150/70/100; TikTok ad text 80. Sections: 'Use today' (owner-stated facts only, no Q numbers); 'Ready to use' (quote authors agreed); 'After permission' (not agreed; skipped permission counts as not asked). Never put an unknown author's quote in any ad. Offer facts in at most 2 angles; add no unstated claim. If After permission has ads, end with: 'Hello, you wrote \"[their exact words]\". May we use those words in a [chosen platforms] ad for our [product]? We would show them with your first name / with no name. Reply yes or no.' Fill every bracket, one message per person. With 'none': Use today only, marked untested ideas."
+      "how": "Mode 1. Open with a 5-line summary (angle, source, strongest line) and 'Run today:' one ad without customer words. Label each field 'Platform field: text' (e.g. 'Meta headline: ...'), chosen platforms only. Limits, counted by script: Meta main text/headline/description 125/40/30; Google headline/description 30/90; LinkedIn intro/headline/description 150/70/100; TikTok ad text 80. Sections: 'Use today' (owner-stated facts only, no Q numbers); 'Ready to use' (quote authors agreed); 'After permission' (not agreed; skipped permission counts as not asked). Never put an unknown author's quote in any ad. Offer facts in at most 2 angles; add no unstated claim. If After permission has ads, end with: 'Hello, you wrote \"[their exact words]\". May we use those words in a [chosen platforms] ad for our [product]? We would show them with your first name / with no name. Reply yes or no.' Fill every bracket, one message per person. With 'none': Use today only, marked untested ideas.",
+      "model_tier": "standard"
     },
     {
       "id": "pictures",
@@ -114,7 +117,8 @@
       ],
       "produces": "image-briefs.md",
       "checkpoint": false,
-      "how": "Briefs only (subject, setting, text on image, size, avoid): generate no images, ask for no keys. In chat give one line (path, brief count), then go to step 5. Count picture-text words by script. 'No-quote text' comes from a Use today ad. Only angles citing a quote also get 'quote text', an exact fragment, marked 'needs permission' unless agreed; its picture must show that quote. Use today settings use owner-stated facts only. Merge or flag duplicate scenes. Skipped brand_notes: 'Palette: skipped, no colour named'."
+      "how": "Briefs only (subject, setting, text on image, size, avoid): generate no images, ask for no keys. In chat give one line (path, brief count), then go to step 5. Count picture-text words by script. 'No-quote text' comes from a Use today ad. Only angles citing a quote also get 'quote text', an exact fragment, marked 'needs permission' unless agreed; its picture must show that quote. Use today settings use owner-stated facts only. Merge or flag duplicate scenes. Skipped brand_notes: 'Palette: skipped, no colour named'.",
+      "model_tier": "standard"
     },
     {
       "id": "polish",
@@ -127,7 +131,8 @@
       ],
       "produces": "ad-set-final.md",
       "checkpoint": true,
-      "how": "ad-set-final.md, in order, omitting empty sections: Do not publish until, Use today, Ready to use, After permission, permission message, Changed lines. Keep 'Platform field: text' labels. The first section is the only list of open items: 'Must do' permission (unagreed Q numbers, how many people; an unknown author's quote stays off), or 'nothing needed for quote permission'; then 'Only if you want them', one line per skipped input. Delete unsourced descriptive words, purposes and buyer actions from non-quote lines, naming each in Changed lines. Tighten, recount, drop descriptions under 10 characters. Then send a new chat message (overrides rule 4) starting exactly 'Do not publish until': that list, the Use today and Ready to use ads, any permission message, Changed lines, absolute folder path. Never call the set ready while pictures are briefs. One 'Next:' line: 'take one clear photo of your product for the first picture', adding 'then send the permission message to <Q numbers>' only if someone needs asking. Use 'Also useful:' (not 'Next, you could run') for at most one autopilot suggestion (brand-kit only if brand_notes given)."
+      "how": "ad-set-final.md, in order, omitting empty sections: Do not publish until, Use today, Ready to use, After permission, permission message, Changed lines. Keep 'Platform field: text' labels. The first section is the only list of open items: 'Must do' permission (unagreed Q numbers, how many people; an unknown author's quote stays off), or 'nothing needed for quote permission'; then 'Only if you want them', one line per skipped input. Delete unsourced descriptive words, purposes and buyer actions from non-quote lines, naming each in Changed lines. Tighten, recount, drop descriptions under 10 characters. Then send a new chat message (overrides rule 4) starting exactly 'Do not publish until': that list, the Use today and Ready to use ads, any permission message, Changed lines, absolute folder path. Never call the set ready while pictures are briefs. One 'Next:' line: 'take one clear photo of your product for the first picture', adding 'then send the permission message to <Q numbers>' only if someone needs asking. Use 'Also useful:' (not 'Next, you could run') for at most one autopilot suggestion (brand-kit only if brand_notes given).",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

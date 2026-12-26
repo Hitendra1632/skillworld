@@ -57,7 +57,8 @@
       ],
       "produces": "role-brief.md",
       "checkpoint": true,
-      "how": "Ask at most three questions, one at a time, each with your guess. If skipped, mark the guess [to confirm]. Write duties, who they report to, and two or three day-30 goals. Keep given facts separate from proposals. Pause for approval."
+      "how": "Ask at most three questions, one at a time, each with your guess. If skipped, mark the guess [to confirm]. Write duties, who they report to, and two or three day-30 goals. Keep given facts separate from proposals. Pause for approval.",
+      "model_tier": "standard"
     },
     {
       "id": "plan",
@@ -68,7 +69,8 @@
       ],
       "produces": "30-day-plan.md",
       "checkpoint": true,
-      "how": "Use this for people, not code; write only 30-day-plan.md. Headings: Before day 1, Day 1, Week 1, Week 2, Weeks 3 to 4, Day 30 check. Each task has an owner and a plain sign it is done. Unknown names become [NAME]. Keep week 1 light. Pause."
+      "how": "Use this for people, not code; write only 30-day-plan.md. Headings: Before day 1, Day 1, Week 1, Week 2, Weeks 3 to 4, Day 30 check. Each task has an owner and a plain sign it is done. Unknown names become [NAME]. Keep week 1 light. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "checklist",
@@ -80,7 +82,8 @@
       ],
       "produces": "checklist.csv",
       "checkpoint": false,
-      "how": "A CSV with columns: when, task, owner, done. One row or more per plan section, done left empty. Add account and equipment rows; unlisted tools are [to confirm]. Never put passwords in the file. No formulas needed."
+      "how": "A CSV with columns: when, task, owner, done. One row or more per plan section, done left empty. Add account and equipment rows; unlisted tools are [to confirm]. Never put passwords in the file. No formulas needed.",
+      "model_tier": "fast"
     },
     {
       "id": "welcome",
@@ -92,7 +95,8 @@
       ],
       "produces": "welcome-message.md",
       "checkpoint": false,
-      "how": "Under 150 words: greeting, what day 1 looks like, who to ask, what to bring (only if the person said; else [to confirm]). Use [NAME], [DATE] and [TIME] where unknown. No promises about pay, promotion or perks. The person sends it themselves."
+      "how": "Under 150 words: greeting, what day 1 looks like, who to ask, what to bring (only if the person said; else [to confirm]). Use [NAME], [DATE] and [TIME] where unknown. No promises about pay, promotion or perks. The person sends it themselves.",
+      "model_tier": "standard"
     },
     {
       "id": "faq",
@@ -105,7 +109,8 @@
       ],
       "produces": "faq.md",
       "checkpoint": false,
-      "how": "Write in one pass, no interview stages. 8 to 12 questions. Answer only from what the person said; otherwise write [to confirm] and who should decide. Never invent policy on pay, leave, contracts or law; suggest checking local rules."
+      "how": "Write in one pass, no interview stages. 8 to 12 questions. Answer only from what the person said; otherwise write [to confirm] and who should decide. Never invent policy on pay, leave, contracts or law; suggest checking local rules.",
+      "model_tier": "standard"
     },
     {
       "id": "edit",
@@ -119,7 +124,8 @@
       ],
       "produces": "edit-notes.md",
       "checkpoint": false,
-      "how": "Light point edits in all four files: plain words, short sentences, matching names, dates and task owners. Add no new facts. Keep every [to confirm], [NAME] and [DATE]. List the changes in edit-notes.md."
+      "how": "Light point edits in all four files: plain words, short sentences, matching names, dates and task owners. Add no new facts. Keep every [to confirm], [NAME] and [DATE]. List the changes in edit-notes.md.",
+      "model_tier": "standard"
     },
     {
       "id": "next",
@@ -132,7 +138,8 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "Write in one pass. Headings: How this works, Now, Today, Every week, If something slips. List every [to confirm] to fill in, which file to open, and a 20-minute weekly check-in with three questions. The person sends messages and creates accounts themselves. Say that checklist.csv opens in Excel or Google Sheets."
+      "how": "Write in one pass. Headings: How this works, Now, Today, Every week, If something slips. List every [to confirm] to fill in, which file to open, and a 20-minute weekly check-in with three questions. The person sends messages and creates accounts themselves. Say that checklist.csv opens in Excel or Google Sheets.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

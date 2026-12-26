@@ -48,7 +48,8 @@
       ],
       "produces": "api-notes.md",
       "checkpoint": true,
-      "how": "Do not change code. Before running anything, record each source file's shasum under 'Source checksums' in api-notes.md. Check the language runs here; if not, say so: examples will be [not run]. Table each public function, returns and errors (type errors for every parameter). Number inconsistencies Q1, Q2..., each Bug or Design choice. Report missing named functions. At the checkpoint paste the full table and list, ask what is wrong, apply, re-show. No approval or test wording in the file."
+      "how": "Do not change code. Before running anything, record each source file's shasum under 'Source checksums' in api-notes.md. Check the language runs here; if not, say so: examples will be [not run]. Table each public function, returns and errors (type errors for every parameter). Number inconsistencies Q1, Q2..., each Bug or Design choice. Report missing named functions. At the checkpoint paste the full table and list, ask what is wrong, apply, re-show. No approval or test wording in the file.",
+      "model_tier": "standard"
     },
     {
       "id": "reference",
@@ -61,7 +62,8 @@
       ],
       "produces": "api-reference.md",
       "checkpoint": false,
-      "how": "Write only api-reference.md. Each function: a '## name(params)' heading (no backticks), an example, one line starting 'Errors:'. '## Known quirks' keeps every Q ID. Run examples on a scratch copy with test data, no real credentials or network. Never run one touching real data or outside services; put '[not run: reason]' above it, also if code cannot run. Catch expected errors (try/except) and print the type. Blank audience: write 'For developers who have not read the code'; invent no team. Give every public function its full section, however many."
+      "how": "Write only api-reference.md. Each function: a '## name(params)' heading (no backticks), an example, one line starting 'Errors:'. '## Known quirks' keeps every Q ID. Run examples on a scratch copy with test data, no real credentials or network. Never run one touching real data or outside services; put '[not run: reason]' above it, also if code cannot run. Catch expected errors (try/except) and print the type. Blank audience: write 'For developers who have not read the code'; invent no team. Give every public function its full section, however many.",
+      "model_tier": "standard"
     },
     {
       "id": "ai-version",
@@ -75,7 +77,8 @@
       ],
       "produces": "api-reference-hads.md",
       "checkpoint": false,
-      "how": "Skip if compact_version is no. Add no new claims; cite api-notes.md and the code. Title: module name. Version from the code, else '**Version** [to confirm]' and tell the person. Keep the AI manifest. Tags stand alone, content below, with Q ID. '**[BUG] title**': symptom, cause, fix, 'checked on a copy' (really run it). Design choices and untestable fixes: '**[?]**' with [to confirm], fix not run. One example per function, keeping [not run] marks. Explain omitted Q IDs."
+      "how": "Skip if compact_version is no. Add no new claims; cite api-notes.md and the code. Title: module name. Version from the code, else '**Version** [to confirm]' and tell the person. Keep the AI manifest. Tags stand alone, content below, with Q ID. '**[BUG] title**': symptom, cause, fix, 'checked on a copy' (really run it). Design choices and untestable fixes: '**[?]**' with [to confirm], fix not run. One example per function, keeping [not run] marks. Explain omitted Q IDs.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

@@ -54,7 +54,8 @@
       ],
       "produces": "interview-script.md",
       "checkpoint": true,
-      "how": "Write interview-script.md: 'Call length: <call_length or 30> minutes (N questions plus opening and follow-ups)', no other total. Opening: not selling, '[recording question: to confirm]'. 8-10 numbered, one-ask, non-leading questions on past behaviour; include who-else; last 'anything I should have asked?'. Mark doubt tests. Tag non-input topics '[added by me: keep or cut?]' (not opening, where-it-came-in, who-else, anything-else). Checkpoint: keep/cut (silence keeps); recording no/unsure deletes line; length under 20 or over 45: say 8-10 fit 20-30, ask which. Then strip tags, refill to 8 from inputs, end with unnumbered 'Extra topics you approved: <topics>' if any."
+      "how": "Write interview-script.md: 'Call length: <call_length or 30> minutes (N questions plus opening and follow-ups)', no other total. Opening: not selling, '[recording question: to confirm]'. 8-10 numbered, one-ask, non-leading questions on past behaviour; include who-else; last 'anything I should have asked?'. Mark doubt tests. Tag non-input topics '[added by me: keep or cut?]' (not opening, where-it-came-in, who-else, anything-else). Checkpoint: keep/cut (silence keeps); recording no/unsure deletes line; length under 20 or over 45: say 8-10 fit 20-30, ask which. Then strip tags, refill to 8 from inputs, end with unnumbered 'Extra topics you approved: <topics>' if any.",
+      "model_tier": "standard"
     },
     {
       "id": "invite",
@@ -68,7 +69,8 @@
       ],
       "produces": "outreach-message.md",
       "checkpoint": true,
-      "how": "Write outreach-message.md: one email, one short DM to [NAME], signed [YOUR NAME], both using the script's 'Call length' and ending 'If you prefer, I can send a short written version instead.' Then numbered places (up to 5; 1 to 3 if skipped) to reach 10 people, each with how to ask. Audience wording only from who_to_talk_to; no pitch, gift or 'research study'. Unnamed groups: '[group name: to confirm]'. Places skipped: start with 5 people they know, friend introductions, ask which groups they belong to."
+      "how": "Write outreach-message.md: one email, one short DM to [NAME], signed [YOUR NAME], both using the script's 'Call length' and ending 'If you prefer, I can send a short written version instead.' Then numbered places (up to 5; 1 to 3 if skipped) to reach 10 people, each with how to ask. Audience wording only from who_to_talk_to; no pitch, gift or 'research study'. Unnamed groups: '[group name: to confirm]'. Places skipped: start with 5 people they know, friend introductions, ask which groups they belong to.",
+      "model_tier": "standard"
     },
     {
       "id": "notes",
@@ -81,7 +83,8 @@
       ],
       "produces": "notes-template.md",
       "checkpoint": false,
-      "how": "Write notes-template.md from the skill's interview guide. One block per numbered script question, same order: number, short title in the user's words, 3 lines holding only '.', then 'Quote: ____'. The who-else block has only 'Name / how to reach: ____'. At most 60 lines, no blank lines between blocks; shorten titles, never writing space; no other blocks. Add 'Recorded with permission: yes / no' only if the script keeps recording. Tell them each '.' is a line to write on."
+      "how": "Write notes-template.md from the skill's interview guide. One block per numbered script question, same order: number, short title in the user's words, 3 lines holding only '.', then 'Quote: ____'. The who-else block has only 'Name / how to reach: ____'. At most 60 lines, no blank lines between blocks; shorten titles, never writing space; no other blocks. Add 'Recorded with permission: yes / no' only if the script keeps recording. Tell them each '.' is a line to write on.",
+      "model_tier": "fast"
     },
     {
       "id": "questionnaire",
@@ -94,7 +97,8 @@
       ],
       "produces": "followup-questionnaire.md",
       "checkpoint": true,
-      "how": "Follow to-questionnaire's SKILL.md (no interview or publishing). followup-questionnaire.md: Purpose, From [YOUR NAME], To, [DATE], How your answers will be used [YOUR PRIVACY NOTE]; 5-6 numbered one-ask questions from the script, same order, answer stubs, no examples or 'anything else?'; how to return. Script numbers only under '## For you only: delete this section before sending'. Checkpoint: show it and the notes sheet in full. End with folder path, blanks to fill, first action: message 5 people, then book 3 calls."
+      "how": "Follow to-questionnaire's SKILL.md (no interview or publishing). followup-questionnaire.md: Purpose, From [YOUR NAME], To, [DATE], How your answers will be used [YOUR PRIVACY NOTE]; 5-6 numbered one-ask questions from the script, same order, answer stubs, no examples or 'anything else?'; how to return. Script numbers only under '## For you only: delete this section before sending'. Checkpoint: show it and the notes sheet in full. End with folder path, blanks to fill, first action: message 5 people, then book 3 calls.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

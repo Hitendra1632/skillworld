@@ -57,7 +57,8 @@
       ],
       "produces": "sources.md",
       "checkpoint": false,
-      "how": "End sources.md with 'Your answers (verbatim)': every answer word for word. Run 3+ queries (their words; outcome and group; before-and-after) in OpenAlex or Crossref, plus ERIC (https://api.ies.ed.gov/eric/?format=json&search=<terms>). List every relevant study, nulls included, with full abstract, authors and journal (Crossref by DOI). No abstract: try Crossref, then ERIC search=title:<title>; log both. Offline: start 'SIMULATED: no live search was run', list queries to run and only pasted sources. Never invent a study. Never assume a country."
+      "how": "End sources.md with 'Your answers (verbatim)': every answer word for word. Run 3+ queries (their words; outcome and group; before-and-after) in OpenAlex or Crossref, plus ERIC (https://api.ies.ed.gov/eric/?format=json&search=<terms>). List every relevant study, nulls included, with full abstract, authors and journal (Crossref by DOI). No abstract: try Crossref, then ERIC search=title:<title>; log both. Offline: start 'SIMULATED: no live search was run', list queries to run and only pasted sources. Never invent a study. Never assume a country.",
+      "model_tier": "standard"
     },
     {
       "id": "review",
@@ -71,7 +72,8 @@
       ],
       "produces": "literature-review.md",
       "checkpoint": true,
-      "how": "Cite only sources.md; explain omissions. Give each one line with every direction and limit in its abstract; later files paste it word for word. Count only studies saying the whole group got the intervention. Gloss terms used. Tag inferences [to confirm]. No studies: say review not done; ask for sources; else continue citing none. Checkpoint: quote their claim sentence and a less-sure version; ask which to keep. Say 'after \"I think\"' only if written. Append answer to 'Your answers'."
+      "how": "Cite only sources.md; explain omissions. Give each one line with every direction and limit in its abstract; later files paste it word for word. Count only studies saying the whole group got the intervention. Gloss terms used. Tag inferences [to confirm]. No studies: say review not done; ask for sources; else continue citing none. Checkpoint: quote their claim sentence and a less-sure version; ask which to keep. Say 'after \"I think\"' only if written. Append answer to 'Your answers'.",
+      "model_tier": "deep", "needs": ["long_context"]
     },
     {
       "id": "polish",
@@ -84,7 +86,8 @@
       ],
       "produces": "polished-draft.md",
       "checkpoint": false,
-      "how": "Say how you adapted this computer-science skill. Use their sentences and answers in their exact words, hedges included; add no fact, number, name, citation, method or qualifier. Mark gaps [ADD] (they supply), [to confirm] (no source) or [TO FILL] (missing reference/number); title: [ADD: title]. Under about 300 words, call it a cleanup and list what to add. If they chose less sure, apply the step-2 wording. No notes in the manuscript; give grep -o tag counts."
+      "how": "Say how you adapted this computer-science skill. Use their sentences and answers in their exact words, hedges included; add no fact, number, name, citation, method or qualifier. Mark gaps [ADD] (they supply), [to confirm] (no source) or [TO FILL] (missing reference/number); title: [ADD: title]. Under about 300 words, call it a cleanup and list what to add. If they chose less sure, apply the step-2 wording. No notes in the manuscript; give grep -o tag counts.",
+      "model_tier": "standard", "needs": ["long_context"]
     },
     {
       "id": "critique",
@@ -98,7 +101,8 @@
       ],
       "produces": "critique.md",
       "checkpoint": true,
-      "how": "Developmental feedback, no scores; name skipped skill checks. Include a 'Check against your original' table (every difference from 'Your answers' in sources.md), grep -o tag counts, a short claim-evidence map, and uncited or conflicting studies in their exact review lines. Name gaps; never praise the design. Checkpoint: ask what to change, or go ahead. After any change to polished-draft.md, append their words to 'Your answers', rerun the counts and update the table before the talk step. No answer: do not say it was approved. List every real weakness, most serious first, each with what to do about it."
+      "how": "Developmental feedback, no scores; name skipped skill checks. Include a 'Check against your original' table (every difference from 'Your answers' in sources.md), grep -o tag counts, a short claim-evidence map, and uncited or conflicting studies in their exact review lines. Name gaps; never praise the design. Checkpoint: ask what to change, or go ahead. After any change to polished-draft.md, append their words to 'Your answers', rerun the counts and update the table before the talk step. No answer: do not say it was approved. List every real weakness, most serious first, each with what to do about it.",
+      "model_tier": "deep"
     },
     {
       "id": "talk",
@@ -113,7 +117,8 @@
       ],
       "produces": "talk-slides.pptx",
       "checkpoint": false,
-      "how": "Say how you adapted this machine-learning skill. Notes cap: talk_minutes (else 8) x 130 words; never stretch, and state the actual running time and why if shorter. Use polished-draft.md sentences, plus the topic on slide 1 and exact review lines on one 'Related studies' slide or in notes. Keep hedges. Slide 1 title: [ADD: title]. Test 'import pptx' from an empty folder; if it fails, write talk-slides.md, first line 'SIMULATED slides outline, replaces talk-slides.pptx', for any slide app."
+      "how": "Say how you adapted this machine-learning skill. Notes cap: talk_minutes (else 8) x 130 words; never stretch, and state the actual running time and why if shorter. Use polished-draft.md sentences, plus the topic on slide 1 and exact review lines on one 'Related studies' slide or in notes. Keep hedges. Slide 1 title: [ADD: title]. Test 'import pptx' from an empty folder; if it fails, write talk-slides.md, first line 'SIMULATED slides outline, replaces talk-slides.pptx', for any slide app.",
+      "model_tier": "standard", "needs": ["long_context"]
     }
   ],
   "fallbacks": {},

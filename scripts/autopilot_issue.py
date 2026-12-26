@@ -232,10 +232,12 @@ def build_draft(run, edits=None, os_name=None, check_text=None):
 
     runtime_raw = str(edits.get("runtime") or "").strip()
     runtime = RUNTIMES.get(runtime_raw.lower(), runtime_raw) or "unknown"
-    model = str(edits.get("model") or "unknown").strip() or "unknown"
+    tried = [str(m.get("model") or "") for m in run.get("models") or [] if isinstance(m, dict) and m.get("step") == primary["step"]]
+    model = str(edits.get("model") or ", then ".join(x for x in tried if x)[:80] or "unknown").strip() or "unknown"
     osn = str(edits.get("os") or os_name or os_family()).strip() or "other"
     for fld, val in (("runtime", runtime), ("model", model), ("os", osn)):
-        if len(val) > 40: flag(fld, "too-long", "over 40 characters")
+        limit = 80 if fld == "model" else 40   # a step that moved up a level lists two models
+        if len(val) > limit: flag(fld, "too-long", f"over {limit} characters")
         for kind, snip in scrub(val, slug, allowed): flag(fld, kind, snip)
 
     lines = []

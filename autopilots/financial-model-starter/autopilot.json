@@ -57,7 +57,8 @@
       ],
       "produces": "assumptions.md",
       "checkpoint": true,
-      "how": "Cases cautious/middle/hopeful, 12 months: new regulars -/+25%, stop share +/-25%. Ask missing items singly (new-place-only bills, own pay, marketing, sales-linked costs). Missing (a)-(d): ask once, offering an easy estimate; still missing, propose an EXAMPLE, used only if approved at checkpoint. Stop share 0: ask a realistic figure, else no lifetime value. Cash timing 'not sure': subtract one-off costs. Row wording: see Done when. Quote only the owner's exact words. End with the 2-3 key rows. An impossible figure (negative cost or count, share over 100%): say so and ask again. No repeat customers: monthly sales x average sale, stop share 100% in every case; say so."
+      "how": "Cases cautious/middle/hopeful, 12 months: new regulars -/+25%, stop share +/-25%. Ask missing items singly (new-place-only bills, own pay, marketing, sales-linked costs). Missing (a)-(d): ask once, offering an easy estimate; still missing, propose an EXAMPLE, used only if approved at checkpoint. Stop share 0: ask a realistic figure, else no lifetime value. Cash timing 'not sure': subtract one-off costs. Row wording: see Done when. Quote only the owner's exact words. End with the 2-3 key rows. An impossible figure (negative cost or count, share over 100%): say so and ask again. No repeat customers: monthly sales x average sale, stop share 100% in every case; say so.",
+      "model_tier": "deep"
     },
     {
       "id": "projections",
@@ -68,7 +69,8 @@
       ],
       "produces": "projections.md",
       "checkpoint": false,
-      "how": "Calculate by code from assumptions.md. One line per case, summary table (currency in headers), base case monthly. Revenue uses end-of-month customers, shown consistently; newcomers can stop from next month. If month 12 still falls, test the long run: regulars level off at new a month / stop share. If their spend then would not cover monthly and sales-linked costs, say cash alone won't fix it; if it would, say a top-up could bridge the gap, size not shown by 12 months. Either way give only a yearly 'to cover the year' top-up. 'Extra cash keeps lowest month above zero' only if month-12 change is zero or positive. No bank figure: 'change since start'. Existing sales: compare with regulars-only takings; none: say uncheckable."
+      "how": "Calculate by code from assumptions.md. One line per case, summary table (currency in headers), base case monthly. Revenue uses end-of-month customers, shown consistently; newcomers can stop from next month. If month 12 still falls, test the long run: regulars level off at new a month / stop share. If their spend then would not cover monthly and sales-linked costs, say cash alone won't fix it; if it would, say a top-up could bridge the gap, size not shown by 12 months. Either way give only a yearly 'to cover the year' top-up. 'Extra cash keeps lowest month above zero' only if month-12 change is zero or positive. No bank figure: 'change since start'. Existing sales: compare with regulars-only takings; none: say uncheckable.",
+      "model_tier": "deep"
     },
     {
       "id": "metrics",
@@ -80,7 +82,8 @@
       ],
       "produces": "metrics.md",
       "checkpoint": false,
-      "how": "Formulas only, no benchmarks; table of workings; round final figures only. Gloss each with an EXAMPLE sum: MRR, ARR, CAC (marketing only), LTV (spend / stop share; takings, never 'margin'), LTV/CAC, Burn (biggest monthly cash fall; months left). Marketing 0 or skipped: say why CAC is impossible. No bank figure: months left 'cannot be worked out, bank figure not given'. One-line verdict first: what's missing, EXAMPLE values relied on. Neutral accountant questions. Chat: verdict, base line, filename."
+      "how": "Formulas only, no benchmarks; table of workings; round final figures only. Gloss each with an EXAMPLE sum: MRR, ARR, CAC (marketing only), LTV (spend / stop share; takings, never 'margin'), LTV/CAC, Burn (biggest monthly cash fall; months left). Marketing 0 or skipped: say why CAC is impossible. No bank figure: months left 'cannot be worked out, bank figure not given'. One-line verdict first: what's missing, EXAMPLE values relied on. Neutral accountant questions. Chat: verdict, base line, filename.",
+      "model_tier": "deep"
     },
     {
       "id": "workbook",
@@ -94,7 +97,8 @@
       ],
       "produces": "financial-model.xlsx",
       "checkpoint": false,
-      "how": "Yellow inputs per case; opening cash by formula: cash minus one-off costs still unpaid (none if already paid); monthly formulas; 'first negative cash month' per case. No bank figure: 'change since start'; that row and close say 'cannot be worked out, bank figure not given'. Try pip/venv for openpyxl. Recalculate with LibreOffice; without it, previews stay blank until Excel. Close plainly: month-12 and lowest cash, cover-the-year line, EXAMPLE values, open items, rough-not-forecast (walk-ins, own pay, tax); accountant gets projections.md, metrics.md."
+      "how": "Yellow inputs per case; opening cash by formula: cash minus one-off costs still unpaid (none if already paid); monthly formulas; 'first negative cash month' per case. No bank figure: 'change since start'; that row and close say 'cannot be worked out, bank figure not given'. Try pip/venv for openpyxl. Recalculate with LibreOffice; without it, previews stay blank until Excel. Close plainly: month-12 and lowest cash, cover-the-year line, EXAMPLE values, open items, rough-not-forecast (walk-ins, own pay, tax); accountant gets projections.md, metrics.md.",
+      "model_tier": "deep"
     }
   ],
   "fallbacks": {

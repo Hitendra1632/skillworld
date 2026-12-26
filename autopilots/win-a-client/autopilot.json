@@ -65,7 +65,8 @@
       ],
       "produces": "client-insights.md",
       "checkpoint": false,
-      "how": "From the brief alone, give best guesses marked Likely, Possible or Unknown, each with a one-line reason from the brief only (never industry norms), plus questions to ask the client. Headings: 'What the brief says', 'Best guesses', 'Questions to ask the client'. Do not use the words hypothesis, confidence or discovery. Invent no quotes. Describe the client and wishes only in the freelancer's words: no size words (small, large), no 'her photos'; write 'photos' and ask who supplies them. Ask no question offering a service the freelancer did not mention. If the 'I think' or 'maybe' is the freelancer's, write 'the freelancer is not sure'. Mention their notes only if discovery_notes was given."
+      "how": "From the brief alone, give best guesses marked Likely, Possible or Unknown, each with a one-line reason from the brief only (never industry norms), plus questions to ask the client. Headings: 'What the brief says', 'Best guesses', 'Questions to ask the client'. Do not use the words hypothesis, confidence or discovery. Invent no quotes. Describe the client and wishes only in the freelancer's words: no size words (small, large), no 'her photos'; write 'photos' and ask who supplies them. Ask no question offering a service the freelancer did not mention. If the 'I think' or 'maybe' is the freelancer's, write 'the freelancer is not sure'. Mention their notes only if discovery_notes was given.",
+      "model_tier": "standard"
     },
     {
       "id": "offer",
@@ -79,7 +80,8 @@
       ],
       "produces": "offer.md",
       "checkpoint": false,
-      "how": "Keep scope modest. Support length, payment terms and dates exactly as in terms_info, else [to confirm]. Add no unstated bonus, scarcity, deadline or start slot. Use their words (no size words or 'her photos'). No unstated feature or extra above a stated maximum; a wish or maybe is not a deliverable. Say 'package', not 'tier'. Several packages: offer depends on the pick; one: no talk of choosing. Guarantee only if asked. No file-editing talk, contrast phrasing or salesiness."
+      "how": "Keep scope modest. Support length, payment terms and dates exactly as in terms_info, else [to confirm]. Add no unstated bonus, scarcity, deadline or start slot. Use their words (no size words or 'her photos'). No unstated feature or extra above a stated maximum; a wish or maybe is not a deliverable. Say 'package', not 'tier'. Several packages: offer depends on the pick; one: no talk of choosing. Guarantee only if asked. No file-editing talk, contrast phrasing or salesiness.",
+      "model_tier": "standard"
     },
     {
       "id": "pricing",
@@ -95,7 +97,8 @@
       ],
       "produces": "pricing.md",
       "checkpoint": true,
-      "how": "Adapt this software skill to a fixed price or day rate. With one price and no stated differences, write one package; do not split features. An optional extra is a paid add-on (for example a logo), only if the freelancer said they would charge for it separately, marked [to confirm]. A client wish or a maybe (editable menu, online booking) is not an extra: write it as 'Not priced yet [to confirm]'; if unsure whether it is in the price, ask the freelancer once before writing. No price: [to confirm]. Payment terms, support length and correction rounds exactly as in terms_info, with no added timing, else [to confirm]. Say 'package', not 'tier'. At the pause, explain 'optional extras (paid add-ons the client can say yes or no to)' using the actual line from the draft, then ask 'Is this how you would offer it?', apply the answer and align offer.md. No contrast phrasing, no salesy wording."
+      "how": "Adapt this software skill to a fixed price or day rate. With one price and no stated differences, write one package; do not split features. An optional extra is a paid add-on (for example a logo), only if the freelancer said they would charge for it separately, marked [to confirm]. A client wish or a maybe (editable menu, online booking) is not an extra: write it as 'Not priced yet [to confirm]'; if unsure whether it is in the price, ask the freelancer once before writing. No price: [to confirm]. Payment terms, support length and correction rounds exactly as in terms_info, with no added timing, else [to confirm]. Say 'package', not 'tier'. At the pause, explain 'optional extras (paid add-ons the client can say yes or no to)' using the actual line from the draft, then ask 'Is this how you would offer it?', apply the answer and align offer.md. No contrast phrasing, no salesy wording.",
+      "model_tier": "standard"
     },
     {
       "id": "proposal",
@@ -112,7 +115,8 @@
       ],
       "produces": "proposal.md",
       "checkpoint": true,
-      "how": "One pass from the files named; skip the skill's interactive stages. First person as the freelancer; my_name only in header and About. Use the freelancer's words only (photos, online booking; no size words, no 'your photos'); keep stated maximums. List no deliverable they never promised. With two or more packages list features per package, never the top one as base, and end Next steps 'Tell me which package you prefer and answer the questions above.'; with one and an optional extra, end 'Tell me if you want the optional extra and answer the questions above.'; with none, 'Answer the questions above.' No hourly rate behind a fixed price. Mark [to confirm] only what the freelancer did not state (price, payment split, rounds, dates, deliverables, 'How we would work' steps), once per row or section; mark nothing they stated or confirmed. Only if a table row is marked [to confirm], write under the table: 'Rows marked [to confirm] are still open.' Otherwise write nothing there; remove the line once the last row is settled. Never state in the text what a question then asks (who supplies photos, the menu). 'I think' or 'maybe' becomes 'I understand you may want X, and I would like to confirm that with you.' Add 'Questions for you' from client-insights.md, minus any already answered (budget, when the price is fixed). Last line: 'Draft for the freelancer to review before sending.' At the pause say: 'Tell me what to change (for example shorter, move a section, remove an extra) or say approved. Anything marked [to confirm] is still blank.' Removals apply to offer.md and pricing.md too."
+      "how": "One pass from the files named; skip the skill's interactive stages. First person as the freelancer; my_name only in header and About. Use the freelancer's words only (photos, online booking; no size words, no 'your photos'); keep stated maximums. List no deliverable they never promised. With two or more packages list features per package, never the top one as base, and end Next steps 'Tell me which package you prefer and answer the questions above.'; with one and an optional extra, end 'Tell me if you want the optional extra and answer the questions above.'; with none, 'Answer the questions above.' No hourly rate behind a fixed price. Mark [to confirm] only what the freelancer did not state (price, payment split, rounds, dates, deliverables, 'How we would work' steps), once per row or section; mark nothing they stated or confirmed. Only if a table row is marked [to confirm], write under the table: 'Rows marked [to confirm] are still open.' Otherwise write nothing there; remove the line once the last row is settled. Never state in the text what a question then asks (who supplies photos, the menu). 'I think' or 'maybe' becomes 'I understand you may want X, and I would like to confirm that with you.' Add 'Questions for you' from client-insights.md, minus any already answered (budget, when the price is fixed). Last line: 'Draft for the freelancer to review before sending.' At the pause say: 'Tell me what to change (for example shorter, move a section, remove an extra) or say approved. Anything marked [to confirm] is still blank.' Removals apply to offer.md and pricing.md too.",
+      "model_tier": "standard"
     },
     {
       "id": "word",
@@ -123,7 +127,8 @@
       ],
       "produces": "proposal.docx",
       "checkpoint": false,
-      "how": "If both python-docx and node docx are missing, write proposal-outline.md instead of proposal.docx. Put at the top: 'Word file could not be made on this computer. Paste this into Word or Google Docs.' Include every heading and the full table from proposal.md. Say the same in plain words in the final summary. Run pwd first and save all files in <pwd>/win-a-client-output/."
+      "how": "If both python-docx and node docx are missing, write proposal-outline.md instead of proposal.docx. Put at the top: 'Word file could not be made on this computer. Paste this into Word or Google Docs.' Include every heading and the full table from proposal.md. Say the same in plain words in the final summary. Run pwd first and save all files in <pwd>/win-a-client-output/.",
+      "model_tier": "fast"
     },
     {
       "id": "nda",
@@ -137,7 +142,8 @@
       ],
       "produces": "nda-draft.md",
       "checkpoint": false,
-      "how": "Fill what you know; leave clear blanks in square brackets, like [DATE], never called 'placeholders'. A trading name alone goes in with [legal name to confirm]. Top line: 'Draft for a qualified lawyer to review. This is not legal advice.' Write 'assumed, to confirm' for assumptions; state no separate agreement and list no confidential information types the inputs do not support. Final summary: the real folder path from pwd; one line naming every kind of blank left (dates, addresses, length, governing law); then 'What you still need to do': the stated terms already settled (name them), decisions that unblock the proposal, questions for the client taken from proposal.md (not client-insights.md), lawyer review. Say proposal.md is not ready to send until every [to confirm] is gone. Mention [ADD] only if a file contains it."
+      "how": "Fill what you know; leave clear blanks in square brackets, like [DATE], never called 'placeholders'. A trading name alone goes in with [legal name to confirm]. Top line: 'Draft for a qualified lawyer to review. This is not legal advice.' Write 'assumed, to confirm' for assumptions; state no separate agreement and list no confidential information types the inputs do not support. Final summary: the real folder path from pwd; one line naming every kind of blank left (dates, addresses, length, governing law); then 'What you still need to do': the stated terms already settled (name them), decisions that unblock the proposal, questions for the client taken from proposal.md (not client-insights.md), lawyer review. Say proposal.md is not ready to send until every [to confirm] is gone. Mention [ADD] only if a file contains it.",
+      "model_tier": "deep"
     }
   ],
   "fallbacks": {},

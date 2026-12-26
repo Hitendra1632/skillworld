@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26 Model switching
+
+- Every autopilot step has a level (fast, standard, deep). In Claude Code, steps run on a matching model and a failed check steps up once. Other apps run on the current model. See docs/MODELS.md.
+
 ## 2026-12-25
 
 - 6 new skills found upstream

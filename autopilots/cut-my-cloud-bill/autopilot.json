@@ -53,7 +53,8 @@
       ],
       "produces": "savings.csv",
       "checkpoint": true,
-      "how": "Read-only calls only; never stop, resize, delete or buy anything. Columns: id, resource, current_monthly_usd, new_monthly_usd, monthly_saving_usd, evidence (file or command and line), risk, assumption. current comes from their data; a new price not in their data needs its rate stated and '[to confirm]'. No usage figures (CPU, memory, traffic) for a resource: list it as 'check first' with saving 0, do not call it idle. Commitments (savings plans, reserved) are options to consider, never a purchase instruction. Last row id TOTAL = sum of the others. Do not count the same money twice. No file, paste or connection: say how to get one and stop; invent no costs. Go through every cost line: each gets its own row; with no saving, set new equal to current, saving 0, and start assumption with 'Looked at, no saving:' and why. Check idle and oversized servers, unattached disks, old snapshots, unused IPs and load balancers, storage classes, log retention, data transfer, off-hours test setups and commitments. List all real savings, never pad. Bill not in US dollars: keep their currency, say so in assumption, do not convert."
+      "how": "Read-only calls only; never stop, resize, delete or buy anything. Columns: id, resource, current_monthly_usd, new_monthly_usd, monthly_saving_usd, evidence (file or command and line), risk, assumption. current comes from their data; a new price not in their data needs its rate stated and '[to confirm]'. No usage figures (CPU, memory, traffic) for a resource: list it as 'check first' with saving 0, do not call it idle. Commitments (savings plans, reserved) are options to consider, never a purchase instruction. Last row id TOTAL = sum of the others. Do not count the same money twice. No file, paste or connection: say how to get one and stop; invent no costs. Go through every cost line: each gets its own row; with no saving, set new equal to current, saving 0, and start assumption with 'Looked at, no saving:' and why. Check idle and oversized servers, unattached disks, old snapshots, unused IPs and load balancers, storage classes, log retention, data transfer, off-hours test setups and commitments. List all real savings, never pad. Bill not in US dollars: keep their currency, say so in assumption, do not convert.",
+      "model_tier": "deep"
     },
     {
       "id": "terraform",
@@ -66,7 +67,8 @@
       ],
       "produces": "terraform-changes.diff",
       "checkpoint": false,
-      "how": "Edit a copy, then write a unified diff. Each hunk's savings id is listed at the top of savings.md. Run terraform fmt -check and validate only if installed and already initialised; otherwise say 'not validated'. Never run apply, destroy, import or state commands. Data-removing changes (volumes, buckets) get a 'take a snapshot first' note. No Terraform: the file holds one line saying so."
+      "how": "Edit a copy, then write a unified diff. Each hunk's savings id is listed at the top of savings.md. Run terraform fmt -check and validate only if installed and already initialised; otherwise say 'not validated'. Never run apply, destroy, import or state commands. Data-removing changes (volumes, buckets) get a 'take a snapshot first' note. No Terraform: the file holds one line saying so.",
+      "model_tier": "standard"
     },
     {
       "id": "kubernetes",
@@ -78,7 +80,8 @@
       ],
       "produces": "kubernetes-changes.diff",
       "checkpoint": false,
-      "how": "Lower requests only with usage data; keep headroom and say the figure. Never run kubectl apply, delete, scale or patch. Money is saved only if fewer or smaller nodes result: say so and do not add a separate saving unless the node change is in savings.csv. No Kubernetes files: one line saying so."
+      "how": "Lower requests only with usage data; keep headroom and say the figure. Never run kubectl apply, delete, scale or patch. Money is saved only if fewer or smaller nodes result: say so and do not add a separate saving unless the node change is in savings.csv. No Kubernetes files: one line saying so.",
+      "model_tier": "standard"
     },
     {
       "id": "report",
@@ -92,7 +95,8 @@
       ],
       "produces": "savings.md",
       "checkpoint": true,
-      "how": "Sum the rows again with a script; check each diff applies to a copy (git apply --check). Report: total per month, items largest first, what to do first, risks, what still needs checking. Say the figures are estimates until the next bill. Not financial advice. Put every row's one-line next action in plain words, including what to measure for each 'check first' row. List those rows under 'Looked at, no saving'. Nothing to save: say so plainly."
+      "how": "Sum the rows again with a script; check each diff applies to a copy (git apply --check). Report: total per month, items largest first, what to do first, risks, what still needs checking. Say the figures are estimates until the next bill. Not financial advice. Put every row's one-line next action in plain words, including what to measure for each 'check first' row. List those rows under 'Looked at, no saving'. Nothing to save: say so plainly.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

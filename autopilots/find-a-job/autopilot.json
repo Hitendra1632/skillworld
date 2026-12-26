@@ -58,7 +58,8 @@
       ],
       "produces": "job-brief.md",
       "checkpoint": true,
-      "how": "Titles each with the resume line behind it, search words, deal-breakers, unknowns. Invent nothing; leave visa and salary unknown unless said. Plain words. Pause."
+      "how": "Titles each with the resume line behind it, search words, deal-breakers, unknowns. Invent nothing; leave visa and salary unknown unless said. Plain words. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "where",
@@ -69,7 +70,8 @@
       ],
       "produces": "search-plan.md",
       "checkpoint": false,
-      "how": "Pick sites that fit the place and field, not only LinkedIn: LinkedIn, Indeed, company career pages; Naukri for India; Wellfound for startups; We Work Remotely or RemoteOK for remote. For each: why, the search words or link, how to set an email alert. Never ask for logins. No Scout, Apify or paid service."
+      "how": "Pick sites that fit the place and field, not only LinkedIn: LinkedIn, Indeed, company career pages; Naukri for India; Wellfound for startups; We Work Remotely or RemoteOK for remote. For each: why, the search words or link, how to set an email alert. Never ask for logins. No Scout, Apify or paid service.",
+      "model_tier": "standard"
     },
     {
       "id": "find",
@@ -82,7 +84,8 @@
       ],
       "produces": "openings.md",
       "checkpoint": true,
-      "how": "With web search, use public pages; no scraping, no Scout or Apify. Aim for 10 to 20 openings across all titles and sites, best fit first, and list every suitable one found; never pad. Under 10: say how many, what was searched and what to try next (wider place, more titles). Each row: title, employer, link, date seen, 'checked' or 'unverified', why it fits. Never invent a posting. Without search or pasted posts, say so, ask the person to paste 5 or more (job title, company and text is enough; if they send fewer, use those), and leave 'No openings collected yet'. Pause."
+      "how": "With web search, use public pages; no scraping, no Scout or Apify. Aim for 10 to 20 openings across all titles and sites, best fit first, and list every suitable one found; never pad. Under 10: say how many, what was searched and what to try next (wider place, more titles). Each row: title, employer, link, date seen, 'checked' or 'unverified', why it fits. Never invent a posting. Without search or pasted posts, say so, ask the person to paste 5 or more (job title, company and text is enough; if they send fewer, use those), and leave 'No openings collected yet'. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "check",
@@ -93,7 +96,8 @@
       ],
       "produces": "checked-openings.md",
       "checkpoint": false,
-      "how": "Apply the skill's checks by hand (run no script). Each opening: keep, look closer or drop, with the reason. Say a clean result is not proof. Never send money, bank or ID details."
+      "how": "Apply the skill's checks by hand (run no script). Each opening: keep, look closer or drop, with the reason. Say a clean result is not proof. Never send money, bank or ID details.",
+      "model_tier": "standard"
     },
     {
       "id": "profile",
@@ -105,7 +109,8 @@
       ],
       "produces": "profile-update.md",
       "checkpoint": false,
-      "how": "New headline, About and skills the person pastes in themselves. Only facts from the resume; missing numbers stay [ADD: ...]. Do not repeat the skill's unsourced statistics."
+      "how": "New headline, About and skills the person pastes in themselves. Only facts from the resume; missing numbers stay [ADD: ...]. Do not repeat the skill's unsourced statistics.",
+      "model_tier": "standard"
     },
     {
       "id": "reach",
@@ -117,7 +122,8 @@
       ],
       "produces": "outreach.md",
       "checkpoint": false,
-      "how": "One recruiter note, one referral request, one follow-up, each under 120 words. Use [NAME] where unknown. Never guess email addresses, never send, no bulk mail."
+      "how": "One recruiter note, one referral request, one follow-up, each under 120 words. Use [NAME] where unknown. Never guess email addresses, never send, no bulk mail.",
+      "model_tier": "standard"
     },
     {
       "id": "track",
@@ -128,7 +134,8 @@
       ],
       "produces": "job-tracker.csv",
       "checkpoint": false,
-      "how": "Columns: company, title, link, status, applied on, follow up on, contact, notes. One row per 'keep' or 'look closer' opening, status 'not applied'. A CSV is enough; it opens in Excel or Google Sheets."
+      "how": "Columns: company, title, link, status, applied on, follow up on, contact, notes. One row per 'keep' or 'look closer' opening, status 'not applied'. A CSV is enough; it opens in Excel or Google Sheets.",
+      "model_tier": "fast"
     },
     {
       "id": "prep",
@@ -140,7 +147,8 @@
       ],
       "produces": "interview-prep.md",
       "checkpoint": false,
-      "how": "8 likely questions with answer outlines built only from the resume, and 3 to ask them. Gaps get an honest answer, not an invented story."
+      "how": "8 likely questions with answer outlines built only from the resume, and 3 to ask them. Gaps get an honest answer, not an invented story.",
+      "model_tier": "standard"
     },
     {
       "id": "next",
@@ -153,7 +161,8 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "Write in one pass, no interview stages. Headings: How this works (find, check, apply, follow up, interview, offer), Today, This week, Every week, If you hear nothing. Under Today, list the best openings to apply to first (up to 5, with links, from the tracker), or how to collect some if there are none. Name the file to open at each step and say they apply and send everything themselves. Point to the tailor-my-application autopilot for each real application."
+      "how": "Write in one pass, no interview stages. Headings: How this works (find, check, apply, follow up, interview, offer), Today, This week, Every week, If you hear nothing. Under Today, list the best openings to apply to first (up to 5, with links, from the tracker), or how to collect some if there are none. Name the file to open at each step and say they apply and send everything themselves. Point to the tailor-my-application autopilot for each real application.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

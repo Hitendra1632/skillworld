@@ -61,7 +61,8 @@
       ],
       "produces": "booking-picture.md",
       "checkpoint": true,
-      "how": "With bookings, count total, attended, late cancel and no-show, with a rate and counted rows; exclude rows without an outcome. Without them, repeat their estimate, labelled 'your estimate', or write 'not counted yet'. Invent no rate, price or average. Lost money only if they gave a price. Note where bookings slip. Keep initials only, no health details. Pause."
+      "how": "With bookings, count total, attended, late cancel and no-show, with a rate and counted rows; exclude rows without an outcome. Without them, repeat their estimate, labelled 'your estimate', or write 'not counted yet'. Invent no rate, price or average. Lost money only if they gave a price. Note where bookings slip. Keep initials only, no health details. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "rules",
@@ -74,7 +75,8 @@
       ],
       "produces": "booking-rules.md",
       "checkpoint": true,
-      "how": "Offer 2-3 choices for notice, lateness, missed visits and deposits, within their limits; they pick. Write under 120 plain words, with illness and emergency exceptions. If a fee seems above the real loss, warn it may be unenforceable; offer milder. Health, insured or public-funded work: [check contract or regulator] before fees. Say [check local rules]; show terms before booking; apply only to new bookings. Unchosen: [to confirm]. Pause."
+      "how": "Offer 2-3 choices for notice, lateness, missed visits and deposits, within their limits; they pick. Write under 120 plain words, with illness and emergency exceptions. If a fee seems above the real loss, warn it may be unenforceable; offer milder. Health, insured or public-funded work: [check contract or regulator] before fees. Say [check local rules]; show terms before booking; apply only to new bookings. Unchosen: [to confirm]. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "messages",
@@ -87,7 +89,8 @@
       ],
       "produces": "messages.md",
       "checkpoint": false,
-      "how": "Booking confirmation, reminder two days before, reminder same day, missed visit, late cancellation, first notice of new rules to regulars. Each under 60 words, warm, using [NAME], [DATE], [TIME], and [HOW TO PAY] for deposits. Include how to move or cancel. Match chosen rules exactly. No shaming, health details, marketing offers or sending."
+      "how": "Booking confirmation, reminder two days before, reminder same day, missed visit, late cancellation, first notice of new rules to regulars. Each under 60 words, warm, using [NAME], [DATE], [TIME], and [HOW TO PAY] for deposits. Include how to move or cancel. Match chosen rules exactly. No shaming, health details, marketing offers or sending.",
+      "model_tier": "standard"
     },
     {
       "id": "gaps",
@@ -99,7 +102,8 @@
       ],
       "produces": "fill-gaps.md",
       "checkpoint": false,
-      "how": "A waiting-list method using the diary or phone they already use: who to ask, permission to message them, order, how long to hold a slot. Two short messages: offer a freed slot, and it is taken. A line to stop messages. No discount unless they agreed one. No bulk or unrequested texts."
+      "how": "A waiting-list method using the diary or phone they already use: who to ask, permission to message them, order, how long to hold a slot. Two short messages: offer a freed slot, and it is taken. A line to stop messages. No discount unless they agreed one. No bulk or unrequested texts.",
+      "model_tier": "standard"
     },
     {
       "id": "track",
@@ -110,7 +114,8 @@
       ],
       "produces": "bookings-tracker.csv",
       "checkpoint": false,
-      "how": "Columns: date, time, client_initials, service, confirmed, reminded, outcome, deposit, note. Header plus three rows with EXAMPLE in note, to delete before use. Outcome is came, moved, late cancel or no-show. For health work, service is just 'appointment' and note holds no health details or reasons. CSV opens in Excel or Google Sheets."
+      "how": "Columns: date, time, client_initials, service, confirmed, reminded, outcome, deposit, note. Header plus three rows with EXAMPLE in note, to delete before use. Outcome is came, moved, late cancel or no-show. For health work, service is just 'appointment' and note holds no health details or reasons. CSV opens in Excel or Google Sheets.",
+      "model_tier": "fast"
     },
     {
       "id": "setup",
@@ -122,7 +127,8 @@
       ],
       "produces": "setup-guide.md",
       "checkpoint": false,
-      "how": "Steps for their current way of booking: saved replies, calendar or phone reminders, or the reminder setting in their booking tool. Name menus only if checked with web search, else say 'look in settings'. Require no new or paid tool. Say reminders reduce but do not end no-shows, with no percentages. They do the setup."
+      "how": "Steps for their current way of booking: saved replies, calendar or phone reminders, or the reminder setting in their booking tool. Name menus only if checked with web search, else say 'look in settings'. Require no new or paid tool. Say reminders reduce but do not end no-shows, with no percentages. They do the setup.",
+      "model_tier": "standard"
     },
     {
       "id": "next",
@@ -135,7 +141,8 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "Write in one pass. Headings: What happens now, Today, Every day, Every month. Today: post the rules where people book, tell regulars they apply to new bookings, save messages. Every day: send tomorrow's reminders, mark outcomes. Every month: add no-shows and late cancels, divide by bookings with an outcome, skip EXAMPLE rows, compare months, change one thing. Name files. Promise no result."
+      "how": "Write in one pass. Headings: What happens now, Today, Every day, Every month. Today: post the rules where people book, tell regulars they apply to new bookings, save messages. Every day: send tomorrow's reminders, mark outcomes. Every month: add no-shows and late cancels, divide by bookings with an outcome, skip EXAMPLE rows, compare months, change one thing. Name files. Promise no result.",
+      "model_tier": "standard"
     }
   ],
   "first_prompt": "Run the cut-no-shows autopilot. I will tell you how my appointments work.",

@@ -45,7 +45,8 @@
       ],
       "produces": "spec.md",
       "checkpoint": true,
-      "how": "No local copy or unreadable path: code cannot be written or tested. Give clone commands and wait; only if they agree, stop after spec.md and plan.md, mark code facts [to confirm], call the job incomplete. Follow to-spec (file, no tracker); read the project first (\"from reading <file>\"). Max 3 questions, one at a time. \"so that\"/\"you said\" repeat only their words; no reason: \"Reason not given [assumed]\", ask once. Guard stories: \"As a <user>, I want X (protects existing behaviour).\" Number \"I assumed these\"."
+      "how": "No local copy or unreadable path: code cannot be written or tested. Give clone commands and wait; only if they agree, stop after spec.md and plan.md, mark code facts [to confirm], call the job incomplete. Follow to-spec (file, no tracker); read the project first (\"from reading <file>\"). Max 3 questions, one at a time. \"so that\"/\"you said\" repeat only their words; no reason: \"Reason not given [assumed]\", ask once. Guard stories: \"As a <user>, I want X (protects existing behaviour).\" Number \"I assumed these\".",
+      "model_tier": "deep"
     },
     {
       "id": "plan",
@@ -56,7 +57,8 @@
       ],
       "produces": "plan.md",
       "checkpoint": true,
-      "how": "Save plan.md in the output folder; ignore docs/ paths and helper sub-skills. superpowers:* lines and commit steps go in plan.md only, marked \"not run\". Task 1 writes all new tests and ends with one red run; then implement; then green. Never write \"run before the code exists\" in a later task. Every spec.md decision and story needs a test. One plain sentence above the table: \"passes already (protects old behaviour)\" means the test passes now and guards what must not change. Table: spec item, test name, \"fails first\" or \"passes already\". Review Focus only for risks named in spec.md or by the person. Apply requested changes to the file."
+      "how": "Save plan.md in the output folder; ignore docs/ paths and helper sub-skills. superpowers:* lines and commit steps go in plan.md only, marked \"not run\". Task 1 writes all new tests and ends with one red run; then implement; then green. Never write \"run before the code exists\" in a later task. Every spec.md decision and story needs a test. One plain sentence above the table: \"passes already (protects old behaviour)\" means the test passes now and guards what must not change. Table: spec item, test name, \"fails first\" or \"passes already\". Review Focus only for risks named in spec.md or by the person. Apply requested changes to the file.",
+      "model_tier": "deep"
     },
     {
       "id": "build",
@@ -69,7 +71,8 @@
       ],
       "produces": "code-and-tests.md",
       "checkpoint": false,
-      "how": "Absolute output paths (<out>, from pwd), never ./ after cd. With or without .git (if present, suggest a branch), copy each file to <out>/originals/ before editing; save finals in <out>/new/, same relative paths. Save baseline-run.log; report existing failures before continuing and name them in code-and-tests.md. Blank test_command: detect runner, else ask. Red run: \"N of M new tests failed; <name> passed already because <reason>\". Per changed file: \"cd <project_path> && diff -u <out>/originals/<f> <f>\" (new: /dev/null); run from elsewhere; reuse verbatim."
+      "how": "Absolute output paths (<out>, from pwd), never ./ after cd. With or without .git (if present, suggest a branch), copy each file to <out>/originals/ before editing; save finals in <out>/new/, same relative paths. Save baseline-run.log; report existing failures before continuing and name them in code-and-tests.md. Blank test_command: detect runner, else ask. Red run: \"N of M new tests failed; <name> passed already because <reason>\". Per changed file: \"cd <project_path> && diff -u <out>/originals/<f> <f>\" (new: /dev/null); run from elsewhere; reuse verbatim.",
+      "model_tier": "standard"
     },
     {
       "id": "review",
@@ -82,7 +85,8 @@
       ],
       "produces": "review.md",
       "checkpoint": true,
-      "how": "Check each spec.md decision against a named test; any with none goes under Must-fix and blocks \"approve\". Then one finding per applicable axis naming the file or test; \"nothing found\" otherwise. Verify every count or claim by searching the file. Say the same assistant wrote the code and this review. Copy code-and-tests.md's diff commands word for word (absolute output-folder paths), check they cover every changed file, tests included, and run each from a different folder. Must-fix items: ask whether to fix now (fix, re-run, update code-and-tests.md; else Known gaps); none: ask only \"Ready to move on?\""
+      "how": "Check each spec.md decision against a named test; any with none goes under Must-fix and blocks \"approve\". Then one finding per applicable axis naming the file or test; \"nothing found\" otherwise. Verify every count or claim by searching the file. Say the same assistant wrote the code and this review. Copy code-and-tests.md's diff commands word for word (absolute output-folder paths), check they cover every changed file, tests included, and run each from a different folder. Must-fix items: ask whether to fix now (fix, re-run, update code-and-tests.md; else Known gaps); none: ask only \"Ready to move on?\"",
+      "model_tier": "deep", "needs": ["long_context"]
     },
     {
       "id": "pr",
@@ -95,7 +99,8 @@
       ],
       "produces": "pr-description.md",
       "checkpoint": false,
-      "how": "Write for a reviewer who has only the diff and the PR page: never cite spec.md, review.md or *.log files; give counts and before/after in words (\"before: --json was rejected; after: 7 of 7 tests pass\"). Use only facts from them; mark unknowns [to confirm]. Third person. No H1 title; start with Summary, one plain sentence on what changes for the person using the command. Code sketch: a short plain list \"from reading <file>\", no diff block unless real. Include Known gaps, the out-of-scope list and \"Risk to merge\". Door (how hard to undo) and Blast Radius (how many things break): one plain sentence each from spec.md. No contrast phrasing."
+      "how": "Write for a reviewer who has only the diff and the PR page: never cite spec.md, review.md or *.log files; give counts and before/after in words (\"before: --json was rejected; after: 7 of 7 tests pass\"). Use only facts from them; mark unknowns [to confirm]. Third person. No H1 title; start with Summary, one plain sentence on what changes for the person using the command. Code sketch: a short plain list \"from reading <file>\", no diff block unless real. Include Known gaps, the out-of-scope list and \"Risk to merge\". Door (how hard to undo) and Blast Radius (how many things break): one plain sentence each from spec.md. No contrast phrasing.",
+      "model_tier": "standard"
     },
     {
       "id": "launch",
@@ -109,7 +114,8 @@
       ],
       "produces": "launch-checklist.md",
       "checkpoint": false,
-      "how": "From changed files, say which server, database, screen or network code is touched (\"none\" only after checking); keep matching items. Numbered commands, absolute paths. Ask once for the repo address; advise private. No .git: git init -b main; .gitignore .env, keys, dependencies, <out>; they check git status for secrets; copy originals/ back; commit all but new files; push main. Then branch, copy new/ over, commit changed files, push, gh pr create (gh auth status fails: web \"Compare & pull request\", paste pr-description.md). Rollback: git revert, or restore originals and rm new files. List every file's [to confirm]/[ADD] under \"Open questions\" and ask them. End \"Next action:\" (commands 1-<last>)."
+      "how": "From changed files, say which server, database, screen or network code is touched (\"none\" only after checking); keep matching items. Numbered commands, absolute paths. Ask once for the repo address; advise private. No .git: git init -b main; .gitignore .env, keys, dependencies, <out>; they check git status for secrets; copy originals/ back; commit all but new files; push main. Then branch, copy new/ over, commit changed files, push, gh pr create (gh auth status fails: web \"Compare & pull request\", paste pr-description.md). Rollback: git revert, or restore originals and rm new files. List every file's [to confirm]/[ADD] under \"Open questions\" and ask them. End \"Next action:\" (commands 1-<last>).",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

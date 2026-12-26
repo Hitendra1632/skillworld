@@ -66,7 +66,8 @@
       ],
       "produces": "posts-draft.md",
       "checkpoint": true,
-      "how": "Say once: 'I only write files; nothing is posted or sent. [Square brackets] need your answer.' Ask 2 questions max. Use only source facts; never widen counts or outcomes; else cut or mark [to confirm: ...]. Rewrite 4-word runs shared with the source. Show a 'Part of your piece' table. Too few ideas: write fewer, say why. Gloss carousel and quote post. Changes: edit only what was named, keep markers, list changes, show file. Ask 'Fine to go on?'. Only a link given and you cannot open it: ask them to paste the text; never write from the title or address."
+      "how": "Say once: 'I only write files; nothing is posted or sent. [Square brackets] need your answer.' Ask 2 questions max. Use only source facts; never widen counts or outcomes; else cut or mark [to confirm: ...]. Rewrite 4-word runs shared with the source. Show a 'Part of your piece' table. Too few ideas: write fewer, say why. Gloss carousel and quote post. Changes: edit only what was named, keep markers, list changes, show file. Ask 'Fine to go on?'. Only a link given and you cannot open it: ask them to paste the text; never write from the title or address.",
+      "model_tier": "standard"
     },
     {
       "id": "newsletter",
@@ -82,7 +83,8 @@
       ],
       "produces": "newsletter-section.md",
       "checkpoint": false,
-      "how": "Newsletter named: if the source was already sent, and the plan is newsletter only or it is under about 300 words, the section is one pointer, at most 60 words: a quoted source sentence, one reason to read, link or [ADD: link]. Timing: only their words or the title, else [to confirm: when sent]. Otherwise 150 to 250 words like voice_sample, no copied 4-word runs. Unclear headings or subject lines: [to confirm]. No newsletter: two posts, or fewer, saying why."
+      "how": "Newsletter named: if the source was already sent, and the plan is newsletter only or it is under about 300 words, the section is one pointer, at most 60 words: a quoted source sentence, one reason to read, link or [ADD: link]. Timing: only their words or the title, else [to confirm: when sent]. Otherwise 150 to 250 words like voice_sample, no copied 4-word runs. Unclear headings or subject lines: [to confirm]. No newsletter: two posts, or fewer, saying why.",
+      "model_tier": "standard"
     },
     {
       "id": "graphics",
@@ -96,7 +98,8 @@
       ],
       "produces": "graphic-briefs.md",
       "checkpoint": false,
-      "how": "Newsletter only: the whole file is 'No pictures needed for a newsletter-only plan.', or, for a separate issue, one cover brief using its subject line. Otherwise title it 'Instructions for making the pictures yourself, for example in Canva. No pictures were made.' Brief only a drafted carousel or quote post, plus one cover: text, layout, size, colours; mark brand choices [to confirm]. Take image text from the drafts or source without widening claims. Link only if given. Generate no images."
+      "how": "Newsletter only: the whole file is 'No pictures needed for a newsletter-only plan.', or, for a separate issue, one cover brief using its subject line. Otherwise title it 'Instructions for making the pictures yourself, for example in Canva. No pictures were made.' Brief only a drafted carousel or quote post, plus one cover: text, layout, size, colours; mark brand choices [to confirm]. Take image text from the drafts or source without widening claims. Link only if given. Generate no images.",
+      "model_tier": "standard"
     },
     {
       "id": "polish",
@@ -117,7 +120,8 @@
       ],
       "produces": "ten-pieces.md",
       "checkpoint": true,
-      "how": "Head pieces 'Piece 1' to 'Piece K', no gaps; K is ten, or fewer (say why). Volume N: order min(N, K), rest 'Saved for later issues'; maximum ten. Schedule: Day 1 is earliest day given, else [to confirm: start date]; no platform on consecutive days. Cut contrasts, promises. Changes: edit only named pieces; keep markers. Ask 'Fine, or changes?' and stop. After judge, send: 'Done' only on PASS, verdict, count, folder, files, markers, Day 1 action. Under each piece heading say where to post it."
+      "how": "Head pieces 'Piece 1' to 'Piece K', no gaps; K is ten, or fewer (say why). Volume N: order min(N, K), rest 'Saved for later issues'; maximum ten. Schedule: Day 1 is earliest day given, else [to confirm: start date]; no platform on consecutive days. Cut contrasts, promises. Changes: edit only named pieces; keep markers. Ask 'Fine, or changes?' and stop. After judge, send: 'Done' only on PASS, verdict, count, folder, files, markers, Day 1 action. Under each piece heading say where to post it.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

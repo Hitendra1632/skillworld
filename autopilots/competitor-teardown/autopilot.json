@@ -43,7 +43,8 @@
       ],
       "produces": "competitor-profiles.md",
       "checkpoint": true,
-      "how": "One file. Rivals 2 to 4: over four, ask which four; if one, ask for another; never pick. Mostly bare names? Offer before planning: (a) they look up basics, (b) they send addresses, (c) go on, no map. Wait. Open only given addresses. Unreadable page or price: say which, ask for text or mark [to confirm]; never use memory/search. Page facts: Reported (address, date). Use Done-when headings. 'What to check' lists, per rival, every missing item (price, features, audience, how they describe themselves) and where to look, in priority order. Gloss [to confirm], [ADD], map, battlecard. Keep hedges; changes update everywhere."
+      "how": "One file. Rivals 2 to 4: over four, ask which four; if one, ask for another; never pick. Mostly bare names? Offer before planning: (a) they look up basics, (b) they send addresses, (c) go on, no map. Wait. Open only given addresses. Unreadable page or price: say which, ask for text or mark [to confirm]; never use memory/search. Page facts: Reported (address, date). Use Done-when headings. 'What to check' lists, per rival, every missing item (price, features, audience, how they describe themselves) and where to look, in priority order. Gloss [to confirm], [ADD], map, battlecard. Keep hedges; changes update everywhere.",
+      "model_tier": "standard"
     },
     {
       "id": "gaps",
@@ -56,7 +57,8 @@
       ],
       "produces": "gap-analysis.md",
       "checkpoint": false,
-      "how": "Feature table, short strengths and weaknesses per rival, and 'where a competitor is the better choice'; skip funding and hiring. Legend, with one of their examples: Yes = their exact words about their own product; Reported = told to you, or read on a page you sent; otherwise Inferred or [to confirm]. Unknown price: 'depends on price [to confirm]'. End with one plain sentence true of every cell; never judge their description. Print if under 20 lines."
+      "how": "Feature table, short strengths and weaknesses per rival, and 'where a competitor is the better choice'; skip funding and hiring. Legend, with one of their examples: Yes = their exact words about their own product; Reported = told to you, or read on a page you sent; otherwise Inferred or [to confirm]. Unknown price: 'depends on price [to confirm]'. End with one plain sentence true of every cell; never judge their description. Print if under 20 lines.",
+      "model_tier": "standard"
     },
     {
       "id": "map",
@@ -69,7 +71,8 @@
       ],
       "produces": "positioning-map.md",
       "checkpoint": false,
-      "how": "Text map, one property or audience per axis end, worded as the person or a Reported page line did. Two axes only if two rivals sit on each; else one axis, or 'No map yet' plus lookups. Place us only where supported. Give 2-3 ways to stand out, each naming a rival fact and what would disprove it; none resting on [to confirm] or self-description alone, else 'None are firm yet'. No contrast phrasing. End with a summary sentence."
+      "how": "Text map, one property or audience per axis end, worded as the person or a Reported page line did. Two axes only if two rivals sit on each; else one axis, or 'No map yet' plus lookups. Place us only where supported. Give 2-3 ways to stand out, each naming a rival fact and what would disprove it; none resting on [to confirm] or self-description alone, else 'None are firm yet'. No contrast phrasing. End with a summary sentence.",
+      "model_tier": "standard"
     },
     {
       "id": "battlecard",
@@ -82,7 +85,8 @@
       ],
       "produces": "battlecard.md",
       "checkpoint": false,
-      "how": "One-page battle card per the skill's section, from earlier files only. 'Safe to say to a buyer': only our own claims the person stated without marking unsure. 'Check before saying': all Reported, Inferred or [to confirm] items, sourced. Quote their difference. No unsupported cheapest, win or loss. Neutral trap question about the buyer's situation. Few facts: add 'Look these up first' and 'Where we lose: Not known yet.', omit 'Where we win'. Print it; summary carries folder, Next."
+      "how": "One-page battle card per the skill's section, from earlier files only. 'Safe to say to a buyer': only our own claims the person stated without marking unsure. 'Check before saying': all Reported, Inferred or [to confirm] items, sourced. Quote their difference. No unsupported cheapest, win or loss. Neutral trap question about the buyer's situation. Few facts: add 'Look these up first' and 'Where we lose: Not known yet.', omit 'Where we win'. Print it; summary carries folder, Next.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

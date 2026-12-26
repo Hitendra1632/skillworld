@@ -286,9 +286,33 @@ def extra_sections(r):
     return "".join(f"## {x['title']}\n\n{x['text']}\n\n" for x in r.get("extra_notes") or [])
 
 
+MODEL_SECTION = """## Which model does each step
+
+Never ask the person to pick a model, and never ask them for another account or key. If they name a model, use it for every step.
+
+Each step below has a level: **fast** (simple, clear-cut work), **standard** (most writing, coding and analysis) or **deep** (hard reasoning, planning, legal or money content).
+
+**Only where this app lets you start a step as a separate helper and choose its model** (Claude Code: the Agent tool's `model` option, with the `alias` from `models.json` beside this file):
+
+- Run each step as a helper on the model for its level, from the provider you are already on. If that level has none that can do what the step needs (for example look at pictures), take the next stronger one, then a weaker one. Use another company's model only if the person has already connected it and yours cannot meet the need.
+- Give the helper the step's instructions, the files it reads and where to save. You keep talking to the person: ask the questions and show the checkpoints yourself.
+- Before the step, say one plain line, such as "Using a fast model for this simple step". Give the exact model name only if they ask for details.
+- If starting a helper fails, do the step yourself. Always finish the job.
+
+**Everywhere else**, run every step on the model you are already using and say nothing about models. Only if a step is deep and you know you are a small, fast model, say once at the start that a stronger model would do this job better, then carry on.
+
+"""
+UPGRADE = (" **Where you can choose models:** rerun the failed step once, one level stronger, with the judge's notes, and say \"First try wasn't good enough, so switching to a stronger model\"; "
+           "if it still fails, or the step was already deep, stop retrying it. Do not move up for something a stronger model cannot fix, such as a missing login, file or permission.")
+
+
+def level(s):
+    return f" Level: {s.get('model_tier') or 'standard'}." + (f" Needs: {', '.join(s['needs'])}." if s.get("needs") else "")
+
+
 def conductor(r, steps, names, incoming=(), nexts=()):
     conns = {c["id"]: c for c in r["connections"]}
-    lines = [f"- **Step {i}. {s['id']}**: use the `{s['skill']}` skill. {s['goal']} Reads: {reads(s, conns)}. Saves: `{s['produces']}`."
+    lines = [f"- **Step {i}. {s['id']}**: use the `{s['skill']}` skill. {s['goal']} Reads: {reads(s, conns)}. Saves: `{s['produces']}`." + level(s)
              + (f" How: {s['how']}" if s.get('how') else "") + conn_lines(s, conns)
              + (" **Checkpoint: stop and show the person the result.**" if s["checkpoint"] else "")
              for i, s in enumerate(steps, 1)]
@@ -333,7 +357,7 @@ Check that these skills are installed: {', '.join('`%s`' % n for n in names)}. S
 how to add it (in the Claude app: download it, then Plugins, Add, Upload plugin), give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently. Also look for the `{JUDGE}` skill, the independent checker that runs at the end. If it is missing, say so now and carry on; the final check then becomes a weaker self-check (see Final step: the judge).
 
-{connect_section(r)}{native_section(r)}{reuse}{extra_sections(r)}## Talking to the person
+{connect_section(r)}{native_section(r)}{MODEL_SECTION}{reuse}{extra_sections(r)}## Talking to the person
 
 These rules cover every message, including the ones the steps and other skills ask for.
 
@@ -371,9 +395,9 @@ This autopilot is not finished when its last skill saves a file. It is finished 
 
 1. **Start the judge** with the `{JUDGE}` skill: as a **separate subagent** if this tool can start one (Claude Code: the Task or Agent tool), otherwise as a fresh, clearly separated pass. Give it only the person's goal and answers, the Done when list above word for word, and the output folder and file names. Do not give it your reasoning, the chat or your own summary.
 2. It returns `pass`, `fail` or `cant_check` for every check, with evidence (what it ran or opened and what it saw). `cant_check` counts as a fail. The verdict is PASS only if every check passes.
-3. **On FAIL, rerun only the steps that produced the failing files** (the step whose `Saves:` names that file), giving each the judge's notes. Then run the judge again on the new files. At most {MAX_RETRIES} retries. After that, stop and say plainly which checks still fail.
+3. **On FAIL, rerun only the steps that produced the failing files** (the step whose `Saves:` names that file), giving each the judge's notes. Then run the judge again on the new files. At most {MAX_RETRIES} retries. After that, stop and say plainly which checks still fail.{UPGRADE}
 4. **Show the person the summary** (How to run it, step 7) so they have seen the result, without calling the job done. Say which checks passed or failed in plain words. **Then ask the person one question:** "{JUDGE_ASK}" Wait for the answer. A "no" counts as a FAIL even if the judge passed, and you record their reason.
-5. **Write `autopilot-run.json`** in `./{r['slug']}-output/`, next to the outputs: slug `{r['slug']}`, version `{r['version']}`, the skills that actually ran, the verdict and evidence for every check, the retries, the person's answer, `connections` (ids only, from step 0) and `native_layer` (from step 0.5). Its shape is in `run-schema.json`, installed with `{JUDGE}`. It stays on the person's computer; nothing is sent anywhere.
+5. **Write `autopilot-run.json`** in `./{r['slug']}-output/`, next to the outputs: slug `{r['slug']}`, version `{r['version']}`, the skills that actually ran, the verdict and evidence for every check, the retries, the person's answer, `connections` (ids only, from step 0) `native_layer` (from step 0.5) and, where you chose models, `models` (for each step: its id, level, the model used and whether it was a second, stronger try). Its shape is in `run-schema.json`, installed with `{JUDGE}`. It stays on the person's computer; nothing is sent anywhere.
 6. **If the `{JUDGE}` skill is not installed,** say so plainly before you start the check: "The independent checker ({JUDGE}) is not installed, so I will check my own work in a separate pass. That is weaker, because I am checking myself. You can add it from https://hitendra1632.github.io/skillworld/." Then do the same thing yourself: set your earlier work aside, open only the output files, test every check with tools, write the evidence, apply the same rules (`cant_check` fails, at most {MAX_RETRIES} retries, ask the question) and write the run file with `judge.mode` set to `self-check` and `independent` false. Never claim the check was independent.
 
 If the final verdict is FAIL, never say the job is done. Say which checks failed and what the person can do.
@@ -497,6 +521,7 @@ def main():
         with zipfile.ZipFile(cpath, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr(zipfile.ZipInfo(f"autopilot-{slug}/SKILL.md", FIXED), cond_md)
             z.writestr(zipfile.ZipInfo(f"autopilot-{slug}/README.md", FIXED), readme_md)
+            z.writestr(zipfile.ZipInfo(f"autopilot-{slug}/models.json", FIXED), open(os.path.join(ROOT, "models.json"), "rb").read())
             z.writestr(zipfile.ZipInfo(f"autopilot-{slug}/SOURCE.md", FIXED),
                        f"# Autopilot: {r['title']}\n\nA skillworld autopilot (MIT). It runs these skills, each by its own author and licence:\n\n{credits}\n")
         cb = open(cpath, "rb").read()

@@ -125,6 +125,8 @@
           "produces": {
             "type": "string"
           },
+          "model_tier": {"type": "string", "enum": ["fast", "standard", "deep"]},
+          "needs": {"type": "array", "items": {"type": "string", "enum": ["vision", "long_context"]}},
           "checkpoint": {
             "type": "boolean"
           }

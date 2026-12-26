@@ -43,7 +43,8 @@
       ],
       "produces": "priorities.md",
       "checkpoint": true,
-      "how": "This step overrides the skill. Say once: no claim-checking, tax, legal, market-pay advice or emails. Ask at most 4 questions, singly, including numbers for growth, time off and shares if they matter. Weights are points of 100. Tags: [confirmed] typed number/ranking; [assumed] guess; [to confirm] unanswered. Unnumbered factors get at most 10, [assumed]; leftovers go to numbered factors or 'unallocated'. Write priorities.md directly, ending 'Total: 100 points' and 'Assumed: N of 100 points'; state N. Only one offer: compare it with their current job if they describe it; else ask for a second and stop."
+      "how": "This step overrides the skill. Say once: no claim-checking, tax, legal, market-pay advice or emails. Ask at most 4 questions, singly, including numbers for growth, time off and shares if they matter. Weights are points of 100. Tags: [confirmed] typed number/ranking; [assumed] guess; [to confirm] unanswered. Unnumbered factors get at most 10, [assumed]; leftovers go to numbered factors or 'unallocated'. Write priorities.md directly, ending 'Total: 100 points' and 'Assumed: N of 100 points'; state N. Only one offer: compare it with their current job if they describe it; else ask for a second and stop.",
+      "model_tier": "standard"
     },
     {
       "id": "compare",
@@ -57,7 +58,8 @@
       ],
       "produces": "offer-comparison.md",
       "checkpoint": true,
-      "how": "Use priorities.md weights, not the skill's. Over 25 [assumed] points: line 1 says guesses drive the lead. Only pasted facts, else 'not stated', never 'none'. Show start dates, notice, current pay, shown sums (monthly x 12). Mark 3 if untyped, hedged, or growth without wish/title difference; figures over 10% apart: better 4, other 2. Score = sum(mark x points) / allocated points, 2 decimals. Gap under 0.1: 'too close to call'; never recommend. Quote promises' source. End 'Ask each company'."
+      "how": "Use priorities.md weights, not the skill's. Over 25 [assumed] points: line 1 says guesses drive the lead. Only pasted facts, else 'not stated', never 'none'. Show start dates, notice, current pay, shown sums (monthly x 12). Mark 3 if untyped, hedged, or growth without wish/title difference; figures over 10% apart: better 4, other 2. Score = sum(mark x points) / allocated points, 2 decimals. Gap under 0.1: 'too close to call'; never recommend. Quote promises' source. End 'Ask each company'.",
+      "model_tier": "standard"
     },
     {
       "id": "stress-test",
@@ -70,7 +72,8 @@
       ],
       "produces": "stress-test.md",
       "checkpoint": true,
-      "how": "If a guessed weight cut to 10 flips the leader, or guesses exceed 25 points, line 1: 'The lead rests on my guess for [factor].' Flip line (the smallest such shift; others may also flip it): 'The lead would flip if N points moved from [factor] to [factor].', 'No two-factor point shift would flip the lead.' or 'Too close to call.' Favourite: 0.1+ lead, else 'none'. Case against (typed risk/figure gap), assumptions, what changes it, wait-or-decide, deadline. End 'Advice to think with, not a decision for you.'"
+      "how": "If a guessed weight cut to 10 flips the leader, or guesses exceed 25 points, line 1: 'The lead rests on my guess for [factor].' Flip line (the smallest such shift; others may also flip it): 'The lead would flip if N points moved from [factor] to [factor].', 'No two-factor point shift would flip the lead.' or 'Too close to call.' Favourite: 0.1+ lead, else 'none'. Case against (typed risk/figure gap), assumptions, what changes it, wait-or-decide, deadline. End 'Advice to think with, not a decision for you.'",
+      "model_tier": "deep"
     },
     {
       "id": "memo",
@@ -84,7 +87,8 @@
       ],
       "produces": "decision-memo.docx",
       "checkpoint": false,
-      "how": "First person; no bracket tags; gaps 'not yet known'; names as typed; file facts only. Open with stress-test.md's flip line exactly, then any guess warning and, unless too close, 'X leads by Y'. Untyped weights: 'rough guesses I accepted'. Table: offer-comparison.md's, plus notice. Cite promises' pasted source; never 'not in writing' or untyped 'I choose'. Under 350 words; 10pt, table 9pt; 3 single questions naming companies, no 'and'. No docx tooling: PDF. Reply: result, folder, questions, open items; offer drafts."
+      "how": "First person; no bracket tags; gaps 'not yet known'; names as typed; file facts only. Open with stress-test.md's flip line exactly, then any guess warning and, unless too close, 'X leads by Y'. Untyped weights: 'rough guesses I accepted'. Table: offer-comparison.md's, plus notice. Cite promises' pasted source; never 'not in writing' or untyped 'I choose'. Under 350 words; 10pt, table 9pt; 3 single questions naming companies, no 'and'. No docx tooling: PDF. Reply: result, folder, questions, open items; offer drafts.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

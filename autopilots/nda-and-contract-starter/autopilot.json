@@ -49,7 +49,8 @@
       ],
       "produces": "terms-sheet.md",
       "checkpoint": true,
-      "how": "Write terms-sheet.md: one row per field (each party's name, address, signer, signer title; one-way or mutual; purpose; information types; effective date; length of the agreement; how long secrecy lasts; governing law). At most 3 follow-up questions, one at a time, each saying 'skip is fine'. Use their words. Anything not given is [ADD]; never guess a name, date, length or law. If they ask which length or law to pick, explain the choices and leave [ADD]. If the job is not an NDA (employment, sale, lease), say this autopilot only drafts NDAs and stop."
+      "how": "Write terms-sheet.md: one row per field (each party's name, address, signer, signer title; one-way or mutual; purpose; information types; effective date; length of the agreement; how long secrecy lasts; governing law). At most 3 follow-up questions, one at a time, each saying 'skip is fine'. Use their words. Anything not given is [ADD]; never guess a name, date, length or law. If they ask which length or law to pick, explain the choices and leave [ADD]. If the job is not an NDA (employment, sale, lease), say this autopilot only drafts NDAs and stop.",
+      "model_tier": "standard"
     },
     {
       "id": "draft",
@@ -61,7 +62,8 @@
       ],
       "produces": "nda-draft.md",
       "checkpoint": false,
-      "how": "Start nda-draft.md with the exact line 'Not legal advice, have a lawyer review this draft before anyone signs.' Fill only from terms-sheet.md; everything else is [ADD]. The file is the agreement only: no cover note or clause explanations (questions go to lawyer-notes.md). No $VARIABLE names. Mark sensitive clauses [LEGAL REVIEW REQUIRED]. End with a signature block for each party with four lines: 'Signature: ______', 'Name:', 'Title:', 'Date:'. Never tell the person to sign. Do not say the draft is valid or enforceable."
+      "how": "Start nda-draft.md with the exact line 'Not legal advice, have a lawyer review this draft before anyone signs.' Fill only from terms-sheet.md; everything else is [ADD]. The file is the agreement only: no cover note or clause explanations (questions go to lawyer-notes.md). No $VARIABLE names. Mark sensitive clauses [LEGAL REVIEW REQUIRED]. End with a signature block for each party with four lines: 'Signature: ______', 'Name:', 'Title:', 'Date:'. Never tell the person to sign. Do not say the draft is valid or enforceable.",
+      "model_tier": "deep"
     },
     {
       "id": "review",
@@ -73,7 +75,8 @@
       ],
       "produces": "lawyer-notes.md",
       "checkpoint": false,
-      "how": "Reader test on nda-draft.md with no other context (a subagent if available, otherwise reread it cold and say so). lawyer-notes.md (keep any questions already saved there): every [ADD], every [LEGAL REVIEW REQUIRED] with one plain question for the lawyer, and unclear sentences. Fix plain wording in nda-draft.md; change no term without the person's yes."
+      "how": "Reader test on nda-draft.md with no other context (a subagent if available, otherwise reread it cold and say so). lawyer-notes.md (keep any questions already saved there): every [ADD], every [LEGAL REVIEW REQUIRED] with one plain question for the lawyer, and unclear sentences. Fix plain wording in nda-draft.md; change no term without the person's yes.",
+      "model_tier": "deep"
     },
     {
       "id": "word",
@@ -86,7 +89,8 @@
       ],
       "produces": "nda.docx",
       "checkpoint": true,
-      "how": "Build nda.docx from nda-draft.md, same text, note as the first paragraph, signature lines for both parties left blank. Rendering tools missing: say the layout was not checked. No Word file possible at all: say so and tell them to paste nda-draft.md into Word or Google Docs. If DocuSign or Dropbox Sign is connected, you may offer to create an unsent draft envelope with signature fields, only after the person says yes to the file and recipient list; never send it, never sign. After the person confirms, finish with: where the files are, the count of [ADD] left, and 'have a lawyer review'."
+      "how": "Build nda.docx from nda-draft.md, same text, note as the first paragraph, signature lines for both parties left blank. Rendering tools missing: say the layout was not checked. No Word file possible at all: say so and tell them to paste nda-draft.md into Word or Google Docs. If DocuSign or Dropbox Sign is connected, you may offer to create an unsent draft envelope with signature fields, only after the person says yes to the file and recipient list; never send it, never sign. After the person confirms, finish with: where the files are, the count of [ADD] left, and 'have a lawyer review'.",
+      "model_tier": "fast"
     }
   ],
   "fallbacks": {},

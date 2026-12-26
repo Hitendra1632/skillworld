@@ -48,7 +48,8 @@
       ],
       "produces": "receipts-log.md",
       "checkpoint": true,
-      "how": "Number each document R01, R02 and so on. Copy supplier, date, amount, currency, tax shown, invoice number and payment method exactly as written. Unreadable or absent becomes [to confirm]; never guess. Leave out card and bank numbers. Keep out-of-period items, marked. If a file or photo cannot be read, ask them to type it. State the document count. Pause. If a date could be day-month or month-day (03/04), ask once which; no answer: [to confirm]."
+      "how": "Number each document R01, R02 and so on. Copy supplier, date, amount, currency, tax shown, invoice number and payment method exactly as written. Unreadable or absent becomes [to confirm]; never guess. Leave out card and bank numbers. Keep out-of-period items, marked. If a file or photo cannot be read, ask them to type it. State the document count. Pause. If a date could be day-month or month-day (03/04), ask once which; no answer: [to confirm].",
+      "model_tier": "standard", "needs": ["vision"]
     },
     {
       "id": "sort",
@@ -61,7 +62,8 @@
       ],
       "produces": "expenses.csv",
       "checkpoint": true,
-      "how": "Columns: id, date, supplier, description, amount, tax_shown, currency, category, paid_by, counted, note. One row per document. Use the accountant's categories, else a short plain list plus 'unsure'. counted is 'no' for repeats, unreadable amounts, personal or out-of-period items, with why in note. Refunds are negative. Pause on categories."
+      "how": "Columns: id, date, supplier, description, amount, tax_shown, currency, category, paid_by, counted, note. One row per document. Use the accountant's categories, else a short plain list plus 'unsure'. counted is 'no' for repeats, unreadable amounts, personal or out-of-period items, with why in note. Refunds are negative. Pause on categories.",
+      "model_tier": "fast"
     },
     {
       "id": "problems",
@@ -73,7 +75,8 @@
       ],
       "produces": "problems.md",
       "checkpoint": false,
-      "how": "List every row not counted, and why. Check for possible duplicates, missing date, amount, supplier or currency, unsure category, possibly personal, mixed currencies, and invoices with no sign of payment. Each line: id, problem, what to do. Flag, never delete. If none, say 'No problems found by these checks'. A few rows can be checked by hand."
+      "how": "List every row not counted, and why. Check for possible duplicates, missing date, amount, supplier or currency, unsure category, possibly personal, mixed currencies, and invoices with no sign of payment. Each line: id, problem, what to do. Flag, never delete. If none, say 'No problems found by these checks'. A few rows can be checked by hand.",
+      "model_tier": "standard"
     },
     {
       "id": "summary",
@@ -84,7 +87,8 @@
       ],
       "produces": "monthly-summary.csv",
       "checkpoint": false,
-      "how": "Columns: month, currency, category, items, total. Add only rows with counted 'yes'. Never add or convert across currencies. Undated counted rows go under month 'unknown'. Compute totals with code or check each sum twice. A CSV opens in Excel or Google Sheets."
+      "how": "Columns: month, currency, category, items, total. Add only rows with counted 'yes'. Never add or convert across currencies. Undated counted rows go under month 'unknown'. Compute totals with code or check each sum twice. A CSV opens in Excel or Google Sheets.",
+      "model_tier": "fast"
     },
     {
       "id": "note",
@@ -97,7 +101,8 @@
       ],
       "produces": "accountant-note.md",
       "checkpoint": false,
-      "how": "Write in one pass, no interview stages. Under 200 words: period, documents received, rows counted and not counted, totals per currency copied from the summary, open questions by id. Say the categories are a first sort for the accountant to confirm. No tax or deduction advice. The person sends it."
+      "how": "Write in one pass, no interview stages. Under 200 words: period, documents received, rows counted and not counted, totals per currency copied from the summary, open questions by id. Say the categories are a first sort for the accountant to confirm. No tax or deduction advice. The person sends it.",
+      "model_tier": "standard"
     },
     {
       "id": "next",
@@ -109,7 +114,8 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "Write in one pass. Headings: What happens now, Today, Every week. Name the files to open. Today: fix [to confirm] items, keep originals, send the files yourself. Every week: save new receipts in one folder and run this again with them. Invent no deadlines. In chat, give the folder's full path and say which file to send the accountant."
+      "how": "Write in one pass. Headings: What happens now, Today, Every week. Name the files to open. Today: fix [to confirm] items, keep originals, send the files yourself. Every week: save new receipts in one folder and run this again with them. Invent no deadlines. In chat, give the folder's full path and say which file to send the accountant.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {
