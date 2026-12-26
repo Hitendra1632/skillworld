@@ -61,7 +61,8 @@
       ],
       "produces": "shot-list.md",
       "checkpoint": true,
-      "how": "shot-list.md: table of shot, seconds, what happens, camera, what must stay the same, and 'source' (generate, your own footage, still picture, or text card). Seconds add up to the length. No shot is longer than the clip limit given (8 seconds if unknown, marked [to confirm]). Put readable words, logos and exact product details in text cards or real photos, not in generated clips. Never ask for a real person's likeness without their consent. Show it and pause."
+      "how": "shot-list.md: table of shot, seconds, what happens, camera, what must stay the same, and 'source' (generate, your own footage, still picture, or text card). Seconds add up to the length. No shot is longer than the clip limit given (8 seconds if unknown, marked [to confirm]). Put readable words, logos and exact product details in text cards or real photos, not in generated clips. Never ask for a real person's likeness without their consent. Show it and pause.",
+      "model_tier": "standard"
     },
     {
       "id": "prompts",
@@ -74,7 +75,8 @@
       ],
       "produces": "prompts.md",
       "checkpoint": false,
-      "how": "One '## Shot N' block per 'generate' row: subject, action, camera, style and light, in one paragraph, plus which reference picture to attach. Repeat the fixed description of each character or product word for word in every block. Do not claim a prompt will give the same face or object each time."
+      "how": "One '## Shot N' block per 'generate' row: subject, action, camera, style and light, in one paragraph, plus which reference picture to attach. Repeat the fixed description of each character or product word for word in every block. Do not claim a prompt will give the same face or object each time.",
+      "model_tier": "standard"
     },
     {
       "id": "budget",
@@ -87,7 +89,8 @@
       ],
       "produces": "budget.md",
       "checkpoint": true,
-      "how": "budget.md: table of shot, cost per try, tries allowed, subtotal, then 'Total:' and 'Budget:'. Include the one test clip. Total must not exceed the budget; if one try per shot already exceeds it, cut or swap shots for stills, say so, and update shot-list.md and prompts.md to match. Prices come only from the person; if unknown write 'Cost per clip: [to confirm]' and give the number of tries instead of money; if the budget is money, first ask for the price or a maximum number of tries, and never derive tries from the money. Budget skipped: suggest at most 2 tries per generated shot, write 'Budget: <n> tries (suggested)' and get a yes. If price and budget use different units (credits and money), ask; never convert. Never quote a price from memory. Show it and pause."
+      "how": "budget.md: table of shot, cost per try, tries allowed, subtotal, then 'Total:' and 'Budget:'. Include the one test clip. Total must not exceed the budget; if one try per shot already exceeds it, cut or swap shots for stills, say so, and update shot-list.md and prompts.md to match. Prices come only from the person; if unknown write 'Cost per clip: [to confirm]' and give the number of tries instead of money; if the budget is money, first ask for the price or a maximum number of tries, and never derive tries from the money. Budget skipped: suggest at most 2 tries per generated shot, write 'Budget: <n> tries (suggested)' and get a yes. If price and budget use different units (credits and money), ask; never convert. Never quote a price from memory. Show it and pause.",
+      "model_tier": "standard"
     },
     {
       "id": "test",
@@ -99,7 +102,8 @@
       ],
       "produces": "test-log.md",
       "checkpoint": true,
-      "how": "Name the riskiest shot and why. Ask the person to generate only that one in their tool and report back or attach it. test-log.md line 1 is 'TEST: run' or 'TEST: not run'. If run: what they reported, credits spent, pass or change. Change the prompt at most twice before suggesting a simpler shot. Never press generate, call a paid tool or spend for them, even if one is connected. Never describe a clip you have not seen."
+      "how": "Name the riskiest shot and why. Ask the person to generate only that one in their tool and report back or attach it. test-log.md line 1 is 'TEST: run' or 'TEST: not run'. If run: what they reported, credits spent, pass or change. Change the prompt at most twice before suggesting a simpler shot. Never press generate, call a paid tool or spend for them, even if one is connected. Never describe a clip you have not seen.",
+      "model_tier": "standard", "needs": ["vision"]
     },
     {
       "id": "captions",
@@ -111,7 +115,8 @@
       ],
       "produces": "captions.srt",
       "checkpoint": false,
-      "how": "Numbered, non-overlapping cues inside the shot times, 8 words or fewer each, ending no later than the length. No claims about a product that the person did not state."
+      "how": "Numbered, non-overlapping cues inside the shot times, 8 words or fewer each, ending no later than the length. No claims about a product that the person did not state.",
+      "model_tier": "standard"
     },
     {
       "id": "edit",
@@ -124,7 +129,8 @@
       ],
       "produces": "edit-plan.md",
       "checkpoint": false,
-      "how": "edit-plan.md: file name expected for each shot (shot-1.mp4...), order, trim seconds, transitions, sound, captions.srt, export size, steps for a free editor, and an 'Upload check' line telling them to read the platform's current AI disclosure rule. State at the top 'No clips have been made by this autopilot.' and keep it true unless the person reports making them."
+      "how": "edit-plan.md: file name expected for each shot (shot-1.mp4...), order, trim seconds, transitions, sound, captions.srt, export size, steps for a free editor, and an 'Upload check' line telling them to read the platform's current AI disclosure rule. State at the top 'No clips have been made by this autopilot.' and keep it true unless the person reports making them.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

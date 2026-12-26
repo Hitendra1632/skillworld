@@ -41,7 +41,8 @@
       ],
       "produces": "clean-data.xlsx",
       "checkpoint": false,
-      "how": "Not a table: ask for the right file. List every change with exact counts (or 'none') and order-number gaps in a 'Changes' sheet. No .xlsx possible: save clean-data.csv; say so in the plan and analysis.md, with a 'Cleaning changes' section there. Ask each guess (region abbreviations, date format, blanks) as a short numbered question. Unknown blanks stay blank under 'Still open' (unanswered items); on '?', explain their effect on totals. Name a currency only if shown. Rows not single orders (monthly totals): say so; never call them orders."
+      "how": "Not a table: ask for the right file. List every change with exact counts (or 'none') and order-number gaps in a 'Changes' sheet. No .xlsx possible: save clean-data.csv; say so in the plan and analysis.md, with a 'Cleaning changes' section there. Ask each guess (region abbreviations, date format, blanks) as a short numbered question. Unknown blanks stay blank under 'Still open' (unanswered items); on '?', explain their effect on totals. Name a currency only if shown. Rows not single orders (monthly totals): say so; never call them orders.",
+      "model_tier": "standard"
     },
     {
       "id": "analyse",
@@ -54,7 +55,8 @@
       ],
       "produces": "analysis.md",
       "checkpoint": true,
-      "how": "Line one: plain answer, or 'cannot answer yet' and why; budget leans are candidates, 'revenue only, no cost data'. Table region, product, quarter where columns allow; group blanks as '(blank)', left-out rows as 'Excluded' (orders, revenue). Exclude unfinished months; line one says which looks unfinished (order counts), asks if exported mid-month. Unmatched volunteered figure: ask; unsure means [to confirm]. Thin group: 'cannot say yet (only N orders)'. Keep any 'Cleaning changes' section. Before the end, 'Findings': up to 6 the data supports, biggest first, each with numbers and what to do; no padding. End: 'Still open', last line 'First action:'."
+      "how": "Line one: plain answer, or 'cannot answer yet' and why; budget leans are candidates, 'revenue only, no cost data'. Table region, product, quarter where columns allow; group blanks as '(blank)', left-out rows as 'Excluded' (orders, revenue). Exclude unfinished months; line one says which looks unfinished (order counts), asks if exported mid-month. Unmatched volunteered figure: ask; unsure means [to confirm]. Thin group: 'cannot say yet (only N orders)'. Keep any 'Cleaning changes' section. Before the end, 'Findings': up to 6 the data supports, biggest first, each with numbers and what to do; no padding. End: 'Still open', last line 'First action:'.",
+      "model_tier": "standard"
     },
     {
       "id": "theme",
@@ -65,7 +67,8 @@
       ],
       "produces": "theme-choice.md",
       "checkpoint": false,
-      "how": "The theme-factory skill normally shows a showcase and waits for a choice; here, skip that and pick one theme and say why. End with 'Say if you want to see other themes before I build the deck.' Do not wait for an answer unless the person already asked to choose. Do not mention how the run was tested or point to files that do not exist."
+      "how": "The theme-factory skill normally shows a showcase and waits for a choice; here, skip that and pick one theme and say why. End with 'Say if you want to see other themes before I build the deck.' Do not wait for an answer unless the person already asked to choose. Do not mention how the run was tested or point to files that do not exist.",
+      "model_tier": "standard"
     },
     {
       "id": "deck",
@@ -78,7 +81,8 @@
       ],
       "produces": "board-deck.pptx",
       "checkpoint": true,
-      "how": "Copy figures exactly from analysis.md (no new rounding, K/M or percentages; add any there first). Notes state only what it shows: no partial-period trends, no disputing their figures. Unconfirmed figures carry [to confirm] on slide and notes; gloss once. Show every finding and its action. Last slide: their question as decision line; budget lean [to confirm with cost per region]. No .pptx: write board-deck.md (notes under each slide) for PowerPoint/Google Slides; say so in analysis.md. Keep analysis.md ending 'Still open', 'First action:'. In chat, give the file's full path and say it opens in PowerPoint or Google Slides."
+      "how": "Copy figures exactly from analysis.md (no new rounding, K/M or percentages; add any there first). Notes state only what it shows: no partial-period trends, no disputing their figures. Unconfirmed figures carry [to confirm] on slide and notes; gloss once. Show every finding and its action. Last slide: their question as decision line; budget lean [to confirm with cost per region]. No .pptx: write board-deck.md (notes under each slide) for PowerPoint/Google Slides; say so in analysis.md. Keep analysis.md ending 'Still open', 'First action:'. In chat, give the file's full path and say it opens in PowerPoint or Google Slides.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {},

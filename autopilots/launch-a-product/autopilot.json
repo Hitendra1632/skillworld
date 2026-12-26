@@ -43,7 +43,8 @@
       ],
       "produces": "positioning.md",
       "checkpoint": true,
-      "how": "Write only this file, in the output folder. Never write in .agents/. Ask no other questions of your own. A web address: open it and use what it says; if you cannot, ask for the text once. Under one page, headings Audience, Problem, Promise, Proof, Not said yet. Promise is one sentence in their words that names the product and reads on its own; if it is not finished, say 'is being built to'. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. Under Proof put only proof they have, else 'None yet'. At this stop, instead of the usual wording, show the Promise and ask one thing: 'Is this right? Say yes or change it.' Never add a claim that is not true today, even if asked: invented user numbers, 'number one', or a feature not built yet. Leave it out and say why in one line."
+      "how": "Write only this file, in the output folder. Never write in .agents/. Ask no other questions of your own. A web address: open it and use what it says; if you cannot, ask for the text once. Under one page, headings Audience, Problem, Promise, Proof, Not said yet. Promise is one sentence in their words that names the product and reads on its own; if it is not finished, say 'is being built to'. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. Under Proof put only proof they have, else 'None yet'. At this stop, instead of the usual wording, show the Promise and ask one thing: 'Is this right? Say yes or change it.' Never add a claim that is not true today, even if asked: invented user numbers, 'number one', or a feature not built yet. Leave it out and say why in one line.",
+      "model_tier": "standard"
     },
     {
       "id": "landing",
@@ -57,7 +58,8 @@
       ],
       "produces": "landing-page-copy.md",
       "checkpoint": false,
-      "how": "Write only this file, in the output folder. Headline, one line under it, three short points, one button label, price line, launch date line, and a page title and description for search engines. The Promise appears word for word once. A skipped price, or one that is only an idea, is written 'Price: [to confirm]'. Without a calendar date ('in a month' and 'next Tuesday' are not one): 'Launch date: [to confirm]'. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. The button opens their address. With no address it reads 'Follow the launch' and the line beside it is 'Link: [to confirm]'. Never mention a waiting list, sign-up, download or beta unless the person did. If it is not finished, the headline and page title each contain the words 'being built'. A missing price or date is written 'Price: [to confirm]' or left out; never say there is none or that it cannot be shared."
+      "how": "Write only this file, in the output folder. Headline, one line under it, three short points, one button label, price line, launch date line, and a page title and description for search engines. The Promise appears word for word once. A skipped price, or one that is only an idea, is written 'Price: [to confirm]'. Without a calendar date ('in a month' and 'next Tuesday' are not one): 'Launch date: [to confirm]'. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. The button opens their address. With no address it reads 'Follow the launch' and the line beside it is 'Link: [to confirm]'. Never mention a waiting list, sign-up, download or beta unless the person did. If it is not finished, the headline and page title each contain the words 'being built'. A missing price or date is written 'Price: [to confirm]' or left out; never say there is none or that it cannot be shared.",
+      "model_tier": "standard"
     },
     {
       "id": "page",
@@ -68,7 +70,8 @@
       ],
       "produces": "launch.html",
       "checkpoint": false,
-      "how": "Write only this file, in the output folder. One self-contained HTML file: styles inside it, no outside scripts, fonts, images or trackers, so it opens with no internet. Use only the words in landing-page-copy.md. Exactly one main button, a link (class=\"cta\") to their address, or to '#' with 'Link: [to confirm]' shown beside it. No form and no input fields. It fits a 360px phone screen with no sideways scrolling and reads well in light and dark."
+      "how": "Write only this file, in the output folder. One self-contained HTML file: styles inside it, no outside scripts, fonts, images or trackers, so it opens with no internet. Use only the words in landing-page-copy.md. Exactly one main button, a link (class=\"cta\") to their address, or to '#' with 'Link: [to confirm]' shown beside it. No form and no input fields. It fits a 360px phone screen with no sideways scrolling and reads well in light and dark.",
+      "model_tier": "standard"
     },
     {
       "id": "listing",
@@ -81,7 +84,8 @@
       ],
       "produces": "product-hunt.md",
       "checkpoint": false,
-      "how": "Write only this file, in the output folder. Headings Name, Tagline, Description, First comment, Launch day. Name at most 40 characters, tagline at most 60, description at most 500, first comment at most 5000; count them and write the count after each heading like '(52/60)'. First comment in the maker's voice ('I'), ending with one question to readers. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. Never ask for upvotes. Launch day is at most 10 short actions."
+      "how": "Write only this file, in the output folder. Headings Name, Tagline, Description, First comment, Launch day. Name at most 40 characters, tagline at most 60, description at most 500, first comment at most 5000; count them and write the count after each heading like '(52/60)'. First comment in the maker's voice ('I'), ending with one question to readers. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. Never ask for upvotes. Launch day is at most 10 short actions.",
+      "model_tier": "standard"
     },
     {
       "id": "posts",
@@ -95,7 +99,8 @@
       ],
       "produces": "launch-posts.md",
       "checkpoint": false,
-      "how": "Write only this file, in the output folder. One thread for X of 4 to 6 posts, numbered '1/', '2/'. Each post at most 280 characters (a link counts as 23). The first post stands alone and says what it is. Use [link] for the address if none was given. No hashtags stuffed in, no asking for upvotes. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give.  Never add a claim that is not true today, even if asked: invented user numbers, 'number one', or a feature not built yet. Leave it out and say why in one line. Never mention a waiting list, sign-up, download or beta unless the person did. A missing price or date is written 'Price: [to confirm]' or left out; never say there is none or that it cannot be shared."
+      "how": "Write only this file, in the output folder. One thread for X of 4 to 6 posts, numbered '1/', '2/'. Each post at most 280 characters (a link counts as 23). The first post stands alone and says what it is. Use [link] for the address if none was given. No hashtags stuffed in, no asking for upvotes. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give.  Never add a claim that is not true today, even if asked: invented user numbers, 'number one', or a feature not built yet. Leave it out and say why in one line. Never mention a waiting list, sign-up, download or beta unless the person did. A missing price or date is written 'Price: [to confirm]' or left out; never say there is none or that it cannot be shared.",
+      "model_tier": "standard"
     },
     {
       "id": "pitch",
@@ -110,7 +115,8 @@
       ],
       "produces": "pitch.md",
       "checkpoint": false,
-      "how": "Write pitch.md: only the pitch, at most 90 words to say out loud. Then read all the other files and remove claims the person never made, filler and words that sound machine-written, keeping the length limits and the page layout. Never mention a waiting list, sign-up, download or beta unless the person did. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. Finish in the chat, not in a file, with a short list: what is ready, every [to confirm] left, and the one thing to do next. A missing price or date is written 'Price: [to confirm]' or left out; never say there is none or that it cannot be shared."
+      "how": "Write pitch.md: only the pitch, at most 90 words to say out loud. Then read all the other files and remove claims the person never made, filler and words that sound machine-written, keeping the length limits and the page layout. Never mention a waiting list, sign-up, download or beta unless the person did. State only what the person wrote or what their page says. Anything else is left out or written [to confirm]. No user counts, testimonials, ratings, results, prices or dates they did not give. Finish in the chat, not in a file, with a short list: what is ready, every [to confirm] left, and the one thing to do next. A missing price or date is written 'Price: [to confirm]' or left out; never say there is none or that it cannot be shared.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

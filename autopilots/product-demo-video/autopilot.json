@@ -53,7 +53,8 @@
       ],
       "produces": "shot-plan.md",
       "checkpoint": true,
-      "how": "Read the skill's SKILL.md (it is in Chinese; follow it, answer in English). The person has chosen its free-creation route: do not ask which mode or pause between its phases. Look at the pages read-only. Write shot-plan.md as a table: shot, start s, end s, seconds, page URL, page state, what it shows, camera move, caption. Every row is a capture of a real page: no mock-ups, no title or end slides; words go on top of captures. Length outside 15 to 60: say the range, ask, and write 'Agreed length: N s' above the table. More than 5 things: ask which 3 to 5. Fewer than 3, or one not on the pages: say so and ask (parts or states of one page count); never fake it. Every shot has visible camera movement, with no still hold of 3 seconds or more. Seconds add up to the stated length. Show the table and pause."
+      "how": "Read the skill's SKILL.md (it is in Chinese; follow it, answer in English). The person has chosen its free-creation route: do not ask which mode or pause between its phases. Look at the pages read-only. Write shot-plan.md as a table: shot, start s, end s, seconds, page URL, page state, what it shows, camera move, caption. Every row is a capture of a real page: no mock-ups, no title or end slides; words go on top of captures. Length outside 15 to 60: say the range, ask, and write 'Agreed length: N s' above the table. More than 5 things: ask which 3 to 5. Fewer than 3, or one not on the pages: say so and ask (parts or states of one page count); never fake it. Every shot has visible camera movement, with no still hold of 3 seconds or more. Seconds add up to the stated length. Show the table and pause.",
+      "model_tier": "standard"
     },
     {
       "id": "capture",
@@ -66,7 +67,8 @@
       ],
       "produces": "capture-manifest.md",
       "checkpoint": false,
-      "how": "Run ffmpeg -version and ffprobe -version; if either fails, say what to install and stop after the manifest: no video. Start the project if given. Adapt the skill's capture-template.mjs (without Node: Python Playwright or headless Chrome; stop only if neither works). Hide unsafe data first. One screenshot per shot in captures/ (desktop 1920x1080 at 2x; phone 390 wide at 3x); cutouts in cutouts/. capture-manifest.md: shot, file, URL, pixel size, data note (public, invented, hidden). Never draw screenshots."
+      "how": "Run ffmpeg -version and ffprobe -version; if either fails, say what to install and stop after the manifest: no video. Start the project if given. Adapt the skill's capture-template.mjs (without Node: Python Playwright or headless Chrome; stop only if neither works). Hide unsafe data first. One screenshot per shot in captures/ (desktop 1920x1080 at 2x; phone 390 wide at 3x); cutouts in cutouts/. capture-manifest.md: shot, file, URL, pixel size, data note (public, invented, hidden). Never draw screenshots.",
+      "model_tier": "standard", "needs": ["vision"]
     },
     {
       "id": "build",
@@ -78,7 +80,8 @@
       ],
       "produces": "product-demo.mp4",
       "checkpoint": false,
-      "how": "Make a Remotion project (npx create-video), copy the skill's PageCam and helpers, place each capture on its planned seconds (30 fps, 1920x1080) and render with npx remotion render. Silent: download no sound effects, publish nothing, and skip the skill's closing messages (author mention, showcase, workbench, Jianying, posting). If Node or Remotion will not install, say so and build a plainer version from the same captures with ffmpeg (one zoompan clip per shot, joined); state which version was made."
+      "how": "Make a Remotion project (npx create-video), copy the skill's PageCam and helpers, place each capture on its planned seconds (30 fps, 1920x1080) and render with npx remotion render. Silent: download no sound effects, publish nothing, and skip the skill's closing messages (author mention, showcase, workbench, Jianying, posting). If Node or Remotion will not install, say so and build a plainer version from the same captures with ffmpeg (one zoompan clip per shot, joined); state which version was made.",
+      "model_tier": "standard"
     },
     {
       "id": "check",
@@ -91,7 +94,8 @@
       ],
       "produces": "shot-check.md",
       "checkpoint": true,
-      "how": "Measure duration, size and frame rate with ffprobe; run ffmpeg blackdetect and freezedetect. Save one mid-shot frame per planned shot as frames/shot-N.png. Write shot-check.md: the numbers, then one row per shot: planned seconds, frame file, capture file, 'shows page' (only yes or no), 'title seen' (the page title you can read). Report failures plainly and name the step to rerun; do not edit the video. If Python 3.10 is missing, call ffmpeg and ffprobe directly. End in chat with the full path of product-demo.mp4 (or why there is none) and what to do next."
+      "how": "Measure duration, size and frame rate with ffprobe; run ffmpeg blackdetect and freezedetect. Save one mid-shot frame per planned shot as frames/shot-N.png. Write shot-check.md: the numbers, then one row per shot: planned seconds, frame file, capture file, 'shows page' (only yes or no), 'title seen' (the page title you can read). Report failures plainly and name the step to rerun; do not edit the video. If Python 3.10 is missing, call ffmpeg and ffprobe directly. End in chat with the full path of product-demo.mp4 (or why there is none) and what to do next.",
+      "model_tier": "standard", "needs": ["vision"]
     }
   ],
   "fallbacks": {

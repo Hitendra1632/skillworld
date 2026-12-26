@@ -42,7 +42,8 @@
       ],
       "produces": "clarified-idea.md",
       "checkpoint": true,
-      "how": "Say first that \"not sure\" is fine, [to confirm] means not checked yet, [hypothesis] means my guess to test. List what you understood; ask only what is missing: at most 4 questions, one at a time, plain words, each with an example guess. Explain terms like marketplace once; add no jargon labels to the file. Re-ask an off-topic reply once, then record \"not answered\". Record every answer in their words, re-asks included (describe the first reply accurately); tag one that repeats your example \"accepted suggestion\". Write clarified-idea.md and stop for confirmation."
+      "how": "Say first that \"not sure\" is fine, [to confirm] means not checked yet, [hypothesis] means my guess to test. List what you understood; ask only what is missing: at most 4 questions, one at a time, plain words, each with an example guess. Explain terms like marketplace once; add no jargon labels to the file. Re-ask an off-topic reply once, then record \"not answered\". Record every answer in their words, re-asks included (describe the first reply accurately); tag one that repeats your example \"accepted suggestion\". Write clarified-idea.md and stop for confirmation.",
+      "model_tier": "standard"
     },
     {
       "id": "demand",
@@ -55,7 +56,8 @@
       ],
       "produces": "demand-check.md",
       "checkpoint": true,
-      "how": "2-line key at the top. Label every claim not backed by the idea or customer_notes [to confirm] or [hypothesis]; never \"(from the idea)\". Add no detail they did not state: name an item such as a house key only if they did, else 'something valuable'. Do not quote an \"accepted suggestion\" as their words; do not call a feature essential unless they did. A loose number (a neighbour pays 12 pounds) goes under 'Single remarks, not evidence', [to confirm], and is the only price anchor. Headings: Who wants this, Why they would pay, Single remarks, not evidence, Risks, Questions to ask customers, First 3 things to find out. No risk rating. Show the whole file and say \"tell me if anything is wrong\". If you can search, look for public signs of demand (people describing the problem, paid alternatives): cite only pages you opened, with web address and date, and keep each tagged [to confirm]. If you cannot, say once that demand is untested."
+      "how": "2-line key at the top. Label every claim not backed by the idea or customer_notes [to confirm] or [hypothesis]; never \"(from the idea)\". Add no detail they did not state: name an item such as a house key only if they did, else 'something valuable'. Do not quote an \"accepted suggestion\" as their words; do not call a feature essential unless they did. A loose number (a neighbour pays 12 pounds) goes under 'Single remarks, not evidence', [to confirm], and is the only price anchor. Headings: Who wants this, Why they would pay, Single remarks, not evidence, Risks, Questions to ask customers, First 3 things to find out. No risk rating. Show the whole file and say \"tell me if anything is wrong\". If you can search, look for public signs of demand (people describing the problem, paid alternatives): cite only pages you opened, with web address and date, and keep each tagged [to confirm]. If you cannot, say once that demand is untested.",
+      "model_tier": "deep"
     },
     {
       "id": "competitors",
@@ -67,7 +69,8 @@
       ],
       "produces": "competitors.md",
       "checkpoint": false,
-      "how": "2-line key at top. List known_competitors under \"You named\", [to confirm] until looked up. If you can search, look up names and prices without waiting to be asked. Put each looked-up name or price on one line with its web address and date; cite only pages you opened. If you cannot search, say so once. Invent no names, prices or numbers: list ways of solving the problem (word of mouth, noticeboards, doing it themselves), then \"Names to confirm\". Never mention skills or swaps."
+      "how": "2-line key at top. List known_competitors under \"You named\", [to confirm] until looked up. If you can search, look up names and prices without waiting to be asked. Put each looked-up name or price on one line with its web address and date; cite only pages you opened. If you cannot search, say so once. Invent no names, prices or numbers: list ways of solving the problem (word of mouth, noticeboards, doing it themselves), then \"Names to confirm\". Never mention skills or swaps.",
+      "model_tier": "standard"
     },
     {
       "id": "pricing",
@@ -79,7 +82,8 @@
       ],
       "produces": "pricing.md",
       "checkpoint": true,
-      "how": "2-line key at the top. Suggest a price range to test and how to test it, with one [hypothesis] sentence of reason. Use their currency and figures; call a band 'a range to test', never 'your cut' (for example, if a neighbour pays 12 pounds per walk, 10 to 20 percent is 1.20 to 2.40 pounds). Until the unit is confirmed, show the percentage and 'per unit to confirm'. Tag ideas like a free first trial [hypothesis]. With no market prices, say the range has no market evidence. Explain 'Tiers' in plain words or omit it. Show competitors.md and pricing.md in full and stop; ask only for the figure to confirm and any change. When a figure is corrected, update every saved file that mentions it."
+      "how": "2-line key at the top. Suggest a price range to test and how to test it, with one [hypothesis] sentence of reason. Use their currency and figures; call a band 'a range to test', never 'your cut' (for example, if a neighbour pays 12 pounds per walk, 10 to 20 percent is 1.20 to 2.40 pounds). Until the unit is confirmed, show the percentage and 'per unit to confirm'. Tag ideas like a free first trial [hypothesis]. With no market prices, say the range has no market evidence. Explain 'Tiers' in plain words or omit it. Show competitors.md and pricing.md in full and stop; ask only for the figure to confirm and any change. When a figure is corrected, update every saved file that mentions it.",
+      "model_tier": "standard"
     },
     {
       "id": "report",
@@ -92,7 +96,8 @@
       ],
       "produces": "validation-report.md",
       "checkpoint": true,
-      "how": "Write in one pass from the files and the answers given at checkpoints; skip the skill's interactive stages. One page, everyday words: 2-line key, verdict, evidence, the three risks that most change the verdict (rephrased, not copied from demand-check.md), next test. Verdict: \"Go\", \"No-go\" or \"Not yet: do this test first, go only if it passes\", with the test and a suggested pass mark (say it is your suggestion). Give one way to reach each group the test needs, such as a neighbourhood group for owners and a student noticeboard for walkers; customer-interview-kit writes the script and invite. Gloss jargon once. End with the single next action, then a Files list (name, one line, full folder path)."
+      "how": "Write in one pass from the files and the answers given at checkpoints; skip the skill's interactive stages. One page, everyday words: 2-line key, verdict, evidence, the three risks that most change the verdict (rephrased, not copied from demand-check.md), next test. Verdict: \"Go\", \"No-go\" or \"Not yet: do this test first, go only if it passes\", with the test and a suggested pass mark (say it is your suggestion). Give one way to reach each group the test needs, such as a neighbourhood group for owners and a student noticeboard for walkers; customer-interview-kit writes the script and invite. Gloss jargon once. End with the single next action, then a Files list (name, one line, full folder path).",
+      "model_tier": "deep"
     }
   ],
   "fallbacks": {

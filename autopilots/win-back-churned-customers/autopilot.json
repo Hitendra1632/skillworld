@@ -55,7 +55,8 @@
       ],
       "produces": "churned-customers.csv",
       "checkpoint": false,
-      "how": "Work from real rows only, with a script, not by eye. Churned means a cancellation date inside the range and no active subscription on the same customer. No id in the data: customer_id is the email, else the row number in their file (say which). Columns: customer_id, plan, monthly_price, started, cancelled, months_stayed, reason (empty if unknown), source. Leave out names, card data and addresses; keep an email only if drafts will be made. Print rows read, rows kept and why the rest were left out, and state the range and source in churn-segments.md. Analytics totals are context, not proof about one customer, unless ids match. Keep the file on this computer. Export has no active rows: say re-subscribers could not be checked, verify before emailing. None in range: show the file's cancel-date span and ask."
+      "how": "Work from real rows only, with a script, not by eye. Churned means a cancellation date inside the range and no active subscription on the same customer. No id in the data: customer_id is the email, else the row number in their file (say which). Columns: customer_id, plan, monthly_price, started, cancelled, months_stayed, reason (empty if unknown), source. Leave out names, card data and addresses; keep an email only if drafts will be made. Print rows read, rows kept and why the rest were left out, and state the range and source in churn-segments.md. Analytics totals are context, not proof about one customer, unless ids match. Keep the file on this computer. Export has no active rows: say re-subscribers could not be checked, verify before emailing. None in range: show the file's cancel-date span and ask.",
+      "model_tier": "standard"
     },
     {
       "id": "segments",
@@ -68,7 +69,8 @@
       ],
       "produces": "churn-segments.md",
       "checkpoint": true,
-      "how": "Top: date range (from, to), source, number churned. 1 to 3 segments by reason, only as many as the data supports (group minor reasons as 'Other'; none if every reason is empty); rows with an empty reason go in an extra group 'No reason given', never into a reason group (its email only asks why). Each group has a rule a script can apply, a count, a 'Why' line quoting the data, and how sure you are. Every churned customer is in exactly one segment; counts add up to the total. A guess is labelled 'guess'. With fewer than 10 churned customers say the group is too small for patterns. Failed payments are a payment problem, not a choice: treat them as their own segment if present. Add a 'segment' column to churned-customers.csv so they know who gets which email. No sensitive traits."
+      "how": "Top: date range (from, to), source, number churned. 1 to 3 segments by reason, only as many as the data supports (group minor reasons as 'Other'; none if every reason is empty); rows with an empty reason go in an extra group 'No reason given', never into a reason group (its email only asks why). Each group has a rule a script can apply, a count, a 'Why' line quoting the data, and how sure you are. Every churned customer is in exactly one segment; counts add up to the total. A guess is labelled 'guess'. With fewer than 10 churned customers say the group is too small for patterns. Failed payments are a payment problem, not a choice: treat them as their own segment if present. Add a 'segment' column to churned-customers.csv so they know who gets which email. No sensitive traits.",
+      "model_tier": "standard"
     },
     {
       "id": "offers",
@@ -82,7 +84,8 @@
       ],
       "produces": "win-back-offers.md",
       "checkpoint": true,
-      "how": "One block per segment: what they get, what it costs the person (show the sum), end date [to confirm] unless given, why it fits the reason. Stay within offer_limits; if none were given, propose no discount above 0 without labelling it 'needs your approval'. No fake deadlines or scarcity. Do not create coupons or change anything in the billing tool."
+      "how": "One block per segment: what they get, what it costs the person (show the sum), end date [to confirm] unless given, why it fits the reason. Stay within offer_limits; if none were given, propose no discount above 0 without labelling it 'needs your approval'. No fake deadlines or scarcity. Do not create coupons or change anything in the billing tool.",
+      "model_tier": "standard"
     },
     {
       "id": "emails",
@@ -96,7 +99,8 @@
       ],
       "produces": "win-back-emails.md",
       "checkpoint": true,
-      "how": "One email per segment: subject, body under 150 words, one action, an easy way to say no more emails, the sender as [ADD] if unknown. Say only what_changed items are new. First line of the file: 'Drafts only. Nothing has been sent.' and a reminder to email only people who may be contacted and to leave out anyone who opted out. If Gmail is connected, show each draft and ask before creating it as a draft; never send, never add recipients in bulk. In chat, give the folder's full path and say to copy each draft into their email tool after checking the list."
+      "how": "One email per segment: subject, body under 150 words, one action, an easy way to say no more emails, the sender as [ADD] if unknown. Say only what_changed items are new. First line of the file: 'Drafts only. Nothing has been sent.' and a reminder to email only people who may be contacted and to leave out anyone who opted out. If Gmail is connected, show each draft and ask before creating it as a draft; never send, never add recipients in bulk. In chat, give the folder's full path and say to copy each draft into their email tool after checking the list.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {},

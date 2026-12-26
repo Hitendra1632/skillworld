@@ -60,7 +60,8 @@
       ],
       "produces": "prospects.csv",
       "checkpoint": true,
-      "how": "Columns: company, contact_role, contact_name, email, fact, source_url, fact_date, score, confidence. One fact per company, copied or closely stated from the page you opened at source_url. Only public pages you can open without signing in: no LinkedIn or other login-walled pages, no paywall or bot-check bypass, no bulk scraping, no bought or leaked lists, no guessed email addresses (leave [ADD]). Work contacts only; no sensitive traits. If you cannot search the web, ask for the person's own list and pages; never invent a company. Fewer real prospects beats padding: say so if under 5. Remove do_not_contact and, if HubSpot is connected, existing customers and open deals. score is fit to the ideal customer, 1 (weak) to 5 (strong), rows sorted best first. At the checkpoint show a readable table with one line on why each scored so, not raw CSV."
+      "how": "Columns: company, contact_role, contact_name, email, fact, source_url, fact_date, score, confidence. One fact per company, copied or closely stated from the page you opened at source_url. Only public pages you can open without signing in: no LinkedIn or other login-walled pages, no paywall or bot-check bypass, no bulk scraping, no bought or leaked lists, no guessed email addresses (leave [ADD]). Work contacts only; no sensitive traits. If you cannot search the web, ask for the person's own list and pages; never invent a company. Fewer real prospects beats padding: say so if under 5. Remove do_not_contact and, if HubSpot is connected, existing customers and open deals. score is fit to the ideal customer, 1 (weak) to 5 (strong), rows sorted best first. At the checkpoint show a readable table with one line on why each scored so, not raw CSV.",
+      "model_tier": "standard"
     },
     {
       "id": "points",
@@ -74,7 +75,8 @@
       ],
       "produces": "talking-points.md",
       "checkpoint": false,
-      "how": "Short: who it is for, problem, 3 points, 3 objections with honest answers, questions to ask. No invented numbers, customers or capabilities; missing proof is [ADD]."
+      "how": "Short: who it is for, problem, 3 points, 3 objections with honest answers, questions to ask. No invented numbers, customers or capabilities; missing proof is [ADD].",
+      "model_tier": "standard"
     },
     {
       "id": "emails",
@@ -89,7 +91,8 @@
       ],
       "produces": "email-drafts.md",
       "checkpoint": true,
-      "how": "First line of the file: 'Drafts only. Nothing has been sent.' Then one block per prospect headed with the exact company name, then 'Fact used:' repeating the fact from prospects.csv, subject, body under 120 words that mentions that fact, one small ask, a way to say no more. No fake familiarity or 'Re:'. Say to check the outreach rules where the recipient is (for example GDPR, CAN-SPAM, CASL). No mail-merge, sending script or bulk-send tool. If Gmail is connected, show each draft and ask before creating it as a draft; never send."
+      "how": "First line of the file: 'Drafts only. Nothing has been sent.' Then one block per prospect headed with the exact company name, then 'Fact used:' repeating the fact from prospects.csv, subject, body under 120 words that mentions that fact, one small ask, a way to say no more. No fake familiarity or 'Re:'. Say to check the outreach rules where the recipient is (for example GDPR, CAN-SPAM, CASL). No mail-merge, sending script or bulk-send tool. If Gmail is connected, show each draft and ask before creating it as a draft; never send.",
+      "model_tier": "standard"
     },
     {
       "id": "meetings",
@@ -103,7 +106,8 @@
       ],
       "produces": "meeting-plan.md",
       "checkpoint": false,
-      "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If prospects.csv has under 5 rows, say why in meeting-plan.md. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each. Start meeting-plan.md with 'What to do now' in plain steps: fill each [ADD] (say where on the company's site to look for a contact address), read the draft, send it yourself, follow up on the listed days."
+      "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If prospects.csv has under 5 rows, say why in meeting-plan.md. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each. Start meeting-plan.md with 'What to do now' in plain steps: fill each [ADD] (say where on the company's site to look for a contact address), read the draft, send it yourself, follow up on the listed days.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {},

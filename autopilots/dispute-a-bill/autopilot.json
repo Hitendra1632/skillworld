@@ -50,7 +50,8 @@
       ],
       "produces": "timeline.md",
       "checkpoint": true,
-      "how": "First: unknown card charge, call the number on the card now; insurance denial, follow the notice's appeal route and date; court papers, collection or near deadlines, get free advice now. Then dated facts marked 'from a document' or 'you said'. If pasted terms support the charge, say so and aim for goodwill or a payment plan. Mask card and account numbers everywhere; never repeat CVV or PIN. Pause."
+      "how": "First: unknown card charge, call the number on the card now; insurance denial, follow the notice's appeal route and date; court papers, collection or near deadlines, get free advice now. Then dated facts marked 'from a document' or 'you said'. If pasted terms support the charge, say so and aim for goodwill or a payment plan. Mask card and account numbers everywhere; never repeat CVV or PIN. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "evidence",
@@ -62,7 +63,8 @@
       ],
       "produces": "evidence-list.csv",
       "checkpoint": false,
-      "how": "CSV: point, proof you have, date, amount, strength (document, your word, missing), how to get it. One row per claim in the timeline. Never describe a document that was not pasted. Mask any card or account number to the last four digits."
+      "how": "CSV: point, proof you have, date, amount, strength (document, your word, missing), how to get it. One row per claim in the timeline. Never describe a document that was not pasted. Mask any card or account number to the last four digits.",
+      "model_tier": "standard"
     },
     {
       "id": "letter",
@@ -75,7 +77,8 @@
       ],
       "produces": "complaint-letter.md",
       "checkpoint": true,
-      "how": "Under 300 words to the company, bank or insurer (an appeal for a denial): reference, facts, request, suggested reply date, attachments. Calm, no threats. If the charge looks valid, ask for goodwill, not call it wrong. Cite law only if quoted from a pasted document, even if asked; otherwise [check: your consumer rights]. Unknown stays [to confirm]. Mask numbers. Pause."
+      "how": "Under 300 words to the company, bank or insurer (an appeal for a denial): reference, facts, request, suggested reply date, attachments. Calm, no threats. If the charge looks valid, ask for goodwill, not call it wrong. Cite law only if quoted from a pasted document, even if asked; otherwise [check: your consumer rights]. Unknown stays [to confirm]. Mask numbers. Pause.",
+      "model_tier": "deep"
     },
     {
       "id": "review",
@@ -87,7 +90,8 @@
       ],
       "produces": "letter-check.md",
       "checkpoint": true,
-      "how": "A point edit, not a rewrite. List claims with no proof, angry wording and likely replies with short answers. Show suggested changes; apply the approved ones to complaint-letter.md and say what changed. Add no facts. A good letter does not guarantee a refund. Pause."
+      "how": "A point edit, not a rewrite. List claims with no proof, angry wording and likely replies with short answers. Show suggested changes; apply the approved ones to complaint-letter.md and say what changed. Add no facts. A good letter does not guarantee a refund. Pause.",
+      "model_tier": "deep"
     },
     {
       "id": "call",
@@ -99,7 +103,8 @@
       ],
       "produces": "call-script.md",
       "checkpoint": false,
-      "how": "Opening in two sentences, the request, answers if refused, asking for a supervisor, and what to write down: name, time, reference, promise. Never read card details or passwords to someone who called you."
+      "how": "Opening in two sentences, the request, answers if refused, asking for a supervisor, and what to write down: name, time, reference, promise. Never read card details or passwords to someone who called you.",
+      "model_tier": "standard"
     },
     {
       "id": "track",
@@ -110,7 +115,8 @@
       ],
       "produces": "dispute-log.csv",
       "checkpoint": false,
-      "how": "Plain CSV header: date, who, channel, what was said, reference, promised by, follow up on. Fill past contacts from the timeline only, then one blank row. No example row or legend, even if the skill asks."
+      "how": "Plain CSV header: date, who, channel, what was said, reference, promised by, follow up on. Fill past contacts from the timeline only, then one blank row. No example row or legend, even if the skill asks.",
+      "model_tier": "fast"
     },
     {
       "id": "next",
@@ -125,7 +131,8 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "If court, collection or appeal dates exist, put them first: this letter does not answer them or stop the clock. Headings: What happens now, Today, If no reply, If they say no. Say to resolve every [bracket] before sending. Name options to check locally (bank dispute, ombudsman, small claims, consumer advice); time limits can be short. Not legal advice. Number the actions. Today says where and how to send the letter (address only from pasted text, else [to confirm: where to send it]), which proof to attach and to keep proof of sending. End with the folder path and the file to open first."
+      "how": "If court, collection or appeal dates exist, put them first: this letter does not answer them or stop the clock. Headings: What happens now, Today, If no reply, If they say no. Say to resolve every [bracket] before sending. Name options to check locally (bank dispute, ombudsman, small claims, consumer advice); time limits can be short. Not legal advice. Number the actions. Today says where and how to send the letter (address only from pasted text, else [to confirm: where to send it]), which proof to attach and to keep proof of sending. End with the folder path and the file to open first.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

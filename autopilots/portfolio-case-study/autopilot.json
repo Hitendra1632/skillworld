@@ -48,7 +48,8 @@
       ],
       "produces": "case-study.md",
       "checkpoint": true,
-      "how": "Role line on its own line: the job held during this project, in their words; if they gave only a current job, 'Role: [ADD: your job title during this project]'. Use their nouns and verbs, title included. Add no intensifier, plural, count or time span of your own; use [ADD: ...]. Estimates get [ADD: confirm] (say once: guessed). Images: [IMAGE: what to show]. Over 5 blanks, ask three short questions once: role, goal, result detail. No contrast phrasing."
+      "how": "Role line on its own line: the job held during this project, in their words; if they gave only a current job, 'Role: [ADD: your job title during this project]'. Use their nouns and verbs, title included. Add no intensifier, plural, count or time span of your own; use [ADD: ...]. Estimates get [ADD: confirm] (say once: guessed). Images: [IMAGE: what to show]. Over 5 blanks, ask three short questions once: role, goal, result detail. No contrast phrasing.",
+      "model_tier": "standard"
     },
     {
       "id": "voice",
@@ -60,7 +61,8 @@
       ],
       "produces": "case-study-final.md",
       "checkpoint": true,
-      "how": "Edit prose only. Keep every number, name, marker, tense and time word, and keep their phrases attached to what they described. case-study-final.md holds only the case study, never edit notes. In chat, show the full file; above it, list up to 3 edits that change a sentence beyond joining, splitting or grammar (deletions count), or say in one line there are none. With no sample, add that the voice pass works better once blanks are filled. No contrast phrasing."
+      "how": "Edit prose only. Keep every number, name, marker, tense and time word, and keep their phrases attached to what they described. case-study-final.md holds only the case study, never edit notes. In chat, show the full file; above it, list up to 3 edits that change a sentence beyond joining, splitting or grammar (deletions count), or say in one line there are none. With no sample, add that the voice pass works better once blanks are filled. No contrast phrasing.",
+      "model_tier": "standard"
     },
     {
       "id": "page-plan",
@@ -72,7 +74,8 @@
       ],
       "produces": "portfolio-page-plan.md",
       "checkpoint": false,
-      "how": "One page, no code; exact job title. Headings: Hero (top of page), Card (preview box), Tag, each visual with a no-photo option; 'Open items' asks about photos. Quote them; no Role claim unless filled; no 'then' or Done-when banned words. Reworded line, tag or goal: [to confirm] plus their original. Read time: case-study-final.md words/200. Last line, also in chat: 'Not yet done: N blanks, N to confirm' ([ADD in case-study-final.md; [to confirm] here). Add later answers to all three files at once (grammar only), recount, pass them to the judge. In chat, 'Do this first:' who has before/after counts. Also give the folder's full path."
+      "how": "One page, no code; exact job title. Headings: Hero (top of page), Card (preview box), Tag, each visual with a no-photo option; 'Open items' asks about photos. Quote them; no Role claim unless filled; no 'then' or Done-when banned words. Reworded line, tag or goal: [to confirm] plus their original. Read time: case-study-final.md words/200. Last line, also in chat: 'Not yet done: N blanks, N to confirm' ([ADD in case-study-final.md; [to confirm] here). Add later answers to all three files at once (grammar only), recount, pass them to the judge. In chat, 'Do this first:' who has before/after counts. Also give the folder's full path.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

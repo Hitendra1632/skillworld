@@ -47,7 +47,8 @@
       ],
       "produces": "what-matters.md",
       "checkpoint": false,
-      "how": "Follow the skill, but skip its confidence score, restate-and-yes gate and stop rule: save what-matters.md and go to step 2. Ask at most 2 questions, none if inputs answer; evening-only time: first ask when a daytime errand fits. Head: 'Plan starts: <weekday date>' and 'Starter = first tiny job of the day. [to confirm] = a gap only you can fill.' No number in free_time: 30 minutes a day, 'guess [to confirm]'. Use their nouns; unsaid facts and holidays get [to confirm]. Top 3; fewer than 3 items: list all, never add one."
+      "how": "Follow the skill, but skip its confidence score, restate-and-yes gate and stop rule: save what-matters.md and go to step 2. Ask at most 2 questions, none if inputs answer; evening-only time: first ask when a daytime errand fits. Head: 'Plan starts: <weekday date>' and 'Starter = first tiny job of the day. [to confirm] = a gap only you can fill.' No number in free_time: 30 minutes a day, 'guess [to confirm]'. Use their nouns; unsaid facts and holidays get [to confirm]. Top 3; fewer than 3 items: list all, never add one.",
+      "model_tier": "standard"
     },
     {
       "id": "break-down",
@@ -60,7 +61,8 @@
       ],
       "produces": "small-steps.md",
       "checkpoint": true,
-      "how": "Follow the skill for small ordered steps only; no files, tests or tasks/ folders. Include a block for every todo_list item; never leave any for the person to repeat. Per item: 5 to 30 minute steps, a 'done looks like' line, smallest first step marked, 5 to 9 minutes so it can start a day. Only their places, people and routines; else [to confirm]. Send or post items: check the last send date first, end with hand-over or post. Dated items ready a day early. Unknown date: 'deadline [to confirm]'; unknown count: 'How many are left: [to confirm]'."
+      "how": "Follow the skill for small ordered steps only; no files, tests or tasks/ folders. Include a block for every todo_list item; never leave any for the person to repeat. Per item: 5 to 30 minute steps, a 'done looks like' line, smallest first step marked, 5 to 9 minutes so it can start a day. Only their places, people and routines; else [to confirm]. Send or post items: check the last send date first, end with hand-over or post. Dated items ready a day early. Unknown date: 'deadline [to confirm]'; unknown count: 'How many are left: [to confirm]'.",
+      "model_tier": "standard"
     },
     {
       "id": "week-plan",
@@ -74,7 +76,8 @@
       ],
       "produces": "week-plan.md",
       "checkpoint": true,
-      "how": "Do not start i-have-adhd as a command: read its SKILL.md and apply it (file exists = installed). Never mention ADHD. Head: 'Written outline only: not added to any calendar', 'Plan starts: <weekday date>'. No number in free_time: 30 minutes, 'guess [to confirm]', 'This is a guess: tell me your real time and I will redo the week'. Days: starter (under 10 minutes), unfinished top-3 first, 'Budget total: N min'. Never exceed budget: list unfitted steps by item under 'Not this week'; dated item short: say so at top, with minutes. Calls and errands: stated daytime slot, else 'Needs daytime: <day> [to confirm]' outside budget. Top-3 item with unknown last date: Day 1 starter checks it; post earliest. Dates beyond the plan: 'Later dates'. Add 'Bad day': exactly 3 one-action steps, no calls. The file ends with a one-line result, the absolute folder path, 'Your first job:' (Day 1 starter). Chat ends: first job, max 3 urgent [to confirm], no Next-autopilot line."
+      "how": "Do not start i-have-adhd as a command: read its SKILL.md and apply it (file exists = installed). Never mention ADHD. Head: 'Written outline only: not added to any calendar', 'Plan starts: <weekday date>'. No number in free_time: 30 minutes, 'guess [to confirm]', 'This is a guess: tell me your real time and I will redo the week'. Days: starter (under 10 minutes), unfinished top-3 first, 'Budget total: N min'. Never exceed budget: list unfitted steps by item under 'Not this week'; dated item short: say so at top, with minutes. Calls and errands: stated daytime slot, else 'Needs daytime: <day> [to confirm]' outside budget. Top-3 item with unknown last date: Day 1 starter checks it; post earliest. Dates beyond the plan: 'Later dates'. Add 'Bad day': exactly 3 one-action steps, no calls. The file ends with a one-line result, the absolute folder path, 'Your first job:' (Day 1 starter). Chat ends: first job, max 3 urgent [to confirm], no Next-autopilot line.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

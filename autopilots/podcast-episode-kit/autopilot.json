@@ -49,7 +49,8 @@
       ],
       "produces": "show-notes.md",
       "checkpoint": true,
-      "how": "Save the pasted text unchanged as transcript.txt; save other answers and typed start times as inputs.txt. If it is not a transcript, ask again. No times: ask for them; if unknown, write [to confirm] plus quoted opening words. Never invent times. Titles, chapters and takeaways trace to transcript lines, in the speaker's words: no added superlatives, qualifiers, benefits or 'not X, it's Y'. Header: each [ADD: ...] once, and an [ADD]/[to confirm] key. Never re-ask a skipped host name."
+      "how": "Save the pasted text unchanged as transcript.txt; save other answers and typed start times as inputs.txt. If it is not a transcript, ask again. No times: ask for them; if unknown, write [to confirm] plus quoted opening words. Never invent times. Titles, chapters and takeaways trace to transcript lines, in the speaker's words: no added superlatives, qualifiers, benefits or 'not X, it's Y'. Header: each [ADD: ...] once, and an [ADD]/[to confirm] key. Never re-ask a skipped host name.",
+      "model_tier": "standard"
     },
     {
       "id": "clips",
@@ -62,7 +63,8 @@
       ],
       "produces": "clips-and-posts.md",
       "checkpoint": false,
-      "how": "Five clips (fewer only if the transcript does not hold five distinct moments; then say so, never pad), each with a start time from transcript.txt or inputs.txt (if neither has one, [to confirm] plus quoted opening words), why it works, a standalone caption, length [to confirm]. Under the list, unquoted: I only know where each moment starts; listen and choose where it ends. Only the speaker's claims: no added benefits, judgements, lessons or cause and effect. Quote marks only for verbatim text. One LinkedIn or X post; recount any number. No engagement bait or calendar."
+      "how": "Five clips (fewer only if the transcript does not hold five distinct moments; then say so, never pad), each with a start time from transcript.txt or inputs.txt (if neither has one, [to confirm] plus quoted opening words), why it works, a standalone caption, length [to confirm]. Under the list, unquoted: I only know where each moment starts; listen and choose where it ends. Only the speaker's claims: no added benefits, judgements, lessons or cause and effect. Quote marks only for verbatim text. One LinkedIn or X post; recount any number. No engagement bait or calendar.",
+      "model_tier": "standard"
     },
     {
       "id": "cover",
@@ -75,7 +77,8 @@
       ],
       "produces": "cover-art-brief.md",
       "checkpoint": false,
-      "how": "Write the brief only (square size, on-image text, mood, colours, what to avoid); no images or API keys. Mood, colour, picture ideas and on-image text add no time of day, season, place or object missing from show_info and the transcript. The 'what to avoid' list may name anything. Mark the 3000x3000 size and readability tips as general guidance or [to confirm] against the podcast host's specs."
+      "how": "Write the brief only (square size, on-image text, mood, colours, what to avoid); no images or API keys. Mood, colour, picture ideas and on-image text add no time of day, season, place or object missing from show_info and the transcript. The 'what to avoid' list may name anything. Mark the 3000x3000 size and readability tips as general guidance or [to confirm] against the podcast host's specs.",
+      "model_tier": "standard"
     },
     {
       "id": "final",
@@ -89,7 +92,8 @@
       ],
       "produces": "show-notes-final.md",
       "checkpoint": true,
-      "how": "Follow copy-editing SKILL.md. Check times, quotes and claims against transcript.txt and inputs.txt; add no facts. Save show-notes-final.md with small wording fixes and no '(draft)' labels. Fix clips-and-posts.md and cover-art-brief.md in place. Log actual edits, removed qualifiers and auto-approved checkpoints in edit-notes.md. If an earlier step is rerun, redo this one. Tell them to use show-notes-final.md, clips-and-posts.md and cover-art-brief.md (only show-notes.md is superseded); list remaining [ADD: ...] by file."
+      "how": "Follow copy-editing SKILL.md. Check times, quotes and claims against transcript.txt and inputs.txt; add no facts. Save show-notes-final.md with small wording fixes and no '(draft)' labels. Fix clips-and-posts.md and cover-art-brief.md in place. Log actual edits, removed qualifiers and auto-approved checkpoints in edit-notes.md. If an earlier step is rerun, redo this one. Tell them to use show-notes-final.md, clips-and-posts.md and cover-art-brief.md (only show-notes.md is superseded); list remaining [ADD: ...] by file.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

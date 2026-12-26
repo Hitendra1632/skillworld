@@ -54,7 +54,8 @@
       ],
       "produces": "brand-guide.md",
       "checkpoint": true,
-      "how": "Use only their words; never add how it is made or what from (handmade, soy) unless they said it. Business line and tagline (explain it with an example): their words plus one connector; its note lists only their words. Word ordering and delivery as said, identically in every file. No name: ask once. Still none: never invent one; what they sell (\"Sourdough bread\") is the big line on banner and poster; note \"name not chosen yet\" in brand-guide.md and offer to redo later. Public lines never say \"I\"; head your own voice lines \"Voice (suggested)\". Show the draft as it stands. Hedged or under three feel words: \"Feel: cozy (you said maybe). Two more words needed\", never guess. After answers, re-save cleanly (no drafting notes, only their Words to use, accepted line headed \"Tagline\") and say what changed."
+      "how": "Use only their words; never add how it is made or what from (handmade, soy) unless they said it. Business line and tagline (explain it with an example): their words plus one connector; its note lists only their words. Word ordering and delivery as said, identically in every file. No name: ask once. Still none: never invent one; what they sell (\"Sourdough bread\") is the big line on banner and poster; note \"name not chosen yet\" in brand-guide.md and offer to redo later. Public lines never say \"I\"; head your own voice lines \"Voice (suggested)\". Show the draft as it stands. Hedged or under three feel words: \"Feel: cozy (you said maybe). Two more words needed\", never guess. After answers, re-save cleanly (no drafting notes, only their Words to use, accepted line headed \"Tagline\") and say what changed.",
+      "model_tier": "standard"
     },
     {
       "id": "theme",
@@ -65,7 +66,8 @@
       ],
       "produces": "theme-choice.md",
       "checkpoint": false,
-      "how": "Choose a preset yourself; explain in two sentences using only its own description. In chat show the name, each colour with a plain-words look (for example \"Mustard Yellow, a deep golden yellow\"), and the fonts as plain-words looks, never file names. Say the poster preview is the first time they see the colours together; offer a quick swatch picture first. Hex codes only in theme-choice.md, with \"Heading font\" and \"Body font\" lines; an uninstalled font gets a free Canva font name there. Gloss once: heading font is the lettering for big titles; a # code is the colour's exact number, which Canva (a free website for making posters and social pictures) can use. If disliked, pick another."
+      "how": "Choose a preset yourself; explain in two sentences using only its own description. In chat show the name, each colour with a plain-words look (for example \"Mustard Yellow, a deep golden yellow\"), and the fonts as plain-words looks, never file names. Say the poster preview is the first time they see the colours together; offer a quick swatch picture first. Hex codes only in theme-choice.md, with \"Heading font\" and \"Body font\" lines; an uninstalled font gets a free Canva font name there. Gloss once: heading font is the lettering for big titles; a # code is the colour's exact number, which Canva (a free website for making posters and social pictures) can use. If disliked, pick another.",
+      "model_tier": "standard"
     },
     {
       "id": "visual",
@@ -78,7 +80,8 @@
       ],
       "produces": "visual-rules.md",
       "checkpoint": false,
-      "how": "Name the theme's accent colours (everything except text and page background). At most 3 accent colours per piece; banner and poster follow the same rule, and share the same page background colour; invent no ink-saving or printing rules. Note which accent colours are too light to carry text (contrast at least 4.5 to 1). Keep all of this in the file only: in chat say one sentence, for example \"I saved visual-rules.md, a short reference for a designer\". Do not paste or quote it; no colour-count, contrast or typeface language."
+      "how": "Name the theme's accent colours (everything except text and page background). At most 3 accent colours per piece; banner and poster follow the same rule, and share the same page background colour; invent no ink-saving or printing rules. Note which accent colours are too light to carry text (contrast at least 4.5 to 1). Keep all of this in the file only: in chat say one sentence, for example \"I saved visual-rules.md, a short reference for a designer\". Do not paste or quote it; no colour-count, contrast or typeface language.",
+      "model_tier": "standard"
     },
     {
       "id": "banner",
@@ -95,7 +98,8 @@
       ],
       "produces": "banner-brief.md",
       "checkpoint": true,
-      "how": "A written instruction sheet, not an image: say so, ending with short steps to build it in Canva. Cover every platform they name; Instagram with no handle: no handle, no button. Blank, \"skip\" or \"idk\": a website header if they gave a website; else an Instagram post if they gave an Instagram name; else say \"No banner needed yet. I saved a simple website-header sheet for later\" and ask no checkpoint question. Add no other platform. Only theme-choice.md colours and fonts (with its free Canva font); say \"coloured strip\". No [to confirm] for skipped details. Button: \"Message us on Instagram: @handle\" if people message them, else \"Find us on Instagram: @handle\", else none. Before showing, gloss: big line = business name (or what they sell), smaller line = accepted tagline, button = short what-to-do line (not clickable). Ask only: are the big lines fine?"
+      "how": "A written instruction sheet, not an image: say so, ending with short steps to build it in Canva. Cover every platform they name; Instagram with no handle: no handle, no button. Blank, \"skip\" or \"idk\": a website header if they gave a website; else an Instagram post if they gave an Instagram name; else say \"No banner needed yet. I saved a simple website-header sheet for later\" and ask no checkpoint question. Add no other platform. Only theme-choice.md colours and fonts (with its free Canva font); say \"coloured strip\". No [to confirm] for skipped details. Button: \"Message us on Instagram: @handle\" if people message them, else \"Find us on Instagram: @handle\", else none. Before showing, gloss: big line = business name (or what they sell), smaller line = accepted tagline, button = short what-to-do line (not clickable). Ask only: are the big lines fine?",
+      "model_tier": "standard"
     },
     {
       "id": "poster",
@@ -111,7 +115,8 @@
       ],
       "produces": "poster.pdf",
       "checkpoint": true,
-      "how": "Size: the one they named, else A4. Theme fonts if installed, else Helvetica-Bold and Helvetica. Centre by measured width, and the block vertically. Theme text colour; accents only on shapes and large words; background per visual-rules.md. Big line (name, or what they sell) 54 pt+, tagline 30 pt+, other lines 20 pt+; drop a feel-words line repeating the tagline; at most one thin coloured strip top and bottom, each under 1/8 page. Only given facts; ordering as in the brand guide. order_and_contact skipped: first ask once, \"Give me one way people can order (for example: message me on Instagram), or say leave it off\"; leave off means no ordering line, no placeholder. Half-given (pickup day, no time): [to confirm], lighter shade. Withheld (street address): ask once, add later or leave off. Show page 1 via pdftoppm: \"This picture is only a preview; the PDF is the file to print.\" No image: describe in two lines, give the full folder path. No font or PDF-tool talk in chat; say you made the poster, naming its size. No PDF library: hand-write one; impossible: poster.md stating page size and each printed line with its point size. Save only Outputs files. Anything missing: end \"tell me <those items>, or say 'leave it off', and I will redo the poster\". Else give two or three things to do today (show a friend; print and put up the poster; send your Instagram name for a banner redo), without repeating the poster question."
+      "how": "Size: the one they named, else A4. Theme fonts if installed, else Helvetica-Bold and Helvetica. Centre by measured width, and the block vertically. Theme text colour; accents only on shapes and large words; background per visual-rules.md. Big line (name, or what they sell) 54 pt+, tagline 30 pt+, other lines 20 pt+; drop a feel-words line repeating the tagline; at most one thin coloured strip top and bottom, each under 1/8 page. Only given facts; ordering as in the brand guide. order_and_contact skipped: first ask once, \"Give me one way people can order (for example: message me on Instagram), or say leave it off\"; leave off means no ordering line, no placeholder. Half-given (pickup day, no time): [to confirm], lighter shade. Withheld (street address): ask once, add later or leave off. Show page 1 via pdftoppm: \"This picture is only a preview; the PDF is the file to print.\" No image: describe in two lines, give the full folder path. No font or PDF-tool talk in chat; say you made the poster, naming its size. No PDF library: hand-write one; impossible: poster.md stating page size and each printed line with its point size. Save only Outputs files. Anything missing: end \"tell me <those items>, or say 'leave it off', and I will redo the poster\". Else give two or three things to do today (show a friend; print and put up the poster; send your Instagram name for a banner redo), without repeating the poster question.",
+      "model_tier": "standard", "needs": ["vision"]
     }
   ],
   "fallbacks": {},

@@ -49,7 +49,8 @@
       ],
       "produces": "video-facts.md",
       "checkpoint": false,
-      "how": "Follow SKILL.md but use plain ffprobe and ffmpeg (loudness: ffmpeg -i <video> -af ebur128 -f null -). Its helper scripts are not needed; if missing, do not stop. Check ffmpeg, python3 (3.10+) and rea-video; write what is missing at the top of the file. If rea-video is missing, say it needs Python 3.10+ and ffmpeg and ask before installing it (free, from GitHub); if declined or impossible, continue. No API key. Copy numbers from tool output, never guess. If ffmpeg or ffprobe is missing, or the file does not open, stop: say so plainly, how to install ffmpeg (macOS: brew install ffmpeg) or what to resend, and wait; never guess measurements. Given a web link, ask for a file; do not download it."
+      "how": "Follow SKILL.md but use plain ffprobe and ffmpeg (loudness: ffmpeg -i <video> -af ebur128 -f null -). Its helper scripts are not needed; if missing, do not stop. Check ffmpeg, python3 (3.10+) and rea-video; write what is missing at the top of the file. If rea-video is missing, say it needs Python 3.10+ and ffmpeg and ask before installing it (free, from GitHub); if declined or impossible, continue. No API key. Copy numbers from tool output, never guess. If ffmpeg or ffprobe is missing, or the file does not open, stop: say so plainly, how to install ffmpeg (macOS: brew install ffmpeg) or what to resend, and wait; never guess measurements. Given a web link, ask for a file; do not download it.",
+      "model_tier": "fast"
     },
     {
       "id": "shotlist",
@@ -61,7 +62,8 @@
       ],
       "produces": "shot-list.md",
       "checkpoint": true,
-      "how": "Follow SKILL.md: decompose without --vlm (--lang zh or en only; else en and translate), read VIDEO.md and video/timeline.md, not breakdown.json, view each keyframe, review, apply-review. If rea-video is unusable, don't stop (no helper scripts needed): find cuts with ffmpeg -i <video> -vf \"select=gt(scene\\,0.3),showinfo\" -f null -, view a frame per shot, confidence medium maximum. Columns: shot ('Shot 1'), start-end, technique, evidence, confidence. Chosen language; markers Shot N, high/medium/low, [to confirm: what is missing] stay English. Never judge AI by style."
+      "how": "Follow SKILL.md: decompose without --vlm (--lang zh or en only; else en and translate), read VIDEO.md and video/timeline.md, not breakdown.json, view each keyframe, review, apply-review. If rea-video is unusable, don't stop (no helper scripts needed): find cuts with ffmpeg -i <video> -vf \"select=gt(scene\\,0.3),showinfo\" -f null -, view a frame per shot, confidence medium maximum. Columns: shot ('Shot 1'), start-end, technique, evidence, confidence. Chosen language; markers Shot N, high/medium/low, [to confirm: what is missing] stay English. Never judge AI by style.",
+      "model_tier": "standard", "needs": ["vision"]
     },
     {
       "id": "layers",
@@ -73,7 +75,8 @@
       ],
       "produces": "sound-and-overlays.md",
       "checkpoint": false,
-      "how": "Follow SKILL.md using step 2's video/ files; don't rerun decompose. Without them, read text from frames (no helper scripts needed) and mark speech, music, effects [to confirm: listen to the video]. List captions, text, stickers, voice, music and effects by Shot N, and cuts on the beat. Add lines starting 'Music source:' and 'Voice source:', each with 'proven by: <tool output>', '[to confirm: how to check]' or 'none detected'. Quote speech as 'speech recognition, unchecked'. Markers stay English."
+      "how": "Follow SKILL.md using step 2's video/ files; don't rerun decompose. Without them, read text from frames (no helper scripts needed) and mark speech, music, effects [to confirm: listen to the video]. List captions, text, stickers, voice, music and effects by Shot N, and cuts on the beat. Add lines starting 'Music source:' and 'Voice source:', each with 'proven by: <tool output>', '[to confirm: how to check]' or 'none detected'. Quote speech as 'speech recognition, unchecked'. Markers stay English.",
+      "model_tier": "standard", "needs": ["vision"]
     },
     {
       "id": "remake",
@@ -87,7 +90,8 @@
       ],
       "produces": "remake-plan.md",
       "checkpoint": false,
-      "how": "Follow SKILL.md. Plan only; run no generator. One entry per 'Shot N' in shot-list.md: route (film, screen-record, your photos, or HyperFrames/Remotion code animation, which need Node.js), steps, kit, your swapped subject; check each swapped action works. Without rea-video, plan from this step's inputs alone. Never reuse the original's footage, music or people. Never write the command name remake-run; use 'paid' only as 'paid, optional' on a paid option. Chosen language; keep Shot N, [to confirm: ...], paid, optional in English."
+      "how": "Follow SKILL.md. Plan only; run no generator. One entry per 'Shot N' in shot-list.md: route (film, screen-record, your photos, or HyperFrames/Remotion code animation, which need Node.js), steps, kit, your swapped subject; check each swapped action works. Without rea-video, plan from this step's inputs alone. Never reuse the original's footage, music or people. Never write the command name remake-run; use 'paid' only as 'paid, optional' on a paid option. Chosen language; keep Shot N, [to confirm: ...], paid, optional in English.",
+      "model_tier": "standard"
     },
     {
       "id": "report",
@@ -101,7 +105,8 @@
       ],
       "produces": "how-it-was-made.md",
       "checkpoint": true,
-      "how": "Follow SKILL.md. Write one 'Verdict' line, the shot table, sound and text summary, remake steps in order and 'Open questions' listing every [to confirm] tag. Check each shot, number and time against earlier files; cut unsupported claims. Say which tools could not run and what that weakened. Chosen language, but keep in English: Shot N, high/medium/low, [to confirm: ...], paid, optional, Music source:, Voice source:, Verdict, Open questions. Never write remake-run; use 'paid' only as 'paid, optional'."
+      "how": "Follow SKILL.md. Write one 'Verdict' line, the shot table, sound and text summary, remake steps in order and 'Open questions' listing every [to confirm] tag. Check each shot, number and time against earlier files; cut unsupported claims. Say which tools could not run and what that weakened. Chosen language, but keep in English: Shot N, high/medium/low, [to confirm: ...], paid, optional, Music source:, Voice source:, Verdict, Open questions. Never write remake-run; use 'paid' only as 'paid, optional'.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

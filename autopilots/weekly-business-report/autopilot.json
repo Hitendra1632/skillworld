@@ -47,7 +47,8 @@
       ],
       "produces": "numbers.csv",
       "checkpoint": true,
-      "how": "Without code, write the CSV by hand. One row per week or day, as pasted, with the person's column names. Keep blanks blank; change no value unless the person corrects it, and list each correction in checks.md. Show the table, say which week is 'this week', and ask what any unclear column or unit means. Pause."
+      "how": "Without code, write the CSV by hand. One row per week or day, as pasted, with the person's column names. Keep blanks blank; change no value unless the person corrects it, and list each correction in checks.md. Show the table, say which week is 'this week', and ask what any unclear column or unit means. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "checks",
@@ -59,7 +60,8 @@
       ],
       "produces": "checks.md",
       "checkpoint": false,
-      "how": "List blanks, duplicate or missing weeks, part weeks, mixed units and totals or rates that do not add up. Rates divide matching periods. Each problem: where, why it matters, what to ask the data owner. Fix nothing silently; list the person's corrections (old and new). If none, say 'No problems found' and what was checked. No tracking setup."
+      "how": "List blanks, duplicate or missing weeks, part weeks, mixed units and totals or rates that do not add up. Rates divide matching periods. Each problem: where, why it matters, what to ask the data owner. Fix nothing silently; list the person's corrections (old and new). If none, say 'No problems found' and what was checked. No tracking setup.",
+      "model_tier": "standard"
     },
     {
       "id": "changes",
@@ -73,7 +75,8 @@
       ],
       "produces": "changes.md",
       "checkpoint": false,
-      "how": "If rows are days, compare full weeks only and show the sums. Per measure: this week, last week, change, percent change, and target if given. Flag 'unusual' if it moved 15% or more, falls outside the range of three or more earlier weeks, or misses a target. With one week, write 'No earlier week to compare'. Blank or zero base: 'cannot calculate'."
+      "how": "If rows are days, compare full weeks only and show the sums. Per measure: this week, last week, change, percent change, and target if given. Flag 'unusual' if it moved 15% or more, falls outside the range of three or more earlier weeks, or misses a target. With one week, write 'No earlier week to compare'. Blank or zero base: 'cannot calculate'.",
+      "model_tier": "standard"
     },
     {
       "id": "digest",
@@ -87,7 +90,8 @@
       ],
       "produces": "digest.md",
       "checkpoint": true,
-      "how": "One pass, under 400 words. Headings: Headline, Key numbers, Unusual, Next actions, Data gaps. Up to 3 actions, each naming the number behind it, a suggested owner role and what to check. Causes are 'possible, not confirmed' unless the person's notes state them. No outside benchmarks. Pause."
+      "how": "One pass, under 400 words. Headings: Headline, Key numbers, Unusual, Next actions, Data gaps. Up to 3 actions, each naming the number behind it, a suggested owner role and what to check. Causes are 'possible, not confirmed' unless the person's notes state them. No outside benchmarks. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "next",
@@ -99,7 +103,8 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": false,
-      "how": "One pass, short. Headings: What happens now, Today, Every week. Today: check the flagged numbers, then send digest.md yourself. Every week: paste the new week with numbers.csv and run this again. List questions still open from checks.md."
+      "how": "One pass, short. Headings: What happens now, Today, Every week. Today: check the flagged numbers, then send digest.md yourself. Every week: paste the new week with numbers.csv and run this again. List questions still open from checks.md.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

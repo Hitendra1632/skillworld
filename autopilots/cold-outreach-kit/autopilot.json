@@ -73,7 +73,8 @@
       ],
       "produces": "buyer-profile.md",
       "checkpoint": true,
-      "how": "Persona only from what the person wrote; a first guess to test on real replies. No online research. Ask the two required inputs first, then the optional ones in one short message saying proof, sender name and where names come from matter most; 'skip' is fine for the rest; keep the examples. Gloss 'checkpoint' (a pause after each step; whole file shown) and '(assumption)' (my guess, not something you said). Tag (assumption) every Who, Sets-them-off and Worries line unless said in those words; copy phrases verbatim, add no 'themselves'. The seller's benefit goes only under What you offer: copy the what_i_sell sentence exactly, add no benefit. 'Words they use': exact phrases, else 'None given.' No history."
+      "how": "Persona only from what the person wrote; a first guess to test on real replies. No online research. Ask the two required inputs first, then the optional ones in one short message saying proof, sender name and where names come from matter most; 'skip' is fine for the rest; keep the examples. Gloss 'checkpoint' (a pause after each step; whole file shown) and '(assumption)' (my guess, not something you said). Tag (assumption) every Who, Sets-them-off and Worries line unless said in those words; copy phrases verbatim, add no 'themselves'. The seller's benefit goes only under What you offer: copy the what_i_sell sentence exactly, add no benefit. 'Words they use': exact phrases, else 'None given.' No history.",
+      "model_tier": "standard"
     },
     {
       "id": "hook",
@@ -88,7 +89,8 @@
       ],
       "produces": "hook-offer.md",
       "checkpoint": true,
-      "how": "3 numbered low-risk first steps differing in what the buyer does; recommend one, marked as a guess. If will_phone is 'email only' or skipped, every option must be answerable by email reply: none has you phoning. No existing_item: 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Ask if the written reply is unpaid ('just do it' is not a yes). No time line, 'free', scarcity, guarantee or billing terms unless typed; no price. End with 'Facts the emails may use': one 'once they reply, you send ...' line per option, from the options or what_i_sell only."
+      "how": "3 numbered low-risk first steps differing in what the buyer does; recommend one, marked as a guess. If will_phone is 'email only' or skipped, every option must be answerable by email reply: none has you phoning. No existing_item: 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Ask if the written reply is unpaid ('just do it' is not a yes). No time line, 'free', scarcity, guarantee or billing terms unless typed; no price. End with 'Facts the emails may use': one 'once they reply, you send ...' line per option, from the options or what_i_sell only.",
+      "model_tier": "standard"
     },
     {
       "id": "emails",
@@ -105,7 +107,8 @@
       ],
       "produces": "email-sequence.md",
       "checkpoint": true,
-      "how": "Top line 'Drafts only. Nothing sent.'; label days 1, 4, 8, 12. 'Plain words' block glosses the opt-out line and [POSTAL ADDRESS]; quote each last sentence in chat. Only the person's words; name only in signature. Email 1: under 100 words, two subject lines naming no unconfirmed problem, recommended option's Facts line. Days 4, 8: one unused Facts line each, saying which. Day 12: polite 'last email' note; no Facts line, offer or claim. No 'Re:'/'Fwd:', call offer, booking or 'owe nothing'; price only from price_to_quote."
+      "how": "Top line 'Drafts only. Nothing sent.'; label days 1, 4, 8, 12. 'Plain words' block glosses the opt-out line and [POSTAL ADDRESS]; quote each last sentence in chat. Only the person's words; name only in signature. Email 1: under 100 words, two subject lines naming no unconfirmed problem, recommended option's Facts line. Days 4, 8: one unused Facts line each, saying which. Day 12: polite 'last email' note; no Facts line, offer or claim. No 'Re:'/'Fwd:', call offer, booking or 'owe nothing'; price only from price_to_quote.",
+      "model_tier": "standard"
     },
     {
       "id": "call",
@@ -122,7 +125,8 @@
       ],
       "produces": "call-script-and-objections.md",
       "checkpoint": true,
-      "how": "Phone parts only on a clear yes; ask 'leave the phone script out?' once, only if will_phone was unsure or they dislike calling. 'Email only' or skip: replies only, say so in chat, not the file. On yes add opener and voicemail; ask the phone number if missing. Facts from inputs, else (assumption); no durations, 'many', teasers, 'owe nothing'. 'Who are you?' with blank proof: the what_i_sell sentence. 'Not interested': email 'Understood, I will not write again.'; phone 'Shall I take you off my list?' Objection 4: typed price, else '[ADD PRICE]' as the whole line. No 'Next action' section in the file. Next action: any where_names_come_from lead (invent no names), else find 5 businesses on a maps search, owner emails from their contact pages (skip any with none); plus 'Send Email 1 to one or two first'. Step 4 chat, in order: if objection 4 is blank, 'Put your price there before Email 1; if unsure, run win-a-client'; next action; 'Email only people with a reason to hear from you; rules differ by country, so check yours if unsure'. Stop there: no 'Next, you could run'. Finish message, once, in order: one-line result; full absolute folder path and file list; the next action again in one line; anything still [ADD] or [POSTAL ADDRESS]; then the single 'Next, you could run' line."
+      "how": "Phone parts only on a clear yes; ask 'leave the phone script out?' once, only if will_phone was unsure or they dislike calling. 'Email only' or skip: replies only, say so in chat, not the file. On yes add opener and voicemail; ask the phone number if missing. Facts from inputs, else (assumption); no durations, 'many', teasers, 'owe nothing'. 'Who are you?' with blank proof: the what_i_sell sentence. 'Not interested': email 'Understood, I will not write again.'; phone 'Shall I take you off my list?' Objection 4: typed price, else '[ADD PRICE]' as the whole line. No 'Next action' section in the file. Next action: any where_names_come_from lead (invent no names), else find 5 businesses on a maps search, owner emails from their contact pages (skip any with none); plus 'Send Email 1 to one or two first'. Step 4 chat, in order: if objection 4 is blank, 'Put your price there before Email 1; if unsure, run win-a-client'; next action; 'Email only people with a reason to hear from you; rules differ by country, so check yours if unsure'. Stop there: no 'Next, you could run'. Finish message, once, in order: one-line result; full absolute folder path and file list; the next action again in one line; anything still [ADD] or [POSTAL ADDRESS]; then the single 'Next, you could run' line.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

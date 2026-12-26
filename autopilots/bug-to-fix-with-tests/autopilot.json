@@ -44,7 +44,8 @@
       ],
       "produces": "root-cause.md",
       "checkpoint": true,
-      "how": "Edit no code. Find folder and test command yourself (folder unclear: list matches and wait); report mismatches or missing tests. Run the code to reproduce, else report 'cannot reproduce' (or 'cannot run code here'), say what you tried and exactly what to send next, and stop. Several bugs: ask which first and list the rest. root-cause.md: symptom, reproduction, root cause, proposed fix; unknowns [to confirm]. No expected result: ask once at checkpoint, else 'Expected: the error no longer happens [to confirm]'. Only if behaviour needs an unstated choice, ask, with default: 'Rule: <choice> (my default, not yet confirmed)'; once answered, mark '(chosen by you)' and update the fix."
+      "how": "Edit no code. Find folder and test command yourself (folder unclear: list matches and wait); report mismatches or missing tests. Run the code to reproduce, else report 'cannot reproduce' (or 'cannot run code here'), say what you tried and exactly what to send next, and stop. Several bugs: ask which first and list the rest. root-cause.md: symptom, reproduction, root cause, proposed fix; unknowns [to confirm]. No expected result: ask once at checkpoint, else 'Expected: the error no longer happens [to confirm]'. Only if behaviour needs an unstated choice, ask, with default: 'Rule: <choice> (my default, not yet confirmed)'; once answered, mark '(chosen by you)' and update the fix.",
+      "model_tier": "deep", "needs": ["long_context"]
     },
     {
       "id": "fix",
@@ -58,7 +59,8 @@
       ],
       "produces": "fix-notes.md",
       "checkpoint": false,
-      "how": "Copy project to fix-copy/. Log all tests to logs/baseline.txt; name unrelated failures. No tests: built-in runner (ask before installing). Add a test unless already covered (name it; passing despite bug doesn't count). Fix minimally; save red, green. fix-notes.md: Change summary (verbatim logs/fix.diff, diff -uN), 'Status: not copied yet'. List changed files, ask 'Copy these N changed files into your real folder now? yes / not now'. Yes: copy, 'copied on your yes'. Else print full-path cps, 'you chose not now'."
+      "how": "Copy project to fix-copy/. Log all tests to logs/baseline.txt; name unrelated failures. No tests: built-in runner (ask before installing). Add a test unless already covered (name it; passing despite bug doesn't count). Fix minimally; save red, green. fix-notes.md: Change summary (verbatim logs/fix.diff, diff -uN), 'Status: not copied yet'. List changed files, ask 'Copy these N changed files into your real folder now? yes / not now'. Yes: copy, 'copied on your yes'. Else print full-path cps, 'you chose not now'.",
+      "model_tier": "deep"
     },
     {
       "id": "verify",
@@ -72,7 +74,8 @@
       ],
       "produces": "verification.md",
       "checkpoint": false,
-      "how": "Rerun all tests; compare with logs/baseline.txt. verification.md: claim / command / result table, one working directory, pasteable commands including tests and the bug example; older evidence says 'earlier run'. 'Not checked': only open points from the person or folder, else 'Nothing else to flag'. If not copied, list every file in logs/fix.diff, ask 'Copy these N changed files into your real folder now? yes / not now' (already declined: one full-path cp each). Then offer pr-review-and-cleanup."
+      "how": "Rerun all tests; compare with logs/baseline.txt. verification.md: claim / command / result table, one working directory, pasteable commands including tests and the bug example; older evidence says 'earlier run'. 'Not checked': only open points from the person or folder, else 'Nothing else to flag'. If not copied, list every file in logs/fix.diff, ask 'Copy these N changed files into your real folder now? yes / not now' (already declined: one full-path cp each). Then offer pr-review-and-cleanup.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

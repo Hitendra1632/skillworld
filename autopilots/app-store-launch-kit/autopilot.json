@@ -71,7 +71,8 @@
       ],
       "produces": "store-listing.md",
       "checkpoint": true,
-      "how": "Apple: title, subtitle, keywords, description. Google Play: title, short description, description. Both: all, headed per store. Show character counts; keep each field within the store's usual limit and shorten any that is over. Top note: 'Store limits from general knowledge; check the store [to confirm]'. Use only brief features and words ('reminds you', not 'never forget'); subtitle repeats no title word. Never save rival names; at checkpoint say in chat 'Because of <rival>, the listing stresses <user's words>'. Price only if given. Unnamed: [ADD: app name]. One-sentence brief: ask what else. Description under 400 characters: flag short under '## Gaps'. Explain Apple's hidden keyword box once."
+      "how": "Apple: title, subtitle, keywords, description. Google Play: title, short description, description. Both: all, headed per store. Show character counts; keep each field within the store's usual limit and shorten any that is over. Top note: 'Store limits from general knowledge; check the store [to confirm]'. Use only brief features and words ('reminds you', not 'never forget'); subtitle repeats no title word. Never save rival names; at checkpoint say in chat 'Because of <rival>, the listing stresses <user's words>'. Price only if given. Unnamed: [ADD: app name]. One-sentence brief: ask what else. Description under 400 characters: flag short under '## Gaps'. Explain Apple's hidden keyword box once.",
+      "model_tier": "standard"
     },
     {
       "id": "screenshots",
@@ -86,7 +87,8 @@
       ],
       "produces": "screenshot-plan.md",
       "checkpoint": true,
-      "how": "Open with 'This is a written plan; no images were made. Capture each screen from your app.' Ask once which inferred screens really exist, and any others; plan confirmed only; notifications need a yes. Non-screen main benefit: offer a lock-screen mock once, else note under Gaps. Each: 3 to 5 word caption, screen, one idea from brief or confirmed answers; no added speed, ease, count or quality words. Unconfirmed: [ADD: which screen, or drop this one], no caption. No chat references or store limits."
+      "how": "Open with 'This is a written plan; no images were made. Capture each screen from your app.' Ask once which inferred screens really exist, and any others; plan confirmed only; notifications need a yes. Non-screen main benefit: offer a lock-screen mock once, else note under Gaps. Each: 3 to 5 word caption, screen, one idea from brief or confirmed answers; no added speed, ease, count or quality words. Unconfirmed: [ADD: which screen, or drop this one], no caption. No chat references or store limits.",
+      "model_tier": "standard"
     },
     {
       "id": "checklist",
@@ -103,7 +105,8 @@
       ],
       "produces": "launch-checklist.md",
       "checkpoint": true,
-      "how": "No Product Hunt. Verdict heading first, date line beneath ('Target date: Mon 15 Feb 2027 (about 8 weeks from <today>)'); confirm relative dates in chat. Unknown build, privacy policy, age rating or accounts: 'Cannot tell yet', listing 'Not stated: ...?', never 'not ready'. Check name, icon, support address, category, each glossed; store rules [to confirm]. Days are 'a suggested order, not a deadline'; note holidays; explain T-minus. No chat references. End: folder path, files, ONE small free next action (no store: choose one), up to 3 unknowns plus 'N more in the checklist'; repeat in chat. Privacy unknown: suggest website-legal-pages."
+      "how": "No Product Hunt. Verdict heading first, date line beneath ('Target date: Mon 15 Feb 2027 (about 8 weeks from <today>)'); confirm relative dates in chat. Unknown build, privacy policy, age rating or accounts: 'Cannot tell yet', listing 'Not stated: ...?', never 'not ready'. Check name, icon, support address, category, each glossed; store rules [to confirm]. Days are 'a suggested order, not a deadline'; note holidays; explain T-minus. No chat references. End: folder path, files, ONE small free next action (no store: choose one), up to 3 unknowns plus 'N more in the checklist'; repeat in chat. Privacy unknown: suggest website-legal-pages.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

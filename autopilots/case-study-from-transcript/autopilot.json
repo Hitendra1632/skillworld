@@ -68,7 +68,8 @@
       ],
       "produces": "case-study-facts.md",
       "checkpoint": true,
-      "how": "Use only transcript and answers. Quote only the customer's speaker lines or quoted text, word for word; for typed notes ask which lines are exact, else tag [to confirm with customer]. Unstated number scope (and not in extra_facts): 'applies to: not stated [to confirm]'. Record 'Why they looked for something new' (or 'not said', plus a question) and, under 'What was set up (from you)', what_you_did verbatim. Unknown: [CUSTOMER FULL NAME: to confirm]/[COMPANY: to confirm]. Copy permission answers; a or b no: propose an anonymous description. Ask about sensitive quotes and conflicts [to confirm: differs from your product line]. Under two quotes: say why. End: approval checklist."
+      "how": "Use only transcript and answers. Quote only the customer's speaker lines or quoted text, word for word; for typed notes ask which lines are exact, else tag [to confirm with customer]. Unstated number scope (and not in extra_facts): 'applies to: not stated [to confirm]'. Record 'Why they looked for something new' (or 'not said', plus a question) and, under 'What was set up (from you)', what_you_did verbatim. Unknown: [CUSTOMER FULL NAME: to confirm]/[COMPANY: to confirm]. Copy permission answers; a or b no: propose an anonymous description. Ask about sensitive quotes and conflicts [to confirm: differs from your product line]. Under two quotes: say why. End: approval checklist.",
+      "model_tier": "standard"
     },
     {
       "id": "draft",
@@ -82,7 +83,8 @@
       ],
       "produces": "case-study-draft.md",
       "checkpoint": false,
-      "how": "Max 700 words from the facts file, in the asked voice ([YOUR NAME] if unknown). Start 'Draft: not approved by the customer.' Headline: customer or company plus topic, no claim. Keep '## The solution'; if skipped, write '[ADD: one sentence on what you set up]' there. a/b not sure: [CUSTOMER NAME: pending approval]/[COMPANY: pending approval]; no: the anonymous description. c not sure: [quote pending approval]; no: unattributed summary [pending approval], no quote marks. d no: omit customer numbers; not sure: [number pending approval]. Up to 3 non-sensitive quotes, once each. Add no cause or sequence. End: 'About', my_product verbatim."
+      "how": "Max 700 words from the facts file, in the asked voice ([YOUR NAME] if unknown). Start 'Draft: not approved by the customer.' Headline: customer or company plus topic, no claim. Keep '## The solution'; if skipped, write '[ADD: one sentence on what you set up]' there. a/b not sure: [CUSTOMER NAME: pending approval]/[COMPANY: pending approval]; no: the anonymous description. c not sure: [quote pending approval]; no: unattributed summary [pending approval], no quote marks. d no: omit customer numbers; not sure: [number pending approval]. Up to 3 non-sensitive quotes, once each. Add no cause or sequence. End: 'About', my_product verbatim.",
+      "model_tier": "standard"
     },
     {
       "id": "edit",
@@ -95,7 +97,8 @@
       ],
       "produces": "case-study.md",
       "checkpoint": true,
-      "how": "Save the whole edited case study. Change no quote; keep every tag, [ADD] line and anonymous description. Delete sentences that generalise a quote or link events the customer did not link. Keep the strongest quotes: at most 3, at least 2 where the facts file allows, always the 'Why they looked for something new' one if there is one. Restore nothing the permissions removed. Also save case-study-edit-notes.md: Removed, Changed, Kept."
+      "how": "Save the whole edited case study. Change no quote; keep every tag, [ADD] line and anonymous description. Delete sentences that generalise a quote or link events the customer did not link. Keep the strongest quotes: at most 3, at least 2 where the facts file allows, always the 'Why they looked for something new' one if there is one. Restore nothing the permissions removed. Also save case-study-edit-notes.md: Removed, Changed, Kept.",
+      "model_tier": "standard"
     },
     {
       "id": "message",
@@ -108,7 +111,8 @@
       ],
       "produces": "case-study-message-to-customer.md",
       "checkpoint": true,
-      "how": "Open 'Thanks for talking with me'. List numbered quotes (summaries if c is no), then numbered questions for each pending or unclear item (name, company, number scope, conflicts). End 'The case study:' plus case-study.md pasted in. In that paste only, replace name/company tags with what you know (else first name, 'your company') and strip internal tags. Keep [quote pending approval], [number pending approval], [YOUR NAME] and the [ADD] line; ask about each pending number. Refused items stay out. List remaining brackets at the checkpoint."
+      "how": "Open 'Thanks for talking with me'. List numbered quotes (summaries if c is no), then numbered questions for each pending or unclear item (name, company, number scope, conflicts). End 'The case study:' plus case-study.md pasted in. In that paste only, replace name/company tags with what you know (else first name, 'your company') and strip internal tags. Keep [quote pending approval], [number pending approval], [YOUR NAME] and the [ADD] line; ask about each pending number. Refused items stay out. List remaining brackets at the checkpoint.",
+      "model_tier": "standard"
     },
     {
       "id": "posts",
@@ -121,7 +125,8 @@
       ],
       "produces": "case-study-posts.md",
       "checkpoint": false,
-      "how": "Start 'Do not post until the customer has approved.' Use only case-study.md: quotes, names, tags unchanged; customer numbers only if permission d is yes; no new cause or sequence. LinkedIn post (strongest quote; what was set up unless skipped; no digits) plus up to two quote posts, each 'Name, role, on <its topic>' (omit an unknown role); if fewer, say why. c no: use summaries. 'Notes for you', 'Next:' 1) fill any [ADD] line in case-study.md and message; 2) add your name, email it; 3) check start date; 4) tell me their answer. Close: one-line result, 'Folder:' pwd, 'Do this first:' (item 1 if [ADD] remains, else 2)."
+      "how": "Start 'Do not post until the customer has approved.' Use only case-study.md: quotes, names, tags unchanged; customer numbers only if permission d is yes; no new cause or sequence. LinkedIn post (strongest quote; what was set up unless skipped; no digits) plus up to two quote posts, each 'Name, role, on <its topic>' (omit an unknown role); if fewer, say why. c no: use summaries. 'Notes for you', 'Next:' 1) fill any [ADD] line in case-study.md and message; 2) add your name, email it; 3) check start date; 4) tell me their answer. Close: one-line result, 'Folder:' pwd, 'Do this first:' (item 1 if [ADD] remains, else 2).",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

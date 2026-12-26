@@ -47,7 +47,8 @@
       ],
       "produces": "method-choice.md",
       "checkpoint": true,
-      "how": "Say why not prompting or document search. Name the method, base model and its licence (read from its page or mark [to confirm]). End with one line: 'Decision: fine-tune' or 'Decision: do not fine-tune'. Try a better prompt first. If not fine-tuning, stop here and help with the cheaper fix. Count usable examples first: under about 40 (30 must be held out for the test), or none, end 'Decision: do not fine-tune', say how many more are needed and what each should look like, and help with a better prompt. Explain GPU (the graphics chip training needs) and other terms once."
+      "how": "Say why not prompting or document search. Name the method, base model and its licence (read from its page or mark [to confirm]). End with one line: 'Decision: fine-tune' or 'Decision: do not fine-tune'. Try a better prompt first. If not fine-tuning, stop here and help with the cheaper fix. Count usable examples first: under about 40 (30 must be held out for the test), or none, end 'Decision: do not fine-tune', say how many more are needed and what each should look like, and help with a better prompt. Explain GPU (the graphics chip training needs) and other terms once.",
+      "model_tier": "deep"
     },
     {
       "id": "eval-set",
@@ -60,7 +61,8 @@
       ],
       "produces": "eval-set.jsonl",
       "checkpoint": false,
-      "how": "Hold out before anything else is built, at least 30 items with id, input and expected answer. Save grade.py that scores a predictions file. Prefer exact or rule checks to a model judge. Tell the person a small test set gives a rough score."
+      "how": "Hold out before anything else is built, at least 30 items with id, input and expected answer. Save grade.py that scores a predictions file. Prefer exact or rule checks to a model judge. Tell the person a small test set gives a rough score.",
+      "model_tier": "standard"
     },
     {
       "id": "data",
@@ -74,7 +76,8 @@
       ],
       "produces": "train.jsonl",
       "checkpoint": false,
-      "how": "Remove duplicates, empty answers and personal data they do not want in a model. Drop any item whose normalized input hash is in the test set. Save split_check.py that prints both counts and the overlap, and run it. Invent no examples without a yes."
+      "how": "Remove duplicates, empty answers and personal data they do not want in a model. Drop any item whose normalized input hash is in the test set. Save split_check.py that prints both counts and the overlap, and run it. Invent no examples without a yes.",
+      "model_tier": "standard"
     },
     {
       "id": "baseline",
@@ -86,7 +89,8 @@
       ],
       "produces": "baseline.md",
       "checkpoint": false,
-      "how": "Run the base model with a fair prompt, save baseline-predictions.jsonl, score it with grade.py. Record the SHA-256 of eval-set.jsonl. No machine that can run it: write 'not run' and why. Never estimate a score. If the tuned model runs in a different setup, score the base there too and compare those."
+      "how": "Run the base model with a fair prompt, save baseline-predictions.jsonl, score it with grade.py. Record the SHA-256 of eval-set.jsonl. No machine that can run it: write 'not run' and why. Never estimate a score. If the tuned model runs in a different setup, score the base there too and compare those.",
+      "model_tier": "standard"
     },
     {
       "id": "train",
@@ -101,7 +105,8 @@
       ],
       "produces": "train.py",
       "checkpoint": true,
-      "how": "Set seed, rank, alpha and target modules in train.py. Before a paid machine, show machine, price per hour and expected hours, and wait for a yes; stop it afterwards, also with a yes. No upload without a yes, private by default. No GPU: give the script and the command. Not run here: say where the files are, the exact command, and what to bring back (tuned-predictions.jsonl) so the scoring can finish."
+      "how": "Set seed, rank, alpha and target modules in train.py. Before a paid machine, show machine, price per hour and expected hours, and wait for a yes; stop it afterwards, also with a yes. No upload without a yes, private by default. No GPU: give the script and the command. Not run here: say where the files are, the exact command, and what to bring back (tuned-predictions.jsonl) so the scoring can finish.",
+      "model_tier": "standard"
     },
     {
       "id": "card",
@@ -116,7 +121,8 @@
       ],
       "produces": "model-card.md",
       "checkpoint": false,
-      "how": "Same eval-set.jsonl, grade.py and prompt as the baseline; save tuned-predictions.jsonl. Card: base model and licence, data source and counts, settings, both scores, weak cases, intended use, limits. Not trained: write 'Tuned score: not run' and do not call the job done."
+      "how": "Same eval-set.jsonl, grade.py and prompt as the baseline; save tuned-predictions.jsonl. Card: base model and licence, data source and counts, settings, both scores, weak cases, intended use, limits. Not trained: write 'Tuned score: not run' and do not call the job done.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {},

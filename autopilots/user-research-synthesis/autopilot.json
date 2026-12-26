@@ -43,7 +43,8 @@
       ],
       "produces": "research-themes.md",
       "checkpoint": true,
-      "how": "Use analyze-existing-research mode. Unlabelled notes: propose P1, P2 lines; confirm before counting; unclear lines: [to confirm], uncounted. Top: label key, then '(your words)' with the question copied exactly. Each theme: one claim, 'Raised by N of M: P1, P3', counting only supporting words. High: 5+ people; medium: 2-4; low: 1; never high under 6 interviewed. One-person points: '(low confidence: only one person said it)'. Quote verbatim only. List late, unsure or mixed notes separately, uncounted. Fewer than 3 people: say the result will be weak and ask for more notes or a yes to go on; if they continue, label every theme low confidence."
+      "how": "Use analyze-existing-research mode. Unlabelled notes: propose P1, P2 lines; confirm before counting; unclear lines: [to confirm], uncounted. Top: label key, then '(your words)' with the question copied exactly. Each theme: one claim, 'Raised by N of M: P1, P3', counting only supporting words. High: 5+ people; medium: 2-4; low: 1; never high under 6 interviewed. One-person points: '(low confidence: only one person said it)'. Quote verbatim only. List late, unsure or mixed notes separately, uncounted. Fewer than 3 people: say the result will be weak and ask for more notes or a yes to go on; if they continue, label every theme low confidence.",
+      "model_tier": "standard", "needs": ["long_context"]
     },
     {
       "id": "opportunities",
@@ -55,7 +56,8 @@
       ],
       "produces": "opportunities.md",
       "checkpoint": true,
-      "how": "Score every pain and unmet goal in the themes, none dropped; rank with RICE yourself; explain RICE and 'job to be done' on first use. Show numbered titles, then ask once which matters most and each one's effort (days or weeks; 'not sure' is fine, then mark your effort 'guess'). Mark every Impact 'guess', top pick included; show their priority separately; 'set by you' only for typed values. Reach lists P-IDs; Confidence: high 80%, medium 50%, low 30%. Inferred wants: [to confirm]. Liked features: 'Strength to keep', unscored. Add 'what would prove this wrong'. Flag rank-priority differences; re-show after changes. Invent none; each gets one next action."
+      "how": "Score every pain and unmet goal in the themes, none dropped; rank with RICE yourself; explain RICE and 'job to be done' on first use. Show numbered titles, then ask once which matters most and each one's effort (days or weeks; 'not sure' is fine, then mark your effort 'guess'). Mark every Impact 'guess', top pick included; show their priority separately; 'set by you' only for typed values. Reach lists P-IDs; Confidence: high 80%, medium 50%, low 30%. Inferred wants: [to confirm]. Liked features: 'Strength to keep', unscored. Add 'what would prove this wrong'. Flag rank-priority differences; re-show after changes. Invent none; each gets one next action.",
+      "model_tier": "standard"
     },
     {
       "id": "readout",
@@ -68,7 +70,8 @@
       ],
       "produces": "research-readout.md",
       "checkpoint": true,
-      "how": "Write once from both files; skip doc-coauthoring's interview and reader testing. Under 900 words: one-line verdict with counts; question exactly; who (count, roles, no names); up to 5 numbered findings, one-person signals last (say if any are left out); unsure points; next steps with ranking caveats and one action this week. Reuse counts, P-IDs, labels and effort unchanged. Blank audience: general product team, marked [to confirm]. End: 'Draft for the researcher to review before sharing.'"
+      "how": "Write once from both files; skip doc-coauthoring's interview and reader testing. Under 900 words: one-line verdict with counts; question exactly; who (count, roles, no names); up to 5 numbered findings, one-person signals last (say if any are left out); unsure points; next steps with ranking caveats and one action this week. Reuse counts, P-IDs, labels and effort unchanged. Blank audience: general product team, marked [to confirm]. End: 'Draft for the researcher to review before sharing.'",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

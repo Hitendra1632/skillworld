@@ -57,7 +57,8 @@
       ],
       "produces": "tools-check.md",
       "checkpoint": false,
-      "how": "Follow SKILL.md. Run check_environment or get_version, or the version commands for autoclip, ffmpeg, ffprobe and python3. Write each version beside the command or tool that produced it, or 'not installed'; never guess. Name the path: AutoClip or FFmpeg only. If AutoClip is missing, offer uvx autoclip-mcp. FFmpeg only with a link: say FFmpeg cannot download it and ask for the video file's full path. Without FFmpeg no clips can be made: explain it is a free video program, give the one command for their computer (Mac with Homebrew: brew install ffmpeg; Windows: winget install ffmpeg; else https://ffmpeg.org/download.html), say where to type it and what to send back, then stop. uvx needs uv first (https://docs.astral.sh/uv/). Install nothing without a yes."
+      "how": "Follow SKILL.md. Run check_environment or get_version, or the version commands for autoclip, ffmpeg, ffprobe and python3. Write each version beside the command or tool that produced it, or 'not installed'; never guess. Name the path: AutoClip or FFmpeg only. If AutoClip is missing, offer uvx autoclip-mcp. FFmpeg only with a link: say FFmpeg cannot download it and ask for the video file's full path. Without FFmpeg no clips can be made: explain it is a free video program, give the one command for their computer (Mac with Homebrew: brew install ffmpeg; Windows: winget install ffmpeg; else https://ffmpeg.org/download.html), say where to type it and what to send back, then stop. uvx needs uv first (https://docs.astral.sh/uv/). Install nothing without a yes.",
+      "model_tier": "fast"
     },
     {
       "id": "transcript",
@@ -71,7 +72,8 @@
       ],
       "produces": "transcript.srt",
       "checkpoint": false,
-      "how": "Follow the skill's SKILL.md. Copy a given .srt unchanged. Otherwise use prepare_media or autoclip ingest (local, no API key) and copy its srt_path file. Without AutoClip, use ffmpeg-skill's caption.py --transcribe if its scripts and a local Whisper engine exist, else ask for an .srt. No paid or online transcription; never invent dialogue. Append to tools-check.md 'source duration: N seconds' (from ffprobe or prepare_media), or, if neither gives it, 'last subtitle ends at N seconds'."
+      "how": "Follow the skill's SKILL.md. Copy a given .srt unchanged. Otherwise use prepare_media or autoclip ingest (local, no API key) and copy its srt_path file. Without AutoClip, use ffmpeg-skill's caption.py --transcribe if its scripts and a local Whisper engine exist, else ask for an .srt. No paid or online transcription; never invent dialogue. Append to tools-check.md 'source duration: N seconds' (from ffprobe or prepare_media), or, if neither gives it, 'last subtitle ends at N seconds'.",
+      "model_tier": "fast"
     },
     {
       "id": "plan",
@@ -84,7 +86,8 @@
       ],
       "produces": "clip-plan.md",
       "checkpoint": true,
-      "how": "Follow SKILL.md. From transcript.srt choose 3 to 5 non-overlapping, self-contained moments of 20 to 55 seconds, each opening on a spoken question, surprise or claim. Table: number, start, end, seconds, hook line (copied exactly), title. At the checkpoint show it and ask which to keep. If they ask for more than 5, make at most 5. If they ask for or keep fewer than 3, or fewer are usable, do not pad: write 'agreed count: N (reason)' atop clip-plan.md."
+      "how": "Follow SKILL.md. From transcript.srt choose 3 to 5 non-overlapping, self-contained moments of 20 to 55 seconds, each opening on a spoken question, surprise or claim. Table: number, start, end, seconds, hook line (copied exactly), title. At the checkpoint show it and ask which to keep. If they ask for more than 5, make at most 5. If they ask for or keep fewer than 3, or fewer are usable, do not pad: write 'agreed count: N (reason)' atop clip-plan.md.",
+      "model_tier": "standard"
     },
     {
       "id": "render",
@@ -97,7 +100,8 @@
       ],
       "produces": "clips/",
       "checkpoint": false,
-      "how": "Follow SKILL.md. AutoClip: render_from_plan (or autoclip render PROJECT_ID --plan plan.json; run prepare_media first if there is no project), the chosen platform (default youtube_shorts), burn_hook true, portrait_layout crop; one job, polled to the end. FFmpeg only: cut each range from the local file, crop to 1080x1920, burn the hook on the first 3 seconds (say if text cannot be drawn). If ffmpeg-skill has no scripts/ folder, run ffmpeg directly despite its stop rule. Save clips/clip-N.mp4; report failures."
+      "how": "Follow SKILL.md. AutoClip: render_from_plan (or autoclip render PROJECT_ID --plan plan.json; run prepare_media first if there is no project), the chosen platform (default youtube_shorts), burn_hook true, portrait_layout crop; one job, polled to the end. FFmpeg only: cut each range from the local file, crop to 1080x1920, burn the hook on the first 3 seconds (say if text cannot be drawn). If ffmpeg-skill has no scripts/ folder, run ffmpeg directly despite its stop rule. Save clips/clip-N.mp4; report failures.",
+      "model_tier": "standard"
     },
     {
       "id": "check-clips",
@@ -110,7 +114,8 @@
       ],
       "produces": "clips-report.md",
       "checkpoint": true,
-      "how": "Follow the skill's SKILL.md. Per clip run probe.py and check.py: record seconds, width x height, audio track and LUFS. Fix misses with fit.py (length, 9:16) or loudness.py (about -14 LUFS), measure again, never overwrite the source. Run look.py on the first 3 seconds and note the words beside the hook line. If scripts/ is missing, say so and use ffprobe and ffmpeg directly (loudnorm, one frame at 1.5 s); this replaces the skill's stop rule. List fixed clips."
+      "how": "Follow the skill's SKILL.md. Per clip run probe.py and check.py: record seconds, width x height, audio track and LUFS. Fix misses with fit.py (length, 9:16) or loudness.py (about -14 LUFS), measure again, never overwrite the source. Run look.py on the first 3 seconds and note the words beside the hook line. If scripts/ is missing, say so and use ffprobe and ffmpeg directly (loudnorm, one frame at 1.5 s); this replaces the skill's stop rule. List fixed clips.",
+      "model_tier": "standard", "needs": ["vision"]
     },
     {
       "id": "posts",
@@ -124,7 +129,8 @@
       ],
       "produces": "post-text.md",
       "checkpoint": false,
-      "how": "Read the skill's SKILL.md and follow it. One block per clip in clips-report.md, headed '## Clip' plus its number spelled as a word (one to five): title, caption, and a first comment pointing to the full video as [ADD: link to the full video]. Use only claims and names from transcript.srt, and no numbers unless said in the video. No hashtag lists, posting schedule or reach claims. Mark unverifiable claims [to confirm: ...]."
+      "how": "Read the skill's SKILL.md and follow it. One block per clip in clips-report.md, headed '## Clip' plus its number spelled as a word (one to five): title, caption, and a first comment pointing to the full video as [ADD: link to the full video]. Use only claims and names from transcript.srt, and no numbers unless said in the video. No hashtag lists, posting schedule or reach claims. Mark unverifiable claims [to confirm: ...].",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

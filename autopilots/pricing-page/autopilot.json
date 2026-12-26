@@ -54,7 +54,8 @@
       ],
       "produces": "pricing-plan.md",
       "checkpoint": true,
-      "how": "Write pricing-plan.md, no web search. Label prices 'starting price, not final'. Per-plan basis from typed facts, else 'my guess, no basis [to confirm]'; 'under X' only if true; don't stretch competitor prices. Keep typed hedges. Audiences from brief, sizes typed only. Unbriefed features, untyped trials, discounts or limits: '[to confirm: does this exist?]'. Untyped payer: '[to confirm: who pays you?]'. Asked for 1 or 4+ plans: advise once, comply, write 'you asked for N plans'. Explain [to confirm] once."
+      "how": "Write pricing-plan.md, no web search. Label prices 'starting price, not final'. Per-plan basis from typed facts, else 'my guess, no basis [to confirm]'; 'under X' only if true; don't stretch competitor prices. Keep typed hedges. Audiences from brief, sizes typed only. Unbriefed features, untyped trials, discounts or limits: '[to confirm: does this exist?]'. Untyped payer: '[to confirm: who pays you?]'. Asked for 1 or 4+ plans: advise once, comply, write 'you asked for N plans'. Explain [to confirm] once.",
+      "model_tier": "deep"
     },
     {
       "id": "guarantee",
@@ -66,7 +67,8 @@
       ],
       "produces": "guarantee.md",
       "checkpoint": true,
-      "how": "Show guarantee.md first: refund, cancel-any-time, monthly/yearly and fees all '[to confirm: not asked yet]'. Ask the four together, first: 'Will you offer a refund? If yes, how many days, counted from when (pay, sign-up, first use)?' '14 days i guess' becomes 'within 14 days [to confirm: 14 days of what?] [to confirm: you said \"I guess\"]'; start point only once typed. Untyped feature in answers: '[to confirm: does this exist?]'. Added worries: 'assumption: buyers may ask this'."
+      "how": "Show guarantee.md first: refund, cancel-any-time, monthly/yearly and fees all '[to confirm: not asked yet]'. Ask the four together, first: 'Will you offer a refund? If yes, how many days, counted from when (pay, sign-up, first use)?' '14 days i guess' becomes 'within 14 days [to confirm: 14 days of what?] [to confirm: you said \"I guess\"]'; start point only once typed. Untyped feature in answers: '[to confirm: does this exist?]'. Added worries: 'assumption: buyers may ask this'.",
+      "model_tier": "standard"
     },
     {
       "id": "copy",
@@ -79,7 +81,8 @@
       ],
       "produces": "pricing-page-copy.md",
       "checkpoint": true,
-      "how": "Write pricing-page-copy.md plus one plain situation line; notes go in chat. [NEED: ...] marks proof only the person can supply; say so once. Invent no facts, counts or testimonials. Every restatement of refund, guarantee, price, feature, trial or discount (Questions, comparison cells, buttons like 'Start free trial') keeps its number, start point and [to confirm] marker. No unconfirmed basis or billing period in headline. Pick-line: confirmed boundaries only, else '[to confirm: where plans split]'. Reread for fragments."
+      "how": "Write pricing-page-copy.md plus one plain situation line; notes go in chat. [NEED: ...] marks proof only the person can supply; say so once. Invent no facts, counts or testimonials. Every restatement of refund, guarantee, price, feature, trial or discount (Questions, comparison cells, buttons like 'Start free trial') keeps its number, start point and [to confirm] marker. No unconfirmed basis or billing period in headline. Pick-line: confirmed boundaries only, else '[to confirm: where plans split]'. Reread for fragments.",
+      "model_tier": "standard"
     },
     {
       "id": "test",
@@ -93,7 +96,8 @@
       ],
       "produces": "price-test-plan.md",
       "checkpoint": false,
-      "how": "Write price-test-plan.md: one question, versions, what to count, sample size, when to stop. Keep markers; unknown isn't zero. Paid/free unstated: ask. Blank, unknown or few customers: no visitor counts, page tests need far more; plan 10 to 15 conversations (if they ask another number, use it) asking 'would you choose a plan today: yes, maybe or no?' before showing prices. No second price, no extras. End, briefly: result, folder, files, open markers, first action, decision, next (customer-interview-kit, competitor-teardown; which first)."
+      "how": "Write price-test-plan.md: one question, versions, what to count, sample size, when to stop. Keep markers; unknown isn't zero. Paid/free unstated: ask. Blank, unknown or few customers: no visitor counts, page tests need far more; plan 10 to 15 conversations (if they ask another number, use it) asking 'would you choose a plan today: yes, maybe or no?' before showing prices. No second price, no extras. End, briefly: result, folder, files, open markers, first action, decision, next (customer-interview-kit, competitor-teardown; which first).",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

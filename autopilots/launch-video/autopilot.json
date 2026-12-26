@@ -50,7 +50,8 @@
       ],
       "produces": "brag-plan.md",
       "checkpoint": true,
-      "how": "Follow brag's bundled slim.md on any model (HyperFrames CLI only if already installed and requested). Use the given duration; if outside 30-60, say so, offer the nearest limit and wait. Check node, ffmpeg, python3; ask before installing. Save in launch-video-output/. Add 'Facts' with sources and 'Caption lines' (start, end, text): 6 or more, backed by Facts, never repeating scene titles. Websites: save visible text as source-copy.txt there; cite page URLs. Invent nothing. Checkpoint: show angle, scenes, captions."
+      "how": "Follow brag's bundled slim.md on any model (HyperFrames CLI only if already installed and requested). Use the given duration; if outside 30-60, say so, offer the nearest limit and wait. Check node, ffmpeg, python3; ask before installing. Save in launch-video-output/. Add 'Facts' with sources and 'Caption lines' (start, end, text): 6 or more, backed by Facts, never repeating scene titles. Websites: save visible text as source-copy.txt there; cite page URLs. Invent nothing. Checkpoint: show angle, scenes, captions.",
+      "model_tier": "standard", "needs": ["long_context"]
     },
     {
       "id": "build",
@@ -62,7 +63,8 @@
       ],
       "produces": "launch-draft.mp4",
       "checkpoint": false,
-      "how": "Follow slim.md section 3 (HyperFrames only if the person has its CLI and asks; warn it may send usage events). Render 30 fps, chosen format (default 1920x1080), to launch-video-output/launch-draft.mp4. Never draw the Caption lines; keep the lower caption band clear. Keep something moving, even in calm tones: nothing frozen for 3 s or more. Run ffmpeg freezedetect on the draft and fix. Check a contact sheet. No renderer: stop; stills are not a video."
+      "how": "Follow slim.md section 3 (HyperFrames only if the person has its CLI and asks; warn it may send usage events). Render 30 fps, chosen format (default 1920x1080), to launch-video-output/launch-draft.mp4. Never draw the Caption lines; keep the lower caption band clear. Keep something moving, even in calm tones: nothing frozen for 3 s or more. Run ffmpeg freezedetect on the draft and fix. Check a contact sheet. No renderer: stop; stills are not a video.",
+      "model_tier": "standard", "needs": ["vision"]
     },
     {
       "id": "share",
@@ -73,7 +75,8 @@
       ],
       "produces": "share-copy.txt",
       "checkpoint": false,
-      "how": "Follow slim.md's share-copy.txt rule: 1 to 3 sentences, postable as-is, in the chosen tone, saved in launch-video-output/. Use only claims in the plan's Facts list. No email addresses, keys, internal URLs or real users' names."
+      "how": "Follow slim.md's share-copy.txt rule: 1 to 3 sentences, postable as-is, in the chosen tone, saved in launch-video-output/. Use only claims in the plan's Facts list. No email addresses, keys, internal URLs or real users' names.",
+      "model_tier": "standard"
     },
     {
       "id": "captions",
@@ -85,7 +88,8 @@
       ],
       "produces": "launch.srt",
       "checkpoint": false,
-      "how": "Follow the ffmpeg-skill SKILL.md. If its scripts/ folder is missing, do not stop or reinstall: probe with ffprobe and say the scripts were not available. Write launch.srt from the plan's Caption lines word for word, in order, no overlap, at most 2 lines per cue, about 0.3 s per word. Shift or trim times only to fit the probed duration; never rewrite or invent words. Without FFmpeg, write it by hand and say timing was not probed."
+      "how": "Follow the ffmpeg-skill SKILL.md. If its scripts/ folder is missing, do not stop or reinstall: probe with ffprobe and say the scripts were not available. Write launch.srt from the plan's Caption lines word for word, in order, no overlap, at most 2 lines per cue, about 0.3 s per word. Shift or trim times only to fit the probed duration; never rewrite or invent words. Without FFmpeg, write it by hand and say timing was not probed.",
+      "model_tier": "standard"
     },
     {
       "id": "export",
@@ -98,7 +102,8 @@
       ],
       "produces": "launch.mp4",
       "checkpoint": true,
-      "how": "Follow ffmpeg-skill: caption.py --srt, loudness -14 LUFS, check.py. If scripts/ or Python 3.10+ is missing, do not stop: use plain ffmpeg (subtitles filter for launch.srt, loudnorm=I=-14 if there is audio, ffprobe to verify) and say the scripts were not used. No subtitle filter: burn with remotion-motion-graphics, still applying loudnorm. Keep the draft. Vertical: captions inside the safe area. Checkpoint: report probed duration, size, captions, loudness; ask for changes."
+      "how": "Follow ffmpeg-skill: caption.py --srt, loudness -14 LUFS, check.py. If scripts/ or Python 3.10+ is missing, do not stop: use plain ffmpeg (subtitles filter for launch.srt, loudnorm=I=-14 if there is audio, ffprobe to verify) and say the scripts were not used. No subtitle filter: burn with remotion-motion-graphics, still applying loudnorm. Keep the draft. Vertical: captions inside the safe area. Checkpoint: report probed duration, size, captions, loudness; ask for changes.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

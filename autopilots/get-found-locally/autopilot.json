@@ -62,7 +62,8 @@
       ],
       "produces": "business-facts.md",
       "checkpoint": true,
-      "how": "Sections: Business, Area, Customers, Offer, Proof, Unknown. Only what the person said; mark guesses [to confirm] and missing items [ADD: ...]. Write this file, not .agents/, and do not read a codebase. If customers are never met in person, warn that map services may refuse a profile. Pause for corrections."
+      "how": "Sections: Business, Area, Customers, Offer, Proof, Unknown. Only what the person said; mark guesses [to confirm] and missing items [ADD: ...]. Write this file, not .agents/, and do not read a codebase. If customers are never met in person, warn that map services may refuse a profile. Pause for corrections.",
+      "model_tier": "standard"
     },
     {
       "id": "profile",
@@ -73,7 +74,8 @@
       ],
       "produces": "profile-text.md",
       "checkpoint": false,
-      "how": "A description under 750 characters, a suggested main category to confirm in the map app's own list, a services list, and five short questions and answers. Plain words. No 'best' or 'number one', no invented prices, hours, awards or keyword stuffing."
+      "how": "A description under 750 characters, a suggested main category to confirm in the map app's own list, a services list, and five short questions and answers. Plain words. No 'best' or 'number one', no invented prices, hours, awards or keyword stuffing.",
+      "model_tier": "standard"
     },
     {
       "id": "review",
@@ -84,7 +86,8 @@
       ],
       "produces": "review-request.md",
       "checkpoint": false,
-      "how": "A message, an in-person line, one polite reminder and replies to a good and a bad review. Use [REVIEW LINK] and [NAME]. Ask every customer the same way; no rewards, no asking only happy ones, no writing reviews for them. The person sends them."
+      "how": "A message, an in-person line, one polite reminder and replies to a good and a bad review. Use [REVIEW LINK] and [NAME]. Ask every customer the same way; no rewards, no asking only happy ones, no writing reviews for them. The person sends them.",
+      "model_tier": "standard"
     },
     {
       "id": "posts",
@@ -95,7 +98,8 @@
       ],
       "produces": "month-of-posts.md",
       "checkpoint": false,
-      "how": "Eight posts, two a week, labelled Week 1 to 4. Each: text under 100 words, photo to take, button or action. Offers, dates and stories only if given; otherwise use everyday topics or [ADD: ...]. No hashtag piles. Nothing is scheduled or posted."
+      "how": "Eight posts, two a week, labelled Week 1 to 4. Each: text under 100 words, photo to take, button or action. Offers, dates and stories only if given; otherwise use everyday topics or [ADD: ...]. No hashtag piles. Nothing is scheduled or posted.",
+      "model_tier": "standard"
     },
     {
       "id": "edit",
@@ -109,7 +113,8 @@
       ],
       "produces": "profile-text.md",
       "checkpoint": true,
-      "how": "Fix all three text files in place. Remove any claim not in business-facts.md, or mark it [to confirm]. Recheck the 750-character limit. List what the person must still fill in, then pause."
+      "how": "Fix all three text files in place. Remove any claim not in business-facts.md, or mark it [to confirm]. Recheck the 750-character limit. List what the person must still fill in, then pause.",
+      "model_tier": "standard"
     },
     {
       "id": "checklist",
@@ -121,7 +126,8 @@
       ],
       "produces": "profile-checklist.md",
       "checkpoint": false,
-      "how": "Write in one pass. Tick boxes for: claim or create the profile, verify, name, category, address or service area, hours, phone, photos, description, services, review link. Each says what to paste or photograph. If customers do not visit, say to hide the home address and show a service area. For the review link, say to copy it from the verified profile's ask-for-reviews option and put it in place of [REVIEW LINK]. Say screen names and rules may differ; the person checks the map service's help."
+      "how": "Write in one pass. Tick boxes for: claim or create the profile, verify, name, category, address or service area, hours, phone, photos, description, services, review link. Each says what to paste or photograph. If customers do not visit, say to hide the home address and show a service area. For the review link, say to copy it from the verified profile's ask-for-reviews option and put it in place of [REVIEW LINK]. Say screen names and rules may differ; the person checks the map service's help.",
+      "model_tier": "standard"
     },
     {
       "id": "next",
@@ -134,7 +140,8 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": false,
-      "how": "Write in one pass. Headings: What happens now, Today, Every week. Name the file for each action. Say the person logs in, posts and sends everything themselves, and that map ranking and new customers cannot be promised."
+      "how": "Write in one pass. Headings: What happens now, Today, Every week. Name the file for each action. Say the person logs in, posts and sends everything themselves, and that map ranking and new customers cannot be promised.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

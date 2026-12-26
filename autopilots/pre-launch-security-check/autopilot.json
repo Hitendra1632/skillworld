@@ -47,7 +47,8 @@
       ],
       "produces": "security-findings.md",
       "checkpoint": true,
-      "how": "Guidance mode: no full or unit audit, advise.cjs, extra agents or mode question; the only report is security-findings.md. Never run the app or probe live sites. Number findings F1, F2... with file, line and harm example, tracing what is saved and returned. Unseen effects (server settings): 'could', [to confirm]. Distrust client file type and name. Gloss terms. Label facts (from you), (from the code) or [to confirm]. List Not checked. Save pasted files unchanged in ./pre-launch-security-check-output/pasted/; cite their lines. Cover login, access to others' records, injection, XSS, uploads, secrets, sessions, rate limits, error leaks, headers/CORS and dependencies; report every real instance, not a few, and say which were checked and clean."
+      "how": "Guidance mode: no full or unit audit, advise.cjs, extra agents or mode question; the only report is security-findings.md. Never run the app or probe live sites. Number findings F1, F2... with file, line and harm example, tracing what is saved and returned. Unseen effects (server settings): 'could', [to confirm]. Distrust client file type and name. Gloss terms. Label facts (from you), (from the code) or [to confirm]. List Not checked. Save pasted files unchanged in ./pre-launch-security-check-output/pasted/; cite their lines. Cover login, access to others' records, injection, XSS, uploads, secrets, sessions, rate limits, error leaks, headers/CORS and dependencies; report every real instance, not a few, and say which were checked and clean.",
+      "model_tier": "deep", "needs": ["long_context"]
     },
     {
       "id": "fixes",
@@ -60,7 +61,8 @@
       ],
       "produces": "fix-list.md",
       "checkpoint": true,
-      "how": "Order by harm, citing finding ids, but prerequisites first (login checks need an unforgeable token secret). Each: file, line, what could go wrong, minimal change covering every route the finding lists, its [to confirm]. Security-critical code: full replacement keeping the check. Project paths and names must be real; standard APIs are fine. List each new package, setting or name once under 'New things to add', marked [to confirm: your choice]; no markers inside code. Do not edit files."
+      "how": "Order by harm, citing finding ids, but prerequisites first (login checks need an unforgeable token secret). Each: file, line, what could go wrong, minimal change covering every route the finding lists, its [to confirm]. Security-critical code: full replacement keeping the check. Project paths and names must be real; standard APIs are fine. List each new package, setting or name once under 'New things to add', marked [to confirm: your choice]; no markers inside code. Do not edit files.",
+      "model_tier": "deep"
     },
     {
       "id": "checklist",
@@ -75,7 +77,8 @@
       ],
       "produces": "prelaunch-checklist.md",
       "checkpoint": true,
-      "how": "Open with ready or not yet; never ready while a Must do is open. Split Must do by dependency, not severity (login checks need an unforgeable token secret). Tick-boxes cite a fix number, keep its [to confirm]; [ADD] if host unknown. Each Must do gets a test: start state (any account or row needed), exact command, status and body before and after, from fix-list code only; else [to confirm: run on a test copy] with the curl and setup, never a live site. No practical test (password storage): a one-line manual check. End with one next action and 'Folder: <real absolute path>'."
+      "how": "Open with ready or not yet; never ready while a Must do is open. Split Must do by dependency, not severity (login checks need an unforgeable token secret). Tick-boxes cite a fix number, keep its [to confirm]; [ADD] if host unknown. Each Must do gets a test: start state (any account or row needed), exact command, status and body before and after, from fix-list code only; else [to confirm: run on a test copy] with the curl and setup, never a live site. No practical test (password storage): a one-line manual check. End with one next action and 'Folder: <real absolute path>'.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

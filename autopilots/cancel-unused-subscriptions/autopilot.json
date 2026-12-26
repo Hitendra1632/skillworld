@@ -48,7 +48,8 @@
       ],
       "produces": "charges-found.md",
       "checkpoint": true,
-      "how": "State months and accounts covered and unread lines. Each candidate: merchant, every date, amount and currency; 'repeating' (twice or more) or 'possible' (once). Note price changes, refunds and credits; refunded charges are not costs. One month or less: ask for more; yearly charges are missed. PayPal or app-store lines may hide several services. Never copy card or account numbers; warn if pasted. Never log in. Pause."
+      "how": "State months and accounts covered and unread lines. Each candidate: merchant, every date, amount and currency; 'repeating' (twice or more) or 'possible' (once). Note price changes, refunds and credits; refunded charges are not costs. One month or less: ask for more; yearly charges are missed. PayPal or app-store lines may hide several services. Never copy card or account numbers; warn if pasted. Never log in. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "sheet",
@@ -59,7 +60,8 @@
       ],
       "produces": "subscriptions.csv",
       "checkpoint": false,
-      "how": "Columns: name, amount, currency, frequency, last_charged, times_seen, yearly_cost, status. amount is the latest charge; yearly_cost is amount times 12, 4, 52 or 1, only where dates or the person show the frequency; one charge alone is [to confirm]. Fully refunded latest charge: [to confirm]. Status 'repeating' or 'possible'. Never add or convert across currencies. Compute with code or check twice."
+      "how": "Columns: name, amount, currency, frequency, last_charged, times_seen, yearly_cost, status. amount is the latest charge; yearly_cost is amount times 12, 4, 52 or 1, only where dates or the person show the frequency; one charge alone is [to confirm]. Fully refunded latest charge: [to confirm]. Status 'repeating' or 'possible'. Never add or convert across currencies. Compute with code or check twice.",
+      "model_tier": "fast"
     },
     {
       "id": "decide",
@@ -72,7 +74,8 @@
       ],
       "produces": "decisions.md",
       "checkpoint": true,
-      "how": "Ask about each row: keep, cancel, cheaper plan, or unsure; for cheaper plan ask the new price. A statement cannot show use; never call one unused unless they said so. Joint account: check with the other holder first. Unrecognised: check email receipts, then ask the bank. Loans, insurance, rent, utilities: flag, do not suggest dropping. Unanswered stays 'unsure'. Changes of mind: update later files. Pause."
+      "how": "Ask about each row: keep, cancel, cheaper plan, or unsure; for cheaper plan ask the new price. A statement cannot show use; never call one unused unless they said so. Joint account: check with the other holder first. Unrecognised: check email receipts, then ask the bank. Loans, insurance, rent, utilities: flag, do not suggest dropping. Unanswered stays 'unsure'. Changes of mind: update later files. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "cancel",
@@ -84,7 +87,8 @@
       ],
       "produces": "cancel-kit.md",
       "checkpoint": false,
-      "how": "For each cancel or cheaper plan: where to look, a short message to send, proof to keep, notice or exit fee as [check your terms]. With web search, link the official help page; otherwise say 'check your account page' and invent no steps, links or numbers. Stopping a bank payment may not end the contract. Cite no law."
+      "how": "For each cancel or cheaper plan: where to look, a short message to send, proof to keep, notice or exit fee as [check your terms]. With web search, link the official help page; otherwise say 'check your account page' and invent no steps, links or numbers. Stopping a bank payment may not end the contract. Cite no law.",
+      "model_tier": "standard"
     },
     {
       "id": "savings",
@@ -96,7 +100,8 @@
       ],
       "produces": "savings.md",
       "checkpoint": false,
-      "how": "Per currency: yearly total of all rows with status 'repeating', of those marked cancel, of those unsure. Cheaper plan with a stated new price: saving is yearly_cost minus the new yearly cost, listed separately. Call it possible savings until confirmed. [to confirm] costs are listed, not added; marked-cancel 'possible' rows are listed too. Compare with goal if given. Recompute."
+      "how": "Per currency: yearly total of all rows with status 'repeating', of those marked cancel, of those unsure. Cheaper plan with a stated new price: saving is yearly_cost minus the new yearly cost, listed separately. Call it possible savings until confirmed. [to confirm] costs are listed, not added; marked-cancel 'possible' rows are listed too. Compare with goal if given. Recompute.",
+      "model_tier": "fast"
     },
     {
       "id": "track",
@@ -108,7 +113,8 @@
       ],
       "produces": "cancel-tracker.csv",
       "checkpoint": false,
-      "how": "Columns: name, action, asked_on, confirmation, access_ends, check_statement_on, status. One row per cancel or cheaper-plan item, status 'not started'. Leave dates and confirmations blank for them to fill. If nothing is to be cancelled, write the header only and say so in next-steps.md."
+      "how": "Columns: name, action, asked_on, confirmation, access_ends, check_statement_on, status. One row per cancel or cheaper-plan item, status 'not started'. Leave dates and confirmations blank for them to fill. If nothing is to be cancelled, write the header only and say so in next-steps.md.",
+      "model_tier": "fast"
     },
     {
       "id": "next",
@@ -122,7 +128,8 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "Write in one pass. Headings: What happens now, Today, Next month, Every few months. Today: ring the bank about unrecognised charges, list unsure items, cancel the biggest yearly cost first, save confirmations. Next month: check for the charge; if taken after confirmation, contact the company then bank, or run dispute-a-bill. They cancel and send everything themselves. Invent no dates."
+      "how": "Write in one pass. Headings: What happens now, Today, Next month, Every few months. Today: ring the bank about unrecognised charges, list unsure items, cancel the biggest yearly cost first, save confirmations. Next month: check for the charge; if taken after confirmation, contact the company then bank, or run dispute-a-bill. They cancel and send everything themselves. Invent no dates.",
+      "model_tier": "standard"
     }
   ],
   "first_prompt": "Run the cancel-unused-subscriptions autopilot. I will paste my bank and card lines with numbers covered.",

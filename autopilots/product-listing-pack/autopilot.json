@@ -61,7 +61,8 @@
       ],
       "produces": "facts.md",
       "checkpoint": true,
-      "how": "One sheet: what it is, size, materials, what is included, buyer, price, shops. Mark each 'you said', 'guess to confirm' (buyer only) or 'not given'. Never fill in size, material, safety, origin or price. Save here, not in .agents. Read no codebase. Pause."
+      "how": "One sheet: what it is, size, materials, what is included, buyer, price, shops. Mark each 'you said', 'guess to confirm' (buyer only) or 'not given'. Never fill in size, material, safety, origin or price. Save here, not in .agents. Read no codebase. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "words",
@@ -72,7 +73,8 @@
       ],
       "produces": "search-words.md",
       "checkpoint": false,
-      "how": "15 to 25 phrases from the facts, grouped: what it is, who or occasion, feature. Mark all 'idea, not measured'. No search volumes, rankings or competitor brand names. Tell the person to type the best five into each shop's search box and note the suggestions."
+      "how": "15 to 25 phrases from the facts, grouped: what it is, who or occasion, feature. Mark all 'idea, not measured'. No search volumes, rankings or competitor brand names. Tell the person to type the best five into each shop's search box and note the suggestions.",
+      "model_tier": "standard"
     },
     {
       "id": "listing",
@@ -85,7 +87,8 @@
       ],
       "produces": "listings.md",
       "checkpoint": false,
-      "how": "One section per shop: title, short bullets, description, tags. Use only facts.md; gaps stay [ADD: ...]. Use limits pasted by the person; otherwise write 'Limit: check in the shop' and keep titles short. No invented reviews, stock, discounts, delivery times or health claims."
+      "how": "One section per shop: title, short bullets, description, tags. Use only facts.md; gaps stay [ADD: ...]. Use limits pasted by the person; otherwise write 'Limit: check in the shop' and keep titles short. No invented reviews, stock, discounts, delivery times or health claims.",
+      "model_tier": "standard"
     },
     {
       "id": "images",
@@ -98,7 +101,8 @@
       ],
       "produces": "image-brief.md",
       "checkpoint": false,
-      "how": "Brief only; generate nothing and use no paid tool. 5 shots: main, scale, detail, in use, what is included. Each: framing, background, light, alt text. Phone-camera instructions. Never picture features or items not in facts.md. Unknown shop image sizes: 'check in the shop'."
+      "how": "Brief only; generate nothing and use no paid tool. 5 shots: main, scale, detail, in use, what is included. Each: framing, background, light, alt text. Phone-camera instructions. Never picture features or items not in facts.md. Unknown shop image sizes: 'check in the shop'.",
+      "model_tier": "standard"
     },
     {
       "id": "posts",
@@ -110,7 +114,8 @@
       ],
       "produces": "launch-posts.md",
       "checkpoint": false,
-      "how": "Three posts: announcement, behind it, reminder. Fit the places named in shops; if none is social, say so and write general ones. Use [LINK] for the listing and [ADD: ...] for unknowns. No fake urgency, customers or story. The person posts them."
+      "how": "Three posts: announcement, behind it, reminder. Fit the places named in shops; if none is social, say so and write general ones. Use [LINK] for the listing and [ADD: ...] for unknowns. No fake urgency, customers or story. The person posts them.",
+      "model_tier": "standard"
     },
     {
       "id": "check",
@@ -124,7 +129,8 @@
       ],
       "produces": "listing-check.md",
       "checkpoint": true,
-      "how": "Compare every claim with facts.md. Fix unsupported ones in the files and list each change. List every remaining [ADD: ...] with the question that fills it. Flag health, safety, eco or 'handmade' claims to verify against the shop's rules. Say this is no legal check. Pause."
+      "how": "Compare every claim with facts.md. Fix unsupported ones in the files and list each change. List every remaining [ADD: ...] with the question that fills it. Flag health, safety, eco or 'handmade' claims to verify against the shop's rules. Say this is no legal check. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "next",
@@ -138,7 +144,8 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": false,
-      "how": "Write in one pass, no interview. Headings: What happens now, Today, This week, Every week. Name the file for each task: fill gaps, take photos, paste listings, post. Weekly: note views, questions and sales the shop shows; change one thing. Promise no results. The person publishes everything."
+      "how": "Write in one pass, no interview. Headings: What happens now, Today, This week, Every week. Name the file for each task: fill gaps, take photos, paste listings, post. Weekly: note views, questions and sales the shop shows; change one thing. Promise no results. The person publishes everything.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {

@@ -41,7 +41,8 @@
       ],
       "produces": "needs.md",
       "checkpoint": true,
-      "how": "Open: 'Anything you do not tell me I mark UNKNOWN; each thing gets a share out of 100.' Max 3 single questions with best guess; skip answered ones. Copy replies verbatim under 'Your answers'. Why cells: exact quote of inputs or answers, or 'Proposed by me, you said fine' / 'Proposed by me, not yet answered'. Put reasoned guesses under Assumed. List must-haves, need-by date, limits, shares totalling 100, one scale line each. Final limit: drop stretch notes, say so. 'None yet' or one option: after needs.md, give a short plain list of what to note for 2 to 4 items (price, size, guarantee, delivery, returns, extras) and wait; never make up products or prices. If they can only offer one, score it and say there is nothing to compare it with."
+      "how": "Open: 'Anything you do not tell me I mark UNKNOWN; each thing gets a share out of 100.' Max 3 single questions with best guess; skip answered ones. Copy replies verbatim under 'Your answers'. Why cells: exact quote of inputs or answers, or 'Proposed by me, you said fine' / 'Proposed by me, not yet answered'. Put reasoned guesses under Assumed. List must-haves, need-by date, limits, shares totalling 100, one scale line each. Final limit: drop stretch notes, say so. 'None yet' or one option: after needs.md, give a short plain list of what to note for 2 to 4 items (price, size, guarantee, delivery, returns, extras) and wait; never make up products or prices. If they can only offer one, score it and say there is nothing to compare it with.",
+      "model_tier": "standard"
     },
     {
       "id": "matrix",
@@ -54,7 +55,8 @@
       ],
       "produces": "options-matrix.xlsx",
       "checkpoint": true,
-      "how": "One row per option; untyped means UNKNOWN. First mark 'over your limit' or 'fails: <must-have or date>' (no up-to, never favourite); unverifiable: 'to check'. Scores 1-10 by needs.md scales (outside them: nearest end); UNKNOWN scores 0 now. Total: price+extras+yearly costs×years (no years: list yearly separately). Cost, up-to and missing-total rules: see done-when; say up-to may be unreachable. No openpyxl: .csv, UTF-8 BOM; no recalculation: write values, say so. Ask 'Change any score, or say go?'."
+      "how": "One row per option; untyped means UNKNOWN. First mark 'over your limit' or 'fails: <must-have or date>' (no up-to, never favourite); unverifiable: 'to check'. Scores 1-10 by needs.md scales (outside them: nearest end); UNKNOWN scores 0 now. Total: price+extras+yearly costs×years (no years: list yearly separately). Cost, up-to and missing-total rules: see done-when; say up-to may be unreachable. No openpyxl: .csv, UTF-8 BOM; no recalculation: write values, say so. Ask 'Change any score, or say go?'.",
+      "model_tier": "standard"
     },
     {
       "id": "second-opinion",
@@ -66,7 +68,8 @@
       ],
       "produces": "second-opinion.md",
       "checkpoint": true,
-      "how": "First 3 lines: verdict naming one option, 'none qualifies' or 'wait', with why. Then the strongest case against the favourite; advisory only. Call the lead firm only if it beats every other up-to. UNKNOWN options: 'scores X now, up to Y only if A and B prove best'; excluded: why. Never call UNKNOWNs 'safe'. No final limit: ask their maximum once. Ask 'What would change your answer?'. End: 2-3 checks, done-when closing sentence. Offer seller message; explain .csv."
+      "how": "First 3 lines: verdict naming one option, 'none qualifies' or 'wait', with why. Then the strongest case against the favourite; advisory only. Call the lead firm only if it beats every other up-to. UNKNOWN options: 'scores X now, up to Y only if A and B prove best'; excluded: why. Never call UNKNOWNs 'safe'. No final limit: ask their maximum once. Ask 'What would change your answer?'. End: 2-3 checks, done-when closing sentence. Offer seller message; explain .csv.",
+      "model_tier": "deep"
     }
   ],
   "fallbacks": {

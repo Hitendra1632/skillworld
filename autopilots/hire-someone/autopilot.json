@@ -50,7 +50,8 @@
       ],
       "produces": "role-scorecard.md",
       "checkpoint": true,
-      "how": "One pass. Outcomes at 30 and 90 days (suggestions), up to five must-haves tied to the work, unknowns as [to confirm]. Refuse age, gender, caste, disability, marital or similar limits, even as later changes; say why, say to check local law, and offer the real work need. Question degree or years the work does not need. Pause."
+      "how": "One pass. Outcomes at 30 and 90 days (suggestions), up to five must-haves tied to the work, unknowns as [to confirm]. Refuse age, gender, caste, disability, marital or similar limits, even as later changes; say why, say to check local law, and offer the real work need. Question degree or years the work does not need. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "post",
@@ -63,7 +64,8 @@
       ],
       "produces": "job-post.md",
       "checkpoint": true,
-      "how": "The file holds only the post, under 400 words; no notes or alternatives. Never invent benefits or pay; unknown stays [to confirm]. Tell the person, outside the file, that some places require pay. Refuse trait limits or coded age words. If facts change, update role-scorecard.md and dependent files. Pause."
+      "how": "The file holds only the post, under 400 words; no notes or alternatives. Never invent benefits or pay; unknown stays [to confirm]. Tell the person, outside the file, that some places require pay. Refuse trait limits or coded age words. If facts change, update role-scorecard.md and dependent files. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "screen",
@@ -75,7 +77,8 @@
       ],
       "produces": "screening-notes.md",
       "checkpoint": true,
-      "how": "Use only requirement matching: no scores, advice or verdicts. Label each applicant by name only; per must-have: shown (quote only job-related words), not shown, or unclear (question to ask). Refuse ranking or rejecting, even if asked. If must-haves change, update role-scorecard.md and dependent files. Without applications, save a blank checklist saying so. Pause."
+      "how": "Use only requirement matching: no scores, advice or verdicts. Label each applicant by name only; per must-have: shown (quote only job-related words), not shown, or unclear (question to ask). Refuse ranking or rejecting, even if asked. If must-haves change, update role-scorecard.md and dependent files. Without applications, save a blank checklist saying so. Pause.",
+      "model_tier": "standard"
     },
     {
       "id": "interview",
@@ -86,7 +89,8 @@
       ],
       "produces": "interview-kit.md",
       "checkpoint": false,
-      "how": "Flip it for the interviewer. Six questions tied to must-haves, with what a good answer includes, one small work sample under an hour, and a blank note sheet. Same questions for all. List topics not to ask: age, health, family, religion and similar."
+      "how": "Flip it for the interviewer. Six questions tied to must-haves, with what a good answer includes, one small work sample under an hour, and a blank note sheet. Same questions for all. List topics not to ask: age, health, family, religion and similar.",
+      "model_tier": "standard"
     },
     {
       "id": "messages",
@@ -98,7 +102,8 @@
       ],
       "produces": "candidate-messages.md",
       "checkpoint": false,
-      "how": "Drafts for: received, invite to interview, next step, offer outline, and a kind no. Each under 120 words with [NAME] placeholders. The offer outline is marked draft, not a contract; contracts and employment rules need checking locally. Pay, dates, hours and benefits only from the inputs; else [to confirm]."
+      "how": "Drafts for: received, invite to interview, next step, offer outline, and a kind no. Each under 120 words with [NAME] placeholders. The offer outline is marked draft, not a contract; contracts and employment rules need checking locally. Pay, dates, hours and benefits only from the inputs; else [to confirm].",
+      "model_tier": "standard"
     },
     {
       "id": "track",
@@ -109,7 +114,8 @@
       ],
       "produces": "candidates.csv",
       "checkpoint": false,
-      "how": "Plain CSV header: candidate, applied on, stage, interview date, interviewer, notes, decision, reply sent. One row per pasted applicant, stage 'to review', decision blank. No legend or example row, even if the skill asks. Without applicants, header row only."
+      "how": "Plain CSV header: candidate, applied on, stage, interview date, interviewer, notes, decision, reply sent. One row per pasted applicant, stage 'to review', decision blank. No legend or example row, even if the skill asks. Without applicants, header row only.",
+      "model_tier": "fast"
     },
     {
       "id": "next",
@@ -125,7 +131,8 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "One pass, no interview stages. Headings: What happens now, Before you post, When applications arrive, Before you offer. List every [to confirm]. Under Before you post, suggest kinds of places to post (labelled suggestions). Under When applications arrive, say: paste them back here and ask to screen them against role-scorecard.md, same rules, no ranking. The person decides who to hire and checks local hiring, privacy and pay rules. Then the new-hire-onboarding autopilot."
+      "how": "One pass, no interview stages. Headings: What happens now, Before you post, When applications arrive, Before you offer. List every [to confirm]. Under Before you post, suggest kinds of places to post (labelled suggestions). Under When applications arrive, say: paste them back here and ask to screen them against role-scorecard.md, same rules, no ranking. The person decides who to hire and checks local hiring, privacy and pay rules. Then the new-hire-onboarding autopilot.",
+      "model_tier": "standard"
     }
   ],
   "fallbacks": {
