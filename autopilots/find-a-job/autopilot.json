@@ -238,7 +238,7 @@
     },
     {
       "id": "no-invented-facts",
-      "check": "profile-update.md and interview-prep.md use no employer, number or tool that is not in the resume.",
+      "check": "profile-update.md and interview-prep.md claim no employer, number or tool for the person that is not in the resume; a tool named only in a question to prepare for, with an honest answer about the gap, is allowed.",
       "how_to_check": "grep -ohE '[0-9]+' on both files and find each in the resume or job-brief.md; read any miss. List numbering and question counts are not figures.",
       "kind": "match"
     },

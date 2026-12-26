@@ -1,7 +1,7 @@
 {
  "autopilots": 90,
  "errors": 0,
- "warnings": 225,
+ "warnings": 227,
  "findings": [
   {
    "level": "WARN",
@@ -115,7 +115,7 @@
    "level": "WARN",
    "autopilot": "audit-my-ads",
    "code": "long-how",
-   "message": "step read: how-note is 144 words (over 80)"
+   "message": "step read: how-note is 183 words (over 80)"
   },
   {
    "level": "WARN",
@@ -318,6 +318,12 @@
   {
    "level": "WARN",
    "autopilot": "course-syllabus-and-slides",
+   "code": "long-how",
+   "message": "step questionnaire: how-note is 98 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "course-syllabus-and-slides",
    "code": "no-path",
    "message": "in no path in paths.json"
   },
@@ -428,6 +434,12 @@
    "autopilot": "dispute-a-bill",
    "code": "long-how",
    "message": "step next: how-note is 104 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "dispute-a-bill",
+   "code": "long-how",
+   "message": "step timeline: how-note is 92 words (over 80)"
   },
   {
    "level": "WARN",

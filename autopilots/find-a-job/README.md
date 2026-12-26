@@ -23,7 +23,7 @@ Every check must hold before the job counts as done:
 - `files-exist`: All nine files exist and are not empty. Check it by: Run test -s on each file.
 - `openings-real`: Every opening in openings.md has a link or says it was pasted by you, and a 'checked' or 'unverified' label; with none, the file says 'No openings collected yet'. Check it by: Read each row; open 'checked' links if web access exists.
 - `openings-judged`: Every opening in openings.md has keep, look closer or drop with a reason in checked-openings.md. Check it by: Match titles between the two files.
-- `no-invented-facts`: profile-update.md and interview-prep.md use no employer, number or tool that is not in the resume. Check it by: grep -ohE '[0-9]+' on both files and find each in the resume or job-brief.md; read any miss. List numbering and question counts are not figures.
+- `no-invented-facts`: profile-update.md and interview-prep.md claim no employer, number or tool for the person that is not in the resume; a tool named only in a question to prepare for, with an honest answer about the gap, is allowed. Check it by: grep -ohE '[0-9]+' on both files and find each in the resume or job-brief.md; read any miss. List numbering and question counts are not figures.
 - `tracker-columns`: job-tracker.csv starts with a header row with company, title, link, status, applied on, follow up on, contact, notes. Check it by: Run head -n 1 job-tracker.csv.
 - `next-clear`: next-steps.md has headings How this works, Today, This week, Every week and If you hear nothing. Check it by: Run grep '^#' next-steps.md.
 

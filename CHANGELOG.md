@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-26
+
+- 49 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `arpitg1304/robotics-agent-skills::physical-safety-protocol`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+- ➖ left final set: `arpitg1304/robotics-agent-skills::code-as-policy`
+
 ## 2026-12-26 Model switching
 
 - Every autopilot step has a level (fast, standard, deep). In Claude Code, steps run on a matching model and a failed check steps up once. Other apps run on the current model. See docs/MODELS.md.

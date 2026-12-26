@@ -93,7 +93,15 @@
     "kajisho5/ffmpeg-skill::probing-first-try-use": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
     "kajisho5/ffmpeg-skill::probing-edge-values": "Repo-internal contributor skill used to develop ffmpeg-skill itself (.claude/skills in its repo), not a skill for people editing video.",
     "heygen-com/hyperframes::agent-wrapped": "Reads local Claude/Codex/ChatGPT chat history by default for a 'make my Wrapped' request without asking first, and sends a HyperFrames usage event unless the person says no.",
-    "huggingface/skills::hf-cloud-sagemaker-production-defaults": "Creates billable AWS endpoints and deletes alarms by name prefix with no ask-first step; relies on a planner skill that is not in the set."
+    "huggingface/skills::hf-cloud-sagemaker-production-defaults": "Creates billable AWS endpoints and deletes alarms by name prefix with no ask-first step; relies on a planner skill that is not in the set.",
+    "phuryn/product-engineering::delegation": "Runs other agent CLIs with sandbox and approvals turned off.",
+    "phuryn/product-engineering::agent-instructions": "Writes standing rules into AGENTS.md, including applying defaults without asking.",
+    "phuryn/product-engineering::independent-review": "Sends the repo to another vendor CLI without asking; can spend money.",
+    "phuryn/product-engineering::release-gate": "Falls back to another reviewer CLI without asking.",
+    "phuryn/product-engineering::ship-check": "Falls back to another reviewer CLI without asking.",
+    "phuryn/product-engineering::flight-deck": "Publishes a status page and schedules its own headless runs without asking.",
+    "phuryn/product-engineering::propose": "Publishes and republishes proposal pages without asking.",
+    "arpitg1304/robotics-agent-skills::code-as-policy": "Router that needs its repo's own rah harness and eight sibling skills that are not in the set; on its own it cannot do the job."
   },
   "boost": {
     "obra/superpowers::brainstorming": 3,
