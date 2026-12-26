@@ -464,8 +464,8 @@ _Last updated 2026-12-26 · 8362 skills scored from 98 repos. Full ranking: [LEA
 | Skill | Score | From | What it does |
 |---|--:|---|---|
 | [`dividend-analysis`](skills/finance-legal/dividend-analysis) | 86.8 | [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading/tree/main/agent/src/skills/dividend-analysis) | Dividend investing: yield quality, payout sustainability, ex-dividend mechanics and yield-trap checks. Use for income or |
-| [`stock-analysis`](skills/finance-legal/stock-analysis) | 81.9 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis) | Analyze, research or value a listed stock or company (US, global, NSE or BSE) with verified data, ratios, scores and val |
 | [`draft-nda`](skills/finance-legal/draft-nda) | 81.8 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/draft-nda) | Draft a detailed Non-Disclosure Agreement between two parties covering information types, jurisdiction, and clauses need |
+| [`stock-analysis`](skills/finance-legal/stock-analysis) | 81.8 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis) | Analyze, research or value a listed stock or company (US, global, NSE or BSE) with verified data, ratios, scores and val |
 | [`privacy-policy`](skills/finance-legal/privacy-policy) | 79.8 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/privacy-policy) | Draft a detailed privacy policy covering data types, jurisdiction, GDPR and compliance considerations, and clauses needi |
 | [`context-budget`](skills/finance-legal/context-budget) | 76.6 | [affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/skills/context-budget) | Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bounded stati |
 

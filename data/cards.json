@@ -1907,18 +1907,6 @@
   "source_hash": "7ca7b5324a096ad1d9cbeaf72e644466c0b3550a1a9bad770b304f2f6755e830"
  },
  {
-  "name": "stock-analysis",
-  "one_liner": "Research and value a listed company with ratios and scores.",
-  "who_its_for": "Individual investors researching stocks",
-  "try_this": "Analyze <company or ticker>: is it fairly valued?",
-  "you_get": "A report with verified data, ratios, scores and valuation.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "e4a9e61dabb36ea50225b34a1d841f72a0e959df5b17b87ae46f56d701112fab"
- },
- {
   "name": "draft-nda",
   "one_liner": "Draft a non-disclosure agreement between two parties.",
   "who_its_for": "Founders and teams needing an NDA",
@@ -1929,6 +1917,18 @@
   ],
   "level": "beginner",
   "source_hash": "e37a613bae8038220aac1e45f73596a419920015abe28d4a012d339a0e018247"
+ },
+ {
+  "name": "stock-analysis",
+  "one_liner": "Research and value a listed company with ratios and scores.",
+  "who_its_for": "Individual investors researching stocks",
+  "try_this": "Analyze <company or ticker>: is it fairly valued?",
+  "you_get": "A report with verified data, ratios, scores and valuation.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "e4a9e61dabb36ea50225b34a1d841f72a0e959df5b17b87ae46f56d701112fab"
  },
  {
   "name": "privacy-policy",
