@@ -940,7 +940,7 @@ def main():
     home = f'''<section class="hero" id="home"><div class="wrap"><h1>Pick a job. <em>AI does it with you.</em></h1>
 <div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What job do you want done?" aria-label="Search autopilots and skills" autocomplete="off"></div>
 <nav class="jump" aria-label="Jump to a section">{jump}<a href="#workflows">Workflows</a><a href="#browse">Single skills</a></nav></div></section>
-<section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><h2 class="vh">Autopilots</h2>
+<section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><h2 class="vh">Autopilots</h2>{SP.switching_line()}
 <p class="lead">Press <b>Copy</b> and paste into Claude or another AI that can open links. Nothing to install.</p>
 <div id="rgrid">{rsections}</div>
 {paths_h}
