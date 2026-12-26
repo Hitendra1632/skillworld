@@ -1,0 +1,23 @@
+{
+  "_about": "The only place model names appear. Three levels per provider: fast (simple steps), standard (most work), deep (hard or high-stakes steps). Values come from each provider's own pages on the date shown; null means the page did not say. Prices are US dollars per million tokens. 'alias' is what the provider's coding tool accepts when it starts a helper.",
+  "threshold_points": 5,
+  "models": [
+    {"provider": "anthropic", "tier": "fast", "id": "claude-haiku-5-5", "alias": "haiku", "vision": true, "context": 1000000, "price_in": 0.10, "price_out": 0.50, "note": "price up to 100,000 input tokens", "checked": "2026-12-26", "source": "https://platform.claude.com/docs/en/about-claude/models/overview"},
+    {"provider": "anthropic", "tier": "standard", "id": "claude-sonnet-5-6", "alias": "sonnet", "vision": true, "context": 1000000, "price_in": 2.0, "price_out": 10.0, "checked": "2026-12-26", "source": "https://platform.claude.com/docs/en/about-claude/models/overview"},
+    {"provider": "anthropic", "tier": "deep", "id": "claude-opus-5-6", "alias": "opus", "vision": true, "context": 1000000, "price_in": 4.0, "price_out": 20.0, "checked": "2026-12-26", "source": "https://platform.claude.com/docs/en/about-claude/models/overview"},
+    {"provider": "openai", "tier": "fast", "id": "gpt-6-luna", "alias": "gpt-6-luna", "vision": true, "context": 1050000, "price_in": 0.10, "price_out": 0.50, "checked": "2026-12-26", "source": "https://developers.openai.com/api/docs/models"},
+    {"provider": "openai", "tier": "standard", "id": "gpt-6.2-sol", "alias": "gpt-6.2-sol", "vision": true, "context": 1050000, "price_in": 2.0, "price_out": 10.0, "checked": "2026-12-26", "source": "https://developers.openai.com/api/docs/models"},
+    {"provider": "openai", "tier": "deep", "id": "gpt-6.3-astra", "alias": "gpt-6.3-astra", "vision": true, "context": 1050000, "price_in": 8.0, "price_out": 40.0, "checked": "2026-12-26", "source": "https://developers.openai.com/api/docs/models"},
+    {"provider": "google", "tier": "fast", "id": "gemini-3.5-flash-lite", "alias": "gemini-3.5-flash-lite", "vision": null, "context": null, "price_in": 0.30, "price_out": 2.50, "checked": "2026-12-26", "source": "https://aistudio.google.com/docs/models"},
+    {"provider": "google", "tier": "standard", "id": "gemini-3.8-flash", "alias": "gemini-3.8-flash", "vision": null, "context": null, "price_in": 0.75, "price_out": 3.75, "note": "price until 2026-12-31; 1.50 and 7.50 from 2027-01-01", "checked": "2026-12-26", "source": "https://aistudio.google.com/docs/pricing"},
+    {"provider": "google", "tier": "deep", "id": "gemini-4-carbon", "alias": "gemini-4-carbon", "vision": true, "context": 1000000, "price_in": 4.0, "price_out": 20.0, "checked": "2026-12-26", "source": "https://aistudio.google.com/docs/models"}
+  ],
+  "platforms": [
+    {"id": "claude-code", "name": "Claude Code", "provider": "anthropic", "switching": "documented", "tested": "2026-12-26", "how": "The Agent tool takes a model alias for each helper.", "source": "https://code.claude.com/docs/en/sub-agents"},
+    {"id": "codex", "name": "Codex", "provider": "openai", "switching": "documented", "tested": null, "how": "A spawned helper can be given a model.", "source": "https://learn.chatgpt.com/docs/agent-configuration/subagents"},
+    {"id": "gemini-cli", "name": "Gemini CLI", "provider": "google", "switching": "agent-files-only", "tested": null, "how": "A helper's model is set in its own agent file, not while a job runs.", "source": "https://geminicli.com/docs/core/subagents/"},
+    {"id": "claude-app", "name": "Claude app", "provider": "anthropic", "switching": "not-documented", "tested": null, "how": "No documented way for a job to change the model.", "source": "https://code.claude.com/docs/en/skills"},
+    {"id": "chatgpt-app", "name": "ChatGPT app", "provider": "openai", "switching": "not-documented", "tested": null, "how": "No documented way was checked.", "source": "https://help.openai.com/en/articles/20001066-skills-in-chatgpt"},
+    {"id": "gemini-app", "name": "Gemini app", "provider": "google", "switching": "not-documented", "tested": null, "how": "No documented way was checked.", "source": "https://support.google.com/gemini/answer/17094296"}
+  ]
+}
