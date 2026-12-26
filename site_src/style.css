@@ -356,3 +356,37 @@ details.fold>summary:hover{color:var(--acc-fg)}details.fold[open]>summary{margin
 #workflows .fc:hover{transform:none}#workflows .fc h3{font:600 1.02rem Inter,system-ui,sans-serif}#workflows .fc h3 a:before{content:none}
 #workflows .fc .aud,#workflows .fc .btn{display:none}#workflows .fc p{font-size:.9rem}
 #workflows .levels{display:none}
+
+/* v5: a flow. Tab, area, job, three steps. */
+.views{display:none}
+.app .views{display:flex;gap:4px;position:sticky;top:65px;z-index:8;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(12px,calc((100% - 1096px)/2));overflow-x:auto}
+.views a{padding:13px 12px 11px;font-weight:600;font-size:.95rem;color:var(--mut);text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.views a[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+.app .side,.app #menu,.app .scrim{display:none}.app #main,.app>footer{margin-left:0}
+.app #main>section{display:none}
+.app[data-view=jobs] #main>section[data-in=jobs],.app[data-view=workflows] #main>section[data-in=workflows],.app[data-view=skills] #main>section[data-in=skills],.app[data-view=help] #main>section[data-in=help]{display:block}
+.app #main>section+section{border-top:0}
+.app #rgrid .sec{display:none}.app.in-area #rgrid .sec.on,.app.searching #rgrid .sec:not([hidden]){display:block}
+.app.in-area .areas,.app.in-area #home h1,.app.in-area #autopilots .lead,.app.in-area #paths,.app #paths,.app.searching .back{display:none}
+.areas h2{margin:4px 0 12px}
+.ag{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line);--c:var(--acc-fg)}
+.ag-build{--c:#3558c4}.ag-career{--c:#1f7a45}.ag-work{--c:#7c3fb5}
+[data-theme=dark] .ag-build{--c:#8fabff}[data-theme=dark] .ag-career{--c:#7ed39a}[data-theme=dark] .ag-work{--c:#cda1f5}
+.ag h3{font:700 1.05rem/1.35 Inter,system-ui,sans-serif;color:var(--c);margin:14px 0 0}
+.ag>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.area{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--c) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 35%,transparent);color:var(--ink);text-decoration:none}
+.area:hover{border-color:var(--c)}.area b{font-size:1.05rem}.area small{color:var(--mut);line-height:1.4}.area span{margin-top:auto;padding-top:6px;font-size:.8rem;font-weight:600;color:var(--c)}
+@media(max-width:700px){.ag{grid-template-columns:minmax(0,1fr);gap:8px}.ag h3{margin:0}}
+.back{display:inline-block;margin:4px 0 12px;font-weight:600;text-decoration:none}
+.go{display:none}.app .rc.row>.cmd{display:none}.app .go{display:block;grid-area:copy;font:600 .9rem Inter,system-ui,sans-serif;min-height:40px;padding:8px 18px;border-radius:8px;border:0;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+dialog.start{width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:26px 24px}
+dialog.start::backdrop{background:#000a}dialog.start h2{font-size:1.5rem;margin:0 0 6px;padding-right:44px}dialog.start p{color:var(--mut);margin:0}
+dialog.start form{float:right;margin:-8px -6px 0 0}dialog.start .x{width:36px;height:36px;border:0;border-radius:8px;background:var(--tint);color:var(--ink);font-size:1.3rem;cursor:pointer}
+dialog.start ol{list-style:none;counter-reset:d;padding:0;margin:20px 0 8px}
+dialog.start li{counter-increment:d;position:relative;padding:0 0 18px 42px;display:grid;gap:8px;justify-items:start}
+dialog.start li:before{content:counter(d);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+dialog.start li:not(:last-child):after{content:"";position:absolute;left:13px;top:30px;bottom:4px;width:2px;background:var(--line)}
+dialog.start small{color:var(--mut)}.ais{display:flex;flex-wrap:wrap;gap:8px}.ais a{border:1px solid var(--line);border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:600;color:var(--ink)}.ais a:hover{border-color:var(--acc)}
+.app #autopilots .lead{display:none}
+.app #home.hero{padding-top:24px}
+@media(max-width:480px){.app .views{padding:0 6px}.views a{padding:12px 7px 10px;font-size:.85rem}}
