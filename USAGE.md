@@ -7,31 +7,31 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| answer-new-leads.zip | 1 | 1 | 1 |
-| api-docs-from-code.zip | 1 | 1 | 1 |
-| cold-outreach-kit.zip | 1 | 1 | 1 |
-| course-syllabus-and-slides.zip | 1 | 1 | 1 |
-| data-to-board-deck.zip | 1 | 1 | 1 |
-| edit-talking-head-video.zip | 1 | 1 | 1 |
-| idea-to-explainer-video.zip | 1 | 1 | 1 |
-| launch-a-product.zip | 1 | 1 | 1 |
-| portfolio-case-study.zip | 1 | 1 | 1 |
-| prd-from-rough-idea.zip | 1 | 1 | 1 |
+| ad-creative-set.zip | 1 | 1 | 1 |
+| ai-video-shot-plan.zip | 1 | 1 | 1 |
+| app-store-launch-kit.zip | 1 | 1 | 1 |
+| audit-my-ads.zip | 1 | 1 | 1 |
+| big-purchase-decision.zip | 1 | 1 | 1 |
+| browser-game-prototype.zip | 1 | 1 | 1 |
+| case-study-from-transcript.zip | 1 | 1 | 1 |
+| choose-between-job-offers.zip | 1 | 1 | 1 |
+| clean-a-messy-dataset.zip | 1 | 1 | 1 |
+| find-a-job.zip | 1 | 1 | 1 |
 
 ## Top workflows
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| freelance-launch-workflow.zip | 1 | 1 | 1 |
+| content-engine-workflow.zip | 1 | 1 | 1 |
+| first-ten-customers-workflow.zip | 1 | 1 | 1 |
+| launch-and-sell-end-to-end-workflow.zip | 1 | 1 | 1 |
+| run-in-production-end-to-end-workflow.zip | 1 | 1 | 1 |
+| ship-mobile-apps-end-to-end-workflow.zip | 1 | 1 | 1 |
+| start-and-validate-end-to-end-workflow.zip | 1 | 1 | 1 |
 | build-software-end-to-end-workflow.zip | 0 | 0 | 0 |
 | codebase-health-workflow.zip | 0 | 0 | 0 |
-| content-engine-workflow.zip | 0 | 0 | 0 |
-| first-ten-customers-workflow.zip | 0 | 0 | 0 |
 | flow-build-software-end-to-end.zip | 0 | 0 | 0 |
 | flow-codebase-health.zip | 0 | 0 | 0 |
-| flow-content-engine.zip | 0 | 0 | 0 |
-| flow-first-ten-customers.zip | 0 | 0 | 0 |
-| flow-freelance-launch.zip | 0 | 0 | 0 |
 
 ## Top packs
 
