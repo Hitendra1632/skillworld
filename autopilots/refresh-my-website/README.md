@@ -28,6 +28,7 @@ Every check must hold before the job counts as done:
 - `no-sideways-scroll`: There is no sideways scrolling at 375, 768 and 1280 px. Check it by: Load index.html in a headless browser at each width and compare scrollWidth with the width. Without a browser this cannot be checked and fails as cant_check.
 - `text-contrast`: Body text contrast is at least 4.5 to 1. Check it by: Compute the ratio from the text and background colours.
 - `every-sign-resolved`: Every numbered sign in site-audit.md is marked Fixed, or Kept with a reason. Check it by: Read the list and check each line.
+- `three-colours`: The colours in index.html are the approved base, support and accent, their steps, and status colours only. Check it by: List every colour in the file's CSS with Python (hex, rgb, hsl and named) and match each to one of the approved colours or a status use.
 
 ## Try it
 

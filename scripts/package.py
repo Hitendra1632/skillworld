@@ -114,6 +114,25 @@ def build_judge():
 CONNECT_NAME = "autopilot-connect"
 
 
+PALETTE_NAME = "three-colour-palette"
+
+
+def build_palette():
+    """The three-colour skill (autopilots/_palette), packaged like the judge. Returns (info, errors)."""
+    d = os.path.join(ROOT, "autopilots", "_palette")
+    sk = os.path.join(d, "SKILL.md")
+    if not os.path.isfile(sk): return None, ["autopilots/_palette/SKILL.md is missing"]
+    text = open(sk, encoding="utf-8").read()
+    if not re.search(rf"^name:\s*{PALETTE_NAME}\s*$", text, re.M): return None, [f"_palette frontmatter name must be {PALETTE_NAME}"]
+    cpath = os.path.join(ROOT, "dist", "autopilots", "conductors", PALETTE_NAME + ".zip")
+    os.makedirs(os.path.dirname(cpath), exist_ok=True)
+    with zipfile.ZipFile(cpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for nm in ("SKILL.md", "README.md", "check_palette.py"):
+            zi = zipfile.ZipInfo(f"{PALETTE_NAME}/{nm}", (2020, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED; zi.external_attr = 0o644 << 16
+            z.writestr(zi, open(os.path.join(d, nm), "rb").read())
+    return dict(name=PALETTE_NAME, zip_file=f"dist/autopilots/conductors/{PALETTE_NAME}.zip"), []
+
+
 def build_connect():
     """The shared step-0 skill (autopilots/_connect), packaged like the judge. Returns (info, errors)."""
     d = os.path.join(ROOT, "autopilots", "_connect")
@@ -193,6 +212,8 @@ def main():
     built = [r for r in rows if r.get("zip_file")]
     print(f"{len(built)} ZIPs built, {len(skipped)} skipped")
     for n, why in skipped: print("  skipped", n, "-", why)
+    pinfo, perrs = build_palette()
+    assert not perrs, perrs
     jinfo, jerrs = build_judge()
     if jerrs:
         for e in jerrs: print("ERROR judge:", e)

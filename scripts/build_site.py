@@ -838,6 +838,7 @@ def main():
     jsrc = os.path.join(ROOT, "dist", "autopilots", "conductors", "autopilot-judge.zip")
     assert os.path.exists(jsrc), "autopilot-judge.zip is missing: run scripts/package.py first"
     jdst = os.path.join(SITE, "downloads", "autopilots", "autopilot-judge.zip"); shutil.copy(jsrc, jdst); sums.append((sha(jdst), "autopilots/autopilot-judge.zip"))
+    pdst = os.path.join(SITE, "downloads", "autopilots", "three-colour-palette.zip"); shutil.copy(os.path.join(ROOT, "dist", "autopilots", "conductors", "three-colour-palette.zip"), pdst); sums.append((sha(pdst), "autopilots/three-colour-palette.zip"))
     kdst = os.path.join(SITE, "downloads", "autopilots", "autopilot-connect.zip"); shutil.copy(os.path.join(ROOT, "dist", "autopilots", "conductors", "autopilot-connect.zip"), kdst); sums.append((sha(kdst), "autopilots/autopilot-connect.zip"))
     for rc in autopilots:
         for key, rel in ((rc["zip_file"], f"autopilots/{rc['slug']}.zip"), (rc["conductor_zip"], f"autopilots/autopilot-{rc['slug']}.zip")):
