@@ -10,7 +10,7 @@ Turn your messy story into a timeline, an evidence list, a clear complaint lette
 2. **xlsx** (anthropics): List what proves each point.
 3. **copywriting** (coreyhaines31): Write the complaint letter.
 4. **copy-editing** (coreyhaines31): Tighten the letter and flag weak points.
-5. **copywriting** (coreyhaines31): Prepare a phone or chat script.
+5. **sales-enablement** (coreyhaines31): Prepare a phone or chat script.
 6. **xlsx** (anthropics): Make a log of every contact.
 7. **doc-coauthoring** (anthropics): Tell you what to do next.
 

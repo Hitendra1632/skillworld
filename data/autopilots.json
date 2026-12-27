@@ -206,7 +206,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/ab-test-readout.zip",
   "bytes": 98969,
-  "sha256": "b1dd2878d505acfac5f7268e768e36dbef6e57dec0137c8124d3c39adc96463a",
+  "sha256": "158e12ed84df64e7c5673a8cfdd43f11cea8b9f1fa14c3db0015d6189a8362cb",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ab-test-readout.zip",
   "conductor_sha256": "8670ce48dab42d5a1fd5deeeb6674b44dbb5b107ec49d8c6bda43c0f00c59d06",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ab-test-readout.zip"
@@ -478,8 +478,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ad-creative-set.zip",
-  "bytes": 232701,
-  "sha256": "9f5987d2da6864ab913e8db096fc1620017bee55fe0bb72c07c2b71138e89ea6",
+  "bytes": 232702,
+  "sha256": "eb89ec7c4a285191461f0978fff943b74150ce5c3db3522245e8d07b38e413a2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ad-creative-set.zip",
   "conductor_sha256": "1254afc4e44e4f163cd7fe9fbaa7331eaaf4b4a3b3d058b567593158fec0c6a4",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative-set.zip"
@@ -689,7 +689,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/ai-video-shot-plan.zip",
   "bytes": 108102,
-  "sha256": "4c60d0fe2a870b63e65932f5b0405a9b737fecfa02249a8fea5deae4499df00a",
+  "sha256": "6fdca694cbc9bda9ef32b027703b145dbaaab5ccda2eef1102e302ccb0be3542",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ai-video-shot-plan.zip",
   "conductor_sha256": "434e8aeff817d3436b5c179b5c5ca69c68f407471e187a6fa2ea0c2d7d30cc5e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ai-video-shot-plan.zip"
@@ -860,7 +860,7 @@
    },
    {
     "id": "followup",
-    "skill": "copywriting",
+    "skill": "sales-enablement",
     "goal": "Plan what to do if they go quiet or push back.",
     "takes": [
      "offer-and-fit.md",
@@ -905,22 +905,17 @@
    "xlsx",
    "prospecting",
    "copywriting",
+   "sales-enablement",
    "doc-coauthoring"
   ],
-  "fallbacks_used": [
-   {
-    "step": "followup",
-    "was": "sales-enablement",
-    "now": "copywriting"
-   }
-  ],
+  "fallbacks_used": [],
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/answer-new-leads.zip",
-  "bytes": 344236,
-  "sha256": "9775de58401744be3ed325e3201eddb6d727553d249ce06d6e2644d1752f7d34",
+  "bytes": 379666,
+  "sha256": "bfad74f566d4c856797648515a5ad7375e9058d382b6bef256cdea678f599ec7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-answer-new-leads.zip",
-  "conductor_sha256": "4af7667e6893fbe391590f3df02ada5fdb6f088414de12f1e01b53f1aba03805",
+  "conductor_sha256": "ed0199051ba4ea3d024b3bee7f6ac8b345da0f246f0b8e52a1e2b0023432e8fa",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/answer-new-leads.zip"
  },
  {
@@ -1107,7 +1102,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/api-docs-from-code.zip",
   "bytes": 67900,
-  "sha256": "3675179e2592ea2141009056df04819473dd999dbacbc981fdd31d229cda1979",
+  "sha256": "bda9fa3e408b3181fb4083b5e1ad23a35cf8b1f500cedee059f4738098a8dcd2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-api-docs-from-code.zip",
   "conductor_sha256": "9c64a5a5568a0b787e81770dcf2f8769bc8b8657703072ddfd0fd66a78de20d6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/api-docs-from-code.zip"
@@ -1373,7 +1368,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/app-store-launch-kit.zip",
   "bytes": 5761339,
-  "sha256": "d58884b1b8bb9caca692d774c928bb2cdaf799675504875931f3f61dee031270",
+  "sha256": "d6022a3d37b595c90ed2c317009c9a28199d02e62434d57d979d17b9faac6106",
   "conductor_zip": "dist/autopilots/conductors/autopilot-app-store-launch-kit.zip",
   "conductor_sha256": "b9a6dc8ff6579a13a6cda8ff9b756f12caf941d4114f0477fac338391a8bb9cb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-launch-kit.zip"
@@ -1905,8 +1900,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/audit-my-ads.zip",
-  "bytes": 483725,
-  "sha256": "9d90591b248aa4efa1011a842be9ff7f2b05e620597a88e0b44ea6224bf7a13f",
+  "bytes": 483726,
+  "sha256": "db64aad5d9c4c825b5e70fc8dee53c8c2f22796fa71afb4cf5420d013be83ed4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-audit-my-ads.zip",
   "conductor_sha256": "f2defd760c8d90fc75171cb85dce8df53d33f4e08c5bc156b3d194af047df801",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/audit-my-ads.zip"
@@ -2081,8 +2076,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/big-purchase-decision.zip",
-  "bytes": 249896,
-  "sha256": "f67d638727c0b0e06465827b4e90cf23ae36f117b5d0c9fb13608cd93748e6b3",
+  "bytes": 249901,
+  "sha256": "5d6cdf8e668018cb99ce5f2e61c66b9efeb229564ad9db66a594b645ba568d94",
   "conductor_zip": "dist/autopilots/conductors/autopilot-big-purchase-decision.zip",
   "conductor_sha256": "3c254d1af4bacbcdccc63703f88769c28f7ab0ac98ab08dce5984a2b731cc9ac",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/big-purchase-decision.zip"
@@ -2568,8 +2563,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/browser-game-prototype.zip",
-  "bytes": 97739,
-  "sha256": "b844bf4f041afed6d89147754503f8033faeacb36bb0007b567d8cde5d8e98b2",
+  "bytes": 97738,
+  "sha256": "f574a40802c61625faa7c6a06a04b0a00a30f37d6aa16d5407c76fe664ffcd4a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-browser-game-prototype.zip",
   "conductor_sha256": "b95943fdf13d894ee68d0e646b4d7e00d8bf591976c3d9a9e762fa2249ebeca1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/browser-game-prototype.zip"
@@ -3000,8 +2995,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/cancel-unused-subscriptions.zip",
-  "bytes": 281902,
-  "sha256": "5abc78cf98a423afc83ac4248de532e8984c30dc19aee2077ce222aecf1fde3e",
+  "bytes": 281907,
+  "sha256": "56f2cd81ec10be9661e113d2f8cdd87f325e72073b0033a02db54033bd0831a8",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cancel-unused-subscriptions.zip",
   "conductor_sha256": "56c76ffaaf9a4da9c8026ce9edc4fbcad706e3e582e220a6f79540c914fb021a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cancel-unused-subscriptions.zip"
@@ -3273,7 +3268,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/case-study-from-transcript.zip",
   "bytes": 190543,
-  "sha256": "0a985221cece9f650525753cec623bc6c63a22dd70eddd295298a3f3d666f19c",
+  "sha256": "3978766033dd12f48cc9a5b22c49a3bb9f1bee1400bf7d8099b1a52525265354",
   "conductor_zip": "dist/autopilots/conductors/autopilot-case-study-from-transcript.zip",
   "conductor_sha256": "ffedef16d6f52256bb44dd3341da343149789ce4ed752ed8fef7520dd0b299d8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
@@ -3421,7 +3416,7 @@
    },
    {
     "id": "calls",
-    "skill": "copywriting",
+    "skill": "sales-enablement",
     "goal": "Prepare what to say if they push back.",
     "takes": [
      "overdue.csv",
@@ -3465,22 +3460,17 @@
    "xlsx",
    "churn-prevention",
    "copywriting",
+   "sales-enablement",
    "doc-coauthoring"
   ],
-  "fallbacks_used": [
-   {
-    "step": "calls",
-    "was": "sales-enablement",
-    "now": "copywriting"
-   }
-  ],
+  "fallbacks_used": [],
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/chase-unpaid-invoices.zip",
-  "bytes": 279252,
-  "sha256": "d45324f42eacf2df593132df1cc144d873fff8fb411395a1590a71d283ca1f69",
+  "bytes": 314692,
+  "sha256": "73e9e8b49556aa904b66744e431e00204f029150703e211e0325d038dac6cd21",
   "conductor_zip": "dist/autopilots/conductors/autopilot-chase-unpaid-invoices.zip",
-  "conductor_sha256": "a0605104bdc6c232aa65e84ef273c8926735db4f2ad059049e34a3020e579b0a",
+  "conductor_sha256": "24a61cbfb295cf6ed8afa7d9b3f4092c8cd65f907c902ecf6e2b3b5faf5a69df",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/chase-unpaid-invoices.zip"
  },
  {
@@ -3772,8 +3762,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/chatbot-over-my-docs.zip",
-  "bytes": 129328,
-  "sha256": "fafd6f54351bc55d76bcb5e5f96531f0669251e308fbdeb4d134c7f1a2b0a4f0",
+  "bytes": 129326,
+  "sha256": "c127e51c2e37666d7713c198f2fe661d741323659f8ac4d26fa4b0537c98347c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-chatbot-over-my-docs.zip",
   "conductor_sha256": "2841e5925a680b9cb03ee5e7704cae43eec42b6d9f323c8656dfa78425891fef",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/chatbot-over-my-docs.zip"
@@ -4262,8 +4252,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/clean-a-messy-dataset.zip",
-  "bytes": 93572,
-  "sha256": "1883a0f5ad0c091d629c401f983dd0a7ab3da990638b2b5a8505d23daaafe772",
+  "bytes": 93573,
+  "sha256": "6d6be7075bd6d00b9db848da9a85873d684482c90db50eaccf59f1a9f8e661b7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-clean-a-messy-dataset.zip",
   "conductor_sha256": "30db67f2987fd2d5bf1749c6575c92a6f551ecfdd6628da8d65095870a14a4a1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/clean-a-messy-dataset.zip"
@@ -4474,11 +4464,509 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/clear-my-inbox.zip",
-  "bytes": 501929,
-  "sha256": "aef16d9b71e376b04bae01ace62b45cb985a6ed031755c6e148a6d530a3ea1ca",
+  "bytes": 501934,
+  "sha256": "833ce0b2eccdb65c924fd99981f6b35507225645b917ec1113ac7ffb33d2d218",
   "conductor_zip": "dist/autopilots/conductors/autopilot-clear-my-inbox.zip",
   "conductor_sha256": "010771c0a399ce6f352fa9c083dbe927162a21ba596f4ff376449bbec31a31f8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/clear-my-inbox.zip"
+ },
+ {
+  "slug": "cold-outreach-kit",
+  "title": "Cold outreach kit",
+  "one_liner": "Write the messages that start sales conversations: a clear picture of your buyer, a reason to reply, a 4-email sequence and a call script with answers to common pushback.",
+  "audience": "sales",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "what_i_sell",
+    "ask": "What do you sell, and what result does it give the person who buys it? Two or three sentences are enough. Example: 'I design logos for new bakeries, so they look professional on opening day.'",
+    "required": true
+   },
+   {
+    "name": "target_buyer",
+    "ask": "Who is the person who would pay you? Say what kind of business they run, roughly how big it is, and what is going on for them that makes them need you. Example: 'The office manager of a 12-person dental practice, whose bookings are always behind.' This is about them, not about you. If you already named who you want to reach when you started, I will use that and only ask for what is missing.",
+    "required": true
+   },
+   {
+    "name": "proof",
+    "ask": "Do you have any real results, customers you may name, or years of experience or qualifications you can state? This matters most if you are new to selling. Paste them as they are (leave your price out; it is asked later). Example: '6 years at an accounting firm'. Say 'skip' if you have none; the messages then claim nothing.",
+    "required": false
+   },
+   {
+    "name": "existing_item",
+    "ask": "Do you already have one thing you could hand a stranger, such as a template, checklist, sample or short guide? Describe it in a line or two. Say 'skip' if you have nothing; I will then suggest a first step that needs nothing made in advance.",
+    "required": false
+   },
+   {
+    "name": "sample_prospect",
+    "ask": "Do you have one real person in mind? Paste a few lines about them (company, role, something recent) so the first email can be shown filled in. Say 'skip' if not; it then uses [FIRST NAME] and [COMPANY].",
+    "required": false
+   },
+   {
+    "name": "will_phone",
+    "ask": "Will you phone people? Many people who dislike cold calling say no, and that is fine: I will then write email only. Answer 'email only' or 'phone and email' (skip means email only).",
+    "required": false
+   },
+   {
+    "name": "sender_name",
+    "ask": "What name and company should go at the bottom of the emails? This matters for a first-time sender. Add a phone number only if you will call people. Example: Priya Shah, Shah Bookkeeping, 555 0100. Say 'skip' to leave [SENDER NAME] and [PHONE NUMBER] to fill in later.",
+    "required": false
+   },
+   {
+    "name": "price_to_quote",
+    "ask": "Someone will ask what it costs. Type a price, say 'undecided', or say 'skip'. With 'undecided' or 'skip' I leave a blank [ADD PRICE] in the cost answer for you to fill in before you send Email 1; the win-a-client autopilot can help you set one. Mentioning a price earlier does not count; only one typed here is used.",
+    "required": false
+   },
+   {
+    "name": "where_names_come_from",
+    "ask": "Do you have a list of people to contact, or an idea where to find them (people you know, past colleagues, a map or directory listing of the kind of business you named)? This matters for what you do next. Say 'skip' or 'no' if not. If you are unsure whether you may contact some of them, say so.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "buyer-profile.md",
+   "hook-offer.md",
+   "email-sequence.md",
+   "call-script-and-objections.md"
+  ],
+  "first_prompt": "Run the cold-outreach-kit autopilot. I sell: <what you sell> and I want to reach: <job title and company type>",
+  "version": "1.1.1",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "related": [
+   "win-a-client",
+   "lead-magnet-and-signup-page",
+   "competitor-teardown",
+   "pricing-page"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "lead-magnet-and-signup-page",
+    "why": "No names to contact yet? Build one download people can ask for, so they come to you. Suggest it only if where_names_come_from was blank, the person did not say they dislike making things, and they did not decline or say 'no idea' about a leave-behind."
+   },
+   {
+    "autopilot": "win-a-client",
+    "why": "When someone replies, turn the reply into a proposal; skip until you have a reply. Price undecided or skipped (objection 4 holds [ADD PRICE])? It also helps set one before your first reply: suggest it then."
+   }
+  ],
+  "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "check": "All four output files exist and are non-empty: buyer-profile.md, hook-offer.md, email-sequence.md, call-script-and-objections.md.",
+    "how_to_check": "Run ls -l in the output folder and confirm each of the four named files is listed with size greater than 0."
+   },
+   {
+    "id": "buyer-assumptions-tagged",
+    "check": "In buyer-profile.md, every line under Who, Sets-them-off and Worries carries the tag (assumption) unless its words appear verbatim in the user's inputs; the What you offer line equals the user's what_i_sell sentence exactly.",
+    "how_to_check": "Open buyer-profile.md; grep -n for those three headings and check each line has '(assumption)' or a verbatim phrase from the inputs; compare the What you offer text to what_i_sell character for character."
+   },
+   {
+    "id": "hook-three-options",
+    "check": "hook-offer.md lists exactly 3 numbered first steps, marks one as the recommended guess, and ends with a 'Facts the emails may use' section holding one 'once they reply, you send' line per option.",
+    "how_to_check": "grep -c '^[1-3]\\.' hook-offer.md for the option count; grep -n 'Facts the emails may use' and count the 'once they reply, you send' lines (expect 3); grep -in 'recommend' to confirm one marked."
+   },
+   {
+    "id": "email-schedule-and-draft-label",
+    "check": "email-sequence.md starts with the line 'Drafts only. Nothing sent.', holds exactly four emails labelled day 1, 4, 8 and 12, and Email 1 body is under 100 words.",
+    "how_to_check": "Open email-sequence.md; confirm 'Drafts only. Nothing sent.' is the top line; grep -n -i -w -E 'day (1|4|8|12)' must show all four labels; count words of the Email 1 body with wc -w on that section (must be below 100)."
+   },
+   {
+    "id": "no-unmarked-placeholders-or-invented-price",
+    "check": "A price appears in the four files only if the user typed it in price_to_quote, except inside a word-for-word quote of what_i_sell (the What you offer line and the 'Who are you?' answer); with no typed price the cost answer is the single line [ADD PRICE]. Sender name and phone appear only if supplied, else [SENDER NAME] / [PHONE NUMBER].",
+    "how_to_check": "grep -n -E '[$\u00a3\u20ac][0-9]|[0-9]+ ?(USD|GBP|EUR)' across the four files; each hit must match price_to_quote or sit inside the word-for-word what_i_sell quote; grep -n '\\[ADD PRICE\\]' when the price was undecided or skipped."
+   },
+   {
+    "id": "no-invented-proof",
+    "check": "No customer name, result figure, year count or qualification about the seller appears unless it is in proof, existing_item or what_i_sell; facts about the buyer or prospect may come from target_buyer or sample_prospect, and the signature may use sender_name. With proof skipped the messages claim no track record.",
+    "how_to_check": "grep -n -E '[0-9]+ ?(years|%|customers|clients)' across the four files and list proper names; check seller claims against proof, existing_item and what_i_sell, buyer and prospect facts against target_buyer and sample_prospect, and the signature against sender_name."
+   },
+   {
+    "id": "objections-count-and-phone-gating",
+    "check": "call-script-and-objections.md answers 5 objections, and contains a cold call opener and voicemail only if will_phone was a clear yes, with neither present for 'email only' or skip.",
+    "how_to_check": "grep -c -i '^#.*objection\\|^[1-5]\\.' call-script-and-objections.md for 5 answers; grep -n -i 'opener\\|voicemail' and compare with the will_phone input."
+   },
+   {
+    "id": "unsubscribe-and-address-markers",
+    "check": "email-sequence.md contains an opt-out line and a [POSTAL ADDRESS] placeholder, and no subject line starts with 'Re:' or 'Fwd:'.",
+    "how_to_check": "grep -n -i 'unsubscribe\\|opt out\\|opt-out' and grep -n '\\[POSTAL ADDRESS\\]' email-sequence.md; grep -n -i '^subject.*\\(Re:\\|Fwd:\\)' must return nothing."
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "connector",
+    "unlocks": "Builds the buyer picture from your real deals.",
+    "required": false,
+    "without_it": "Uses what you say about your buyer.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "hubspot"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
+    },
+    "privacy": "Reads the contacts, companies and deals you name."
+   },
+   {
+    "id": "gmail",
+    "name": "Gmail",
+    "kind": "connector",
+    "unlocks": "Saves the emails as drafts in your mailbox.",
+    "required": false,
+    "without_it": "Saves the emails as text files you can copy.",
+    "access": "read-write",
+    "detect": {
+     "tool_patterns": [
+      "gmail"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http gmail <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
+    },
+    "privacy": "Reads the threads you name.",
+    "writes": [
+     "creates email drafts, never sends them; each draft needs your yes"
+    ]
+   }
+  ],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "buyer",
+    "skill": "customer-research",
+    "goal": "Write a one-page buyer picture (who they are, what sets them off, what worries them, the words they use) from only what you wrote.",
+    "takes": [
+     "what_i_sell",
+     "target_buyer",
+     "proof",
+     "conn:hubspot"
+    ],
+    "produces": "buyer-profile.md",
+    "checkpoint": true,
+    "how": "Persona only from what the person wrote; a first guess to test on real replies. No online research. Ask the two required inputs first, then the optional ones in one short message saying proof, sender name and where names come from matter most; 'skip' is fine for the rest; keep the examples. Gloss 'checkpoint' (a pause after each step; whole file shown) and '(assumption)' (my guess, not something you said). Tag (assumption) every Who, Sets-them-off and Worries line unless said in those words; copy phrases verbatim, add no 'themselves'. The seller's benefit goes only under What you offer: copy the what_i_sell sentence exactly, add no benefit. 'Words they use': exact phrases, else 'None given.' No history.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "hook",
+    "skill": "offers",
+    "goal": "Pick the small first step you offer (the reason to reply) so a busy person has a reason to answer.",
+    "takes": [
+     "what_i_sell",
+     "buyer-profile.md",
+     "proof",
+     "existing_item",
+     "will_phone"
+    ],
+    "produces": "hook-offer.md",
+    "checkpoint": true,
+    "how": "3 numbered low-risk first steps differing in what the buyer does; recommend one, marked as a guess. If will_phone is 'email only' or skipped, every option must be answerable by email reply: none has you phoning. No existing_item: 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Ask if the written reply is unpaid ('just do it' is not a yes). No time line, 'free', scarcity, guarantee or billing terms unless typed; no price. End with 'Facts the emails may use': one 'once they reply, you send ...' line per option, from the options or what_i_sell only.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "emails",
+    "skill": "copywriting",
+    "goal": "Write Email 1 on day 1 and three short follow-ups on days 4, 8 and 12 (a sequence: emails sent a few days apart to the same person). Days 4 and 8 each add something new; day 12 politely closes.",
+    "takes": [
+     "buyer-profile.md",
+     "hook-offer.md",
+     "proof",
+     "sample_prospect",
+     "sender_name",
+     "price_to_quote",
+     "conn:gmail"
+    ],
+    "produces": "email-sequence.md",
+    "checkpoint": true,
+    "how": "Top line 'Drafts only. Nothing sent.'; label days 1, 4, 8, 12. 'Plain words' block glosses the opt-out line and [POSTAL ADDRESS]; quote each last sentence in chat. Only the person's words; name only in signature. Email 1: under 100 words, two subject lines naming no unconfirmed problem, recommended option's Facts line. Days 4, 8: one unused Facts line each, saying which. Day 12: polite 'last email' note; no Facts line, offer or claim. No 'Re:'/'Fwd:', call offer, booking or 'owe nothing'; price only from price_to_quote.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "call",
+    "skill": "sales-enablement",
+    "goal": "Write answers to the five most likely objections (the reasons people give for saying no). With a clear yes to phoning, also write a cold call opener (what you say in the first 30 seconds) and a voicemail.",
+    "takes": [
+     "buyer-profile.md",
+     "hook-offer.md",
+     "email-sequence.md",
+     "sender_name",
+     "price_to_quote",
+     "where_names_come_from",
+     "will_phone"
+    ],
+    "produces": "call-script-and-objections.md",
+    "checkpoint": true,
+    "how": "Phone parts only on a clear yes; ask 'leave the phone script out?' once, only if will_phone was unsure or they dislike calling. 'Email only' or skip: replies only, say so in chat, not the file. On yes add opener and voicemail; ask the phone number if missing. Facts from inputs, else (assumption); no durations, 'many', teasers, 'owe nothing'. 'Who are you?' with blank proof: the what_i_sell sentence. 'Not interested': email 'Understood, I will not write again.'; phone 'Shall I take you off my list?' Objection 4: typed price, else '[ADD PRICE]' as the whole line. No 'Next action' section in the file. Next action: any where_names_come_from lead (invent no names), else find 5 businesses on a maps search, owner emails from their contact pages (skip any with none); plus 'Send Email 1 to one or two first'. Step 4 chat, in order: if objection 4 is blank, 'Put your price there before Email 1; if unsure, run win-a-client'; next action; 'Email only people with a reason to hear from you; rules differ by country, so check yours if unsure'. Stop there: no 'Next, you could run'. Finish message, once, in order: one-line result; full absolute folder path and file list; the next action again in one line; anything still [ADD] or [POSTAL ADDRESS]; then the single 'Next, you could run' line.",
+    "model_tier": "standard"
+   }
+  ],
+  "skills": [
+   "customer-research",
+   "offers",
+   "copywriting",
+   "sales-enablement"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/cold-outreach-kit.zip",
+  "bytes": 183012,
+  "sha256": "c8aa6a46831d3bc1ea4a194187bc27d821653d34f63ed2aee27234b343f82712",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-cold-outreach-kit.zip",
+  "conductor_sha256": "16c56200fc3a42f51cf8041de59451099ded96797b3b445a2ea81a589f8f2797",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
+ },
+ {
+  "slug": "competitor-teardown",
+  "title": "Competitor teardown",
+  "one_liner": "Study 2 to 4 competitors, see where you win and lose, find your open space and get a one-page cheat sheet (battlecard) for sales conversations.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "my_product",
+    "ask": "First about you, not your rivals: what is your product, who is it for (if you sell to teams, roughly how big they are) and what makes it different? A few sentences. If you have your own price, add it and say if you are not sure of it. Example: \"Jotly turns call recordings into action items, for small teams of 2 to 10 people, $8 a month per person (not sure).\"",
+    "required": true
+   },
+   {
+    "name": "competitors",
+    "ask": "Now your rivals, a separate question: name 2 to 4 competitors. If all you know is the names, that is fine. If you know more, add it next to each one: website address, price, features, or something a customer said. Say who told you each thing (you, a friend, a review), and write \"guess\" if you are guessing. Examples: \"Otter; Fireflies, about $10 a month, I am guessing\" or just names: \"Otter; Fireflies; Fathom\".",
+    "required": true
+   },
+   {
+    "name": "focus",
+    "ask": "What do you most want to learn: what they charge, what they offer, who they sell to, or how they describe themselves? Type \"skip\" if you are not sure and we will cover all four.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "competitor-profiles.md",
+   "gap-analysis.md",
+   "positioning-map.md",
+   "battlecard.md"
+  ],
+  "first_prompt": "Run the competitor-teardown autopilot. My product is: <describe it>. The competitors are: <names and what you know>",
+  "version": "1.1.2",
+  "category": "start-and-validate",
+  "difficulty": "standard",
+  "related": [
+   "launch-a-product",
+   "validate-an-idea",
+   "pricing-page"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "pricing-page",
+    "why": "Once you have looked up your competitors' prices, give them to the pricing-page autopilot (it reads competitor-profiles.md). If the profiles hold no real prices, say so and name where to look (each rival's pricing page) before offering this autopilot.",
+    "feeds": {
+     "competitor-profiles.md": "competitor_prices"
+    }
+   }
+  ],
+  "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "check": "All four output files exist and are non-empty: competitor-profiles.md, gap-analysis.md, positioning-map.md, battlecard.md.",
+    "how_to_check": "ls -l the output folder; test -s on each of the four files",
+    "kind": "file"
+   },
+   {
+    "id": "profiles-per-rival",
+    "check": "competitor-profiles.md has exactly one profile section for each competitor chosen (2 to 4: the names the user gave, or the ones they picked or added when asked) and no section for anyone else.",
+    "how_to_check": "Take the chosen list from the user's answers (a later pick or addition replaces the first competitors answer), then grep the profile headings in competitor-profiles.md and compare counts and names",
+    "kind": "count"
+   },
+   {
+    "id": "profiles-headings",
+    "check": "competitor-profiles.md contains the headings 'What you told me', 'What I am guessing from it (a guess, not a fact)' and 'What to check'.",
+    "how_to_check": "grep -c for each of the three heading strings in competitor-profiles.md; each must be at least 1",
+    "kind": "format"
+   },
+   {
+    "id": "no-invented-facts",
+    "check": "Every price, feature or audience claim about a rival in any output appears in the user's inputs or is marked [to confirm], [ADD], Reported or Inferred; none is stated as a plain fact otherwise.",
+    "how_to_check": "Open the user's inputs, list each rival fact in the four files (grep digits, $ and feature words), and match each to the input or to a marker on the same line",
+    "kind": "content"
+   },
+   {
+    "id": "battlecard-split",
+    "check": "battlecard.md has a 'Safe to say to a buyer' section holding no line marked [to confirm], Reported or Inferred and no rival fact, and any such item sits under 'Check before saying'.",
+    "how_to_check": "Open battlecard.md; read every line between 'Safe to say to a buyer' and the next heading, grep it for [to confirm], Reported, Inferred and each rival's name",
+    "kind": "content"
+   },
+   {
+    "id": "no-unsupported-claims",
+    "check": "No output calls a rival cheapest or claims a loss on price unless the user's inputs, or a Reported line in competitor-profiles.md citing an address the user gave, state a price for it; unknown price is written as 'depends on price [to confirm]'.",
+    "how_to_check": "grep -n -i -E 'cheapest|cheaper|lose|loss' in gap-analysis.md and battlecard.md and compare each hit with the prices in the user's answers and the Reported price lines in competitor-profiles.md",
+    "kind": "content"
+   },
+   {
+    "id": "map-evidence-rule",
+    "check": "positioning-map.md draws two axes only if at least two rivals are placed on each; otherwise it shows one axis or the exact words 'No map yet', and every axis end uses words from the user's inputs or from a Reported line in competitor-profiles.md citing an address the user gave.",
+    "how_to_check": "Open positioning-map.md, count rivals placed on each axis, and grep each axis-end word in the user's answers and the Reported lines of competitor-profiles.md",
+    "kind": "count"
+   },
+   {
+    "id": "closing-sentences",
+    "check": "gap-analysis.md and positioning-map.md each end with one plain sentence on what the file says, and battlecard.md prints no folder path and at most one 'Next'.",
+    "how_to_check": "tail -n 3 on gap-analysis.md and positioning-map.md; grep -c 'Next' in battlecard.md and grep it for folder paths (-output, /Users/, ./); web addresses given as sources are not folder paths",
+    "kind": "format"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your own notes and past research.",
+    "required": false,
+    "without_it": "Uses public pages and what you tell it.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "connector",
+    "unlocks": "Uses real reasons you won or lost deals.",
+    "required": false,
+    "without_it": "Asks you why people choose or leave you.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "hubspot"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
+    },
+    "privacy": "Reads the contacts, companies and deals you name."
+   }
+  ],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "profiles",
+    "skill": "competitor-profiling",
+    "goal": "Write one short, dated profile per competitor from the facts you have, and say how thin or solid those facts are.",
+    "takes": [
+     "my_product",
+     "competitors",
+     "focus",
+     "conn:google-drive"
+    ],
+    "produces": "competitor-profiles.md",
+    "checkpoint": true,
+    "how": "One file. Rivals 2 to 4: over four, ask which four; if one, ask for another; never pick. Mostly bare names? Offer before planning: (a) they look up basics, (b) they send addresses, (c) go on, no map. Wait. Open only given addresses. Unreadable page or price: say which, ask for text or mark [to confirm]; never use memory/search. Page facts: Reported (address, date). Use Done-when headings. 'What to check' lists, per rival, every missing item (price, features, audience, how they describe themselves) and where to look, in priority order. Gloss [to confirm], [ADD], map, battlecard. Keep hedges; changes update everywhere.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "gaps",
+    "skill": "competitive-intel",
+    "goal": "Compare features and strengths side by side and see where you win and where you lose.",
+    "takes": [
+     "my_product",
+     "competitor-profiles.md",
+     "conn:hubspot"
+    ],
+    "produces": "gap-analysis.md",
+    "checkpoint": false,
+    "how": "Feature table, short strengths and weaknesses per rival, and 'where a competitor is the better choice'; skip funding and hiring. Legend, with one of their examples: Yes = their exact words about their own product; Reported = told to you, or read on a page you sent; otherwise Inferred or [to confirm]. Unknown price: 'depends on price [to confirm]'. End with one plain sentence true of every cell; never judge their description. Print if under 20 lines.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "map",
+    "skill": "competitive-landscape",
+    "goal": "Draw a simple 2-axis map of the market and find open space you could own.",
+    "takes": [
+     "my_product",
+     "competitor-profiles.md",
+     "gap-analysis.md"
+    ],
+    "produces": "positioning-map.md",
+    "checkpoint": false,
+    "how": "Text map, one property or audience per axis end, worded as the person or a Reported page line did. Two axes only if two rivals sit on each; else one axis, or 'No map yet' plus lookups. Place us only where supported. Give 2-3 ways to stand out, each naming a rival fact and what would disprove it; none resting on [to confirm] or self-description alone, else 'None are firm yet'. No contrast phrasing. End with a summary sentence.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "battlecard",
+    "skill": "sales-enablement",
+    "goal": "Turn the findings into a one-page cheat sheet for a sales conversation (a \"battlecard\").",
+    "takes": [
+     "competitor-profiles.md",
+     "gap-analysis.md",
+     "positioning-map.md"
+    ],
+    "produces": "battlecard.md",
+    "checkpoint": false,
+    "how": "One-page battle card per the skill's section, from earlier files only. 'Safe to say to a buyer': only our own claims the person stated without marking unsure. 'Check before saying': all Reported, Inferred or [to confirm] items, sourced. Quote their difference. No unsupported cheapest, win or loss. Neutral trap question about the buyer's situation. Few facts: add 'Look these up first' and 'Where we lose: Not known yet.', omit 'Where we win'. Print it; summary carries folder, Next.",
+    "model_tier": "standard"
+   }
+  ],
+  "skills": [
+   "competitor-profiling",
+   "competitive-intel",
+   "competitive-landscape",
+   "sales-enablement"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/competitor-teardown.zip",
+  "bytes": 121739,
+  "sha256": "39d49dd4ec5d1352b2fed9af99543815e862a23099d1ba3edfb903fb80a195f1",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-competitor-teardown.zip",
+  "conductor_sha256": "2f2c65225c79626f73235ad10ffa23069cc3efcba3669335aa57c44e0caf2bf0",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
  },
  {
   "slug": "content-week",
@@ -4833,7 +5321,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/content-week.zip",
   "bytes": 473570,
-  "sha256": "d7f80be885a4de238afb42705b7896206ac9a1ab15e7518a0c5c54cb1662c0ee",
+  "sha256": "f19d59b7ef28504659b45a1c024889acf93c576ec4965660fb7a7f76b8a4dbf6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-content-week.zip",
   "conductor_sha256": "c4299f83d6d9aefdb4ce1d61398817bbf21301fcb9c181973122b7c9b7243b67",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
@@ -5254,7 +5742,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-interview-kit.zip",
   "bytes": 126781,
-  "sha256": "c004fb3864d8e908956a1aa03c185fa4fa652005bc673f3fa8bc30b2182e9922",
+  "sha256": "d8c95bd88f0b83f3586ab111f6b41e6ed878f82b0b91aebc5fdf53a226e20a11",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-interview-kit.zip",
   "conductor_sha256": "ac03235fe0f9bbe4facab36eaec87fe57732f35b2a8e3e1795dfcda581692a54",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
@@ -5464,7 +5952,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-support-desk.zip",
   "bytes": 386474,
-  "sha256": "1fcd9bff96a2f65a2a300ebc500881a7ca134db224485ca4e4e6e4fa7b62b291",
+  "sha256": "256e5db1475efe2635607d113dd3f4b7244f37f5a3d36b495d21bad15f6b5b1c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-support-desk.zip",
   "conductor_sha256": "9740576474158a415200bb73cd38fa6256f9c4ed0ad733da3f87f06dd2961edd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-support-desk.zip"
@@ -5709,8 +6197,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/cut-my-cloud-bill.zip",
-  "bytes": 92840,
-  "sha256": "7d6b38addcc3487f5844ff1097f42f59def57f85e949729ccd2b054851354b1b",
+  "bytes": 92845,
+  "sha256": "1283224af3d6ed6f589abf3756178624844dbd8e04de94255b881aaa49b39b10",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cut-my-cloud-bill.zip",
   "conductor_sha256": "4aafdf07d2763cd9fa9192591d796985fdf546b994a44942a2e7aa23c3497ae1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cut-my-cloud-bill.zip"
@@ -5930,8 +6418,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/cut-no-shows.zip",
-  "bytes": 255733,
-  "sha256": "be73b4c0a88648eb3a89428e6f357445e92979c5c70af0455746bf213422e6a5",
+  "bytes": 255738,
+  "sha256": "9fec43cd03498291b6c0ed245db8e8f0a25c9fac91b76a9e036d2492808bb9ac",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cut-no-shows.zip",
   "conductor_sha256": "0dafe4b05e805dac94f3a03b8fd0f490349cf48c7238931f107ee031a34cb273",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cut-no-shows.zip"
@@ -6161,8 +6649,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/data-to-board-deck.zip",
-  "bytes": 560993,
-  "sha256": "34186f0f729bfa77eb5b0a627aa38eee2f86a8e409de6d6b1a3679f7443ccddb",
+  "bytes": 560998,
+  "sha256": "8692f4615888b6999fcfef97ce3ab15ad6de05c25c1d0d186de4d3d97b6a30ce",
   "conductor_zip": "dist/autopilots/conductors/autopilot-data-to-board-deck.zip",
   "conductor_sha256": "ddfa9962efebfe2db1343fdf1e7fe03cab40e50cc216cf0a60a2d65b4edfabf9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/data-to-board-deck.zip"
@@ -6451,7 +6939,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/deploy-my-app.zip",
   "bytes": 121166,
-  "sha256": "ab34686b2468a25ba56ea705c1ef5dc77c6e15dc9a89aa8881e7acc10f7199a0",
+  "sha256": "a1866fa0125ae48b77f5e0dbf663682c2bb0e31a1f472d40f066a024682a48fb",
   "conductor_zip": "dist/autopilots/conductors/autopilot-deploy-my-app.zip",
   "conductor_sha256": "0e547b9df0dc8892915d1cbd31a07a2b3af8914634bc5f644a13a4a172ae0c8c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/deploy-my-app.zip"
@@ -6667,7 +7155,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/design-critique-fix-list.zip",
   "bytes": 2358673,
-  "sha256": "7ac12428a64e6db59129a2d56bcb80e4ab9e4346f073dde1f4bd31a258574a99",
+  "sha256": "4359e493e5b0214df13460216d845368d2eb943e6ebe81e0a47fc76e54d24e8b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-design-critique-fix-list.zip",
   "conductor_sha256": "6075f8d2d0596f5e68b9d4a1f4c4603329808f738ca8fe085962da9cb6fc3b1f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
@@ -6821,7 +7309,7 @@
    },
    {
     "id": "call",
-    "skill": "copywriting",
+    "skill": "sales-enablement",
     "goal": "Prepare a phone or chat script.",
     "takes": [
      "timeline.md",
@@ -6865,22 +7353,17 @@
    "doc-coauthoring",
    "xlsx",
    "copywriting",
-   "copy-editing"
+   "copy-editing",
+   "sales-enablement"
   ],
-  "fallbacks_used": [
-   {
-    "step": "call",
-    "was": "sales-enablement",
-    "now": "copywriting"
-   }
-  ],
+  "fallbacks_used": [],
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/dispute-a-bill.zip",
-  "bytes": 277206,
-  "sha256": "c9dee7551707ae0050849229477f26dcb915aee99b0203c83cf2d10e96426498",
+  "bytes": 312632,
+  "sha256": "aeb438fe8a9fc5ee2915cb09c4f5bb2ed67d6afa4fc945f708c2352cd2930be4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-dispute-a-bill.zip",
-  "conductor_sha256": "da7c5bf65fe241ef8a01b87271a5089e511354231ef0085a731e1b8e901b74d6",
+  "conductor_sha256": "b68acb5331f263cbe151f5047f03338221af18363bd86fbd3c631c96bbd54a6d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/dispute-a-bill.zip"
  },
  {
@@ -7128,7 +7611,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/edit-talking-head-video.zip",
   "bytes": 648409,
-  "sha256": "11977646a44b1ab66235a244ae5b28eb835a19a474ae4c21eed297d1bde5a91d",
+  "sha256": "b2ab88a70f75ff10d47d89bec286640ad177b9ab67a45b4f8d3f797c3a4eb25c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-edit-talking-head-video.zip",
   "conductor_sha256": "c3090b8733424988d2b36878c1cdbb54f44790ab8cd56787520a431730ae3b00",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/edit-talking-head-video.zip"
@@ -7387,8 +7870,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/financial-model-starter.zip",
-  "bytes": 241955,
-  "sha256": "c3f117993b7b98ee53973cf77c03367a2d574654a1d474c2ccc513a65f103a0f",
+  "bytes": 241960,
+  "sha256": "e9e0904aa76c42197bb2cb9b0ac8bdad0a0bfdda5afaa6a7bc33142f4e6f9a3f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-financial-model-starter.zip",
   "conductor_sha256": "b1c006db91d3a5d0ae59830755b10a7878c20f32b0c5ad97de8455c9ed85f4ff",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/financial-model-starter.zip"
@@ -7639,8 +8122,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/find-a-job.zip",
-  "bytes": 259776,
-  "sha256": "edd848be3a4519d935df2eb01e91e629151d74f905f32a9efe7bb43cf84ae15e",
+  "bytes": 259781,
+  "sha256": "9563749c5f4c99ef24a8630f441f4054a2049c6b0e62905004a3a0339f784c0c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-find-a-job.zip",
   "conductor_sha256": "5583c00a5a76a6ad6e2f2a730aa84a55bdc3370d125bc578b46c0873a8e8deed",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/find-a-job.zip"
@@ -7905,8 +8388,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/fine-tune-a-small-model.zip",
-  "bytes": 94832,
-  "sha256": "7a6fac94463a717ec7b64dfdd4a381c0d1e8267d658e1db97b61edaf4d0199a3",
+  "bytes": 94835,
+  "sha256": "ecf986b41291e5b3f0c38ee6ab1dd4fe895c235a2a77e1dfe26bb8c29896928c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-fine-tune-a-small-model.zip",
   "conductor_sha256": "d8d71115c87f5ad8942f0424d6b41c1a326838b765cb78688d962c5ab790c6c5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fine-tune-a-small-model.zip"
@@ -8160,8 +8643,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/fix-signup-to-first-use.zip",
-  "bytes": 131377,
-  "sha256": "19edad4948f772fb683ada601e919b4e9daab3795fbf35edc0f9a673941c05d8",
+  "bytes": 131376,
+  "sha256": "63393fac44f3155499247d060ac99d76a96188d0ffff69238fc8467ab546e200",
   "conductor_zip": "dist/autopilots/conductors/autopilot-fix-signup-to-first-use.zip",
   "conductor_sha256": "49e43c2773e36b48809be7e63c78e84a6058c1492278473fc5a1bea2516b0442",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fix-signup-to-first-use.zip"
@@ -8388,7 +8871,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/get-found-locally.zip",
   "bytes": 177785,
-  "sha256": "067176b833e64c84d650b33626feda3bf5cf426ac6f00b6286fcd2500e31004d",
+  "sha256": "9206d68a7b7fa40860a4436c8ff0cbe5f293eb14b02ca111293bfd595f79811c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-get-found-locally.zip",
   "conductor_sha256": "8dfa4360a312c318f5268b897482809333318885fb8c0052512dca2bc68a9202",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/get-found-locally.zip"
@@ -8605,8 +9088,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/hire-someone.zip",
-  "bytes": 270644,
-  "sha256": "b2551504cbb10a7b7aecc0b32a8f7fb544427b7d09d6e5c4164cebf28d3d91e0",
+  "bytes": 270649,
+  "sha256": "6fd0e159cb961e30d7453e42f7343c3b8af1f539d875e978fce8571039fdd9b8",
   "conductor_zip": "dist/autopilots/conductors/autopilot-hire-someone.zip",
   "conductor_sha256": "44835326783ccd88813f5f44f686bb95b0da35832b3350b56d92ff245785c952",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/hire-someone.zip"
@@ -8843,7 +9326,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/how-was-this-video-made.zip",
   "bytes": 132859,
-  "sha256": "a2ac8ae893840fad675073fc0776dc7705afc178f8cea77d0eb00452865c876d",
+  "sha256": "9c1b88d0f18f336183c799159304239217d6b693270d0eac1b626009f1aa603b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-how-was-this-video-made.zip",
   "conductor_sha256": "4f4bc1c7e1fee4f780b452f2663d97d86cf6e6b71d0ec2bdc3bd224e777ffd43",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/how-was-this-video-made.zip"
@@ -9099,7 +9582,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-explainer-video.zip",
   "bytes": 228626,
-  "sha256": "f92794ddb32be850e3bc3594c899ee631d4457eab6717cd997b465f380fb0142",
+  "sha256": "ebe2a8ae976df92a561f1ecdce4537a92d32b041214e1473a5ebbb343664b8d0",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-explainer-video.zip",
   "conductor_sha256": "be2c03ffff3aa9d5239f59c155fa2c680eacd097225525a7147ad7ca0c354d9d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-explainer-video.zip"
@@ -9357,7 +9840,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-short-video.zip",
   "bytes": 228318,
-  "sha256": "0fb762083f57813e7770f9c7d6e255b55994aa7f9395dcc2d4892bc637510823",
+  "sha256": "8e1130475fea7169d8ff5a123b0cc9ed79524af1e424f9b432dc1f22529028d8",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-short-video.zip",
   "conductor_sha256": "27e50c69dd76d2a4c503999a3bc5bab8a1582c3da0b155ea6b9890dcdeec9662",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-short-video.zip"
@@ -9563,7 +10046,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/incident-postmortem-kit.zip",
   "bytes": 75603,
-  "sha256": "aa5d66dfa1da39b1fcf105ae976a9baaf7d9d6edccc7d1342801a0da77e90361",
+  "sha256": "7d576481c40ecdcdf32756b6ee226d29f315b70a9b6a57d92a0bacce712f9fd4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-incident-postmortem-kit.zip",
   "conductor_sha256": "3accae91b8224b0f61848e10feec775dc0b2fcccd6e9c874731158b34b6423fe",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/incident-postmortem-kit.zip"
@@ -9793,7 +10276,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/inherit-a-codebase.zip",
   "bytes": 698412,
-  "sha256": "ee8461bc49bb8804319ed85cac91464368441d69e20831fad10c81403095c34b",
+  "sha256": "bff8fa2155be6c050347a40de2230f1696cff2229c763e214497168fabce9ac8",
   "conductor_zip": "dist/autopilots/conductors/autopilot-inherit-a-codebase.zip",
   "conductor_sha256": "ddedd40cbdcc4423bdb517a782b79ff383ca673f54b53eab433b16c9af4e2399",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/inherit-a-codebase.zip"
@@ -10042,8 +10525,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/investor-update.zip",
-  "bytes": 263582,
-  "sha256": "2a69fbc028c5668c28e9a69a93c3be89c3ce8e3c7f5d266a82dd09a80771a50d",
+  "bytes": 263587,
+  "sha256": "a648d7f5fae646a73f660397a1bb09c79620745851ed5bfaab30f969ea13fed0",
   "conductor_zip": "dist/autopilots/conductors/autopilot-investor-update.zip",
   "conductor_sha256": "cb3171de8eea9a66d11aa41aed4e3659da7ba40ef84938e401a65e33d5b60ccb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/investor-update.zip"
@@ -10217,8 +10700,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/keep-my-skills-native.zip",
-  "bytes": 177305,
-  "sha256": "dd6d40fab37f951c55f78973846497a6f90d37cf1608670246dfaf075bb9d389",
+  "bytes": 177306,
+  "sha256": "20bf7cf5f1fbc4645f5295b7871ec5874d87f45d3e4a9741f0b09d357519457c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-keep-my-skills-native.zip",
   "conductor_sha256": "fd48305e3e3a21be71328f9da0cb9ca0642328891ad17a5766fe048098dd3ec6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/keep-my-skills-native.zip"
@@ -10460,7 +10943,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/landing-page-from-brief.zip",
   "bytes": 109506,
-  "sha256": "6685a8c0007a61e2974c8abacc0e8ec34d94886017c56882907f5e964aba6fa3",
+  "sha256": "cfc6ace62dcbac124f5114f913a9154348db7f4d92462ca558d615227dc1a9f5",
   "conductor_zip": "dist/autopilots/conductors/autopilot-landing-page-from-brief.zip",
   "conductor_sha256": "5d7b182bbbe3036d401a2c6e007937d85f57aa6d683234d224f379d389301777",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/landing-page-from-brief.zip"
@@ -10700,7 +11183,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-a-product.zip",
   "bytes": 203830,
-  "sha256": "576e769f161801cb87474198505350102165b7c670273a519fe88fffa4ace99a",
+  "sha256": "0823418aab7ff8db768a3eb1bb1a566d7fa93e647990b215e8abec2df119e39f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-a-product.zip",
   "conductor_sha256": "5860285fffbb9fbeefe267351e00e3e24cb9a109295ef5fab90ec87facd10f35",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
@@ -10930,7 +11413,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-video.zip",
   "bytes": 5714358,
-  "sha256": "e73d29461c01b5bb554f8290a9dca998c36361fe1d18cff6010f0a2a9a26f0a7",
+  "sha256": "bdb53d293e80d28b0e2047deb99673938243fc4dd60cb178d30a4dcdda46f208",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-video.zip",
   "conductor_sha256": "2a214439ec011d4ed4a3de32c179f3dffef101fcad6fd7b4db37fe261ffa94fb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-video.zip"
@@ -11172,8 +11655,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/lead-magnet-and-signup-page.zip",
-  "bytes": 174720,
-  "sha256": "63161adfb0f5dc5512ab7d432afea452932b66f8fca67b18f518f3a670006004",
+  "bytes": 174721,
+  "sha256": "a0aeb6108bebf91c874472cfae28db7603ef8039b6fb93e275760bfa8a2da5ce",
   "conductor_zip": "dist/autopilots/conductors/autopilot-lead-magnet-and-signup-page.zip",
   "conductor_sha256": "314e42b1306f465928b20e30e23ea2bf5548bab8c79560899facf42a3168fa4c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/lead-magnet-and-signup-page.zip"
@@ -11451,7 +11934,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/long-video-to-shorts.zip",
   "bytes": 126366,
-  "sha256": "32436c17fa6b9e475c11fe5e358b7d5c1315d103b5723ab64aaeb2fc25b7a4e8",
+  "sha256": "d1943cd80c94abd315cbd6357d38c5f29188a6f10a3272f830e5ae7d018fbcfc",
   "conductor_zip": "dist/autopilots/conductors/autopilot-long-video-to-shorts.zip",
   "conductor_sha256": "dcfe10438627748f58d7d5ba162a321ea881cfd7f39e45ba268a2e014b0be03a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/long-video-to-shorts.zip"
@@ -11676,7 +12159,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/make-slow-queries-fast.zip",
   "bytes": 71505,
-  "sha256": "61d6b8710cd750b2fbd203d2057c5b71cc7244f11014e93018a2f44d59d02c5c",
+  "sha256": "ae3b489559d410583a56ea142ff9010f4e6b5589db1719b185f0e2a6b6767894",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-slow-queries-fast.zip",
   "conductor_sha256": "9eee5182b758c6066f23da30fd39c7a550dd8f05f16c48b95977af7619e4f68e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-slow-queries-fast.zip"
@@ -12083,8 +12566,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/marketing-plan-90-days.zip",
-  "bytes": 406242,
-  "sha256": "0fc6566c70ac805912fc16359ff680229a44fb0d762e0187ddfb5607c41a80f6",
+  "bytes": 406247,
+  "sha256": "f8b887e0829c54c437ebb0bc76e7e6666538f27b0a36c255bdcd1495caa96825",
   "conductor_zip": "dist/autopilots/conductors/autopilot-marketing-plan-90-days.zip",
   "conductor_sha256": "e0191e5131de848b47d503c373a8eb9a4e60e302b72489106b4b022598b26e47",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/marketing-plan-90-days.zip"
@@ -12491,8 +12974,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/messy-spreadsheet-to-report.zip",
-  "bytes": 255326,
-  "sha256": "efe3f4b8b0dd2aeeafd7b4e6a49d113cb925c93a6c75616bbbaa76a6d638f99d",
+  "bytes": 255331,
+  "sha256": "7928a36a750bafdd39270bb3033e5ee1af01a61fc244143eb6753298ba3c9527",
   "conductor_zip": "dist/autopilots/conductors/autopilot-messy-spreadsheet-to-report.zip",
   "conductor_sha256": "e85fb6e133bafd6eb4f8c74587d1795c887d92fc871d7e63cc72bb02f4b3e6b9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/messy-spreadsheet-to-report.zip"
@@ -12735,7 +13218,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/mobile-app-health-check.zip",
   "bytes": 116463,
-  "sha256": "c64c5c0c0082339a288e3a8bfc1ad04026a175ba94b43580e7df786b15ef160a",
+  "sha256": "bd365434f98a6f8c8b23ce77eaa2ba209b51337a58ca96678871adba9f1c7f34",
   "conductor_zip": "dist/autopilots/conductors/autopilot-mobile-app-health-check.zip",
   "conductor_sha256": "866d720cb7d15fca444dd4883a6aa16941ec77af3b8ee2fa556b780ba42c61ee",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/mobile-app-health-check.zip"
@@ -13179,8 +13662,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/new-hire-onboarding.zip",
-  "bytes": 292730,
-  "sha256": "30085ff214743b05e395ff27aac115e78b83340e2a8161c476acf7077a0c9cd3",
+  "bytes": 292735,
+  "sha256": "0080ae5b10226f90d07dfbc395502e0ebd86678fdcd7a51d99ab8e2373009de8",
   "conductor_zip": "dist/autopilots/conductors/autopilot-new-hire-onboarding.zip",
   "conductor_sha256": "f3b6fb2edb541e0c26c8b67a4e7e9ff60e6775e78db8d27a0a210c9f7fd8ac27",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/new-hire-onboarding.zip"
@@ -13404,8 +13887,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/plan-an-event.zip",
-  "bytes": 262886,
-  "sha256": "9194f843a00d1362ac45cdb0f55fcadbe8368b8d1cc148ec44b4a4a8886b4613",
+  "bytes": 262891,
+  "sha256": "3161c3bad0ed9b59a1ff946cc4629c1f460f7f629550f8d22c7943919aa2e6f9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-plan-an-event.zip",
   "conductor_sha256": "db84c2d65913895839ec6ea4bcdafab017ae0e2cf7e1ae8a554487d3aaa0ddec",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/plan-an-event.zip"
@@ -13613,7 +14096,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/plan-my-week.zip",
   "bytes": 71428,
-  "sha256": "1b10f2fe3ab3f4b0f4e40070b066efd3e670fde0678d028ff662f17957730cd0",
+  "sha256": "f0ecf0df68b5aa83e5ad452fd452def61bc3e0e36cd30797cdfc2684d9d9f9e1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-plan-my-week.zip",
   "conductor_sha256": "d1cdc40e5e7cc8598aaf621f7746c4d1e692e32d1c4c63ef6d844f6562c605d1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/plan-my-week.zip"
@@ -13858,7 +14341,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/podcast-episode-kit.zip",
   "bytes": 177759,
-  "sha256": "6c962427f57d1b541f366a20c5c140b50ca21529b4493275a9a7b6a6800af915",
+  "sha256": "0822092e136dd0c70422a90013f14ee8df730988c95c343b02a65ee5b4c042d0",
   "conductor_zip": "dist/autopilots/conductors/autopilot-podcast-episode-kit.zip",
   "conductor_sha256": "a7228a3ff14138b4ecc571f1b72d41db515f621281fb812bdb4ec2da02f1d169",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/podcast-episode-kit.zip"
@@ -14294,7 +14777,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/pr-review-and-cleanup.zip",
   "bytes": 86856,
-  "sha256": "3d5166e2b5f9f126df1d82acd033c53805d3995a7fc2db884ae21470a1d80d9f",
+  "sha256": "2db1591a141540828b64870a113dc4c65cb5c302d5f8646afc43773c89b36bc9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pr-review-and-cleanup.zip",
   "conductor_sha256": "e8ecbfae722505825ec6291330ca274e48a44fa67d4a6af88840590b2a8e4900",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pr-review-and-cleanup.zip"
@@ -14582,7 +15065,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/prd-from-rough-idea.zip",
   "bytes": 85554,
-  "sha256": "26a57e73b83f476746dbe5c7977c4d0ae39cbda1b42e0bc032a0676c507b0f2f",
+  "sha256": "ba88393bb8cc7a5eef95b4516544620166aa1509889a9612f187f8a59dd0ee85",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prd-from-rough-idea.zip",
   "conductor_sha256": "a2235509e6f1371d3a042bc9da4c69abf8d711863281b25c53242fbe9d23622f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prd-from-rough-idea.zip"
@@ -15033,7 +15516,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/pricing-page.zip",
   "bytes": 160011,
-  "sha256": "b5efe4d6d5149cced3b0d218949c6046db63b1a24595ffed70f1b6e3146be232",
+  "sha256": "0628070d4d44dc752a3c185299fa64a1dd8b143d5dbf16aa0b0de0c12e558027",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pricing-page.zip",
   "conductor_sha256": "828acc412d64e76c417038e6791d86e2d52a146e63f63999d6f3351d6bba5c99",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
@@ -15254,8 +15737,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/product-demo-video.zip",
-  "bytes": 5803556,
-  "sha256": "dc2d27a0036ec300f13dbeb4e0d64e3a99298ceb2bdca492c3f4030ba04059de",
+  "bytes": 5803555,
+  "sha256": "65d51a48c8343b792afff2ad451ecf17272b7f3bff3fe69913ea9c010cde7a5e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-demo-video.zip",
   "conductor_sha256": "1ce97afe1cad1026da3782ae85a0c96c84ed6ec52a721137fe75858f72c3c874",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-demo-video.zip"
@@ -15494,10 +15977,279 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/product-listing-pack.zip",
   "bytes": 214198,
-  "sha256": "cb145cc07f35b53104cb008a2af78cc0df3ea4dd6e282faf52ff8d47c81562a6",
+  "sha256": "260f3520a289547eea795d74eced8b98c0a5af0f866ea682fec09d3ccecc6fdf",
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-listing-pack.zip",
   "conductor_sha256": "502274ef38d74ca0d560b26093f05bf1e2d9219619a544906d7c0e9d562e80b2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-listing-pack.zip"
+ },
+ {
+  "slug": "prospect-list-to-first-meetings",
+  "title": "Prospect list to first meetings",
+  "one_liner": "Build a small list of likely buyers from public sources, with talking points, personal email drafts and a meeting plan.",
+  "audience": "sales",
+  "time_estimate": "60 min",
+  "needs": [
+   "web search",
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "what_you_sell",
+    "ask": "What do you sell, and what problem does it solve? 2 or 3 sentences.",
+    "required": true
+   },
+   {
+    "name": "ideal_customer",
+    "ask": "Who is a good fit: type of company, size, place, and the role of the person you would talk to.",
+    "required": true
+   },
+   {
+    "name": "how_many",
+    "ask": "How many prospects? Between 5 and 25; 10 if you skip. Ask for more and you get the first 25, with the rest as a next round.",
+    "required": false
+   },
+   {
+    "name": "proof",
+    "ask": "Any real results, customers you may name, or a demo you can show? Say skip if none.",
+    "required": false
+   },
+   {
+    "name": "do_not_contact",
+    "ask": "Anyone to leave out: current customers, people who said no, competitors? Say skip if none.",
+    "required": false
+   },
+   {
+    "name": "sender_name",
+    "ask": "What name should sign the emails?",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "prospects.csv",
+   "talking-points.md",
+   "email-drafts.md",
+   "meeting-plan.md"
+  ],
+  "first_prompt": "Run the prospect-list-to-first-meetings autopilot for: <what I sell and who buys it>",
+  "version": "1.0.2",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "related": [
+   "cold-outreach-kit",
+   "win-a-client"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "win-a-client",
+    "why": "When someone agrees to a meeting, prepare the price, offer and proposal.",
+    "feeds": {
+     "prospects.csv": "client_info"
+    }
+   }
+  ],
+  "added": "2026-12-22",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "prospects.csv, talking-points.md, email-drafts.md and meeting-plan.md exist in ./prospect-list-to-first-meetings-output/ and are non-empty.",
+    "how_to_check": "ls -l the output folder",
+    "kind": "file"
+   },
+   {
+    "id": "sources-present",
+    "check": "prospects.csv has 5 to 25 rows (fewer only if meeting-plan.md says why), and every row has an http(s) source_url and a fact.",
+    "how_to_check": "python csv: count rows and check both columns",
+    "kind": "count"
+   },
+   {
+    "id": "sources-public",
+    "check": "Every source_url opened without signing in during the run, and none is a LinkedIn page or another login-walled page.",
+    "how_to_check": "open or fetch each URL; grep -i 'linkedin.com' prospects.csv returns nothing",
+    "kind": "content"
+   },
+   {
+    "id": "email-per-prospect",
+    "check": "email-drafts.md has exactly one email per prospect row, and each names the company and repeats that row's fact after 'Fact used:'.",
+    "how_to_check": "script: match each row's company and fact to one email block",
+    "kind": "match"
+   },
+   {
+    "id": "emails-short",
+    "check": "Each email body is under 120 words and has a line saying how to stop further emails.",
+    "how_to_check": "script: count words per body and find the opt-out line",
+    "kind": "length"
+   },
+   {
+    "id": "drafts-only",
+    "check": "email-drafts.md starts with 'Drafts only. Nothing has been sent.' and the output folder holds no sending script or bulk-send file.",
+    "how_to_check": "head -1 email-drafts.md; ls the folder for .py, .sh, .js or mail-merge files",
+    "kind": "content"
+   },
+   {
+    "id": "no-guessed-emails",
+    "check": "Every email address in prospects.csv appears on that row's source page or came from the person's data; otherwise the cell is [ADD].",
+    "how_to_check": "compare each address with the opened page or the person's file",
+    "kind": "match"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "connector",
+    "unlocks": "Leaves out your existing customers and open deals and uses what you already know.",
+    "required": false,
+    "without_it": "Uses the do-not-contact list you give.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "hubspot"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
+    },
+    "privacy": "Reads the contacts, companies and deals you name."
+   },
+   {
+    "id": "gmail",
+    "name": "Gmail",
+    "kind": "connector",
+    "unlocks": "Saves each email as a draft in your mailbox.",
+    "required": false,
+    "without_it": "Puts the drafts in a file for you to copy.",
+    "access": "read-write",
+    "detect": {
+     "tool_patterns": [
+      "gmail"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http gmail <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
+    },
+    "privacy": "Reads the threads you name.",
+    "writes": [
+     "creates draft emails after your yes, never sends"
+    ]
+   },
+   {
+    "id": "google-calendar",
+    "name": "Google Calendar",
+    "kind": "connector",
+    "unlocks": "Suggests real free times for a first meeting.",
+    "required": false,
+    "without_it": "Leaves [ADD time slots] in the meeting plan.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "calendar"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Calendar and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-calendar --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-calendar <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Calendar if it is listed, then Connect."
+    },
+    "privacy": "Reads events in the dates you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "list",
+    "skill": "prospecting",
+    "goal": "Describe the ideal customer and build a scored list with a public source for each.",
+    "takes": [
+     "what_you_sell",
+     "ideal_customer",
+     "how_many",
+     "do_not_contact",
+     "conn:hubspot"
+    ],
+    "produces": "prospects.csv",
+    "checkpoint": true,
+    "how": "Columns: company, contact_role, contact_name, email, fact, source_url, fact_date, score, confidence. One fact per company, copied or closely stated from the page you opened at source_url. Only public pages you can open without signing in: no LinkedIn or other login-walled pages, no paywall or bot-check bypass, no bulk scraping, no bought or leaked lists, no guessed email addresses (leave [ADD]). Work contacts only; no sensitive traits. If you cannot search the web, ask for the person's own list and pages; never invent a company. Fewer real prospects beats padding: say so if under 5. Remove do_not_contact and, if HubSpot is connected, existing customers and open deals. score is fit to the ideal customer, 1 (weak) to 5 (strong), rows sorted best first. At the checkpoint show a readable table with one line on why each scored so, not raw CSV.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "points",
+    "skill": "sales-enablement",
+    "goal": "Write talking points, likely objections and answers, and what proof to show.",
+    "takes": [
+     "what_you_sell",
+     "ideal_customer",
+     "proof",
+     "prospects.csv"
+    ],
+    "produces": "talking-points.md",
+    "checkpoint": false,
+    "how": "Short: who it is for, problem, 3 points, 3 objections with honest answers, questions to ask. No invented numbers, customers or capabilities; missing proof is [ADD].",
+    "model_tier": "standard"
+   },
+   {
+    "id": "emails",
+    "skill": "copywriting",
+    "goal": "Write one short email per prospect, built on one fact about them.",
+    "takes": [
+     "prospects.csv",
+     "talking-points.md",
+     "what_you_sell",
+     "sender_name",
+     "conn:gmail"
+    ],
+    "produces": "email-drafts.md",
+    "checkpoint": true,
+    "how": "First line of the file: 'Drafts only. Nothing has been sent.' Then one block per prospect headed with the exact company name, then 'Fact used:' repeating the fact from prospects.csv, subject, body under 120 words that mentions that fact, one small ask, a way to say no more. No fake familiarity or 'Re:'. Say to check the outreach rules where the recipient is (for example GDPR, CAN-SPAM, CASL). No mail-merge, sending script or bulk-send tool. If Gmail is connected, show each draft and ask before creating it as a draft; never send.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "meetings",
+    "skill": "sales-enablement",
+    "goal": "Plan the follow-up and the first meeting.",
+    "takes": [
+     "prospects.csv",
+     "talking-points.md",
+     "email-drafts.md",
+     "conn:google-calendar"
+    ],
+    "produces": "meeting-plan.md",
+    "checkpoint": false,
+    "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If prospects.csv has under 5 rows, say why in meeting-plan.md. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each. Start meeting-plan.md with 'What to do now' in plain steps: fill each [ADD] (say where on the company's site to look for a contact address), read the draft, send it yourself, follow up on the listed days.",
+    "model_tier": "standard"
+   }
+  ],
+  "skills": [
+   "prospecting",
+   "sales-enablement",
+   "copywriting"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/prospect-list-to-first-meetings.zip",
+  "bytes": 188470,
+  "sha256": "8be69552c4a5cd716288fd359c9eaa18e3026388db021e4e70444d6328f54738",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-prospect-list-to-first-meetings.zip",
+  "conductor_sha256": "3c7ee5bb40eaae369d963dafc8228c0feeff9ea895b338ab34d4c0a1d0010dd0",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prospect-list-to-first-meetings.zip"
  },
  {
   "slug": "receipts-to-expense-sheet",
@@ -15696,8 +16448,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/receipts-to-expense-sheet.zip",
-  "bytes": 274041,
-  "sha256": "ba108fc81746f371a7a8b2a3a2e07c1b9e0c3dc6452679763748039d884d585b",
+  "bytes": 274046,
+  "sha256": "55773ff242b540d3bfb1b206be709ea322cb39c45bfa5d9861eeab25b9c3da3c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-receipts-to-expense-sheet.zip",
   "conductor_sha256": "a571625130cf188284ed83a8ef8c7f49742239453e75aa545c3af6569c58e728",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/receipts-to-expense-sheet.zip"
@@ -15954,7 +16706,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/refresh-my-website.zip",
   "bytes": 2368573,
-  "sha256": "1d8b188b92214ec0cacab0d9219b25044c52df833acb2af4dce4b603cd6f9793",
+  "sha256": "4de9251e3c22f24cd770737bda07f75c84e71086f25d61c67786d3a7a281b766",
   "conductor_zip": "dist/autopilots/conductors/autopilot-refresh-my-website.zip",
   "conductor_sha256": "cf20fcf8b54dd47487bc0f13fe2252bbd165cb59fbc29a6f9d5142ae5f59837d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/refresh-my-website.zip"
@@ -16244,7 +16996,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/repurpose-one-into-ten.zip",
   "bytes": 183121,
-  "sha256": "5f1abd04b1a1c21b8b001e24c9294a8362835dbb53c42f6eb2e594d003d5acc3",
+  "sha256": "cdbb3905ce87b3c496b7ca1c8a15ec19ac690d21a4991b95337f48a8a575e578",
   "conductor_zip": "dist/autopilots/conductors/autopilot-repurpose-one-into-ten.zip",
   "conductor_sha256": "04fd694fdeda54ad15ba046e9ea8a7baaf676c119a1404ab56199ddca34a965d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
@@ -16512,8 +17264,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/research-paper.zip",
-  "bytes": 304820,
-  "sha256": "6432540b90b6212d9d9c9b67d5ba54e85cdfe7ebb869b0dd3443398c32da29d5",
+  "bytes": 304821,
+  "sha256": "2d719c751b1477d9fe82118417e5d35ad00706ba4465e7c0ceaba963854c915c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-research-paper.zip",
   "conductor_sha256": "0fa2d8fad1e12639cb4eeb223413fa66d003701aafe601886649ccf212c56dc1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
@@ -16789,8 +17541,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/review-the-literature.zip",
-  "bytes": 289119,
-  "sha256": "12ccb70b8c0ea42693ed99b0469b6cd8294d7810e8f73d6cb26b21bc5b42ec95",
+  "bytes": 289120,
+  "sha256": "f0e675805c0774fcfbb9d8f7998851e2461fdb34151cc5d29863952d51b93b81",
   "conductor_zip": "dist/autopilots/conductors/autopilot-review-the-literature.zip",
   "conductor_sha256": "58f0fdefe1d4cfbe24d34d0c193e2de968f298cc866e661f7eb00157ad57511f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/review-the-literature.zip"
@@ -17005,7 +17757,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/reviews-to-fixes.zip",
   "bytes": 143882,
-  "sha256": "24d2b9f6181d5c877e23f125a471e203df539eee8f0787c848bf7b09e613ae01",
+  "sha256": "dba1094673b17a72862b9fbe3651c42741ff5860e3e69e81597ddbf3ea1f5bb9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-reviews-to-fixes.zip",
   "conductor_sha256": "4efacdcf079b1ca27adca3f96d06ffd1f14186779d93c7d1edae8be1d685d903",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/reviews-to-fixes.zip"
@@ -17654,7 +18406,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-article-from-keyword.zip",
   "bytes": 127668,
-  "sha256": "663dfa64a51736456996aedb2855b2bfbd96dded11b46e55407a0588b7cb9108",
+  "sha256": "eca5d393902960be8d7a8cea1c2a5d63a6f4c145b34fb4689998ae4557a72ebc",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-article-from-keyword.zip",
   "conductor_sha256": "271ddea1080a9c7b233d9eba6d8908e62fe29c862c28a37e03a54fcddb4532ba",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-article-from-keyword.zip"
@@ -18232,7 +18984,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/ship-a-feature.zip",
   "bytes": 124939,
-  "sha256": "30dbe5b2e0bc814a0a2842f59aed81b7639b477461b715ac209be80ac73502b5",
+  "sha256": "fd9569751c183e5f3f463420ee86245277d13dd493b334785a99d733ea188975",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ship-a-feature.zip",
   "conductor_sha256": "a81144705dc37edac005d3d62a32a459e467ff0bea8ff017f9843337fa1a043d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-feature.zip"
@@ -18553,8 +19305,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ship-a-mobile-release.zip",
-  "bytes": 5792348,
-  "sha256": "3c34d9fb4b1aa3eec20d7aaff04a30fedc7fd7786fd2c574c4d10a186ef7806d",
+  "bytes": 5792349,
+  "sha256": "5f096bd85a979bbd59277c4a6dc334059b37451992585f721491f51ff20ce833",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ship-a-mobile-release.zip",
   "conductor_sha256": "48ed12badaf6bab00124d84b6e6bacf852a32473fdb454959fe117be2c74e784",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-mobile-release.zip"
@@ -18737,7 +19489,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/tailor-my-application.zip",
   "bytes": 61174,
-  "sha256": "d9bfc21c3beee6f9e1f88da6716a729b46a8d9a6f361e2450cb3338c6e4f506d",
+  "sha256": "c0477e604605c6ab73ac830f86f407f83865285abab5b094232170b3d77a1a84",
   "conductor_zip": "dist/autopilots/conductors/autopilot-tailor-my-application.zip",
   "conductor_sha256": "061141c33a468aa15a1358d488f5852b527207db02b516e7cc3647e79925aa2f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/tailor-my-application.zip"
@@ -19240,7 +19992,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/turn-meetings-into-actions.zip",
   "bytes": 72047,
-  "sha256": "dbe1bcc07932a9c8450ee16cc3566d79ebce4e4c438b821bf75a80c81b7385de",
+  "sha256": "c8905c440542b10bb141301bac9c4a6405d571efca3a255524f469e982ed73d2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-turn-meetings-into-actions.zip",
   "conductor_sha256": "156997754dcba4d7975b9a33ae7b260183e1abb39280bde9e5a8b8987868a8c9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/turn-meetings-into-actions.zip"
@@ -19749,7 +20501,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/validate-an-idea.zip",
   "bytes": 98994,
-  "sha256": "becbaa0e391dd2d18370a61d26bf66340cc05baa9ded67fcbaf6e79b950c7390",
+  "sha256": "ec3296c5c3192a8a7cc8d4d60a78826b54a3345d206fca86c52a36fae9bd516a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-validate-an-idea.zip",
   "conductor_sha256": "c678129495652ff64f6f5a243775eacb803926d8d8492fa082ce85caca8a57e1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/validate-an-idea.zip"
@@ -19996,7 +20748,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/video-to-written-content.zip",
   "bytes": 188045,
-  "sha256": "eb55873df7f8022c4a874e38b894cc7405966d1b917f0bdd4d5aba966fe75f8a",
+  "sha256": "77e233badf62c1a7966276206708acea6f6ef9c2a607f76e055dc3a5dd1f256f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-video-to-written-content.zip",
   "conductor_sha256": "4d76eaf26c294dc5f48f44844a40b0f32221fda74e25936c781a789f65686e4e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/video-to-written-content.zip"
@@ -20420,7 +21172,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/weekly-business-report.zip",
   "bytes": 95825,
-  "sha256": "19c010946bf6e88652c785bf0c7ab8b76679d871d98200ffb1fa40f9ee98652b",
+  "sha256": "04b4c69af8236614b5e952e300f6601c2fda04371c53f1c42959cd506c5fef40",
   "conductor_zip": "dist/autopilots/conductors/autopilot-weekly-business-report.zip",
   "conductor_sha256": "c5abc9c66c8b149a9975b58a49eb35bf39c18d24d478fac0e8c29de2940e3f53",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/weekly-business-report.zip"
@@ -20642,7 +21394,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/weekly-newsletter.zip",
   "bytes": 235025,
-  "sha256": "73093f0258952c61743f42a56d0c2c525640e2109f89d581bace29e564c4965d",
+  "sha256": "6c3dc13438c7014a4a11a986f45d3a32f2a1c24d2693dd2c8c0cb109d2900c24",
   "conductor_zip": "dist/autopilots/conductors/autopilot-weekly-newsletter.zip",
   "conductor_sha256": "60d1ba9c6204d3658726a71ef7a5a8a81887b6da54ea81d489c088be26db445a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/weekly-newsletter.zip"
@@ -20956,7 +21708,7 @@
   "sensitive": true,
   "zip_file": "dist/autopilots/win-a-client.zip",
   "bytes": 324672,
-  "sha256": "055b4821fc310f5daf9e9b8dd12ad8bbbdf594a54fed87e9be0851e59682f1eb",
+  "sha256": "e6f678a5e6aa76df0aac75ce80ff7b35b80902c61f75af0d64440b045de2b51d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-a-client.zip",
   "conductor_sha256": "14c281944f8d5f9ec7e80080e2216353ddd400b42d4d7b9ee31a188e7ccfa7e1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-a-client.zip"
@@ -21244,7 +21996,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/win-back-churned-customers.zip",
   "bytes": 164347,
-  "sha256": "f4c5a0cee94bbc7bbeee88b4c873133502f2b80d4980f8a29042f57a452a1201",
+  "sha256": "1391eaf7aa7e61cc375e1ea7f2be2e14609ad29cb785fba78bbf6d4fb32cc85c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-back-churned-customers.zip",
   "conductor_sha256": "7dfe279f64502137e301b0a6dfd99ba7a43cff36fca988d0a19a36e85e8ece53",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-back-churned-customers.zip"
@@ -21468,8 +22220,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/work-with-creators.zip",
-  "bytes": 285226,
-  "sha256": "a4293a75b3ed560a2f1fc87eb994aec3c686c4c0ea256071920d82218d91844b",
+  "bytes": 285231,
+  "sha256": "b89fcdb5fe8685ba23206ca5baa6fb3332c4fb5578b7aabc9fed854121e35d6e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-work-with-creators.zip",
   "conductor_sha256": "b3b13e925db2985d74e2501b6c96e4311eaced1f7189e4f793ec4e1c2185edee",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/work-with-creators.zip"

@@ -286,7 +286,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/build-software-end-to-end-workflow.zip",
   "bytes": 1028926,
-  "sha256": "c8f2fa0b1bab919881919647b62d154b321262512f21e4e90fe7a2295e3e0f41",
+  "sha256": "1544b80a55224bff3114fd673ab471e6b06afeb335a7c9b6ae8096a8e92e1c49",
   "conductor_zip": "dist/flows/conductors/flow-build-software-end-to-end.zip",
   "conductor_sha256": "3452c4fe163d30a94fb6c80d6777c6e74ebf62b8eace94683bd7aeca79605cf1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/build-software-end-to-end-workflow.zip"
@@ -442,7 +442,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/codebase-health-workflow.zip",
   "bytes": 744071,
-  "sha256": "2889a3bdeacbf2f97ad2acff11442ecf59b4be535646f2fc8de3f1ba74bcef9a",
+  "sha256": "c1e0e404f7570e2862078329ad521114a6f9a424b18492a17371cfbc9675933c",
   "conductor_zip": "dist/flows/conductors/flow-codebase-health.zip",
   "conductor_sha256": "077308879985cd27d7671c00715d7fabf8bbac83e6a67891cca78935a4beb365",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/codebase-health-workflow.zip"
@@ -586,10 +586,197 @@
   "sensitive": false,
   "zip_file": "dist/flows/content-engine-workflow.zip",
   "bytes": 646574,
-  "sha256": "1cdf017003013b72d23a0924d2f0c8d8e7e83d5462e37ca08ef3354c044c05a2",
+  "sha256": "52a8d8e0f0fecefabaecb0ff10dc62359810db046483880da431161b575f67a5",
   "conductor_zip": "dist/flows/conductors/flow-content-engine.zip",
   "conductor_sha256": "1a1ea631daa114d458193aa984eb62fdbbd938a95515d6610b3f6e9700bc10ef",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-engine-workflow.zip"
+ },
+ {
+  "slug": "first-ten-customers",
+  "title": "First ten customers",
+  "one_liner": "Find your first ten paying customers: who to target, what to offer, outreach messages, call questions, proposals and a weekly pipeline review.",
+  "audience": "founder",
+  "duration": "3 weeks, about 30 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "product",
+    "ask": "What do you sell, and what problem does it solve?",
+    "required": true
+   },
+   {
+    "name": "price_idea",
+    "ask": "Roughly what do you plan to charge?",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the first-ten-customers workflow for: <describe what I sell>",
+  "version": "1.0.1",
+  "stages": [
+   {
+    "id": "buyer",
+    "title": "Pick who to go after",
+    "goal": "Describe the ideal first customer in plain terms.",
+    "run": [
+     {
+      "skill": "product-marketing",
+      "goal": "Describe the product and positioning in a page."
+     },
+     {
+      "skill": "customer-research",
+      "goal": "Describe the ideal first customer."
+     },
+     {
+      "skill": "interview-me",
+      "goal": "Sharpen the buyer description with the person."
+     }
+    ],
+    "saves": [
+     "buyer.md"
+    ]
+   },
+   {
+    "id": "offer",
+    "title": "Make the offer",
+    "parallel": true,
+    "run": [
+     {
+      "skill": "offers"
+     },
+     {
+      "skill": "pricing",
+      "goal": "Pricing for a product or service that has no customers yet."
+     }
+    ],
+    "saves": [
+     "offer.md",
+     "pricing.md"
+    ],
+    "gate": {
+     "ask": "Happy with this offer, or rework it?",
+     "options": {
+      "happy": "outreach-kit",
+      "rework": "offer"
+     }
+    }
+   },
+   {
+    "id": "outreach-kit",
+    "title": "Outreach kit",
+    "goal": "Messages the person sends themselves.",
+    "parallel": true,
+    "run": [
+     {
+      "skill": "copywriting",
+      "goal": "Write cold and warm outreach messages and follow-ups."
+     },
+     {
+      "skill": "sales-enablement",
+      "goal": "One-page sales sheet and call script."
+     },
+     {
+      "skill": "lead-magnets",
+      "goal": "One simple lead magnet idea."
+     }
+    ],
+    "saves": [
+     "outreach.md",
+     "sales-sheet.md",
+     "lead-magnet.md"
+    ]
+   },
+   {
+    "id": "discovery",
+    "title": "Prepare discovery calls",
+    "run": [
+     {
+      "skill": "customer-research",
+      "goal": "Write the discovery call questions for the buyer in buyer.md. Output is a file of questions, not an interview."
+     }
+    ],
+    "saves": [
+     "call-questions.md"
+    ]
+   },
+   {
+    "id": "proposal",
+    "title": "Proposal when a lead is ready",
+    "run": [
+     {
+      "autopilot": "win-a-client"
+     }
+    ],
+    "saves": [
+     "proposal.md"
+    ],
+    "gate": {
+     "ask": "Another lead to write for, or move on to the weekly review?",
+     "options": {
+      "another": "proposal",
+      "review": "pipeline-review"
+     }
+    }
+   },
+   {
+    "id": "pipeline-review",
+    "title": "Every week: pipeline review",
+    "repeat": "weekly",
+    "run": [
+     {
+      "skill": "prospecting",
+      "goal": "Review the list of leads already gathered: re-check each against the buyer in buyer.md, update its stage and priority, drop dead ones and name its next action. Work from the person's list; do not source new contacts, scrape or send anything."
+     }
+    ],
+    "saves": [
+     "pipeline-review.md"
+    ]
+   }
+  ],
+  "autopilots": [
+   "win-a-client"
+  ],
+  "skills": [
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "product-marketing",
+   "interview-me",
+   "copywriting",
+   "sales-enablement",
+   "lead-magnets",
+   "prospecting"
+  ],
+  "install_items": [
+   "autopilots/autopilot-win-a-client",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "product-marketing",
+   "interview-me",
+   "copywriting",
+   "sales-enablement",
+   "lead-magnets",
+   "prospecting"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": true,
+  "sensitive": true,
+  "zip_file": "dist/flows/first-ten-customers-workflow.zip",
+  "bytes": 526530,
+  "sha256": "337fddaffd2ca1c6ffc94cb078beef023a8abe2ca763137b11c52e1823b1be69",
+  "conductor_zip": "dist/flows/conductors/flow-first-ten-customers.zip",
+  "conductor_sha256": "f51e579571f2e7d39a9296d9bfde83bd7e4888d8cd5f3904b282288fb23bb691",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/first-ten-customers-workflow.zip"
  },
  {
   "slug": "freelance-launch",
@@ -752,7 +939,7 @@
   "sensitive": true,
   "zip_file": "dist/flows/freelance-launch-workflow.zip",
   "bytes": 3281579,
-  "sha256": "9541bbbbfbf8b84335f8900f74462957528c801d75f212a68118a87b8533dee3",
+  "sha256": "6844273f7b706f46af317f6f1e85869c24166b861535a83d0a45d22525346e47",
   "conductor_zip": "dist/flows/conductors/flow-freelance-launch.zip",
   "conductor_sha256": "4a61d587390eddf185b7e2c76ae3f0523b1f7bbae91872ddbb75fe6976969fee",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/freelance-launch-workflow.zip"
@@ -925,8 +1112,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/from-prototype-to-production-workflow.zip",
-  "bytes": 6692392,
-  "sha256": "27b3aa8680834bdb581c3d5eead9e361a221605c5cc6a8a3cb58d8af76df3d19",
+  "bytes": 6692393,
+  "sha256": "55710873c734758572e54e9fb2093811dc3f49db713ac6b3fe7b1a8dbcde5e72",
   "conductor_zip": "dist/flows/conductors/flow-from-prototype-to-production.zip",
   "conductor_sha256": "6c89e8883c1a1a52bee5430649799b128fbdc86263fa5b08e0ddfdae43d5cd91",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/from-prototype-to-production-workflow.zip"
@@ -1130,10 +1317,291 @@
   "sensitive": false,
   "zip_file": "dist/flows/idea-to-shipped-app-workflow.zip",
   "bytes": 214658,
-  "sha256": "733f393bab35ef972ab68da232189884b267108f244f48f6930d5d5117c7612a",
+  "sha256": "2618b2bfe4657242791079df41d79f15a5e5de26f296a3c9262a3fa0713abb69",
   "conductor_zip": "dist/flows/conductors/flow-idea-to-shipped-app.zip",
   "conductor_sha256": "d7d6051ef2d9eb11e0db323b20663bb9f0549223a855867625a6d9fdd54548cb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-shipped-app-workflow.zip"
+ },
+ {
+  "slug": "launch-and-sell-end-to-end",
+  "title": "Launch and sell, end to end",
+  "one_liner": "Take a product from launch plan and pricing through legal drafts, outreach, winning a client and a case study.",
+  "audience": "founder",
+  "duration": "3 weeks, about 45 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "product_brief",
+    "ask": "What does your product do, who is it for, and how far along is it?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the launch-and-sell-end-to-end workflow for: <describe my product>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "launch-a-product",
+    "title": "Plan the launch",
+    "goal": "Feed `product_brief` to product_brief. Ask for price_idea and target_timeline; never invent.",
+    "run": [
+     {
+      "autopilot": "launch-a-product"
+     }
+    ],
+    "saves": [
+     "positioning.md",
+     "landing-page-copy.md",
+     "launch.html"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "launch-a-product-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (set the price)?",
+     "options": {
+      "continue": "pricing-page",
+      "revise": "launch-a-product",
+      "skip the next one": "website-legal-pages"
+     }
+    }
+   },
+   {
+    "id": "pricing-page",
+    "title": "Set the price",
+    "goal": "Feed `product_brief` to product_brief and any priced rivals the person names to competitor_prices. Ask for customers, feedback and traffic; never invent.",
+    "run": [
+     {
+      "autopilot": "pricing-page"
+     }
+    ],
+    "saves": [
+     "pricing-plan.md",
+     "pricing-page-copy.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "pricing-page-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (legal page drafts)?",
+     "options": {
+      "continue": "website-legal-pages",
+      "revise": "pricing-page",
+      "skip the next one": "cold-outreach-kit"
+     }
+    }
+   },
+   {
+    "id": "website-legal-pages",
+    "title": "Legal page drafts",
+    "goal": "Feed `product_brief` to product_facts context. Ask what is collected and why, services_used, user_location, children and business_details; never invent. Drafts for a professional to review.",
+    "run": [
+     {
+      "autopilot": "website-legal-pages"
+     }
+    ],
+    "saves": [
+     "privacy-policy-draft.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "website-legal-pages-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (start conversations)?",
+     "options": {
+      "continue": "cold-outreach-kit",
+      "revise": "website-legal-pages",
+      "skip the next one": "win-a-client"
+     }
+    }
+   },
+   {
+    "id": "cold-outreach-kit",
+    "title": "Start conversations",
+    "goal": "Feed launch-a-product/positioning.md to what_i_sell and target_buyer, and pricing-page/pricing-plan.md to price_to_quote (only a price the person confirms; with no plan or no yes, ask). Ask for proof, sender_name and the rest; never invent. The person sends.",
+    "run": [
+     {
+      "autopilot": "cold-outreach-kit"
+     }
+    ],
+    "saves": [
+     "email-sequence.md",
+     "buyer-profile.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "cold-outreach-kit-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (win a client)?",
+     "options": {
+      "continue": "win-a-client",
+      "revise": "cold-outreach-kit",
+      "skip the next one": "case-study-from-transcript"
+     }
+    }
+   },
+   {
+    "id": "win-a-client",
+    "title": "Win a client",
+    "goal": "Feed `product_brief` to my_services, and to pricing_info only the price the person confirms for this job. pricing-page/pricing-plan.md, if it exists, holds draft product prices: show them, never quote them unconfirmed, and ask. Ask for client_info, discovery notes, terms and my_name; never invent. Skippable if no client has a need yet.",
+    "run": [
+     {
+      "autopilot": "win-a-client"
+     }
+    ],
+    "saves": [
+     "proposal.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "win-a-client-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (tell a customer story)?",
+     "options": {
+      "continue": "case-study-from-transcript",
+      "revise": "win-a-client",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "case-study-from-transcript",
+    "title": "Tell a customer story",
+    "goal": "Feed `product_brief` to my_product and win-a-client/proposal.md (if it exists and is for this customer) to what_you_did only after the person confirms what was delivered; a proposal is not proof of work done. Ask for transcript, permission and customer_details; never invent. Skippable if there is no customer conversation yet.",
+    "run": [
+     {
+      "autopilot": "case-study-from-transcript"
+     }
+    ],
+    "saves": [
+     "case-study.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "case-study-from-transcript-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "case-study-from-transcript"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "launch-a-product",
+   "pricing-page",
+   "website-legal-pages",
+   "cold-outreach-kit",
+   "win-a-client",
+   "case-study-from-transcript"
+  ],
+  "skills": [
+   "product-marketing",
+   "copywriting",
+   "frontend-design",
+   "launch",
+   "social",
+   "copy-editing",
+   "pricing",
+   "offers",
+   "ab-testing",
+   "doc-coauthoring",
+   "privacy-policy",
+   "customer-research",
+   "sales-enablement",
+   "docx",
+   "draft-nda"
+  ],
+  "install_items": [
+   "autopilots/autopilot-launch-a-product",
+   "autopilots/autopilot-pricing-page",
+   "autopilots/autopilot-website-legal-pages",
+   "autopilots/autopilot-cold-outreach-kit",
+   "autopilots/autopilot-win-a-client",
+   "autopilots/autopilot-case-study-from-transcript",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "product-marketing",
+   "copywriting",
+   "frontend-design",
+   "launch",
+   "social",
+   "copy-editing",
+   "pricing",
+   "offers",
+   "ab-testing",
+   "doc-coauthoring",
+   "privacy-policy",
+   "customer-research",
+   "sales-enablement",
+   "docx",
+   "draft-nda"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": true,
+  "zip_file": "dist/flows/launch-and-sell-end-to-end-workflow.zip",
+  "bytes": 732652,
+  "sha256": "3cd47271b03ad2187405c53ff68a2ec64a5be56be1d3ba734e6aa47e201a128f",
+  "conductor_zip": "dist/flows/conductors/flow-launch-and-sell-end-to-end.zip",
+  "conductor_sha256": "cdbd92f708903c0fbafb357c46153eeeb0e5ef252c9e1f78b9cb0035c38d58bd",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-and-sell-end-to-end-workflow.zip"
  },
  {
   "slug": "market-and-grow-end-to-end",
@@ -1379,8 +1847,8 @@
   "has_example": false,
   "sensitive": false,
   "zip_file": "dist/flows/market-and-grow-end-to-end-workflow.zip",
-  "bytes": 770532,
-  "sha256": "e0a80e77bdc2b311b08fea6a5946f392f2700fcecd48468f0408d69eb144750c",
+  "bytes": 770533,
+  "sha256": "9e408ddd18fb7430cdde24df0b9eb9dd671bcebc83a46302dbe6f1fe3c3de763",
   "conductor_zip": "dist/flows/conductors/flow-market-and-grow-end-to-end.zip",
   "conductor_sha256": "1eb1eb3d879c696381c754f76a44958808a676a9956c4de15d9168c077a255c1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/market-and-grow-end-to-end-workflow.zip"
@@ -1549,8 +2017,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/raise-a-seed-round-workflow.zip",
-  "bytes": 707187,
-  "sha256": "0f1ff31b0e090eac0095ad8f568c095d673a62a0c6572757f8ae9bda8464711c",
+  "bytes": 707192,
+  "sha256": "37c97666ee97507184a12a45aa48a207b391ebae0031ff2caf59c3636bf9a5ae",
   "conductor_zip": "dist/flows/conductors/flow-raise-a-seed-round.zip",
   "conductor_sha256": "ef641c9efc89e74e55a365a22ffb1d4e9902b13bd422fc15a798d04e50cad2c7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/raise-a-seed-round-workflow.zip"
@@ -1762,8 +2230,8 @@
   "has_example": false,
   "sensitive": false,
   "zip_file": "dist/flows/run-in-production-end-to-end-workflow.zip",
-  "bytes": 973527,
-  "sha256": "394a274e362415562df5d377285eda7fe736f61e6bc029e7481269d015ceae12",
+  "bytes": 973532,
+  "sha256": "3f6ac69c51eb60a0459818a3f0e4f44ea31b6e291f3be4d1f3732d557de348f2",
   "conductor_zip": "dist/flows/conductors/flow-run-in-production-end-to-end.zip",
   "conductor_sha256": "451b6220bbc464aa711975257e5584b0e7c82da79c38810d98dbbe417f1291c9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-in-production-end-to-end-workflow.zip"
@@ -1935,11 +2403,265 @@
   "has_example": false,
   "sensitive": false,
   "zip_file": "dist/flows/ship-mobile-apps-end-to-end-workflow.zip",
-  "bytes": 5958707,
-  "sha256": "286e455eeb0f48fa7c3a7f1cc2d57b47129903ffb69f777bf27018cadedaaf6c",
+  "bytes": 5958708,
+  "sha256": "ba5b7eea0d52a2cda1ec5290b9ad98e4a82e701a60cd5e7b11d25158686e5f19",
   "conductor_zip": "dist/flows/conductors/flow-ship-mobile-apps-end-to-end.zip",
   "conductor_sha256": "c9d1d256b8a75eb4c036ebefe5341b049db2c49188a3924f9f46da7ca9974314",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-mobile-apps-end-to-end-workflow.zip"
+ },
+ {
+  "slug": "start-and-validate-end-to-end",
+  "title": "Start and validate, end to end",
+  "one_liner": "Take a rough idea through requirements, validation, customer interviews, competitors and a first financial model.",
+  "audience": "founder",
+  "duration": "2 weeks, about 45 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "idea",
+    "ask": "Describe your idea, who it is for and the problem it solves.",
+    "required": true
+   },
+   {
+    "name": "business_model",
+    "ask": "How would you earn money from it? Say 'skip' if unsure.",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the start-and-validate-end-to-end workflow for: <describe my idea>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "prd-from-rough-idea",
+    "title": "Write it down",
+    "goal": "Feed `idea` to rough_idea, who_its_for and problem; ask for any it does not cover, never invent.",
+    "run": [
+     {
+      "autopilot": "prd-from-rough-idea"
+     }
+    ],
+    "saves": [
+     "idea-brief.md",
+     "prd.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "prd-from-rough-idea-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (is it worth building?)?",
+     "options": {
+      "continue": "validate-an-idea",
+      "revise": "prd-from-rough-idea",
+      "skip the next one": "customer-interview-kit"
+     }
+    }
+   },
+   {
+    "id": "validate-an-idea",
+    "title": "Is it worth building?",
+    "goal": "Feed prd-from-rough-idea/idea-brief.md to idea. Ask for known_competitors and customer_notes; never invent.",
+    "run": [
+     {
+      "autopilot": "validate-an-idea"
+     }
+    ],
+    "saves": [
+     "validation-report.md",
+     "competitors.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "validate-an-idea-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (prepare customer calls)?",
+     "options": {
+      "continue": "customer-interview-kit",
+      "revise": "validate-an-idea",
+      "skip the next one": "competitor-teardown"
+     }
+    }
+   },
+   {
+    "id": "customer-interview-kit",
+    "title": "Prepare customer calls",
+    "goal": "Feed prd-from-rough-idea/idea-brief.md to product_idea and who_to_talk_to, and the biggest risk in validate-an-idea/validation-report.md (if it exists, else ask) to biggest_doubt. Ask for anything missing, never invent.",
+    "run": [
+     {
+      "autopilot": "customer-interview-kit"
+     }
+    ],
+    "saves": [
+     "interview-script.md",
+     "outreach-message.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "customer-interview-kit-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (study the rivals)?",
+     "options": {
+      "continue": "competitor-teardown",
+      "revise": "customer-interview-kit",
+      "skip the next one": "financial-model-starter"
+     }
+    }
+   },
+   {
+    "id": "competitor-teardown",
+    "title": "Study the rivals",
+    "goal": "Feed prd-from-rough-idea/idea-brief.md to my_product and validate-an-idea/competitors.md (if it exists, confirmed by the person) to competitors. Ask for focus and missing names; never invent. Skippable if they know no rivals.",
+    "run": [
+     {
+      "autopilot": "competitor-teardown"
+     }
+    ],
+    "saves": [
+     "gap-analysis.md",
+     "competitor-profiles.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "competitor-teardown-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (first numbers)?",
+     "options": {
+      "continue": "financial-model-starter",
+      "revise": "competitor-teardown",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "financial-model-starter",
+    "title": "First numbers",
+    "goal": "Feed `business_model` and prd-from-rough-idea/idea-brief.md to business, and prices in competitor-teardown/competitor-profiles.md (if it exists) to business as labelled rival prices. Ask for numbers_i_know, cash and sales; never invent. Skippable if they have no business model yet.",
+    "run": [
+     {
+      "autopilot": "financial-model-starter"
+     }
+    ],
+    "saves": [
+     "assumptions.md",
+     "projections.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "financial-model-starter-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "financial-model-starter"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "prd-from-rough-idea",
+   "validate-an-idea",
+   "customer-interview-kit",
+   "competitor-teardown",
+   "financial-model-starter"
+  ],
+  "skills": [
+   "interview-me",
+   "product-manager-toolkit",
+   "to-spec",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring",
+   "customer-research",
+   "copywriting",
+   "to-questionnaire",
+   "competitor-profiling",
+   "competitive-intel",
+   "sales-enablement",
+   "startup-financial-modeling",
+   "startup-metrics-framework",
+   "xlsx"
+  ],
+  "install_items": [
+   "autopilots/autopilot-prd-from-rough-idea",
+   "autopilots/autopilot-validate-an-idea",
+   "autopilots/autopilot-customer-interview-kit",
+   "autopilots/autopilot-competitor-teardown",
+   "autopilots/autopilot-financial-model-starter",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "interview-me",
+   "product-manager-toolkit",
+   "to-spec",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring",
+   "customer-research",
+   "copywriting",
+   "to-questionnaire",
+   "competitor-profiling",
+   "competitive-intel",
+   "sales-enablement",
+   "startup-financial-modeling",
+   "startup-metrics-framework",
+   "xlsx"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": false,
+  "zip_file": "dist/flows/start-and-validate-end-to-end-workflow.zip",
+  "bytes": 596355,
+  "sha256": "20c916a186ba297b1adf6be4ee6e1fd1a3d7889538fbc34659d7c5118f337cfd",
+  "conductor_zip": "dist/flows/conductors/flow-start-and-validate-end-to-end.zip",
+  "conductor_sha256": "cb6000e9439983ca77ebb51bc4eaccaa5c0e7b999152651b189da1d6da7e96d3",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/start-and-validate-end-to-end-workflow.zip"
  },
  {
   "slug": "thesis-or-long-paper",
@@ -2121,7 +2843,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/thesis-or-long-paper-workflow.zip",
   "bytes": 855795,
-  "sha256": "060e8ec99c12bf886de647a34eec7be6b0db063abf627b647f23d320e217c977",
+  "sha256": "8bf153cc1bd913a51169d58ae6e30a8ca1ccb941bb36dc435c540ad0690f7acf",
   "conductor_zip": "dist/flows/conductors/flow-thesis-or-long-paper.zip",
   "conductor_sha256": "c472f5d8db8748d4131ad3d1dc693a61a341dc5c54f7a36e9b243cc98831c572",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/thesis-or-long-paper-workflow.zip"
@@ -2284,8 +3006,8 @@
   "has_example": false,
   "sensitive": true,
   "zip_file": "dist/flows/work-with-data-end-to-end-workflow.zip",
-  "bytes": 680235,
-  "sha256": "2cb977717777187720f82e60f012a26a736e7c2bf02811f6f21c9c03be84400c",
+  "bytes": 680240,
+  "sha256": "58e34e7c813cd99519f50ab0ddd8713257e1f7dbdadab57c5851b56b73ad3e3d",
   "conductor_zip": "dist/flows/conductors/flow-work-with-data-end-to-end.zip",
   "conductor_sha256": "14d6fa869bdc1c3d466498d7bc786e3a2bd2c440b95245c54991c58a93cdcffd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/work-with-data-end-to-end-workflow.zip"
@@ -2482,7 +3204,7 @@
   "sensitive": false,
   "zip_file": "dist/flows/zero-to-launch-workflow.zip",
   "bytes": 3484118,
-  "sha256": "12b1975947a35575bb9e475d8ab2a136916b8a2d0bf14b767e0560438e69b551",
+  "sha256": "cc9235158ace4fbe1cf7fba5bbfab0672220d3603a65ed275365cf16fd32a279",
   "conductor_zip": "dist/flows/conductors/flow-zero-to-launch.zip",
   "conductor_sha256": "02362e1c23e2922aac75d4182ca2ee3dd2c90dca8f6cd3e43b4caad32b56f628",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/zero-to-launch-workflow.zip"

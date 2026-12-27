@@ -2,6 +2,30 @@
 
 ## 2026-12-27
 
+- ➕ entered final set: `affaan-m/ECC::content-engine`
+- ➕ entered final set: `alirezarezvani/claude-skills::landing`
+- ➕ entered final set: `alirezarezvani/claude-skills::postmortem`
+- ➕ entered final set: `coreyhaines31/marketingskills::emails`
+- ➕ entered final set: `coreyhaines31/marketingskills::pricing`
+- ➖ left final set: `coreyhaines31/marketingskills::aso`
+- ➖ left final set: `coreyhaines31/marketingskills::co-marketing`
+- ➖ left final set: `coreyhaines31/marketingskills::free-tools`
+- ➖ left final set: `coreyhaines31/marketingskills::reverse-engineer-marketing`
+- ➖ left final set: `coreyhaines31/marketingskills::site-architecture`
+
+## 2026-12-27
+
+- ➕ entered final set: `coreyhaines31/marketingskills::prospecting`
+- ➖ left final set: `coreyhaines31/marketingskills::pricing`
+
+## 2026-12-27
+
+- 4 new skills found upstream
+- ➕ entered final set: `coreyhaines31/marketingskills::sales-enablement`
+- ➖ left final set: `coreyhaines31/marketingskills::prospecting`
+
+## 2026-12-27
+
 - 119 new skills found upstream
 - ➕ entered final set: `K-Dense-AI/scientific-agent-skills::uncertainty-and-units`
 - ➕ entered final set: `coreyhaines31/marketingskills::offers`
