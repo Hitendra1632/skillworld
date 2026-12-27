@@ -78,6 +78,7 @@ jobs:
           python3 tests/test_site.py
           python3 tests/test_simple.py
           python3 tests/test_models.py
+          python3 tests/test_release_sync.py
         continue-on-error: true
 
       - name: Make sure the issue labels exist (autopilot failure reports, feedback and review)
@@ -116,19 +117,20 @@ jobs:
             git push
           fi
 
-      - name: Publish ZIPs to the skills-latest release
+      - name: Publish ZIPs to the skills-latest release (only what changed)
+        id: release
+        continue-on-error: true   # a GitHub limit or outage here must not stop the website from updating
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release view skills-latest >/dev/null 2>&1 || \
             gh release create skills-latest --title "Latest skills" \
               --notes "Rebuilt daily. Download any skill ZIP and upload it to Claude. See INSTALL.md."
-          gh release upload skills-latest dist/zips/*.zip dist/packs/*.zip dist/autopilots/*.zip dist/autopilots/conductors/*.zip dist/flows/*.zip dist/flows/conductors/*.zip dist/scout/skill-scout.zip --clobber
-          # remove ZIPs of skills that left the final set
-          keep=$( (ls dist/zips dist/packs dist/autopilots/conductors dist/flows/conductors dist/scout; ls dist/autopilots dist/flows | grep '\.zip$') )
-          for a in $(gh release view skills-latest --json assets --jq '.assets[].name'); do
-            echo "$keep" | grep -qx "$a" || gh release delete-asset skills-latest "$a" -y
-          done
+          python3 scripts/release_sync.py dist/zips/*.zip dist/packs/*.zip dist/autopilots/*.zip dist/autopilots/conductors/*.zip dist/flows/*.zip dist/flows/conductors/*.zip dist/scout/skill-scout.zip
+
+      - name: Say so if the release was not updated
+        if: steps.release.outcome == 'failure'
+        run: echo "::warning title=Release not updated::Some download files on skills-latest are old. The next run retries them."
 
       - uses: actions/configure-pages@v5
         continue-on-error: true   # until GitHub Pages is switched on (Settings -> Pages -> Source: GitHub Actions)
