@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27
+
+- 4 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `affaan-m/ECC::prompt-caching-strategy`
+- ➕ entered final set: `alirezarezvani/claude-skills::agent-designer`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+
 ## 2026-12-28 Four autopilots for building AI apps
 
 - Build an agent, test it, cut its cost, guard it. Path: build-an-ai-app. Adds the prompt-caching-strategy and agent-designer skills.
