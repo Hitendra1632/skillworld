@@ -6,7 +6,7 @@
 - **You get:** A root-cause diagnosis followed by a fix.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 99.9/100
+- **Score:** 100.0/100
 
 **Try this in Claude:**
 

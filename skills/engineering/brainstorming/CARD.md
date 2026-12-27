@@ -6,7 +6,7 @@
 - **You get:** A clarified idea and design agreed through questions and options.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 96.3/100
+- **Score:** 96.4/100
 
 **Try this in Claude:**
 

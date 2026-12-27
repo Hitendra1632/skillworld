@@ -6,7 +6,7 @@
 - **You get:** A drafted skill that has been checked.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 99.9/100
+- **Score:** 100.0/100
 
 **Try this in Claude:**
 

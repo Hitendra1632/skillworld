@@ -4,7 +4,7 @@ Vendored by skillworld from **[obra/superpowers](https://github.com/obra/superpo
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **94.1** | 24.9/25 | 10.0/10 | 15/15 | 24.2/30 | 15/15 | 5/5 |
+| **94.2** | 25.0/25 | 10.0/10 | 15/15 | 24.2/30 | 15/15 | 5/5 |
 
 Rank 18 in Engineering Workflow. Beat 1 similar skill(s).
 

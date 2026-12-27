@@ -4,7 +4,7 @@ Vendored by skillworld from **[obra/superpowers](https://github.com/obra/superpo
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **95.9** | 24.9/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 5/5 |
+| **96.0** | 25.0/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 5/5 |
 
 Rank 4 in Agents, MCP & Skill Building. Beat 1 similar skill(s).
 

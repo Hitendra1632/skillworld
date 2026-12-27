@@ -6,7 +6,7 @@
 - **You get:** Failing tests first, then working code.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 97.9/100
+- **Score:** 98.0/100
 
 **Try this in Claude:**
 

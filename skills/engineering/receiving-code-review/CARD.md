@@ -6,7 +6,7 @@
 - **You get:** Verified responses to each review comment.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 94.9/100
+- **Score:** 95.0/100
 
 **Try this in Claude:**
 

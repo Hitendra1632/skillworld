@@ -6,7 +6,7 @@
 - **You get:** An isolated git workspace ready to use.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 92.5/100
+- **Score:** 92.6/100
 
 **Try this in Claude:**
 

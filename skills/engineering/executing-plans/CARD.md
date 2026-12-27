@@ -6,7 +6,7 @@
 - **You get:** The plan carried out with each step checked.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 90.9/100
+- **Score:** 91.0/100
 
 **Try this in Claude:**
 

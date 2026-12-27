@@ -6,7 +6,7 @@
 - **You get:** Plan tasks completed step by step with review.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 95.9/100
+- **Score:** 96.0/100
 
 **Try this in Claude:**
 

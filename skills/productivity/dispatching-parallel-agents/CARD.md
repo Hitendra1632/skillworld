@@ -6,7 +6,7 @@
 - **You get:** The tasks handled in parallel with results brought back together.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 94.9/100
+- **Score:** 95.0/100
 
 **Try this in Claude:**
 
