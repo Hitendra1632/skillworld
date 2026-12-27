@@ -1,0 +1,211 @@
+{
+  "slug": "plan-weekly-meals",
+  "title": "Plan a week of meals and one shopping list",
+  "one_liner": "Get dinners that fit your people and your time, an ingredient check against food rules, one shopping list and a prep plan.",
+  "audience": "everyday",
+  "time_estimate": "25 min",
+  "needs": [
+    "nothing: you shop and cook yourself"
+  ],
+  "inputs": [
+    {
+      "name": "people",
+      "ask": "Who is eating? Number, and ages of any children.",
+      "required": true
+    },
+    {
+      "name": "rules",
+      "ask": "Any allergies, intolerances, diet rules or foods people will not eat? Say 'none' if none.",
+      "required": true
+    },
+    {
+      "name": "cooking",
+      "ask": "How long can you cook on a weekday, how confident are you, and what equipment do you have?",
+      "required": true
+    },
+    {
+      "name": "days",
+      "ask": "Which days need dinner? Add lunches if you want them.",
+      "required": true
+    },
+    {
+      "name": "budget",
+      "ask": "Rough food budget for these days? Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "have",
+      "ask": "Food already in the house, with rough amounts. Say skip if none.",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "brief",
+      "skill": "doc-coauthoring",
+      "goal": "Note who eats and what is off the table.",
+      "takes": [
+        "people",
+        "rules",
+        "cooking",
+        "days",
+        "budget",
+        "have"
+      ],
+      "produces": "meal-brief.md",
+      "checkpoint": true,
+      "how": "One pass. List each person, allergies, intolerances, diet rules, dislikes; also cooking time, skill, equipment, days and lunches, budget, food in house with amounts. Vague or unanswered allergies: ask first. Baby under 12 months: plan baby food only from clinician instructions, otherwise none, and say so. Pregnancy or medical diet: ask what clinician advised; mark unconfirmed points 'check with clinician'. Invent no targets. Pause.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "plan",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Choose dinners that fit the week.",
+      "takes": [
+        "meal-brief.md"
+      ],
+      "produces": "meal-plan.md",
+      "checkpoint": true,
+      "how": "Home meals, not software: write meal-plan.md. Table: day, dinner, minutes, who cooks, leftover use. Then quantified ingredients and short steps per meal. Fit time and equipment; use their food first. Follow the brief's baby and medical limits. Never include an allergen; keep banned foods from those who avoid them. Lunches only if asked. Let them swap. Add any newly mentioned food rule to meal-brief.md and recheck meals. Pause.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "check",
+      "skill": "doc-coauthoring",
+      "goal": "Check every ingredient against the food rules.",
+      "takes": [
+        "meal-brief.md",
+        "meal-plan.md"
+      ],
+      "produces": "allergen-check.md",
+      "checkpoint": false,
+      "how": "Reread every ingredient, including sauces, stock, bread and spice mixes, against each allergy and rule. Table: ingredient, possible hidden source, action. Fix breaches in meal-plan.md before writing, and list fixes. Say: read every packet label each time and watch for cross-contact; this check cannot make a meal safe. With no rules, say none given.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "shopping",
+      "skill": "xlsx",
+      "goal": "Make one shopping list.",
+      "takes": [
+        "meal-plan.md",
+        "meal-brief.md"
+      ],
+      "produces": "shopping-list.csv",
+      "checkpoint": false,
+      "how": "Columns: aisle, item, quantity, unit, for_meals, note. Merge repeats, summing with code. Subtract only food they said they have, with amount; else mark 'check cupboard'. Allergy household: note 'read label' on packaged items. No prices unless they gave them; if a budget is set, say cost is unchecked.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "prep",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Plan any cooking ahead.",
+      "takes": [
+        "meal-plan.md"
+      ],
+      "produces": "prep-plan.md",
+      "checkpoint": false,
+      "how": "Cooking, not software: write only this file. One prep session plus daily jobs, with minutes. Say what to freeze and when to thaw. Cool leftovers quickly, refrigerate, and follow official food safety guidance on how long [check]; rice and meat especially. Give no longer storage claims.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now.",
+      "takes": [
+        "meal-plan.md",
+        "shopping-list.csv",
+        "prep-plan.md",
+        "allergen-check.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: How this works, Before you shop, Today, During the week, Next week. Before you shop: check cupboards and labels; list any meals changed by the allergen check. Next week: note eaten or wasted, run again. If they change a meal or food rule now, rerun check, shopping and prep before finishing. They shop and order; promise no cost or saving.",
+      "model_tier": "standard"
+    }
+  ],
+  "fallbacks": {
+    "brief": [
+      "copywriting"
+    ],
+    "plan": [
+      "doc-coauthoring"
+    ],
+    "check": [
+      "copywriting"
+    ],
+    "shopping": [
+      "pandas-pro"
+    ],
+    "prep": [
+      "doc-coauthoring"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "first_prompt": "Run the plan-weekly-meals autopilot. I will tell you who I cook for.",
+  "related": [
+    "plan-my-week",
+    "household-budget",
+    "plan-an-event"
+  ],
+  "next": [
+    {
+      "autopilot": "plan-my-week",
+      "why": "Fit cooking times around the rest of your week.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All six output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "days-covered",
+      "check": "meal-plan.md has a dinner for every day the person asked for.",
+      "how_to_check": "Compare the table with the days input.",
+      "kind": "match"
+    },
+    {
+      "id": "rules-kept",
+      "check": "No meal contains a listed allergen, and no portion served to a person contains a food they avoid.",
+      "how_to_check": "Read every ingredient against meal-brief.md.",
+      "kind": "content"
+    },
+    {
+      "id": "list-complete",
+      "check": "Every ingredient in meal-plan.md, except water, is in shopping-list.csv or is food the person said they have.",
+      "how_to_check": "Compare the two ingredient lists.",
+      "kind": "match"
+    },
+    {
+      "id": "labels-warning",
+      "check": "allergen-check.md says to read packet labels.",
+      "how_to_check": "Run grep -i 'label' allergen-check.md.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Before you shop, Today, During the week and Next week.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "outputs": [
+    "meal-brief.md",
+    "meal-plan.md",
+    "allergen-check.md",
+    "shopping-list.csv",
+    "prep-plan.md",
+    "next-steps.md"
+  ],
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-27",
+  "connections": []
+}

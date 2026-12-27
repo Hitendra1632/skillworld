@@ -13,6 +13,7 @@ same job, picks one winner per cluster and writes:
 
 Usage: python3 scripts/evaluate.py --cache .cache [--meta data/repo-meta.json]
 """
+import glob
 import argparse, csv, hashlib, json, math, os, re, shutil, sys, datetime as dt
 from collections import defaultdict
 
@@ -258,6 +259,19 @@ def cluster(skills):
             merged.append(group)
     return merged
 
+def autopilot_skills(root=ROOT):
+    """Names of the skills some autopilot step uses, as its first choice or a backup."""
+    names = set()
+    for p in glob.glob(os.path.join(root, "autopilots", "*", "autopilot.json")):
+        with open(p, encoding="utf-8") as f: r = json.load(f)
+        names |= {s["skill"] for s in r.get("steps", []) if s.get("skill")}
+        names |= {n for v in (r.get("fallbacks") or {}).values() for n in v}
+    return names
+
+def cap_order(skills, previous, used):
+    """Who keeps a place when a category is full: higher score; on a tie, a skill an autopilot needs, then last run's winners, then name."""
+    return sorted(skills, key=lambda s: (-s["score"], s["name"] not in used, (s["repo"], s["path"]) not in previous, s["repo"], s["path"]))
+
 # ---------------------------------------------------------------- main
 def wanted(src, name):
     """A source with "only_skills" contributes those names and nothing else, so new upstream skills never arrive unreviewed."""
@@ -362,9 +376,9 @@ def main():
     cand = defaultdict(list)
     for s in all_skills:
         if s["status"] == "winner": cand[s["vertical"]].append(s)
+    used = autopilot_skills()
     for v, L in cand.items():
-        # equal scores: keep last run's winners first, then by name, so the set does not depend on file-system order
-        L.sort(key=lambda s: (-s["score"], (s["repo"], s["path"]) not in previous, s["repo"], s["path"]))
+        L = cap_order(L, previous, used)   # ties settled the same way every run, whatever the file-system order
         keep = [s for s in L if f"{s['repo']}::{s['name']}" in pins]
         rest = [s for s in L if s not in keep]
         for s in rest[max(0, CAP.get(v, 10) - len(keep)):]: s["status"] = "cut-by-cap"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Record download counts for every asset on the skills-latest release, then write USAGE.md.
 
-The release is replaced daily, so run this BEFORE the workflow uploads new assets. It appends one row per asset per day
+Re-uploading a changed file resets its count, so run this BEFORE the workflow uploads new assets. It appends one row per asset per day
 to data/usage.csv (date, asset, kind, downloads). Counts are totals GitHub reports for the asset; no individual is tracked.
 Usage: python3 scripts/usage.py [--repo owner/name] [--tag skills-latest]
 """

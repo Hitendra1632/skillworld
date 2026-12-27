@@ -1,0 +1,207 @@
+{
+  "slug": "household-budget",
+  "title": "Make a household budget you can keep",
+  "one_liner": "Sort your spending, set a monthly budget that adds up, plan one debt or saving goal and see when bills leave.",
+  "audience": "everyday",
+  "time_estimate": "35 min",
+  "needs": [
+    "your income and a few weeks of spending, pasted or listed; remove account and card numbers first"
+  ],
+  "inputs": [
+    {
+      "name": "income",
+      "ask": "What comes into your home each month after tax, and in which currency? Say if it changes.",
+      "required": true
+    },
+    {
+      "name": "spending",
+      "ask": "Paste or list your spending, ideally a full month with dates. Remove account and card numbers.",
+      "required": true
+    },
+    {
+      "name": "debts",
+      "ask": "Any debts: balance, interest rate and minimum payment for each. Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "goal",
+      "ask": "What do you want money for? Example: \"save 1,000 for emergencies\" or \"clear the credit card\".",
+      "required": true
+    },
+    {
+      "name": "household",
+      "ask": "Who does the money cover? Say skip if just you.",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "brief",
+      "skill": "doc-coauthoring",
+      "goal": "Write down your money picture and aim.",
+      "takes": [
+        "income",
+        "spending",
+        "debts",
+        "goal",
+        "household"
+      ],
+      "produces": "money-brief.md",
+      "checkpoint": true,
+      "how": "One pass. Say first: organises your figures, not financial advice. Record take-home (lowest if varying), currency, period covered, debts, goal, yearly costs, household, gaps as [to confirm]. Never copy account or card numbers. Missed rent, mortgage, energy, tax or debt payments, or collectors: put 'Get free non-profit debt advice now' at top. Pause.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "sort",
+      "skill": "xlsx",
+      "goal": "Sort your spending into groups.",
+      "takes": [
+        "spending",
+        "money-brief.md"
+      ],
+      "produces": "spending.csv",
+      "checkpoint": false,
+      "how": "Columns: date, description, amount, group, note. One row per line they gave; never add rows, totals or running balances. Groups: home, bills, food, transport, debt, family, fun, savings, income, transfer, unsure. Own-account transfers and refunds: transfer. Unclear: unsure; ask about the biggest once. Strip account and card numbers. Compute group totals with code and tell them in chat, not in the file.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "budget",
+      "skill": "xlsx",
+      "goal": "Set a monthly budget that adds up.",
+      "takes": [
+        "spending.csv",
+        "money-brief.md"
+      ],
+      "produces": "budget.csv",
+      "checkpoint": true,
+      "how": "Columns: group, now_monthly, planned_monthly, change, note. Exclude income and transfer rows. Count monthly bills once; scale only everyday spending to a month; under one month, say rough guess. Stated yearly costs: a twelfth. Debt includes at least every minimum, even if unlisted. Code-computed TOTAL and LEFT OVER (brief's income minus planned). Never cut food, medicine or minimums. If negative, say so plainly. Pause.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "goal",
+      "skill": "xlsx",
+      "goal": "Plan the debt or saving goal.",
+      "takes": [
+        "budget.csv",
+        "money-brief.md"
+      ],
+      "produces": "goal-plan.csv",
+      "checkpoint": false,
+      "how": "Columns: month, paid_or_saved, balance, note. Monthly amount: budget.csv's planned payments for this goal plus LEFT OVER, computed with code. Debts: pay every minimum, extra to the highest rate; include interest from their rate; no rate means date unknown. If LEFT OVER is negative, write one row, paid 0, saying no date is possible yet. Name no products, lenders or investments.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "calendar",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Know what leaves your account when.",
+      "takes": [
+        "spending.csv",
+        "money-brief.md"
+      ],
+      "produces": "money-calendar.md",
+      "checkpoint": false,
+      "how": "Household money, not software: write only this file. Table of regular bills and payments by day of month, using only dates seen in their data; others 'date unknown'. Mark the tightest week. Add yearly renewals they named, and a monthly 20-minute check-in.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now.",
+      "takes": [
+        "budget.csv",
+        "goal-plan.csv",
+        "money-calendar.md",
+        "money-brief.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: How this works, Today, This week, Each month, If it goes wrong. Repeat any urgent debt-advice line from money-brief.md first; if LEFT OVER is negative, make free non-profit debt advice the first action. Today: three actions with amounts from budget.csv; they make every payment or cancellation. If it goes wrong: debt advice, talk to lender early. No investment or product advice.",
+      "model_tier": "standard"
+    }
+  ],
+  "fallbacks": {
+    "brief": [
+      "copywriting"
+    ],
+    "sort": [
+      "pandas-pro"
+    ],
+    "budget": [
+      "pandas-pro"
+    ],
+    "goal": [
+      "pandas-pro"
+    ],
+    "calendar": [
+      "doc-coauthoring"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "first_prompt": "Run the household-budget autopilot. I will paste my income and spending.",
+  "related": [
+    "cancel-unused-subscriptions",
+    "receipts-to-expense-sheet",
+    "dispute-a-bill"
+  ],
+  "next": [
+    {
+      "autopilot": "cancel-unused-subscriptions",
+      "why": "Find regular payments you no longer need.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All six output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "only-your-rows",
+      "check": "Every row in spending.csv matches a line the person gave.",
+      "how_to_check": "Compare rows with the spending input.",
+      "kind": "match"
+    },
+    {
+      "id": "budget-adds-up",
+      "check": "In budget.csv, LEFT OVER equals the income figure in money-brief.md (the lowest, if it varies) minus the planned total.",
+      "how_to_check": "Recompute with code.",
+      "kind": "count"
+    },
+    {
+      "id": "no-account-numbers",
+      "check": "No output file contains an account or card number, including one split by spaces or hyphens.",
+      "how_to_check": "Search every output for long digit runs, ignoring spaces and hyphens inside them; dates and amounts do not count.",
+      "kind": "content"
+    },
+    {
+      "id": "goal-affordable",
+      "check": "No month in goal-plan.csv pays or saves more than the planned debt and savings amounts in budget.csv plus LEFT OVER (counted as zero if negative).",
+      "how_to_check": "Compare goal-plan.csv with budget.csv.",
+      "kind": "match"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, This week, Each month and If it goes wrong.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "outputs": [
+    "money-brief.md",
+    "spending.csv",
+    "budget.csv",
+    "goal-plan.csv",
+    "money-calendar.md",
+    "next-steps.md"
+  ],
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-27",
+  "connections": []
+}

@@ -1,0 +1,238 @@
+{
+  "slug": "plan-a-trip",
+  "title": "Plan a trip without forgetting anything",
+  "one_liner": "Get travel and area options, a day-by-day plan, a trip budget, a booking checklist and a packing list.",
+  "audience": "everyday",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing: you book and pay yourself; with web search Claude can also look up public pages for times and prices"
+  ],
+  "inputs": [
+    {
+      "name": "trip",
+      "ask": "Where do you want to go, or what kind of trip? Example: \"a calm week by the sea, no long flights\".",
+      "required": true
+    },
+    {
+      "name": "dates",
+      "ask": "When, and for how many days? A rough month is fine.",
+      "required": true
+    },
+    {
+      "name": "from",
+      "ask": "Which town or airport do you start from?",
+      "required": true
+    },
+    {
+      "name": "people",
+      "ask": "Who is going? Ages of any children.",
+      "required": true
+    },
+    {
+      "name": "budget",
+      "ask": "What can you spend in total, and in which currency? Say 'not sure' if so.",
+      "required": true
+    },
+    {
+      "name": "must",
+      "ask": "Anything that must or must not happen: access, diet, health, pace, no flying? Say skip if nothing.",
+      "required": false
+    },
+    {
+      "name": "booked",
+      "ask": "Anything already booked or priced? Remove booking codes and card numbers. Say skip if none.",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "brief",
+      "skill": "doc-coauthoring",
+      "goal": "Agree what the trip is and what matters.",
+      "takes": [
+        "trip",
+        "dates",
+        "from",
+        "people",
+        "budget",
+        "must",
+        "booked"
+      ],
+      "produces": "trip-brief.md",
+      "checkpoint": true,
+      "how": "One pass. One page: purpose, dates, start point, travellers, budget with currency, needs including allergies and health, what is booked, gaps as [to confirm]. Never copy booking codes, card or passport numbers. If dates are past or unclear, ask first. No destination: offer three that fit, let them pick. Passport, visa, insurance, health: [check official government page]; state no rules. Pause.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "options",
+      "skill": "doc-coauthoring",
+      "goal": "Compare ways to get there and areas to stay.",
+      "takes": [
+        "trip-brief.md"
+      ],
+      "produces": "options.md",
+      "checkpoint": true,
+      "how": "Up to three ways to travel and areas to stay, fewer if little fits; skip what is booked. Give trade-offs. With web search, link each fact and date read; otherwise mark prices and times 'rough, check'. Never claim availability or exact fares. Recommend one each. Pause. Before continuing, write 'Chosen: travel, area' at the top of options.md; a plain yes means the recommendations.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "itinerary",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Plan each day at a human pace.",
+      "takes": [
+        "trip-brief.md",
+        "options.md"
+      ],
+      "produces": "itinerary.md",
+      "checkpoint": true,
+      "how": "Holiday days, not software: write only this file. Use chosen options. One heading per day, including travel: morning, afternoon, evening, one rain-or-tired backup. At most two main things daily; respect access, children, health and diet needs. Never call food or places allergy-safe; say confirm directly. Prices, times, opening days and booking needs: [check] unless a linked page shows them. Pause.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "budget",
+      "skill": "xlsx",
+      "goal": "See what the trip costs.",
+      "takes": [
+        "trip-brief.md",
+        "options.md",
+        "itinerary.md",
+        "booked"
+      ],
+      "produces": "budget.csv",
+      "checkpoint": false,
+      "how": "Columns: item, amount, currency, status (paid, quoted, estimate, unknown), note. All travellers, all nights, in their budget currency; convert with a stated 'rough, check' rate, keeping the original in note. Unknown stays blank. Include travel, stay, food, local transport, activities, insurance, 10 percent spare. Code-computed TOTAL. TOTAL note: over by how much, or cannot tell if anything unknown. Never copy codes or card numbers.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "bookings",
+      "skill": "planning-and-task-breakdown",
+      "goal": "List what to book and check, in order.",
+      "takes": [
+        "trip-brief.md",
+        "options.md",
+        "itinerary.md"
+      ],
+      "produces": "bookings.md",
+      "checkpoint": false,
+      "how": "Trip tasks, not software: write only this file. Table: what, who, do by, done. Order: passport and visa check on official government page, travel, stay, insurance, timed activities. Already booked items are marked done. With an exact departure date, count back; a past do-by date says 'now'. With only a month, write 'weeks before departure', not dates. Read cancellation terms before paying. They book and pay.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "packing",
+      "skill": "doc-coauthoring",
+      "goal": "Make a packing list that fits this trip.",
+      "takes": [
+        "trip-brief.md",
+        "itinerary.md"
+      ],
+      "produces": "packing-list.md",
+      "checkpoint": false,
+      "how": "One pass. Checkboxes: documents, money, medicines (their own, in hand luggage, rules [check]), clothes, gadgets, children or access items only if relevant. State no weather forecast; say check it a week before. Do not ask for passport or card numbers; if pasted, do not copy them.",
+      "model_tier": "fast"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now.",
+      "takes": [
+        "bookings.md",
+        "budget.csv",
+        "packing-list.md",
+        "trip-brief.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: How this works, Today, This week, Before you go, While away. If budget.csv is over budget or has unknowns, say so first under Today, before any booking. Today: first three bookings or checks, and open questions from trip-brief.md. Name each file. While away: save confirmations offline, local emergency number [check]. Promise no price or availability.",
+      "model_tier": "standard"
+    }
+  ],
+  "fallbacks": {
+    "brief": [
+      "copywriting"
+    ],
+    "options": [
+      "copywriting"
+    ],
+    "itinerary": [
+      "doc-coauthoring"
+    ],
+    "budget": [
+      "pandas-pro"
+    ],
+    "bookings": [
+      "doc-coauthoring"
+    ],
+    "packing": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "first_prompt": "Run the plan-a-trip autopilot. I will tell you where I want to go.",
+  "related": [
+    "plan-an-event",
+    "plan-my-week",
+    "big-purchase-decision"
+  ],
+  "next": [
+    {
+      "autopilot": "plan-my-week",
+      "why": "Fit the booking tasks into your week.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "all-days",
+      "check": "itinerary.md has one heading for every day of the trip, travel days included.",
+      "how_to_check": "Count day headings against the dates in trip-brief.md.",
+      "kind": "count"
+    },
+    {
+      "id": "costs-labelled",
+      "check": "Every budget.csv row other than TOTAL has status paid, quoted, estimate or unknown.",
+      "how_to_check": "Read the status column.",
+      "kind": "content"
+    },
+    {
+      "id": "total-adds-up",
+      "check": "The budget.csv TOTAL equals the sum of the other amounts.",
+      "how_to_check": "Sum the amount column without TOTAL using code.",
+      "kind": "count"
+    },
+    {
+      "id": "prices-honest",
+      "check": "Every price or time in options.md has a link to a page or the words 'rough, check'.",
+      "how_to_check": "Read each figure in options.md.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, This week, Before you go and While away.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "outputs": [
+    "trip-brief.md",
+    "options.md",
+    "itinerary.md",
+    "budget.csv",
+    "bookings.md",
+    "packing-list.md",
+    "next-steps.md"
+  ],
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-27",
+  "connections": []
+}
