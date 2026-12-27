@@ -596,6 +596,10 @@
     "how-was-this-video-made",
     "rea-video"
    ]
-  }
+  },
+  {"task": "build me an AI agent that sorts my support emails", "expect": ["build-an-ai-agent"]},
+  {"task": "is my chatbot any good", "expect": ["test-my-ai-app"]},
+  {"task": "my OpenAI bill is too high", "expect": ["cut-my-ai-bill"]},
+  {"task": "can my AI agent be tricked into leaking data", "expect": ["guard-my-ai-agent"]}
  ]
 }

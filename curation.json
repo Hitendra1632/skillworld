@@ -216,6 +216,10 @@
     "alirezarezvani/claude-skills::agent-designer"
   ],
   "extra_triggers": {
+    "build-an-ai-agent": ["build me an ai agent", "make an agent that does a task for me"],
+    "test-my-ai-app": ["is my chatbot any good", "how often is my ai app right"],
+    "cut-my-ai-bill": ["my openai bill is too high", "cut my llm costs"],
+    "guard-my-ai-agent": ["can my ai agent be tricked", "protect my agent from prompt injection"],
     "zero-to-launch": [
       "take my idea to a launched product",
       "launch my startup from scratch",

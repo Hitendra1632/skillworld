@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 Four autopilots for building AI apps
+
+- Build an agent, test it, cut its cost, guard it. Path: build-an-ai-app. Adds the prompt-caching-strategy and agent-designer skills.
+
 ## 2026-12-27
 
 - 42 new skills found upstream
