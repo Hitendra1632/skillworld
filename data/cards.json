@@ -1163,8 +1163,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "94f839ed9ffbbf7bfb80e4b7b9158b3db0c6a64a4ef3626f2ba4aae1017e5836",
-  "stale": true
+  "source_hash": "f2a5891be050001d7579f4ca677e546771474deb28c354c8072b9b284fddced1"
  },
  {
   "name": "kubernetes-patterns",
@@ -1802,8 +1801,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "c5384969f00f2d9c5e912be83b6633ed07f7887185fcf61065b9633b1fd6538c",
-  "stale": true
+  "source_hash": "94f0ad20b1e799adcccb24a21d585990f6c80c8f3dc68f2717351d1b22cbcd77"
  },
  {
   "name": "find-docs",
@@ -4004,16 +4002,15 @@
  },
  {
   "name": "seo-ecommerce",
-  "one_liner": "Analyze ecommerce SEO across product pages, product schema, Shopping visibility, marketplace signals, and keyword gaps",
-  "who_its_for": "See the description",
-  "try_this": "Use the seo-ecommerce skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Checks product pages so shoppers can find your store in search.",
+  "who_its_for": "People running online stores",
+  "try_this": "Check the search setup on this product page: <URL>",
+  "you_get": "A list of product page fixes and missing product details.",
   "needs": [
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "a0cbaf1949dd3615c463b7645466f0065fefc51f0ec905d8589150c0ac4fd24c",
-  "auto": true
+  "source_hash": "a0cbaf1949dd3615c463b7645466f0065fefc51f0ec905d8589150c0ac4fd24c"
  },
  {
   "name": "seo",
