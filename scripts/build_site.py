@@ -485,7 +485,7 @@ def autopilot_flow(rc, root, by_name):
     for n, st in enumerate((s for s in rc["steps"] if s["skill"] in by_name), 1):
         link = f'<a class="fskill" href="{root}skills/{by_name[st["skill"]]["slug"]}/">{E(st["skill"])}</a>'
         out += node("work", str(n), E(nice(st["id"])),
-                    f'{link}{chips([st["produces"]], "file")}<details><summary>What it does</summary><p>{E(st["goal"])}</p></details>')
+                    f'{link}{chips([st["produces"]], "file")}<details><summary>What it does</summary><p>{E(st["goal"])}</p></details>{SP.step_model(st)}')
         if st["checkpoint"]:
             out += node("stop", svg(FI["stop"]), "It stops. You say yes or ask for changes.")
     checks = "".join(f'<li>{E(c["check"])}</li>' for c in rc.get("done_when", []))
