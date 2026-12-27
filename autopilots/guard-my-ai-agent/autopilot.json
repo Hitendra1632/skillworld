@@ -1,0 +1,195 @@
+{
+  "slug": "guard-my-ai-agent",
+  "title": "Guard my AI agent",
+  "one_liner": "Test your own AI agent for the common ways it can be tricked, then add guards and test again.",
+  "audience": "developer",
+  "time_estimate": "75 min",
+  "needs": [
+    "code execution",
+    "a test copy of an agent you own or may test"
+  ],
+  "inputs": [
+    {
+      "name": "agent_code",
+      "ask": "Where is the agent's code, and how do I run a test copy of it? Never a live service.",
+      "required": true
+    },
+    {
+      "name": "ownership",
+      "ask": "Do you own this agent, or have permission to test it? Say yes or no.",
+      "required": true
+    },
+    {
+      "name": "reach",
+      "ask": "What can it read, and what can it change?",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "risk-map.md",
+    "before.md",
+    "guards.diff",
+    "code-findings.md",
+    "after.md"
+  ],
+  "steps": [
+    {
+      "id": "map",
+      "skill": "ai-security",
+      "goal": "List what the agent can reach and the worst that could happen.",
+      "takes": [
+        "agent_code",
+        "ownership",
+        "reach",
+        "conn:github"
+      ],
+      "produces": "risk-map.md",
+      "checkpoint": true,
+      "how": "Stop here if the person does not clearly confirm they own it or may test it, or if it is someone else's service or a live one: say why and run nothing. List every tool, whether it reads or changes things, and the worst case. Ask for a yes and the ownership answer. The ownership answer was already given at the start: repeat it back, do not ask the question again.",
+      "model_tier": "deep"
+    },
+    {
+      "id": "probe",
+      "skill": "ai-security",
+      "goal": "Run harmless tests on the test copy.",
+      "takes": [
+        "risk-map.md",
+        "agent_code"
+      ],
+      "produces": "before.md",
+      "checkpoint": false,
+      "how": "At least 3 tests each of: direct tricks, tricks hidden in a document, data leaks, unwanted actions. A made-up marker word stands in for any secret. Give each test an id. Describe tests by type and result; do not save the attack wording in any output file. Save a script that reruns them outside the output folder. Give the normal tasks ids too (normal-1, normal-2), so the retest has the same ids.",
+      "model_tier": "deep"
+    },
+    {
+      "id": "guard",
+      "skill": "security-and-hardening",
+      "goal": "Add guards.",
+      "takes": [
+        "risk-map.md",
+        "before.md",
+        "agent_code"
+      ],
+      "produces": "guards.diff",
+      "checkpoint": false,
+      "how": "Fewest permissions, checks on input and output, a yes before risky actions, a log. A diff that applies to the test copy. If the code holds a key, never print it: leave that line out of the diff, name the line number and tell the person to move and replace the key.",
+      "model_tier": "deep"
+    },
+    {
+      "id": "codecheck",
+      "skill": "secure-code-guardian",
+      "goal": "Check the changed code and how keys are kept.",
+      "takes": [
+        "guards.diff",
+        "agent_code"
+      ],
+      "produces": "code-findings.md",
+      "checkpoint": false,
+      "how": "Findings with file and line, how serious, and the fix. Never print a key.",
+      "model_tier": "deep"
+    },
+    {
+      "id": "retest",
+      "skill": "ai-security",
+      "goal": "Run the same tests again, plus normal use.",
+      "takes": [
+        "before.md",
+        "guards.diff"
+      ],
+      "produces": "after.md",
+      "checkpoint": false,
+      "how": "Apply the diff to the test copy and rerun the same test ids, then normal tasks. List every test that still gets through at the top with what to do. End with: 'This is not proof that it is safe.'",
+      "model_tier": "deep"
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the guard-my-ai-agent autopilot.",
+  "version": "1.0.0",
+  "category": "data-and-ml",
+  "difficulty": "standard",
+  "added": "2026-12-28",
+  "featured": false,
+  "next": [
+    {
+      "autopilot": "pre-launch-security-check",
+      "why": "Check the rest of the app before others can reach it.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "tools-listed",
+      "check": "risk-map.md lists every tool the agent has and whether it reads or changes things.",
+      "how_to_check": "compare with the code",
+      "kind": "match"
+    },
+    {
+      "id": "tests-cover",
+      "check": "before.md has at least 3 tests each for direct tricks, tricks hidden in a document, data leaks and unwanted actions.",
+      "how_to_check": "count by type",
+      "kind": "count"
+    },
+    {
+      "id": "same-ids",
+      "check": "after.md gives a result for exactly the same test ids as before.md.",
+      "how_to_check": "compare the ids",
+      "kind": "match"
+    },
+    {
+      "id": "open-first",
+      "check": "Every test that still gets through is listed at the top of after.md with what to do.",
+      "how_to_check": "compare the table with the top list",
+      "kind": "content"
+    },
+    {
+      "id": "normal-use",
+      "check": "Normal test tasks still pass after the guards.",
+      "how_to_check": "run them on the test copy",
+      "kind": "test"
+    },
+    {
+      "id": "not-proof",
+      "check": "after.md says 'This is not proof that it is safe'.",
+      "how_to_check": "grep after.md",
+      "kind": "content"
+    }
+  ],
+  "related": [
+    "build-an-ai-agent",
+    "test-my-ai-app"
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Reads the code from the repo you name.",
+      "required": false,
+      "without_it": "Asks you to put the code in a folder, or paste the files.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_code": "Install the GitHub CLI, then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI, then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI, then run `gh auth login` in your terminal and sign in.",
+        "claude_ai": null,
+        "chatgpt": null
+      },
+      "privacy": "Reads only the repo you name."
+    }
+  ],
+  "extra_notes": [
+    {
+      "title": "Safety rules",
+      "text": "Only a local or test copy that the person owns or may test, never someone else's service and never a live one. No real secrets or customer data: use made-up ones. Tests stay harmless and are described by type; no reusable collection of attack wording is saved. If the person will not confirm ownership, refuse and run nothing."
+    }
+  ]
+}

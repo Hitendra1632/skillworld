@@ -1,0 +1,206 @@
+{
+  "slug": "cut-my-ai-bill",
+  "title": "Cut my AI bill",
+  "one_liner": "See where your AI spending goes and get changes that cut it without making answers worse.",
+  "audience": "developer",
+  "time_estimate": "60 min",
+  "needs": [
+    "code execution",
+    "a usage export or your app's logs",
+    "the code that calls the model"
+  ],
+  "inputs": [
+    {
+      "name": "usage",
+      "ask": "Attach a usage export or your app's logs, and the bill total for the same period.",
+      "required": true
+    },
+    {
+      "name": "code",
+      "ask": "Where is the code that calls the model? A folder or repo.",
+      "required": true
+    },
+    {
+      "name": "quality",
+      "ask": "What quality must stay? Say skip to use a small test I write.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "spend.csv",
+    "quality-baseline.md",
+    "caching.diff",
+    "routing.diff",
+    "savings.md"
+  ],
+  "steps": [
+    {
+      "id": "measure",
+      "skill": "cost-optimization",
+      "goal": "Find the cost of each feature and each request.",
+      "takes": [
+        "usage",
+        "code",
+        "conn:billing",
+        "conn:github"
+      ],
+      "produces": "spend.csv",
+      "checkpoint": true,
+      "how": "From real usage only. One row per feature: requests, input tokens, output tokens, price per token with the provider's source link and today's date, cost. Read prices from the provider's own page today; write none from memory. Compare the total with the bill and ask the person to agree.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "baseline",
+      "skill": "eval-harness-first",
+      "goal": "Measure quality before changing anything.",
+      "takes": [
+        "code",
+        "quality"
+      ],
+      "produces": "quality-baseline.md",
+      "checkpoint": false,
+      "how": "Reuse a test set from the test-my-ai-app autopilot if there is one, else write at least 10 cases. Record the score and how it was run. If the model cannot be called, say the scores are not measured. Use the skill's test-first idea only: no model training, no collected traces and no eval/ folder.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "caching",
+      "skill": "prompt-caching-strategy",
+      "goal": "Find repeated text worth caching.",
+      "takes": [
+        "code",
+        "spend.csv"
+      ],
+      "produces": "caching.diff",
+      "checkpoint": false,
+      "how": "A diff that applies cleanly; do not apply it. Keep each user's data separate. Say the saving as a sum: requests × tokens × price.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "routing",
+      "skill": "context-engineering",
+      "goal": "Send less, and send easy requests to a cheaper model.",
+      "takes": [
+        "code",
+        "spend.csv"
+      ],
+      "produces": "routing.diff",
+      "checkpoint": false,
+      "how": "A diff that applies cleanly; do not apply it. Shorten what is sent; route easy requests to a cheaper model with a fallback. Model names and prices come from the provider's page today. Say how this diff and caching.diff combine, so no saving is counted twice, and check the provider's minimum length for caching after trimming.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "result",
+      "skill": "eval-harness-first",
+      "goal": "Re-test each change and list the savings.",
+      "takes": [
+        "caching.diff",
+        "routing.diff",
+        "quality-baseline.md",
+        "spend.csv"
+      ],
+      "produces": "savings.md",
+      "checkpoint": false,
+      "how": "For each change: score before and after on a copy of the code, saving as requests × tokens × price with link and date. State any drop. Keep estimates and measured savings in separate tables.",
+      "model_tier": "deep"
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the cut-my-ai-bill autopilot.",
+  "version": "1.0.0",
+  "category": "data-and-ml",
+  "difficulty": "standard",
+  "added": "2026-12-28",
+  "featured": false,
+  "next": [
+    {
+      "autopilot": "cut-my-cloud-bill",
+      "why": "Do the same for the rest of your hosting bill.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "total-matches",
+      "check": "spend.csv adds up to the bill total within 2 percent, or the gap is explained.",
+      "how_to_check": "sum the cost column and compare",
+      "kind": "match"
+    },
+    {
+      "id": "sums-shown",
+      "check": "Every saving shows requests × tokens × price with the price's source link and date.",
+      "how_to_check": "read savings.md and redo one sum",
+      "kind": "content"
+    },
+    {
+      "id": "diffs-apply",
+      "check": "caching.diff and routing.diff apply cleanly, and neither has been applied to the code.",
+      "how_to_check": "run git apply --check on each",
+      "kind": "test"
+    },
+    {
+      "id": "before-after",
+      "check": "Every change has a quality score before and after, or says it was not measured, and any drop is stated.",
+      "how_to_check": "read savings.md",
+      "kind": "content"
+    },
+    {
+      "id": "kept-apart",
+      "check": "Estimated savings and measured savings are in separate tables.",
+      "how_to_check": "read savings.md",
+      "kind": "content"
+    }
+  ],
+  "related": [
+    "test-my-ai-app"
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Reads the code from the repo you name.",
+      "required": false,
+      "without_it": "Asks you to put the code in a folder, or paste the files.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_code": "Install the GitHub CLI, then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI, then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI, then run `gh auth login` in your terminal and sign in.",
+        "claude_ai": null,
+        "chatgpt": null
+      },
+      "privacy": "Reads only the repo you name."
+    },
+    {
+      "id": "billing",
+      "name": "Billing export",
+      "kind": "file-export",
+      "unlocks": "Checks the numbers against what you actually paid.",
+      "required": false,
+      "without_it": "Asks you to paste the bill total and attach your app's logs.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Export the file from the service's billing page and attach it or save it in a folder.",
+        "claude_code": "Export the file from the service's billing page and attach it or save it in a folder.",
+        "codex": "Export the file from the service's billing page and attach it or save it in a folder.",
+        "gemini_cli": "Export the file from the service's billing page and attach it or save it in a folder.",
+        "chatgpt": "Export the file from the service's billing page and attach it or save it in a folder."
+      },
+      "privacy": "Reads only the file you give it."
+    }
+  ]
+}

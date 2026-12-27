@@ -1,0 +1,221 @@
+{
+  "slug": "test-my-ai-app",
+  "title": "Test my AI app",
+  "one_liner": "Find out how often your AI app is right, and get a test you can repeat after every change.",
+  "audience": "developer",
+  "time_estimate": "90 min",
+  "needs": [
+    "code execution",
+    "a way to run your app"
+  ],
+  "inputs": [
+    {
+      "name": "how_to_run",
+      "ask": "How do I run your app? For example the command, and where it takes a question.",
+      "required": true
+    },
+    {
+      "name": "good_answer",
+      "ask": "What does a good answer look like? A sentence or two, or an example.",
+      "required": true
+    },
+    {
+      "name": "real_questions",
+      "ask": "Real past questions, with names and private details removed. Say skip if you have none.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "failure-types.md",
+    "test-set.jsonl",
+    "run_tests.py",
+    "judge-check.md",
+    "test-report.md"
+  ],
+  "steps": [
+    {
+      "id": "failures",
+      "skill": "evaluation-methodology",
+      "goal": "Read real outputs and group what goes wrong.",
+      "takes": [
+        "how_to_run",
+        "good_answer",
+        "real_questions",
+        "conn:github",
+        "conn:langfuse"
+      ],
+      "produces": "failure-types.md",
+      "checkpoint": true,
+      "how": "Say what a full run will cost before starting one. Run the app on at least 20 questions and keep each question and answer. Group the failures, each with question ids. Ask the person to agree the groups. The skill was written for scoring add-ons, so use only its idea of written criteria and a judged sample; its tools do not apply.",
+      "model_tier": "deep"
+    },
+    {
+      "id": "testset",
+      "skill": "eval-harness-first",
+      "goal": "Write the test questions.",
+      "takes": [
+        "failure-types.md",
+        "good_answer",
+        "real_questions"
+      ],
+      "produces": "test-set.jsonl",
+      "checkpoint": false,
+      "how": "50 different questions, one JSON per line: id, question, failure_group, check. At least 3 per failure group. If the material cannot honestly support 50, write fewer and say why in the report. Use the skill's test-first idea only: no model training, no collected traces and no eval/ folder. Questions that should already pass go in a group named 'should-pass'.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "checks",
+      "skill": "eval-harness-first",
+      "goal": "Turn the questions into a test that runs.",
+      "takes": [
+        "test-set.jsonl",
+        "how_to_run"
+      ],
+      "produces": "run_tests.py",
+      "checkpoint": false,
+      "how": "Exact checks wherever possible, an AI judge only where needed. One command. A --bar option; exit code not zero below the bar. Records time and, if known, cost per question. An exact check also fails an answer that adds a fact the good answer does not have.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "judgecheck",
+      "skill": "evaluation-methodology",
+      "goal": "Compare the AI judge with the person's own marks.",
+      "takes": [
+        "run_tests.py",
+        "test-set.jsonl"
+      ],
+      "produces": "judge-check.md",
+      "checkpoint": true,
+      "how": "Show 20 answers without the judge's verdict and ask the person to mark each right or wrong, then count agreements (such as 17 of 20). If they skip, or no AI judge is used, write that plainly. The skill was written for scoring add-ons, so use only its idea of written criteria and a judged sample; its tools do not apply.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "report",
+      "skill": "evaluation-methodology",
+      "goal": "Report the score and what to fix first.",
+      "takes": [
+        "run_tests.py",
+        "test-set.jsonl",
+        "judge-check.md",
+        "failure-types.md"
+      ],
+      "produces": "test-report.md",
+      "checkpoint": false,
+      "how": "Score, every failed question id, worst failures, cost and time per question, top 3 fixes. If answers vary between runs, run twice and give the spread. Never change a question to raise the score. The skill was written for scoring add-ons, so use only its idea of written criteria and a judged sample; its tools do not apply.",
+      "model_tier": "standard"
+    }
+  ],
+  "fallbacks": {},
+  "first_prompt": "Run the test-my-ai-app autopilot.",
+  "version": "1.0.0",
+  "category": "data-and-ml",
+  "difficulty": "standard",
+  "added": "2026-12-28",
+  "featured": false,
+  "next": [
+    {
+      "autopilot": "cut-my-ai-bill",
+      "why": "Now that quality is measured, make it cheaper without losing it.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "guard-my-ai-agent",
+      "why": "Test the ways it can be tricked.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "test-runs",
+      "check": "python3 run_tests.py runs with one command and exits with a code other than 0 when the score is below the bar.",
+      "how_to_check": "run it with a bar above the score, then below",
+      "kind": "test"
+    },
+    {
+      "id": "set-size",
+      "check": "test-set.jsonl has 50 different questions, or test-report.md says why there are fewer.",
+      "how_to_check": "count distinct questions",
+      "kind": "count"
+    },
+    {
+      "id": "groups-covered",
+      "check": "Every failure group in failure-types.md has at least 3 questions in test-set.jsonl.",
+      "how_to_check": "count by failure_group",
+      "kind": "count"
+    },
+    {
+      "id": "numbers-match",
+      "check": "The score in test-report.md equals a fresh run, or the spread is stated.",
+      "how_to_check": "run it again and compare",
+      "kind": "match"
+    },
+    {
+      "id": "judge-agreement",
+      "check": "judge-check.md gives the agreement as a count, or says the judge is unchecked or that none is used.",
+      "how_to_check": "open the file",
+      "kind": "content"
+    },
+    {
+      "id": "misses-listed",
+      "check": "test-report.md lists every failed question id.",
+      "how_to_check": "compare with the run output",
+      "kind": "match"
+    }
+  ],
+  "related": [
+    "build-an-ai-agent",
+    "chatbot-over-my-docs"
+  ],
+  "connections": [
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "cli",
+      "unlocks": "Reads the code from the repo you name.",
+      "required": false,
+      "without_it": "Asks you to put the code in a folder, or paste the files.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "github"
+        ],
+        "commands": [
+          "gh auth status"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_code": "Install the GitHub CLI, then run `gh auth login` in your terminal and sign in.",
+        "codex": "Install the GitHub CLI, then run `gh auth login` in your terminal and sign in.",
+        "gemini_cli": "Install the GitHub CLI, then run `gh auth login` in your terminal and sign in.",
+        "claude_ai": null,
+        "chatgpt": null
+      },
+      "privacy": "Reads only the repo you name."
+    },
+    {
+      "id": "langfuse",
+      "name": "Langfuse or LangSmith",
+      "kind": "connector",
+      "unlocks": "Reads real past questions and answers.",
+      "required": false,
+      "without_it": "Asks you to export some into a file, with private details removed.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "langfuse"
+        ],
+        "commands": [],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": "Customize → Connectors, + Add → Add custom connector with Langfuse's MCP address, if it offers one.",
+        "claude_code": "Run `claude mcp add --transport http langfuse <url>` with the service's MCP address, then `/mcp` to sign in.",
+        "codex": "Run `codex mcp add langfuse --url <url>` with the service's MCP address.",
+        "gemini_cli": "Run `gemini mcp add --transport http langfuse <url>` with the service's MCP address.",
+        "chatgpt": "Settings → Plugins, pick Langfuse if it is listed, then Connect."
+      },
+      "privacy": "Reads traces only; changes nothing."
+    }
+  ]
+}
