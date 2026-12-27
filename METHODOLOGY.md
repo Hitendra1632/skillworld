@@ -41,3 +41,5 @@ Every vendored skill carries a `SOURCE.md` with its full scorecard and the alter
 A source in `sources.json` may list `only_skills` (names from SKILL.md). Only those skills are taken from that repo, so new upstream skills never arrive unreviewed. `exclude_skills` and `exclude_paths` still apply.
 
 `scripts/fetch.py` pulls every repo in `sources.json` and refreshes stars, license and last-push data, then `scripts/evaluate.py` rebuilds everything. A GitHub Action runs both every day at 02:17 UTC and commits any change, with `CHANGELOG.md` noting which skills entered or left the final set. A separate daily review pass looks for new repos worth tracking and updates `sources.json` and `curation.json`.
+
+When a category is full and two skills have the same score, the one an autopilot uses keeps its place, then last run's winner, then the first by name. A higher score still wins over both.
