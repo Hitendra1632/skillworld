@@ -79,6 +79,19 @@ def switching_line():
             "In every other app it uses the model you're already on.</p>")
 
 
+def step_model(step):
+    """One plain line per step, with the exact model behind a toggle. Only for apps where switching was tried; else ''."""
+    cfg = J("models.json")
+    tried = [x for x in cfg["platforms"] if x.get("tested")]
+    if not tried: return ""
+    tier = step.get("model_tier") or "standard"
+    say = {"fast": "a fast model for this simple step", "standard": "a standard model for this step", "deep": "a stronger model for this hard step"}[tier]
+    names = "".join(f"<li>{E(x['name'])}: <code>{E(m['id'])}</code></li>" for x in tried
+                    for m in cfg["models"] if m["provider"] == x["provider"] and m["tier"] == tier)
+    return (f'<small class="mline">In {E(" and ".join(x["name"] for x in tried))}: uses {say}</small>'
+            f'<details><summary>Which model</summary><ul>{names}<li>Other apps: the model you\'re already on</li></ul></details>')
+
+
 def support_table(slug, code=False, upload=True):
     ps = platforms(); rows = ""
     for pid, label in SUPPORT_ROWS:

@@ -20,7 +20,10 @@ Where an app cannot switch, the job runs on the model you are using and still fi
 On 2026-12-26 an agent in Claude Code followed `receipts-to-expense-sheet` with made-up receipts. It asked for a fast model for two steps and a standard one for the others; the run logs
 show those steps were served by two different Claude models. The independent check passed 6 of 6.
 
-Not shown by that run: the step-up after a failed check (nothing failed), a second provider, and a `deep` step. The rules for these are tested with made-up providers in `tests/test_models.py`.
+On 2026-12-27 a second run of the same autopilot had two extra checks built to fail. The fast `sort` step was retried once, one level up, and then passed. The check that needed an image only the
+person can supply was not retried, and the run ended as FAIL, as it should.
+
+Not shown by those runs: a second provider and a `deep` step. The rules for these are tested with made-up providers in `tests/test_models.py`.
 The rules are written instructions that the AI follows, so a different AI may follow them less exactly.
 
 ## Finding the best level

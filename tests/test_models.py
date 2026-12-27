@@ -104,6 +104,15 @@ class Files(unittest.TestCase):
             self.assertEqual(x["name"] in line, bool(x.get("tested")) or any(x["name"] in n for n in tried), x["id"])
         self.assertEqual(SP.plain_words(line), [])
 
+    def test_each_step_shows_one_plain_line_and_hides_the_model_name(self):
+        import simple_pages as SP
+        h = SP.step_model({"model_tier": "fast"})
+        ids = {x["id"] for x in S.load()["models"] if x["tier"] == "fast" and x["provider"] == "anthropic"}
+        self.assertIn("uses a fast model for this simple step", h)
+        for i in ids:
+            self.assertIn(i, h.split("<details>")[1])
+            self.assertNotIn(i, h.split("<details>")[0])
+
     def test_run_file_may_list_models(self):
         schema = json.load(open(os.path.join(ROOT, "autopilots", "run-schema.json")))["properties"]["models"]
         self.assertEqual(A.validate([{"step": "a", "level": "fast", "model": "x"}], schema, "m"), [])
