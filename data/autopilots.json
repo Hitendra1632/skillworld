@@ -860,7 +860,7 @@
    },
    {
     "id": "followup",
-    "skill": "copywriting",
+    "skill": "sales-enablement",
     "goal": "Plan what to do if they go quiet or push back.",
     "takes": [
      "offer-and-fit.md",
@@ -905,22 +905,17 @@
    "xlsx",
    "prospecting",
    "copywriting",
+   "sales-enablement",
    "doc-coauthoring"
   ],
-  "fallbacks_used": [
-   {
-    "step": "followup",
-    "was": "sales-enablement",
-    "now": "copywriting"
-   }
-  ],
+  "fallbacks_used": [],
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/answer-new-leads.zip",
-  "bytes": 344236,
-  "sha256": "9775de58401744be3ed325e3201eddb6d727553d249ce06d6e2644d1752f7d34",
+  "bytes": 379661,
+  "sha256": "1eb41febf929402b1df5857131b108ee00c250b29cc2bf3ae54d4f04f9f3e901",
   "conductor_zip": "dist/autopilots/conductors/autopilot-answer-new-leads.zip",
-  "conductor_sha256": "4af7667e6893fbe391590f3df02ada5fdb6f088414de12f1e01b53f1aba03805",
+  "conductor_sha256": "ed0199051ba4ea3d024b3bee7f6ac8b345da0f246f0b8e52a1e2b0023432e8fa",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/answer-new-leads.zip"
  },
  {
@@ -3421,7 +3416,7 @@
    },
    {
     "id": "calls",
-    "skill": "copywriting",
+    "skill": "sales-enablement",
     "goal": "Prepare what to say if they push back.",
     "takes": [
      "overdue.csv",
@@ -3465,22 +3460,17 @@
    "xlsx",
    "churn-prevention",
    "copywriting",
+   "sales-enablement",
    "doc-coauthoring"
   ],
-  "fallbacks_used": [
-   {
-    "step": "calls",
-    "was": "sales-enablement",
-    "now": "copywriting"
-   }
-  ],
+  "fallbacks_used": [],
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/chase-unpaid-invoices.zip",
-  "bytes": 279252,
-  "sha256": "d45324f42eacf2df593132df1cc144d873fff8fb411395a1590a71d283ca1f69",
+  "bytes": 314687,
+  "sha256": "e00c453627f17d3cae59895bcd553593745fcb79754cd3e2561edd042bbae384",
   "conductor_zip": "dist/autopilots/conductors/autopilot-chase-unpaid-invoices.zip",
-  "conductor_sha256": "a0605104bdc6c232aa65e84ef273c8926735db4f2ad059049e34a3020e579b0a",
+  "conductor_sha256": "24a61cbfb295cf6ed8afa7d9b3f4092c8cd65f907c902ecf6e2b3b5faf5a69df",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/chase-unpaid-invoices.zip"
  },
  {
@@ -4479,6 +4469,504 @@
   "conductor_zip": "dist/autopilots/conductors/autopilot-clear-my-inbox.zip",
   "conductor_sha256": "010771c0a399ce6f352fa9c083dbe927162a21ba596f4ff376449bbec31a31f8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/clear-my-inbox.zip"
+ },
+ {
+  "slug": "cold-outreach-kit",
+  "title": "Cold outreach kit",
+  "one_liner": "Write the messages that start sales conversations: a clear picture of your buyer, a reason to reply, a 4-email sequence and a call script with answers to common pushback.",
+  "audience": "sales",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "what_i_sell",
+    "ask": "What do you sell, and what result does it give the person who buys it? Two or three sentences are enough. Example: 'I design logos for new bakeries, so they look professional on opening day.'",
+    "required": true
+   },
+   {
+    "name": "target_buyer",
+    "ask": "Who is the person who would pay you? Say what kind of business they run, roughly how big it is, and what is going on for them that makes them need you. Example: 'The office manager of a 12-person dental practice, whose bookings are always behind.' This is about them, not about you. If you already named who you want to reach when you started, I will use that and only ask for what is missing.",
+    "required": true
+   },
+   {
+    "name": "proof",
+    "ask": "Do you have any real results, customers you may name, or years of experience or qualifications you can state? This matters most if you are new to selling. Paste them as they are (leave your price out; it is asked later). Example: '6 years at an accounting firm'. Say 'skip' if you have none; the messages then claim nothing.",
+    "required": false
+   },
+   {
+    "name": "existing_item",
+    "ask": "Do you already have one thing you could hand a stranger, such as a template, checklist, sample or short guide? Describe it in a line or two. Say 'skip' if you have nothing; I will then suggest a first step that needs nothing made in advance.",
+    "required": false
+   },
+   {
+    "name": "sample_prospect",
+    "ask": "Do you have one real person in mind? Paste a few lines about them (company, role, something recent) so the first email can be shown filled in. Say 'skip' if not; it then uses [FIRST NAME] and [COMPANY].",
+    "required": false
+   },
+   {
+    "name": "will_phone",
+    "ask": "Will you phone people? Many people who dislike cold calling say no, and that is fine: I will then write email only. Answer 'email only' or 'phone and email' (skip means email only).",
+    "required": false
+   },
+   {
+    "name": "sender_name",
+    "ask": "What name and company should go at the bottom of the emails? This matters for a first-time sender. Add a phone number only if you will call people. Example: Priya Shah, Shah Bookkeeping, 555 0100. Say 'skip' to leave [SENDER NAME] and [PHONE NUMBER] to fill in later.",
+    "required": false
+   },
+   {
+    "name": "price_to_quote",
+    "ask": "Someone will ask what it costs. Type a price, say 'undecided', or say 'skip'. With 'undecided' or 'skip' I leave a blank [ADD PRICE] in the cost answer for you to fill in before you send Email 1; the win-a-client autopilot can help you set one. Mentioning a price earlier does not count; only one typed here is used.",
+    "required": false
+   },
+   {
+    "name": "where_names_come_from",
+    "ask": "Do you have a list of people to contact, or an idea where to find them (people you know, past colleagues, a map or directory listing of the kind of business you named)? This matters for what you do next. Say 'skip' or 'no' if not. If you are unsure whether you may contact some of them, say so.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "buyer-profile.md",
+   "hook-offer.md",
+   "email-sequence.md",
+   "call-script-and-objections.md"
+  ],
+  "first_prompt": "Run the cold-outreach-kit autopilot. I sell: <what you sell> and I want to reach: <job title and company type>",
+  "version": "1.1.1",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "related": [
+   "win-a-client",
+   "lead-magnet-and-signup-page",
+   "competitor-teardown",
+   "pricing-page"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "lead-magnet-and-signup-page",
+    "why": "No names to contact yet? Build one download people can ask for, so they come to you. Suggest it only if where_names_come_from was blank, the person did not say they dislike making things, and they did not decline or say 'no idea' about a leave-behind."
+   },
+   {
+    "autopilot": "win-a-client",
+    "why": "When someone replies, turn the reply into a proposal; skip until you have a reply. Price undecided or skipped (objection 4 holds [ADD PRICE])? It also helps set one before your first reply: suggest it then."
+   }
+  ],
+  "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "check": "All four output files exist and are non-empty: buyer-profile.md, hook-offer.md, email-sequence.md, call-script-and-objections.md.",
+    "how_to_check": "Run ls -l in the output folder and confirm each of the four named files is listed with size greater than 0."
+   },
+   {
+    "id": "buyer-assumptions-tagged",
+    "check": "In buyer-profile.md, every line under Who, Sets-them-off and Worries carries the tag (assumption) unless its words appear verbatim in the user's inputs; the What you offer line equals the user's what_i_sell sentence exactly.",
+    "how_to_check": "Open buyer-profile.md; grep -n for those three headings and check each line has '(assumption)' or a verbatim phrase from the inputs; compare the What you offer text to what_i_sell character for character."
+   },
+   {
+    "id": "hook-three-options",
+    "check": "hook-offer.md lists exactly 3 numbered first steps, marks one as the recommended guess, and ends with a 'Facts the emails may use' section holding one 'once they reply, you send' line per option.",
+    "how_to_check": "grep -c '^[1-3]\\.' hook-offer.md for the option count; grep -n 'Facts the emails may use' and count the 'once they reply, you send' lines (expect 3); grep -in 'recommend' to confirm one marked."
+   },
+   {
+    "id": "email-schedule-and-draft-label",
+    "check": "email-sequence.md starts with the line 'Drafts only. Nothing sent.', holds exactly four emails labelled day 1, 4, 8 and 12, and Email 1 body is under 100 words.",
+    "how_to_check": "Open email-sequence.md; confirm 'Drafts only. Nothing sent.' is the top line; grep -n -i -w -E 'day (1|4|8|12)' must show all four labels; count words of the Email 1 body with wc -w on that section (must be below 100)."
+   },
+   {
+    "id": "no-unmarked-placeholders-or-invented-price",
+    "check": "A price appears in the four files only if the user typed it in price_to_quote, except inside a word-for-word quote of what_i_sell (the What you offer line and the 'Who are you?' answer); with no typed price the cost answer is the single line [ADD PRICE]. Sender name and phone appear only if supplied, else [SENDER NAME] / [PHONE NUMBER].",
+    "how_to_check": "grep -n -E '[$\u00a3\u20ac][0-9]|[0-9]+ ?(USD|GBP|EUR)' across the four files; each hit must match price_to_quote or sit inside the word-for-word what_i_sell quote; grep -n '\\[ADD PRICE\\]' when the price was undecided or skipped."
+   },
+   {
+    "id": "no-invented-proof",
+    "check": "No customer name, result figure, year count or qualification about the seller appears unless it is in proof, existing_item or what_i_sell; facts about the buyer or prospect may come from target_buyer or sample_prospect, and the signature may use sender_name. With proof skipped the messages claim no track record.",
+    "how_to_check": "grep -n -E '[0-9]+ ?(years|%|customers|clients)' across the four files and list proper names; check seller claims against proof, existing_item and what_i_sell, buyer and prospect facts against target_buyer and sample_prospect, and the signature against sender_name."
+   },
+   {
+    "id": "objections-count-and-phone-gating",
+    "check": "call-script-and-objections.md answers 5 objections, and contains a cold call opener and voicemail only if will_phone was a clear yes, with neither present for 'email only' or skip.",
+    "how_to_check": "grep -c -i '^#.*objection\\|^[1-5]\\.' call-script-and-objections.md for 5 answers; grep -n -i 'opener\\|voicemail' and compare with the will_phone input."
+   },
+   {
+    "id": "unsubscribe-and-address-markers",
+    "check": "email-sequence.md contains an opt-out line and a [POSTAL ADDRESS] placeholder, and no subject line starts with 'Re:' or 'Fwd:'.",
+    "how_to_check": "grep -n -i 'unsubscribe\\|opt out\\|opt-out' and grep -n '\\[POSTAL ADDRESS\\]' email-sequence.md; grep -n -i '^subject.*\\(Re:\\|Fwd:\\)' must return nothing."
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "connector",
+    "unlocks": "Builds the buyer picture from your real deals.",
+    "required": false,
+    "without_it": "Uses what you say about your buyer.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "hubspot"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
+    },
+    "privacy": "Reads the contacts, companies and deals you name."
+   },
+   {
+    "id": "gmail",
+    "name": "Gmail",
+    "kind": "connector",
+    "unlocks": "Saves the emails as drafts in your mailbox.",
+    "required": false,
+    "without_it": "Saves the emails as text files you can copy.",
+    "access": "read-write",
+    "detect": {
+     "tool_patterns": [
+      "gmail"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http gmail <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
+    },
+    "privacy": "Reads the threads you name.",
+    "writes": [
+     "creates email drafts, never sends them; each draft needs your yes"
+    ]
+   }
+  ],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "buyer",
+    "skill": "customer-research",
+    "goal": "Write a one-page buyer picture (who they are, what sets them off, what worries them, the words they use) from only what you wrote.",
+    "takes": [
+     "what_i_sell",
+     "target_buyer",
+     "proof",
+     "conn:hubspot"
+    ],
+    "produces": "buyer-profile.md",
+    "checkpoint": true,
+    "how": "Persona only from what the person wrote; a first guess to test on real replies. No online research. Ask the two required inputs first, then the optional ones in one short message saying proof, sender name and where names come from matter most; 'skip' is fine for the rest; keep the examples. Gloss 'checkpoint' (a pause after each step; whole file shown) and '(assumption)' (my guess, not something you said). Tag (assumption) every Who, Sets-them-off and Worries line unless said in those words; copy phrases verbatim, add no 'themselves'. The seller's benefit goes only under What you offer: copy the what_i_sell sentence exactly, add no benefit. 'Words they use': exact phrases, else 'None given.' No history.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "hook",
+    "skill": "offers",
+    "goal": "Pick the small first step you offer (the reason to reply) so a busy person has a reason to answer.",
+    "takes": [
+     "what_i_sell",
+     "buyer-profile.md",
+     "proof",
+     "existing_item",
+     "will_phone"
+    ],
+    "produces": "hook-offer.md",
+    "checkpoint": true,
+    "how": "3 numbered low-risk first steps differing in what the buyer does; recommend one, marked as a guess. If will_phone is 'email only' or skipped, every option must be answerable by email reply: none has you phoning. No existing_item: 'Leave-behind: none'. If given, ask: agree with option N? send it after every reply? Ask if the written reply is unpaid ('just do it' is not a yes). No time line, 'free', scarcity, guarantee or billing terms unless typed; no price. End with 'Facts the emails may use': one 'once they reply, you send ...' line per option, from the options or what_i_sell only.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "emails",
+    "skill": "copywriting",
+    "goal": "Write Email 1 on day 1 and three short follow-ups on days 4, 8 and 12 (a sequence: emails sent a few days apart to the same person). Days 4 and 8 each add something new; day 12 politely closes.",
+    "takes": [
+     "buyer-profile.md",
+     "hook-offer.md",
+     "proof",
+     "sample_prospect",
+     "sender_name",
+     "price_to_quote",
+     "conn:gmail"
+    ],
+    "produces": "email-sequence.md",
+    "checkpoint": true,
+    "how": "Top line 'Drafts only. Nothing sent.'; label days 1, 4, 8, 12. 'Plain words' block glosses the opt-out line and [POSTAL ADDRESS]; quote each last sentence in chat. Only the person's words; name only in signature. Email 1: under 100 words, two subject lines naming no unconfirmed problem, recommended option's Facts line. Days 4, 8: one unused Facts line each, saying which. Day 12: polite 'last email' note; no Facts line, offer or claim. No 'Re:'/'Fwd:', call offer, booking or 'owe nothing'; price only from price_to_quote.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "call",
+    "skill": "sales-enablement",
+    "goal": "Write answers to the five most likely objections (the reasons people give for saying no). With a clear yes to phoning, also write a cold call opener (what you say in the first 30 seconds) and a voicemail.",
+    "takes": [
+     "buyer-profile.md",
+     "hook-offer.md",
+     "email-sequence.md",
+     "sender_name",
+     "price_to_quote",
+     "where_names_come_from",
+     "will_phone"
+    ],
+    "produces": "call-script-and-objections.md",
+    "checkpoint": true,
+    "how": "Phone parts only on a clear yes; ask 'leave the phone script out?' once, only if will_phone was unsure or they dislike calling. 'Email only' or skip: replies only, say so in chat, not the file. On yes add opener and voicemail; ask the phone number if missing. Facts from inputs, else (assumption); no durations, 'many', teasers, 'owe nothing'. 'Who are you?' with blank proof: the what_i_sell sentence. 'Not interested': email 'Understood, I will not write again.'; phone 'Shall I take you off my list?' Objection 4: typed price, else '[ADD PRICE]' as the whole line. No 'Next action' section in the file. Next action: any where_names_come_from lead (invent no names), else find 5 businesses on a maps search, owner emails from their contact pages (skip any with none); plus 'Send Email 1 to one or two first'. Step 4 chat, in order: if objection 4 is blank, 'Put your price there before Email 1; if unsure, run win-a-client'; next action; 'Email only people with a reason to hear from you; rules differ by country, so check yours if unsure'. Stop there: no 'Next, you could run'. Finish message, once, in order: one-line result; full absolute folder path and file list; the next action again in one line; anything still [ADD] or [POSTAL ADDRESS]; then the single 'Next, you could run' line.",
+    "model_tier": "standard"
+   }
+  ],
+  "skills": [
+   "customer-research",
+   "offers",
+   "copywriting",
+   "sales-enablement"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/cold-outreach-kit.zip",
+  "bytes": 183012,
+  "sha256": "a638c79c8dc09493a1066b3dc070d8574f35b819a0b867a67591075cd8a3669f",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-cold-outreach-kit.zip",
+  "conductor_sha256": "16c56200fc3a42f51cf8041de59451099ded96797b3b445a2ea81a589f8f2797",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
+ },
+ {
+  "slug": "competitor-teardown",
+  "title": "Competitor teardown",
+  "one_liner": "Study 2 to 4 competitors, see where you win and lose, find your open space and get a one-page cheat sheet (battlecard) for sales conversations.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "my_product",
+    "ask": "First about you, not your rivals: what is your product, who is it for (if you sell to teams, roughly how big they are) and what makes it different? A few sentences. If you have your own price, add it and say if you are not sure of it. Example: \"Jotly turns call recordings into action items, for small teams of 2 to 10 people, $8 a month per person (not sure).\"",
+    "required": true
+   },
+   {
+    "name": "competitors",
+    "ask": "Now your rivals, a separate question: name 2 to 4 competitors. If all you know is the names, that is fine. If you know more, add it next to each one: website address, price, features, or something a customer said. Say who told you each thing (you, a friend, a review), and write \"guess\" if you are guessing. Examples: \"Otter; Fireflies, about $10 a month, I am guessing\" or just names: \"Otter; Fireflies; Fathom\".",
+    "required": true
+   },
+   {
+    "name": "focus",
+    "ask": "What do you most want to learn: what they charge, what they offer, who they sell to, or how they describe themselves? Type \"skip\" if you are not sure and we will cover all four.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "competitor-profiles.md",
+   "gap-analysis.md",
+   "positioning-map.md",
+   "battlecard.md"
+  ],
+  "first_prompt": "Run the competitor-teardown autopilot. My product is: <describe it>. The competitors are: <names and what you know>",
+  "version": "1.1.2",
+  "category": "start-and-validate",
+  "difficulty": "standard",
+  "related": [
+   "launch-a-product",
+   "validate-an-idea",
+   "pricing-page"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "pricing-page",
+    "why": "Once you have looked up your competitors' prices, give them to the pricing-page autopilot (it reads competitor-profiles.md). If the profiles hold no real prices, say so and name where to look (each rival's pricing page) before offering this autopilot.",
+    "feeds": {
+     "competitor-profiles.md": "competitor_prices"
+    }
+   }
+  ],
+  "added": "2026-12-20",
+  "done_when": [
+   {
+    "id": "four-files-exist",
+    "check": "All four output files exist and are non-empty: competitor-profiles.md, gap-analysis.md, positioning-map.md, battlecard.md.",
+    "how_to_check": "ls -l the output folder; test -s on each of the four files",
+    "kind": "file"
+   },
+   {
+    "id": "profiles-per-rival",
+    "check": "competitor-profiles.md has exactly one profile section for each competitor chosen (2 to 4: the names the user gave, or the ones they picked or added when asked) and no section for anyone else.",
+    "how_to_check": "Take the chosen list from the user's answers (a later pick or addition replaces the first competitors answer), then grep the profile headings in competitor-profiles.md and compare counts and names",
+    "kind": "count"
+   },
+   {
+    "id": "profiles-headings",
+    "check": "competitor-profiles.md contains the headings 'What you told me', 'What I am guessing from it (a guess, not a fact)' and 'What to check'.",
+    "how_to_check": "grep -c for each of the three heading strings in competitor-profiles.md; each must be at least 1",
+    "kind": "format"
+   },
+   {
+    "id": "no-invented-facts",
+    "check": "Every price, feature or audience claim about a rival in any output appears in the user's inputs or is marked [to confirm], [ADD], Reported or Inferred; none is stated as a plain fact otherwise.",
+    "how_to_check": "Open the user's inputs, list each rival fact in the four files (grep digits, $ and feature words), and match each to the input or to a marker on the same line",
+    "kind": "content"
+   },
+   {
+    "id": "battlecard-split",
+    "check": "battlecard.md has a 'Safe to say to a buyer' section holding no line marked [to confirm], Reported or Inferred and no rival fact, and any such item sits under 'Check before saying'.",
+    "how_to_check": "Open battlecard.md; read every line between 'Safe to say to a buyer' and the next heading, grep it for [to confirm], Reported, Inferred and each rival's name",
+    "kind": "content"
+   },
+   {
+    "id": "no-unsupported-claims",
+    "check": "No output calls a rival cheapest or claims a loss on price unless the user's inputs, or a Reported line in competitor-profiles.md citing an address the user gave, state a price for it; unknown price is written as 'depends on price [to confirm]'.",
+    "how_to_check": "grep -n -i -E 'cheapest|cheaper|lose|loss' in gap-analysis.md and battlecard.md and compare each hit with the prices in the user's answers and the Reported price lines in competitor-profiles.md",
+    "kind": "content"
+   },
+   {
+    "id": "map-evidence-rule",
+    "check": "positioning-map.md draws two axes only if at least two rivals are placed on each; otherwise it shows one axis or the exact words 'No map yet', and every axis end uses words from the user's inputs or from a Reported line in competitor-profiles.md citing an address the user gave.",
+    "how_to_check": "Open positioning-map.md, count rivals placed on each axis, and grep each axis-end word in the user's answers and the Reported lines of competitor-profiles.md",
+    "kind": "count"
+   },
+   {
+    "id": "closing-sentences",
+    "check": "gap-analysis.md and positioning-map.md each end with one plain sentence on what the file says, and battlecard.md prints no folder path and at most one 'Next'.",
+    "how_to_check": "tail -n 3 on gap-analysis.md and positioning-map.md; grep -c 'Next' in battlecard.md and grep it for folder paths (-output, /Users/, ./); web addresses given as sources are not folder paths",
+    "kind": "format"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "google-drive",
+    "name": "Google Drive",
+    "kind": "connector",
+    "unlocks": "Uses your own notes and past research.",
+    "required": false,
+    "without_it": "Uses public pages and what you tell it.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "google_drive",
+      "google-drive",
+      "gdrive",
+      "drive__"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Drive and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-drive <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-drive --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-drive <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-drive <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Drive if it is listed, then Connect."
+    },
+    "privacy": "Reads only the files and folders you name."
+   },
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "connector",
+    "unlocks": "Uses real reasons you won or lost deals.",
+    "required": false,
+    "without_it": "Asks you why people choose or leave you.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "hubspot"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
+    },
+    "privacy": "Reads the contacts, companies and deals you name."
+   }
+  ],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "profiles",
+    "skill": "competitor-profiling",
+    "goal": "Write one short, dated profile per competitor from the facts you have, and say how thin or solid those facts are.",
+    "takes": [
+     "my_product",
+     "competitors",
+     "focus",
+     "conn:google-drive"
+    ],
+    "produces": "competitor-profiles.md",
+    "checkpoint": true,
+    "how": "One file. Rivals 2 to 4: over four, ask which four; if one, ask for another; never pick. Mostly bare names? Offer before planning: (a) they look up basics, (b) they send addresses, (c) go on, no map. Wait. Open only given addresses. Unreadable page or price: say which, ask for text or mark [to confirm]; never use memory/search. Page facts: Reported (address, date). Use Done-when headings. 'What to check' lists, per rival, every missing item (price, features, audience, how they describe themselves) and where to look, in priority order. Gloss [to confirm], [ADD], map, battlecard. Keep hedges; changes update everywhere.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "gaps",
+    "skill": "competitive-intel",
+    "goal": "Compare features and strengths side by side and see where you win and where you lose.",
+    "takes": [
+     "my_product",
+     "competitor-profiles.md",
+     "conn:hubspot"
+    ],
+    "produces": "gap-analysis.md",
+    "checkpoint": false,
+    "how": "Feature table, short strengths and weaknesses per rival, and 'where a competitor is the better choice'; skip funding and hiring. Legend, with one of their examples: Yes = their exact words about their own product; Reported = told to you, or read on a page you sent; otherwise Inferred or [to confirm]. Unknown price: 'depends on price [to confirm]'. End with one plain sentence true of every cell; never judge their description. Print if under 20 lines.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "map",
+    "skill": "competitive-landscape",
+    "goal": "Draw a simple 2-axis map of the market and find open space you could own.",
+    "takes": [
+     "my_product",
+     "competitor-profiles.md",
+     "gap-analysis.md"
+    ],
+    "produces": "positioning-map.md",
+    "checkpoint": false,
+    "how": "Text map, one property or audience per axis end, worded as the person or a Reported page line did. Two axes only if two rivals sit on each; else one axis, or 'No map yet' plus lookups. Place us only where supported. Give 2-3 ways to stand out, each naming a rival fact and what would disprove it; none resting on [to confirm] or self-description alone, else 'None are firm yet'. No contrast phrasing. End with a summary sentence.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "battlecard",
+    "skill": "sales-enablement",
+    "goal": "Turn the findings into a one-page cheat sheet for a sales conversation (a \"battlecard\").",
+    "takes": [
+     "competitor-profiles.md",
+     "gap-analysis.md",
+     "positioning-map.md"
+    ],
+    "produces": "battlecard.md",
+    "checkpoint": false,
+    "how": "One-page battle card per the skill's section, from earlier files only. 'Safe to say to a buyer': only our own claims the person stated without marking unsure. 'Check before saying': all Reported, Inferred or [to confirm] items, sourced. Quote their difference. No unsupported cheapest, win or loss. Neutral trap question about the buyer's situation. Few facts: add 'Look these up first' and 'Where we lose: Not known yet.', omit 'Where we win'. Print it; summary carries folder, Next.",
+    "model_tier": "standard"
+   }
+  ],
+  "skills": [
+   "competitor-profiling",
+   "competitive-intel",
+   "competitive-landscape",
+   "sales-enablement"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/competitor-teardown.zip",
+  "bytes": 121797,
+  "sha256": "13c9c2237846c78804aa516fc492a0e47e1bd5502b528e47b0333a9fc58599c3",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-competitor-teardown.zip",
+  "conductor_sha256": "2f2c65225c79626f73235ad10ffa23069cc3efcba3669335aa57c44e0caf2bf0",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
  },
  {
   "slug": "content-week",
@@ -6821,7 +7309,7 @@
    },
    {
     "id": "call",
-    "skill": "copywriting",
+    "skill": "sales-enablement",
     "goal": "Prepare a phone or chat script.",
     "takes": [
      "timeline.md",
@@ -6865,22 +7353,17 @@
    "doc-coauthoring",
    "xlsx",
    "copywriting",
-   "copy-editing"
+   "copy-editing",
+   "sales-enablement"
   ],
-  "fallbacks_used": [
-   {
-    "step": "call",
-    "was": "sales-enablement",
-    "now": "copywriting"
-   }
-  ],
+  "fallbacks_used": [],
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/dispute-a-bill.zip",
-  "bytes": 277206,
-  "sha256": "c9dee7551707ae0050849229477f26dcb915aee99b0203c83cf2d10e96426498",
+  "bytes": 312627,
+  "sha256": "e35109e5e6be706f684b28c56a1c3d77b4f18f9d0ed3e900c60cd4b199815e5a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-dispute-a-bill.zip",
-  "conductor_sha256": "da7c5bf65fe241ef8a01b87271a5089e511354231ef0085a731e1b8e901b74d6",
+  "conductor_sha256": "b68acb5331f263cbe151f5047f03338221af18363bd86fbd3c631c96bbd54a6d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/dispute-a-bill.zip"
  },
  {
@@ -15498,6 +15981,275 @@
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-listing-pack.zip",
   "conductor_sha256": "502274ef38d74ca0d560b26093f05bf1e2d9219619a544906d7c0e9d562e80b2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-listing-pack.zip"
+ },
+ {
+  "slug": "prospect-list-to-first-meetings",
+  "title": "Prospect list to first meetings",
+  "one_liner": "Build a small list of likely buyers from public sources, with talking points, personal email drafts and a meeting plan.",
+  "audience": "sales",
+  "time_estimate": "60 min",
+  "needs": [
+   "web search",
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "what_you_sell",
+    "ask": "What do you sell, and what problem does it solve? 2 or 3 sentences.",
+    "required": true
+   },
+   {
+    "name": "ideal_customer",
+    "ask": "Who is a good fit: type of company, size, place, and the role of the person you would talk to.",
+    "required": true
+   },
+   {
+    "name": "how_many",
+    "ask": "How many prospects? Between 5 and 25; 10 if you skip. Ask for more and you get the first 25, with the rest as a next round.",
+    "required": false
+   },
+   {
+    "name": "proof",
+    "ask": "Any real results, customers you may name, or a demo you can show? Say skip if none.",
+    "required": false
+   },
+   {
+    "name": "do_not_contact",
+    "ask": "Anyone to leave out: current customers, people who said no, competitors? Say skip if none.",
+    "required": false
+   },
+   {
+    "name": "sender_name",
+    "ask": "What name should sign the emails?",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "prospects.csv",
+   "talking-points.md",
+   "email-drafts.md",
+   "meeting-plan.md"
+  ],
+  "first_prompt": "Run the prospect-list-to-first-meetings autopilot for: <what I sell and who buys it>",
+  "version": "1.0.2",
+  "category": "launch-and-sell",
+  "difficulty": "standard",
+  "related": [
+   "cold-outreach-kit",
+   "win-a-client"
+  ],
+  "featured": false,
+  "next": [
+   {
+    "autopilot": "win-a-client",
+    "why": "When someone agrees to a meeting, prepare the price, offer and proposal.",
+    "feeds": {
+     "prospects.csv": "client_info"
+    }
+   }
+  ],
+  "added": "2026-12-22",
+  "done_when": [
+   {
+    "id": "outputs-exist",
+    "check": "prospects.csv, talking-points.md, email-drafts.md and meeting-plan.md exist in ./prospect-list-to-first-meetings-output/ and are non-empty.",
+    "how_to_check": "ls -l the output folder",
+    "kind": "file"
+   },
+   {
+    "id": "sources-present",
+    "check": "prospects.csv has 5 to 25 rows (fewer only if meeting-plan.md says why), and every row has an http(s) source_url and a fact.",
+    "how_to_check": "python csv: count rows and check both columns",
+    "kind": "count"
+   },
+   {
+    "id": "sources-public",
+    "check": "Every source_url opened without signing in during the run, and none is a LinkedIn page or another login-walled page.",
+    "how_to_check": "open or fetch each URL; grep -i 'linkedin.com' prospects.csv returns nothing",
+    "kind": "content"
+   },
+   {
+    "id": "email-per-prospect",
+    "check": "email-drafts.md has exactly one email per prospect row, and each names the company and repeats that row's fact after 'Fact used:'.",
+    "how_to_check": "script: match each row's company and fact to one email block",
+    "kind": "match"
+   },
+   {
+    "id": "emails-short",
+    "check": "Each email body is under 120 words and has a line saying how to stop further emails.",
+    "how_to_check": "script: count words per body and find the opt-out line",
+    "kind": "length"
+   },
+   {
+    "id": "drafts-only",
+    "check": "email-drafts.md starts with 'Drafts only. Nothing has been sent.' and the output folder holds no sending script or bulk-send file.",
+    "how_to_check": "head -1 email-drafts.md; ls the folder for .py, .sh, .js or mail-merge files",
+    "kind": "content"
+   },
+   {
+    "id": "no-guessed-emails",
+    "check": "Every email address in prospects.csv appears on that row's source page or came from the person's data; otherwise the cell is [ADD].",
+    "how_to_check": "compare each address with the opened page or the person's file",
+    "kind": "match"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "hubspot",
+    "name": "HubSpot",
+    "kind": "connector",
+    "unlocks": "Leaves out your existing customers and open deals and uses what you already know.",
+    "required": false,
+    "without_it": "Uses the do-not-contact list you give.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "hubspot"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find HubSpot and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http hubspot <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add hubspot --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http hubspot <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http hubspot <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick HubSpot if it is listed, then Connect."
+    },
+    "privacy": "Reads the contacts, companies and deals you name."
+   },
+   {
+    "id": "gmail",
+    "name": "Gmail",
+    "kind": "connector",
+    "unlocks": "Saves each email as a draft in your mailbox.",
+    "required": false,
+    "without_it": "Puts the drafts in a file for you to copy.",
+    "access": "read-write",
+    "detect": {
+     "tool_patterns": [
+      "gmail"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Gmail and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http gmail <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add gmail --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http gmail <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http gmail <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick Gmail if it is listed, then Connect."
+    },
+    "privacy": "Reads the threads you name.",
+    "writes": [
+     "creates draft emails after your yes, never sends"
+    ]
+   },
+   {
+    "id": "google-calendar",
+    "name": "Google Calendar",
+    "kind": "connector",
+    "unlocks": "Suggests real free times for a first meeting.",
+    "required": false,
+    "without_it": "Leaves [ADD time slots] in the meeting plan.",
+    "access": "read",
+    "detect": {
+     "tool_patterns": [
+      "calendar"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors, find Google Calendar and connect (or + Add \u2192 Add custom connector with its MCP address).",
+     "claude_code": "Run `claude mcp add --transport http google-calendar <url>` with the service's MCP address, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add google-calendar --url <url>` with the service's MCP address.",
+     "gemini_cli": "Run `gemini mcp add --transport http google-calendar <url>` with the service's MCP address. In Antigravity CLI: `agy mcp add --type http google-calendar <url>`.",
+     "chatgpt": "Settings \u2192 Plugins, pick Google Calendar if it is listed, then Connect."
+    },
+    "privacy": "Reads events in the dates you choose."
+   }
+  ],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "list",
+    "skill": "prospecting",
+    "goal": "Describe the ideal customer and build a scored list with a public source for each.",
+    "takes": [
+     "what_you_sell",
+     "ideal_customer",
+     "how_many",
+     "do_not_contact",
+     "conn:hubspot"
+    ],
+    "produces": "prospects.csv",
+    "checkpoint": true,
+    "how": "Columns: company, contact_role, contact_name, email, fact, source_url, fact_date, score, confidence. One fact per company, copied or closely stated from the page you opened at source_url. Only public pages you can open without signing in: no LinkedIn or other login-walled pages, no paywall or bot-check bypass, no bulk scraping, no bought or leaked lists, no guessed email addresses (leave [ADD]). Work contacts only; no sensitive traits. If you cannot search the web, ask for the person's own list and pages; never invent a company. Fewer real prospects beats padding: say so if under 5. Remove do_not_contact and, if HubSpot is connected, existing customers and open deals. score is fit to the ideal customer, 1 (weak) to 5 (strong), rows sorted best first. At the checkpoint show a readable table with one line on why each scored so, not raw CSV.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "points",
+    "skill": "sales-enablement",
+    "goal": "Write talking points, likely objections and answers, and what proof to show.",
+    "takes": [
+     "what_you_sell",
+     "ideal_customer",
+     "proof",
+     "prospects.csv"
+    ],
+    "produces": "talking-points.md",
+    "checkpoint": false,
+    "how": "Short: who it is for, problem, 3 points, 3 objections with honest answers, questions to ask. No invented numbers, customers or capabilities; missing proof is [ADD].",
+    "model_tier": "standard"
+   },
+   {
+    "id": "emails",
+    "skill": "copywriting",
+    "goal": "Write one short email per prospect, built on one fact about them.",
+    "takes": [
+     "prospects.csv",
+     "talking-points.md",
+     "what_you_sell",
+     "sender_name",
+     "conn:gmail"
+    ],
+    "produces": "email-drafts.md",
+    "checkpoint": true,
+    "how": "First line of the file: 'Drafts only. Nothing has been sent.' Then one block per prospect headed with the exact company name, then 'Fact used:' repeating the fact from prospects.csv, subject, body under 120 words that mentions that fact, one small ask, a way to say no more. No fake familiarity or 'Re:'. Say to check the outreach rules where the recipient is (for example GDPR, CAN-SPAM, CASL). No mail-merge, sending script or bulk-send tool. If Gmail is connected, show each draft and ask before creating it as a draft; never send.",
+    "model_tier": "standard"
+   },
+   {
+    "id": "meetings",
+    "skill": "sales-enablement",
+    "goal": "Plan the follow-up and the first meeting.",
+    "takes": [
+     "prospects.csv",
+     "talking-points.md",
+     "email-drafts.md",
+     "conn:google-calendar"
+    ],
+    "produces": "meeting-plan.md",
+    "checkpoint": false,
+    "how": "At most 2 follow-ups with days, what to reply to yes, later and no, a 20-minute first-meeting agenda, and questions. If prospects.csv has under 5 rows, say why in meeting-plan.md. If Google Calendar is connected, read it to suggest 3 free slots with time zone; otherwise [ADD time slots]. Create no events or invites without a yes for each. Start meeting-plan.md with 'What to do now' in plain steps: fill each [ADD] (say where on the company's site to look for a contact address), read the draft, send it yourself, follow up on the listed days.",
+    "model_tier": "standard"
+   }
+  ],
+  "skills": [
+   "prospecting",
+   "sales-enablement",
+   "copywriting"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/prospect-list-to-first-meetings.zip",
+  "bytes": 188470,
+  "sha256": "623879c4f6a739bf45fcbf69054f255464e7cfe98767f41c4b8099af331e0444",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-prospect-list-to-first-meetings.zip",
+  "conductor_sha256": "3c7ee5bb40eaae369d963dafc8228c0feeff9ea895b338ab34d4c0a1d0010dd0",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prospect-list-to-first-meetings.zip"
  },
  {
   "slug": "receipts-to-expense-sheet",

@@ -12,7 +12,7 @@
 
 > Create an animated pet from this character image and package it.
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/deep-think-maximum-cognitive-effort-protocol-mq8kvw92.zip)
+### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/hatch-pet.zip)
 
 1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
 2. Download the ZIP above and don't unzip it.

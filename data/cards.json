@@ -225,8 +225,7 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "1b84e3d487f982700ab69fab1cf945fa785bf4a4266e8946e47401b1fe5ebc6c",
-  "stale": true
+  "source_hash": "1b84e3d487f982700ab69fab1cf945fa785bf4a4266e8946e47401b1fe5ebc6c"
  },
  {
   "name": "linkedin-profile-optimizer",
@@ -250,8 +249,7 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "9898051a4a54ddeb82115778e4dfe24dbf226a6457dcb7be6c94bddca15479d5",
-  "stale": true
+  "source_hash": "9898051a4a54ddeb82115778e4dfe24dbf226a6457dcb7be6c94bddca15479d5"
  },
  {
   "name": "resume-tailor",
@@ -263,8 +261,7 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "96853a389e2043cd3cc46667b89576cd3755bbef2c72ebeafc486230609b0981",
-  "stale": true
+  "source_hash": "96853a389e2043cd3cc46667b89576cd3755bbef2c72ebeafc486230609b0981"
  },
  {
   "name": "interview-prep-generator",
@@ -737,16 +734,15 @@
  },
  {
   "name": "emil-design-eng",
-  "one_liner": "Build and polish UI motion and the invisible details that make an interface feel great",
-  "who_its_for": "See the description",
-  "try_this": "Use the emil-design-eng skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Adds or polishes one piece of interface motion, with the reasoning.",
+  "who_its_for": "Web designers and developers",
+  "try_this": "Make this dropdown feel better when it opens.",
+  "you_get": "Animation code with a one-line reason for each choice.",
   "needs": [
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb",
-  "auto": true
+  "source_hash": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb"
  },
  {
   "name": "visual-design-foundations",
@@ -902,8 +898,7 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "1650be47cd94e0c81cffda1f70997888f7854914c5007632c564ca1996cb89f0",
-  "stale": true
+  "source_hash": "1650be47cd94e0c81cffda1f70997888f7854914c5007632c564ca1996cb89f0"
  },
  {
   "name": "canvas-design",
@@ -927,8 +922,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "9f2bcfe67110632119406acc2582a13a7c3d5e04f92cb71f6c67edac2bae7ed1",
-  "stale": true
+  "source_hash": "1e24c9e028398f5c387f677482b90e876cc8e3e667482e5ea97b48f5bbd90de5"
  },
  {
   "name": "mobile-native",
@@ -940,8 +934,7 @@
    "code execution"
   ],
   "level": "engineer",
-  "source_hash": "153a52f33f1dbe992404a05139616fb9e1c227fee4e81d5a0513780a5caf0331",
-  "stale": true
+  "source_hash": "eae237a933b6d8e7675603c93f352e61375f00d2eadf53a7c02733a9f8417a7e"
  },
  {
   "name": "design-shotgun",
@@ -977,21 +970,19 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "97787d927e1b5a24a8bf49b7ab8e87245600e6a5c13396cede61a77153ccf377",
-  "stale": true
+  "source_hash": "97787d927e1b5a24a8bf49b7ab8e87245600e6a5c13396cede61a77153ccf377"
  },
  {
   "name": "web-component-design",
-  "one_liner": "Master React, Vue, and Svelte component patterns including CSS-in-JS, composition strategies, and reusable component architecture",
-  "who_its_for": "See the description",
-  "try_this": "Use the web-component-design skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Shows patterns for building reusable screen parts in React, Vue or Svelte.",
+  "who_its_for": "Developers building a shared set of interface parts",
+  "try_this": "Design a reusable select component with a clean, accessible API.",
+  "you_get": "Component design and code using proven patterns.",
   "needs": [
    "code execution"
   ],
-  "level": "intermediate",
-  "source_hash": "808291d6d9a174fb8d90dccbb706463420a396ac0a2412affae61512611c4442",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "808291d6d9a174fb8d90dccbb706463420a396ac0a2412affae61512611c4442"
  },
  {
   "name": "mobile-ios-design",
@@ -1031,16 +1022,15 @@
  },
  {
   "name": "design-motion",
-  "one_liner": "Design motion: animate UI in code, or loop an approved design as MP4/GIF",
-  "who_its_for": "See the description",
-  "try_this": "Use the design-motion skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Turns a finished design into a looping animation, video or GIF.",
+  "who_its_for": "Designers and developers showing off a design",
+  "try_this": "Animate this design into a seamless looping video: <design file>",
+  "you_get": "A looping animation that keeps your design exactly as approved.",
   "needs": [
-   "code execution"
+   "a terminal"
   ],
-  "level": "intermediate",
-  "source_hash": "34d63cecc6caa337df89f4d66cf15c8328ba34536e522cf3fa1a6a1117a59d1e",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "34d63cecc6caa337df89f4d66cf15c8328ba34536e522cf3fa1a6a1117a59d1e"
  },
  {
   "name": "frontend-design",
@@ -1148,8 +1138,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "84db5f13249ae075b1dd1877efb45ebcfd70207d5aad7b5257cf5d16d7a87593",
-  "stale": true
+  "source_hash": "84db5f13249ae075b1dd1877efb45ebcfd70207d5aad7b5257cf5d16d7a87593"
  },
  {
   "name": "canary",
@@ -1173,7 +1162,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "94f839ed9ffbbf7bfb80e4b7b9158b3db0c6a64a4ef3626f2ba4aae1017e5836"
+  "source_hash": "94f839ed9ffbbf7bfb80e4b7b9158b3db0c6a64a4ef3626f2ba4aae1017e5836",
+  "stale": true
  },
  {
   "name": "kubernetes-patterns",
@@ -2127,18 +2117,6 @@
   "source_hash": "475d3c462eaa7475cba34da991f0ecd4596abb2502309c385cd5fd5deb3ba0c9"
  },
  {
-  "name": "site-architecture",
-  "one_liner": "Plan the pages, menus and links of a website.",
-  "who_its_for": "Website owners and marketers",
-  "try_this": "Plan the site structure for <my website> with the pages I need.",
-  "you_get": "A page hierarchy, navigation and URL plan.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "0c71871aea12689012b4d85aaaf24a4752d3f0e985603c4992d5c0bf0fce57ea"
- },
- {
   "name": "copywriting",
   "one_liner": "Write or rewrite website copy such as homepage, landing and pricing pages.",
   "who_its_for": "Founders and marketers writing web pages",
@@ -2161,18 +2139,6 @@
   ],
   "level": "intermediate",
   "source_hash": "36a9ecf77c664c3bcf55be48c83d453c69a99478b1c55925418606ded71cec7a"
- },
- {
-  "name": "reverse-engineer-marketing",
-  "one_liner": "Work out how another company grew and what you can copy.",
-  "who_its_for": "Marketers and founders researching competitors",
-  "try_this": "Research how <company> grew and what I can learn from it.",
-  "you_get": "A dated timeline of their moves with lessons to copy.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "94d6c05325429d4de25397c634ba2146652b53e8bf06b22ec982d16462967f33"
  },
  {
   "name": "image",
@@ -2259,30 +2225,6 @@
   "source_hash": "46edbabdf67b663e59d8fa283b4aeb0f3cbff99b0216ae52aa6fd607477faadf"
  },
  {
-  "name": "free-tools",
-  "one_liner": "Plan a free calculator or tool that attracts leads, and whether it is worth building.",
-  "who_its_for": "Marketers and founders",
-  "try_this": "Is a free <type> calculator a good marketing tool for <my business>? Help me plan one.",
-  "you_get": "A recommendation and a plan for the free tool.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "cf89ce128533b0029bcb99270b2e7c9ed13746e11dfd7abb572f9667b2818040"
- },
- {
-  "name": "co-marketing",
-  "one_liner": "Find marketing partners and plan joint campaigns with them.",
-  "who_its_for": "Marketers and partnership managers",
-  "try_this": "Help me pick co-marketing partners for <my product> and plan a joint campaign.",
-  "you_get": "A partner shortlist idea and a campaign plan with who does what.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "906c48e61f49c7c94e4e0c3bfdad9556c31b8c9312b55bb762df393dfa205adc"
- },
- {
   "name": "attribution",
   "one_liner": "Work out which marketing channels really bring in revenue.",
   "who_its_for": "Marketers and founders tracking results",
@@ -2293,19 +2235,6 @@
   ],
   "level": "intermediate",
   "source_hash": "b5614362ac19f5ab3594da1ab85c2ded9601fa932f465b84bb423c1d4a3597a0"
- },
- {
-  "name": "aso",
-  "one_liner": "When the user wants to audit or optimize an App Store or Google Play listing…",
-  "who_its_for": "See the description",
-  "try_this": "Use the aso skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "6ac626df25669b4072244e067c197eda372635d6352e6206809bc5b135e28a15",
-  "auto": true
  },
  {
   "name": "pricing",
@@ -2330,6 +2259,18 @@
   ],
   "level": "beginner",
   "source_hash": "d5de835c90e65c9fc117508760ca6df5d8d0ab546ffe6933beab089c944ba71c"
+ },
+ {
+  "name": "sales-enablement",
+  "one_liner": "Create sales materials like one-pagers, objection answers and demo scripts.",
+  "who_its_for": "Sales reps and founders",
+  "try_this": "Write objection-handling answers and a one-pager for <my product>.",
+  "you_get": "Sales collateral ready to use.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "7838eddbccf1daa1514a0507c0523399b6d1f95f8634c708fc53d84a4e9e9b2f"
  },
  {
   "name": "ad-creative",
@@ -2378,6 +2319,54 @@
   ],
   "level": "intermediate",
   "source_hash": "508776db317fa6f79ddb4aff5d877bd5768afe1d6ea9a7d5f410b89f15ab5056"
+ },
+ {
+  "name": "emails",
+  "one_liner": "Plans and writes automatic email series, such as welcome and win-back.",
+  "who_its_for": "Founders and marketers with an email list",
+  "try_this": "Write a welcome email series for new sign-ups to <my product>.",
+  "you_get": "An email sequence with timing, subject lines and copy.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "55ad75cc551d37f1d22e809e4dfb77e85b9888b5ae348baf988ef305a777ef0c"
+ },
+ {
+  "name": "landing",
+  "one_liner": "Builds a single animated web page for your product from a description.",
+  "who_its_for": "People launching a product or event",
+  "try_this": "Make a landing page for <my product> aimed at <audience>.",
+  "you_get": "One web page file with design and scroll effects.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "a419adc48bb4b8f5b4488eea14bf97e949edca0f30112789a4e2e49d9909fb83"
+ },
+ {
+  "name": "postmortem",
+  "one_liner": "Works out why something failed, without blame, and what to change.",
+  "who_its_for": "Founders and team leads",
+  "try_this": "Run a post-mortem on our missed launch: <what happened>",
+  "you_get": "Root causes and a list of changes with owners.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "5d4072ed68a3a793636c45dacd78c012813115a08260e5fc903c0f9ffc43d6a6"
+ },
+ {
+  "name": "content-engine",
+  "one_liner": "Turns one source into posts shaped for each platform, in your voice.",
+  "who_its_for": "Creators and marketers",
+  "try_this": "Turn this article into posts for LinkedIn and X: <paste>",
+  "you_get": "Posts, threads or scripts adapted to each platform.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "a1ccc0ecfe30ae53db26a73159a80ecad8c63a6a96c461a297789d889bf9ad2c"
  },
  {
   "name": "slack-gif-creator",
@@ -2624,8 +2613,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "b864d35ea336547219533b3b44636fd4da8541f751abec0f0e9c2f3a547408bc",
-  "stale": true
+  "source_hash": "55d931c558317a31023aacc0d059d39cd3753e7a68b527cb08baa39c9554ad0b"
  },
  {
   "name": "wear-compose-m3",
@@ -2721,8 +2709,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "ffc2f902904290130ac932cbbdebd01af986ca2302d7102aed1b0c807f16cffe",
-  "stale": true
+  "source_hash": "ffc2f902904290130ac932cbbdebd01af986ca2302d7102aed1b0c807f16cffe"
  },
  {
   "name": "android-for-cars-parked-apps",
@@ -2758,8 +2745,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "129f2af7d76e6175ff8c1d15e549e7dc29388cf12d010722484813f907589333",
-  "stale": true
+  "source_hash": "129f2af7d76e6175ff8c1d15e549e7dc29388cf12d010722484813f907589333"
  },
  {
   "name": "ios-clean",
@@ -2771,8 +2757,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "89d34008ab19c199448f1c5049f75cbee1dc50e9451737832195ad229db1c8bf",
-  "stale": true
+  "source_hash": "89d34008ab19c199448f1c5049f75cbee1dc50e9451737832195ad229db1c8bf"
  },
  {
   "name": "expo-app-clip",
@@ -3016,8 +3001,7 @@
    "a connected app: PayPal"
   ],
   "level": "engineer",
-  "source_hash": "166aa5f9f7bfeb95dc07e403a593108194184a9ae03a48da402fb02f50136457",
-  "stale": true
+  "source_hash": "166aa5f9f7bfeb95dc07e403a593108194184a9ae03a48da402fb02f50136457"
  },
  {
   "name": "cto-advisor",
@@ -3514,16 +3498,15 @@
  },
  {
   "name": "uncertainty-and-units",
-  "one_liner": "Tracks physical units and propagates measurement uncertainty in scientific calculations using pint and uncertainties",
-  "who_its_for": "See the description",
-  "try_this": "Use the uncertainty-and-units skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Checks units and works out how uncertain a measured result is.",
+  "who_its_for": "Scientists, engineers and students doing lab calculations",
+  "try_this": "Check the units and uncertainty in this calculation: <paste>",
+  "you_get": "A checked result with units and a clearly stated uncertainty.",
   "needs": [
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "caaafa079a4eaac6012717bcf705dec0417b5434f5dbd1af934a3a36ad375722",
-  "auto": true
+  "source_hash": "caaafa079a4eaac6012717bcf705dec0417b5434f5dbd1af934a3a36ad375722"
  },
  {
   "name": "benchling-integration",
@@ -3620,8 +3603,7 @@
    "some sources may need keys"
   ],
   "level": "intermediate",
-  "source_hash": "2cdffddbae27fc4db63b7bcdcea79f109ac1b4d5a97e6e2aa969c0bccf12ed5c",
-  "stale": true
+  "source_hash": "2cdffddbae27fc4db63b7bcdcea79f109ac1b4d5a97e6e2aa969c0bccf12ed5c"
  },
  {
   "name": "security-and-hardening",
@@ -4152,8 +4134,7 @@
    "code execution"
   ],
   "level": "beginner",
-  "source_hash": "9ab030cb8958e21f143e845a03bcd59350e36ed246b638a0dccf855055b4e78d",
-  "stale": true
+  "source_hash": "9ab030cb8958e21f143e845a03bcd59350e36ed246b638a0dccf855055b4e78d"
  },
  {
   "name": "content-humanizer",

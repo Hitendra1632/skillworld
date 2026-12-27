@@ -1,16 +1,16 @@
 # design-motion
 
-**Design motion: animate UI in code, or loop an approved design as MP4/GIF**
+**Turns a finished design into a looping animation, video or GIF.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Designers and developers showing off a design
+- **You get:** A looping animation that keeps your design exactly as approved.
+- **Needs:** a terminal
+- **Level:** engineer
 - **Score:** 85.3/100
 
 **Try this in Claude:**
 
-> Use the design-motion skill to help me with: <your task>
+> Animate this design into a seamless looping video: <design file>
 
 For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 

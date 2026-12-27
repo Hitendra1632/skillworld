@@ -592,6 +592,193 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-engine-workflow.zip"
  },
  {
+  "slug": "first-ten-customers",
+  "title": "First ten customers",
+  "one_liner": "Find your first ten paying customers: who to target, what to offer, outreach messages, call questions, proposals and a weekly pipeline review.",
+  "audience": "founder",
+  "duration": "3 weeks, about 30 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "product",
+    "ask": "What do you sell, and what problem does it solve?",
+    "required": true
+   },
+   {
+    "name": "price_idea",
+    "ask": "Roughly what do you plan to charge?",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the first-ten-customers workflow for: <describe what I sell>",
+  "version": "1.0.1",
+  "stages": [
+   {
+    "id": "buyer",
+    "title": "Pick who to go after",
+    "goal": "Describe the ideal first customer in plain terms.",
+    "run": [
+     {
+      "skill": "product-marketing",
+      "goal": "Describe the product and positioning in a page."
+     },
+     {
+      "skill": "customer-research",
+      "goal": "Describe the ideal first customer."
+     },
+     {
+      "skill": "interview-me",
+      "goal": "Sharpen the buyer description with the person."
+     }
+    ],
+    "saves": [
+     "buyer.md"
+    ]
+   },
+   {
+    "id": "offer",
+    "title": "Make the offer",
+    "parallel": true,
+    "run": [
+     {
+      "skill": "offers"
+     },
+     {
+      "skill": "pricing",
+      "goal": "Pricing for a product or service that has no customers yet."
+     }
+    ],
+    "saves": [
+     "offer.md",
+     "pricing.md"
+    ],
+    "gate": {
+     "ask": "Happy with this offer, or rework it?",
+     "options": {
+      "happy": "outreach-kit",
+      "rework": "offer"
+     }
+    }
+   },
+   {
+    "id": "outreach-kit",
+    "title": "Outreach kit",
+    "goal": "Messages the person sends themselves.",
+    "parallel": true,
+    "run": [
+     {
+      "skill": "copywriting",
+      "goal": "Write cold and warm outreach messages and follow-ups."
+     },
+     {
+      "skill": "sales-enablement",
+      "goal": "One-page sales sheet and call script."
+     },
+     {
+      "skill": "lead-magnets",
+      "goal": "One simple lead magnet idea."
+     }
+    ],
+    "saves": [
+     "outreach.md",
+     "sales-sheet.md",
+     "lead-magnet.md"
+    ]
+   },
+   {
+    "id": "discovery",
+    "title": "Prepare discovery calls",
+    "run": [
+     {
+      "skill": "customer-research",
+      "goal": "Write the discovery call questions for the buyer in buyer.md. Output is a file of questions, not an interview."
+     }
+    ],
+    "saves": [
+     "call-questions.md"
+    ]
+   },
+   {
+    "id": "proposal",
+    "title": "Proposal when a lead is ready",
+    "run": [
+     {
+      "autopilot": "win-a-client"
+     }
+    ],
+    "saves": [
+     "proposal.md"
+    ],
+    "gate": {
+     "ask": "Another lead to write for, or move on to the weekly review?",
+     "options": {
+      "another": "proposal",
+      "review": "pipeline-review"
+     }
+    }
+   },
+   {
+    "id": "pipeline-review",
+    "title": "Every week: pipeline review",
+    "repeat": "weekly",
+    "run": [
+     {
+      "skill": "prospecting",
+      "goal": "Review the list of leads already gathered: re-check each against the buyer in buyer.md, update its stage and priority, drop dead ones and name its next action. Work from the person's list; do not source new contacts, scrape or send anything."
+     }
+    ],
+    "saves": [
+     "pipeline-review.md"
+    ]
+   }
+  ],
+  "autopilots": [
+   "win-a-client"
+  ],
+  "skills": [
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "product-marketing",
+   "interview-me",
+   "copywriting",
+   "sales-enablement",
+   "lead-magnets",
+   "prospecting"
+  ],
+  "install_items": [
+   "autopilots/autopilot-win-a-client",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "product-marketing",
+   "interview-me",
+   "copywriting",
+   "sales-enablement",
+   "lead-magnets",
+   "prospecting"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": true,
+  "sensitive": true,
+  "zip_file": "dist/flows/first-ten-customers-workflow.zip",
+  "bytes": 526530,
+  "sha256": "1e95b786b2ca925f7abcd07fd9b1f7aef70f52b7ef85e6536f451a5f0e5d4151",
+  "conductor_zip": "dist/flows/conductors/flow-first-ten-customers.zip",
+  "conductor_sha256": "f51e579571f2e7d39a9296d9bfde83bd7e4888d8cd5f3904b282288fb23bb691",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/first-ten-customers-workflow.zip"
+ },
+ {
   "slug": "freelance-launch",
   "title": "Freelance launch",
   "one_liner": "Set up a freelance business: a clear profile and portfolio, a brand, your prices and contract basics, and a weekly routine to win clients.",
@@ -1134,6 +1321,287 @@
   "conductor_zip": "dist/flows/conductors/flow-idea-to-shipped-app.zip",
   "conductor_sha256": "d7d6051ef2d9eb11e0db323b20663bb9f0549223a855867625a6d9fdd54548cb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-shipped-app-workflow.zip"
+ },
+ {
+  "slug": "launch-and-sell-end-to-end",
+  "title": "Launch and sell, end to end",
+  "one_liner": "Take a product from launch plan and pricing through legal drafts, outreach, winning a client and a case study.",
+  "audience": "founder",
+  "duration": "3 weeks, about 45 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "product_brief",
+    "ask": "What does your product do, who is it for, and how far along is it?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the launch-and-sell-end-to-end workflow for: <describe my product>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "launch-a-product",
+    "title": "Plan the launch",
+    "goal": "Feed `product_brief` to product_brief. Ask for price_idea and target_timeline; never invent.",
+    "run": [
+     {
+      "autopilot": "launch-a-product"
+     }
+    ],
+    "saves": [
+     "positioning.md",
+     "landing-page-copy.md",
+     "launch.html"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "launch-a-product-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (set the price)?",
+     "options": {
+      "continue": "pricing-page",
+      "revise": "launch-a-product",
+      "skip the next one": "website-legal-pages"
+     }
+    }
+   },
+   {
+    "id": "pricing-page",
+    "title": "Set the price",
+    "goal": "Feed `product_brief` to product_brief and any priced rivals the person names to competitor_prices. Ask for customers, feedback and traffic; never invent.",
+    "run": [
+     {
+      "autopilot": "pricing-page"
+     }
+    ],
+    "saves": [
+     "pricing-plan.md",
+     "pricing-page-copy.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "pricing-page-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (legal page drafts)?",
+     "options": {
+      "continue": "website-legal-pages",
+      "revise": "pricing-page",
+      "skip the next one": "cold-outreach-kit"
+     }
+    }
+   },
+   {
+    "id": "website-legal-pages",
+    "title": "Legal page drafts",
+    "goal": "Feed `product_brief` to product_facts context. Ask what is collected and why, services_used, user_location, children and business_details; never invent. Drafts for a professional to review.",
+    "run": [
+     {
+      "autopilot": "website-legal-pages"
+     }
+    ],
+    "saves": [
+     "privacy-policy-draft.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "website-legal-pages-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (start conversations)?",
+     "options": {
+      "continue": "cold-outreach-kit",
+      "revise": "website-legal-pages",
+      "skip the next one": "win-a-client"
+     }
+    }
+   },
+   {
+    "id": "cold-outreach-kit",
+    "title": "Start conversations",
+    "goal": "Feed launch-a-product/positioning.md to what_i_sell and target_buyer, and pricing-page/pricing-plan.md to price_to_quote (only a price the person confirms; with no plan or no yes, ask). Ask for proof, sender_name and the rest; never invent. The person sends.",
+    "run": [
+     {
+      "autopilot": "cold-outreach-kit"
+     }
+    ],
+    "saves": [
+     "email-sequence.md",
+     "buyer-profile.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "cold-outreach-kit-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (win a client)?",
+     "options": {
+      "continue": "win-a-client",
+      "revise": "cold-outreach-kit",
+      "skip the next one": "case-study-from-transcript"
+     }
+    }
+   },
+   {
+    "id": "win-a-client",
+    "title": "Win a client",
+    "goal": "Feed `product_brief` to my_services, and to pricing_info only the price the person confirms for this job. pricing-page/pricing-plan.md, if it exists, holds draft product prices: show them, never quote them unconfirmed, and ask. Ask for client_info, discovery notes, terms and my_name; never invent. Skippable if no client has a need yet.",
+    "run": [
+     {
+      "autopilot": "win-a-client"
+     }
+    ],
+    "saves": [
+     "proposal.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "win-a-client-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (tell a customer story)?",
+     "options": {
+      "continue": "case-study-from-transcript",
+      "revise": "win-a-client",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "case-study-from-transcript",
+    "title": "Tell a customer story",
+    "goal": "Feed `product_brief` to my_product and win-a-client/proposal.md (if it exists and is for this customer) to what_you_did only after the person confirms what was delivered; a proposal is not proof of work done. Ask for transcript, permission and customer_details; never invent. Skippable if there is no customer conversation yet.",
+    "run": [
+     {
+      "autopilot": "case-study-from-transcript"
+     }
+    ],
+    "saves": [
+     "case-study.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "case-study-from-transcript-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "case-study-from-transcript"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "launch-a-product",
+   "pricing-page",
+   "website-legal-pages",
+   "cold-outreach-kit",
+   "win-a-client",
+   "case-study-from-transcript"
+  ],
+  "skills": [
+   "product-marketing",
+   "copywriting",
+   "frontend-design",
+   "launch",
+   "social",
+   "copy-editing",
+   "pricing",
+   "offers",
+   "ab-testing",
+   "doc-coauthoring",
+   "privacy-policy",
+   "customer-research",
+   "sales-enablement",
+   "docx",
+   "draft-nda"
+  ],
+  "install_items": [
+   "autopilots/autopilot-launch-a-product",
+   "autopilots/autopilot-pricing-page",
+   "autopilots/autopilot-website-legal-pages",
+   "autopilots/autopilot-cold-outreach-kit",
+   "autopilots/autopilot-win-a-client",
+   "autopilots/autopilot-case-study-from-transcript",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "product-marketing",
+   "copywriting",
+   "frontend-design",
+   "launch",
+   "social",
+   "copy-editing",
+   "pricing",
+   "offers",
+   "ab-testing",
+   "doc-coauthoring",
+   "privacy-policy",
+   "customer-research",
+   "sales-enablement",
+   "docx",
+   "draft-nda"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": true,
+  "zip_file": "dist/flows/launch-and-sell-end-to-end-workflow.zip",
+  "bytes": 732652,
+  "sha256": "c4fd15ab92a88a2ea6d8c233382dc6f5a0af3fb541e90e22cbbabcbca1f04e64",
+  "conductor_zip": "dist/flows/conductors/flow-launch-and-sell-end-to-end.zip",
+  "conductor_sha256": "cdbd92f708903c0fbafb357c46153eeeb0e5ef252c9e1f78b9cb0035c38d58bd",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-and-sell-end-to-end-workflow.zip"
  },
  {
   "slug": "market-and-grow-end-to-end",
@@ -1940,6 +2408,260 @@
   "conductor_zip": "dist/flows/conductors/flow-ship-mobile-apps-end-to-end.zip",
   "conductor_sha256": "c9d1d256b8a75eb4c036ebefe5341b049db2c49188a3924f9f46da7ca9974314",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-mobile-apps-end-to-end-workflow.zip"
+ },
+ {
+  "slug": "start-and-validate-end-to-end",
+  "title": "Start and validate, end to end",
+  "one_liner": "Take a rough idea through requirements, validation, customer interviews, competitors and a first financial model.",
+  "audience": "founder",
+  "duration": "2 weeks, about 45 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "idea",
+    "ask": "Describe your idea, who it is for and the problem it solves.",
+    "required": true
+   },
+   {
+    "name": "business_model",
+    "ask": "How would you earn money from it? Say 'skip' if unsure.",
+    "required": false
+   }
+  ],
+  "first_prompt": "Run the start-and-validate-end-to-end workflow for: <describe my idea>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "prd-from-rough-idea",
+    "title": "Write it down",
+    "goal": "Feed `idea` to rough_idea, who_its_for and problem; ask for any it does not cover, never invent.",
+    "run": [
+     {
+      "autopilot": "prd-from-rough-idea"
+     }
+    ],
+    "saves": [
+     "idea-brief.md",
+     "prd.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "prd-from-rough-idea-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (is it worth building?)?",
+     "options": {
+      "continue": "validate-an-idea",
+      "revise": "prd-from-rough-idea",
+      "skip the next one": "customer-interview-kit"
+     }
+    }
+   },
+   {
+    "id": "validate-an-idea",
+    "title": "Is it worth building?",
+    "goal": "Feed prd-from-rough-idea/idea-brief.md to idea. Ask for known_competitors and customer_notes; never invent.",
+    "run": [
+     {
+      "autopilot": "validate-an-idea"
+     }
+    ],
+    "saves": [
+     "validation-report.md",
+     "competitors.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "validate-an-idea-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (prepare customer calls)?",
+     "options": {
+      "continue": "customer-interview-kit",
+      "revise": "validate-an-idea",
+      "skip the next one": "competitor-teardown"
+     }
+    }
+   },
+   {
+    "id": "customer-interview-kit",
+    "title": "Prepare customer calls",
+    "goal": "Feed prd-from-rough-idea/idea-brief.md to product_idea and who_to_talk_to, and the biggest risk in validate-an-idea/validation-report.md (if it exists, else ask) to biggest_doubt. Ask for anything missing, never invent.",
+    "run": [
+     {
+      "autopilot": "customer-interview-kit"
+     }
+    ],
+    "saves": [
+     "interview-script.md",
+     "outreach-message.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "customer-interview-kit-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (study the rivals)?",
+     "options": {
+      "continue": "competitor-teardown",
+      "revise": "customer-interview-kit",
+      "skip the next one": "financial-model-starter"
+     }
+    }
+   },
+   {
+    "id": "competitor-teardown",
+    "title": "Study the rivals",
+    "goal": "Feed prd-from-rough-idea/idea-brief.md to my_product and validate-an-idea/competitors.md (if it exists, confirmed by the person) to competitors. Ask for focus and missing names; never invent. Skippable if they know no rivals.",
+    "run": [
+     {
+      "autopilot": "competitor-teardown"
+     }
+    ],
+    "saves": [
+     "gap-analysis.md",
+     "competitor-profiles.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "competitor-teardown-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (first numbers)?",
+     "options": {
+      "continue": "financial-model-starter",
+      "revise": "competitor-teardown",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "financial-model-starter",
+    "title": "First numbers",
+    "goal": "Feed `business_model` and prd-from-rough-idea/idea-brief.md to business, and prices in competitor-teardown/competitor-profiles.md (if it exists) to business as labelled rival prices. Ask for numbers_i_know, cash and sales; never invent. Skippable if they have no business model yet.",
+    "run": [
+     {
+      "autopilot": "financial-model-starter"
+     }
+    ],
+    "saves": [
+     "assumptions.md",
+     "projections.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "financial-model-starter-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "financial-model-starter"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "prd-from-rough-idea",
+   "validate-an-idea",
+   "customer-interview-kit",
+   "competitor-teardown",
+   "financial-model-starter"
+  ],
+  "skills": [
+   "interview-me",
+   "product-manager-toolkit",
+   "to-spec",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring",
+   "customer-research",
+   "copywriting",
+   "to-questionnaire",
+   "competitor-profiling",
+   "competitive-intel",
+   "sales-enablement",
+   "startup-financial-modeling",
+   "startup-metrics-framework",
+   "xlsx"
+  ],
+  "install_items": [
+   "autopilots/autopilot-prd-from-rough-idea",
+   "autopilots/autopilot-validate-an-idea",
+   "autopilots/autopilot-customer-interview-kit",
+   "autopilots/autopilot-competitor-teardown",
+   "autopilots/autopilot-financial-model-starter",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "interview-me",
+   "product-manager-toolkit",
+   "to-spec",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring",
+   "customer-research",
+   "copywriting",
+   "to-questionnaire",
+   "competitor-profiling",
+   "competitive-intel",
+   "sales-enablement",
+   "startup-financial-modeling",
+   "startup-metrics-framework",
+   "xlsx"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": false,
+  "zip_file": "dist/flows/start-and-validate-end-to-end-workflow.zip",
+  "bytes": 596408,
+  "sha256": "99f59d4e8b337a50631338564f98bab74b22375aea57a5e63fa05c30b5b4eb93",
+  "conductor_zip": "dist/flows/conductors/flow-start-and-validate-end-to-end.zip",
+  "conductor_sha256": "cb6000e9439983ca77ebb51bc4eaccaa5c0e7b999152651b189da1d6da7e96d3",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/start-and-validate-end-to-end-workflow.zip"
  },
  {
   "slug": "thesis-or-long-paper",

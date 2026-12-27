@@ -1,16 +1,16 @@
 # emil-design-eng
 
-**Build and polish UI motion and the invisible details that make an interface feel great**
+**Adds or polishes one piece of interface motion, with the reasoning.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
+- **Who it's for:** Web designers and developers
+- **You get:** Animation code with a one-line reason for each choice.
 - **Needs:** code execution
 - **Level:** intermediate
 - **Score:** 91.0/100
 
 **Try this in Claude:**
 
-> Use the emil-design-eng skill to help me with: <your task>
+> Make this dropdown feel better when it opens.
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/emil-design-eng.zip)
 

@@ -1,6 +1,6 @@
 ---
 name: autopilot-dispute-a-bill
-description: Turn your messy story into a timeline, an evidence list, a clear complaint letter, a call script and a tracker. Use when someone asks for this job (dispute a wrong charge or get a refund) or says '/autopilot dispute-a-bill', 'run the dispute-a-bill autopilot' or (the old name) 'run the dispute-a-bill recipe'. Runs 7 steps with 4 installed skills, in order, and saves the results.
+description: Turn your messy story into a timeline, an evidence list, a clear complaint letter, a call script and a tracker. Use when someone asks for this job (dispute a wrong charge or get a refund) or says '/autopilot dispute-a-bill', 'run the dispute-a-bill autopilot' or (the old name) 'run the dispute-a-bill recipe'. Runs 7 steps with 5 installed skills, in order, and saves the results.
 ---
 
 # Autopilot: Dispute a wrong charge or get a refund
@@ -13,7 +13,7 @@ Start it with `/autopilot dispute-a-bill`. (Autopilots were called recipes befor
 
 Assume the person has never used skills before. Start your first message with two or three plain sentences: what this job does, that it takes about 25 min, that you will ask a few simple questions, and that they can reply "I don't know" or "skip" to anything optional.
 
-Check that these skills are installed: `doc-coauthoring`, `xlsx`, `copywriting`, `copy-editing`. Say nothing if they all are. If one is missing, tell the person plainly which one (call it a part of this autopilot),
+Check that these skills are installed: `doc-coauthoring`, `xlsx`, `copywriting`, `copy-editing`, `sales-enablement`. Say nothing if they all are. If one is missing, tell the person plainly which one (call it a part of this autopilot),
 how to add it (in the Claude app: download it, then Plugins, Add, Upload plugin), give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently. Also look for the `autopilot-judge` skill, the independent checker that runs at the end. If it is missing, say so now and carry on; the final check then becomes a weaker self-check (see Final step: the judge).
 
@@ -84,7 +84,7 @@ These rules cover every message, including the ones the steps and other skills a
 - **Step 2. evidence**: use the `xlsx` skill. List what proves each point. Reads: timeline.md, evidence. Saves: `evidence-list.csv`. Level: standard. How: CSV: point, proof you have, date, amount, strength (document, your word, missing), how to get it. One row per claim in the timeline. Never describe a document that was not pasted. Mask any card or account number to the last four digits.
 - **Step 3. letter**: use the `copywriting` skill. Write the complaint letter. Reads: timeline.md, evidence-list.csv, country. Saves: `complaint-letter.md`. Level: deep. How: Under 300 words to the company, bank or insurer (an appeal for a denial): reference, facts, request, suggested reply date, attachments. Calm, no threats. If the charge looks valid, ask for goodwill, not call it wrong. Cite law only if quoted from a pasted document, even if asked; otherwise [check: your consumer rights]. Unknown stays [to confirm]. Mask numbers. Pause. **Checkpoint: stop and show the person the result.**
 - **Step 4. review**: use the `copy-editing` skill. Tighten the letter and flag weak points. Reads: complaint-letter.md, evidence-list.csv. Saves: `letter-check.md`. Level: deep. How: A point edit, not a rewrite. List claims with no proof, angry wording and likely replies with short answers. Show suggested changes; apply the approved ones to complaint-letter.md and say what changed. Add no facts. A good letter does not guarantee a refund. Pause. **Checkpoint: stop and show the person the result.**
-- **Step 5. call**: use the `copywriting` skill. Prepare a phone or chat script. Reads: timeline.md, complaint-letter.md. Saves: `call-script.md`. Level: standard. How: Opening in two sentences, the request, answers if refused, asking for a supervisor, and what to write down: name, time, reference, promise. Never read card details or passwords to someone who called you.
+- **Step 5. call**: use the `sales-enablement` skill. Prepare a phone or chat script. Reads: timeline.md, complaint-letter.md. Saves: `call-script.md`. Level: standard. How: Opening in two sentences, the request, answers if refused, asking for a supervisor, and what to write down: name, time, reference, promise. Never read card details or passwords to someone who called you.
 - **Step 6. track**: use the `xlsx` skill. Make a log of every contact. Reads: timeline.md. Saves: `dispute-log.csv`. Level: fast. How: Plain CSV header: date, who, channel, what was said, reference, promised by, follow up on. Fill past contacts from the timeline only, then one blank row. No example row or legend, even if the skill asks.
 - **Step 7. next**: use the `doc-coauthoring` skill. Tell you what to do next. Reads: timeline.md, complaint-letter.md, letter-check.md, evidence-list.csv, dispute-log.csv. Saves: `next-steps.md`. Level: standard. How: If court, collection or appeal dates exist, put them first: this letter does not answer them or stop the clock. Headings: What happens now, Today, If no reply, If they say no. Say to resolve every [bracket] before sending. Name options to check locally (bank dispute, ombudsman, small claims, consumer advice); time limits can be short. Not legal advice. Number the actions. Today says where and how to send the letter (address only from pasted text, else [to confirm: where to send it]), which proof to attach and to keep proof of sending. End with the folder path and the file to open first. **Checkpoint: stop and show the person the result.**
 - **Step 8. judge**: use the `autopilot-judge` skill. Check the finished job against the Done when list with tools, then close the run (see Final step: the judge). Reads: every file saved above. Saves: `autopilot-run.json`.
@@ -95,7 +95,7 @@ These rules cover every message, including the ones the steps and other skills a
 - Step `evidence`: if `xlsx` is unavailable, use `copywriting`.
 - Step `letter`: if `copywriting` is unavailable, use `doc-coauthoring`.
 - Step `review`: if `copy-editing` is unavailable, use `copywriting`.
-- Step `call`: if `copywriting` is unavailable, use `copywriting`.
+- Step `call`: if `sales-enablement` is unavailable, use `copywriting`.
 - Step `track`: if `xlsx` is unavailable, use `copywriting`.
 - Step `next`: if `doc-coauthoring` is unavailable, use `copywriting`.
 
