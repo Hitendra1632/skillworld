@@ -1,23 +1,17 @@
 # web-component-design
 
-**Master React, Vue, and Svelte component patterns including CSS-in-JS, composition strategies, and reusable component architecture**
+**Shows patterns for building reusable screen parts in React, Vue or Svelte.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
+- **Who it's for:** Developers building a shared set of interface parts
+- **You get:** Component design and code using proven patterns.
 - **Needs:** code execution
-- **Level:** intermediate
+- **Level:** engineer
 - **Score:** 86.1/100
 
 **Try this in Claude:**
 
-> Use the web-component-design skill to help me with: <your task>
+> Design a reusable select component with a clean, accessible API.
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/web-component-design.zip)
-
-1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the ZIP above and don't unzip it.
-3. Click **Plugins** in the sidebar → **Add** → **Upload plugin** → choose the ZIP.
-
-Full guide: [INSTALL.md](https://github.com/Hitendra1632/skillworld/blob/main/INSTALL.md)
+For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
 Source and credit: see [SOURCE.md](SOURCE.md). Website: https://hitendra1632.github.io/skillworld/
