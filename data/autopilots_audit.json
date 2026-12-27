@@ -1,8 +1,80 @@
 {
  "autopilots": 93,
- "errors": 0,
- "warnings": 235,
+ "errors": 12,
+ "warnings": 241,
  "findings": [
+  {
+   "level": "ERROR",
+   "autopilot": "answer-new-leads",
+   "code": "skill",
+   "message": "step followup: skill 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "answer-new-leads",
+   "code": "skill",
+   "message": "step replies: fallback 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "answer-new-leads",
+   "code": "skill",
+   "message": "step score: fallback 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "chase-unpaid-invoices",
+   "code": "skill",
+   "message": "step calls: skill 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "chase-unpaid-invoices",
+   "code": "skill",
+   "message": "step messages: fallback 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "cold-outreach-kit",
+   "code": "skill",
+   "message": "step call: skill 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "cold-outreach-kit",
+   "code": "skill",
+   "message": "step emails: fallback 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "cold-outreach-kit",
+   "code": "skill",
+   "message": "step hook: fallback 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "competitor-teardown",
+   "code": "skill",
+   "message": "step battlecard: skill 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "dispute-a-bill",
+   "code": "skill",
+   "message": "step call: skill 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "prospect-list-to-first-meetings",
+   "code": "skill",
+   "message": "step meetings: skill 'sales-enablement' is not a final-set winner"
+  },
+  {
+   "level": "ERROR",
+   "autopilot": "prospect-list-to-first-meetings",
+   "code": "skill",
+   "message": "step points: skill 'sales-enablement' is not a final-set winner"
+  },
   {
    "level": "WARN",
    "autopilot": "ab-test-readout",
@@ -62,6 +134,12 @@
    "autopilot": "ai-video-shot-plan",
    "code": "long-how",
    "message": "step budget: how-note is 136 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "answer-new-leads",
+   "code": "fallback-in-use",
+   "message": "step followup: 'sales-enablement' replaced by 'copywriting'"
   },
   {
    "level": "WARN",
@@ -216,6 +294,12 @@
   {
    "level": "WARN",
    "autopilot": "chase-unpaid-invoices",
+   "code": "fallback-in-use",
+   "message": "step calls: 'sales-enablement' replaced by 'copywriting'"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "chase-unpaid-invoices",
    "code": "no-path",
    "message": "in no path in paths.json"
   },
@@ -252,6 +336,12 @@
   {
    "level": "WARN",
    "autopilot": "cold-outreach-kit",
+   "code": "dropped",
+   "message": "dropped by the last build: step call needs review: sales-enablement not in the final set or has no ZIP"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cold-outreach-kit",
    "code": "long-how",
    "message": "step buyer: how-note is 116 words (over 80)"
   },
@@ -272,6 +362,12 @@
    "autopilot": "cold-outreach-kit",
    "code": "long-how",
    "message": "step hook: how-note is 102 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "competitor-teardown",
+   "code": "dropped",
+   "message": "dropped by the last build: step battlecard needs review: sales-enablement not in the final set or has no ZIP"
   },
   {
    "level": "WARN",
@@ -428,6 +524,12 @@
    "autopilot": "design-critique-fix-list",
    "code": "long-how",
    "message": "step fixes: how-note is 103 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "dispute-a-bill",
+   "code": "fallback-in-use",
+   "message": "step call: 'sales-enablement' replaced by 'copywriting'"
   },
   {
    "level": "WARN",
@@ -1040,6 +1142,12 @@
    "autopilot": "product-listing-pack",
    "code": "no-path",
    "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "prospect-list-to-first-meetings",
+   "code": "dropped",
+   "message": "dropped by the last build: step points needs review: sales-enablement not in the final set or has no ZIP"
   },
   {
    "level": "WARN",

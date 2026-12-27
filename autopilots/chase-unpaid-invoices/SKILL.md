@@ -1,6 +1,6 @@
 ---
 name: autopilot-chase-unpaid-invoices
-description: Turn a list of unpaid invoices into a clear overdue sheet, polite reminders, a follow-up plan and a tracker. Use when someone asks for this job (get paid for overdue invoices) or says '/autopilot chase-unpaid-invoices', 'run the chase-unpaid-invoices autopilot' or (the old name) 'run the chase-unpaid-invoices recipe'. Runs 6 steps with 5 installed skills, in order, and saves the results.
+description: Turn a list of unpaid invoices into a clear overdue sheet, polite reminders, a follow-up plan and a tracker. Use when someone asks for this job (get paid for overdue invoices) or says '/autopilot chase-unpaid-invoices', 'run the chase-unpaid-invoices autopilot' or (the old name) 'run the chase-unpaid-invoices recipe'. Runs 6 steps with 4 installed skills, in order, and saves the results.
 ---
 
 # Autopilot: Get paid for overdue invoices
@@ -13,7 +13,7 @@ Start it with `/autopilot chase-unpaid-invoices`. (Autopilots were called recipe
 
 Assume the person has never used skills before. Start your first message with two or three plain sentences: what this job does, that it takes about 25 min, that you will ask a few simple questions, and that they can reply "I don't know" or "skip" to anything optional.
 
-Check that these skills are installed: `xlsx`, `churn-prevention`, `copywriting`, `sales-enablement`, `doc-coauthoring`. Say nothing if they all are. If one is missing, tell the person plainly which one (call it a part of this autopilot),
+Check that these skills are installed: `xlsx`, `churn-prevention`, `copywriting`, `doc-coauthoring`. Say nothing if they all are. If one is missing, tell the person plainly which one (call it a part of this autopilot),
 how to add it (in the Claude app: download it, then Plugins, Add, Upload plugin), give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently. Also look for the `autopilot-judge` skill, the independent checker that runs at the end. If it is missing, say so now and carry on; the final check then becomes a weaker self-check (see Final step: the judge).
 
@@ -83,7 +83,7 @@ These rules cover every message, including the ones the steps and other skills a
 - **Step 1. list**: use the `xlsx` skill. Put every unpaid invoice into one clean sheet. Reads: invoices, history, terms. Saves: `overdue.csv`. Level: standard. How: Plain CSV, values only, no example rows: customer, invoice, amount, paid, balance, currency, due date, days overdue, state (not yet due, overdue, disputed, paid, unclear), missing. No number: ROW-1. Work out due dates only from agreed terms and mark them calculated. Ask about ambiguous dates. Unknown stays blank. No due date and no terms: ask once when payment was expected. Give totals per currency and today's date at the pause, never as CSV rows. Pause. **Checkpoint: stop and show the person the result.**
 - **Step 2. plan**: use the `churn-prevention` skill. Decide who to chase first and when. Reads: overdue.csv, history, terms. Saves: `chase-plan.md`. Level: standard. How: Ask none of its questions; use only payment reminder ideas. Compare amounts only within one currency; order by days overdue. Overdue: reminder, firmer note, final notice, dated. Not yet due: courtesy note. Disputed or unclear: a question first. Paid: nothing. Late fees only if agreed wording allows. Pause. **Checkpoint: stop and show the person the result.**
 - **Step 3. messages**: use the `copywriting` skill. Draft the messages for each invoice. Reads: overdue.csv, chase-plan.md, sign_off. Saves: `reminders.md`. Level: standard. How: Ask none of its questions; no alternatives or annotations. One '## invoice number' heading each. Overdue: friendly, firmer, final, each under 100 words with the balance still owed (and any part paid), due date, number. Not yet due: courtesy note. Disputed or unclear: one question only. Paid: none. No threats, legal claims or unagreed fees. Unknown stays [to confirm]. Draft only. Pause. **Checkpoint: stop and show the person the result.**
-- **Step 4. calls**: use the `sales-enablement` skill. Prepare what to say if they push back. Reads: overdue.csv, chase-plan.md, terms. Saves: `call-notes.md`. Level: standard. How: Phone opener, then calm answers to: never got it, cannot pay yet, it is wrong, will pay soon. Part payments only as the person's choice. No fees or legal steps unless agreed. Note promises with a date. Never pressure or contact family or employers.
+- **Step 4. calls**: use the `copywriting` skill. Prepare what to say if they push back. Reads: overdue.csv, chase-plan.md, terms. Saves: `call-notes.md`. Level: standard. How: Phone opener, then calm answers to: never got it, cannot pay yet, it is wrong, will pay soon. Part payments only as the person's choice. No fees or legal steps unless agreed. Note promises with a date. Never pressure or contact family or employers.
 - **Step 5. track**: use the `xlsx` skill. Make one sheet to follow each invoice. Reads: overdue.csv, chase-plan.md. Saves: `payment-tracker.csv`. Level: fast. How: Plain CSV, values only, no example or legend rows: invoice, customer, balance, currency, next action, on date, last contact, promised date, status, notes. One row per row in overdue.csv. Paid rows say paid with no next action. Status comes from history, otherwise 'not chased'.
 - **Step 6. next**: use the `doc-coauthoring` skill. Tell you what to do today and every week. Reads: overdue.csv, reminders.md, payment-tracker.csv. Saves: `next-steps.md`. Level: standard. How: If facts changed, first update every affected file. One pass. Headings: What happens now, Today, Every week, If they still do not pay. List every [to confirm]. The person sends everything. For legal action or collection agencies, say to check local rules or ask an adviser; give no deadlines from memory. **Checkpoint: stop and show the person the result.**
 - **Step 7. judge**: use the `autopilot-judge` skill. Check the finished job against the Done when list with tools, then close the run (see Final step: the judge). Reads: every file saved above. Saves: `autopilot-run.json`.
@@ -93,7 +93,7 @@ These rules cover every message, including the ones the steps and other skills a
 - Step `list`: if `xlsx` is unavailable, use `copywriting`.
 - Step `plan`: if `churn-prevention` is unavailable, use `doc-coauthoring`.
 - Step `messages`: if `copywriting` is unavailable, use `sales-enablement`.
-- Step `calls`: if `sales-enablement` is unavailable, use `copywriting`.
+- Step `calls`: if `copywriting` is unavailable, use `copywriting`.
 - Step `track`: if `xlsx` is unavailable, use `copywriting`.
 - Step `next`: if `doc-coauthoring` is unavailable, use `copywriting`.
 

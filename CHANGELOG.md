@@ -2,6 +2,17 @@
 
 ## 2026-12-27
 
+- 119 new skills found upstream
+- ➕ entered final set: `K-Dense-AI/scientific-agent-skills::uncertainty-and-units`
+- ➕ entered final set: `coreyhaines31/marketingskills::offers`
+- ➕ entered final set: `garrytan/gstack::design-motion`
+- ➕ entered final set: `wshobson/agents::finetuning-method-selection`
+- ➖ left final set: `Paramchoudhary/ResumeSkills::salary-negotiation-prep`
+- ➖ left final set: `coreyhaines31/marketingskills::sales-enablement`
+- ➖ left final set: `nexu-io/open-design::social-media-matrix-tracker-template`
+
+## 2026-12-27
+
 - 1 new skills found upstream
 - ➕ entered final set: `emilkowalski/skills::emil-design-eng`
 - ➕ entered final set: `nexu-io/open-design::social-media-matrix-tracker-template`

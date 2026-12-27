@@ -10,7 +10,7 @@ Turn pasted enquiries into a scored lead list, reply drafts, a follow-up plan an
 2. **xlsx** (anthropics): Put every enquiry into one clean list.
 3. **prospecting** (coreyhaines31): Score each enquiry so you know who to answer first.
 4. **copywriting** (coreyhaines31): Draft a reply for each enquiry.
-5. **sales-enablement** (coreyhaines31): Plan what to do if they go quiet or push back.
+5. **copywriting** (coreyhaines31): Plan what to do if they go quiet or push back.
 6. **xlsx** (anthropics): Make one sheet to follow every enquiry.
 7. **doc-coauthoring** (anthropics): Tell you what to do now, today and every week.
 

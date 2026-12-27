@@ -9,7 +9,7 @@ Turn a list of unpaid invoices into a clear overdue sheet, polite reminders, a f
 1. **xlsx** (anthropics): Put every unpaid invoice into one clean sheet.
 2. **churn-prevention** (coreyhaines31): Decide who to chase first and when.
 3. **copywriting** (coreyhaines31): Draft the messages for each invoice.
-4. **sales-enablement** (coreyhaines31): Prepare what to say if they push back.
+4. **copywriting** (coreyhaines31): Prepare what to say if they push back.
 5. **xlsx** (anthropics): Make one sheet to follow each invoice.
 6. **doc-coauthoring** (anthropics): Tell you what to do today and every week.
 

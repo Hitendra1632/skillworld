@@ -1,6 +1,6 @@
 ---
 name: autopilot-answer-new-leads
-description: Turn pasted enquiries into a scored lead list, reply drafts, a follow-up plan and a tracker. Use when someone asks for this job (answer new enquiries before they go cold) or says '/autopilot answer-new-leads', 'run the answer-new-leads autopilot' or (the old name) 'run the answer-new-leads recipe'. Runs 7 steps with 6 installed skills, in order, and saves the results.
+description: Turn pasted enquiries into a scored lead list, reply drafts, a follow-up plan and a tracker. Use when someone asks for this job (answer new enquiries before they go cold) or says '/autopilot answer-new-leads', 'run the answer-new-leads autopilot' or (the old name) 'run the answer-new-leads recipe'. Runs 7 steps with 5 installed skills, in order, and saves the results.
 ---
 
 # Autopilot: Answer new enquiries before they go cold
@@ -13,7 +13,7 @@ Start it with `/autopilot answer-new-leads`. (Autopilots were called recipes bef
 
 Assume the person has never used skills before. Start your first message with two or three plain sentences: what this job does, that it takes about 30 min, that you will ask a few simple questions, and that they can reply "I don't know" or "skip" to anything optional.
 
-Check that these skills are installed: `product-marketing`, `xlsx`, `prospecting`, `copywriting`, `sales-enablement`, `doc-coauthoring`. Say nothing if they all are. If one is missing, tell the person plainly which one (call it a part of this autopilot),
+Check that these skills are installed: `product-marketing`, `xlsx`, `prospecting`, `copywriting`, `doc-coauthoring`. Say nothing if they all are. If one is missing, tell the person plainly which one (call it a part of this autopilot),
 how to add it (in the Claude app: download it, then Plugins, Add, Upload plugin), give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently. Also look for the `autopilot-judge` skill, the independent checker that runs at the end. If it is missing, say so now and carry on; the final check then becomes a weaker self-check (see Final step: the judge).
 
@@ -84,7 +84,7 @@ These rules cover every message, including the ones the steps and other skills a
 - **Step 2. list**: use the `xlsx` skill. Put every enquiry into one clean list. Reads: enquiries. Saves: `enquiries.csv`. Level: fast. How: Plain CSV: id, received, name, channel, contact, request, missing. One row per enquiry. Copy details as pasted; leave blanks blank. Keep repeats and mark them 'possible duplicate of' their id. No lookups.
 - **Step 3. score**: use the `prospecting` skill. Score each enquiry so you know who to answer first. Reads: offer-and-fit.md, enquiries.csv. Saves: `lead-scores.csv`. Level: standard. How: Qualify pasted enquiries only: no list building, enrichment or research. CSV: id, name, score (Hot, Warm, Cold, Skip), reason, question to ask. Reasons quote the enquiry or a rule. Missing information is not a no. Pause. **Checkpoint: stop and show the person the result.**
 - **Step 4. replies**: use the `copywriting` skill. Draft a reply for each enquiry. Reads: offer-and-fit.md, lead-scores.csv, sign_off. Saves: `replies.md`. Level: standard. How: One '## id name' heading per enquiry. Under 120 words: answer what they asked, then one next step. Skip leads get a polite no; spam, scams or non-enquiries get 'No reply needed' and why. Possible duplicates share one reply. Use only known prices and dates; otherwise [to confirm]. Sign with sign_off, else [your name]. Draft only.
-- **Step 5. followup**: use the `sales-enablement` skill. Plan what to do if they go quiet or push back. Reads: offer-and-fit.md, lead-scores.csv, replies.md. Saves: `follow-up-plan.md`. Level: standard. How: No decks. If no lead is Hot or Warm, write that in the file. For Hot and Warm: two follow-up messages with suggested days, labelled suggestions. Answers to likely pushback on price, timing and trust, using known facts only. One gentle check-in for Cold. Say when to stop: after a no, or two unanswered follow-ups.
+- **Step 5. followup**: use the `copywriting` skill. Plan what to do if they go quiet or push back. Reads: offer-and-fit.md, lead-scores.csv, replies.md. Saves: `follow-up-plan.md`. Level: standard. How: No decks. If no lead is Hot or Warm, write that in the file. For Hot and Warm: two follow-up messages with suggested days, labelled suggestions. Answers to likely pushback on price, timing and trust, using known facts only. One gentle check-in for Cold. Say when to stop: after a no, or two unanswered follow-ups.
 - **Step 6. track**: use the `xlsx` skill. Make one sheet to follow every enquiry. Reads: lead-scores.csv, follow-up-plan.md. Saves: `lead-tracker.csv`. Level: fast. How: Plain CSV: id, name, score, status, next action, follow up on, last contact, notes. One row per id. Status 'not replied' unless the person said otherwise. Write 'follow up on' as suggestions such as '2 days after you reply' unless real dates are known; leave Skip rows without a follow-up date.
 - **Step 7. next**: use the `doc-coauthoring` skill. Tell you what to do now, today and every week. Reads: lead-scores.csv, replies.md, lead-tracker.csv. Saves: `next-steps.md`. Level: standard. How: One pass, no interview stages. Headings: What happens now, Today, Every week. Name who to answer first and which file to open. List every [to confirm] to fill before sending. The person checks and sends everything themselves. **Checkpoint: stop and show the person the result.**
 - **Step 8. judge**: use the `autopilot-judge` skill. Check the finished job against the Done when list with tools, then close the run (see Final step: the judge). Reads: every file saved above. Saves: `autopilot-run.json`.
@@ -95,7 +95,7 @@ These rules cover every message, including the ones the steps and other skills a
 - Step `list`: if `xlsx` is unavailable, use `copywriting`.
 - Step `score`: if `prospecting` is unavailable, use `sales-enablement`.
 - Step `replies`: if `copywriting` is unavailable, use `sales-enablement`.
-- Step `followup`: if `sales-enablement` is unavailable, use `copywriting`.
+- Step `followup`: if `copywriting` is unavailable, use `copywriting`.
 - Step `track`: if `xlsx` is unavailable, use `copywriting`.
 - Step `next`: if `doc-coauthoring` is unavailable, use `copywriting`.
 

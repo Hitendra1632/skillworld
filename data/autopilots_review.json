@@ -1,1 +1,53 @@
-[]
+[
+ {
+  "slug": "answer-new-leads",
+  "kind": "fallback",
+  "step": "followup",
+  "was": "sales-enablement",
+  "now": "copywriting"
+ },
+ {
+  "slug": "chase-unpaid-invoices",
+  "kind": "fallback",
+  "step": "calls",
+  "was": "sales-enablement",
+  "now": "copywriting"
+ },
+ {
+  "slug": "cold-outreach-kit",
+  "kind": "dropped",
+  "reason": "step call needs review: sales-enablement not in the final set or has no ZIP"
+ },
+ {
+  "slug": "competitor-teardown",
+  "kind": "dropped",
+  "reason": "step battlecard needs review: sales-enablement not in the final set or has no ZIP"
+ },
+ {
+  "slug": "dispute-a-bill",
+  "kind": "fallback",
+  "step": "call",
+  "was": "sales-enablement",
+  "now": "copywriting"
+ },
+ {
+  "slug": "prospect-list-to-first-meetings",
+  "kind": "dropped",
+  "reason": "step points needs review: sales-enablement not in the final set or has no ZIP"
+ },
+ {
+  "slug": "know-your-market",
+  "kind": "path-dropped",
+  "reason": "competitor-teardown"
+ },
+ {
+  "slug": "land-your-first-clients",
+  "kind": "path-dropped",
+  "reason": "cold-outreach-kit"
+ },
+ {
+  "slug": "find-and-keep-customers",
+  "kind": "path-dropped",
+  "reason": "prospect-list-to-first-meetings"
+ }
+]

@@ -6,7 +6,7 @@ Vendored by skillworld from **[obra/superpowers](https://github.com/obra/superpo
 |---|---|---|---|---|---|---|
 | **90.9** | 24.9/25 | 10.0/10 | 15/15 | 18.0/30 | 15/15 | 5/5 |
 
-Rank 30 in Engineering Workflow. Beat 1 similar skill(s).
+Rank 31 in Engineering Workflow. Beat 1 similar skill(s).
 
 Also considered:
 
