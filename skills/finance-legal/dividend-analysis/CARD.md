@@ -6,7 +6,7 @@
 - **You get:** A check of payout cover, debt and warning signs, with missing data listed
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 86.8/100
+- **Score:** 86.9/100
 
 **Try this in Claude:**
 
