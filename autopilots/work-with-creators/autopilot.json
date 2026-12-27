@@ -1,0 +1,231 @@
+{
+  "slug": "work-with-creators",
+  "title": "Work with creators without wasting your budget",
+  "one_liner": "Choose the kind of creator deal, check a shortlist, write personal messages, a brief with disclosure rules and a tracker to see what paid off.",
+  "audience": "marketer",
+  "time_estimate": "45 min",
+  "needs": [
+    "nothing: you find, message and pay creators yourself; with web search Claude can also look up public profiles"
+  ],
+  "inputs": [
+    {
+      "name": "business",
+      "ask": "What do you sell, and who buys it? Example: \"handmade candles, mostly gifts for women in Leeds\".",
+      "required": true
+    },
+    {
+      "name": "goal",
+      "ask": "What do you want from creators: more people knowing you, sales, or content to reuse?",
+      "required": true
+    },
+    {
+      "name": "budget",
+      "ask": "What can you spend, in money and free product? Say 'product only' or 'not sure' if so.",
+      "required": true
+    },
+    {
+      "name": "country",
+      "ask": "Where are your buyers? Advertising rules differ by country.",
+      "required": true
+    },
+    {
+      "name": "creators",
+      "ask": "Creators you already have in mind, with anything you know about them (link, follower count, recent posts). Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "proof",
+      "ask": "True things creators may say about your product, and anything they must not claim. Say skip if unsure.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "creator-plan.md",
+    "shortlist.csv",
+    "vetting.md",
+    "outreach.md",
+    "creator-brief.md",
+    "creator-tracker.csv",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "skill": "influencer-marketing",
+      "goal": "Choose the right kind of deal and creator.",
+      "takes": [
+        "business",
+        "goal",
+        "budget",
+        "country"
+      ],
+      "produces": "creator-plan.md",
+      "checkpoint": true,
+      "how": "Pick a model (gifted, paid, commission) and creator size that fit the budget, with reasons; say how results will be counted (code or link). Product value counts as cost. Quote no market rates as fact; write [ask for their rate card]. Say when the budget is too small for paid posts. Plain words. Pause.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "shortlist",
+      "skill": "influencer-marketing",
+      "goal": "List creators worth checking.",
+      "takes": [
+        "creator-plan.md",
+        "creators"
+      ],
+      "produces": "shortlist.csv",
+      "checkpoint": true,
+      "how": "Columns: name, platform, link, followers, source, date_seen, fit_reason. Use pasted creators; with web search add public profiles. No scraping or logins. Never invent a name, link or number: blank or 'unknown'. source is 'you' or the page link. Under 5 rows: add search phrases to creator-plan.md for them to run; with none, keep the header only and say so.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "vet",
+      "skill": "influencer-marketing",
+      "goal": "Check each one before you contact them.",
+      "takes": [
+        "shortlist.csv",
+        "creator-plan.md"
+      ],
+      "produces": "vetting.md",
+      "checkpoint": false,
+      "how": "For each creator: keep, check more or drop, with reason. Cover audience match, comment quality, past sponsored posts, anything off-brand. Mark each point 'seen', 'you said' or 'not checked'; give engagement rates only from counts actually seen, with the sum shown. Unseen data means 'check more', never keep. List how they check it themselves. With no creators, give the blank checklist.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "messages",
+      "skill": "copywriting",
+      "goal": "Write messages you will send yourself.",
+      "takes": [
+        "vetting.md",
+        "business",
+        "creator-plan.md",
+        "proof"
+      ],
+      "produces": "outreach.md",
+      "checkpoint": false,
+      "how": "One first message per keep or check-more creator (max 5), else a template; one follow-up; one reply asking for rates and audience numbers. Each under 100 words. Offer only creator-plan.md's deal; claims only from proof. Mention a specific post only if seen, else [SOMETHING OF THEIRS YOU LIKED]. Name no fee unless chosen. Never guess emails, never send, no bulk mail.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "brief",
+      "skill": "influencer-marketing",
+      "goal": "Write the brief and the deal points.",
+      "takes": [
+        "creator-plan.md",
+        "proof",
+        "country"
+      ],
+      "produces": "creator-brief.md",
+      "checkpoint": false,
+      "how": "Why, two or three talking points from given proof only (else [ADD PROOF]), call to action, what not to claim, creative freedom. Require clear #ad or paid-partnership disclosure, also for gifts, and [check local rules]. Deal points: deliverables, date, payment or product, usage rights, approval, cancel; terms not chosen stay [CHOOSE]. Label them a draft, not a contract.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "tracker",
+      "skill": "xlsx",
+      "goal": "Make a sheet to see what paid off.",
+      "takes": [
+        "shortlist.csv",
+        "vetting.md",
+        "creator-plan.md"
+      ],
+      "produces": "creator-tracker.csv",
+      "checkpoint": false,
+      "how": "Columns: name, status, cost_money, product_value, code_or_link, post_link, disclosed, sales, sales_value, notes. One row per creator not marked drop in vetting.md, status 'not contacted', other cells blank. With none, one row marked EXAMPLE to delete. Plain CSV: no legend, formulas or extra rows.",
+      "model_tier": "fast"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do and when.",
+      "takes": [
+        "outreach.md",
+        "creator-brief.md",
+        "creator-tracker.csv"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: How this works, Today, This week, After each post, If nobody replies. Name the files. They contact, agree, pay and ship themselves. After each post: check the disclosure shows, note sales, divide money plus product value by sales only when sales exist. Promise no result.",
+      "model_tier": "standard"
+    }
+  ],
+  "fallbacks": {
+    "plan": [
+      "copywriting"
+    ],
+    "shortlist": [
+      "customer-research"
+    ],
+    "vet": [
+      "copywriting"
+    ],
+    "messages": [
+      "copy-editing"
+    ],
+    "brief": [
+      "copywriting"
+    ],
+    "tracker": [
+      "pandas-pro"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "first_prompt": "Run the work-with-creators autopilot. I will tell you what I sell and my budget.",
+  "version": "1.0.0",
+  "category": "market-and-grow",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-27",
+  "related": [
+    "ad-creative-set",
+    "content-week",
+    "launch-a-product"
+  ],
+  "next": [
+    {
+      "autopilot": "ad-creative-set",
+      "why": "Turn the best creator angles into ads you can test.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "creators-sourced",
+      "check": "Every data row in shortlist.csv has 'you' or a web link in source, and no follower number without a source; if none were pasted or found, it has only the header.",
+      "how_to_check": "Read each row; open links if web access exists.",
+      "kind": "content"
+    },
+    {
+      "id": "messages-short",
+      "check": "Each message in outreach.md is under 100 words.",
+      "how_to_check": "Count the words of each message.",
+      "kind": "count"
+    },
+    {
+      "id": "disclosure",
+      "check": "creator-brief.md requires an #ad or paid-partnership disclosure, including for gifted product.",
+      "how_to_check": "Run grep -i '#ad\\|paid partnership' creator-brief.md and read the sentence.",
+      "kind": "content"
+    },
+    {
+      "id": "tracker-columns",
+      "check": "creator-tracker.csv starts with name, status, cost_money, product_value, code_or_link, post_link, disclosed, sales, sales_value, notes.",
+      "how_to_check": "Run head -n 1 creator-tracker.csv.",
+      "kind": "format"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, This week, After each post and If nobody replies.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "connections": []
+}

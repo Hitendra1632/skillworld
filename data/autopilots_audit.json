@@ -1,7 +1,7 @@
 {
- "autopilots": 90,
+ "autopilots": 93,
  "errors": 0,
- "warnings": 227,
+ "warnings": 234,
  "findings": [
   {
    "level": "WARN",
@@ -803,6 +803,36 @@
   },
   {
    "level": "WARN",
+   "autopilot": "marketing-plan-90-days",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "marketing-plan-90-days",
+   "code": "range",
+   "message": "done_when 'thirteen-weeks' requires 1 to 13; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "marketing-plan-90-days",
+   "code": "range",
+   "message": "done_when 'within-budget' requires 1 to 4; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "marketing-plan-90-days",
+   "code": "range",
+   "message": "done_when 'within-budget' requires 5 to 8; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "marketing-plan-90-days",
+   "code": "range",
+   "message": "done_when 'within-budget' requires 9 to 13; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
    "autopilot": "match-a-design",
    "code": "long-how",
    "message": "step compare: how-note is 138 words (over 80)"
@@ -872,6 +902,12 @@
    "autopilot": "new-hire-onboarding",
    "code": "range",
    "message": "done_when 'plan-sections' requires 3 to 4; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "plan-an-event",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -1364,6 +1400,12 @@
    "autopilot": "win-back-churned-customers",
    "code": "long-how",
    "message": "step segments: how-note is 143 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "work-with-creators",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   }
  ]
 }

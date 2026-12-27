@@ -1,0 +1,231 @@
+{
+  "slug": "plan-an-event",
+  "title": "Plan an event without forgetting anything",
+  "one_liner": "Get a plan with deadlines, a budget sheet, a guest list, invitation messages, a timed schedule for the day and a backup plan.",
+  "audience": "anyone",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing: you book, pay and invite people yourself; with web search Claude can also look up public venue pages"
+  ],
+  "inputs": [
+    {
+      "name": "event",
+      "ask": "What is the event and who is it for? Example: \"a launch evening for my pottery studio\".",
+      "required": true
+    },
+    {
+      "name": "date",
+      "ask": "When is it? Say a rough month if not fixed.",
+      "required": true
+    },
+    {
+      "name": "place",
+      "ask": "Where, or what town? Say if the venue is already booked.",
+      "required": true
+    },
+    {
+      "name": "guests",
+      "ask": "How many people do you expect?",
+      "required": true
+    },
+    {
+      "name": "budget",
+      "ask": "What can you spend in total? Say 'not sure' if so.",
+      "required": true
+    },
+    {
+      "name": "must",
+      "ask": "Anything that must happen or must not: food, access needs, children, alcohol, music? Say skip if nothing.",
+      "required": false
+    },
+    {
+      "name": "quotes",
+      "ask": "Prices or quotes you already have. Say skip if none.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "event-brief.md",
+    "timeline.md",
+    "budget.csv",
+    "guest-list.csv",
+    "invitations.md",
+    "run-sheet.md",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "brief",
+      "skill": "doc-coauthoring",
+      "goal": "Agree what the event is and what matters.",
+      "takes": [
+        "event",
+        "date",
+        "place",
+        "guests",
+        "budget",
+        "must"
+      ],
+      "produces": "event-brief.md",
+      "checkpoint": true,
+      "how": "One pass, no interview. One page: purpose, date, place, numbers, budget, must-haves, open questions as [to confirm]. If the date has passed or could mean a past day, ask for the new date before writing. Flag possible permission, licence, insurance or food safety as [check with the venue or council]; assert no rules. Say if date or budget looks tight. Pause.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "timeline",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Work backwards into tasks with dates.",
+      "takes": [
+        "event-brief.md"
+      ],
+      "produces": "timeline.md",
+      "checkpoint": true,
+      "how": "Everyday event tasks, not software: ignore code advice and write only this file. Table: task, who, due date, done. Count back from the event date; with no fixed date use weeks before. Past due dates: mark 'now' and say what to cut. Venue, food and permissions first. Unknown owners are 'you'.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "budget",
+      "skill": "xlsx",
+      "goal": "See where the money goes.",
+      "takes": [
+        "event-brief.md",
+        "quotes"
+      ],
+      "produces": "budget.csv",
+      "checkpoint": false,
+      "how": "Columns: item, amount, status, note. status: quoted, estimate or unknown. Use their quotes; label estimates 'rough guess, check'; unknown amounts stay blank. Contingency row (estimate): 10 percent of known amounts. TOTAL row: their sum in amount, plain numbers. If anything is unknown, note the total is incomplete; never say it fits. If over budget, say by how much and what to trim. No example or legend rows.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "guests",
+      "skill": "xlsx",
+      "goal": "Track who is coming.",
+      "takes": [
+        "event-brief.md"
+      ],
+      "produces": "guest-list.csv",
+      "checkpoint": false,
+      "how": "Columns: name, contact, invited_on, reply, plus_ones, needs, note. Header plus two rows with EXAMPLE in note, to delete. Say to hold only what is needed, keep dietary or access notes private and delete them afterwards.",
+      "model_tier": "fast"
+    },
+    {
+      "id": "invites",
+      "skill": "copywriting",
+      "goal": "Write the invitations and reminders.",
+      "takes": [
+        "event-brief.md"
+      ],
+      "produces": "invitations.md",
+      "checkpoint": false,
+      "how": "Invitation, reminder one week before, reminder day before, thank-you, change or cancellation notice. Each under 80 words; unknowns as [DATE], [TIME], [PLACE], [REPLY BY], [HOW TO REPLY]. Ask guests to say their access or food needs. State access, food or parking facts only if the person confirmed them; a must-have is not a confirmation. They send everything.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "runsheet",
+      "skill": "doc-coauthoring",
+      "goal": "Plan the day itself.",
+      "takes": [
+        "event-brief.md",
+        "timeline.md"
+      ],
+      "produces": "run-sheet.md",
+      "checkpoint": false,
+      "how": "One pass. Setup to clear-up with who does what (blank names as [NAME]). No start time given: write 'Start', 'Start minus 1 hour' and so on, never a clock time. Add a bring list, key contacts as [ADD], and backups for: supplier no-show, bad weather, low turnout, too many guests, someone unwell. Say to know the emergency number and exits.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now.",
+      "takes": [
+        "timeline.md",
+        "budget.csv",
+        "invitations.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: How this works, Today, This week, Before the day, After. Today: the first three tasks and open questions. Name the file for each. They book, pay, invite and collect replies themselves. Promise no result.",
+      "model_tier": "standard"
+    }
+  ],
+  "fallbacks": {
+    "brief": [
+      "copywriting"
+    ],
+    "timeline": [
+      "doc-coauthoring"
+    ],
+    "budget": [
+      "pandas-pro"
+    ],
+    "guests": [
+      "pandas-pro"
+    ],
+    "invites": [
+      "copy-editing"
+    ],
+    "runsheet": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "first_prompt": "Run the plan-an-event autopilot. I will tell you what I am organising.",
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-27",
+  "related": [
+    "plan-my-week",
+    "big-purchase-decision",
+    "content-week"
+  ],
+  "next": [
+    {
+      "autopilot": "plan-my-week",
+      "why": "Fit the event tasks into your week.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "tasks-dated",
+      "check": "Every row in timeline.md has a due date, 'weeks before' value or 'now'.",
+      "how_to_check": "Read the table.",
+      "kind": "content"
+    },
+    {
+      "id": "costs-labelled",
+      "check": "Every budget.csv row other than TOTAL has status quoted, estimate or unknown, and each 'quoted' amount matches the person's quotes.",
+      "how_to_check": "Compare rows with the inputs.",
+      "kind": "match"
+    },
+    {
+      "id": "total-adds-up",
+      "check": "The TOTAL row equals the sum of the other rows' amounts.",
+      "how_to_check": "Sum the amount column without TOTAL.",
+      "kind": "count"
+    },
+    {
+      "id": "messages-short",
+      "check": "Each message in invitations.md is under 80 words.",
+      "how_to_check": "Count the words of each message.",
+      "kind": "count"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, This week, Before the day and After.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "connections": []
+}

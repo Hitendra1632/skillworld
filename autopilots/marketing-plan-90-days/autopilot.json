@@ -1,0 +1,213 @@
+{
+  "slug": "marketing-plan-90-days",
+  "title": "Make a 90-day marketing plan you can actually keep",
+  "one_liner": "Get a short positioning note, two or three channels that fit your time and money, a week-by-week calendar, first drafts and a scoreboard.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing: describe your business; you publish and pay for everything yourself"
+  ],
+  "inputs": [
+    {
+      "name": "business",
+      "ask": "What do you sell, at what price, and where? Example: \"dog grooming, from 35 euros, one van in Cork\".",
+      "required": true
+    },
+    {
+      "name": "customers",
+      "ask": "Who buys now, and how do they find you? Say 'no customers yet' if so.",
+      "required": true
+    },
+    {
+      "name": "goal",
+      "ask": "What should be different in 90 days? A number helps, but is not needed.",
+      "required": true
+    },
+    {
+      "name": "time",
+      "ask": "How many hours a week can you give marketing?",
+      "required": true
+    },
+    {
+      "name": "budget",
+      "ask": "Money per month for marketing. 0 is fine.",
+      "required": true
+    },
+    {
+      "name": "tried",
+      "ask": "What have you tried, and what happened? Say skip if nothing.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "positioning.md",
+    "channels.md",
+    "calendar.csv",
+    "first-drafts.md",
+    "scoreboard.csv",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "position",
+      "skill": "product-marketing",
+      "goal": "Say clearly who you help and why they pick you.",
+      "takes": [
+        "business",
+        "customers",
+        "tried"
+      ],
+      "produces": "positioning.md",
+      "checkpoint": true,
+      "how": "One page: buyer, problem, offer, why you, proof. Use only their words; unknowns become [to confirm] with how to find out in a week. No market size or invented claims. Do not write the skill's context file. Pause.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "channels",
+      "skill": "marketing-plan",
+      "goal": "Pick a few channels you can keep up.",
+      "takes": [
+        "positioning.md",
+        "goal",
+        "time",
+        "budget"
+      ],
+      "produces": "channels.md",
+      "checkpoint": true,
+      "how": "Skip the skill's phases and idea library; save only here. If hours or money are vague, agree a number first. Pick two, at most three, channels; show weekly hours and monthly money per line, within their limits; give why, what to skip, when to stop one. State their weekly hours and monthly money at the top. No benchmarks or promised results. Unrealistic goal: say so, offer smaller. Pause.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "calendar",
+      "skill": "content-strategy",
+      "goal": "Lay out 13 weeks of actions.",
+      "takes": [
+        "channels.md",
+        "positioning.md",
+        "time",
+        "budget"
+      ],
+      "produces": "calendar.csv",
+      "checkpoint": false,
+      "how": "Columns: week, channel, task, hours, money, done. Weeks 1 to 13, at most four tasks each, plain actions. Each week's hours and each month's money (weeks 1-4, 5-8, 9-13) stay within their limits, review time included. Weeks 4, 8 and 13 include a review.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "drafts",
+      "skill": "copywriting",
+      "goal": "Write the first two weeks of material.",
+      "takes": [
+        "calendar.csv",
+        "positioning.md"
+      ],
+      "produces": "first-drafts.md",
+      "checkpoint": false,
+      "how": "Draft every text the weeks 1-2 tasks need, labelled by week and channel. Use only confirmed facts; gaps as [ADD: ...]. No invented reviews, numbers, scarcity or discounts. Nothing is published.",
+      "model_tier": "standard"
+    },
+    {
+      "id": "scoreboard",
+      "skill": "xlsx",
+      "goal": "Make a sheet to see whether it works.",
+      "takes": [
+        "channels.md",
+        "goal"
+      ],
+      "produces": "scoreboard.csv",
+      "checkpoint": false,
+      "how": "Columns: week, channel, leads, sales, money_spent, hours_spent, note. One row per chosen channel for each of weeks 1 to 13, values blank. No example or legend rows. No targets they did not give. Plain CSV.",
+      "model_tier": "fast"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do first.",
+      "takes": [
+        "calendar.csv",
+        "first-drafts.md",
+        "scoreboard.csv"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: How this works, Today, Every week, Every month. Today: check [to confirm] items and do week 1's first task. Every week: fill the scoreboard. Every month: compare leads and sales per channel with hours and money, keep, change or stop one. Name the files. Promise no result.",
+      "model_tier": "standard"
+    }
+  ],
+  "fallbacks": {
+    "position": [
+      "customer-research"
+    ],
+    "channels": [
+      "content-strategy"
+    ],
+    "calendar": [
+      "xlsx"
+    ],
+    "drafts": [
+      "copywriting"
+    ],
+    "scoreboard": [
+      "pandas-pro"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "first_prompt": "Run the marketing-plan-90-days autopilot. I will tell you about my business.",
+  "version": "1.0.0",
+  "category": "market-and-grow",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-27",
+  "related": [
+    "content-week",
+    "get-found-locally",
+    "competitor-teardown"
+  ],
+  "next": [
+    {
+      "autopilot": "content-week",
+      "why": "Fill one week of the calendar with finished content.",
+      "feeds": {}
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All six output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "channel-limit",
+      "check": "channels.md picks at most three channels and each shows weekly hours and monthly money.",
+      "how_to_check": "Count the chosen channels and read each line.",
+      "kind": "count"
+    },
+    {
+      "id": "within-budget",
+      "check": "In calendar.csv no week's hours exceed the person's weekly hours and no block of weeks 1-4, 5-8 or 9-13 spends more than the monthly money.",
+      "how_to_check": "Sum the hours per week and money per block with a short script.",
+      "kind": "count"
+    },
+    {
+      "id": "thirteen-weeks",
+      "check": "calendar.csv starts with week, channel, task, hours, money, done and covers weeks 1 to 13.",
+      "how_to_check": "Run head -n 1 calendar.csv and list the distinct weeks.",
+      "kind": "format"
+    },
+    {
+      "id": "no-invented-facts",
+      "check": "Prices, business figures and customer quotes in positioning.md and first-drafts.md come from the person's words or are marked [to confirm] or [ADD: ...]; suggested actions and week labels do not count.",
+      "how_to_check": "Trace each figure and quote to the inputs.",
+      "kind": "match"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, Every week and Every month.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "connections": []
+}
