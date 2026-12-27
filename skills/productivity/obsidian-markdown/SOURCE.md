@@ -6,4 +6,4 @@ Vendored by skillworld from **[obsidianmd/obsidian-skills](https://github.com/ob
 |---|---|---|---|---|---|---|
 | **87.6** | 19.6/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 2/5 |
 
-Rank 12 in Productivity & Knowledge. Beat 0 similar skill(s).
+Rank 13 in Productivity & Knowledge. Beat 0 similar skill(s).

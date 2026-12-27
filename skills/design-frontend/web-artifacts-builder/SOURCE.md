@@ -10,6 +10,6 @@ Rank 7 in Design & Frontend. Beat 3 similar skill(s).
 
 Also considered:
 
-- artifacts-builder (nexu-io/open-design) — 59.2
 - web-artifacts-builder (nexu-io/open-design) — 59.2
+- artifacts-builder (nexu-io/open-design) — 59.2
 - artifacts-builder (davila7/claude-code-templates) — 79.2
