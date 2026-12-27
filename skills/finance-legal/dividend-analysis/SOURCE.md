@@ -4,6 +4,6 @@ Vendored by skillworld from **[HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **86.8** | 18.6/25 | 10.0/10 | 15/15 | 24.2/30 | 15/15 | 4/5 |
+| **86.9** | 18.7/25 | 10.0/10 | 15/15 | 24.2/30 | 15/15 | 4/5 |
 
 Rank 1 in Finance & Legal. Beat 0 similar skill(s).

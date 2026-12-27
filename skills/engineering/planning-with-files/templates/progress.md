@@ -1,12 +1,14 @@
 # Progress Log
 
-Use this file as the chronological record of work performed, files changed, validation results, and errors.
+Use this file as a chronological record of work completed, files changed, tests run, and errors encountered.
 
 ## Session: [DATE]
 
-Replace `[DATE]` with the date of this work session.
+Record the date of this work session.
 
 ### Phase 1: [Title]
+
+Record actions and files for this phase. Use only `pending`, `in_progress`, or `complete` for status, and include the start timestamp.
 
 - **Status:** in_progress
 - **Started:** [timestamp]
@@ -15,9 +17,9 @@ Replace `[DATE]` with the date of this work session.
 - Files created/modified:
   -
 
-Use the same status values as `task_plan.md`: `pending`, `in_progress`, or `complete`. Add concrete actions and paths as the phase advances.
-
 ### Phase 2: [Title]
+
+Use the same structure for each additional phase.
 
 - **Status:** pending
 - Actions taken:
@@ -27,7 +29,7 @@ Use the same status values as `task_plan.md`: `pending`, `in_progress`, or `comp
 
 ## Test Results
 
-Keep a row for each requirement. Name the requirement and its check in the Test column. Record the expected and actual results. After a correction, keep unaffected rows and mark any missing or interrupted check open.
+Record each test, its input, expected result, actual result, and status.
 
 | Test | Input | Expected | Actual | Status |
 |------|-------|----------|--------|--------|
@@ -35,7 +37,7 @@ Keep a row for each requirement. Name the requirement and its check in the Test 
 
 ## Error Log
 
-Record errors promptly, including the attempt number and resolution. Change the approach before retrying a failed action.
+Record distinct errors with timestamps, attempt numbers, and resolutions so failed approaches are not repeated.
 
 | Timestamp | Error | Attempt | Resolution |
 |-----------|-------|---------|------------|
@@ -43,7 +45,7 @@ Record errors promptly, including the attempt number and resolution. Change the 
 
 ## 5-Question Reboot Check
 
-Use this table when resuming to confirm the current phase, destination, goal, findings, and completed work.
+Complete this table when resuming work to confirm the current phase, destination, goal, findings, and completed actions.
 
 | Question | Answer |
 |----------|--------|
@@ -55,4 +57,4 @@ Use this table when resuming to confirm the current phase, destination, goal, fi
 
 ---
 
-After a correction, phase change, error, check or handoff, append one checkpoint line at the end. Include current scope, superseded actions, outcome, tested inputs, latest result, evidence source and next action.
+*Update this log after completing a phase or encountering an error.*

@@ -1,7 +1,7 @@
 {
- "autopilots": 93,
+ "autopilots": 96,
  "errors": 0,
- "warnings": 235,
+ "warnings": 238,
  "findings": [
   {
    "level": "WARN",
@@ -539,6 +539,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "household-budget",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "how-was-this-video-made",
    "code": "long-how",
    "message": "step probe: how-note is 123 words (over 80)"
@@ -911,6 +917,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "plan-a-trip",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "plan-an-event",
    "code": "no-path",
    "message": "in no path in paths.json"
@@ -938,6 +950,12 @@
    "autopilot": "plan-my-week",
    "code": "range",
    "message": "done_when 'step-length-and-finish' requires 5 to 30; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "plan-weekly-meals",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",

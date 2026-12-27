@@ -55,8 +55,18 @@ pip install "rea-video[ocr,asr] @ git+https://github.com/JuneYaooo/rea-video"   
 
 两种配置：
 
-- Gemini：设置 `GEMINI_API_KEY`（模型用 `REA_GEMINI_MODEL` 改），走 Gemini 官方接口，连声音一起看视频片段；视频会上传到 Google，用完即删
+- Gemini：设置 `GEMINI_API_KEY`（模型用 `REA_GEMINI_MODEL` 改），走 Gemini 官方接口，连声音一起看视频片段；视频会上传到 Google，用完即删。走兼容 Gemini 接口的中转时设 `REA_GEMINI_BASE_URL`
 - 其他多模态模型：设置 `REA_VLM_BASE_URL` / `REA_VLM_API_KEY` / `REA_VLM_MODEL`（可写多个模型、逗号分隔，前一个失败自动换下一个）。设置了这一组时优先用它
+
+**怎么给它看，由工具按模型的能力定**：每个模型第一次用时，工具发一段 4 秒的测试片，看它一秒能看到几帧、听不听得到声音，结果存在 `$REA_VIDEO_HOME/readers.json`（看得清动态的存 30 天，否则存 1 天），换模型会自动重测。
+
+- 能调帧率的（Gemini）：短片段按更高的帧率看，表情和运镜这类快的变化看得更全。`REA_VLM_BASE_URL` 指向的服务也支持 Gemini 原生接口时自动改走原生接口，走不通就退回普通形式。
+- 一秒只看一帧左右、又不能调的：表情片段多放慢一些再给。
+- 实际看不到动态的：改给关键帧，不浪费时间传视频。
+- `REA_VLM_VIDEO_READER` 指定的看片模型用不了（例如 agy 需要登录）：自动换成主模型接着看。
+- 全程量出来是固定机位的镜头不再问运镜，直接写固定。
+
+不想发测试片就设 `REA_VLM_PROBE=0`，这时一律按普通形式发。
 
 用 `--env-file <某个 .env>` 读取配置。**不要把密钥写进对话、仓库或报告，也不要打开 .env 看内容。**
 
