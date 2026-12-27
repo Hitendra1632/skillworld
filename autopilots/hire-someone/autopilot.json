@@ -102,7 +102,7 @@
       ],
       "produces": "candidate-messages.md",
       "checkpoint": false,
-      "how": "Drafts for: received, invite to interview, next step, offer outline, and a kind no. Each under 120 words with [NAME] placeholders. The offer outline is marked draft, not a contract; contracts and employment rules need checking locally. Pay, dates, hours and benefits only from the inputs; else [to confirm].",
+      "how": "Drafts for: received, invite to interview, next step, offer outline, and a kind no. Each under 120 words with [NAME] placeholders. The offer outline is marked draft, not a contract; contracts and employment rules need checking locally. Pay, dates, hours and benefits only from the inputs; else [to confirm]. If the person changed any of these after their first answer, use the latest value, as in job-post.md and role-scorecard.md, and correct every file that still has the old one.",
       "model_tier": "standard"
     },
     {

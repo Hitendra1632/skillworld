@@ -90,7 +90,7 @@
       ],
       "produces": "script.md",
       "checkpoint": true,
-      "how": "For each scene write a '## Scene N' heading, one 'Voice:' line (all spoken words on that line, plain talk, about 2.3 words per second of the chosen length), and one 'Facts:' line listing the research ids used, 'YOU', or 'none'. At least one scene is marked 'Facts: YOU' and says the person's take in their words (skip only if brief.md says none given). Never voice a '[to confirm]' claim as fact: leave it out, or ask the person for its source. Every number spoken appears in research-notes.md, written in digits. Scene 1 lasts 3 seconds or less, and its Voice line is the hook: the surprising point or question, never 'in this video'. One idea only. Show the whole script and pause.",
+      "how": "For each scene write a '## Scene N' heading, one 'Voice:' line (all spoken words on that line, plain talk, about 2.3 words per second of the chosen length), and one 'Facts:' line listing the research ids used, 'YOU', or 'none'. At least one scene is marked 'Facts: YOU' and says the person's take in their words (skip only if brief.md says none given). Never voice a '[to confirm]' claim as fact: leave it out, or ask the person for its source. Every number spoken appears in research-notes.md, written in digits. Scene 1 lasts 3 seconds or less, and its Voice line is the hook: the surprising point or question, never 'in this video'. One idea only. If they ask for a new length, also change it in brief.md. Show the whole script and pause.",
       "model_tier": "standard"
     },
     {
@@ -129,7 +129,7 @@
       ],
       "produces": "animation.html",
       "checkpoint": true,
-      "how": "Follow the skill's SKILL.md and start from templates/starter.html: canvas 1080x1920, 30 fps, window.FRAMES = length x 30, captions drawn in the lower part, keeping text clear of the top 250 and bottom 400 pixels. Replace the template's canvas style with max-width:100vw; max-height:100vh; width:auto; height:auto, so the tall preview is not squashed. Nothing loaded from the internet. Do not stop for a brief; the script is already approved. If the render tools are present, save one still per scene in stills/ with render.mjs --stills, look at each, fix clipped or overlapping text, then show them. If not, say the page is the preview (open it in a browser) and that you could not look at it. Pause.",
+      "how": "Follow the skill's SKILL.md and start from templates/starter.html: canvas 1080x1920, 30 fps, window.FRAMES = length x 30, captions drawn in the lower part, keeping text clear of the top 250 and bottom 400 pixels. Replace the template's canvas style with max-width:100vw; max-height:100vh; width:auto; height:auto, so the tall preview is not squashed. Nothing loaded from the internet. Do not stop for a brief; the script is already approved. If Node 18+ and Chrome are present but playwright-core is missing, ask before running 'npm i playwright-core' in the output folder (stills do not need FFmpeg). If stills can then be made, save one still per scene in stills/ with render.mjs --stills, look at each, fix clipped or overlapping text, then show them. If not, say the page is the preview (open it in a browser) and that you could not look at it. If a change the person asks for alters spoken words or timing, first update script.md and shot-list.md (and captions.srt if there is one, and ask for new recordings if the voice is theirs), then redraw. Pause.",
       "model_tier": "standard", "needs": ["vision"]
     },
     {

@@ -113,7 +113,7 @@
       ],
       "produces": "profile-text.md",
       "checkpoint": true,
-      "how": "Fix all three text files in place. Remove any claim not in business-facts.md, or mark it [to confirm]. Recheck the 750-character limit. List what the person must still fill in, then pause.",
+      "how": "Fix all three text files in place. First, if the person gives or changes a fact, update business-facts.md and every file that uses it; what they say counts as true input. Then remove any claim not in business-facts.md, or mark it [to confirm]. Recheck the 750-character limit. List what the person must still fill in, then pause.",
       "model_tier": "standard"
     },
     {

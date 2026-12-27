@@ -424,7 +424,7 @@ Every skill here belongs to its upstream author and keeps its upstream license. 
 
 ## The final set (346 skills)
 
-_Last updated 2026-12-27 · 8382 skills scored from 101 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
+_Last updated 2026-12-27 · 8404 skills scored from 105 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
 
 
 <details><summary><b>Mobile Development</b> — 20 skills</summary>
@@ -631,7 +631,7 @@ _Last updated 2026-12-27 · 8382 skills scored from 101 repos. Full ranking: [LE
 | [`web-component-design`](skills/design-frontend/web-component-design) | 86.1 | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/web-component-design) | Master React, Vue, and Svelte component patterns including CSS-in-JS, composition strategies, and reusable component arc |
 | [`interaction-design`](skills/design-frontend/interaction-design) | 86.1 | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/ui-design/skills/interaction-design) | Design and implement microinteractions, motion design, transitions, and user feedback patterns. Use when adding polish t |
 | [`playground`](skills/design-frontend/playground) | 86.1 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground/skills/playground) | Creates interactive HTML playgrounds — self-contained single-file explorers that let users configure something visually  |
-| [`social-media-matrix-tracker-template`](skills/design-frontend/social-media-matrix-tracker-template) | 85.8 | [nexu-io/open-design](https://github.com/nexu-io/open-design/tree/main/design-templates/social-media-matrix-tracker-template) | 社媒矩阵数据追踪面板模板（Social Media Matrix Tracker）。 Use when users ask for a cinematic, data-dense social media analytics dashboa |
+| [`design-motion`](skills/design-frontend/design-motion) | 85.3 | [garrytan/gstack](https://github.com/garrytan/gstack/tree/main/design-motion) | Design motion: animate UI in code, or loop an approved design as MP4/GIF. Use for: animate this component, animate this  |
 | [`frontend-design`](skills/design-frontend/frontend-design) | 83.7 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthe |
 | [`hairline-create`](skills/design-frontend/hairline-create) | 81.4 | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline/tree/main/skills/hairline-create) | Use when someone asks for a new Hairline figure, or runs /hairline-create with an idea. Draws one isometric line figure  |
 

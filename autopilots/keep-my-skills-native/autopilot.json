@@ -11,7 +11,7 @@
   "inputs": [
     {
       "name": "scope",
-      "ask": "Which of your tailored skills should I look after? Say 'all' (the usual answer) or name a few. In a scheduled run I use 'all'.",
+      "ask": "Which tailored skills should I propose changes for? Say 'all' (the usual answer) or name a few. Catalogue updates still run for all of them. In a scheduled run I use 'all'.",
       "required": false
     }
   ],
@@ -33,7 +33,7 @@
       ],
       "produces": "updates.md",
       "checkpoint": false,
-      "how": "Run python3 ~/.claude/skills/skillworld-native/scripts/native.py daily, then native.py rebuild --all. List each skill and autopilot updated and each conflict (a change whose text or step is gone), with a conflict count. Conflicts stay in the queue: never guess where a change goes. If the tools are missing, stop and give the command for the person to run in a terminal: curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --native",
+      "how": "First run native.py check. If it says 0 of 0 skills, stop and never call this up to date: ask before running native.py init (in a scheduled run, only report it). For each skill it lists as differing, first copy its SKILL.md into the output folder as <name>.before-update.md and tell the person any hand edit in it will be replaced. Run python3 ~/.claude/skills/skillworld-native/scripts/native.py daily, then native.py rebuild --all. List each skill and autopilot updated and each conflict (a change whose text or step is gone), with a conflict count. Conflicts stay in the queue: never guess where a change goes. If the tools are missing, stop and give the command for the person to run in a terminal: curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --native If the daily report's Problems section is not 'none', list it in updates.md and say in chat that updates could not be fully checked.",
       "model_tier": "standard"
     },
     {
@@ -58,7 +58,7 @@
       ],
       "produces": "proposals.md",
       "checkpoint": false,
-      "how": "Only skills with changed rules, a new upstream or more corrections. Follow the skillworld-native skill: one skill at a time, each change cites its rule id, overlay ops only. Never edit SKILL.md by hand. Anything touching scripts, network, deleting, sending, permissions or safety lines is a red suggestion. Never propose a rejected change again unless its evidence doubled. Also list changes still waiting from earlier runs, marked as waiting. None: say so.",
+      "how": "Only skills with changed rules, a new upstream or more corrections. Follow the skillworld-native skill: one skill at a time, each change cites its rule id, overlay ops only. Never edit SKILL.md by hand. Anything touching scripts, network, deleting, sending, permissions or safety lines is a red suggestion. Never propose a rejected change again unless its evidence doubled. Also list changes still waiting from earlier runs, marked as waiting. None: say so. Propose changes only for the skills in scope.",
       "model_tier": "standard"
     },
     {
@@ -71,7 +71,7 @@
       ],
       "produces": "compare.md",
       "checkpoint": false,
-      "how": "Use Part 4 of autopilot-judge (compare upstream and native) as a subagent where possible, within judge_budget. Do not use this skill's own eval loop instead. Record completed, fits and needed corrections per task, then accept or reject with the reason. Over budget: mark it waiting. No proposals: say there was nothing to compare.",
+      "how": "Use Part 4 of autopilot-judge (compare upstream and native) as a subagent where possible, within judge_budget. Do not use this skill's own eval loop instead. Record completed, fits and needed corrections per task, save the scores and run native.py score <change-id> <scores.json>. Write the verdict and reason in compare.md. Never run accept or reject; only the person decides. Over budget: mark it waiting. No proposals: say there was nothing to compare.",
       "model_tier": "standard"
     },
     {

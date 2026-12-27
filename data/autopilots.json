@@ -7610,8 +7610,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/edit-talking-head-video.zip",
-  "bytes": 648407,
-  "sha256": "a95e993a864f88b2e244f428591fd446f5833517bc01474e2c857d9bde6eeae1",
+  "bytes": 648409,
+  "sha256": "b2ab88a70f75ff10d47d89bec286640ad177b9ab67a45b4f8d3f797c3a4eb25c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-edit-talking-head-video.zip",
   "conductor_sha256": "c3090b8733424988d2b36878c1cdbb54f44790ab8cd56787520a431730ae3b00",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/edit-talking-head-video.zip"
@@ -8828,7 +8828,7 @@
     ],
     "produces": "profile-text.md",
     "checkpoint": true,
-    "how": "Fix all three text files in place. Remove any claim not in business-facts.md, or mark it [to confirm]. Recheck the 750-character limit. List what the person must still fill in, then pause.",
+    "how": "Fix all three text files in place. First, if the person gives or changes a fact, update business-facts.md and every file that uses it; what they say counts as true input. Then remove any claim not in business-facts.md, or mark it [to confirm]. Recheck the 750-character limit. List what the person must still fill in, then pause.",
     "model_tier": "standard"
    },
    {
@@ -8870,10 +8870,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/get-found-locally.zip",
-  "bytes": 177644,
-  "sha256": "b6834f69b9b4ece7d5b3fc6c912a2943ffc9d5f15198d99a096553266e1049a5",
+  "bytes": 177785,
+  "sha256": "9206d68a7b7fa40860a4436c8ff0cbe5f293eb14b02ca111293bfd595f79811c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-get-found-locally.zip",
-  "conductor_sha256": "d3e7da68aeb64b94700216f7f1631f892cf7f1dce5587c9c2186722c567e7b5d",
+  "conductor_sha256": "8dfa4360a312c318f5268b897482809333318885fb8c0052512dca2bc68a9202",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/get-found-locally.zip"
  },
  {
@@ -9044,7 +9044,7 @@
     ],
     "produces": "candidate-messages.md",
     "checkpoint": false,
-    "how": "Drafts for: received, invite to interview, next step, offer outline, and a kind no. Each under 120 words with [NAME] placeholders. The offer outline is marked draft, not a contract; contracts and employment rules need checking locally. Pay, dates, hours and benefits only from the inputs; else [to confirm].",
+    "how": "Drafts for: received, invite to interview, next step, offer outline, and a kind no. Each under 120 words with [NAME] placeholders. The offer outline is marked draft, not a contract; contracts and employment rules need checking locally. Pay, dates, hours and benefits only from the inputs; else [to confirm]. If the person changed any of these after their first answer, use the latest value, as in job-post.md and role-scorecard.md, and correct every file that still has the old one.",
     "model_tier": "standard"
    },
    {
@@ -9088,10 +9088,10 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/hire-someone.zip",
-  "bytes": 270474,
-  "sha256": "bced038c967d4c6bcc57b27e2188f1cfc431325202497400fcf0c30393b3ded8",
+  "bytes": 270649,
+  "sha256": "6fd0e159cb961e30d7453e42f7343c3b8af1f539d875e978fce8571039fdd9b8",
   "conductor_zip": "dist/autopilots/conductors/autopilot-hire-someone.zip",
-  "conductor_sha256": "498aab63941b4b73105e2330450aaa5bd007a6f49afc05154332211c534061f1",
+  "conductor_sha256": "44835326783ccd88813f5f44f686bb95b0da35832b3350b56d92ff245785c952",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/hire-someone.zip"
  },
  {
@@ -9325,8 +9325,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/how-was-this-video-made.zip",
-  "bytes": 132857,
-  "sha256": "aaddc126ab46635016697a099ce3e8697b95f27ade3a5dacbfe7dad19eeba317",
+  "bytes": 132859,
+  "sha256": "9c1b88d0f18f336183c799159304239217d6b693270d0eac1b626009f1aa603b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-how-was-this-video-made.zip",
   "conductor_sha256": "4f4bc1c7e1fee4f780b452f2663d97d86cf6e6b71d0ec2bdc3bd224e777ffd43",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/how-was-this-video-made.zip"
@@ -9495,7 +9495,7 @@
     ],
     "produces": "script.md",
     "checkpoint": true,
-    "how": "For each scene write a '## Scene N' heading, one 'Voice:' line (all spoken words on that line, plain talk, about 2.3 words per second of the chosen length), and one 'Facts:' line listing the research ids used, 'YOU', or 'none'. At least one scene is marked 'Facts: YOU' and says the person's take in their words (skip only if brief.md says none given). Every number spoken appears in research-notes.md, written in digits. Scene 1 is a hook of 10 seconds or less. One scene per idea, 5 to 15 seconds each. Show the whole script and pause.",
+    "how": "For each scene write a '## Scene N' heading, one 'Voice:' line (all spoken words on that line, plain talk, about 2.3 words per second of the chosen length), and one 'Facts:' line listing the research ids used, 'YOU', or 'none'. At least one scene is marked 'Facts: YOU' and says the person's take in their words (skip only if brief.md says none given). Every number spoken appears in research-notes.md, written in digits. Scene 1 is a hook of 10 seconds or less. One scene per idea, 5 to 15 seconds each. Do not state a [to confirm] claim as fact. Before showing the script, list those claims in plain words and ask the person to confirm each from their own knowledge (record it as 'from you'); otherwise drop it or say it is uncertain. Show the whole script and pause.",
     "model_tier": "standard"
    },
    {
@@ -9508,7 +9508,7 @@
     ],
     "produces": "shot-list.md",
     "checkpoint": false,
-    "how": "Settle the voice first. 'own': ask for one recording per scene (scene-1.m4a, scene-2.m4a...), and say how: read that scene's Voice line into the phone's voice recorder, then copy the files into the output folder (give its full path); wait for them (m4a, mp3 or wav; if they cannot record, offer captions only) and time each scene from its file with ffprobe (or afinfo on a Mac). 'computer': on a Mac, say -o voice/scene-N.aiff makes it for free; it sounds robotic, and Apple's licence limits its system voices to personal, non-commercial use, so say it is for drafts. 'none', or no tool: captions only, at 2.3 words per second. shot-list.md: table of scene, start s, end s, seconds, what is drawn, on-screen words (6 or fewer), and one line 'Timing: measured from audio' or 'Timing: estimated'. A scene is never shorter than its audio. The seconds add up to the length, within 2 seconds: if the voice is shorter by 2 seconds a scene or less, hold scenes on screen a little longer; if it is shorter than that, do not pad with silence: add words to the script, get a yes and record again (a computer voice often talks near 2.9 words per second, faster than 2.3); if longer, say so and set 'Agreed length: N', staying within 60 to 300. If it would pass 300, or scene 1 runs over 10 seconds, show a shorter line, get a yes, update script.md and record that scene again. Draw only shapes, icons, charts from research-notes.md and words; no footage, photos of real people or logos you were not given.",
+    "how": "Settle the voice first. 'own': ask for one recording per scene (scene-1.m4a, scene-2.m4a...), and say how: read that scene's Voice line into the phone's voice recorder, then copy the files into the output folder (give its full path); wait for them (m4a, mp3 or wav; if they cannot record, offer captions only) and time each scene from its file with ffprobe (or afinfo on a Mac). 'computer': on a Mac, say -o voice/scene-N.aiff makes it for free; it sounds robotic, and Apple's licence limits its system voices to personal, non-commercial use, so say it is for drafts. 'none', or no tool: captions only, at 2.3 words per second. shot-list.md: table of scene, start s, end s, seconds, what is drawn, on-screen words (6 or fewer), and one line 'Timing: measured from audio' or 'Timing: estimated'. A scene is never shorter than its audio. The seconds add up to the length, within 2 seconds: if the voice is shorter by 2 seconds a scene or less, hold scenes on screen a little longer; if it is shorter than that, do not pad with silence: add words to the script, get a yes and record again (a computer voice often talks near 2.9 words per second, faster than 2.3); if longer, say so and write 'Agreed length: N' in brief.md, staying within 60 to 300 (do the same whenever the person changes the length after the brief). If it would pass 300, or scene 1 runs over 10 seconds, show a shorter line, get a yes, update script.md and record that scene again. Draw only shapes, icons, charts from research-notes.md and words; no footage, photos of real people or logos you were not given.",
     "model_tier": "standard"
    },
    {
@@ -9534,7 +9534,7 @@
     ],
     "produces": "animation.html",
     "checkpoint": true,
-    "how": "Follow the skill's SKILL.md and start from templates/starter.html: canvas 1920x1080, 30 fps, window.FRAMES = length x 30, captions drawn in the lower part. Nothing loaded from the internet. Do not stop for a brief; the script is already approved. If the render tools are present, save one still per scene in stills/ with render.mjs --stills, look at each, fix clipped or overlapping text, then show them. If not, say the page is the preview (open it in a browser) and that you could not look at it. Pause.",
+    "how": "Follow the skill's SKILL.md and start from templates/starter.html: canvas 1920x1080, 30 fps, window.FRAMES = length x 30, captions drawn in the lower part. Nothing loaded from the internet. Do not stop for a brief; the script is already approved. If Node 18+ and Chrome are present but playwright-core is missing, ask before running 'npm i playwright-core' in the output folder (stills do not need FFmpeg). If stills can then be made, save one still per scene in stills/ with render.mjs --stills, look at each, fix clipped or overlapping text, then show them. If not, say the page is the preview (open it in a browser) and that you could not look at it. If a change the person asks for alters spoken words or timing, first update script.md and shot-list.md (and captions.srt if there is one, and ask for new recordings if the voice is theirs), then redraw. Pause.",
     "model_tier": "standard",
     "needs": [
      "vision"
@@ -9566,7 +9566,7 @@
     ],
     "produces": "upload-pack.md",
     "checkpoint": false,
-    "how": "upload-pack.md with headings: '## Title' (one line, 100 characters or fewer), '## Description' (with the source URLs from research-notes.md), '## Chapters' (times copied from shot-list.md, first at 0:00), '## Thumbnail brief' (picture, 5 words or fewer, which still to start from), '## AI disclosure' (say plainly what was made by AI here: script help, computer voice if used, drawn animation; the platform's own current rules decide, so tell them to check the upload form; do not assert the legal answer), '## Before you post' (your take present yes or no; unsure facts left). Use only facts from the script. Publish and upload nothing.",
+    "how": "upload-pack.md with headings: '## Title' (one line, 100 characters or fewer), '## Description' (with the source URLs from research-notes.md), '## Chapters' (group neighbouring scenes so there are at least three chapters, each 10 seconds or longer; start times copied from shot-list.md, first at 0:00), '## Thumbnail brief' (picture, 5 words or fewer, which still to start from), '## AI disclosure' (say plainly what was made by AI here: script help, computer voice if used, drawn animation; the platform's own current rules decide, so tell them to check the upload form; do not assert the legal answer), '## Before you post' (your take present yes or no; unsure facts left). Use only facts from the script. Publish and upload nothing.",
     "model_tier": "standard"
    }
   ],
@@ -9581,10 +9581,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-explainer-video.zip",
-  "bytes": 227857,
-  "sha256": "01e462e98b4fbbd8b66513e529b1a86c1b80d5af29ce9b29f4333f8fa98d3df3",
+  "bytes": 228626,
+  "sha256": "ebe2a8ae976df92a561f1ecdce4537a92d32b041214e1473a5ebbb343664b8d0",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-explainer-video.zip",
-  "conductor_sha256": "5c3db96fddc2dfe7e0d21d7d49338580ad9117cf6d6846e4165dde872bb797ae",
+  "conductor_sha256": "be2c03ffff3aa9d5239f59c155fa2c680eacd097225525a7147ad7ca0c354d9d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-explainer-video.zip"
  },
  {
@@ -9753,7 +9753,7 @@
     ],
     "produces": "script.md",
     "checkpoint": true,
-    "how": "For each scene write a '## Scene N' heading, one 'Voice:' line (all spoken words on that line, plain talk, about 2.3 words per second of the chosen length), and one 'Facts:' line listing the research ids used, 'YOU', or 'none'. At least one scene is marked 'Facts: YOU' and says the person's take in their words (skip only if brief.md says none given). Never voice a '[to confirm]' claim as fact: leave it out, or ask the person for its source. Every number spoken appears in research-notes.md, written in digits. Scene 1 lasts 3 seconds or less, and its Voice line is the hook: the surprising point or question, never 'in this video'. One idea only. Show the whole script and pause.",
+    "how": "For each scene write a '## Scene N' heading, one 'Voice:' line (all spoken words on that line, plain talk, about 2.3 words per second of the chosen length), and one 'Facts:' line listing the research ids used, 'YOU', or 'none'. At least one scene is marked 'Facts: YOU' and says the person's take in their words (skip only if brief.md says none given). Never voice a '[to confirm]' claim as fact: leave it out, or ask the person for its source. Every number spoken appears in research-notes.md, written in digits. Scene 1 lasts 3 seconds or less, and its Voice line is the hook: the surprising point or question, never 'in this video'. One idea only. If they ask for a new length, also change it in brief.md. Show the whole script and pause.",
     "model_tier": "standard"
    },
    {
@@ -9792,7 +9792,7 @@
     ],
     "produces": "animation.html",
     "checkpoint": true,
-    "how": "Follow the skill's SKILL.md and start from templates/starter.html: canvas 1080x1920, 30 fps, window.FRAMES = length x 30, captions drawn in the lower part, keeping text clear of the top 250 and bottom 400 pixels. Replace the template's canvas style with max-width:100vw; max-height:100vh; width:auto; height:auto, so the tall preview is not squashed. Nothing loaded from the internet. Do not stop for a brief; the script is already approved. If the render tools are present, save one still per scene in stills/ with render.mjs --stills, look at each, fix clipped or overlapping text, then show them. If not, say the page is the preview (open it in a browser) and that you could not look at it. Pause.",
+    "how": "Follow the skill's SKILL.md and start from templates/starter.html: canvas 1080x1920, 30 fps, window.FRAMES = length x 30, captions drawn in the lower part, keeping text clear of the top 250 and bottom 400 pixels. Replace the template's canvas style with max-width:100vw; max-height:100vh; width:auto; height:auto, so the tall preview is not squashed. Nothing loaded from the internet. Do not stop for a brief; the script is already approved. If Node 18+ and Chrome are present but playwright-core is missing, ask before running 'npm i playwright-core' in the output folder (stills do not need FFmpeg). If stills can then be made, save one still per scene in stills/ with render.mjs --stills, look at each, fix clipped or overlapping text, then show them. If not, say the page is the preview (open it in a browser) and that you could not look at it. If a change the person asks for alters spoken words or timing, first update script.md and shot-list.md (and captions.srt if there is one, and ask for new recordings if the voice is theirs), then redraw. Pause.",
     "model_tier": "standard",
     "needs": [
      "vision"
@@ -9839,10 +9839,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-short-video.zip",
-  "bytes": 227903,
-  "sha256": "f1df420792b70a468e3e88a2b7d49e4bf3489905be92b3b5e0a1b8a5937eb75c",
+  "bytes": 228318,
+  "sha256": "8e1130475fea7169d8ff5a123b0cc9ed79524af1e424f9b432dc1f22529028d8",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-short-video.zip",
-  "conductor_sha256": "951129386cf96a3e2b4e47dca756be4c9ef8f4522ed5d5e36043e8558d8d6739",
+  "conductor_sha256": "27e50c69dd76d2a4c503999a3bc5bab8a1582c3da0b155ea6b9890dcdeec9662",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-short-video.zip"
  },
  {
@@ -10544,7 +10544,7 @@
   "inputs": [
    {
     "name": "scope",
-    "ask": "Which of your tailored skills should I look after? Say 'all' (the usual answer) or name a few. In a scheduled run I use 'all'.",
+    "ask": "Which tailored skills should I propose changes for? Say 'all' (the usual answer) or name a few. Catalogue updates still run for all of them. In a scheduled run I use 'all'.",
     "required": false
    }
   ],
@@ -10619,7 +10619,7 @@
     ],
     "produces": "updates.md",
     "checkpoint": false,
-    "how": "Run python3 ~/.claude/skills/skillworld-native/scripts/native.py daily, then native.py rebuild --all. List each skill and autopilot updated and each conflict (a change whose text or step is gone), with a conflict count. Conflicts stay in the queue: never guess where a change goes. If the tools are missing, stop and give the command for the person to run in a terminal: curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --native",
+    "how": "First run native.py check. If it says 0 of 0 skills, stop and never call this up to date: ask before running native.py init (in a scheduled run, only report it). For each skill it lists as differing, first copy its SKILL.md into the output folder as <name>.before-update.md and tell the person any hand edit in it will be replaced. Run python3 ~/.claude/skills/skillworld-native/scripts/native.py daily, then native.py rebuild --all. List each skill and autopilot updated and each conflict (a change whose text or step is gone), with a conflict count. Conflicts stay in the queue: never guess where a change goes. If the tools are missing, stop and give the command for the person to run in a terminal: curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --native If the daily report's Problems section is not 'none', list it in updates.md and say in chat that updates could not be fully checked.",
     "model_tier": "standard"
    },
    {
@@ -10644,7 +10644,7 @@
     ],
     "produces": "proposals.md",
     "checkpoint": false,
-    "how": "Only skills with changed rules, a new upstream or more corrections. Follow the skillworld-native skill: one skill at a time, each change cites its rule id, overlay ops only. Never edit SKILL.md by hand. Anything touching scripts, network, deleting, sending, permissions or safety lines is a red suggestion. Never propose a rejected change again unless its evidence doubled. Also list changes still waiting from earlier runs, marked as waiting. None: say so.",
+    "how": "Only skills with changed rules, a new upstream or more corrections. Follow the skillworld-native skill: one skill at a time, each change cites its rule id, overlay ops only. Never edit SKILL.md by hand. Anything touching scripts, network, deleting, sending, permissions or safety lines is a red suggestion. Never propose a rejected change again unless its evidence doubled. Also list changes still waiting from earlier runs, marked as waiting. None: say so. Propose changes only for the skills in scope.",
     "model_tier": "standard"
    },
    {
@@ -10657,7 +10657,7 @@
     ],
     "produces": "compare.md",
     "checkpoint": false,
-    "how": "Use Part 4 of autopilot-judge (compare upstream and native) as a subagent where possible, within judge_budget. Do not use this skill's own eval loop instead. Record completed, fits and needed corrections per task, then accept or reject with the reason. Over budget: mark it waiting. No proposals: say there was nothing to compare.",
+    "how": "Use Part 4 of autopilot-judge (compare upstream and native) as a subagent where possible, within judge_budget. Do not use this skill's own eval loop instead. Record completed, fits and needed corrections per task, save the scores and run native.py score <change-id> <scores.json>. Write the verdict and reason in compare.md. Never run accept or reject; only the person decides. Over budget: mark it waiting. No proposals: say there was nothing to compare.",
     "model_tier": "standard"
    },
    {
@@ -10700,10 +10700,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/keep-my-skills-native.zip",
-  "bytes": 176624,
-  "sha256": "8a01c99af374d0240048562d1192bb82420294f20a2ed40316bf25667ca63d07",
+  "bytes": 177306,
+  "sha256": "20bf7cf5f1fbc4645f5295b7871ec5874d87f45d3e4a9741f0b09d357519457c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-keep-my-skills-native.zip",
-  "conductor_sha256": "fd37ab0a56b4bc73851c99b453eeddc12a73cbf564454860bb4352376d4d3ef7",
+  "conductor_sha256": "fd48305e3e3a21be71328f9da0cb9ca0642328891ad17a5766fe048098dd3ec6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/keep-my-skills-native.zip"
  },
  {
@@ -11412,8 +11412,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-video.zip",
-  "bytes": 5714357,
-  "sha256": "82a2efb27ade403341f6db04d8c3fde7812db21e73d7c0e2a40666d403cd2cb0",
+  "bytes": 5714358,
+  "sha256": "bdb53d293e80d28b0e2047deb99673938243fc4dd60cb178d30a4dcdda46f208",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-video.zip",
   "conductor_sha256": "2a214439ec011d4ed4a3de32c179f3dffef101fcad6fd7b4db37fe261ffa94fb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-video.zip"
@@ -11934,7 +11934,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/long-video-to-shorts.zip",
   "bytes": 126366,
-  "sha256": "787f8592f7f82a43ac63087539bee4d39d585db382ab2896cef9358484707e05",
+  "sha256": "d1943cd80c94abd315cbd6357d38c5f29188a6f10a3272f830e5ae7d018fbcfc",
   "conductor_zip": "dist/autopilots/conductors/autopilot-long-video-to-shorts.zip",
   "conductor_sha256": "dcfe10438627748f58d7d5ba162a321ea881cfd7f39e45ba268a2e014b0be03a",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/long-video-to-shorts.zip"
@@ -15738,7 +15738,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/product-demo-video.zip",
   "bytes": 5803555,
-  "sha256": "3b47c96ba0e0043eddfaee5e645eacab17d194546e01aa7580fb141f661e64bf",
+  "sha256": "65d51a48c8343b792afff2ad451ecf17272b7f3bff3fe69913ea9c010cde7a5e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-demo-video.zip",
   "conductor_sha256": "1ce97afe1cad1026da3782ae85a0c96c84ed6ec52a721137fe75858f72c3c874",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-demo-video.zip"
@@ -19991,8 +19991,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/turn-meetings-into-actions.zip",
-  "bytes": 72046,
-  "sha256": "e96272dd7e3a8bd7cb0e524020a3f7974beef973c7ab19b77a321ccee94ba5a2",
+  "bytes": 72047,
+  "sha256": "c8905c440542b10bb141301bac9c4a6405d571efca3a255524f469e982ed73d2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-turn-meetings-into-actions.zip",
   "conductor_sha256": "156997754dcba4d7975b9a33ae7b260183e1abb39280bde9e5a8b8987868a8c9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/turn-meetings-into-actions.zip"
@@ -20747,8 +20747,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/video-to-written-content.zip",
-  "bytes": 188044,
-  "sha256": "26fc1b36efa86bd923d6db9c6aed1d9c142a37bf30c0fb05b381bfaebb86a476",
+  "bytes": 188045,
+  "sha256": "77e233badf62c1a7966276206708acea6f6ef9c2a607f76e055dc3a5dd1f256f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-video-to-written-content.zip",
   "conductor_sha256": "4d76eaf26c294dc5f48f44844a40b0f32221fda74e25936c781a789f65686e4e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/video-to-written-content.zip"

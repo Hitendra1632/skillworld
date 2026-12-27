@@ -1,7 +1,7 @@
 {
  "autopilots": 93,
  "errors": 0,
- "warnings": 234,
+ "warnings": 235,
  "findings": [
   {
    "level": "WARN",
@@ -553,13 +553,13 @@
    "level": "WARN",
    "autopilot": "idea-to-explainer-video",
    "code": "long-how",
-   "message": "step build: how-note is 88 words (over 80)"
+   "message": "step build: how-note is 149 words (over 80)"
   },
   {
    "level": "WARN",
    "autopilot": "idea-to-explainer-video",
    "code": "long-how",
-   "message": "step package: how-note is 103 words (over 80)"
+   "message": "step package: how-note is 119 words (over 80)"
   },
   {
    "level": "WARN",
@@ -577,13 +577,13 @@
    "level": "WARN",
    "autopilot": "idea-to-explainer-video",
    "code": "long-how",
-   "message": "step script: how-note is 98 words (over 80)"
+   "message": "step script: how-note is 141 words (over 80)"
   },
   {
    "level": "WARN",
    "autopilot": "idea-to-explainer-video",
    "code": "long-how",
-   "message": "step shots: how-note is 268 words (over 80)"
+   "message": "step shots: how-note is 282 words (over 80)"
   },
   {
    "level": "WARN",
@@ -595,7 +595,7 @@
    "level": "WARN",
    "autopilot": "idea-to-short-video",
    "code": "long-how",
-   "message": "step build: how-note is 116 words (over 80)"
+   "message": "step build: how-note is 177 words (over 80)"
   },
   {
    "level": "WARN",
@@ -619,7 +619,7 @@
    "level": "WARN",
    "autopilot": "idea-to-short-video",
    "code": "long-how",
-   "message": "step script: how-note is 123 words (over 80)"
+   "message": "step script: how-note is 135 words (over 80)"
   },
   {
    "level": "WARN",
@@ -692,6 +692,12 @@
    "autopilot": "investor-update",
    "code": "no-path",
    "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "keep-my-skills-native",
+   "code": "long-how",
+   "message": "step update: how-note is 150 words (over 80)"
   },
   {
    "level": "WARN",
