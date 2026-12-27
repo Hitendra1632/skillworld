@@ -55,5 +55,14 @@ class NewAutopilotRules(unittest.TestCase):
         self.assertIn("Always refuse", first["how"])
 
 
+class CapTies(unittest.TestCase):
+    def test_a_tie_goes_to_the_skill_an_autopilot_needs(self):
+        def s(n, score=89.8): return {"name": n, "score": score, "repo": "r", "path": "skills/" + n}
+        skills = [s("aaa"), s("zzz-needed"), s("better", 90)]
+        previous = {("r", "skills/aaa")}
+        self.assertEqual([x["name"] for x in EV.cap_order(skills, previous, {"zzz-needed"})], ["better", "zzz-needed", "aaa"])
+        self.assertIn("sales-enablement", EV.autopilot_skills())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
