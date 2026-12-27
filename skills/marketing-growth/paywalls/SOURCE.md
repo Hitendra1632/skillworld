@@ -10,4 +10,4 @@ Rank 17 in Marketing & Growth. Beat 1 similar skill(s).
 
 Also considered:
 
-- paywall-expert (adaptyteam/paywall-expert) — 68.6
+- paywall-expert (adaptyteam/paywall-expert) — 68.7

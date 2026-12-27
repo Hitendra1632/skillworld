@@ -4,6 +4,6 @@ Vendored by skillworld from **[anthropics/claude-plugins-official](https://githu
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **83.2** | 17.7/25 | 10.0/10 | 15/15 | 21.5/30 | 15/15 | 4/5 |
+| **83.3** | 17.7/25 | 10.0/10 | 15/15 | 21.5/30 | 15/15 | 4/5 |
 
 Rank 20 in Product & Business. Beat 0 similar skill(s).

@@ -1,37 +1,37 @@
 # Usage
 
-Download counts for the `skills-latest` release assets, recorded daily (last update 2026-12-26).
+Download counts for the `skills-latest` release assets, recorded daily (last update 2026-12-27).
 Counts are totals reported by GitHub for each file. No individual is tracked, and there are no cookies or analytics on the site.
 
 ## Top autopilots
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| ad-creative-set.zip | 1 | 1 | 1 |
-| ai-video-shot-plan.zip | 1 | 1 | 1 |
-| app-store-launch-kit.zip | 1 | 1 | 1 |
-| audit-my-ads.zip | 1 | 1 | 1 |
-| big-purchase-decision.zip | 1 | 1 | 1 |
-| browser-game-prototype.zip | 1 | 1 | 1 |
-| case-study-from-transcript.zip | 1 | 1 | 1 |
-| choose-between-job-offers.zip | 1 | 1 | 1 |
-| clean-a-messy-dataset.zip | 1 | 1 | 1 |
-| find-a-job.zip | 1 | 1 | 1 |
+| ab-test-readout.zip | 0 | 1 | 1 |
+| bug-to-fix-with-tests.zip | 0 | 1 | 1 |
+| chatbot-over-my-docs.zip | 1 | 1 | 1 |
+| clear-my-inbox.zip | 1 | 1 | 1 |
+| customer-interview-kit.zip | 0 | 1 | 1 |
+| cut-no-shows.zip | 1 | 1 | 1 |
+| financial-model-starter.zip | 0 | 1 | 1 |
+| match-a-design.zip | 1 | 1 | 1 |
+| mobile-app-health-check.zip | 1 | 1 | 1 |
+| security-compliance-starter.zip | 1 | 1 | 1 |
 
 ## Top workflows
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| content-engine-workflow.zip | 1 | 1 | 1 |
-| first-ten-customers-workflow.zip | 1 | 1 | 1 |
-| launch-and-sell-end-to-end-workflow.zip | 1 | 1 | 1 |
-| run-in-production-end-to-end-workflow.zip | 1 | 1 | 1 |
-| ship-mobile-apps-end-to-end-workflow.zip | 1 | 1 | 1 |
-| start-and-validate-end-to-end-workflow.zip | 1 | 1 | 1 |
 | build-software-end-to-end-workflow.zip | 0 | 0 | 0 |
 | codebase-health-workflow.zip | 0 | 0 | 0 |
+| content-engine-workflow.zip | 0 | 0 | 0 |
+| first-ten-customers-workflow.zip | 0 | 0 | 0 |
 | flow-build-software-end-to-end.zip | 0 | 0 | 0 |
 | flow-codebase-health.zip | 0 | 0 | 0 |
+| flow-content-engine.zip | 0 | 0 | 0 |
+| flow-first-ten-customers.zip | 0 | 0 | 0 |
+| flow-freelance-launch.zip | 0 | 0 | 0 |
+| flow-from-prototype-to-production.zip | 0 | 0 | 0 |
 
 ## Top packs
 
@@ -52,8 +52,8 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| springboot-security.zip | 1 | 1 | 1 |
-| vpe-advisor.zip | 1 | 1 | 1 |
+| springboot-security.zip | 0 | 1 | 1 |
+| vpe-advisor.zip | 0 | 1 | 1 |
 | 13c-metabolic-flux.zip | 0 | 0 | 0 |
 | 3d-web-experience.zip | 0 | 0 | 0 |
 | ab-testing.zip | 0 | 0 | 0 |

@@ -6,4 +6,4 @@ Vendored by skillworld from **[cathrynlavery/diagram-design](https://github.com/
 |---|---|---|---|---|---|---|
 | **89.6** | 20.6/25 | 10.0/10 | 11/15 | 26.0/30 | 15/15 | 4/5 |
 
-Rank 11 in Design & Frontend. Beat 0 similar skill(s).
+Rank 12 in Design & Frontend. Beat 0 similar skill(s).

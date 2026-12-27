@@ -10,4 +10,4 @@ Rank 2 in Security (defensive). Beat 1 similar skill(s).
 
 Also considered:
 
-- pci-dss-compliance (BagelHole/DevOps-Security-Agent-Skills) — 67.7
+- pci-dss-compliance (BagelHole/DevOps-Security-Agent-Skills) — 67.6

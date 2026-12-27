@@ -6,7 +6,7 @@
 - **You get:** A report with ranked downtime, costs and drafted fixes.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 83.2/100
+- **Score:** 83.3/100
 
 **Try this in Claude:**
 

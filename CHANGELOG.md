@@ -2,17 +2,10 @@
 
 ## 2026-12-27
 
-- ➕ entered final set: `garrytan/gstack::design-motion`
-- ➖ left final set: `nexu-io/open-design::social-media-matrix-tracker-template`
-
-## 2026-12-27
-
-- 5 new skills found upstream
-- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- 1 new skills found upstream
 - ➕ entered final set: `emilkowalski/skills::emil-design-eng`
 - ➕ entered final set: `nexu-io/open-design::social-media-matrix-tracker-template`
 - ➕ entered final set: `wshobson/agents::web-component-design`
-- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
 - ➖ left final set: `emilkowalski/skills::animate`
 - ➖ left final set: `emilkowalski/skills::animation-performance`
 - ➖ left final set: `garrytan/gstack::design-html`

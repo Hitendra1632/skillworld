@@ -6,7 +6,7 @@
 - **You get:** Finished clips per platform, covers, post text and a ZIP bundle
 - **Needs:** a terminal, AutoClip installed
 - **Level:** engineer
-- **Score:** 73.9/100
+- **Score:** 74.0/100
 
 **Try this in Claude:**
 

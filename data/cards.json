@@ -687,6 +687,19 @@
   "source_hash": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df"
  },
  {
+  "name": "ui-styling",
+  "one_liner": "Builds clean interfaces using shadcn/ui components and Tailwind styling.",
+  "who_its_for": "Web developers styling an app",
+  "try_this": "Build a pricing card layout with shadcn/ui and Tailwind.",
+  "you_get": "Styled interface code using those components.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "engineer",
+  "source_hash": "625e302c60ee8f2e22d56cbe638c4a739e2657f566dae42689503ad517c30f1e",
+  "stale": true
+ },
+ {
   "name": "design",
   "one_liner": "Brand identity, logos, banners, icons and slides in one design toolkit.",
   "who_its_for": "Designers and founders",
@@ -737,15 +750,16 @@
  },
  {
   "name": "emil-design-eng",
-  "one_liner": "Adds or polishes one piece of interface motion, with the reasoning.",
-  "who_its_for": "Web designers and developers",
-  "try_this": "Make this dropdown feel better when it opens.",
-  "you_get": "Animation code with a one-line reason for each choice.",
+  "one_liner": "Build and polish UI motion and the invisible details that make an interface feel great",
+  "who_its_for": "See the description",
+  "try_this": "Use the emil-design-eng skill to help me with: <your task>",
+  "you_get": "See the skill's description for what it produces.",
   "needs": [
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb"
+  "source_hash": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb",
+  "auto": true
  },
  {
   "name": "visual-design-foundations",
@@ -917,18 +931,6 @@
   "source_hash": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b"
  },
  {
-  "name": "mobile-native",
-  "one_liner": "Fixes small web app quirks so it feels like an installed phone app.",
-  "who_its_for": "Web developers targeting phones",
-  "try_this": "Make my web app feel native on a phone and fix the 100vh bug.",
-  "you_get": "Mobile fixes for tap flashes, viewport height and inputs.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "engineer",
-  "source_hash": "eae237a933b6d8e7675603c93f352e61375f00d2eadf53a7c02733a9f8417a7e"
- },
- {
   "name": "apple-design",
   "one_liner": "Applies Apple-style fluid motion and gestures to web interfaces.",
   "who_its_for": "Web designers and developers",
@@ -938,7 +940,21 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "1e24c9e028398f5c387f677482b90e876cc8e3e667482e5ea97b48f5bbd90de5"
+  "source_hash": "9f2bcfe67110632119406acc2582a13a7c3d5e04f92cb71f6c67edac2bae7ed1",
+  "stale": true
+ },
+ {
+  "name": "mobile-native",
+  "one_liner": "Fixes small web app quirks so it feels like an installed phone app.",
+  "who_its_for": "Web developers targeting phones",
+  "try_this": "Make my web app feel native on a phone and fix the 100vh bug.",
+  "you_get": "Mobile fixes for tap flashes, viewport height and inputs.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "engineer",
+  "source_hash": "153a52f33f1dbe992404a05139616fb9e1c227fee4e81d5a0513780a5caf0331",
+  "stale": true
  },
  {
   "name": "design-shotgun",
@@ -991,15 +1007,16 @@
  },
  {
   "name": "web-component-design",
-  "one_liner": "Shows patterns for building reusable screen parts in React, Vue or Svelte.",
-  "who_its_for": "Developers building a shared set of interface parts",
-  "try_this": "Design a reusable select component with a clean, accessible API.",
-  "you_get": "Component design and code using proven patterns.",
+  "one_liner": "Master React, Vue, and Svelte component patterns including CSS-in-JS, composition strategies, and reusable component architecture",
+  "who_its_for": "See the description",
+  "try_this": "Use the web-component-design skill to help me with: <your task>",
+  "you_get": "See the skill's description for what it produces.",
   "needs": [
    "code execution"
   ],
-  "level": "engineer",
-  "source_hash": "808291d6d9a174fb8d90dccbb706463420a396ac0a2412affae61512611c4442"
+  "level": "intermediate",
+  "source_hash": "808291d6d9a174fb8d90dccbb706463420a396ac0a2412affae61512611c4442",
+  "auto": true
  },
  {
   "name": "interaction-design",
@@ -1026,16 +1043,17 @@
   "source_hash": "521a3d62211e5f47b65ed17b660e001b15cf8d88d058cbf31bc00e889bcb63cc"
  },
  {
-  "name": "design-motion",
-  "one_liner": "Turns a finished design into a looping animation, video or GIF.",
-  "who_its_for": "Designers and developers showing off a design",
-  "try_this": "Animate this design into a seamless looping video: <design file>",
-  "you_get": "A looping animation that keeps your design exactly as approved.",
+  "name": "social-media-matrix-tracker-template",
+  "one_liner": "社媒矩阵数据追踪面板模板（Social Media Matrix Tracker）。 Use when users ask for a cinematic, data-dense social media analytics…",
+  "who_its_for": "See the description",
+  "try_this": "Use the social-media-matrix-tracker-template skill to help me with: <your task>",
+  "you_get": "See the skill's description for what it produces.",
   "needs": [
-   "a terminal"
+   "code execution"
   ],
-  "level": "engineer",
-  "source_hash": "34d63cecc6caa337df89f4d66cf15c8328ba34536e522cf3fa1a6a1117a59d1e"
+  "level": "intermediate",
+  "source_hash": "c8d319c0166074079e61f6afa1e790f721732db0f9183bb6410930ec0016028a",
+  "auto": true
  },
  {
   "name": "frontend-design",
@@ -2617,7 +2635,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "55d931c558317a31023aacc0d059d39cd3753e7a68b527cb08baa39c9554ad0b"
+  "source_hash": "b864d35ea336547219533b3b44636fd4da8541f751abec0f0e9c2f3a547408bc",
+  "stale": true
  },
  {
   "name": "jetpack-compose-performance",
