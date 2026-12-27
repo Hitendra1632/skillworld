@@ -363,9 +363,9 @@ def main():
                 if not s["excluded"] and s["score"] >= args.min_score and s["safety"] >= 10:
                     s["status"] = "winner"; break
     # final set: cluster winners above the bar, capped per vertical
-    CAP = {"engineering": 40, "design-frontend": 35, "marketing-growth": 26, "data-ai": 25, "science-research": 20,
+    CAP = {"engineering": 40, "design-frontend": 35, "marketing-growth": 26, "data-ai": 26, "science-research": 20,
            "product-strategy": 20, "seo-ai-search": 20, "devops-cloud": 15, "security": 15, "writing": 12,
-           "agents-skills": 15, "docs-office": 12, "productivity": 12, "gamedev": 10, "media": 20, "robotics": 10,
+           "agents-skills": 16, "docs-office": 12, "productivity": 12, "gamedev": 10, "media": 20, "robotics": 10,
            "mobile": 20, "education": 12, "finance-legal": 15, "career": 8}
     pins = set(cur.get("pin", []))
     prev_file = os.path.join(ROOT, "data", "skills.json")

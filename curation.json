@@ -57,7 +57,8 @@
     "Paramchoudhary/ResumeSkills::interview-prep-generator": "career",
     "lucasmarkes/hairline::hairline-create": "design-frontend",
     "HKUDS/Vibe-Trading::dividend-analysis": "finance-legal",
-    "android/skills::projected-hardware": "mobile"
+    "android/skills::projected-hardware": "mobile",
+    "alirezarezvani/claude-skills::agent-designer": "agents-skills"
   },
   "exclude": {
     "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -210,7 +211,9 @@
     "coreyhaines31/marketingskills::paywalls",
     "coreyhaines31/marketingskills::popups",
     "coreyhaines31/marketingskills::pricing",
-    "coreyhaines31/marketingskills::social"
+    "coreyhaines31/marketingskills::social",
+    "affaan-m/ECC::prompt-caching-strategy",
+    "alirezarezvani/claude-skills::agent-designer"
   ],
   "extra_triggers": {
     "zero-to-launch": [
@@ -423,6 +426,8 @@
     "coreyhaines31/marketingskills::paywalls": "Used by an autopilot or workflow; pinned so the marketing cap cannot cut it.",
     "coreyhaines31/marketingskills::popups": "Used by an autopilot or workflow; pinned so the marketing cap cannot cut it.",
     "coreyhaines31/marketingskills::pricing": "Used by an autopilot or workflow; pinned so the marketing cap cannot cut it.",
-    "coreyhaines31/marketingskills::social": "Used by an autopilot or workflow; pinned so the marketing cap cannot cut it."
+    "coreyhaines31/marketingskills::social": "Used by an autopilot or workflow; pinned so the marketing cap cannot cut it.",
+    "affaan-m/ECC::prompt-caching-strategy": "Added 2026-12-28 for the cut-my-ai-bill autopilot: over the bar, but its category was full. data-ai went from 25 to 26 so nothing is pushed out.",
+    "alirezarezvani/claude-skills::agent-designer": "Added 2026-12-28 for the build-an-ai-agent autopilot: over the bar, but filed under design by mistake and cut. Moved to agents-skills, which went from 15 to 16. Its three scripts only read their input and write their output."
   }
 }

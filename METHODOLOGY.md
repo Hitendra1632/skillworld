@@ -17,7 +17,7 @@ Every `SKILL.md` found in a tracked repo gets a score out of **100** from six pa
 2. **Classify** each skill into one of 20 verticals using keyword matching on its name, path and description.
 3. **Cluster** skills that do the same job: same normalised name, or strongly overlapping descriptions in the same vertical.
 4. **Pick one winner per cluster:** the top scorer, if it scores ≥ 72 and has safety ≥ 10.
-5. **Cap per vertical** (40 engineering, 35 design, 26 marketing, 25 data, 20 for the rest, 6–12 for small verticals) so the final set stays installable.
+5. **Cap per vertical** (40 engineering, 35 design, 26 marketing, 26 data, 20 for the rest, 6–12 for small verticals) so the final set stays installable.
 6. **Apply the review layer** ([`curation.json`](curation.json)):
    - `vertical` fixes a wrong category
    - `exclude` removes skills that only work inside their own framework
