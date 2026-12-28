@@ -31,7 +31,7 @@ class Wording(unittest.TestCase):
         self.assertEqual([p for s, w in ALL.items() for p in HP.problems(s, w, JOBS[s])], [])
         cards = [w["card"] for w in ALL.values()]
         self.assertEqual(len(cards), len(set(cards)), "two jobs share a card name")
-        for s, w in ALL.items(): self.assertIn(w["pic"], HP.PICS, s); self.assertTrue(2 <= len(w["work"]) <= 5, s)
+        for s, w in ALL.items(): self.assertTrue(2 <= len(w["work"]) <= 5, s)
 
     def test_a_changed_job_is_noticed(self):
         s = "find-a-job"
@@ -98,7 +98,7 @@ class Built(unittest.TestCase):
             counts = [int(n) for n in re.findall(r"<h3>[^<]+<span>(\d+)</span></h3>", part)]
             self.assertEqual(len(counts), 8); self.assertEqual(sum(counts), len(JOBS))
             for g, js in PP.groups(list(JOBS.values())):
-                own = part.split(f'data-g="{g["id"]}">')[1].split("</ul>")[0]
+                own = part.split(f'data-g="{g["id"]}" id="g-{g["id"]}">')[1].split("</ul>")[0]
                 self.assertEqual(sorted(re.findall(r'data-job="([^"]+)"', own)), sorted(r["slug"] for r in js), g["id"])
         self.assertNotIn("<svg", rd("site", "jobs", "index.html").split("<main")[1])
 
@@ -202,8 +202,16 @@ class OtherPages(unittest.TestCase):
             h = rd("site", "autopilots", s, "index.html").split("<!--top-->")[1].split("<!--/top-->")[0]; t = text(h); w = ALL[s]
             for line in [q for _, q in w["questions"]] + [c for _, c in w["checks"]] + [n for _, _, n in w["gets"]]: self.assertIn(line, t, s)
             self.assertEqual(html.unescape(re.search(r"<textarea[^>]*>(.*?)</textarea>", h, re.S).group(1)), rd("dist", "portable", s, "paste.txt"), s)
-            steps = re.search(r'<ol class="steplist">(.*?)</ol>', h, re.S).group(1).split("<li>")[1:]
-            self.assertEqual(['href="#dia"' in x for x in steps], [bool(x["checkpoint"]) for x in r["steps"]], s)
+            steps = re.split(r"<li[^>]*>", re.search(r'<ol class="steplist">(.*?)</ol>', h, re.S).group(1))[1:]
+            self.assertEqual(['class="d"' in x for x in steps], [bool(x["checkpoint"]) for x in r["steps"]], s)
+            box = h.split('id="job"')[1].split("</section>")[0]; b = text(box)
+            self.assertEqual(text(re.search(r"<h1>(.*?)</h1>", h).group(1)), w["card"], s); self.assertEqual(len(re.findall(r"<h1[ >]", h)), 1, s)
+            for line in (HP.takes(r), text(HP.first_question(r)), "Start it now", "Copy the words", "Open ChatGPT", "Open Claude", "Open Gemini"): self.assertIn(line, b, s)
+            if r.get("next"): self.assertIn(f'A good next job: <a href="../../autopilots/{r["next"][0]["autopilot"]}/"', box, s)
+            g = next(g for g in J("site_src", "world.json")["groups"] if r["category"] in g["categories"])
+            self.assertIn(f'href="../../jobs/#g-{g["id"]}"', h, s); self.assertIn(f'id="g-{g["id"]}"', rd("site", "jobs", "index.html"))
+            order = [h.index(x) for x in ('id="job"', 'id="example"', 'See every step', 'Which AI it works on', 'Keep it for next time</summary>')] if "Keep it for next time</summary>" in h else [0]
+            self.assertEqual(order, sorted(order), s)
             self.assertIn(HP.leaves(w), t, s)
 
     def test_a_job_that_can_publish_says_it_asks_first(self):
@@ -216,23 +224,26 @@ class OtherPages(unittest.TestCase):
             h = rd("site", "workflows", s, "index.html"); top = h.split("<!--top-->")[1].split("<!--/top-->")[0]
             self.assertEqual(index.count(f"workflows/{s}/"), 1, s)
             self.assertEqual(SP.plain_words(top, new=True), [], s)
-            rows = top.split('<li class="jr')[1:]
-            self.assertEqual(['href="#dia"' in x for x in rows], [bool(x.get("gate")) for x in f["stages"]], s)
+            rows = top.split('<li class="stop"')[1:]
+            self.assertEqual(['class="d"' in x for x in rows], [bool(x.get("gate")) for x in f["stages"]], s)
             self.assertEqual(["You decide:" in x for x in rows], [bool(x.get("gate")) for x in f["stages"]], s)
-            self.assertIn(html.escape(PP.goal_words(s)), top, s)
+            self.assertIn(html.escape(PP.goal_words(s)), top, s); self.assertIn('data-paste="w-goal"', top); self.assertIn(f'data-goal="{s}"', index, s)
+            for st, row in zip(GOALS[s]["steps"], rows): self.assertIn(html.escape(st["what"]), row, s); self.assertIn(html.escape(st["hands"] or ""), row, s)
             self.assertTrue(os.path.exists(os.path.join(ROOT, "jobs", s + ".md")), f"{s}: the words point at jobs/{s}.md")
 
-    def test_each_company_line_is_a_true_metro_map(self):
+    def test_each_company_line_is_true(self):
         h = rd("site", "companies", "index.html"); built = [f for f in FLOWS.values() if f.get("company")]
         self.assertEqual({f["slug"] for f, _ in PP.lines(list(FLOWS.values()))}, {f["slug"] for f in built}, "every company line needs wording, and only built lines are shown")
-        self.assertEqual(h.count('class="card" data-pick="'), len(built))
+        self.assertEqual(h.count('<div class="co" data-company="'), len(built))
         for f in built:
-            part = h.split(f'data-company="{f["slug"]}"')[1].split('<div class="company')[0]; stops = part.split('<li class="stop')[1:]
+            part = h.split(f'data-company="{f["slug"]}"')[1].split('<div class="co"')[0]; stops = part.split('<li class="stop"')[1:]
             self.assertEqual(len(stops), len(f["stages"]), f["slug"])
             for li, st in zip(stops, f["stages"]):
                 self.assertIn(f'autopilots/{st["run"][0]["autopilot"]}/', li, st["id"])
                 self.assertEqual("You decide:" in li, bool(st.get("gate")), st["id"])
-            self.assertIn(html.escape(PP.goal_words(f["slug"])), part)
+                self.assertEqual('class="d"' in li, bool(st.get("gate")), st["id"])
+            self.assertIn(f'data-goal="{f["slug"]}"', part); self.assertIn(f'id="c-{f["slug"]}"', h)
+            self.assertEqual(re.search(r'id="goalwords">(.*?)</script>', h, re.S).group(1).replace("{goal}", f["slug"]), PP.goal_words(f["slug"]))
             sample = GOALS[f["slug"]].get("sample")
             self.assertTrue(sample and len(sample["stops"]) == len(stops), f"{f['slug']}: an example for every stop")
             self.assertEqual(part.count("Example, made up:"), len(stops)); self.assertIn("are made up", part)

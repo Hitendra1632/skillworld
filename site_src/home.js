@@ -4,12 +4,14 @@
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var root=document.documentElement,tb=$('#theme');
-if(tb)tb.addEventListener('click',function(){var d=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',d);try{localStorage.setItem('theme',d)}catch(e){}});
+if(tb&&!$('script[src$="app.js"]'))tb.addEventListener('click',function(){var d=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',d);try{localStorage.setItem('theme',d)}catch(e){}});
 
 /* on a phone, one kind of job at a time */
 var tabs=$$('.tabs8 .pill');
 function kind(g){tabs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===g)});$$('.grp').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-g')===g)})}
 tabs.forEach(function(b){b.addEventListener('click',function(){kind(b.getAttribute('data-g'))})});
+var wanted=/^#g-([a-z]+)$/.exec(location.hash);
+if(wanted&&$('#g-'+wanted[1])){kind(wanted[1]);$('#g-'+wanted[1]).scrollIntoView()}
 
 /* copy: the words come from a file, fetched when the person asks for them. If copying is blocked they are shown to select by hand. */
 function copy(btn,label,done,words,show){
@@ -18,7 +20,7 @@ function copy(btn,label,done,words,show){
   function hand(){words().then(function(t){
     /* the words are shown and selected, so the older way to copy can still work where the newer one is blocked */
     var x=show(t),ok=false;try{ok=document.execCommand('copy')}catch(e){}
-    if(ok)x.remove();end(ok?done:'Copy the words below by hand');if(ok)btn.focus();
+    if(ok&&x.className==='byhand')x.remove();end(ok?done:'Copy the words below by hand');if(ok)btn.focus();
   },function(){end('Could not get the words. Try again')})}
   var nav=navigator.clipboard;
   if(nav&&nav.write&&window.ClipboardItem){
@@ -34,7 +36,20 @@ function area(after,text,id){
   t.value=text;t.focus();t.select();return t;
 }
 
-/* bigger goals */
+/* a page that shows its own words: copy them from there */
+$$('[data-paste]').forEach(function(b){b.addEventListener('click',function(){
+  var t=$('#'+b.getAttribute('data-paste'));
+  copy(b,'','Copied. Now paste them in your AI',function(){return Promise.resolve(t.value)},function(){t.closest('details').open=true;t.focus();t.select();return t});
+})});
+
+/* bigger goals: who they are for, and a company's line opened from an older link */
+$$('[data-who]').forEach(function(b){b.addEventListener('click',function(){
+  var w=b.getAttribute('data-who'),n=0;
+  $$('[data-who]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  $$('[data-for-who]').forEach(function(g){var ok=!w||g.getAttribute('data-for-who')===w;g.hidden=!ok;if(ok)n++});
+  $('#shown').textContent=n+(n===1?' goal':' goals')+' shown.';
+})});
+var line=/^#c-([a-z-]+)$/.exec(location.hash),co=line&&$('#c-'+line[1]);if(co){$('.every',co).open=true;co.scrollIntoView()}
 $$('[data-goal]').forEach(function(b){b.addEventListener('click',function(){
   var row=b.closest('.goalrow'),t=$('#goalwords').textContent.replace('{goal}',b.getAttribute('data-goal'));
   copy(b,'','Copied. Paste them in your AI',function(){return Promise.resolve(t)},function(x){return area(row.lastElementChild,x,'hand-goal')});
@@ -45,11 +60,11 @@ if(more){
   more.addEventListener('click',function(){var open=more.getAttribute('aria-expanded')==='true';rest.forEach(function(r){r.hidden=open});more.setAttribute('aria-expanded',!open);more.textContent=open?more.getAttribute('data-all'):'Show fewer';if(!open)$('a',rest[0]).focus()});
 }
 
-var box=$('#job');if(!box)return;
+var box=$('#job');if(!box||!$('#data'))return;
 
 /* links that used to point at parts of an older home page */
 var h=location.hash,mine={'':1,'#job':1,'#ai':1,'#go':1,'#main':1,'#how':1,'#jobs':1,'#goals':1,'#file':1,'#need':1,'#see':1,'#start':1,'#choose':1,'#source':1};
-if(!mine[h]||/[?&]g=/.test(location.search)){location.replace('browse.html'+location.search+h);return}
+if((!mine[h]&&!wanted)||/[?&]g=/.test(location.search)){location.replace('browse.html'+location.search+h);return}
 
 var data=JSON.parse($('#data').textContent),J=data.jobs,G=data.groups,has=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
 var btn=$('#copy'),cur='';

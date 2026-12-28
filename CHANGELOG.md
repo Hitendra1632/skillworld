@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 A simpler website
+
+- New website: say what you need, and see everything skillworld can do.
+
 ## 2026-12-29 A better free voice
 
 - Make a documentary can now use a natural free voice on your own computer, downloaded only if you say yes.

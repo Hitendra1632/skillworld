@@ -11,8 +11,8 @@ import build_portable as BP  # noqa: E402
 E = html.escape
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 
-# Never said to visitors on the ruby and gold pages; the older pages get the same check when they are rebuilt.
-BANNED_NEW = re.compile(r"\b(autopilots?|workflows?|orchestrations?|agents?|llms?|prompts?|verifier)\b", re.I)
+# Never said to visitors on the plain pages.
+BANNED_NEW = re.compile(r"\b(autopilots?|workflows?|orchestrations?|agents?|llms?|models?|prompts?|verifier)\b", re.I)
 BANNED = re.compile(r"\b(skills?|judge|plug-?ins?|zip|powershell|start line|slash command|run|runs|repo|repository|catalogue|terminal)\b", re.I)
 # Not checked: button names (<kbd>), the message to paste (<textarea>), names of other autopilots in the search results (class="found"),
 # and anything marked class="ui" (a set label).
@@ -202,15 +202,13 @@ def job_example(rc, job, root):
     """A real made-up run of this job: the first lines of its files, how the talk goes, and where it was tried."""
     prev = "".join(f'<figure><figcaption><span class="ui">{E(f)}</span> <em>Example</em></figcaption>' + "".join(f'<p><span class="ui">{E(l)}</span></p>' for l in ls) + "</figure>" for f, ls in examples(rc["slug"], rc["outputs"]))
     chat = "".join(f'<li class="{w}"><b>{"AI" if w == "ai" else "You"}:</b> <span class="ui">{E(t)}</span></li>' for w, t in job["replay"])
-    what = f'<h2>What you get</h2><p class="big">The first lines of a made-up example.</p><div class="previews">{prev}</div>' if prev else (
-        '<h2>What you get</h2><p class="big">Example names of the files.</p><ul>' + "".join(f'<li><span class="ui">{E(o)}</span></li>' for o in rc["outputs"]) + "</ul>")
+    what = f'<h2>What you get</h2><p class="sub">The first lines of a made-up example.</p><div class="previews">{prev}</div>' if prev else (
+        '<h2>What you get</h2><p class="sub">Example names of the files.</p><ul>' + "".join(f'<li><span class="ui">{E(o)}</span></li>' for o in rc["outputs"]) + "</ul>")
     if os.path.exists(os.path.join(ROOT, "autopilots", rc["slug"], "examples", "launch.html")):
         what += '<p><a href="example.html">Open the finished example page</a></p>'
     if os.path.exists(os.path.join(ROOT, "viewer", "samples", rc["slug"] + ".jsonl")):
         what += f'<p><a href="{root}watch/?sample={rc["slug"]}">Watch an example, part by part</a></p>'
     if rc["slug"] in NEEDS_NOTE: what = f'<p class="note"><b>{E(NEEDS_NOTE[rc["slug"]])}</b></p>' + what
     what += sample_film(rc["slug"], ROOT)
-    upload = os.path.exists(os.path.join(ROOT, "dist", "portable", rc["slug"], rc["slug"] + ".zip"))
     return (f'{what}<h3>How the talk goes</h3><div class="replay" data-replay><p>About 30 seconds. '
-            f'<button type="button" class="btn ghost" data-play aria-pressed="false">Play</button></p><ol>{chat}</ol></div>'
-            f'{switching_line()}{support_table(rc["slug"], rc["audience"] == "developer", upload)}')
+            f'<button type="button" class="btn ghost" data-play aria-pressed="false">Play</button></p><ol>{chat}</ol></div>')

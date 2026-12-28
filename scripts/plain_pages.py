@@ -10,12 +10,15 @@ sys.path.insert(0, os.path.join(ROOT, "scout", "scripts"))
 import find as SCOUT  # noqa: E402
 import home_page as HP  # noqa: E402
 import simple_pages as SP  # noqa: E402
-E, J, use = HP.E, HP.J, HP.use
+E, J = HP.E, HP.J
 RAW = "https://raw.githubusercontent.com/Hitendra1632/skillworld/main/jobs/"
 WHO = {"founder": "Starting a business", "developer": "Building software", "marketer": "Marketing", "freelancer": "Freelancing", "student": "Studying", "analyst": "Working with numbers",
        "jobseeker": "Looking for work", "creator": "Making content", "everyday": "Everyday life"}
 NUMBER = "zero one two three four five six seven eight nine ten".split()
-ARROW = '<svg class="arrow" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h22M18 1l5 4-5 4"/></svg>'
+
+
+DIA = '<i class="d"></i>'
+GOALWORDS = lambda: f'<script type="text/plain" id="goalwords">{goal_words("{goal}")}</script>'
 
 
 def words():
@@ -61,20 +64,17 @@ def all_jobs_body(autopilots, root="../"):
 
 
 def job_top(rc, job, root):
-    """A job's own page: the card, the whole path, how to start, then an example."""
-    x = words()[rc["slug"]]
+    """A job's own page: the job box, an example, what happens from start to finish, then which AI and how to keep it."""
+    x = words()[rc["slug"]]; g = next(g for g in J("site_src/world.json")["groups"] if rc["category"] in g["categories"])
     paste = open(os.path.join(ROOT, "dist", "portable", rc["slug"], "paste.txt"), encoding="utf-8").read()
     upload = os.path.exists(os.path.join(ROOT, "dist", "portable", rc["slug"], rc["slug"] + ".zip"))
-    gets = ", ".join(t[0].lower() + t[1:] if not t.startswith(("AI ", "PDF")) else t for _, _, t in x["gets"])
-    card = (f'<div class="card chosen" aria-hidden="true"><svg class="fr"><use href="#frame"/></svg><strong>{E(x["card"])}</strong><svg class="pic"><use href="#p-{x["pic"]}"/></svg></div>')
-    code = f'<p class="q">{SP.CODE_NOTE}</p>' if rc["audience"] == "developer" else ""
-    steps = "".join(f'<li>{use("dia" if s["checkpoint"] else "dot", "mark")}<span><span class="ui">{E(s["plain"])}</span>{"<small>Then it stops and asks you.</small>" if s["checkpoint"] else ""}</span></li>' for s in rc["steps"])
-    return (HP.sprite()
-            + f'<section class="top job-top"><div class="split"><div><h1>{E(x["card"])}</h1><p>You get: {E(gets)}.</p>{code}<p class="cta-line"><a class="gbtn" href="#start" data-start>Start this job</a></p></div>{card}</div></section>'
-            + f'<section id="see"><div class="in">{HP.path(rc, x, True, root)}</div></section>'
-            + '<section id="start" class="band"><div class="in"><h2 tabindex="-1">Start it in the AI you already use</h2><p class="big">These words carry all the steps, so you don’t have to write them.</p>'
-            + HP.three_steps(rc["slug"], x["card"], HP.first_question(rc), paste, True) + HP.which_ai(root, rc["slug"], upload) + "</div></section>"
-            + f'<section id="example"><div class="in simple2">{SP.job_example(rc, job, root)}<details class="every"><summary>See every step</summary><ol class="steplist">{steps}</ol></details></div></section>')
+    dev = rc["audience"] == "developer"; note = f'<p class="quiet need-note">{SP.CODE_NOTE}</p>' if dev else ""
+    steps = "".join(f'<li{" class=" + chr(34) + "asks-you" + chr(34) if s["checkpoint"] else ""}><span class="ui">{E(s["plain"])}</span>{DIA + "<small>Then it stops and asks you.</small>" if s["checkpoint"] else ""}</li>' for s in rc["steps"])
+    return (f'<section class="boxed"><p class="backto"><a href="{root}jobs/#g-{g["id"]}">← All jobs: {E(g["name"])}</a></p>{HP.job_box(rc, x, g["name"], words(), root, "h1", False, paste, note)}<p class="vh" id="now" role="status"></p></section>'
+            f'<section id="example"><div class="in">{SP.job_example(rc, job, root)}</div></section>'
+            f'<section id="whole" class="white"><div class="in"><h2>{E(x["card"])}, from start to finish</h2><p class="sub">It takes {E(HP.takes(rc))}.</p>{HP.start_to_end(rc, x, root)}'
+            f'<details class="every"><summary>See every step</summary><ol class="steplist">{steps}</ol></details><p class="ctaline"><a class="b" href="#job">Start this job</a></p></div></section>'
+            f'<section id="which"><div class="in">{SP.support_table(rc["slug"], dev, upload)}{HP.which_ai(root, rc["slug"], upload)}</div></section>')
 
 
 def goals_body(flows, root="../"):
@@ -82,15 +82,13 @@ def goals_body(flows, root="../"):
     whos = [k for k in WHO if any(f["audience"] == k for f in flows)]
     lost = sorted({f["audience"] for f in flows} - set(WHO))
     assert not lost, f"no name for who a goal is for: {lost}"
-    picks = '<button type="button" class="pick" data-who="" aria-pressed="true">Everyone</button>' + "".join(f'<button type="button" class="pick" data-who="{k}" aria-pressed="false">{E(WHO[k])}</button>' for k in whos)
+    picks = '<button type="button" class="pill" data-who="" aria-pressed="true">Everyone</button>' + "".join(f'<button type="button" class="pill" data-who="{k}" aria-pressed="false">{E(WHO[k])}</button>' for k in whos)
     first = HP.HOME_GOALS + [f["slug"] for f in flows if f["slug"] not in HP.HOME_GOALS]
     by = {f["slug"]: f for f in flows}
-    by_company = f'<p class="all bycompany"><a href="{root}companies/">See it by kind of company</a></p>' if lines(flows) else ""
-    rows = "".join(HP.goal_line(by[s], gl[s], root, f' data-for-who="{by[s]["audience"]}"') for s in first if s in by)
-    return (HP.sprite() + '<section class="top wide-top"><div class="split"><h1>When one job isn’t enough</h1>'
-            '<p>Bigger goals are jobs joined in the right order. Each one hands its result to the next.</p></div>'
-            f'<div class="pillrow always" role="group" aria-label="Who it is for">{picks}</div><p class="vh" id="shown" aria-live="polite"></p></section>'
-            f'<section id="goals"><div class="in"><p class="key">{use("dia", "mark")}<span>This mark means you decide before it goes on.</span></p>{by_company}{rows}</div></section>')
+    by_company = f'<p class="company quiet">Running a company? <a href="{root}companies/">See the whole line of jobs for yours</a>.</p>' if lines(flows) else ""
+    rows = "".join(HP.goal_row(by[s], gl[s], root, attr=f' data-for-who="{by[s]["audience"]}"', level="h2") for s in first if s in by)
+    return (GOALWORDS() + f'<section><div class="in"><h1 class="plainh1">{len(flows)} bigger goals</h1><p class="sub">When one job isn’t enough, these join several in the right order. Each step hands its result to the next.</p>'
+            f'<div class="tabs js-only" role="group" aria-label="Who it is for">{picks}</div><p class="vh" id="shown" role="status"></p>{HP.LEGEND}{by_company}{rows}</div></section>')
 
 
 def goal_words(slug):
@@ -99,30 +97,35 @@ def goal_words(slug):
             "What I want: [say it here]\n")
 
 
-def goal_top(f, root):
-    g = J("site_src/simple.json")["goals"][f["slug"]]; st = {s["id"]: s for s in f["stages"]}
+def stops(f, g, root, sample=None):
+    """The steps of a goal or a company's line, in order. "You decide" stands only where it really stops and asks."""
+    st = {s["id"]: s for s in f["stages"]}; w = words(); lis = ""
     assert [s["id"] for s in g["steps"]] == list(st), f"{f['slug']}: the wording does not follow the goal's own steps"
-    n = len(g["steps"]); lis = ""; w = words()
-    for i, s in enumerate(g["steps"], 1):
-        stage = st[s["id"]]; gate = stage.get("gate"); last = i == n
-        jobs = [r["autopilot"] for r in stage["run"] if r.get("autopilot") in w]
-        ask = f'<p class="decide"><b>You decide:</b> {E(HP.gate_ask(s, stage))}</p>' if gate else ""
-        hands = f'<p class="hands"><b>Hands on</b> {E(s["hands"])}</p>' if s["hands"] else ""
+    for i, s in enumerate(g["steps"]):
+        stage = st[s["id"]]; gate = stage.get("gate"); jobs = [r["autopilot"] for r in stage["run"] if r.get("autopilot") in w]
+        ask = f'<p class="decide">{DIA}<span><b>You decide:</b> {E(HP.gate_ask(s, stage))}</span></p>' if gate else ""
+        hands = f'<p class="quiet"><b>It hands on:</b> {E(s["hands"])}</p>' if s.get("hands") else ""
+        gets = f'<p class="quiet"><b>You get:</b> {E(", ".join(t for _, _, t in w[jobs[0]]["gets"][:3]))}</p>' if sample and jobs else ""
         rep = {"weekly": "every week", "monthly": "every month", "daily": "every day"}.get(stage.get("repeat"))
-        again = f'<p class="hands">This one repeats {rep}, for as long as you want.</p>' if rep else ""
-        links = f'<p class="q">Only need this part? <a href="{root}autopilots/{jobs[0]}/">{E(w[jobs[0]]["card"])}</a></p>' if jobs else ""
-        lis += (f'<li class="jr{" last" if last else ""}"><span class="mini-card">{use("frame-s", "fs")}<strong>{E(s["name"])}</strong>{use("p-" + s["pic"], "pic")}</span>{use("dia" if gate else "dot", "mark")}'
-                f'<div><h2>{i}. {E(s["name"])}</h2><p class="what">{E(s["what"])}</p>{ask}{hands}{again}{links}</div></li>')
+        again = f'<p class="quiet">This one repeats {rep}, for as long as you want.</p>' if rep else ""
+        ex = f'<p class="example"><b>Example, made up:</b> {E(sample["stops"][i])}</p>' if sample else ""
+        link = f'<p class="quiet">Only need this part? <a href="{root}autopilots/{jobs[0]}/">{E(w[jobs[0]]["card"])}</a></p>' if jobs else ""
+        lis += f'<li class="stop"><div><h3>{E(s["name"])}</h3><p>{E(s["what"])}</p>{ex}{gets}{hands}{again}{ask}{link}</div></li>'
+    return f'<ol class="parts">{lis}</ol>'
+
+
+def goal_top(f, root):
+    g = J("site_src/simple.json")["goals"][f["slug"]]; n = len(g["steps"]); say = goal_words(f["slug"])
     count = NUMBER[n].capitalize() if n < len(NUMBER) else str(n)
-    say = goal_words(f["slug"])
-    warn = '<p class="q">Some parts are legal or money drafts. Have a professional check them.</p>' if f.get("sensitive") else ""
-    return (HP.sprite() + f'<section class="top wide-top"><div class="split"><h1>{E(g["heading"])}</h1><div><p>{count} steps, joined in the right order. Each one hands its result to the next. It takes {E(HP.minutes(f["duration"]))}.</p>{warn}'
-            '<p class="cta-line"><button type="button" class="gbtn" data-paste="w-goal">Copy the words to start</button></p>'
-            f'<details class="words"><summary>See the words</summary><textarea id="w-goal" readonly rows="4" aria-label="The words to paste">{E(say)}</textarea></details></div></div></section>'
-            f'<section id="steps"><div class="in narrow"><ol class="jsteps">{lis}</ol></div></section>'
-            '<section class="band"><div class="in ends"><div><h2>Stop today, carry on tomorrow</h2><p class="big">Open the same chat again and say “carry on”. If the chat is gone, tell a new one which step you reached and paste what you have so far.</p>'
-            '<p class="big">Your AI has to be able to open links. If it can’t, start with one job instead: copying those words is all it needs.</p></div>'
-            f'<a class="gbtn" href="{root}jobs/">Choose one job instead</a></div></section>')
+    warn = '<p class="quiet">Some parts are legal or money drafts. Have a professional check them.</p>' if f.get("sensitive") else ""
+    legend = HP.LEGEND if any(s.get("gate") for s in f["stages"]) else ""
+    return (f'<section><div class="in goaltop"><p class="backto"><a href="{root}goals/">← All bigger goals</a></p><h1 class="plainh1">{E(g["heading"])}</h1>'
+            f'<p class="sub">{count} steps, joined in the right order. Each one hands its result to the next. It takes {E(HP.minutes(f["duration"]))}.</p>{warn}'
+            '<p class="ctaline"><button type="button" class="b js-only" data-paste="w-goal">Copy the words to start</button></p><p class="quiet">Then paste them in your AI. It has to be able to open links.</p>'
+            f'<details class="words"><summary>See the words</summary><textarea id="w-goal" readonly rows="4" aria-label="The words to paste">{E(say)}</textarea></details></div></section>'
+            f'<section id="steps" class="white"><div class="in"><h2>The steps</h2>{legend}{stops(f, g, root)}</div></section>'
+            '<section><div class="in"><h2>Stop today, carry on tomorrow</h2><p class="sub">Open the same chat again and say “carry on”. If the chat is gone, tell a new one which step you reached and paste what you have so far.</p>'
+            f'<p class="sub">If your AI can’t open links, start with one job instead: copying those words is all it needs.</p><p><a class="b line" href="{root}jobs/">Choose one job instead</a></p></div></section>')
 
 
 def lines(flows):
@@ -131,38 +134,14 @@ def lines(flows):
     return [(by[s], g) for s, g in gl.items() if g.get("company") and by.get(s, {}).get("company")]
 
 
-def metro(f, g, on, root):
-    """One company's line: a stop for every job, a diamond where the person has to say yes. A made-up example fills each stop."""
-    st = {s["id"]: s for s in f["stages"]}; w = words(); n = len(g["steps"]); slug = f["slug"]
-    assert [s["id"] for s in g["steps"]] == list(st), f"{slug}: the wording does not follow the line's own stops"
-    sample = g.get("sample") or {}; lis = ""
-    assert not sample or len(sample["stops"]) == n, f"{slug}: the example needs one line for every stop"
-    for i, s in enumerate(g["steps"], 1):
-        stage = st[s["id"]]; job = stage["run"][0]["autopilot"]; x = w[job]; gate = stage.get("gate")
-        rep = {"weekly": "Every week", "monthly": "Every month", "daily": "Every day"}.get(stage.get("repeat"), "")
-        gets = "".join(f'<li>{use("g-" + p, "get")}<span>{E(t)}</span></li>' for _, p, t in x["gets"][:3])
-        said = sample["stops"][i - 1] if sample else ""
-        ex = f'<p class="example"><b>Example, made up:</b> {E(said)}</p>' if said else ""
-        ask = f'<p class="decide">{use("dia", "mark")}<span><b>You decide:</b> {E(HP.gate_ask(s, stage))}</span></p>' if gate else ""
-        yes = use("dia", "mark yes") + '<span class="vh">Then you decide.</span>' if gate and i < n else ""
-        small = f"<small>{rep}</small>" if rep else ""
-        lis += (f'<li class="stop{" now" if i == 1 else ""}" style="--k:{i}"><button type="button" aria-expanded="{"true" if i == 1 else "false"}" aria-controls="{slug}-{i}">{use("dot", "mark")}<span>{E(s["name"])}</span>{small}</button>{yes}'
-                f'<div class="stopinfo" id="{slug}-{i}"><h3>{i}. {E(s["name"])}</h3><p class="what">{E(s["what"])}</p>{ex}<ul class="gets">{gets}</ul>{ask}<p class="q">Only need this? <a href="{root}autopilots/{job}/">{E(x["card"])}</a></p></div></li>')
-    who = f'<p class="q">The example is {E(sample["name"])}. The company and its numbers are made up.</p>' if sample else ""
-    ride = '<p class="watchit"><button type="button" class="btn ghost" data-ride>Watch an example, stop by stop</button><span class="vh" aria-live="polite"></span></p>' if sample else ""
-    say = goal_words(slug)
-    return (f'<div class="company{" on" if on else ""}" data-company="{slug}" id="c-{slug}"><h2 tabindex="-1">{E(g["heading"])}</h2><p class="big">{n} stops. {E(g["line"])} You can start at any stop.</p>{who}{ride}'
-            f'<ol class="metro" style="--n:{n}">{lis}</ol>'
-            f'<div class="startbox"><button type="button" class="gbtn" data-paste="w-{slug}">Start this for my company</button>'
-            f'<details class="words"><summary>See the words</summary><textarea id="w-{slug}" readonly rows="4" aria-label="The words to paste">{E(say)}</textarea></details>'
-            f'<p class="q">It copies the words. Paste them in your AI, which has to be able to open links. <a href="{root}workflows/{slug}/">See every step</a></p></div></div>')
-
-
 def companies_body(flows, root="../"):
-    ls = lines(flows)
+    ls = lines(flows); out = ""
     assert ls, "no company line is built"
-    cards = "".join(f'<button type="button" class="card" data-pick="{f["slug"]}" aria-pressed="{"true" if i == 0 else "false"}"><svg class="fr" stroke="url(#fr)" aria-hidden="true"><use href="#frame"/></svg>'
-                    f'<strong>{E(g["company"])}</strong><svg class="pic" stroke="url(#mt)" aria-hidden="true"><use href="#p-{g["pic"]}"/></svg></button>' for i, (f, g) in enumerate(ls))
-    return (HP.sprite() + '<section class="top wide-top co-top"><div class="split"><div><h1>Find your kind of company</h1><p>Each one is a line of jobs in the right order. It waits for your yes at every stop.</p></div>'
-            f'<div class="threecards" role="group" aria-label="Kinds of company">{cards}</div></div></section>'
-            f'<section id="line"><div class="in"><p class="key">{use("dia", "mark")}<span>This mark means you decide before it goes on.</span></p>' + "".join(metro(f, g, i == 0, root) for i, (f, g) in enumerate(ls)) + '</div></section>')
+    for f, g in ls:
+        sample = g.get("sample") or None; n = len(g["steps"])
+        assert not sample or len(sample["stops"]) == n, f"{f['slug']}: the example needs one line for every stop"
+        who = f'<p class="quiet">The example is {E(sample["name"])}. The company and its numbers are made up.</p>' if sample else ""
+        out += (f'<div class="co" data-company="{f["slug"]}" id="c-{f["slug"]}">{HP.goal_row(f, g, root, level="h2", title=g["company"])}'
+                f'<p>{n} stops. You can start at any stop.</p><details class="every"><summary>See each stop{", with an example" if sample else ""}</summary>{who}{stops(f, g, root, sample)}</details></div>')
+    return (GOALWORDS() + '<section><div class="in"><h1 class="plainh1">Find your kind of company</h1><p class="sub">Each one is a line of jobs in the right order. Copy the words and paste them in your AI, which has to be able to open links.</p>'
+            f'{HP.LEGEND}{out}</div></section>')

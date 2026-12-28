@@ -168,16 +168,15 @@ def site_footer(root):
             f'<span id="foot">{E(FOOT.split(" · ")[0])}</span> · <button id="theme" type="button">Light or dark</button></p>'
             f'<p><b>For developers:</b> <a href="{root}browse.html#browse">all {N_SKILLS} skills and scores</a> · <a href="{REPO}/blob/main/METHODOLOGY.md">how we score</a> · <a href="{REPO}">GitHub</a></p></div></footer>')
 
-def page(title, desc, body, root, path, home=False, scripts=("start.js",), plain=False):
-    """plain=True is the plain layout with its own small stylesheet. home=True is the older layout of the job, goal and company pages."""
+def page(title, desc, body, root, path, scripts=("app.js", "start.js"), plain=False, dev=False):
+    """plain=True is the plain layout with its own small stylesheet. dev=True adds the older styles that the part for developers needs."""
     canon = f"{BASE}/{path}"
     nav = site_header(root, path) + (views_nav(root, path) if path == "browse.html" or path.startswith("skills/") else "")
-    if not home and not plain: scripts = ("app.js", "start.js")
     return (f'<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">'
-            f'<meta property="og:image" content="{BASE}/share.jpg"><meta property="og:image:alt" content="A fan of job cards, one of them gold: You know what you need. We tell your AI how to do it."><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fbf9f6">'
-            f'<script>{THEME_JS}</script>{fonts_html(root)}<link rel="stylesheet" href="{root}{"plain" if plain else "style"}.css"></head><body{" class=" + Q + ("plain" if plain else "home") + Q if home or plain else ""}>'
+            f'<meta property="og:image" content="{BASE}/share.jpg"><meta property="og:image:alt" content="Say what you need done. Your AI gets the best way to do it."><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fbf9f6">'
+            f'<script>{THEME_JS}</script>{fonts_html(root)}<link rel="stylesheet" href="{root}{"plain" if plain and not dev else "style"}.css"></head><body{" class=" + Q + "plain" + Q if plain else ""}>'
             f'<a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{body}</main>{site_footer(root)}' + "".join(f'<script src="{root}{s}" defer></script>' for s in scripts) + '</body></html>')
 
 # ---------- install block ----------
@@ -801,7 +800,7 @@ def main():
     shutil.copy(os.path.join(SRC, "share.jpg"), os.path.join(SITE, "share.jpg"))
     for f in ("start.js", "find.js", "home.js"): shutil.copy(os.path.join(SRC, f), os.path.join(SITE, f))
     os.makedirs(os.path.join(SITE, "data")); shutil.copy(os.path.join(SRC, "platforms.json"), os.path.join(SITE, "data", "platforms.json"))
-    open(os.path.join(SITE, "style.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + open(os.path.join(SRC, "style.css")).read() + open(os.path.join(SRC, "simple.css")).read() + open(os.path.join(SRC, "home.css")).read() + open(os.path.join(SRC, "plain.css")).read())
+    open(os.path.join(SITE, "style.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + open(os.path.join(SRC, "style.css")).read() + open(os.path.join(SRC, "simple.css")).read() + open(os.path.join(SRC, "plain.css")).read())
     colours = "\n".join(l for l in open(os.path.join(SRC, "style.css")).read().split("\n")[:4] if l.startswith((":root{", "[data-theme=dark]{")))
     open(os.path.join(SITE, "plain.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + colours + "\nbody{margin:0}.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;z-index:20}.skip:focus{top:12px}\n" + open(os.path.join(SRC, "plain.css")).read())
     shutil.copytree(os.path.join(SRC, "fonts"), os.path.join(SITE, "fonts"))
@@ -1005,7 +1004,7 @@ def main():
     bad = SP.plain_words(one.split('<details class="more dev">')[0], new=True)
     assert not bad, f"engineer words on the one-file page: {bad}"
     os.makedirs(os.path.join(SITE, "get"))
-    open(os.path.join(SITE, "get", "index.html"), "w").write(page("Get everything in one file · skillworld", "One download for every job: say what you need and your AI gets the right one.", one, "../", "get/"))
+    open(os.path.join(SITE, "get", "index.html"), "w").write(page("Get everything in one file · skillworld", "One download for every job: say what you need and your AI gets the right one.", one, "../", "get/", plain=True, dev=True))
     open(os.path.join(SITE, "index.html"), "w").write(page("skillworld: say what you need done", f"Say what you need done. Your AI gets the best way to do it: {len(autopilots)} ready jobs and {len(flows)} bigger goals, free and updated every day.", start, "", "", plain=True, scripts=("find.js", "home.js")))
     for rel, title, desc, html_ in (("jobs", f"All {len(autopilots)} jobs · skillworld", "Every job skillworld can do, by kind of work. Your AI gets the exact steps.", PP.all_jobs_body(autopilots)),
                                     ("goals", f"{len(flows)} bigger goals · skillworld", "Jobs joined in the right order, from the first step to the last. You decide before it goes on.", PP.goals_body(flows)),
@@ -1013,7 +1012,7 @@ def main():
         bad = SP.plain_words(html_, new=True)
         assert not bad, f"engineer words on /{rel}/: {bad}"
         os.makedirs(os.path.join(SITE, rel))
-        open(os.path.join(SITE, rel, "index.html"), "w").write(page(title, desc, html_, "../", rel + "/", **(dict(plain=True, scripts=("home.js",)) if rel == "jobs" else dict(home=True))))
+        open(os.path.join(SITE, rel, "index.html"), "w").write(page(title, desc, html_, "../", rel + "/", plain=True, scripts=("home.js",)))
 
     in_autopilots = {}
     for rc in autopilots:
@@ -1083,7 +1082,7 @@ def main():
 <div class="sp-head"><h1>{E(rc["title"])}</h1><p class="lead">{E(rc["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(rc["audience"])}</span><span>About {E(rc["time_estimate"])}</span><span>{len(rc["steps"])} steps</span><span>{len(rc["skills"])} skills</span></div>
 {mini_flow(rc)}
 <div class="startrow"><span class="lbl">Start line</span>{start_line(rc["slug"])}{health_line(rc["slug"])}</div><p class="note">No install needed: <b>Copy</b>, then paste into Claude or another AI that can open links.</p></div>
-<div class="getbox" id="get"><h2>Get this autopilot</h2>{autopilot_install(rc, root)}</div>
+<div class="getbox" id="get"><h2>Get this autopilot</h2>{autopilot_install(rc, root)}{SP.switching_line()}</div>
 <div class="sp-grid"><div><h2 style="font-size:1.7rem">What you get</h2><ul class="good">{gets}</ul>{warn}{chips_line(rc)}
 <h2 id="how" style="font-size:1.7rem;margin-top:36px;scroll-margin-top:80px">How it runs</h2>{flow_h}
 <p><b>Try this in Claude:</b></p><pre class="try">{E(rc["first_prompt"])}</pre>{connect_table(rc)}</div>
@@ -1103,7 +1102,7 @@ def main():
         for ext in ("mp4", "jpg"):
             film = os.path.join(ROOT, "docs", "samples", f'{rc["slug"]}.{ext}')
             if os.path.exists(film): shutil.copy(film, os.path.join(d, f"sample.{ext}"))
-        open(os.path.join(d, "index.html"), "w").write(page(f'{PP.words()[rc["slug"]]["card"]} · skillworld', rc["one_liner"], body, root, f'autopilots/{rc["slug"]}/', home=True, scripts=("app.js", "start.js")))
+        open(os.path.join(d, "index.html"), "w").write(page(f'{PP.words()[rc["slug"]]["card"]} · skillworld', rc["one_liner"], body, root, f'autopilots/{rc["slug"]}/', plain=True, dev=True, scripts=("app.js", "start.js", "home.js")))
 
     # --- section pages ---
     for sid, title, helptxt, rs in secs:
@@ -1158,7 +1157,7 @@ def main():
         body = (f'<!--top-->{top}<!--/top--><section class="devpart"><div class="in"><details class="more dev"><summary>For developers</summary>'
                 + body.replace(f'<h1>{E(f["title"])}</h1>', f'<h2>{E(f["title"])}</h2>') + '</details></div></section>')
         d = os.path.join(SITE, "workflows", f["slug"]); os.makedirs(d)
-        open(os.path.join(d, "index.html"), "w").write(page(f'{goal_names[f["slug"]]["heading"]} · skillworld', f["one_liner"], body, root, f'workflows/{f["slug"]}/', home=True, scripts=("app.js", "start.js")))
+        open(os.path.join(d, "index.html"), "w").write(page(f'{goal_names[f["slug"]]["heading"]} · skillworld', f["one_liner"], body, root, f'workflows/{f["slug"]}/', plain=True, dev=True, scripts=("app.js", "start.js", "home.js")))
 
     # --- old URLs: /recipes/... redirects to /autopilots/... (static pages, no JavaScript needed) ---
     def redirect_page(rel_new, abs_new):

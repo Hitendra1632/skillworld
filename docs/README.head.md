@@ -1,6 +1,6 @@
 # 🌍 skillworld
 
-[![A fan of job cards, one of them gold](site_src/share.jpg)](https://hitendra1632.github.io/skillworld/)
+[![Say what you need done. Your AI gets the best way to do it.](site_src/share.jpg)](https://hitendra1632.github.io/skillworld/)
 
 **World's best skills. Updated every day.**
 

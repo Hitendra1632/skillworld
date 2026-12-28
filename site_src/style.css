@@ -1,8 +1,8 @@
 :root{--bg:#fbf9f6;--surface:#ffffff;--ink:#1d1719;--mut:#5d5154;--line:#e6dcd6;--field:#8a7d7f;--tint:#f7ebe8;--support:#1d1719;--acc:#8a1a2c;--acc-fg:#8a1a2c;--acc-ink:#ffffff;--acc-soft:#f7ebe8;--gline:#8a1a2c;--ok:#8a1a2c;--ok-ink:#ffffff;--code-bg:#1d1719;--code-ink:#ffffff;--dark-band:#1d1719;--on-dark:#ffffff;--shadow:0 0 #0000;--r:14px;color-scheme:light}
 [data-theme=dark]{--bg:#171213;--surface:#221b1c;--ink:#f6efea;--mut:#c9bcb8;--line:#3d3133;--field:#9a8a8c;--tint:#3a2226;--support:#f6efea;--acc:#e58a97;--acc-fg:#f0a3ad;--acc-ink:#2a0c12;--acc-soft:#3a2226;--gline:#e58a97;--ok:#e58a97;--ok-ink:#2a0c12;--code-bg:#221b1c;--code-ink:#f6efea;--dark-band:#221b1c;--on-dark:#f6efea;--shadow:0 0 #0000;color-scheme:dark}
-/* the job, goal and company pages still have their older layout (Parts 3 and 4): their colours point at the plain ones */
+/* names the older layouts and the part for developers still use, all pointing at the plain colours */
 :root{--glow:var(--bg);--ruby:var(--bg);--band:var(--acc-soft);--foot:var(--line);--on-ruby:var(--ink);--on-ruby-mut:var(--mut);--card-a:var(--surface);--card-b:var(--surface);--gold:var(--acc);--gold-hi:var(--acc);--gold-lo:var(--acc);--gold-deep:var(--line);--on-gold:var(--acc-ink);--draw:var(--acc);--not-yet:var(--line);--gold-btn:var(--acc);--gold-card:var(--acc);--card:var(--surface);--top:var(--bg);--display:Fraunces,Georgia,serif;--sans:Inter,Arial,system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
 a{color:var(--acc-fg);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
@@ -358,7 +358,7 @@ dialog.startbox small{color:var(--mut)}.ais{display:flex;flex-wrap:wrap;gap:8px}
 .nav a{white-space:nowrap}
 /* folds: one chevron everywhere instead of the browser's triangle */
 summary{list-style:none}summary::-webkit-details-marker{display:none}
-summary:before{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .6em .14em .1em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+summary:before{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .6em .14em .1em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
 details[open]>summary:before{transform:rotate(45deg)}
 #why,#how,#yours,#scout,#how-we-rank{padding:0}
 details.fold{border-top:1px solid var(--line);padding:18px 0}details.fold>summary{padding:0}details.fold[open]{padding-bottom:36px}
