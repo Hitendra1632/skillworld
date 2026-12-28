@@ -2,9 +2,9 @@
 
 **AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product…**
 
-- **Who it's for:** Online store owners and ecommerce marketers
-- **You get:** Product page findings, schema fixes and keyword gaps
-- **Needs:** a terminal, web search
+- **Who it's for:** See the description
+- **You get:** See the skill's description for what it produces.
+- **Needs:** code execution
 - **Level:** intermediate
 - **Score:** 92.9/100
 
@@ -12,7 +12,7 @@
 
 > Use the seo-image-gen skill to help me with: <your task>
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-ecommerce.zip)
+### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-image-gen.zip)
 
 1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
 2. Download the ZIP above and don't unzip it.
