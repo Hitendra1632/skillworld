@@ -329,11 +329,11 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - seo-content-brief: Create a detailed SEO brief for a page or article. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-content-brief`
 - seo-dataforseo: Pull live keyword, ranking and backlink data from DataForSEO. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-dataforseo`
 - seo-drift: Track changes to SEO-critical page elements over time. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-drift`
+- seo-ecommerce: Analyze ecommerce SEO across product pages, product schema, Shopping visibility, marketplace signals, and… By AgriciDaniel (MIT). `skills/seo-ai-search/seo-ecommerce`
 - seo-firecrawl: Crawl a whole website to map pages and find broken links. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-firecrawl`
 - seo-geo: Improve content so AI answer engines can quote it. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-geo`
 - seo-google: Use Google search and speed data to check site performance. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-google`
 - seo-hreflang: Check and generate language and region tags for multilingual sites. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-hreflang`
-- seo-image-gen: AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product… By AgriciDaniel (MIT). `skills/seo-ai-search/seo-image-gen`
 - seo-publish: Run pre-publish checks on a finished blog post and place it. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-publish`
 - seo-schema: Detect, check or generate structured data for a page. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-schema`
 - seo-sitemap: Check or build XML sitemaps for a website. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-sitemap`

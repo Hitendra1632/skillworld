@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28
+
+- 2 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+
 ## 2026-12-28 One file for everything
 
 - One file for everything: download skillworld once, say what you need, and it gets the right job.
