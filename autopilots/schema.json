@@ -104,7 +104,7 @@
           "goal",
           "takes",
           "produces",
-          "checkpoint"
+          "checkpoint", "plain"
         ],
         "properties": {
           "id": {
@@ -125,6 +125,7 @@
           "produces": {
             "type": "string"
           },
+          "plain": {"type": "string", "minLength": 5},
           "model_tier": {"type": "string", "enum": ["fast", "standard", "deep"]},
           "needs": {"type": "array", "items": {"type": "string", "enum": ["vision", "long_context"]}},
           "checkpoint": {

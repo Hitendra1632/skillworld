@@ -61,7 +61,8 @@
       "produces": "trip-brief.md",
       "checkpoint": true,
       "how": "One pass. One page: purpose, dates, start point, travellers, budget with currency, needs including allergies and health, what is booked, gaps as [to confirm]. Never copy booking codes, card or passport numbers. If dates are past or unclear, ask first. No destination: offer three that fit, let them pick. Passport, visa, insurance, health: [check official government page]; state no rules. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Agreeing what the trip is and what matters"
     },
     {
       "id": "options",
@@ -73,7 +74,8 @@
       "produces": "options.md",
       "checkpoint": true,
       "how": "Up to three ways to travel and areas to stay, fewer if little fits; skip what is booked. Give trade-offs. With web search, link each fact and date read; otherwise mark prices and times 'rough, check'. Never claim availability or exact fares. Recommend one each. Pause. Before continuing, write 'Chosen: travel, area' at the top of options.md; a plain yes means the recommendations.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Comparing ways to get there and where to stay"
     },
     {
       "id": "itinerary",
@@ -86,7 +88,8 @@
       "produces": "itinerary.md",
       "checkpoint": true,
       "how": "Holiday days, not software: write only this file. Use chosen options. One heading per day, including travel: morning, afternoon, evening, one rain-or-tired backup. At most two main things daily; respect access, children, health and diet needs. Never call food or places allergy-safe; say confirm directly. Prices, times, opening days and booking needs: [check] unless a linked page shows them. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Planning each day at a comfortable pace"
     },
     {
       "id": "budget",
@@ -101,7 +104,8 @@
       "produces": "budget.csv",
       "checkpoint": false,
       "how": "Columns: item, amount, currency, status (paid, quoted, estimate, unknown), note. All travellers, all nights, in their budget currency; convert with a stated 'rough, check' rate, keeping the original in note. Unknown stays blank. Include travel, stay, food, local transport, activities, insurance, 10 percent spare. Code-computed TOTAL. TOTAL note: over by how much, or cannot tell if anything unknown. Never copy codes or card numbers.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Working out what the trip costs"
     },
     {
       "id": "bookings",
@@ -115,7 +119,8 @@
       "produces": "bookings.md",
       "checkpoint": false,
       "how": "Trip tasks, not software: write only this file. Table: what, who, do by, done. Order: passport and visa check on official government page, travel, stay, insurance, timed activities. Already booked items are marked done. With an exact departure date, count back; a past do-by date says 'now'. With only a month, write 'weeks before departure', not dates. Read cancellation terms before paying. They book and pay.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Listing what to book and check, in order"
     },
     {
       "id": "packing",
@@ -128,7 +133,8 @@
       "produces": "packing-list.md",
       "checkpoint": false,
       "how": "One pass. Checkboxes: documents, money, medicines (their own, in hand luggage, rules [check]), clothes, gadgets, children or access items only if relevant. State no weather forecast; say check it a week before. Do not ask for passport or card numbers; if pasted, do not copy them.",
-      "model_tier": "fast"
+      "model_tier": "fast",
+      "plain": "Making a packing list for this trip"
     },
     {
       "id": "next",
@@ -143,7 +149,8 @@
       "produces": "next-steps.md",
       "checkpoint": true,
       "how": "One pass. Headings: How this works, Today, This week, Before you go, While away. If budget.csv is over budget or has unknowns, say so first under Today, before any booking. Today: first three bookings or checks, and open questions from trip-brief.md. Name each file. While away: save confirmations offline, local emergency number [check]. Promise no price or availability.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing down what to do now"
     }
   ],
   "fallbacks": {

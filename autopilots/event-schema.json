@@ -1,0 +1,25 @@
+{
+  "$comment": "One line of events.jsonl, written by scripts/run_event.py while an autopilot works. Never holds keys, file or message contents, or the person's answers.",
+  "type": "object",
+  "required": ["t", "type"],
+  "properties": {
+    "t": {"type": "string"},
+    "type": {"type": "string", "enum": ["run.start", "step.start", "step.progress", "step.end", "agent.spawn", "tool.request", "tool.connected", "ask", "answer", "artifact", "judge", "run.end", "error"]},
+    "autopilot": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "steps": {"type": "integer"},
+    "plan": {"type": "array", "items": {"type": "object", "required": ["id", "plain"], "properties": {"id": {"type": "string"}, "plain": {"type": "string"}, "skill": {"type": "string"}}}},
+    "step": {"type": "string"},
+    "agent": {"type": "string"},
+    "skill": {"type": "string"},
+    "plain": {"type": "string"},
+    "tool": {"type": "string"},
+    "state": {"type": "string", "enum": ["connected", "not-connected", "skipped"]},
+    "saves": {"type": "string"},
+    "question": {"type": "string"},
+    "name": {"type": "string"},
+    "status": {"type": "string", "enum": ["done", "failed", "skipped"]},
+    "verdict": {"type": "string", "enum": ["done", "partly", "not-done"]},
+    "missing": {"type": "array", "items": {"type": "string"}},
+    "message": {"type": "string"}
+  }
+}

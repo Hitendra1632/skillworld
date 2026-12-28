@@ -16,6 +16,8 @@ An autopilot is one free pack that runs a whole job in Claude, from rough idea t
 
 **It picks the model for you.** Each step of an autopilot has a level (fast, standard or deep). In Claude Code, which we tested, steps run on the model that fits, and a step that fails its check is retried once on a stronger one. You are never asked to choose. In every other app it runs on the model you're already using. [How it works](docs/MODELS.md).
 
+**Watch it work.** While an autopilot runs you can see each step, what it is doing now and the final check, on your own computer. [See a sample](https://hitendra1632.github.io/skillworld/watch/).
+
 ## How autopilots work
 
 1. **Pick one.** Choose the job on the [website](https://hitendra1632.github.io/skillworld/#autopilots), add the autopilot once, and start it with one line, for example `/autopilot launch-a-product`.

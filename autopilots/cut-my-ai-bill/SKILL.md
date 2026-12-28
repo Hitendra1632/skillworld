@@ -56,6 +56,21 @@ Each step below has a level: **fast** (simple, clear-cut work), **standard** (mo
 
 **Everywhere else**, run every step on the model you are already using and say nothing about models. Only if a step is deep and you know you are a small, fast model, say once at the start that a stronger model would do this job better, then carry on.
 
+## Show your progress
+
+Tell the person where you are in one line before each step: "Step 2 of 5: <what you are doing>".
+
+**Only if you can run scripts** (skip all of this otherwise, silently), also keep a log they can watch. `run_event.py` is beside this file; never let it stop the job, and never put file contents, keys or the person's answers in it.
+
+- At the start: `python3 run_event.py ./cut-my-ai-bill-output run.start`
+- Around each step: `... step.start step=<id>`, then `... step.end step=<id> status=done` (or `failed`, `skipped`). The final check is the step `judge`.
+- At a checkpoint, log `ask` and `answer` before that step's `step.end`. Questions asked before the first step have no `step`.
+- When you wait for them: `... ask step=<id> question="<your question>"`, then `... answer step=<id>`.
+- A missing connection: `... tool.request step=<id> tool=<name> state=not-connected`. A saved file: `... artifact step=<id> name=<file>`. A helper: `... agent.spawn step=<id> agent=a1`.
+- After the judge: `... judge verdict=done` when every check passed, `partly` when some did (add `missing="..."`), `not-done` when none did. Then ask your final question (log `ask` and `answer`), then `... step.end step=judge status=done` and `... run.end status=done`, or `status=failed` if the final verdict is a fail.
+
+Offer once, at the start: "Want to watch it work?" If yes, start `python3 serve_run.py ./cut-my-ai-bill-output` in the background and give them the link it prints.
+
 ## Talking to the person
 
 These rules cover every message, including the ones the steps and other skills ask for.

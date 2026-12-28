@@ -806,6 +806,7 @@ def main():
     for f in ("install.sh", "install.ps1"):
         open(os.path.join(SITE, f), "w", newline="\n").write(open(os.path.join(SRC, f)).read().replace("__BASE__", BASE))
     open(os.path.join(SITE, ".nojekyll"), "w").write("")
+    shutil.copytree(os.path.join(ROOT, "viewer"), os.path.join(SITE, "watch"))
 
     # --- zips, bundles, checksums ---
     sums = []

@@ -69,7 +69,8 @@
       "produces": "event-brief.md",
       "checkpoint": true,
       "how": "One pass, no interview. One page: purpose, date, place, numbers, budget, must-haves, open questions as [to confirm]. If the date has passed or could mean a past day, ask for the new date before writing. Flag possible permission, licence, insurance or food safety as [check with the venue or council]; assert no rules. Say if date or budget looks tight. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Agreeing what the event is and what matters"
     },
     {
       "id": "timeline",
@@ -81,7 +82,8 @@
       "produces": "timeline.md",
       "checkpoint": true,
       "how": "Everyday event tasks, not software: ignore code advice and write only this file. Table: task, who, due date, done. Count back from the event date; with no fixed date use weeks before. Past due dates: mark 'now' and say what to cut. Venue, food and permissions first. Unknown owners are 'you'.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Turning the plan into tasks with dates"
     },
     {
       "id": "budget",
@@ -94,7 +96,8 @@
       "produces": "budget.csv",
       "checkpoint": false,
       "how": "Columns: item, amount, status, note. status: quoted, estimate or unknown. Use their quotes; label estimates 'rough guess, check'; unknown amounts stay blank. Contingency row (estimate): 10 percent of known amounts. TOTAL row: their sum in amount, plain numbers. If anything is unknown, note the total is incomplete; never say it fits. If over budget, say by how much and what to trim. No example or legend rows.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Showing where the money goes"
     },
     {
       "id": "guests",
@@ -106,7 +109,8 @@
       "produces": "guest-list.csv",
       "checkpoint": false,
       "how": "Columns: name, contact, invited_on, reply, plus_ones, needs, note. Header plus two rows with EXAMPLE in note, to delete. Say to hold only what is needed, keep dietary or access notes private and delete them afterwards.",
-      "model_tier": "fast"
+      "model_tier": "fast",
+      "plain": "Keeping track of who is coming"
     },
     {
       "id": "invites",
@@ -118,7 +122,8 @@
       "produces": "invitations.md",
       "checkpoint": false,
       "how": "Invitation, reminder one week before, reminder day before, thank-you, change or cancellation notice. Each under 80 words; unknowns as [DATE], [TIME], [PLACE], [REPLY BY], [HOW TO REPLY]. Ask guests to say their access or food needs. State access, food or parking facts only if the person confirmed them; a must-have is not a confirmation. They send everything.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing the invitations and reminders"
     },
     {
       "id": "runsheet",
@@ -131,7 +136,8 @@
       "produces": "run-sheet.md",
       "checkpoint": false,
       "how": "One pass. Setup to clear-up with who does what (blank names as [NAME]). No start time given: write 'Start', 'Start minus 1 hour' and so on, never a clock time. Add a bring list, key contacts as [ADD], and backups for: supplier no-show, bad weather, low turnout, too many guests, someone unwell. Say to know the emergency number and exits.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Planning the day itself"
     },
     {
       "id": "next",
@@ -145,7 +151,8 @@
       "produces": "next-steps.md",
       "checkpoint": true,
       "how": "One pass. Headings: How this works, Today, This week, Before the day, After. Today: the first three tasks and open questions. Name the file for each. They book, pay, invite and collect replies themselves. Promise no result.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing down what to do now"
     }
   ],
   "fallbacks": {

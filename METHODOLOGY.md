@@ -43,3 +43,5 @@ A source in `sources.json` may list `only_skills` (names from SKILL.md). Only th
 `scripts/fetch.py` pulls every repo in `sources.json` and refreshes stars, license and last-push data, then `scripts/evaluate.py` rebuilds everything. A GitHub Action runs both every day at 02:17 UTC and commits any change, with `CHANGELOG.md` noting which skills entered or left the final set. A separate daily review pass looks for new repos worth tracking and updates `sources.json` and `curation.json`.
 
 When a category is full and two skills have the same score, the one an autopilot uses keeps its place, then last run's winner, then the first by name. A higher score still wins over both.
+
+A run log (`events.jsonl`) is written only on the person's computer. It holds step names, statuses and file names, never file contents, keys or answers. It is not part of scoring.

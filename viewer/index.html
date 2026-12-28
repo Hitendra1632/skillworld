@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:">
+<title>Watch an autopilot work</title>
+<style>
+:root{--bg:#f7f8fa;--surface:#fff;--ink:#0f1218;--mut:#5b6472;--line:#e3e6eb;--acc:#cf3f1a;--acc-fg:#c0370f;--ok:#1f7a45;--warn:#8a5a00;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--surface:#171b22;--ink:#eef1f5;--mut:#9aa4b2;--line:#262c36;--acc:#ff7a59;--acc-fg:#ff7a59;--ok:#7ed39a;--warn:#ffc866;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 8px}
+p.note{color:var(--mut);margin:4px 0}
+button,label.pick{font:inherit;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-block}
+button:focus-visible,label.pick:focus-within,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.plan{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.node{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.node b{display:block;font-size:.98rem}.node small{display:block;color:var(--mut)}
+.node .st{font-weight:600;font-size:.9rem;margin-top:6px;display:block;color:var(--mut)}
+.node.running{border-color:var(--acc);animation:pulse 1.6s ease-in-out infinite}.node.running .st{color:var(--acc-fg)}
+.node.done .st{color:var(--ok)}.node.needs{border-color:var(--warn)}.node.needs .st{color:var(--warn)}.node.failed{border-color:var(--acc)}.node.failed .st{color:var(--acc-fg)}
+@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}}
+@media(prefers-reduced-motion:reduce){.node.running{animation:none}}
+.lane{border-top:1px dashed var(--line);margin-top:6px;padding-top:4px;font-size:.9rem}
+.now{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:1.1rem}
+progress{width:100%;height:12px;accent-color:var(--acc)}
+ol.acts{padding-left:20px}ol.acts li{margin:4px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.82rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card ul{padding-left:20px;margin:6px 0}
+input[type=range]{width:100%}
+a{color:var(--acc-fg)}
+.msg{border:1.5px solid var(--warn);border-radius:10px;padding:10px 14px;margin:12px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Watch an autopilot work</h1>
+  <p class="note">An <b>autopilot</b> is a ready-made plan your AI follows. A <b>step</b> is one piece of it. A <b>skill</b> is what the AI knows how to do for that step. An <b>agent</b> is a helper doing a step.</p>
+  <p class="note">This page only shows progress. You answer questions in your AI app.</p>
+  <div class="tools" id="pickers">
+    <label class="pick">Open a log file <input type="file" id="file" accept=".jsonl,.json,.txt" style="position:absolute;opacity:0;width:1px"></label>
+    <span id="samples"></span>
+  </div>
+  <div class="msg" id="msg" role="alert" hidden></div>
+  <div id="view" hidden>
+    <h2 id="title"></h2>
+    <ol class="plan" id="plan" aria-label="The plan"></ol>
+    <div class="now" id="now" role="status" aria-live="polite"></div>
+    <p><progress id="bar" max="1" value="0" aria-label="Steps done"></progress><span class="note" id="count"></span></p>
+    <div id="replay"><label for="slide" class="note">Move through the run</label><input type="range" id="slide" min="0" value="0"></div>
+    <section id="result" hidden></section>
+    <details id="activity" open><summary>Activity</summary><ol class="acts" id="acts"></ol>
+      <details><summary>Show technical details</summary><pre id="raw"></pre></details></details>
+  </div>
+</main>
+<script>
+(function(){
+'use strict';
+var SITE='https://hitendra1632.github.io/skillworld/';
+var SAMPLES=[['plan-my-week','A week planned'],['cut-my-ai-bill','Partly done'],['find-a-job','A job search']];
+var events=[],run=null,shown=0,live=false,MAXLINES=5000;
+function $(id){return document.getElementById(id)}
+/* everything from a log is drawn as text, never as HTML */
+function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined&&text!==null)e.textContent=String(text);if(cls)e.className=cls;return e}
+function str(v){return typeof v==='string'?v.slice(0,300):''}
+function slugOk(v){return typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,80}$/.test(v)}
+function skillLink(name){if(!slugOk(name))return el('small',str(name));var a=el('a',name);a.href=SITE+'skills/'+name+'/';a.rel='noopener';a.target='_blank';var s=el('small');s.appendChild(a);return s}
+function message(t){var m=$('msg');m.textContent=t||'';m.hidden=!t}
+function parse(text){
+  var out=[],bad=0;
+  String(text).split('\n').slice(0,MAXLINES).forEach(function(line){
+    if(!line.trim())return;
+    try{var o=JSON.parse(line);if(o&&typeof o==='object'&&typeof o.type==='string')out.push(o);else bad++}catch(e){bad++}
+  });
+  return {events:out,bad:bad};
+}
+function seconds(a,b){var x=Date.parse(a),y=Date.parse(b);if(isNaN(x)||isNaN(y)||y<x)return '';var s=Math.round((y-x)/1000);return s<60?s+' s':Math.floor(s/60)+' min '+(s%60)+' s'}
+function state(upto){
+  var list=events.slice(0,upto),m={steps:[],by:{},slug:'',asking:null,verdict:null,missing:[],files:[],tools:[],ended:null,start:null,last:null,latest:''};
+  function step(id){id=str(id)||'step';if(!m.by[id]){m.by[id]={id:id,plain:id==='judge'?'Checking the finished work':id,skill:'',status:'waiting',agents:{},from:'',to:''};m.steps.push(m.by[id])}return m.by[id]}
+  list.forEach(function(e){
+    var t=str(e.t);m.last=t;if(!m.start)m.start=t;
+    var s=e.step?step(e.step):null;
+    if(s&&e.plain)s.plain=str(e.plain);if(s&&e.skill)s.skill=str(e.skill);
+    switch(e.type){
+      case 'run.start':m.slug=str(e.autopilot);(Array.isArray(e.plan)?e.plan:[]).slice(0,40).forEach(function(p){if(p&&p.id){var x=step(p.id);x.plain=str(p.plain)||x.plain;x.skill=str(p.skill)}});break;
+      case 'step.start':if(s){s.status='running';s.from=t}m.asking=null;break;
+      case 'step.progress':if(s&&s.status==='waiting')s.status='running';if(e.message)m.latest=str(e.message);break;
+      case 'agent.spawn':if(s){s.agents[str(e.agent)||'agent']=str(e.plain)||s.plain;if(s.status==='waiting')s.status='running'}break;
+      case 'ask':m.asking={step:s,question:str(e.question)};if(s)s.status='needs';break;
+      case 'answer':if(m.asking&&m.asking.step&&m.asking.step.status==='needs')m.asking.step.status='running';m.asking=null;break;
+      case 'step.end':if(s){s.status=e.status==='failed'?'failed':e.status==='skipped'?'skipped':'done';s.to=t}break;
+      case 'tool.request':m.tools.push({tool:str(e.tool),state:str(e.state),saves:str(e.saves)});break;
+      case 'tool.connected':m.tools.push({tool:str(e.tool),state:'connected',saves:''});break;
+      case 'artifact':if(e.name&&m.files.indexOf(str(e.name))<0)m.files.push(str(e.name));break;
+      case 'judge':m.verdict=str(e.verdict);m.missing=Array.isArray(e.missing)?e.missing.slice(0,8).map(str):[];break;
+      case 'run.end':m.ended=str(e.status)||'done';break;
+      case 'error':m.latest=str(e.message);break;
+    }
+  });
+  if(run&&upto>=events.length&&!m.verdict&&run.judge_verdict)m.verdict=run.judge_verdict==='PASS'?'done':'not-done';
+  return m;
+}
+var LABEL={waiting:['○','Waiting'],running:['▶','Running'],needs:['?','Needs you'],done:['✓','Done'],failed:['✕','Failed'],skipped:['–','Skipped']};
+var VERDICT={done:'✓ Done','partly':'◐ Partly done','not-done':'✕ Not done'};
+function sentence(m){
+  if(m.asking)return 'Your turn: '+(m.asking.question||'answer the question in your AI app');
+  if(m.ended)return m.ended==='done'?'Finished.':'Stopped before the end.';
+  var i=-1,n=m.steps.length,active=m.steps.filter(function(s){return s.status==='running'});
+  if(!active.length)return n?'Getting ready.':'Nothing has started yet.';
+  var s=active[active.length-1];i=m.steps.indexOf(s);
+  var lanes=Object.keys(s.agents);
+  return (lanes.length?lanes.length+' helpers are working: ':'')+s.plain+' (step '+(i+1)+' of '+n+').';
+}
+function words(e,m){
+  var s=e.step&&m.by[str(e.step)],name=s?s.plain:str(e.step);
+  switch(e.type){
+    case 'run.start':return 'Started';
+    case 'step.start':return 'Started: '+name;
+    case 'step.end':return (e.status==='failed'?'Failed: ':e.status==='skipped'?'Skipped: ':'Done: ')+name;
+    case 'step.progress':return str(e.message)||'Working on '+name;
+    case 'agent.spawn':return 'A helper joined: '+name;
+    case 'tool.request':return 'Asked for '+str(e.tool)+(e.state==='not-connected'?' (not connected)':'');
+    case 'tool.connected':return 'Connected '+str(e.tool);
+    case 'ask':return 'Asked you a question';
+    case 'answer':return 'You answered';
+    case 'artifact':return 'Made a file: '+str(e.name);
+    case 'judge':return 'Final check: '+(VERDICT[e.verdict]||str(e.verdict));
+    case 'run.end':return 'Ended';
+    case 'error':return 'Problem: '+str(e.message);
+    default:return str(e.type);
+  }
+}
+function copy(text,btn){
+  function done(){btn.textContent='Copied. Paste it into your AI app.'}
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,function(){window.prompt('Copy this message',text)});else window.prompt('Copy this message',text);
+}
+function result(m){
+  var box=$('result');box.textContent='';box.hidden=!(m.verdict||m.ended);if(box.hidden)return;
+  box.appendChild(el('h2','Result'));
+  var c=el('div',null,'card');box.appendChild(c);
+  c.appendChild(el('b',m.files.length?'What was made':'No files were recorded'));
+  var u=el('ul');m.files.forEach(function(f){u.appendChild(el('li',f))});c.appendChild(u);
+  c.appendChild(el('p',m.verdict?'Final check: '+(VERDICT[m.verdict]||m.verdict):'The final check has not run.'));
+  if(m.missing.length){c.appendChild(el('b','What is missing'));var mu=el('ul');m.missing.forEach(function(x){mu.appendChild(el('li',x))});c.appendChild(mu)}
+  var done=m.steps.filter(function(s){return s.status==='done'}).length;
+  c.appendChild(el('p',done+' of '+m.steps.length+' steps done'+(seconds(m.start,m.last)?', in '+seconds(m.start,m.last):'')+'.'));
+  var skills=el('p','Skills used: ');m.steps.forEach(function(s){if(s.skill&&slugOk(s.skill)){var a=el('a',s.skill);a.href=SITE+'skills/'+s.skill+'/';a.target='_blank';a.rel='noopener';skills.appendChild(a);skills.appendChild(document.createTextNode(' '))}});c.appendChild(skills);
+  m.tools.forEach(function(t){if(t.state==='not-connected'&&t.saves)c.appendChild(el('p','Next time, connect '+t.tool+' to skip '+t.saves+'.'))});
+  var row=el('div',null,'tools');c.appendChild(row);
+  if(slugOk(m.slug)){
+    var again=el('button','Run again');again.type='button';again.onclick=function(){copy('Run the '+m.slug+' autopilot.',again)};row.appendChild(again);
+    var tools=el('button','Change my tools');tools.type='button';tools.onclick=function(){copy('Run the '+m.slug+' autopilot, and let me change which tools are connected.',tools)};row.appendChild(tools);
+  }
+  var share=el('button','Share this run');share.type='button';share.onclick=function(){preview(m,c)};row.appendChild(share);
+}
+/* the shared page holds only step titles, their status, the time and the verdict: no answers, files, questions or paths */
+function shareText(m){
+  var lines=['Autopilot: '+(slugOk(m.slug)?m.slug:'unknown'),'Result: '+(VERDICT[m.verdict]||'not checked'),'Time: '+(seconds(m.start,m.last)||'not recorded'),''];
+  m.steps.forEach(function(s){lines.push((LABEL[s.status]||LABEL.waiting)[1]+' - '+s.plain)});
+  return lines.join('\n');
+}
+function preview(m,card){
+  var old=card.querySelector('.share');if(old)old.remove();
+  var box=el('div',null,'share');var text=shareText(m);
+  box.appendChild(el('p','This is everything the saved page will hold. Check it first.'));box.appendChild(el('pre',text));
+  var save=el('button','Save this page');save.type='button';
+  save.onclick=function(){var d=document.implementation.createHTMLDocument('A run');var p=d.createElement('pre');p.textContent=text;d.body.appendChild(p);
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+d.documentElement.outerHTML],{type:'text/html'}));a.download='autopilot-run.html';a.click()};
+  box.appendChild(save);card.appendChild(box);
+}
+function draw(){
+  var m=state(shown);$('view').hidden=false;
+  $('title').textContent=slugOk(m.slug)?m.slug.replace(/-/g,' '):'An autopilot run';
+  var plan=$('plan');plan.textContent='';
+  m.steps.forEach(function(s){
+    var li=el('li',null,'node '+s.status);li.appendChild(el('b',s.plain));if(s.skill)li.appendChild(skillLink(s.skill));
+    var l=LABEL[s.status]||LABEL.waiting;li.appendChild(el('span',l[0]+' '+l[1]+(s.to&&seconds(s.from,s.to)?' · '+seconds(s.from,s.to):''),'st'));
+    Object.keys(s.agents).forEach(function(a){li.appendChild(el('div',a+': '+s.agents[a],'lane'))});
+    plan.appendChild(li);
+  });
+  $('now').textContent=sentence(m);
+  var done=m.steps.filter(function(s){return s.status==='done'||s.status==='skipped'}).length;
+  $('bar').max=Math.max(1,m.steps.length);$('bar').value=done;$('count').textContent=' '+done+' of '+m.steps.length+' steps';
+  var acts=$('acts');acts.textContent='';events.slice(0,shown).forEach(function(e){acts.appendChild(el('li',words(e,m)))});
+  $('raw').textContent=events.slice(0,shown).map(function(e){return JSON.stringify(e)}).join('\n');
+  result(m);
+}
+function load(text,label){
+  var p=parse(text);events=p.events;run=null;
+  if(!events.length){$('view').hidden=true;message('Nothing to show: '+label+' is empty or not an autopilot log.');return}
+  message(p.bad?p.bad+' line(s) could not be read and were left out.':'');
+  shown=events.length;$('slide').max=events.length;$('slide').value=events.length;draw();
+}
+$('slide').addEventListener('input',function(){shown=Number(this.value);draw()});
+$('file').addEventListener('change',function(){var f=this.files[0];if(!f)return;if(f.size>5e6){message('That file is too large.');return}var r=new FileReader();r.onload=function(){load(r.result,'that file')};r.readAsText(f)});
+var q=new URLSearchParams(location.search),local=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+/* only the bundled samples can be named in the address */
+function sample(name){if(!SAMPLES.some(function(s){return s[0]===name}))return;fetch('samples/'+name+'.jsonl').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){load(t,'the sample');var n=$('msg');if(n.hidden){n.textContent='Sample run, made from made-up answers.';n.hidden=false}},function(){message('The sample could not be loaded.')})}
+if(q.get('live')==='1'&&local){
+  live=true;$('pickers').hidden=true;$('replay').hidden=true;var last='';
+  (function poll(){
+    fetch('events.jsonl',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      if(t&&t!==last){last=t;var p=parse(t);events=p.events;shown=events.length;if(shown){message('');draw()}}
+      else if(!t&&!last)message('Waiting for the first step.');
+    }).catch(function(){message('The local viewer stopped. Start it again from your AI app.')}).then(function(){return fetch('autopilot-run.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){run=j;if(shown)draw()}}).catch(function(){})}).then(function(){setTimeout(poll,1000)});
+  })();
+}else{
+  SAMPLES.forEach(function(s){var b=el('button','Sample run: '+s[1]);b.type='button';b.onclick=function(){sample(s[0])};$('samples').appendChild(b);$('samples').appendChild(document.createTextNode(' '))});
+  sample(q.get('sample')||SAMPLES[0][0]);
+}
+})();
+</script>
+</body>
+</html>

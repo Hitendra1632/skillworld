@@ -55,7 +55,8 @@
       "produces": "meal-brief.md",
       "checkpoint": true,
       "how": "One pass. List each person, allergies, intolerances, diet rules, dislikes; also cooking time, skill, equipment, days and lunches, budget, food in house with amounts. Vague or unanswered allergies: ask first. Baby under 12 months: plan baby food only from clinician instructions, otherwise none, and say so. Pregnancy or medical diet: ask what clinician advised; mark unconfirmed points 'check with clinician'. Invent no targets. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Noting who eats and what is off the table"
     },
     {
       "id": "plan",
@@ -67,7 +68,8 @@
       "produces": "meal-plan.md",
       "checkpoint": true,
       "how": "Home meals, not software: write meal-plan.md. Table: day, dinner, minutes, who cooks, leftover use. Then quantified ingredients and short steps per meal. Fit time and equipment; use their food first. Follow the brief's baby and medical limits. Never include an allergen; keep banned foods from those who avoid them. Lunches only if asked. Let them swap. Add any newly mentioned food rule to meal-brief.md and recheck meals. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Choosing dinners that fit your week"
     },
     {
       "id": "check",
@@ -80,7 +82,8 @@
       "produces": "allergen-check.md",
       "checkpoint": false,
       "how": "Reread every ingredient, including sauces, stock, bread and spice mixes, against each allergy and rule. Table: ingredient, possible hidden source, action. Fix breaches in meal-plan.md before writing, and list fixes. Say: read every packet label each time and watch for cross-contact; this check cannot make a meal safe. With no rules, say none given.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Checking every ingredient against your food rules"
     },
     {
       "id": "shopping",
@@ -93,7 +96,8 @@
       "produces": "shopping-list.csv",
       "checkpoint": false,
       "how": "Columns: aisle, item, quantity, unit, for_meals, note. Merge repeats, summing with code. Subtract only food they said they have, with amount; else mark 'check cupboard'. Allergy household: note 'read label' on packaged items. No prices unless they gave them; if a budget is set, say cost is unchecked.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Making one shopping list"
     },
     {
       "id": "prep",
@@ -105,7 +109,8 @@
       "produces": "prep-plan.md",
       "checkpoint": false,
       "how": "Cooking, not software: write only this file. One prep session plus daily jobs, with minutes. Say what to freeze and when to thaw. Cool leftovers quickly, refrigerate, and follow official food safety guidance on how long [check]; rice and meat especially. Give no longer storage claims.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Planning any cooking ahead"
     },
     {
       "id": "next",
@@ -120,7 +125,8 @@
       "produces": "next-steps.md",
       "checkpoint": true,
       "how": "One pass. Headings: How this works, Before you shop, Today, During the week, Next week. Before you shop: check cupboards and labels; list any meals changed by the allergen check. Next week: note eaten or wasted, run again. If they change a meal or food rule now, rerun check, shopping and prep before finishing. They shop and order; promise no cost or saving.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing down what to do now"
     }
   ],
   "fallbacks": {

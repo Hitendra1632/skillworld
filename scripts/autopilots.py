@@ -310,6 +310,24 @@ def level(s):
     return f" Level: {s.get('model_tier') or 'standard'}." + (f" Needs: {', '.join(s['needs'])}." if s.get("needs") else "")
 
 
+PROGRESS_SECTION = """## Show your progress
+
+Tell the person where you are in one line before each step: "Step 2 of 5: <what you are doing>".
+
+**Only if you can run scripts** (skip all of this otherwise, silently), also keep a log they can watch. `run_event.py` is beside this file; never let it stop the job, and never put file contents, keys or the person's answers in it.
+
+- At the start: `python3 run_event.py ./{slug}-output run.start`
+- Around each step: `... step.start step=<id>`, then `... step.end step=<id> status=done` (or `failed`, `skipped`). The final check is the step `judge`.
+- At a checkpoint, log `ask` and `answer` before that step's `step.end`. Questions asked before the first step have no `step`.
+- When you wait for them: `... ask step=<id> question="<your question>"`, then `... answer step=<id>`.
+- A missing connection: `... tool.request step=<id> tool=<name> state=not-connected`. A saved file: `... artifact step=<id> name=<file>`. A helper: `... agent.spawn step=<id> agent=a1`.
+- After the judge: `... judge verdict=done` when every check passed, `partly` when some did (add `missing="..."`), `not-done` when none did. Then ask your final question (log `ask` and `answer`), then `... step.end step=judge status=done` and `... run.end status=done`, or `status=failed` if the final verdict is a fail.
+
+Offer once, at the start: "Want to watch it work?" If yes, start `python3 serve_run.py ./{slug}-output` in the background and give them the link it prints.
+
+"""
+
+
 def conductor(r, steps, names, incoming=(), nexts=()):
     conns = {c["id"]: c for c in r["connections"]}
     lines = [f"- **Step {i}. {s['id']}**: use the `{s['skill']}` skill. {s['goal']} Reads: {reads(s, conns)}. Saves: `{s['produces']}`." + level(s)
@@ -357,7 +375,7 @@ Check that these skills are installed: {', '.join('`%s`' % n for n in names)}. S
 how to add it (in the Claude app: download it, then Plugins, Add, Upload plugin), give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently. Also look for the `{JUDGE}` skill, the independent checker that runs at the end. If it is missing, say so now and carry on; the final check then becomes a weaker self-check (see Final step: the judge).
 
-{connect_section(r)}{native_section(r)}{MODEL_SECTION}{reuse}{extra_sections(r)}## Talking to the person
+{connect_section(r)}{native_section(r)}{MODEL_SECTION}{PROGRESS_SECTION.replace("{slug}", r["slug"])}{reuse}{extra_sections(r)}## Talking to the person
 
 These rules cover every message, including the ones the steps and other skills ask for.
 
@@ -522,6 +540,10 @@ def main():
             z.writestr(zipfile.ZipInfo(f"autopilot-{slug}/SKILL.md", FIXED), cond_md)
             z.writestr(zipfile.ZipInfo(f"autopilot-{slug}/README.md", FIXED), readme_md)
             z.writestr(zipfile.ZipInfo(f"autopilot-{slug}/models.json", FIXED), open(os.path.join(ROOT, "models.json"), "rb").read())
+            plan = {"autopilot": slug, "steps": [{"id": s["id"], "plain": s.get("plain") or s["goal"], "skill": s["skill"]} for s in steps] + [{"id": "judge", "plain": "Checking the finished work", "skill": ""}]}
+            z.writestr(zipfile.ZipInfo(f"autopilot-{slug}/plan.json", FIXED), json.dumps(plan, ensure_ascii=False))
+            for name, src in (("run_event.py", "scripts/run_event.py"), ("redact.py", "native/redact.py"), ("serve_run.py", "scripts/serve_run.py"), ("viewer.html", "viewer/index.html")):
+                z.writestr(zipfile.ZipInfo(f"autopilot-{slug}/{name}", FIXED), open(os.path.join(ROOT, src), "rb").read())
             z.writestr(zipfile.ZipInfo(f"autopilot-{slug}/SOURCE.md", FIXED),
                        f"# Autopilot: {r['title']}\n\nA skillworld autopilot (MIT). It runs these skills, each by its own author and licence:\n\n{credits}\n")
         cb = open(cpath, "rb").read()

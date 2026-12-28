@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 Watch an autopilot work
+
+- Every step has a plain sentence. Where scripts run, an autopilot keeps a log (no keys, contents or answers) that a viewer shows live or as a replay. Sample runs at /watch/.
+
 ## 2026-12-28 Four autopilots for building AI apps
 
 - Build an agent, test it, cut its cost, guard it. Path: build-an-ai-app. Adds the prompt-caching-strategy and agent-designer skills.

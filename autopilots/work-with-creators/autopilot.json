@@ -62,7 +62,8 @@
       "produces": "creator-plan.md",
       "checkpoint": true,
       "how": "Pick a model (gifted, paid, commission) and creator size that fit the budget, with reasons; say how results will be counted (code or link). Product value counts as cost. Quote no market rates as fact; write [ask for their rate card]. Say when the budget is too small for paid posts. Plain words. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Choosing the right kind of deal and creator"
     },
     {
       "id": "shortlist",
@@ -75,7 +76,8 @@
       "produces": "shortlist.csv",
       "checkpoint": true,
       "how": "Columns: name, platform, link, followers, source, date_seen, fit_reason. Use pasted creators; with web search add public profiles. No scraping or logins. Never invent a name, link or number: blank or 'unknown'. source is 'you' or the page link. Under 5 rows: add search phrases to creator-plan.md for them to run; with none, keep the header only and say so.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Listing creators worth checking"
     },
     {
       "id": "vet",
@@ -88,7 +90,8 @@
       "produces": "vetting.md",
       "checkpoint": false,
       "how": "For each creator: keep, check more or drop, with reason. Cover audience match, comment quality, past sponsored posts, anything off-brand. Mark each point 'seen', 'you said' or 'not checked'; give engagement rates only from counts actually seen, with the sum shown. Unseen data means 'check more', never keep. List how they check it themselves. With no creators, give the blank checklist.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Checking each creator before you contact them"
     },
     {
       "id": "messages",
@@ -103,7 +106,8 @@
       "produces": "outreach.md",
       "checkpoint": false,
       "how": "One first message per keep or check-more creator (max 5), else a template; one follow-up; one reply asking for rates and audience numbers. Each under 100 words. Offer only creator-plan.md's deal; claims only from proof. Mention a specific post only if seen, else [SOMETHING OF THEIRS YOU LIKED]. Name no fee unless chosen. Never guess emails, never send, no bulk mail.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing messages for you to send"
     },
     {
       "id": "brief",
@@ -117,7 +121,8 @@
       "produces": "creator-brief.md",
       "checkpoint": false,
       "how": "Why, two or three talking points from given proof only (else [ADD PROOF]), call to action, what not to claim, creative freedom. Require clear #ad or paid-partnership disclosure, also for gifts, and [check local rules]. Deal points: deliverables, date, payment or product, usage rights, approval, cancel; terms not chosen stay [CHOOSE]. Label them a draft, not a contract.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing the brief and deal points"
     },
     {
       "id": "tracker",
@@ -131,7 +136,8 @@
       "produces": "creator-tracker.csv",
       "checkpoint": false,
       "how": "Columns: name, status, cost_money, product_value, code_or_link, post_link, disclosed, sales, sales_value, notes. One row per creator not marked drop in vetting.md, status 'not contacted', other cells blank. With none, one row marked EXAMPLE to delete. Plain CSV: no legend, formulas or extra rows.",
-      "model_tier": "fast"
+      "model_tier": "fast",
+      "plain": "Making a sheet to see what paid off"
     },
     {
       "id": "next",
@@ -145,7 +151,8 @@
       "produces": "next-steps.md",
       "checkpoint": true,
       "how": "One pass. Headings: How this works, Today, This week, After each post, If nobody replies. Name the files. They contact, agree, pay and ship themselves. After each post: check the disclosure shows, note sales, divide money plus product value by sales only when sales exist. Promise no result.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing down what to do and when"
     }
   ],
   "fallbacks": {

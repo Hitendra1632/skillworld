@@ -11,7 +11,7 @@ import autopilot_audit as AU  # noqa: E402
 
 
 def step(i, produces, takes):
-    return {"id": i, "skill": "alpha", "goal": "Do the work.", "takes": takes, "produces": produces, "checkpoint": False}
+    return {"id": i, "skill": "alpha", "goal": "Do the work.", "takes": takes, "produces": produces, "checkpoint": False, "plain": "Doing the work"}
 
 
 def autopilot(slug="demo"):

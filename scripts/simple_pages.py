@@ -170,7 +170,7 @@ def start_body(autopilots):
             '<div id="kind" hidden><h3>Personal or work account?</h3><div class="choices small"><button type="button" class="choice" data-pid="chatgpt-personal"><b>Personal</b></button>'
             '<button type="button" class="choice" data-pid="chatgpt-work"><b>Work</b></button></div></div></section>'
             f'<section id="go" class="screen"><p class="back"><a href="#ai" data-back="ai">← Change your AI</a></p>{goes}</section>'
-            '<p class="more"><a href="browse.html">Browse everything</a></p></div>')
+            '<p class="more"><a href="watch/">Watch an autopilot work</a> · <a href="browse.html">Browse everything</a></p></div>')
 
 
 def examples(slug, outputs):
@@ -197,6 +197,8 @@ def autopilot_top(rc, job, root):
         '<h2>What you get</h2><ul>' + "".join(f'<li><span class="ui">{E(o)}</span></li>' for o in rc["outputs"]) + "</ul>")
     if os.path.exists(os.path.join(ROOT, "autopilots", rc["slug"], "examples", "launch.html")):
         what += '<p><a href="example.html">Open the finished example page</a></p>'
+    if os.path.exists(os.path.join(ROOT, "viewer", "samples", rc["slug"] + ".jsonl")):
+        what += f'<p><a href="{root}watch/?sample={rc["slug"]}">Watch a sample of it working</a></p>'
     title = job["button"] if BANNED.search(rc["title"]) else rc["title"]
     upload = os.path.exists(os.path.join(ROOT, "dist", "portable", rc["slug"], rc["slug"] + ".zip"))
     return (f'<h1>{E(title)}</h1><p class="lead">{E(job["sentence"])}</p>'

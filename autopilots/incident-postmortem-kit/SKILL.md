@@ -56,6 +56,21 @@ Each step below has a level: **fast** (simple, clear-cut work), **standard** (mo
 
 **Everywhere else**, run every step on the model you are already using and say nothing about models. Only if a step is deep and you know you are a small, fast model, say once at the start that a stronger model would do this job better, then carry on.
 
+## Show your progress
+
+Tell the person where you are in one line before each step: "Step 2 of 5: <what you are doing>".
+
+**Only if you can run scripts** (skip all of this otherwise, silently), also keep a log they can watch. `run_event.py` is beside this file; never let it stop the job, and never put file contents, keys or the person's answers in it.
+
+- At the start: `python3 run_event.py ./incident-postmortem-kit-output run.start`
+- Around each step: `... step.start step=<id>`, then `... step.end step=<id> status=done` (or `failed`, `skipped`). The final check is the step `judge`.
+- At a checkpoint, log `ask` and `answer` before that step's `step.end`. Questions asked before the first step have no `step`.
+- When you wait for them: `... ask step=<id> question="<your question>"`, then `... answer step=<id>`.
+- A missing connection: `... tool.request step=<id> tool=<name> state=not-connected`. A saved file: `... artifact step=<id> name=<file>`. A helper: `... agent.spawn step=<id> agent=a1`.
+- After the judge: `... judge verdict=done` when every check passed, `partly` when some did (add `missing="..."`), `not-done` when none did. Then ask your final question (log `ask` and `answer`), then `... step.end step=judge status=done` and `... run.end status=done`, or `status=failed` if the final verdict is a fail.
+
+Offer once, at the start: "Want to watch it work?" If yes, start `python3 serve_run.py ./incident-postmortem-kit-output` in the background and give them the link it prints.
+
 ## Talking to the person
 
 These rules cover every message, including the ones the steps and other skills ask for.
@@ -116,7 +131,7 @@ This autopilot is not finished when its last skill saves a file. It is finished 
 2. It returns `pass`, `fail` or `cant_check` for every check, with evidence (what it ran or opened and what it saw). `cant_check` counts as a fail. The verdict is PASS only if every check passes.
 3. **On FAIL, rerun only the steps that produced the failing files** (the step whose `Saves:` names that file), giving each the judge's notes. Then run the judge again on the new files. At most 2 retries. After that, stop and say plainly which checks still fail. **Where you can choose models:** rerun the failed step once, one level stronger, with the judge's notes, and say "First try wasn't good enough, so switching to a stronger model"; if it still fails, or the step was already deep, stop retrying it. Do not move up for something a stronger model cannot fix, such as a missing login, file or permission.
 4. **Show the person the summary** (How to run it, step 7) so they have seen the result, without calling the job done. Say which checks passed or failed in plain words. **Then ask the person one question:** "Is this what you wanted? (yes / no, and why)" Wait for the answer. A "no" counts as a FAIL even if the judge passed, and you record their reason.
-5. **Write `autopilot-run.json`** in `./incident-postmortem-kit-output/`, next to the outputs: slug `incident-postmortem-kit`, version `1.1.3`, the skills that actually ran, the verdict and evidence for every check, the retries, the person's answer, `connections` (ids only, from step 0) `native_layer` (from step 0.5) and, where you chose models, `models` (one entry for every try of every step: its id, level, the model used and whether it was a second, stronger try; keep the first try when you add the second). Its shape is in `run-schema.json`, installed with `autopilot-judge`. It stays on the person's computer; nothing is sent anywhere.
+5. **Write `autopilot-run.json`** in `./incident-postmortem-kit-output/`, next to the outputs: slug `incident-postmortem-kit`, version `1.1.3`, the skills that actually ran, the verdict and evidence for every check, the retries, the person's answer, `connections` (ids only, from step 0) `native_layer` (from step 0.5) and, where you chose models, `models` (one entry for every try of every step, with the fields `step`, `level`, `model` and `stepped_up`; keep the first try when you add the second). Its shape is in `run-schema.json`, installed with `autopilot-judge`. It stays on the person's computer; nothing is sent anywhere.
 6. **If the `autopilot-judge` skill is not installed,** say so plainly before you start the check: "The independent checker (autopilot-judge) is not installed, so I will check my own work in a separate pass. That is weaker, because I am checking myself. You can add it from https://hitendra1632.github.io/skillworld/." Then do the same thing yourself: set your earlier work aside, open only the output files, test every check with tools, write the evidence, apply the same rules (`cant_check` fails, at most 2 retries, ask the question) and write the run file with `judge.mode` set to `self-check` and `independent` false. Never claim the check was independent.
 
 If the final verdict is FAIL, never say the job is done. Say which checks failed and what the person can do.

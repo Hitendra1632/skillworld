@@ -48,7 +48,8 @@
       "produces": "data-rules.md",
       "checkpoint": true,
       "how": "Read only. Record the file's SHA-256 and row count. Number rules R1, R2, each testable by code, with today's fail count. Great Expectations or dbt not needed; plain code is fine. Ambiguous dates, units or duplicates: ask, never guess. State what will be dropped, changed, or only flagged. Connected sheet or table: first save a read-only copy as input-snapshot.csv; that file is the input data file for hashing and every later check. Several sheets: ask which. Write each rule in plain words with up to 3 example rows and what happens to them; ask all unclear points in one message, each with a suggested answer.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Looking at your data and writing pass or fail rules"
     },
     {
       "id": "clean",
@@ -61,7 +62,8 @@
       "produces": "cleaned-data.csv",
       "checkpoint": false,
       "how": "Save clean.py and run it. Keep a source_row column (1 is the first data row). Apply only approved rules. Never invent a value: leave it empty and flag it. Without pandas use the standard library csv module. Write back to a sheet or database never.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Cleaning a copy of your data by the agreed rules"
     },
     {
       "id": "log",
@@ -75,7 +77,8 @@
       "produces": "change-log.csv",
       "checkpoint": false,
       "how": "Columns: source_row, column, action (changed, dropped or flagged), old, new, rule, reason. Write it from the same script run that made cleaned-data.csv, not from memory. One line per changed cell; one per dropped row.",
-      "model_tier": "fast"
+      "model_tier": "fast",
+      "plain": "Listing every removed row and changed entry"
     },
     {
       "id": "report",
@@ -89,7 +92,8 @@
       "produces": "quality-report.md",
       "checkpoint": false,
       "how": "Run code, do not estimate. Table: rule, fails before, fails after, PASS or FAIL. A rule that still fails stays FAIL with the source_row numbers. Show rows in, rows dropped, rows out. Do not loosen a rule to make it pass. Start with a plain summary: rows in and out, what was fixed, then every FAIL or flagged problem, most rows first, with what the person should do about each.",
-      "model_tier": "fast"
+      "model_tier": "fast",
+      "plain": "Checking the cleaned data against every rule"
     },
     {
       "id": "card",
@@ -104,7 +108,8 @@
       "produces": "dataset-card.md",
       "checkpoint": false,
       "how": "Use the dataset card idea only; no training format unless asked. Columns and meaning (unknown: [to confirm]), source file, row counts, rules, what is still wrong, and which personal data columns exist. No data values that identify a person.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing a short note explaining your data"
     }
   ],
   "fallbacks": {},

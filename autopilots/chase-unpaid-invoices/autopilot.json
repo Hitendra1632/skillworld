@@ -50,7 +50,8 @@
       "produces": "overdue.csv",
       "checkpoint": true,
       "how": "Plain CSV, values only, no example rows: customer, invoice, amount, paid, balance, currency, due date, days overdue, state (not yet due, overdue, disputed, paid, unclear), missing. No number: ROW-1. Work out due dates only from agreed terms and mark them calculated. Ask about ambiguous dates. Unknown stays blank. No due date and no terms: ask once when payment was expected. Give totals per currency and today's date at the pause, never as CSV rows. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Putting every unpaid invoice into one clean sheet"
     },
     {
       "id": "plan",
@@ -64,7 +65,8 @@
       "produces": "chase-plan.md",
       "checkpoint": true,
       "how": "Ask none of its questions; use only payment reminder ideas. Compare amounts only within one currency; order by days overdue. Overdue: reminder, firmer note, final notice, dated. Not yet due: courtesy note. Disputed or unclear: a question first. Paid: nothing. Late fees only if agreed wording allows. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Deciding who to chase first and when"
     },
     {
       "id": "messages",
@@ -78,7 +80,8 @@
       "produces": "reminders.md",
       "checkpoint": true,
       "how": "Ask none of its questions; no alternatives or annotations. One '## invoice number' heading each. Overdue: friendly, firmer, final, each under 100 words with the balance still owed (and any part paid), due date, number. Not yet due: courtesy note. Disputed or unclear: one question only. Paid: none. No threats, legal claims or unagreed fees. Unknown stays [to confirm]. Draft only. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Drafting the messages for each invoice"
     },
     {
       "id": "calls",
@@ -92,7 +95,8 @@
       "produces": "call-notes.md",
       "checkpoint": false,
       "how": "Phone opener, then calm answers to: never got it, cannot pay yet, it is wrong, will pay soon. Part payments only as the person's choice. No fees or legal steps unless agreed. Note promises with a date. Never pressure or contact family or employers.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Preparing what to say if they push back"
     },
     {
       "id": "track",
@@ -105,7 +109,8 @@
       "produces": "payment-tracker.csv",
       "checkpoint": false,
       "how": "Plain CSV, values only, no example or legend rows: invoice, customer, balance, currency, next action, on date, last contact, promised date, status, notes. One row per row in overdue.csv. Paid rows say paid with no next action. Status comes from history, otherwise 'not chased'.",
-      "model_tier": "fast"
+      "model_tier": "fast",
+      "plain": "Making one sheet to follow each invoice"
     },
     {
       "id": "next",
@@ -119,7 +124,8 @@
       "produces": "next-steps.md",
       "checkpoint": true,
       "how": "If facts changed, first update every affected file. One pass. Headings: What happens now, Today, Every week, If they still do not pay. List every [to confirm]. The person sends everything. For legal action or collection agencies, say to check local rules or ask an adviser; give no deadlines from memory.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing down what to do today and every week"
     }
   ],
   "fallbacks": {

@@ -47,7 +47,8 @@
       "produces": "spend.csv",
       "checkpoint": true,
       "how": "From real usage only. One row per feature: requests, input tokens, output tokens, price per token with the provider's source link and today's date, cost. Read prices from the provider's own page today; write none from memory. Compare the total with the bill and ask the person to agree.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Finding what each feature and request costs"
     },
     {
       "id": "baseline",
@@ -60,7 +61,8 @@
       "produces": "quality-baseline.md",
       "checkpoint": false,
       "how": "Reuse a test set from the test-my-ai-app autopilot if there is one, else write at least 10 cases. Record the score and how it was run. If the model cannot be called, say the scores are not measured. Use the skill's test-first idea only: no model training, no collected traces and no eval/ folder.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Measuring quality before changing anything"
     },
     {
       "id": "caching",
@@ -73,7 +75,8 @@
       "produces": "caching.diff",
       "checkpoint": false,
       "how": "A diff that applies cleanly; do not apply it. Keep each user's data separate. Say the saving as a sum: requests × tokens × price.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Finding repeated text that can be reused"
     },
     {
       "id": "routing",
@@ -86,7 +89,8 @@
       "produces": "routing.diff",
       "checkpoint": false,
       "how": "A diff that applies cleanly; do not apply it. Shorten what is sent; route easy requests to a cheaper model with a fallback. Model names and prices come from the provider's page today. Say how this diff and caching.diff combine, so no saving is counted twice, and check the provider's minimum length for caching after trimming.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Sending less and using cheaper options when easy"
     },
     {
       "id": "result",
@@ -101,7 +105,8 @@
       "produces": "savings.md",
       "checkpoint": false,
       "how": "For each change: score before and after on a copy of the code, saving as requests × tokens × price with link and date. State any drop. Keep estimates and measured savings in separate tables.",
-      "model_tier": "deep"
+      "model_tier": "deep",
+      "plain": "Testing each change and listing the savings"
     }
   ],
   "fallbacks": {},

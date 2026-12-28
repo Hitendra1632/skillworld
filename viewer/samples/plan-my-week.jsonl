@@ -1,0 +1,26 @@
+{"t": "2026-12-28T02:04:57+08:00", "type": "run.start", "autopilot": "plan-my-week", "steps": 3, "plan": [{"id": "check-in", "plain": "Sorting out your time and top three priorities", "skill": "interview-me"}, {"id": "break-down", "plain": "Splitting each task into small steps", "skill": "planning-and-task-breakdown"}, {"id": "week-plan", "plain": "Laying the steps out across your week", "skill": "i-have-adhd"}]}
+{"t": "2026-12-28T02:04:57+08:00", "type": "tool.request", "tool": "google-calendar", "state": "skipped"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "tool.request", "tool": "task-tool", "state": "skipped"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "step.start", "step": "check-in", "plain": "Sorting out your time and top three priorities", "skill": "interview-me"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "ask", "step": "check-in", "question": "Are you free on Thursday and Friday, and for about how long?"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "answer", "step": "check-in"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "artifact", "step": "check-in", "name": "what-matters.md"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "step.end", "step": "check-in", "status": "done", "plain": "Sorting out your time and top three priorities", "skill": "interview-me"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "step.start", "step": "break-down", "plain": "Splitting each task into small steps", "skill": "planning-and-task-breakdown"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "artifact", "step": "break-down", "name": "small-steps.md"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "step.end", "step": "break-down", "status": "done", "plain": "Splitting each task into small steps", "skill": "planning-and-task-breakdown"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "ask", "step": "break-down", "question": "Carry on with these small steps?"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "answer", "step": "break-down"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "step.start", "step": "week-plan", "plain": "Laying the steps out across your week", "skill": "i-have-adhd"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "artifact", "step": "week-plan", "name": "week-plan.md"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "step.end", "step": "week-plan", "status": "done", "plain": "Laying the steps out across your week", "skill": "i-have-adhd"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "ask", "step": "week-plan", "question": "Carry on with this week plan?"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "answer", "step": "week-plan"}
+{"t": "2026-12-28T02:04:57+08:00", "type": "step.start", "step": "judge"}
+{"t": "2026-12-28T02:05:02+08:00", "type": "agent.spawn", "step": "judge", "agent": "a1"}
+{"t": "2026-12-28T02:05:41+08:00", "type": "artifact", "step": "judge", "name": "autopilot-run.json"}
+{"t": "2026-12-28T02:05:41+08:00", "type": "step.end", "step": "judge", "status": "done"}
+{"t": "2026-12-28T02:05:41+08:00", "type": "judge", "verdict": "done"}
+{"t": "2026-12-28T02:05:41+08:00", "type": "ask", "step": "judge", "question": "Is this what you wanted?"}
+{"t": "2026-12-28T02:05:41+08:00", "type": "answer", "step": "judge"}
+{"t": "2026-12-28T02:05:41+08:00", "type": "run.end", "status": "done"}

@@ -1,0 +1,58 @@
+{"t": "2026-12-28T02:04:42+08:00", "type": "run.start", "autopilot": "find-a-job", "steps": 9, "plan": [{"id": "brief", "plain": "Finding job titles that suit you", "skill": "job-search-brief"}, {"id": "where", "plain": "Showing you where to search for jobs", "skill": "linkedin-search-plan"}, {"id": "find", "plain": "Listing real job openings", "skill": "job-research"}, {"id": "check", "plain": "Flagging job posts that look fake or risky", "skill": "job-check"}, {"id": "profile", "plain": "Helping your online profile show up", "skill": "linkedin-profile-optimizer"}, {"id": "reach", "plain": "Writing short messages to people who can help", "skill": "cold-email-writer"}, {"id": "track", "plain": "Making one sheet to follow every application", "skill": "xlsx"}, {"id": "prep", "plain": "Preparing the questions you are likely to get", "skill": "interview-prep-generator"}, {"id": "next", "plain": "Writing down what to do next, day by day", "skill": "doc-coauthoring"}]}
+{"t": "2026-12-28T02:04:42+08:00", "type": "ask", "question": "Want to watch it work?"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "answer"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "ask", "step": "brief", "question": "What job do you want?"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "answer", "step": "brief"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "ask", "step": "brief", "question": "Where can you work?"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "answer", "step": "brief"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "ask", "step": "brief", "question": "Paste your resume or describe your experience."}
+{"t": "2026-12-28T02:04:42+08:00", "type": "answer", "step": "brief"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "ask", "step": "brief", "question": "Anything that rules a job out?"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "answer", "step": "brief"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "ask", "step": "find", "question": "Job posts you already found? Say skip if none."}
+{"t": "2026-12-28T02:04:42+08:00", "type": "answer", "step": "find"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "ask", "question": "Shall I start?"}
+{"t": "2026-12-28T02:04:42+08:00", "type": "answer"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "step.start", "step": "brief", "plain": "Finding job titles that suit you", "skill": "job-search-brief"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "artifact", "step": "brief", "name": "job-brief.md"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "ask", "step": "brief", "question": "Carry on with these titles?"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "answer", "step": "brief"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "step.end", "step": "brief", "status": "done", "plain": "Finding job titles that suit you", "skill": "job-search-brief"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "step.start", "step": "where", "plain": "Showing you where to search for jobs", "skill": "linkedin-search-plan"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "artifact", "step": "where", "name": "search-plan.md"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "step.end", "step": "where", "status": "done", "plain": "Showing you where to search for jobs", "skill": "linkedin-search-plan"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "step.start", "step": "find", "plain": "Listing real job openings", "skill": "job-research"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "ask", "step": "find", "question": "Can you paste 5 or more job posts?"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "answer", "step": "find"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "artifact", "step": "find", "name": "openings.md"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "ask", "step": "find", "question": "Carry on with no openings yet?"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "answer", "step": "find"}
+{"t": "2026-12-28T02:04:54+08:00", "type": "step.end", "step": "find", "status": "done", "plain": "Listing real job openings", "skill": "job-research"}
+{"t": "2026-12-28T02:05:06+08:00", "type": "step.start", "step": "check", "plain": "Flagging job posts that look fake or risky", "skill": "job-check"}
+{"t": "2026-12-28T02:05:06+08:00", "type": "artifact", "step": "check", "name": "checked-openings.md"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.end", "step": "check", "status": "done", "plain": "Flagging job posts that look fake or risky", "skill": "job-check"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.start", "step": "profile", "plain": "Helping your online profile show up", "skill": "linkedin-profile-optimizer"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "artifact", "step": "profile", "name": "profile-update.md"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.end", "step": "profile", "status": "done", "plain": "Helping your online profile show up", "skill": "linkedin-profile-optimizer"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.start", "step": "reach", "plain": "Writing short messages to people who can help", "skill": "cold-email-writer"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "artifact", "step": "reach", "name": "outreach.md"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.end", "step": "reach", "status": "done", "plain": "Writing short messages to people who can help", "skill": "cold-email-writer"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.start", "step": "track", "plain": "Making one sheet to follow every application", "skill": "xlsx"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "artifact", "step": "track", "name": "job-tracker.csv"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.end", "step": "track", "status": "done", "plain": "Making one sheet to follow every application", "skill": "xlsx"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.start", "step": "prep", "plain": "Preparing the questions you are likely to get", "skill": "interview-prep-generator"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "artifact", "step": "prep", "name": "interview-prep.md"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.end", "step": "prep", "status": "done", "plain": "Preparing the questions you are likely to get", "skill": "interview-prep-generator"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.start", "step": "next", "plain": "Writing down what to do next, day by day", "skill": "doc-coauthoring"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "artifact", "step": "next", "name": "next-steps.md"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "ask", "step": "next", "question": "Carry on with these next steps?"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "answer", "step": "next"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.end", "step": "next", "status": "done", "plain": "Writing down what to do next, day by day", "skill": "doc-coauthoring"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "step.start", "step": "judge"}
+{"t": "2026-12-28T02:05:07+08:00", "type": "agent.spawn", "step": "judge", "agent": "a1"}
+{"t": "2026-12-28T02:05:49+08:00", "type": "step.end", "step": "judge", "status": "done"}
+{"t": "2026-12-28T02:05:49+08:00", "type": "judge", "verdict": "done"}
+{"t": "2026-12-28T02:05:49+08:00", "type": "ask", "step": "judge", "question": "Is this what you wanted? (yes / no, and why)"}
+{"t": "2026-12-28T02:05:49+08:00", "type": "answer", "step": "judge"}
+{"t": "2026-12-28T02:05:49+08:00", "type": "artifact", "step": "judge", "name": "autopilot-run.json"}
+{"t": "2026-12-28T02:05:49+08:00", "type": "run.end", "status": "done"}

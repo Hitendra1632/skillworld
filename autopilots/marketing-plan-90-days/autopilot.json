@@ -60,7 +60,8 @@
       "produces": "positioning.md",
       "checkpoint": true,
       "how": "One page: buyer, problem, offer, why you, proof. Use only their words; unknowns become [to confirm] with how to find out in a week. No market size or invented claims. Do not write the skill's context file. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Saying who you help and why they pick you"
     },
     {
       "id": "channels",
@@ -75,7 +76,8 @@
       "produces": "channels.md",
       "checkpoint": true,
       "how": "Skip the skill's phases and idea library; save only here. If hours or money are vague, agree a number first. Pick two, at most three, channels; show weekly hours and monthly money per line, within their limits; give why, what to skip, when to stop one. State their weekly hours and monthly money at the top. No benchmarks or promised results. Unrealistic goal: say so, offer smaller. Pause.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Picking a few places you can keep up with"
     },
     {
       "id": "calendar",
@@ -90,7 +92,8 @@
       "produces": "calendar.csv",
       "checkpoint": false,
       "how": "Columns: week, channel, task, hours, money, done. Weeks 1 to 13, at most four tasks each, plain actions. Each week's hours and each month's money (weeks 1-4, 5-8, 9-13) stay within their limits, review time included. Weeks 4, 8 and 13 include a review.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Laying out 13 weeks of actions"
     },
     {
       "id": "drafts",
@@ -103,7 +106,8 @@
       "produces": "first-drafts.md",
       "checkpoint": false,
       "how": "Draft every text the weeks 1-2 tasks need, labelled by week and channel. Use only confirmed facts; gaps as [ADD: ...]. No invented reviews, numbers, scarcity or discounts. Nothing is published.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing your first two weeks of material"
     },
     {
       "id": "scoreboard",
@@ -116,7 +120,8 @@
       "produces": "scoreboard.csv",
       "checkpoint": false,
       "how": "Columns: week, channel, leads, sales, money_spent, hours_spent, note. One row per chosen channel for each of weeks 1 to 13, values blank. No example or legend rows. No targets they did not give. Plain CSV.",
-      "model_tier": "fast"
+      "model_tier": "fast",
+      "plain": "Making a sheet to see whether it works"
     },
     {
       "id": "next",
@@ -130,7 +135,8 @@
       "produces": "next-steps.md",
       "checkpoint": true,
       "how": "One pass. Headings: How this works, Today, Every week, Every month. Today: check [to confirm] items and do week 1's first task. Every week: fill the scoreboard. Every month: compare leads and sales per channel with hours and money, keep, change or stop one. Name the files. Promise no result.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing down what to do first"
     }
   ],
   "fallbacks": {

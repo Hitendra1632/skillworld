@@ -47,7 +47,8 @@
       "produces": "failure-types.md",
       "checkpoint": true,
       "how": "Say what a full run will cost before starting one. Run the app on at least 20 questions and keep each question and answer. Group the failures, each with question ids. Ask the person to agree the groups. The skill was written for scoring add-ons, so use only its idea of written criteria and a judged sample; its tools do not apply.",
-      "model_tier": "deep"
+      "model_tier": "deep",
+      "plain": "Reading real answers and grouping what goes wrong"
     },
     {
       "id": "testset",
@@ -61,7 +62,8 @@
       "produces": "test-set.jsonl",
       "checkpoint": false,
       "how": "50 different questions, one JSON per line: id, question, failure_group, check. At least 3 per failure group. If the material cannot honestly support 50, write fewer and say why in the report. Use the skill's test-first idea only: no model training, no collected traces and no eval/ folder. Questions that should already pass go in a group named 'should-pass'.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Writing the test questions"
     },
     {
       "id": "checks",
@@ -74,7 +76,8 @@
       "produces": "run_tests.py",
       "checkpoint": false,
       "how": "Exact checks wherever possible, an AI judge only where needed. One command. A --bar option; exit code not zero below the bar. Records time and, if known, cost per question. An exact check also fails an answer that adds a fact the good answer does not have.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Turning the questions into a test that runs"
     },
     {
       "id": "judgecheck",
@@ -87,7 +90,8 @@
       "produces": "judge-check.md",
       "checkpoint": true,
       "how": "Show 20 answers without the judge's verdict and ask the person to mark each right or wrong, then count agreements (such as 17 of 20). If they skip, or no AI judge is used, write that plainly. The skill was written for scoring add-ons, so use only its idea of written criteria and a judged sample; its tools do not apply.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Comparing the AI marker with your own marks"
     },
     {
       "id": "report",
@@ -102,7 +106,8 @@
       "produces": "test-report.md",
       "checkpoint": false,
       "how": "Score, every failed question id, worst failures, cost and time per question, top 3 fixes. If answers vary between runs, run twice and give the spread. Never change a question to raise the score. The skill was written for scoring add-ons, so use only its idea of written criteria and a judged sample; its tools do not apply.",
-      "model_tier": "standard"
+      "model_tier": "standard",
+      "plain": "Reporting the score and what to fix first"
     }
   ],
   "fallbacks": {},

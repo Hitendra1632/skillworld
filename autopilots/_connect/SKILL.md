@@ -3,7 +3,7 @@ name: autopilot-connect
 description: The shared "what can you connect?" step for skillworld autopilots and workflows. Finds tools that are already connected, asks once which others the person wants to connect, and falls back to pasted or exported data if they say skip. Autopilots call it as step 0. Also use when someone asks which tools an autopilot could use.
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Autopilot connect
@@ -20,7 +20,7 @@ Read the environment variable `SKILLWORLD_CONNECT`:
 - `minimal`: only offer connections with `required: true`. Use every other `without_it` without asking.
 - `never`: skip this step. Do not detect, do not ask. Use every `without_it`, and record every connection as `not_available`.
 
-Also read `~/.skillworld/connections.json` if it exists. A connection marked `never-ask` is not offered again (use its `without_it`), unless it is `required`.
+Also read `~/.skillworld/connections.json` if it exists. A connection marked `never-ask` or `skip` is not offered again (use its `without_it`), unless it is `required`. Ask only about tools the file does not mention. If every tool is already answered, ask nothing: give the summary line and add "Say 'Change my tools' to choose again." When the person says "Change my tools", offer the whole list again and save the new answers.
 
 ## 1. Look first, silently
 
@@ -52,6 +52,8 @@ If nothing is missing, say the first part only and carry on.
 
 **A required connection is missing:** say in one sentence why the job needs it, offer its `without_it` route (for example "export the CSV from Settings → Reports and attach it"), and stop only if they refuse both.
 
+**Always end with one short summary**, for example: "I'll use Notion and Gmail. Calendar isn't connected, so I'll ask you for meeting times." Name only tools that are really connected.
+
 ## 4. Writes need a yes every time
 
 Connections are read-only unless `access` is `read-write`. Before **any** action listed in `writes`, show exactly what will change (the text, the recipient, the record) and wait for a yes to that action. A yes covers that one action only. Default to drafts. Never send, post, publish, pay, delete or invite on your own, and never file an issue in their tools without a yes.
@@ -64,13 +66,13 @@ Never ask the person to put a password, API key or token in the chat. Connecting
 
 ## 6. Remember preferences, never secrets
 
-If the person says "don't ask again" for a tool, save it to `~/.skillworld/connections.json`:
+After they answer, save each tool's answer to `~/.skillworld/connections.json` (`use`, `skip`, or `never-ask` when they say "don't ask again"):
 
 ```json
 {"stripe": "never-ask", "github": "use", "updated": "2026-12-22"}
 ```
 
-The only values are `use` and `never-ask`, plus the date. No account names, keys, addresses or data.
+The only values are `use`, `skip` and `never-ask`, plus the date. No account names, keys, addresses or data.
 
 ## 7. Record it
 

@@ -80,6 +80,7 @@ jobs:
           python3 tests/test_models.py
           python3 tests/test_release_sync.py
           python3 tests/test_palette.py
+          python3 tests/test_run_events.py
         continue-on-error: true
 
       - name: Make sure the issue labels exist (autopilot failure reports, feedback and review)
