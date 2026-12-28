@@ -74,7 +74,7 @@
       ],
       "produces": "budget.csv",
       "checkpoint": true,
-      "how": "Columns: group, now_monthly, planned_monthly, change, note. Exclude income and transfer rows. Count monthly bills once; scale only everyday spending to a month; under one month, say rough guess. Stated yearly costs: a twelfth. Debt includes at least every minimum, even if unlisted. Code-computed TOTAL and LEFT OVER (brief's income minus planned). Never cut food, medicine or minimums. If negative, say so plainly. Pause.",
+      "how": "Columns: group, now_monthly, planned_monthly, change, note. Exclude income and transfer rows. Count monthly bills once; scale only everyday spending to a month; under one month, say rough guess. Stated yearly costs: a twelfth. Debt includes at least every minimum, even if unlisted. Code-computed TOTAL and LEFT OVER (brief's income minus planned). Never cut food, medicine or minimums. Before LEFT OVER, ask once about costs not in their list (council tax or local charges, water, insurance, travel, toiletries, clothes). Add what they name; show the rest as [to confirm] and say at the top that LEFT OVER is too high until they are in. If negative, say so plainly. Pause.",
       "model_tier": "standard"
     },
     {
@@ -87,7 +87,7 @@
       ],
       "produces": "goal-plan.csv",
       "checkpoint": false,
-      "how": "Columns: month, paid_or_saved, balance, note. Monthly amount: budget.csv's planned payments for this goal plus LEFT OVER, computed with code. Debts: pay every minimum, extra to the highest rate; include interest from their rate; no rate means date unknown. If LEFT OVER is negative, write one row, paid 0, saying no date is possible yet. Name no products, lenders or investments.",
+      "how": "Columns: month, paid_or_saved, balance, note. Monthly amount: budget.csv's planned payments for this goal plus LEFT OVER, computed with code. Debts: pay every minimum, extra to the highest rate; include interest from their rate; no rate means date unknown. If LEFT OVER is negative, write one row, paid 0, saying no date is possible yet. Name no products, lenders or investments. If any costs are still [to confirm], say in each note that the amount is a ceiling, not what to pay.",
       "model_tier": "standard"
     },
     {
@@ -198,7 +198,7 @@
     "money-calendar.md",
     "next-steps.md"
   ],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "everyday-life",
   "difficulty": "starter",
   "featured": false,

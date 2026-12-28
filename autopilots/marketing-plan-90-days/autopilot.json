@@ -129,7 +129,7 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "One pass. Headings: How this works, Today, Every week, Every month. Today: check [to confirm] items and do week 1's first task. Every week: fill the scoreboard. Every month: compare leads and sales per channel with hours and money, keep, change or stop one. Name the files. Promise no result.",
+      "how": "One pass. Headings: How this works, Today, Every week, Every month. Today: check [to confirm] items and do week 1's first task. Every week: fill the scoreboard. Every month: compare leads and sales per channel with hours and money, keep, change or stop one. Name the files. Promise no result. If they change hours, money or a channel here, first update channels.md, calendar.csv, first-drafts.md and scoreboard.csv to match, say what changed, and use the new figures as their answers for the final check.",
       "model_tier": "standard"
     }
   ],
@@ -144,7 +144,7 @@
       "xlsx"
     ],
     "drafts": [
-      "copywriting"
+      "doc-coauthoring"
     ],
     "scoreboard": [
       "pandas-pro"
@@ -154,7 +154,7 @@
     ]
   },
   "first_prompt": "Run the marketing-plan-90-days autopilot. I will tell you about my business.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "market-and-grow",
   "difficulty": "starter",
   "featured": false,

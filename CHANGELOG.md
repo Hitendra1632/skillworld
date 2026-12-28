@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28
+
+- 8 new skills found upstream
+
 ## 2026-12-27
 
 - 4 new skills found upstream
