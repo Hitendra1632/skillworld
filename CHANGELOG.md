@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28
+
+- 1 new skills found upstream
+- ➕ entered final set: `Moh4696/cinematic-skill::cinematic-film`
+
 ## 2026-12-28 Make a documentary
 
 - New autopilot: turn a true story into a short documentary, with sources and photo credits. Needs a computer with Python and ffmpeg. Adds the cinematic-film skill.

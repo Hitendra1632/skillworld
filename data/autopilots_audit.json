@@ -1,7 +1,7 @@
 {
- "autopilots": 103,
+ "autopilots": 104,
  "errors": 0,
- "warnings": 248,
+ "warnings": 249,
  "findings": [
   {
    "level": "WARN",
@@ -830,6 +830,12 @@
    "autopilot": "long-video-to-shorts",
    "code": "long-how",
    "message": "step check-tools: how-note is 119 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-a-documentary",
+   "code": "range",
+   "message": "done_when 'film-plays' requires 60 to 90; no input ask or how-note says what happens outside it"
   },
   {
    "level": "WARN",
