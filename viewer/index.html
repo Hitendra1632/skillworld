@@ -7,11 +7,8 @@
 <title>Watch an autopilot work</title>
 <script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <style>
-:root{--bg:#f7f8fa;--surface:#fff;--ink:#0f1218;--mut:#5b6472;--line:#e3e6eb;--acc:#cf3f1a;--acc-fg:#c0370f;--ok:#1f7a45;--warn:#8a5a00;color-scheme:light}
-[data-theme=dark]{--bg:#0e1116;--surface:#171b22;--ink:#eef1f5;--mut:#9aa4b2;--line:#262c36;--acc:#ff7a59;--acc-fg:#ff7a59;--ok:#7ed39a;--warn:#ffc866;color-scheme:dark}
-/* the site's fonts when this page is on the site; a local copy falls back to the system ones */
-@font-face{font-family:Fraunces;src:url(../fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#f5f8f8;--surface:#ffffff;--ink:#0d1b1e;--mut:#4d6166;--line:#dbe5e6;--support:#0f5257;--acc:#c2390f;--acc-fg:#b5340c;--ok:#1f7a45;--warn:#8a5a00;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1315;--surface:#121d20;--ink:#e9f1f2;--mut:#93a9ad;--line:#223235;--support:#7fc9c4;--acc:#ff7a59;--acc-fg:#ff8b6e;--ok:#7ed39a;--warn:#ffc866;color-scheme:dark}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:920px;margin:0 auto;padding:20px 16px 60px}
@@ -43,6 +40,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 a{color:var(--acc-fg)}
 .msg{border:1.5px solid var(--warn);border-radius:10px;padding:10px 14px;margin:12px 0}.msg.info{border:0;padding:0;color:var(--mut)}
 summary{cursor:pointer;font-weight:600;margin-top:20px}
+h1,h2{color:var(--support)}
 </style>
 </head>
 <body>

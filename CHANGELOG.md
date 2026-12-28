@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 New colours
+
+- New colours: two for the mood, one for what matters.
+
 ## 2026-12-28
 
 - 5 new skills found upstream

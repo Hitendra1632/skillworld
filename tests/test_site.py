@@ -120,25 +120,33 @@ class BuiltSite(unittest.TestCase):
             self.assertIn('http-equiv="refresh"', t); self.assertIn("autopilots", t)
         self.assertTrue(os.path.exists(os.path.join(SITE, "downloads", "recipes", aps[0] + ".zip")))
 
-    def test_small_accent_text_keeps_contrast_variable(self):
-        css = rd("site", "style.css")
-        self.assertIn("--acc-fg:#c0370f", css); self.assertIn("--acc:#cf3f1a", css); self.assertIn("--acc:#ff7a59", css)
+    def test_live_colours_pass_the_contrast_check(self):
+        sys.path.insert(0, os.path.join(ROOT, "autopilots", "_palette"))
+        import check_palette as P
+        css = rd("site_src", "style.css")
+        palette = {}
+        for mode, start in (("light", ":root{--bg:"), ("dark", "[data-theme=dark]{--bg:")):
+            block = next(l for l in css.split("\n") if l.startswith(start))
+            v = dict(re.findall(r"--([a-z-]+):(#[0-9a-f]{6})", block))
+            palette[mode] = {"base": v["bg"], "surface": v["surface"], "ink": v["ink"], "muted": v["mut"], "support": v["support"], "accent": v["acc"],
+                             "accent_ink": v["acc-ink"], "accent_text": v["acc-fg"], "field": v["field"], "focus": v["acc"]}
+            for soft in ("acc-soft", "tint"):   # labels and tinted boxes carry body text and accent text
+                for fg in ("ink", "acc-fg", "support"):
+                    self.assertGreaterEqual(P.ratio(v[fg], v[soft]), 4.5, f"{mode}: {fg} on {soft}")
+        self.assertEqual([(m, w, round(r, 2)) for m, w, r, _, ok in P.check(palette) if not ok], [])
 
-    def test_accent_colours_meet_wcag_aa(self):
-        def lum(h):
-            h = h.lstrip("#"); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-            c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
-            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
-        ratio = lambda a, b: (max(lum(a), lum(b)) + .05) / (min(lum(a), lum(b)) + .05)
-        css = rd("site", "style.css")
-        tints = set(re.findall(r"--t-[a-z]+:(#[0-9a-f]{6})", css)) | {"#fde9e3", "#eef0f4", "#f7f8fa", "#ffffff"}
-        for t in tints:
-            if int(t[1:3], 16) > 0xb0:  # the light-theme tints (the dark ones are checked with the dark text colour below)
-                self.assertGreaterEqual(ratio("#c0370f", t), 4.5, t)
-        self.assertGreaterEqual(ratio("#ffffff", "#cf3f1a"), 4.5)      # button text, light
-        self.assertGreaterEqual(ratio("#1a0b05", "#ff7a59"), 4.5)      # button text, dark
-        for t in ("#0e1116", "#171b22", "#1d222b", "#33201b"):
-            self.assertGreaterEqual(ratio("#ff7a59", t), 4.5, t)
+    def test_no_fixed_colour_outside_the_variables(self):
+        colour = re.compile(r"#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\(|hsl\(")
+        for name in ("style.css", "simple.css"):
+            for line in rd("site_src", name).split("\n"):
+                if line.startswith((":root{", "[data-theme=dark]{", "/*")): continue
+                self.assertEqual(colour.findall(line), [], f"{name}: {line[:90]}")
+        for line in rd("viewer", "index.html").split("</style>")[0].split("\n"):
+            if not line.startswith((":root{", "@media(prefers-color-scheme:dark){:root{")): self.assertEqual(colour.findall(line), [], line[:90])
+        v = dict(re.findall(r"--([a-z-]+):(#[0-9a-f]{6})", next(l for l in rd("site_src", "style.css").split("\n") if l.startswith(":root{--bg:"))))
+        builder = rd("scripts", "build_site.py")
+        self.assertEqual(set(re.findall(r'(?<![&\w])#[0-9a-fA-F]{6}\b', builder)), {v["bg"]})          # the browser's theme colour
+        self.assertEqual(set(re.findall(r"%23([0-9a-f]{6}|fff)", builder)), {v["acc"][1:], "fff"})   # the tab icon
 
 
 if __name__ == "__main__":

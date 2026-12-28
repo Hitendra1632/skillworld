@@ -151,9 +151,9 @@ Look like a real company, then critique and fix.
 | [Landing page from a product description](https://hitendra1632.github.io/skillworld/autopilots/landing-page-from-brief/) | founder | Turn one paragraph about your product into landing page words, a section-by-section layout, a ready-to-open index.html page that works with screen readers and keyboards and has basic search tags, and a short list of things to confirm before you publish. | copywriting, frontend-design, seo-technical | `/autopilot landing-page-from-brief` | No reports yet |
 | [Refresh my website](https://hitendra1632.github.io/skillworld/autopilots/refresh-my-website/) | founder | Take the website you already have and get a redesigned version that keeps your words and links but no longer looks like a template. | unslop, hairline-create, impeccable | `/autopilot refresh-my-website` | No reports yet |
 
-### Build software
+### Build software, ship mobile apps
 
-Ship features, fix bugs and understand a codebase.
+Ship features, fix bugs and understand a codebase. Release, check and grow an app.
 
 | Autopilot | For | What you get | Skills used | Start line | Reports |
 |---|---|---|---|---|---|
@@ -163,13 +163,15 @@ Ship features, fix bugs and understand a codebase.
 | [Incident postmortem, runbook and action list](https://hitendra1632.github.io/skillworld/autopilots/incident-postmortem-kit/) | developer | After an outage or bug, turn the timeline you paste into a blameless postmortem, a runbook for next time and an action-items list. | postmortem-writing, incident-runbook-templates, documentation-and-adrs | `/autopilot incident-postmortem-kit` | No reports yet |
 | [Inherit a codebase](https://hitendra1632.github.io/skillworld/autopilots/inherit-a-codebase/) | developer | Map an unfamiliar codebase, list its risks and write an onboarding guide. | documentation-and-adrs, security-audit, codebase-design, doc-coauthoring | `/autopilot inherit-a-codebase` | No reports yet |
 | [Build a page that matches a design](https://hitendra1632.github.io/skillworld/autopilots/match-a-design/) | developer | Give it a design you own and get a working page, compared with the original at three screen sizes and fixed until it matches. | webapp-testing, frontend-design | `/autopilot match-a-design` | No reports yet |
+| [Mobile app health check](https://hitendra1632.github.io/skillworld/autopilots/mobile-app-health-check/) | developer | Find what is wrong in your mobile app, with file and line for each finding, rank the five fixes that matter most, and fix the ones you pick with tests still passing. | code-review-and-quality, react-native-expert, ui-review, planning-and-task-breakdown, test-driven-development | `/autopilot mobile-app-health-check` | No reports yet |
 | [Review a change and clean it up](https://hitendra1632.github.io/skillworld/autopilots/pr-review-and-cleanup/) | developer | Review a code change from several angles, fix what must be fixed, simplify it, and write the pull request description. | code-review-and-quality, code-simplification, pr | `/autopilot pr-review-and-cleanup` | No reports yet |
 | [Pre-launch security check](https://hitendra1632.github.io/skillworld/autopilots/pre-launch-security-check/) | developer | Review your own web app's code for common security problems, get a fix list with exact places, and a short pre-launch checklist. | security-audit, secure-code-guardian, security-and-hardening | `/autopilot pre-launch-security-check` | No reports yet |
 | [Ship a feature](https://hitendra1632.github.io/skillworld/autopilots/ship-a-feature/) | developer | From a feature request to a spec, plan, tested code, review, PR text and launch checklist. | to-spec, writing-plans, test-driven-development, code-review-and-quality, pr, shipping-and-launch | `/autopilot ship-a-feature` | No reports yet |
+| [Ship a mobile release](https://hitendra1632.github.io/skillworld/autopilots/ship-a-mobile-release/) | developer | Release notes from what you actually changed, a build pipeline, store screenshots at the right sizes, a listing within the limits, then build and submit only when you say yes. | git-workflow-and-versioning, eas-workflows, app-store-screenshots, app-store-optimization, eas-app-stores | `/autopilot ship-a-mobile-release` | No reports yet |
 
-### Everyday life, ship mobile apps
+### Everyday life
 
-Plans and comparisons for life outside work. Release, check and grow an app.
+Plans and comparisons for life outside work.
 
 | Autopilot | For | What you get | Skills used | Start line | Reports |
 |---|---|---|---|---|---|
@@ -179,12 +181,10 @@ Plans and comparisons for life outside work. Release, check and grow an app.
 | [Dispute a wrong charge or get a refund](https://hitendra1632.github.io/skillworld/autopilots/dispute-a-bill/) | everyday | Turn your messy story into a timeline, an evidence list, a clear complaint letter, a call script and a tracker. | doc-coauthoring, xlsx, copywriting, copy-editing, sales-enablement | `/autopilot dispute-a-bill` | No reports yet |
 | [Make a household budget you can keep](https://hitendra1632.github.io/skillworld/autopilots/household-budget/) | everyday | Sort your spending, set a monthly budget that adds up, plan one debt or saving goal and see when bills leave. | doc-coauthoring, xlsx, planning-and-task-breakdown | `/autopilot household-budget` | No reports yet |
 | [Keep my skills native](https://hitendra1632.github.io/skillworld/autopilots/keep-my-skills-native/) | everyday | Keep your tailored skills up to date and fitted to how you work, on your own computer. | documentation-and-adrs, writing-skills, skill-creator, doc-coauthoring | `/autopilot keep-my-skills-native` | No reports yet |
-| [Mobile app health check](https://hitendra1632.github.io/skillworld/autopilots/mobile-app-health-check/) | developer | Find what is wrong in your mobile app, with file and line for each finding, rank the five fixes that matter most, and fix the ones you pick with tests still passing. | code-review-and-quality, react-native-expert, ui-review, planning-and-task-breakdown, test-driven-development | `/autopilot mobile-app-health-check` | No reports yet |
 | [Plan a trip without forgetting anything](https://hitendra1632.github.io/skillworld/autopilots/plan-a-trip/) | everyday | Get travel and area options, a day-by-day plan, a trip budget, a booking checklist and a packing list. | doc-coauthoring, planning-and-task-breakdown, xlsx | `/autopilot plan-a-trip` | No reports yet |
 | [Plan an event without forgetting anything](https://hitendra1632.github.io/skillworld/autopilots/plan-an-event/) | anyone | Get a plan with deadlines, a budget sheet, a guest list, invitation messages, a timed schedule for the day and a backup plan. | doc-coauthoring, planning-and-task-breakdown, xlsx, copywriting | `/autopilot plan-an-event` | No reports yet |
 | [Turn an overwhelming to-do list into a calm week](https://hitendra1632.github.io/skillworld/autopilots/plan-my-week/) | everyday | Break a big to-do list into small steps, get a realistic one-week plan with an easy first task each day, and a gentle plan for a bad day. | interview-me, planning-and-task-breakdown, i-have-adhd | `/autopilot plan-my-week` | No reports yet |
 | [Plan a week of meals and one shopping list](https://hitendra1632.github.io/skillworld/autopilots/plan-weekly-meals/) | everyday | Get dinners that fit your people and your time, an ingredient check against food rules, one shopping list and a prep plan. | doc-coauthoring, planning-and-task-breakdown, xlsx | `/autopilot plan-weekly-meals` | No reports yet |
-| [Ship a mobile release](https://hitendra1632.github.io/skillworld/autopilots/ship-a-mobile-release/) | developer | Release notes from what you actually changed, a build pipeline, store screenshots at the right sizes, a listing within the limits, then build and submit only when you say yes. | git-workflow-and-versioning, eas-workflows, app-store-screenshots, app-store-optimization, eas-app-stores | `/autopilot ship-a-mobile-release` | No reports yet |
 | [Turn meetings into actions](https://hitendra1632.github.io/skillworld/autopilots/turn-meetings-into-actions/) | pm | From a recording or transcript, get who does what by when, each tied to the words that were said. | transcribe, planning-and-task-breakdown, doc-coauthoring | `/autopilot turn-meetings-into-actions` | No reports yet |
 
 ### Run in production
@@ -200,7 +200,7 @@ Deploy, speed up, secure and cut costs.
 
 ### Specialist fields
 
-Clean data, search your documents and train small models. Plain drafts for a professional to review, never advice. Find, compare and cite real papers. Prototypes you can run, tested in simulation first.
+Data and ML, law and money, science and research and build games and robots.
 
 | Autopilot | For | What you get | Skills used | Start line | Reports |
 |---|---|---|---|---|---|
