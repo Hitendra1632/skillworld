@@ -6,7 +6,7 @@ Vendored by skillworld from **[wshobson/agents](https://github.com/wshobson/agen
 |---|---|---|---|---|---|---|
 | **90.1** | 15.1/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
 
-Rank 2 in Security (defensive). Beat 1 similar skill(s).
+Rank 3 in Security (defensive). Beat 1 similar skill(s).
 
 Also considered:
 

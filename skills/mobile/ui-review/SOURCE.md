@@ -4,6 +4,6 @@ Vendored by skillworld from **[rshankras/claude-code-apple-skills](https://githu
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **77.4** | 5.6/25 | 9.8/10 | 15/15 | 30/30 | 15/15 | 2/5 |
+| **77.6** | 5.6/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
-Rank 44 in Mobile Development. Beat 0 similar skill(s).
+Rank 43 in Mobile Development. Beat 0 similar skill(s).

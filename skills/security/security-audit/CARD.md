@@ -6,7 +6,7 @@
 - **You get:** A security review with findings.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 90.0/100
+- **Score:** 90.1/100
 
 **Try this in Claude:**
 

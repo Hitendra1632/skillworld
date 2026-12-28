@@ -4,7 +4,7 @@ Vendored by skillworld from **[phuryn/pm-skills](https://github.com/phuryn/pm-sk
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **79.8** | 15.7/25 | 9.0/10 | 15/15 | 23.0/30 | 15/15 | 2/5 |
+| **79.7** | 15.7/25 | 9.0/10 | 15/15 | 23.0/30 | 15/15 | 2/5 |
 
 Rank 4 in Finance & Legal. Beat 1 similar skill(s).
 
