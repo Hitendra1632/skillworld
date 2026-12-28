@@ -1,0 +1,131 @@
+
+/* The ruby and gold pages (build-new-website.md): the header and footer of every page, then the home page.
+   A card is a job, solid gold is the chosen one, the gold line is the work moving on, the diamond is "you decide". */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header.site{background:var(--ruby);color:var(--on-ruby)}
+header.site .row{max-width:1200px;margin:0 auto;padding:14px 24px;min-height:80px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
+header.site .rule{max-width:1152px;height:1px;margin:0 auto;background:var(--gold-card)}
+.word{font:600 30px/1 var(--display);color:inherit;text-decoration:none;padding:8px 0}
+header.site nav{display:flex;gap:0 clamp(13px,2.4vw,26px);font-size:clamp(15px,4.4vw,17px)}
+header.site nav a{color:inherit;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}
+header.site nav a:hover,header.site nav a[aria-current]{border-bottom-color:var(--gold)}
+header.site :focus-visible,.top :focus-visible,.band :focus-visible,footer.site :focus-visible{outline-color:var(--gold)}
+@media(max-width:1200px){header.site .rule{margin:0 24px}}
+@media(max-width:620px){header.site .row{padding:10px 20px 4px;min-height:104px}header.site .rule{margin:0 20px}header.site nav{width:100%;justify-content:space-between}}
+footer.site{background:var(--foot);color:var(--on-ruby);border:0;margin:0;padding:34px 0;font-size:17px}
+footer.site .row{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 30px}
+footer.site p{margin:0;max-width:52ch}footer.site a{color:inherit}footer.site .links{display:flex;flex-wrap:wrap;gap:0 24px}footer.site .links a,footer.site button{display:inline-flex;align-items:center;min-height:44px}
+footer.site button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+footer.site small{display:block;color:var(--on-ruby-mut);font-size:15px;margin-top:6px}
+
+.home{overflow-x:hidden;overflow-x:clip;font-variant-numeric:lining-nums}
+.home header.site{position:relative;z-index:2;background:none}
+.home main>section{padding:0;border:0}
+.home .in{max-width:1200px;margin:0 auto;padding:clamp(52px,6.5vw,96px) 24px}
+.home h2{font:500 clamp(38px,4.8vw,62px)/1 var(--display);margin:0 0 10px}
+.home h3{font:500 32px/1.08 var(--display);letter-spacing:0;margin:0 0 8px}
+.home .big{font-size:20px;color:var(--mut);max-width:58ch;margin:0}
+.home .q{color:var(--mut);margin:0}
+.home .all{margin:26px 0 0}.home .all a,.goal h3 a{color:inherit}.home .all a{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.home .lab{font-weight:600;margin:0}
+.sprite{position:absolute}.home svg{overflow:visible}
+.s1{stop-color:var(--gold)}.s2{stop-color:var(--gold-hi)}.s3{stop-color:var(--gold-deep)}.s4{stop-color:var(--gold-deep)}
+.scale{fill:none;stroke:var(--gold);stroke-width:1}
+.ring{fill:var(--surface);stroke:var(--gline);stroke-width:4}.ring.thin{stroke-width:2.4}.gem{fill:var(--gline)}
+.mark{width:30px;height:30px;display:block;flex:none}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 32px;border:0;border-radius:99px;background:var(--gold-btn);color:var(--on-gold);font:600 19px/1.2 var(--sans);text-decoration:none;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb,var(--foot) 30%,transparent)}
+.gbtn:hover{filter:brightness(1.05)}.gbtn:disabled{opacity:.7;cursor:default}
+
+/* 1. choose */
+.top{position:relative;background:var(--top);color:var(--on-ruby);margin-top:-82px}
+.scales{position:absolute;inset:0;width:100%;height:100%;opacity:.13}
+.say-it{position:relative;max-width:1240px;margin:0 auto;padding:116px 24px 0;text-align:center}
+.top h1{color:inherit;margin:0 auto;max-width:21ch;font:500 clamp(44px,6vw,84px)/.98 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.say-it p{margin:20px auto 0;max-width:56ch;text-wrap:balance;font-size:20px;color:var(--on-ruby-mut)}
+.fan{position:relative;height:470px;max-width:1280px;margin:0 auto}
+.thread{position:absolute;left:50%;bottom:-76px;width:1280px;height:326px;margin-left:-640px;pointer-events:none}.thread path{fill:none;stroke:var(--gold);stroke-width:4}
+.card{position:absolute;left:50%;top:92px;width:160px;height:254px;margin-left:-80px;padding:0;border:0;border-radius:13px;background:var(--card);color:var(--on-ruby);cursor:pointer;z-index:calc(var(--i) + 1);
+ box-shadow:0 0 0 1px var(--gold-deep),0 18px 34px color-mix(in srgb,var(--foot) 60%,transparent);transform-origin:50% 1560px;transform:rotate(calc((var(--i) - 3.5)*5.62deg));transition:top .45s ease}
+.card:hover{top:78px}.card:focus-visible{outline-offset:4px;border-radius:13px}
+.card .fr{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:1.5}
+.card .fr .gem,.card .gem{fill:var(--gold)}
+.card strong{position:absolute;left:14%;right:14%;top:9%;height:21%;display:grid;place-items:center;text-align:center;font:600 22px/1 var(--display)}
+.card .pic{position:absolute;left:50%;top:62.7%;width:92px;height:77px;transform:translate(-50%,-50%);fill:none;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.card[aria-pressed=true]{top:38px;background:var(--gold-card);color:var(--on-gold);box-shadow:0 0 0 1px var(--gold-hi),0 0 60px color-mix(in srgb,var(--gold) 40%,transparent),0 26px 50px color-mix(in srgb,var(--foot) 70%,transparent)}
+.card[aria-pressed=true] svg{stroke:var(--on-gold)}.card[aria-pressed=true]{--gem:var(--on-gold)}
+#frame .gem{fill:var(--gem,var(--gold));stroke:none}
+.home .top .all{position:relative;text-align:center;margin:0;height:76px}
+@media(max-width:1000px){.fan{height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;padding:30px 20px 20px}.fan .card,.fan .card:hover,.fan .card[aria-pressed=true]{position:relative;left:auto;top:auto;width:auto;height:262px;margin:0;transform:none}}
+@media(max-width:1250px){.thread,.lead-in:before{display:none}}
+@media(max-width:620px){.top{margin-top:-106px}.say-it{padding-top:132px}}
+
+/* 2. from start to finish. Without JavaScript every job is shown, one after another. */
+.js .jobpath:not(.on),.two-ways:not(.on),.js .jobgo:not(.on),.jobgo[data-for=any]:not(.on){display:none}
+#see{background:var(--bg)}#see .in{padding-top:0}
+.lead-in{position:relative;padding:62px 0 54px 76px}
+.lead-in:before{content:"";position:absolute;left:18px;top:0;bottom:0;width:4px;background:var(--gline)}
+.line{list-style:none;margin:0;padding:0}
+.st{position:relative;display:grid;grid-template-columns:40px minmax(0,330px) minmax(0,1fr);gap:0 36px;padding-bottom:64px}
+.st:before{content:"";position:absolute;left:18px;top:0;bottom:0;width:4px;background:var(--gline)}.st.last{padding:0}.st.last:before{bottom:calc(100% - 20px)}
+.st .mark{position:relative;margin:5px 0 0 5px}.st .right{min-width:0}.st .q{margin-bottom:18px}
+.bubble{margin:0 0 10px;padding:15px 20px;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:3px 16px 16px 16px;font-size:19px;line-height:1.4}
+.work{list-style:none;margin:0;padding:0}.work li{display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:19px;line-height:1.35}
+.tick{flex:none;width:22px;height:22px;fill:none;stroke:var(--gline);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.sealed{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}.sealed ul{flex:1 1 260px;margin:0;padding:0;list-style:none;font-size:19px;line-height:1.35}.sealed li{padding:8px 0}
+.seal{flex:none;width:128px;height:128px}.rib{fill:var(--gold-lo)}.seal .in,#seal .in{fill:none;stroke:var(--gold-deep);stroke-width:1.6}#seal .in{max-width:none;padding:0}.tk{fill:none;stroke:var(--on-gold);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.gets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.gets li{display:flex;align-items:center;gap:16px;min-height:92px;padding:10px 18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;font-size:19px;line-height:1.25}.gets span{min-width:0}
+.get{flex:none;width:80px;height:59px}
+.o{fill:var(--surface);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.k{fill:var(--ink)}.g{fill:var(--gline)}.soft{fill:color-mix(in srgb,var(--gline) 45%,var(--surface))}.pale{fill:var(--acc-soft)}
+.l{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}.l.thin{stroke-width:2}.t{fill:none;stroke:var(--gline);stroke-width:3.4;stroke-linecap:round}
+.nextjob{padding:20px 24px;margin-bottom:24px;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:16px}.nextjob .lab{color:var(--acc-fg)}.nextjob .q{margin:0}
+.nextjob .nm{margin:2px 0 4px;font:500 28px/1.1 var(--display)}.nm a{color:inherit}
+@media(max-width:820px){.st{grid-template-columns:40px minmax(0,1fr);gap:0 18px}.st .right{grid-column:2}.lead-in{padding:46px 0 36px}}
+
+/* 3. start it */
+.band{background:var(--band);color:var(--on-ruby)}.band h2,.band h3{color:inherit}.band .big,.band .q{color:var(--on-ruby-mut)}.band h2:focus{outline:none}
+.three{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px}
+.three>li{position:relative;padding-top:30px}.three>li:before{content:"";position:absolute;top:14px;left:0;right:-40px;height:3px;background:var(--gold)}.three>li:last-child:before{right:0}
+.three .mark{position:absolute;top:0;left:0}.three h3{font-size:30px;margin:18px 0 6px}.three .gbtn{margin-top:20px}
+.band .mark .ring,.band .mark{--surface:var(--on-ruby)}
+.band .bubble.first{margin-top:16px;background:var(--on-ruby);color:var(--card-b);border:0;font-size:17px;overflow-wrap:anywhere}
+.band a{color:var(--gold-hi)}
+.words{margin-top:12px}.words summary,.keep summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.words textarea{width:100%;font:400 16px/1.5 ui-monospace,Menlo,monospace;background:var(--on-ruby);color:var(--card-b);border:0;border-radius:12px;padding:12px}
+.band .note{color:var(--on-ruby-mut);font-size:17px}
+.which{margin-top:54px;border-top:1px solid var(--not-yet);padding-top:34px}html:not(.js) .which{display:none}
+.picks{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}#kind p{margin:22px 0 0}
+.pick{min-height:52px;padding:0 24px;border-radius:99px;border:1.5px solid var(--gold);background:none;color:var(--on-ruby);font:600 17px/1 var(--sans);cursor:pointer}.pick:hover{background:var(--card-a)}
+.pick[aria-pressed=true]{background:var(--gold-btn);color:var(--on-gold)}
+.openit{margin:22px 0 0;font-weight:600}
+.band .keep{max-width:760px;color:var(--ink);background:var(--surface);border:0}.band .keep a:not(.btn){color:var(--acc-fg)}.band .keep .note{color:var(--mut)}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}.three>li:before{right:0}}
+
+/* 4. why not just ask */
+#instead{background:var(--tint)}.two-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:22px;margin-top:34px}
+.two-ways>div{padding:30px;border-radius:18px;border:1px solid var(--line)}.two-ways .ours{background:var(--surface);border:2px solid var(--gline)}
+.said{display:inline-block;margin:20px 0 18px;padding:12px 18px;border-radius:16px 16px 3px 16px;background:color-mix(in srgb,var(--ink) 9%,var(--tint))}.ours .said{background:var(--acc-soft)}
+.home .say{margin:0;font:500 30px/1.12 var(--display)}.two-ways ul{list-style:none;margin:14px 0 0;padding:0}.two-ways li{padding:7px 0;border-top:1px solid var(--line)}
+
+/* 5. bigger goals */
+#goals{background:var(--bg)}.key{display:flex;align-items:center;gap:12px;margin:14px 0 34px}
+.goal{margin-bottom:26px}.goal h3{margin:0 0 2px}.goal h3 a{text-decoration-thickness:1px}
+.scroller{overflow-x:auto;scrollbar-width:thin;margin:0 -24px;padding:20px 24px 26px}.scroller:focus-visible{outline-offset:-4px}
+.cards{list-style:none;display:flex;width:max-content;margin:0;padding:0}.cards li{position:relative;flex:none;padding-right:46px}.cards li.last{padding:0}
+.cards li:not(.last):after{content:"";position:absolute;right:0;top:86px;width:46px;height:4px;background:var(--gline)}.cards .mark{position:absolute;right:8px;top:73px;z-index:1}
+.mini-card{position:relative;display:block;width:132px;height:176px;border-radius:11px;background:var(--card);color:var(--on-ruby);box-shadow:0 8px 20px color-mix(in srgb,var(--card-b) 30%,transparent)}
+.mini-card .fs{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--gold)}
+.mini-card strong{position:absolute;left:12%;right:12%;top:13%;height:27%;display:grid;place-items:center;text-align:center;font:600 20px/1 var(--display)}
+.mini-card .pic{position:absolute;left:25px;top:82px;width:83px;height:69px;fill:none;stroke:var(--draw);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+
+/* 6. numbers */
+#source{background:var(--surface)}.nums{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:30px 34px}
+.nums li{position:relative;padding-top:26px}.nums li:before{content:"";position:absolute;top:12px;left:0;right:-34px;height:3px;background:var(--gline)}.nums li:last-child:before{right:0}
+.nums strong{display:block;padding-top:10px;font:500 clamp(48px,5.4vw,72px)/1 var(--display);color:var(--acc-fg)}.nums span{display:block;font-size:19px}.nums small{font-size:17px;color:var(--mut)}
+@media(max-width:820px){.nums li:before{right:0}}
+@media(max-width:620px){.home .in{padding-left:20px;padding-right:20px}.scroller{margin:0 -20px;padding-left:20px;padding-right:20px}}
+/* a job that is not on one of the eight cards: straight to its words */
+.home.other #see,.home.other #instead,.home.other .thread{display:none}
+.home h1,.home h2,.home h3,.home .nums strong{font-variant-numeric:lining-nums}
+.home main>section{scroll-margin-top:-64px}   /* no fixed bar here, so a jump lands on the section itself */
+.openit a{display:inline-flex;align-items:center;min-height:44px}

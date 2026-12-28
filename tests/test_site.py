@@ -134,19 +134,25 @@ class BuiltSite(unittest.TestCase):
                 for fg in ("ink", "acc-fg", "support"):
                     self.assertGreaterEqual(P.ratio(v[fg], v[soft]), 4.5, f"{mode}: {fg} on {soft}")
         self.assertEqual([(m, w, round(r, 2)) for m, w, r, _, ok in P.check(palette) if not ok], [])
+        # The ruby parts are the same in both modes: text on the darkest and the lightest part of each, and on the darkest part of the button.
+        r = dict(re.findall(r"--([a-z-]+):(#[0-9a-f]{6})", next(l for l in css.split("\n") if l.startswith(":root{--glow:"))))
+        for fg, grounds in (("on-ruby", ("ruby", "glow", "band", "foot", "card-a", "card-b")), ("on-ruby-mut", ("ruby", "glow", "band", "foot")),
+                            ("gold-hi", ("band",)), ("draw", ("card-a", "card-b")), ("on-gold", ("gold", "gold-hi", "gold-lo"))):
+            for bg in grounds: self.assertGreaterEqual(P.ratio(r[fg], r[bg]), 4.5, f"{fg} on {bg}")
 
     def test_no_fixed_colour_outside_the_variables(self):
         colour = re.compile(r"#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\(|hsl\(")
-        for name in ("style.css", "simple.css"):
+        for name in ("style.css", "simple.css", "home.css"):
             for line in rd("site_src", name).split("\n"):
                 if line.startswith((":root{", "[data-theme=dark]{", "/*")): continue
                 self.assertEqual(colour.findall(line), [], f"{name}: {line[:90]}")
         for line in rd("viewer", "index.html").split("</style>")[0].split("\n"):
             if not line.startswith((":root{", "@media(prefers-color-scheme:dark){:root{")): self.assertEqual(colour.findall(line), [], line[:90])
-        v = dict(re.findall(r"--([a-z-]+):(#[0-9a-f]{6})", next(l for l in rd("site_src", "style.css").split("\n") if l.startswith(":root{--bg:"))))
+        v = dict(re.findall(r"--([a-z-]+):(#[0-9a-f]{6})", next(l for l in rd("site_src", "style.css").split("\n") if l.startswith(":root{--glow:"))))
         builder = rd("scripts", "build_site.py")
-        self.assertEqual(set(re.findall(r'(?<![&\w])#[0-9a-fA-F]{6}\b', builder)), {v["bg"]})          # the browser's theme colour
-        self.assertEqual(set(re.findall(r"%23([0-9a-f]{6}|fff)", builder)), {v["acc"][1:], "fff"})   # the tab icon
+        self.assertEqual(set(re.findall(r'(?<![&\w])#[0-9a-fA-F]{6}\b', builder)), {v["ruby"]})        # the browser's theme colour
+        self.assertEqual(set(re.findall(r"%23([0-9a-f]{6}|fff)", builder)), {v["card-b"][1:], v["gold"][1:]})   # the tab icon
+        self.assertEqual(colour.findall(rd("scripts", "home_page.py").replace("url(#", "url(")), [])
 
 
 if __name__ == "__main__":

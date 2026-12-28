@@ -163,5 +163,793 @@
    "title": "Keep my AI fitted to me",
    "sentence": "Keeps the things your AI has learned to do up to date and fitted to how you work, on your own computer."
   }
+ },
+ "_words": "The ruby and gold pages (build-new-website.md). Every line names the part of the job it describes: questions by input, work by step, checks by check id, gets by file, next by the first next job. tests/test_home.py fails when a job changes and its words no longer match.",
+ "words": {
+  "find-a-job": {
+   "card": "Find a new job",
+   "pic": "case",
+   "ask": "Help me find a new job",
+   "questions": [
+    [
+     "goal",
+     "What job do you want? Say it in your own words."
+    ],
+    [
+     "place",
+     "Where can you work?"
+    ],
+    [
+     "resume",
+     "Paste your resume, or just describe your experience."
+    ]
+   ],
+   "work": [
+    [
+     [
+      "brief"
+     ],
+     "Finds job titles that suit you"
+    ],
+    [
+     [
+      "find",
+      "check"
+     ],
+     "Lists openings, or helps you collect them, and flags risky ones"
+    ],
+    [
+     [
+      "reach"
+     ],
+     "Writes short messages to people who can help"
+    ],
+    [
+     [
+      "prep"
+     ],
+     "Gets you ready for the questions you may be asked"
+    ]
+   ],
+   "checks": [
+    [
+     "openings-real",
+     "Does every opening have a link, or say that you pasted it?"
+    ],
+    [
+     "no-invented-facts",
+     "Is everything it says about you in your resume?"
+    ],
+    [
+     "next-clear",
+     "Is it clear what to do today and this week?"
+    ]
+   ],
+   "gets": [
+    [
+     "checked-openings.md",
+     "list",
+     "Openings to look at"
+    ],
+    [
+     "outreach.md",
+     "letter",
+     "Messages to send"
+    ],
+    [
+     "job-tracker.csv",
+     "sheet",
+     "A sheet to track every application"
+    ],
+    [
+     "interview-prep.md",
+     "talk",
+     "Interview practice"
+    ]
+   ],
+   "next": [
+    "tailor-my-application",
+    "Shape your resume to one job",
+    "So every application fits the job you want."
+   ]
+  },
+  "win-a-client": {
+   "card": "Win a client",
+   "pic": "sign",
+   "ask": "Help me win this client",
+   "questions": [
+    [
+     "client_info",
+     "Who is the client, and what do they need?"
+    ],
+    [
+     "discovery_notes",
+     "Do you have notes from a call with them?"
+    ],
+    [
+     "my_services",
+     "What do you offer this client, and how much experience do you have?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "insights"
+     ],
+     "Turns your notes into clear needs"
+    ],
+    [
+     [
+      "offer",
+      "pricing"
+     ],
+     "Shapes your offer and price options"
+    ],
+    [
+     [
+      "proposal",
+      "word"
+     ],
+     "Writes the proposal"
+    ],
+    [
+     [
+      "nda"
+     ],
+     "Drafts a simple confidentiality agreement"
+    ]
+   ],
+   "checks": [
+    [
+     "numbers-match-inputs",
+     "Does every price and date come from you?"
+    ],
+    [
+     "no-invented-facts",
+     "Is every promise something you said you offer?"
+    ],
+    [
+     "confirm-markers-honest",
+     "Is everything still open marked for you to confirm?"
+    ]
+   ],
+   "gets": [
+    [
+     "client-insights.md",
+     "list",
+     "What the client needs"
+    ],
+    [
+     "pricing.md",
+     "sheet",
+     "Your price and options"
+    ],
+    [
+     "proposal.docx",
+     "doc",
+     "A proposal to read and send"
+    ],
+    [
+     "nda-draft.md",
+     "check",
+     "A draft agreement for a lawyer to check"
+    ]
+   ],
+   "next": [
+    "customer-interview-kit",
+    "Prepare the client call",
+    "So you can settle open questions before you send the proposal."
+   ]
+  },
+  "launch-a-product": {
+   "card": "Launch my product",
+   "pic": "rocket",
+   "ask": "Help me launch my product",
+   "questions": [
+    [
+     "product_brief",
+     "What are you building? A few sentences is enough."
+    ],
+    [
+     "price_idea",
+     "Do you have a price yet?"
+    ],
+    [
+     "target_timeline",
+     "When do you want to launch?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "positioning"
+     ],
+     "Works out who it is for"
+    ],
+    [
+     [
+      "landing",
+      "page"
+     ],
+     "Writes and builds your web page"
+    ],
+    [
+     [
+      "listing",
+      "posts"
+     ],
+     "Writes your launch listing and posts"
+    ],
+    [
+     [
+      "pitch"
+     ],
+     "Writes a short pitch you can say out loud"
+    ]
+   ],
+   "checks": [
+    [
+     "claims-traced",
+     "Is everything it says about your product true today?"
+    ],
+    [
+     "nothing-invented",
+     "Is every price, number and date one you gave?"
+    ],
+    [
+     "page-works",
+     "Does the page fit a phone, with one main button?"
+    ]
+   ],
+   "gets": [
+    [
+     "launch.html",
+     "page",
+     "A web page"
+    ],
+    [
+     "product-hunt.md",
+     "list",
+     "A launch listing"
+    ],
+    [
+     "launch-posts.md",
+     "post",
+     "Posts to share"
+    ],
+    [
+     "pitch.md",
+     "talk",
+     "A 30-second pitch"
+    ]
+   ],
+   "next": [
+    "customer-interview-kit",
+    "Talk to your first customers",
+    "So you have real words to use as proof."
+   ]
+  },
+  "chase-unpaid-invoices": {
+   "card": "Get paid on time",
+   "pic": "paid",
+   "ask": "Help me get paid",
+   "questions": [
+    [
+     "invoices",
+     "Who owes you money, how much, and since when?"
+    ],
+    [
+     "history",
+     "What has happened so far, like reminders or replies?"
+    ],
+    [
+     "terms",
+     "What did you agree about payment?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "list"
+     ],
+     "Puts every unpaid bill in one clean list"
+    ],
+    [
+     [
+      "plan"
+     ],
+     "Decides who to contact first, and when"
+    ],
+    [
+     [
+      "messages"
+     ],
+     "Writes a polite message for each one"
+    ],
+    [
+     [
+      "calls"
+     ],
+     "Prepares what to say if they push back"
+    ]
+   ],
+   "checks": [
+    [
+     "every-invoice-listed",
+     "Is every bill you pasted on the list?"
+    ],
+    [
+     "figures-match",
+     "Does every amount match what you pasted?"
+    ],
+    [
+     "no-invented-fees",
+     "Is every late fee one you agreed?"
+    ]
+   ],
+   "gets": [
+    [
+     "overdue.csv",
+     "sheet",
+     "A list of who owes what"
+    ],
+    [
+     "reminders.md",
+     "letter",
+     "Polite reminders to send"
+    ],
+    [
+     "call-notes.md",
+     "talk",
+     "What to say on the phone"
+    ],
+    [
+     "next-steps.md",
+     "check",
+     "What to do today and each week"
+    ]
+   ],
+   "next": [
+    "receipts-to-expense-sheet",
+    "Put your costs in order",
+    "While your books are open, get them ready for your accountant."
+   ]
+  },
+  "plan-my-week": {
+   "card": "Plan my busy week",
+   "pic": "calendar",
+   "ask": "Help me plan my week",
+   "questions": [
+    [
+     "todo_list",
+     "What is on your to-do list? Any order is fine."
+    ],
+    [
+     "fixed_dates",
+     "Is anything fixed this week, like an appointment?"
+    ],
+    [
+     "free_time",
+     "How much free time do you have on a normal day?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "check-in"
+     ],
+     "Finds the three things that matter most"
+    ],
+    [
+     [
+      "break-down"
+     ],
+     "Splits each task into small steps"
+    ],
+    [
+     [
+      "week-plan"
+     ],
+     "Spreads the steps across your week"
+    ]
+   ],
+   "checks": [
+    [
+     "step-length-and-finish",
+     "Does every step take 30 minutes or less?"
+    ],
+    [
+     "fixed-dates-correct",
+     "Is every appointment on the right day?"
+    ],
+    [
+     "no-invented-facts",
+     "Does everything in the plan come from you?"
+    ]
+   ],
+   "gets": [
+    [
+     "what-matters.md",
+     "check",
+     "Your top three"
+    ],
+    [
+     "small-steps.md",
+     "list",
+     "Small, easy steps"
+    ],
+    [
+     "week-plan.md",
+     "cal",
+     "A plan for each day"
+    ]
+   ],
+   "next": null
+  },
+  "plan-a-trip": {
+   "card": "Plan a trip",
+   "pic": "compass",
+   "ask": "Help me plan a trip",
+   "questions": [
+    [
+     "trip",
+     "Where do you want to go, or what kind of trip?"
+    ],
+    [
+     "dates",
+     "When, and for how many days?"
+    ],
+    [
+     "from",
+     "Which town or airport do you start from?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "options"
+     ],
+     "Compares ways to get there and areas to stay"
+    ],
+    [
+     [
+      "itinerary"
+     ],
+     "Plans each day at a comfortable pace"
+    ],
+    [
+     [
+      "budget"
+     ],
+     "Works out what it costs"
+    ],
+    [
+     [
+      "bookings",
+      "packing"
+     ],
+     "Lists what to book and what to pack"
+    ]
+   ],
+   "checks": [
+    [
+     "all-days",
+     "Does every day of the trip have a plan?"
+    ],
+    [
+     "total-adds-up",
+     "Does the budget add up?"
+    ],
+    [
+     "prices-honest",
+     "Does every price have a link, or say it is rough?"
+    ]
+   ],
+   "gets": [
+    [
+     "options.md",
+     "list",
+     "Travel and stay options"
+    ],
+    [
+     "itinerary.md",
+     "cal",
+     "A day-by-day plan"
+    ],
+    [
+     "budget.csv",
+     "sheet",
+     "What it will cost"
+    ],
+    [
+     "packing-list.md",
+     "check",
+     "A packing list"
+    ]
+   ],
+   "next": [
+    "plan-my-week",
+    "Plan my busy week",
+    "So the booking tasks fit around everything else."
+   ]
+  },
+  "get-found-locally": {
+   "card": "Get my shop found",
+   "pic": "shop",
+   "ask": "Help my shop get found",
+   "questions": [
+    [
+     "business",
+     "What is your business called, and what do you sell?"
+    ],
+    [
+     "place",
+     "Where is it, and do customers come to you?"
+    ],
+    [
+     "customers",
+     "Who usually buys from you, and why?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "facts"
+     ],
+     "Puts the facts about your business on one page"
+    ],
+    [
+     [
+      "profile",
+      "edit"
+     ],
+     "Writes the text for your map listing"
+    ],
+    [
+     [
+      "review"
+     ],
+     "Writes how to ask customers for a review"
+    ],
+    [
+     [
+      "posts"
+     ],
+     "Writes a month of short posts"
+    ]
+   ],
+   "checks": [
+    [
+     "facts-only",
+     "Does every fact about your business come from you?"
+    ],
+    [
+     "month-posts",
+     "Are there two posts for each week of the month?"
+    ],
+    [
+     "fair-reviews",
+     "Does it ask for reviews without offering a reward?"
+    ]
+   ],
+   "gets": [
+    [
+     "profile-text.md",
+     "page",
+     "Text for your map listing"
+    ],
+    [
+     "review-request.md",
+     "letter",
+     "A message asking for reviews"
+    ],
+    [
+     "month-of-posts.md",
+     "post",
+     "A month of posts"
+    ],
+    [
+     "profile-checklist.md",
+     "check",
+     "A set-up checklist"
+    ]
+   ],
+   "next": [
+    "content-week",
+    "Make a week of posts",
+    "So people who find you hear from you again."
+   ]
+  },
+  "household-budget": {
+   "card": "Sort out my money",
+   "pic": "coins",
+   "ask": "Help me sort out my money",
+   "questions": [
+    [
+     "income",
+     "What comes in each month after tax?"
+    ],
+    [
+     "spending",
+     "What do you spend? A full month is best."
+    ],
+    [
+     "debts",
+     "Do you have any debts?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "sort"
+     ],
+     "Sorts your spending into groups"
+    ],
+    [
+     [
+      "budget"
+     ],
+     "Builds a monthly budget that adds up"
+    ],
+    [
+     [
+      "goal"
+     ],
+     "Plans your saving or debt goal"
+    ],
+    [
+     [
+      "calendar"
+     ],
+     "Shows what leaves your account and when"
+    ]
+   ],
+   "checks": [
+    [
+     "only-your-rows",
+     "Is every line of spending one you gave?"
+    ],
+    [
+     "budget-adds-up",
+     "Does the budget add up?"
+    ],
+    [
+     "no-account-numbers",
+     "Are your account and card numbers left out?"
+    ]
+   ],
+   "gets": [
+    [
+     "spending.csv",
+     "sheet",
+     "Where your money goes"
+    ],
+    [
+     "budget.csv",
+     "check",
+     "A monthly budget"
+    ],
+    [
+     "goal-plan.csv",
+     "list",
+     "A plan for your goal"
+    ],
+    [
+     "money-calendar.md",
+     "cal",
+     "A calendar of bills"
+    ]
+   ],
+   "next": [
+    "cancel-unused-subscriptions",
+    "Cancel what you don’t use",
+    "So the money goes to your goal instead."
+   ]
+  }
+ },
+ "goals": {
+  "zero-to-launch": {
+   "title": "Launch an idea",
+   "line": "From a rough idea to people using it.",
+   "steps": [
+    [
+     "validate",
+     "Check the idea",
+     "idea"
+    ],
+    [
+     "position",
+     "Say what it is",
+     "tag"
+    ],
+    [
+     "brand",
+     "Choose a look",
+     "palette"
+    ],
+    [
+     "page-and-content",
+     "Write the page",
+     "page"
+    ],
+    [
+     "launch-day",
+     "Get ready for the day",
+     "ticks"
+    ],
+    [
+     "growth-loop",
+     "Keep it growing",
+     "growth"
+    ]
+   ]
+  },
+  "first-ten-customers": {
+   "title": "Get your first customers",
+   "line": "From nobody knowing you to ten paying customers.",
+   "steps": [
+    [
+     "buyer",
+     "Pick who to help",
+     "people"
+    ],
+    [
+     "offer",
+     "Make an offer",
+     "tag"
+    ],
+    [
+     "outreach-kit",
+     "Write the messages",
+     "mail"
+    ],
+    [
+     "discovery",
+     "Prepare the calls",
+     "speech"
+    ],
+    [
+     "proposal",
+     "Send a proposal",
+     "sign"
+    ],
+    [
+     "pipeline-review",
+     "Follow up weekly",
+     "loop"
+    ]
+   ]
+  },
+  "freelance-launch": {
+   "title": "Go freelance",
+   "line": "From a job title to your own clients.",
+   "steps": [
+    [
+     "profile",
+     "Show your work",
+     "star"
+    ],
+    [
+     "brand",
+     "Choose a look",
+     "palette"
+    ],
+    [
+     "portfolio-site",
+     "Make your site",
+     "page"
+    ],
+    [
+     "prices-and-terms",
+     "Set your prices",
+     "tag"
+    ],
+    [
+     "win-clients",
+     "Win a client",
+     "sign"
+    ]
+   ]
+  }
  }
 }

@@ -1,4 +1,4 @@
-"""The plain-language pages from BUILD-PLAN-6: the Start flow (home) and the top of each pilot autopilot page.
+"""The plain-language pages from BUILD-PLAN-6: the top of each autopilot page and the one-file page. The home page is home_page.py.
 
 build_site.py calls these. Wording for each job is in site_src/simple.json, per-AI steps in site_src/platforms.json.
 Text inside <kbd> is a button name copied from that AI's own app, so the plain-word check skips it.
@@ -11,15 +11,13 @@ import build_portable as BP  # noqa: E402
 E = html.escape
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 
+# Never said to visitors on the ruby and gold pages; the older pages get the same check when they are rebuilt.
+BANNED_NEW = re.compile(r"\b(autopilots?|workflows?|orchestrations?|agents?|llms?|prompts?|verifier)\b", re.I)
 BANNED = re.compile(r"\b(skills?|judge|plug-?ins?|zip|powershell|start line|slash command|run|runs|repo|repository|catalogue|terminal)\b", re.I)
 # Not checked: button names (<kbd>), the message to paste (<textarea>), names of other autopilots in the search results (class="found"),
 # and anything marked class="ui" (a set label).
 SKIP_IN_CHECK = re.compile(r"<(script|style|kbd|textarea)\b.*?</\1>|<ul class=\"found\".*?</ul>|<[^>]*class=\"ui\"[^>]*>.*?</[a-z0-9]+>", re.S | re.I)
 
-# Buttons on the "Which AI" screen -> the entry in platforms.json
-AIS = [("claude", "Claude", "claude", "https://claude.ai/new"), ("chatgpt", "ChatGPT", "", "https://chatgpt.com/"),
-       ("gemini", "Gemini", "gemini", "https://gemini.google.com/app"), ("copilot", "Copilot", "other", "https://copilot.microsoft.com/"),
-       ("other", "Something else", "other", ""), ("none", "I don't have one yet", "none", "")]
 SUPPORT_ROWS = [("claude", "Claude"), ("gemini", "Gemini"), ("chatgpt-work", "ChatGPT (work)"), ("chatgpt-personal", "ChatGPT (personal)"), ("other", "Copilot and others")]
 
 
@@ -51,12 +49,12 @@ def platforms():
     return {p["id"]: p for p in J("site_src/platforms.json")["platforms"]}
 
 
-def plain_words(fragment):
-    """Engineer words a reader would see (or hear) in this piece of a page."""
+def plain_words(fragment, new=False):
+    """Engineer words a reader would see (or hear) in this piece of a page. new=True adds the words the new pages never use."""
     t = SKIP_IN_CHECK.sub(" ", fragment)
     attrs = " ".join(re.findall(r'(?:aria-label|alt|placeholder|title)="([^"]*)"', t))
     t = html.unescape(re.sub(r"<[^>]+>", " ", t) + " " + attrs)
-    return sorted({m.group(0).lower() for m in BANNED.finditer(t)})
+    return sorted({m.group(0).lower() for r in ((BANNED, BANNED_NEW) if new else (BANNED,)) for m in r.finditer(t)})
 
 
 def tested(slug, platform_id):
@@ -130,47 +128,6 @@ def keep_block(p, job, upload=True):
             f'<p><a class="btn ghost" data-file href="downloads/simple/{job["slug"]}.zip" download>Download the file for your AI</a></p>'
             f'<ol>{steps}</ol>{drawing(p["path"])}<p class="note">{p["note"]}</p><p class="note">Steps last checked {p["last_checked"]}.</p>'
             f'{stuck(p, "st-" + p["id"] + "-" + job["slug"])}</details></div>')
-
-
-def start_body(autopilots):
-    """The home page: what do you need, which AI, one button."""
-    have = {r["slug"]: r for r in autopilots}
-    js = [j for j in jobs() if j["slug"] in have][:6]
-    ps = platforms()
-    cards = "".join(f'<a class="choice" href="?job={j["slug"]}#ai" data-job="{j["slug"]}"><b>{E(j["button"])}</b><small>You get {E(j["gets"])}.</small></a>' for j in js)
-    every = "".join(f'<li hidden data-t="{E((r["title"] + " " + r["one_liner"] + " " + r["audience"]).lower())}"><a href="autopilots/{r["slug"]}/">{E(r["title"])}</a></li>' for r in autopilots)
-    ais = "".join(f'<button type="button" class="choice" data-ai="{k}" data-open-url="{u}" data-pid="{pid}"><b>{E(n)}</b></button>' for k, n, pid, u in AIS)
-    goes = ""
-    for j in js:
-        paste = open(os.path.join(ROOT, "dist", "portable", j["slug"], "paste.txt"), encoding="utf-8").read()
-        keeps = "".join(keep_block(p, j) for p in ps.values())
-        goes += (f'<div class="jobgo" data-job="{j["slug"]}" hidden><h2>{E(j["button"])}</h2><p class="lead">{E(j["sentence"])}</p>'
-                 f'<h3>Just try it: copy and paste</h3><p><button type="button" class="btn main" data-paste="p-{j["slug"]}">Copy the message</button></p>'
-                 f'<textarea id="p-{j["slug"]}" readonly aria-label="The message to paste" hidden>{E(paste)}</textarea>'
-                 f'<ol class="next"><li>Open <span class="ainame">your AI</span><a class="open" target="_blank" rel="noopener" hidden> (opens in a new tab)</a>.</li>'
-                 '<li>Start a new chat, paste, and send.</li><li>Answer its questions one at a time.</li></ol>'
-                 '<p class="note">This is the short version: it follows the same steps without the longer guides.</p>'
-                 f'{keeps}<p><a href="autopilots/{j["slug"]}/">See what it does, with an example</a></p></div>')
-    other = {"slug": "any", "button": "", "sentence": ""}
-    index = {s: {"button": j["button"], "sentence": j["sentence"], "upload": os.path.exists(os.path.join(ROOT, "dist", "portable", s, s + ".zip")),
-                 "code": have[s]["audience"] == "developer"} for s, j in all_jobs(autopilots).items() if s in have and s not in {x["slug"] for x in js}}
-    goes += (f'<div class="jobgo" data-job="any" hidden><h2></h2><p class="lead"></p><p class="note codenote" hidden>{CODE_NOTE}</p>'
-             '<h3>Just try it: copy and paste</h3><p><button type="button" class="btn main" data-paste="p-any">Copy the message</button></p>'
-             '<textarea id="p-any" readonly aria-label="The message to paste" hidden></textarea>'
-             '<ol class="next"><li>Open <span class="ainame">your AI</span><a class="open" target="_blank" rel="noopener" hidden> (opens in a new tab)</a>.</li>'
-             '<li>Start a new chat, paste, and send.</li><li>Answer its questions one at a time.</li></ol>'
-             '<p class="note">This is the short version: it follows the same steps without the longer guides.</p>'
-             f'{"".join(keep_block(p, other) for p in ps.values())}<p><a class="seeit" href="#">See what it does, with an example</a></p></div>')
-    data = json.dumps(index, ensure_ascii=False).replace("<", chr(92) + "u003c")
-    return (f'<script type="application/json" id="jobs">{data}</script>'
-            f'<div class="start"><section id="job" class="screen"><h1>What do you need done?</h1><p class="lead">Pick a job, pick your AI, and start. Free, no setup needed.</p><p class="onefile"><a href="get/">Get everything in one file</a></p><div class="choices">{cards}</div>'
-            '<label class="find">Or type what you need<input id="need" type="search" autocomplete="off" placeholder="For example: invoices, interview, logo"></label>'
-            f'<ul class="found" aria-live="polite">{every}</ul><p class="none" hidden>Nothing matches yet. <a href="browse.html#autopilots">Browse everything</a>.</p></section>'
-            f'<section id="ai" class="screen"><p class="back"><a href="./" data-back="job">← Change the job</a></p><h2>Which AI do you use?</h2><div class="choices small">{ais}</div>'
-            '<div id="kind" hidden><h3>Personal or work account?</h3><div class="choices small"><button type="button" class="choice" data-pid="chatgpt-personal"><b>Personal</b></button>'
-            '<button type="button" class="choice" data-pid="chatgpt-work"><b>Work</b></button></div></div></section>'
-            f'<section id="go" class="screen"><p class="back"><a href="#ai" data-back="ai">← Change your AI</a></p>{goes}</section>'
-            '<p class="more"><a href="watch/">Watch an autopilot work</a> · <a href="browse.html">Browse everything</a></p></div>')
 
 
 # The message for people whose AI takes no files: it opens the master instructions itself.

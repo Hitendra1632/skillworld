@@ -9,6 +9,7 @@ import ast, datetime as dt, difflib, fnmatch, glob, hashlib, html, json, os, re,
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import home_page as HP  # noqa: E402
 import simple_pages as SP  # noqa: E402
 SITE = os.path.join(ROOT, "site")
 SRC = os.path.join(ROOT, "site_src")
@@ -128,14 +129,14 @@ def sentences(desc):
     return [p[:220] for p in parts[:5]]
 
 # ---------- page shell ----------
-THEME_JS = "(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()"
-FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c2390f'/%3E%3Cpath d='M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z' fill='%23fff'/%3E%3C/svg%3E"
+THEME_JS = "document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()"
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a0710'/%3E%3Cpath d='M16 5l2.8 8.2L27 16l-8.2 2.8L16 27l-2.8-8.2L5 16l8.2-2.8z' fill='%23d9b566'/%3E%3C/svg%3E"
 
 def fonts_html(root):
     # Fonts are self-hosted (site_src/fonts); preload the two used above the fold.
     return (f'<link rel="icon" href="{FAVICON}">'
-            f'<link rel="preload" href="{root}fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>'
-            f'<link rel="preload" href="{root}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>')
+            f'<link rel="preload" href="{root}fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>'
+            f'<link rel="preload" href="{root}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>')
 FOOT = ""
 PRERENDER = 24   # cards in the HTML; the rest are added from skills.json by app.js (keeps the DOM small)
 
@@ -151,25 +152,27 @@ def views_nav(root, path):
         links += f'<a href="{base}#{h}" data-view="{v}"{on}>{label}</a>'
     return f'<nav class="views" aria-label="Main">{links}</nav>'
 
-def page(title, desc, body, root, path, bare=False):
+def site_header(root, path):
+    """The same four links on every page."""
+    here = "" if not path else {"autopilots": "jobs", "workflows": "goals"}.get(path.split("/")[0], "none")
+    links = "".join(f'<a href="{root}{h}"{" aria-current=" + Q + "page" + Q if k == here else ""}>{t}</a>' for k, h, t in
+                    (("", "" if root else "./", "Home"), ("jobs", "browse.html#autopilots", "All jobs"), ("goals", "browse.html#workflows", "Bigger goals"), ("watch", "watch/", "Watch it")))
+    return f'<header class="site"><div class="row"><a class="word" href="{root or "./"}">skillworld</a><nav aria-label="Main">{links}</nav></div><div class="rule"></div></header>'
+
+def site_footer(root, home=False):
+    return ('<footer class="site"><div class="row"><p>skillworld is free. The instructions come from open work, with credit to the people who wrote them.'
+            f'<small id="foot">{E(FOOT.split(" · ")[0] if home else FOOT)}</small></p><div class="links"><a href="{REPO}">See it on GitHub</a><a href="{root}get/">One file for every job</a><a href="{root}browse.html">For developers</a>'
+            '<button id="theme" type="button">Light or dark</button></div></div></footer>')
+
+def page(title, desc, body, root, path, home=False):
     canon = f"{BASE}/{path}"
-    nav = (f'<header class="top"><div class="wrap"><a class="logo" href="{root or "./"}">{LOGO} skillworld</a><div class="nav"><a href="{REPO}">GitHub</a><button id="theme" class="iconbtn" aria-label="Toggle dark mode" type="button">'
-           f'<span class="moon">{I_MOON}</span><span class="sun">{I_SUN}</span></button></div></div></header>' + views_nav(root, path))
-    foot = (f'<footer><div class="wrap"><div class="cols"><div><a class="logo" href="{root or "./"}">{LOGO} skillworld</a>'
-            f'<p>Free autopilots that get a whole job done in Claude, built from the best open-source Agent Skills.</p>'
-            f'<p>Each skill keeps its original licence, and the credit goes to its authors. We curate; we do not claim ownership.</p></div>'
-            f'<div><p><a href="{REPO}">GitHub</a> · <a href="{REPO}/issues/new?template=suggest-a-repo.md">Suggest a repo</a> · <a href="{REPO}/blob/main/METHODOLOGY.md">Methodology</a></p>'
-            f'<p id="foot">{E(FOOT)}</p></div></div></div></footer>')
-    if bare:  # the Start flow: one quiet header, no menu of everything
-        nav = (f'<header class="top"><div class="wrap"><a class="logo" href="{root or "./"}">{LOGO} skillworld</a><div class="nav"><a href="{root}browse.html">Browse everything</a>'
-               f'<button id="theme" class="iconbtn" aria-label="Toggle dark mode" type="button"><span class="moon">{I_MOON}</span><span class="sun">{I_SUN}</span></button></div></div></header>')
-        foot = '<footer><div class="wrap"><p>Free. Built from open-source work, with credit to its authors.</p></div></footer>'
+    nav = site_header(root, path) + ("" if home else views_nav(root, path))
     return (f'<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">'
-            f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#f5f8f8">'
-            f'<script>{THEME_JS}</script>{fonts_html(root)}<link rel="stylesheet" href="{root}style.css"></head><body>'
-            f'<a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{body}</main>{foot}' + ('' if bare and not root else f'<script src="{root}app.js" defer></script>') + f'<script src="{root}start.js" defer></script></body></html>')
+            f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#35060f">'
+            f'<script>{THEME_JS}</script>{fonts_html(root)}<link rel="stylesheet" href="{root}style.css"></head><body{" class=" + Q + "home" + Q if home else ""}>'
+            f'<a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{body}</main>{site_footer(root, home)}' + ('' if home else f'<script src="{root}app.js" defer></script>') + f'<script src="{root}start.js" defer></script></body></html>')
 
 # ---------- install block ----------
 def mock(kind, nm="skill-name"):
@@ -240,7 +243,7 @@ def used_in(r, in_autopilots, root):
     rs = in_autopilots.get(r["name"], [])
     if not rs: return ""
     li = "".join(f'<li><a href="{root}autopilots/{x["slug"]}/">{E(x["title"])}</a></li>' for x in rs)
-    return f'<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Used in these autopilots</h3><ul class="news">{li}</ul></div>'
+    return f'<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">Used in these autopilots</h3><ul class="news">{li}</ul></div>'
 
 
 def section_plugin(path, sid, title, rs):
@@ -791,7 +794,7 @@ def main():
     shutil.copy(os.path.join(SRC, "app.js"), os.path.join(SITE, "app.js"))
     shutil.copy(os.path.join(SRC, "start.js"), os.path.join(SITE, "start.js"))
     os.makedirs(os.path.join(SITE, "data")); shutil.copy(os.path.join(SRC, "platforms.json"), os.path.join(SITE, "data", "platforms.json"))
-    open(os.path.join(SITE, "style.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + open(os.path.join(SRC, "style.css")).read() + open(os.path.join(SRC, "simple.css")).read())
+    open(os.path.join(SITE, "style.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + open(os.path.join(SRC, "style.css")).read() + open(os.path.join(SRC, "simple.css")).read() + open(os.path.join(SRC, "home.css")).read())
     shutil.copytree(os.path.join(SRC, "fonts"), os.path.join(SITE, "fonts"))
     for f in ("install.sh", "install.ps1"):
         open(os.path.join(SITE, f), "w", newline="\n").write(open(os.path.join(SRC, f)).read().replace("__BASE__", BASE))
@@ -986,15 +989,15 @@ def main():
 <div class="two"><div class="panel-box"><h3>What counts</h3><div class="bars">{rbars}</div><p class="note" style="margin-top:16px"><a href="{REPO}/blob/main/METHODOLOGY.md">Read the full method</a>. People review the list too, and can remove or pin skills.</p></div>
 <div class="panel-box"><h3>What’s new · {E(news_h)}</h3><ul class="news">{news or "<li>No changes today.</li>"}</ul><p class="note"><a href="{REPO}/blob/main/CHANGELOG.md">See the full changelog</a></p></div></div></details></div></section>'''
     open(os.path.join(SITE, "browse.html"), "w").write(page("Browse everything · skillworld", "Every free autopilot, workflow and skill: ready-made plans that run a whole job from idea to finished files.", home, "", "browse.html"))
-    start = SP.start_body(autopilots)
-    bad = SP.plain_words(start)
-    assert not bad, f"engineer words on the Start flow: {bad}"
+    start = HP.home_body(autopilots, flows, summary)
+    bad = SP.plain_words(start, new=True)
+    assert not bad, f"engineer words on the home page: {bad}"
     one = SP.get_body()
     bad = SP.plain_words(one.split('<details class="more dev">')[0])
     assert not bad, f"engineer words on the one-file page: {bad}"
     os.makedirs(os.path.join(SITE, "get"))
     open(os.path.join(SITE, "get", "index.html"), "w").write(page("Get everything in one file · skillworld", "One download for every job: say what you need and your AI gets the right one.", one, "../", "get/"))
-    open(os.path.join(SITE, "index.html"), "w").write(page("skillworld: what do you need done?", "Pick a job, pick your AI, and start in under three minutes. Free, no setup needed.", start, "", "", bare=True))
+    open(os.path.join(SITE, "index.html"), "w").write(page("skillworld: choose a job, and your AI gets the exact steps", "Choose a job. Your AI gets the exact steps, asks you simple questions, does the work, checks it, and leaves the decisions to you. Free.", start, "", "", home=True))
 
     in_autopilots = {}
     for rc in autopilots:
@@ -1021,9 +1024,9 @@ def main():
 <button class="btn ghost" type="button" data-copy="{E(c["try_this"])}">{I_COPY}<span>Copy prompt</span></button>
 {skill_next(r, in_autopilots, root)}
 <details class="skillmd"><summary>Read the full SKILL.md</summary><p class="note">This is the skill’s own instruction file, shown as plain text for you to read. It is what Claude follows.</p><div class="md">{md}</div></details></div>
-<aside><div class="panel-box"><h3 style="font-size:1.2rem">Details</h3><dl class="kv"><dt>Author</dt><dd><a href="https://github.com/{E(owner)}">{E(owner)}</a></dd><dt>Source</dt><dd><a href="{E(s["url"])}">{E(s["repo"])}</a></dd>
+<aside><div class="panel-box"><h3 style="font-size:1.4rem">Details</h3><dl class="kv"><dt>Author</dt><dd><a href="https://github.com/{E(owner)}">{E(owner)}</a></dd><dt>Source</dt><dd><a href="{E(s["url"])}">{E(s["repo"])}</a></dd>
 <dt>Licence</dt><dd>{E(s["license"] or "See source")}</dd><dt>Stars</dt><dd>{s["stars"]:,}</dd><dt>Updated</dt><dd>{E(pushed or "see source")}</dd><dt>Level</dt><dd>{E(c["level"])}</dd><dt>Needs</dt><dd>{E(", ".join(c["needs"]))}</dd></dl></div>
-{used_in(r, in_autopilots, root)}<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Score breakdown</h3><div class="bars">{bars}</div><p class="note" style="margin-top:12px"><a href="{REPO}/blob/main/METHODOLOGY.md">How we score</a></p></div></aside></div>
+{used_in(r, in_autopilots, root)}<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">Score breakdown</h3><div class="bars">{bars}</div><p class="note" style="margin-top:12px"><a href="{REPO}/blob/main/METHODOLOGY.md">How we score</a></p></div></aside></div>
 <h2 style="font-size:1.7rem;margin-top:48px">Similar skills</h2><div class="sim">{simh}</div><p class="note" style="margin:30px 0 60px">Credit: <a href="{E(s["url"])}">{E(s["repo"])}</a> by {E(owner)}. Licensed {E(s["license"] or "as stated at the source")}. A copy of the licence and a SOURCE.md are inside the download. Want suggestions like this automatically? <a href="{root}browse.html#scout">Get Skill Scout</a>.</p></div>'''
         d = os.path.join(SITE, "skills", r["slug"]); os.makedirs(d)
         open(os.path.join(d, "index.html"), "w").write(page(f'{r["name"]} · skillworld', r["summary"], body, root, f'skills/{r["slug"]}/'))
@@ -1047,17 +1050,17 @@ def main():
             after = safe_md(open(os.path.join(exd, first), encoding="utf-8", errors="replace").read(), 60) if first else ""
             fl = "".join(f'<li><a href="{REPO}/blob/main/autopilots/{rc["slug"]}/examples/{E(f)}">{E(f)}</a></li>' for f in files)
             ex_h = (f'<h2 style="font-size:1.7rem;margin-top:48px">A real example, before and after</h2><p class="note">A made-up input run through this autopilot. Outputs are drafts to show what you get.</p>'
-                    f'<div class="ba"><div class="panel-box"><h3 style="font-size:1.1rem">Before: what you give it</h3><div class="md">{before}</div></div>'
-                    f'<div class="panel-box"><h3 style="font-size:1.1rem">After: {E(first or "the result")}</h3><div class="md">{after}</div></div></div>'
+                    f'<div class="ba"><div class="panel-box"><h3 style="font-size:1.4rem">Before: what you give it</h3><div class="md">{before}</div></div>'
+                    f'<div class="panel-box"><h3 style="font-size:1.4rem">After: {E(first or "the result")}</h3><div class="md">{after}</div></div></div>'
                     f'<details class="more"><summary>All {len(files)} example files</summary><ul class="news">{fl}</ul></details>') if before or after else ""
         first_h = next_h = paths_h2 = ""
         firsts = [x for x in rc.get("before", []) if x in built] + [a_ for a_ in built if any(n_["autopilot"] == rc["slug"] for n_ in built[a_].get("next", []))]
         firsts = list(dict.fromkeys(firsts))
-        if firsts: first_h = '<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Do this first</h3><ul class="news">' + "".join(f'<li><a href="{root}autopilots/{x}/">{E(built[x]["title"])}</a></li>' for x in firsts) + '</ul><p class="note">Optional. If you have run it, this autopilot offers to reuse its files.</p></div>'
+        if firsts: first_h = '<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">Do this first</h3><ul class="news">' + "".join(f'<li><a href="{root}autopilots/{x}/">{E(built[x]["title"])}</a></li>' for x in firsts) + '</ul><p class="note">Optional. If you have run it, this autopilot offers to reuse its files.</p></div>'
         nexts = [n_ for n_ in rc.get("next", []) if n_["autopilot"] in built]
-        if nexts: next_h = '<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Do this next</h3><ul class="news">' + "".join(f'<li><a href="{root}autopilots/{n_["autopilot"]}/">{E(built[n_["autopilot"]]["title"])}</a><small>{E(n_["why"])}</small></li>' for n_ in nexts) + '</ul></div>'
+        if nexts: next_h = '<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">Do this next</h3><ul class="news">' + "".join(f'<li><a href="{root}autopilots/{n_["autopilot"]}/">{E(built[n_["autopilot"]]["title"])}</a><small>{E(n_["why"])}</small></li>' for n_ in nexts) + '</ul></div>'
         mine = [pt for pt in paths if rc["slug"] in pt["autopilots"]]
-        if mine: paths_h2 = '<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Part of these paths</h3>' + "".join(path_card(pt, built, flows_by_slug, root) for pt in mine) + '</div>'
+        if mine: paths_h2 = '<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">Part of these paths</h3>' + "".join(path_card(pt, built, flows_by_slug, root) for pt in mine) + '</div>'
         warn = ('<p class="note"><b>Please note:</b> this autopilot produces legal or financial material. Treat the result as a draft for a qualified professional to review.</p>' if rc.get("sensitive") else "")
         gets = "".join(f"<li>{E(o)}</li>" for o in rc["outputs"])
         body = f"""<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}browse.html#autopilots">Autopilots</a> / {E(rc["title"])}</p>
@@ -1068,9 +1071,9 @@ def main():
 <div class="sp-grid"><div><h2 style="font-size:1.7rem">What you get</h2><ul class="good">{gets}</ul>{warn}{chips_line(rc)}
 <h2 id="how" style="font-size:1.7rem;margin-top:36px;scroll-margin-top:80px">How it runs</h2>{flow_h}
 <p><b>Try this in Claude:</b></p><pre class="try">{E(rc["first_prompt"])}</pre>{connect_table(rc)}</div>
-<aside><div class="panel-box"><h3 style="font-size:1.2rem">What you need</h3><p class="note">{E(", ".join(rc["needs"]))}. Claude asks for the rest when you start.</p></div>{first_h}{next_h}{paths_h2}
-<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
-<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">How did it go?</h3><p class="note"><a href="{REPO}/issues/new?template=autopilot-feedback.yml">Tell us how it went</a> · <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a></p></div></aside></div>
+<aside><div class="panel-box"><h3 style="font-size:1.4rem">What you need</h3><p class="note">{E(", ".join(rc["needs"]))}. Claude asks for the rest when you start.</p></div>{first_h}{next_h}{paths_h2}
+<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
+<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">How did it go?</h3><p class="note"><a href="{REPO}/issues/new?template=autopilot-feedback.yml">Tell us how it went</a> · <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a></p></div></aside></div>
 {ex_h}<p class="note" style="margin:30px 0 60px">Want suggestions like this automatically? <a href="{root}browse.html#scout">Get Skill Scout</a>.</p></div>"""
         job = every_job[rc["slug"]]
         top = SP.autopilot_top(rc, job, root)
@@ -1130,9 +1133,9 @@ def main():
 <div class="getbox" id="get"><h2>Get this workflow</h2>{flow_install(f, root)}</div>
 <div class="sp-grid"><div><h2 style="font-size:1.7rem">The stages</h2><ol class="flow">{node("you", svg(FI["you"]), "You give it your goal")}{stg}{node("done", svg(FI["done"]), "Your files and a saved STATE.md")}</ol>{warn}
 <p><b>Try this in Claude:</b></p><pre class="try">{E(f["first_prompt"])}</pre></div>
-<aside><div class="panel-box"><h3 style="font-size:1.2rem">How it behaves</h3><ul class="news"><li>Shows you the map first and waits for a yes</li><li>Saves progress to STATE.md after every stage</li><li>Stops at every decision</li><li>Never publishes, sends or spends for you</li></ul></div>
-<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
-<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.2rem">How far did you get?</h3><p class="note"><a href="{REPO}/issues/new?template=workflow-feedback.yml">Tell us where it worked or broke</a></p></div></aside></div>
+<aside><div class="panel-box"><h3 style="font-size:1.4rem">How it behaves</h3><ul class="news"><li>Shows you the map first and waits for a yes</li><li>Saves progress to STATE.md after every stage</li><li>Stops at every decision</li><li>Never publishes, sends or spends for you</li></ul></div>
+<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
+<div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">How far did you get?</h3><p class="note"><a href="{REPO}/issues/new?template=workflow-feedback.yml">Tell us where it worked or broke</a></p></div></aside></div>
 {ex_h}<p class="note" style="margin:30px 0 60px">Want suggestions like this automatically? <a href="{root}browse.html#scout">Get Skill Scout</a>.</p></div>"""
         d = os.path.join(SITE, "workflows", f["slug"]); os.makedirs(d)
         open(os.path.join(d, "index.html"), "w").write(page(f'{f["title"]} workflow · skillworld', f["one_liner"], body, root, f'workflows/{f["slug"]}/'))

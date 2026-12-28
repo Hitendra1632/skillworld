@@ -1,4 +1,4 @@
-/* The Start flow (home page) and the replay on autopilot pages. Without JavaScript every part stays visible and readable. */
+/* The home page (choose a job, start it) and the replay on job pages. Without JavaScript every part stays visible and readable. */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -17,83 +17,78 @@ $$('[data-replay]').forEach(function(box){
   });
 });
 
-var app=$('.start');if(!app)return;
+var fan=$('#fan');if(!fan)return;
 
 /* links that used to point at parts of the old home page */
-var h=location.hash,mine={'':1,'#job':1,'#ai':1,'#go':1,'#main':1};
+var h=location.hash,mine={'':1,'#job':1,'#ai':1,'#go':1,'#main':1,'#choose':1,'#see':1,'#start':1,'#goals':1,'#source':1};
 if(!mine[h]||/[?&]g=/.test(location.search)){location.replace('browse.html'+location.search+h);return}
 
-var tb=$('#theme'),root=document.documentElement;
+var tb=$('#theme'),root=document.documentElement,body=document.body;
 if(tb)tb.addEventListener('click',function(){var d=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',d);store.set('theme',d)});
 
-var names={claude:'Claude',gemini:'Gemini','chatgpt-work':'ChatGPT','chatgpt-personal':'ChatGPT',other:'your AI',none:'your AI'};
+var cards=$$('.card',fan),others=JSON.parse($('#jobs').textContent),start=$('#start');
 var urls={claude:'https://claude.ai/new',gemini:'https://gemini.google.com/app','chatgpt-work':'https://chatgpt.com/','chatgpt-personal':'https://chatgpt.com/'};
-var job=(/[?&]job=([a-z0-9-]+)/.exec(location.search)||[])[1]||'';
-var others=$('#jobs')?JSON.parse($('#jobs').textContent):{};
-function known(j){return !!(others[j]||$('.jobgo[data-job="'+j+'"]'))}
-/* the shared block takes the name, the message and the file of whichever other job was picked */
-function fill(){
-  var o=others[job];if(!o)return;
-  var g=$('.jobgo[data-job="any"]'),t=$('textarea',g),b=$('[data-paste]',g),want=job;
-  $('h2',g).textContent=o.button;$('.lead',g).textContent=o.sentence;$('.codenote',g).hidden=!o.code;
-  $('.seeit',g).href='autopilots/'+job+'/';
-  $$('a[data-file]',g).forEach(function(a){a.href='downloads/simple/'+job+'.zip';a.closest('details').hidden=!o.upload});
-  t.value='';b.disabled=true;b.textContent='Getting the message…';
-  fetch('downloads/simple/'+job+'.txt').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){if(job!==want)return;t.value=x;b.disabled=false;b.textContent='Copy the message'})
-    .catch(function(){b.textContent='Could not get the message. Reload the page.'});
-}
-if(job&&!known(job))job='';
-var ai=store.get('ai');if(ai&&!names[ai])ai=null;
-app.classList.add('js');
+var asked=function(){return (/[?&]job=([a-z0-9-]+)/.exec(location.search)||[])[1]||''};
+var card=function(j){return cards.filter(function(c){return c.getAttribute('data-job')===j})[0]};
+var has=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+var first=cards[0].getAttribute('data-job'),job=first;
 
-function show(screen){
-  $$('.screen',app).forEach(function(s){s.hidden=s.id!==screen});
-  var t=$('#'+screen+' h1, #'+screen+' h2');
-  if(t&&screen!=='job'){t.tabIndex=-1;t.focus({preventScroll:true})}
-  window.scrollTo(0,0);
+/* the gold line runs from the chosen card down into the next section */
+function thread(i){
+  var x=640+1330*Math.sin((i-3.5)*5.62*Math.PI/180);
+  $('#thread').setAttribute('d','M'+x.toFixed(1)+' 0V204Q'+x.toFixed(1)+' 222 '+(x-18).toFixed(1)+' 222H104Q84 222 84 242V326');
 }
-function go(){
-  var shown=others[job]?'any':job;fill();
-  $$('.jobgo',app).forEach(function(g){
-    g.hidden=g.getAttribute('data-job')!==shown;
-    $$('.keep',g).forEach(function(k){k.hidden=k.getAttribute('data-pid')!==ai});
-    $$('.ainame',g).forEach(function(n){n.textContent=names[ai]||'your AI'});
-    $$('a.open',g).forEach(function(a){a.hidden=!urls[ai];if(urls[ai]){a.href=urls[ai];a.textContent=' ('+urls[ai].replace('https://','').split('/')[0]+')'}});
-  });
-  show('go');
+/* a job without a card takes the shared block: its name, its words, its first question */
+function fill(j){
+  var o=others[j],g=$('.jobgo[data-for="any"]'),t=$('textarea',g),b=$('[data-paste]',g);
+  $('.jn',g).textContent=o.n;$('.first .ui',g).textContent=o.q;$('.seeit',g).href='autopilots/'+j+'/';$('.codenote',g).hidden=!o.code;
+  t.value='';b.disabled=true;b.textContent='Getting the words…';
+  fetch('downloads/simple/'+j+'.txt').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){if(job!==j)return;t.value=x;b.disabled=false;b.textContent='Copy the words'})
+    .catch(function(){if(job===j)b.textContent='Could not get the words. Reload the page.'});
 }
-function route(){
-  if(!job)return show('job');
-  if(!ai||location.hash==='#ai')return show('ai');
-  go();
+function choose(j){
+  var c=card(j);if(!c&&!has(others,j)){j=first;c=cards[0]}
+  job=j;body.classList.toggle('other',!c);
+  cards.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+  $$('[data-for]').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-for')===(c?j:'any'))});
+  if(c)thread(cards.indexOf(c));else fill(j);
+  $$('.gbtn[data-paste]').forEach(function(b){if(!b.disabled)b.textContent='Copy the words'});
+  $$('.keep a[data-file]').forEach(function(a){a.href='downloads/simple/'+j+'.zip';a.closest('details').hidden=!!(others[j]&&!others[j].up)});
 }
-function moveTo(hash){history.pushState(null,'',(job?'?job='+job:location.pathname)+hash);route()}
-
-$$('[data-job].choice',app).forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();job=c.getAttribute('data-job');moveTo(ai?'#go':'#ai')})});
-$$('#ai .choice',app).forEach(function(b){b.addEventListener('click',function(){
-  if(b.getAttribute('data-ai')==='chatgpt'){$('#kind').hidden=false;$('#kind h3').scrollIntoView({block:'nearest'});return}
-  ai=b.getAttribute('data-pid');store.set('ai',ai);$('#kind').hidden=true;moveTo('#go');
+var small=window.matchMedia('(max-width:1000px)'),calm=window.matchMedia('(prefers-reduced-motion:reduce)');
+function go(el){el.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})}
+function toStart(){go(start);$('h2',start).focus({preventScroll:true})}
+cards.forEach(function(c){c.addEventListener('click',function(){
+  choose(c.getAttribute('data-job'));history.replaceState(null,'','?job='+job);
+  $('#chosen').textContent=$('strong',c).textContent+' chosen. The whole path is below.';
+  if(small.matches)go($('#see'));   /* the path is far below the cards on a phone */
 })});
-$$('[data-back]',app).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(a.getAttribute('data-back')==='job'){job='';moveTo('')}else moveTo('#ai')})});
-window.addEventListener('popstate',function(){job=(/[?&]job=([a-z0-9-]+)/.exec(location.search)||[])[1]||'';route()});
+$$('[data-start]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toStart()})});
 
-/* "Or type what you need" */
-var need=$('#need');
-if(need)need.addEventListener('input',function(){
-  var q=need.value.toLowerCase().split(/\s+/).filter(function(w){return w.length>1}),n=0;
-  $$('.found li',app).forEach(function(li){var ok=q.length&&n<8&&q.every(function(w){return li.getAttribute('data-t').indexOf(w)>-1});li.hidden=!ok;if(ok)n++});
-  $('.none',app).hidden=!q.length||n>0;
-});
-
-/* one button: copy the message */
-$$('[data-paste]',app).forEach(function(b){b.addEventListener('click',function(){
+/* one button: copy the words */
+$$('[data-paste]').forEach(function(b){b.addEventListener('click',function(){
   var t=$('#'+b.getAttribute('data-paste'));
-  function done(){b.textContent='Copied. Now paste it into a new chat.'}
-  function byHand(){t.hidden=false;t.focus();t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)done();else b.textContent='Select all the text below and copy it'}
+  function done(){b.textContent='Copied. Now open your AI'}
+  function byHand(){t.closest('details').open=true;t.focus();t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)done();else b.textContent='Copy the words below by hand'}
   if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(done,byHand);else byHand();
 })});
 
+/* which AI: a link to open, a way to keep the job, and help. Never needed for copy and paste. */
+var kind=$('#kind'),picks=$$('.pick');
+function ai(id){
+  var gpt=id.indexOf('chatgpt')===0;
+  picks.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pid')===id||(gpt&&b.getAttribute('data-ai')==='chatgpt'))});
+  kind.hidden=!gpt;
+  $$('.keep').forEach(function(k){k.hidden=k.getAttribute('data-pid')!==id});
+  var o=$('.openit');o.hidden=!urls[id];if(urls[id])$('a',o).href=urls[id];
+}
+picks.forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-pid')||'chatgpt';ai(id);if(id!=='chatgpt')store.set('ai',id)})});
+var known=store.get('ai');if(known&&picks.some(function(b){return b.getAttribute('data-pid')===known}))ai(known);
+
 /* "Stuck?" links open their list */
-$$('[data-open]',app).forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=$(a.getAttribute('href'));if(d){d.open=true;d.scrollIntoView({block:'nearest'})}})});
-route();
+$$('[data-open]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=$(a.getAttribute('href'));if(d){d.open=true;d.scrollIntoView({block:'nearest'})}})});
+
+choose(asked()||first);
+if(h==='#ai'||h==='#go'||(asked()&&!card(job)))toStart();
+window.addEventListener('popstate',function(){choose(asked()||first)});
 })();

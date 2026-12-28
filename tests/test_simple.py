@@ -58,6 +58,9 @@ class PlainWords(unittest.TestCase):
     def test_button_names_and_labels_are_allowed(self):
         self.assertEqual(SP.plain_words('<kbd>Upload plugin</kbd> <span class="ui">Example run</span> autopilot'), [])
 
+    def test_the_new_pages_also_avoid_these(self):
+        self.assertEqual(SP.plain_words("<p>An autopilot, a workflow and an LLM agent</p>", new=True), ["agent", "autopilot", "llm", "workflow"])
+
 
 class Support(unittest.TestCase):
     def test_nothing_is_tested_without_a_dated_pass(self):
@@ -70,12 +73,12 @@ class Support(unittest.TestCase):
 class Built(unittest.TestCase):
     def test_home_is_the_start_flow(self):
         h = rd("site", "index.html")
-        for text in ("What do you need done?", "Which AI do you use?", "Just try it: copy and paste", "Keep it for next time", "Browse everything"):
+        for text in ("You know what you need. We tell your AI how to do it.", "Which AI do you use?", "Copy the words", "Keep it for next time", "For developers"):
             self.assertIn(text, h)
-        self.assertEqual(h.count('class="choice" href="?job='), min(6, len(SP.jobs())))
+        self.assertEqual(h.count('class="card" data-job="'), 8)
         self.assertNotIn('class="cmd', h)
         self.assertNotIn('id="side"', h)
-        self.assertEqual(SP.plain_words(h.split('<main id="main">')[1].split("</main>")[0]), [])
+        self.assertEqual(SP.plain_words(h.split('<main id="main">')[1].split("</main>")[0], new=True), [])
         self.assertTrue(os.path.exists(os.path.join(SITE, "browse.html")))
         self.assertTrue(os.path.exists(os.path.join(SITE, "data", "platforms.json")))
 
