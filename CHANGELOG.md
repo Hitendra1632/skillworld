@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 A better free voice
+
+- Make a documentary can now use a natural free voice on your own computer, downloaded only if you say yes.
+
 ## 2026-12-29 By company
 
 - New page, By company: find your kind of company and see its whole line of jobs. The first three are a software startup, a marketing agency and an online shop.
