@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28
+
+- 37 new skills found upstream
+
 ## 2026-12-29 Sample videos
 
 - A new Sample videos page: short upright videos made with skillworld, with their pictures and sources. The documentary example film now has sound.
