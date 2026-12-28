@@ -23,7 +23,7 @@
  "first_prompt": "Run the run-a-marketing-agency workflow for: <what my agency sells and where I am>",
  "rules": [
   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
-  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
   "**People.** Customer and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved."
  ],
  "stages": [
@@ -99,7 +99,7 @@
   {
    "id": "brand-kit",
    "title": "Set the client's look",
-   "goal": "For the client, not the agency. Feed scope-summary.md and their answers to business_description. They have a brand: use it and skip.",
+   "goal": "For the client, not the agency. Feed scope-summary.md and their answers to business_description. They have a brand: use it and skip. Working rules only: promise no brand kit unless agreed.",
    "run": [
     {
      "autopilot": "brand-kit"
@@ -122,7 +122,7 @@
   {
    "id": "content-week",
    "title": "Make a week of content",
-   "goal": "Only if in scope-summary.md. Feed brand-guide.md to voice; ask for topic and the client's own facts.",
+   "goal": "Only if in scope-summary.md. Use brand-guide.md for wording; ask for topic and the client's own facts. Newsletter not agreed: mark it 'do not send'.",
    "run": [
     {
      "autopilot": "content-week"
@@ -146,7 +146,7 @@
   {
    "id": "ad-creative-set",
    "title": "Write the ads",
-   "goal": "Only if in scope. Feed the client's offer and brand-guide.md. Ask for real customer words; none: say so.",
+   "goal": "Only if in scope. Feed the client's offer and brand-guide.md. Ask how a result is counted and for real customer words; none: say so.",
    "run": [
     {
      "autopilot": "ad-creative-set"
@@ -215,7 +215,7 @@
   {
    "id": "chase-unpaid-invoices",
    "title": "Get paid",
-   "goal": "Ask for invoices; amounts and terms as signed, not from pricing.md.",
+   "goal": "Ask for invoices; amounts and terms as signed, not from pricing.md. Missed work in report-draft.md may explain a short payment: ask first.",
    "run": [
     {
      "autopilot": "chase-unpaid-invoices"

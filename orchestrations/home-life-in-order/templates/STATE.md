@@ -2,7 +2,7 @@
 
 Saved by the workflow after every stage. On a new session, read this file first and offer to resume.
 
-- **Workflow:** home-life-in-order (version 1.0.0)
+- **Workflow:** home-life-in-order (version 1.0.0); its instructions are the skill `flow-home-life-in-order`: read them before going on
 - **Started:** <date>
 - **Current stage:** <stage id> (stage <n> of 4)
 - **Status:** in progress | waiting at a gate | waiting for the person | finished

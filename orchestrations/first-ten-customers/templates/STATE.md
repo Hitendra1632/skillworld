@@ -2,7 +2,7 @@
 
 Saved by the workflow after every stage. On a new session, read this file first and offer to resume.
 
-- **Workflow:** first-ten-customers (version 1.0.1)
+- **Workflow:** first-ten-customers (version 1.0.1); its instructions are the skill `flow-first-ten-customers`: read them before going on
 - **Started:** <date>
 - **Current stage:** <stage id> (stage <n> of 6)
 - **Status:** in progress | waiting at a gate | waiting for the person | finished

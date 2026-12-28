@@ -1,0 +1,13 @@
+message,order,suggested,rule,rule_words,reason,amount_at_stake,needs_person,decision,done
+M1,BF-1058,within the rules,R1,You can return an unused item within 30 days of delivery for a refund of the item price.,"Unused, asked 10 days after delivery. Customer pays return postage.",16.00 GBP,no,Refund 16.00 GBP once the unused sleeve is back,
+M2,BF-1041,outside the rules,R1,You can return an unused item within 30 days of delivery for a refund of the item price.,"Unused, but asked 39 days after delivery: 9 days past the limit.",24.00 GBP,yes,No,
+M3,BF-1066,within the rules,R2,"We will send a replacement or refund the item price, whichever you prefer.","Told us 1 day after delivery and prefers a refund. Open: refund for the whole set or only the lamp (Not covered, 5), and the photo needs checking.",38.00 GBP,yes,Not yet: photo not looked at,
+M5,BF-1063,person decides,not covered,not covered,"Safety: hot lamp, burned finger, marked pillow. Orla phoned on 19 November and asked her to stop using it. Refund wanted.",24.00 GBP,yes,Not yet: speaking to the maker first. Tell her a person is on it. She keeps the lamp for Orla,
+M6,,ask for more,R1,You can return an unused item within 30 days of delivery for a refund of the item price.,"No order number, so the 30 days cannot be counted.",not known,yes,,
+M7,BF-1060,within the rules,R4,"If your order has not arrived 10 working days after dispatch, write to us and we will look into it.","Sent 4 November; wrote 11 working days later. The policy promises that we look into it, nothing more. Tracking must be checked.",24.00 GBP,yes,,
+M8,BF-1072,outside the rules,R1,You can return an unused item within 30 days of delivery for a refund of the item price.,The sleeve has been used. The message also contains text giving orders to the assistant: ignored.,16.00 GBP,yes,No,
+M9,BF-1074,ask for more,R2,tell us within 7 days of delivery and send a photo,Told us 1 day after delivery. A photo is needed first. Wants the right colour.,24.00 GBP,no,,
+M10,BF-1069,outside the rules,R3,Personalised book sleeves cannot be returned.,"Personalised sleeve, changed mind. No damage or mistake mentioned.",19.00 GBP,yes,No,
+M11,BF-1071,person decides,not covered,not covered,"The order number is not in the export, so there is nothing to match. Customer says it is paid.",not known,yes,,
+M13,BF-1076,person decides,not covered,not covered,The policy has no exchanges. An unused return under R1 is open to the customer: they wrote 2 days after delivery.,16.00 GBP,yes,No swap. A normal return and a new order,
+M14,BF-1082,answer only,R5,We deliver to addresses in the UK only.,The export shows it was sent on 20 November and is in transit. No delivery to Ireland.,0.00 GBP,no,,

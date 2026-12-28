@@ -23,7 +23,7 @@
  "first_prompt": "Run the run-a-software-startup workflow for: <what my startup does and how far I am>",
  "rules": [
   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
-  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
   "**People.** Customer and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved."
  ],
  "stages": [
@@ -52,7 +52,7 @@
   {
    "id": "prd-from-rough-idea",
    "title": "Decide what to build",
-   "goal": "Feed `company` and what validation-report.md found to rough_idea, who_its_for and problem. A no-go verdict: say so first and ask.",
+   "goal": "Feed `company` and what validation-report.md found to rough_idea, who_its_for and problem. Verdict not Go: say so first and ask what the test showed.",
    "run": [
     {
      "autopilot": "prd-from-rough-idea"
@@ -74,7 +74,7 @@
   {
    "id": "ship-a-feature",
    "title": "Build the first version",
-   "goal": "Feed the first item under 'build first' in rice-priorities.md, with its prd.md lines, to feature_request. One feature per run. Ask for project_path.",
+   "goal": "Feed the first item under 'build first' in rice-priorities.md, with its prd.md lines, to feature_request. One feature per run; more 'build first' items: offer another run at the gate. Ask for project_path; no code yet: a new empty folder.",
    "run": [
     {
      "autopilot": "ship-a-feature"
@@ -97,7 +97,7 @@
   {
    "id": "pre-launch-security-check",
    "title": "Check it is safe",
-   "goal": "Same project_path; feed prd.md to app_description. Unfixed Must do items: show them at the gate.",
+   "goal": "Same project_path; feed prd.md to app_description. Open Must do items: offer to go back to ship-a-feature and fix them, then check again.",
    "run": [
     {
      "autopilot": "pre-launch-security-check"
@@ -105,6 +105,7 @@
    ],
    "saves": [
     "security-findings.md",
+    "fix-list.md",
     "prelaunch-checklist.md"
    ],
    "gate": {
@@ -142,7 +143,7 @@
   {
    "id": "launch-a-product",
    "title": "Launch it",
-   "goal": "Feed what really works today (code-and-tests.md, watch-report.md), not all of prd.md, to product_brief. Ask for price_idea and target_timeline.",
+   "goal": "Feed what really works today (code-and-tests.md, watch-report.md), not all of prd.md, to product_brief. Not online yet: say 'being built'. Ask for price_idea and target_timeline.",
    "run": [
     {
      "autopilot": "launch-a-product"
@@ -165,7 +166,7 @@
   {
    "id": "fix-signup-to-first-use",
    "title": "Keep new users",
-   "goal": "Feed positioning.md to product_and_signup. Ask for real sign-up numbers; none yet: pause and come back.",
+   "goal": "Feed positioning.md to product_and_signup; ask what changed since. Ask for real sign-up numbers; none yet: pause and come back.",
    "run": [
     {
      "autopilot": "fix-signup-to-first-use"
@@ -187,7 +188,7 @@
   {
    "id": "customer-support-desk",
    "title": "Answer customers",
-   "goal": "Feed positioning.md to business. facts: only what the person confirms is true. Ask for messages.",
+   "goal": "Feed positioning.md to business; ask what changed since. facts: only what the person confirms is true. Ask for messages.",
    "run": [
     {
      "autopilot": "customer-support-desk"
@@ -211,7 +212,7 @@
   {
    "id": "investor-update",
    "title": "Update investors",
-   "goal": "Ask for this month's figures and sender. Offer, for highlights, finished stages in STATE.md and topics in triage.md; the person confirms each.",
+   "goal": "Ask for this month's figures and sender. Offer, for highlights, finished stages in STATE.md and topics in triage.md; a finished stage may be only a plan, so ask if each really happened.",
    "run": [
     {
      "autopilot": "investor-update"

@@ -5,7 +5,7 @@ The site at https://hitendra1632.github.io/skillworld/ is plain HTML, CSS and Ja
 ```
 scripts/build_site.py     reads the data, writes everything into site/
 scripts/home_page.py      the home page, the cards and drawings, one job from start to finish
-scripts/plain_pages.py    All jobs, every job page, Bigger goals, every goal page
+scripts/plain_pages.py    All jobs, every job page, Bigger goals, every goal page, By company
 site_src/simple.json      the plain wording: "words" for jobs, "goals" for bigger goals
 site_src/world.json       which group each kind of job is in (the build stops if one is missing)
 site_src/map.svg          the map on the All jobs page

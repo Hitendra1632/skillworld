@@ -25,7 +25,7 @@ STATE_TMPL = """# STATE: {title}
 
 Saved by the workflow after every stage. On a new session, read this file first and offer to resume.
 
-- **Workflow:** {slug} (version {version})
+- **Workflow:** {slug} (version {version}); its instructions are the skill `flow-{slug}`: read them before going on
 - **Started:** <date>
 - **Current stage:** <stage id> (stage <n> of {n})
 - **Status:** in progress | waiting at a gate | waiting for the person | finished

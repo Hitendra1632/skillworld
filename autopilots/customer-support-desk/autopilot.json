@@ -192,7 +192,7 @@
     }
   ],
   "first_prompt": "Run the customer-support-desk autopilot. I will paste my customer messages and what replies may say.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "category": "market-and-grow",
   "difficulty": "starter",
   "featured": false,
@@ -211,6 +211,11 @@
     {
       "autopilot": "fix-signup-to-first-use",
       "why": "If many questions are about getting started, fix that part of your product.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "orders-and-returns-desk",
+      "why": "If many messages are about orders and returns, check them against your own policy.",
       "feeds": {}
     }
   ],

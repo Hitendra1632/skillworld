@@ -2,7 +2,7 @@
 
 Saved by the workflow after every stage. On a new session, read this file first and offer to resume.
 
-- **Workflow:** month-of-content (version 1.0.0)
+- **Workflow:** month-of-content (version 1.0.0); its instructions are the skill `flow-month-of-content`: read them before going on
 - **Started:** <date>
 - **Current stage:** <stage id> (stage <n> of 4)
 - **Status:** in progress | waiting at a gate | waiting for the person | finished

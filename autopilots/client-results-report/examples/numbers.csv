@@ -1,0 +1,19 @@
+id,metric,value,unit,period,source_file,source_range,note
+N1,Ad spend,388.00,GBP,1-28 Feb 2027,meta-ads-feb.csv,rows 2-5,rows added up; the Total row says 412.00
+N2,"Ad spend, Total row in the file",412.00,GBP,1-28 Feb 2027,meta-ads-feb.csv,row 6,24.00 more than the rows; not explained
+N3,Ad booking requests (Meta count),24,requests,1-28 Feb 2027,meta-ads-feb.csv,rows 2-5,rows added up; the Total row says 27
+N4,"Ad booking requests, Total row in the file",27,requests,1-28 Feb 2027,meta-ads-feb.csv,row 6,3 more than the rows; not explained
+N5,"Ad spend, Winter service",189.55,GBP,1-28 Feb 2027,meta-ads-feb.csv,rows 2-3,
+N6,"Ad booking requests, Winter service",9,requests,1-28 Feb 2027,meta-ads-feb.csv,rows 2-3,
+N7,"Ad spend, Spring ready",198.45,GBP,1-28 Feb 2027,meta-ads-feb.csv,rows 4-5,
+N8,"Ad booking requests, Spring ready",15,requests,1-28 Feb 2027,meta-ads-feb.csv,rows 4-5,
+N9,Website visits,1240,visits,1-28 Feb 2027,website-feb.csv,rows 2-5,
+N10,"Website booking requests, all channels",60,requests,1-28 Feb 2027,website-feb.csv,rows 2-5,includes the ones from ads; never add to the Meta count
+N11,Website booking requests from paid social,19,requests,1-28 Feb 2027,website-feb.csv,row 2,Meta counts 24 for the same ads; counted differently
+N12,Posts published,17,posts,1-28 Feb 2027,social-feb.csv,rows 2-5,
+N13,New followers,55,followers,1-28 Feb 2027,social-feb.csv,rows 2-5,
+N14,Highest weekly reach,2190,accounts,1-28 Feb 2027,social-feb.csv,row 5,weekly reach is not added up: the same person can be in two weeks
+N15,Website visits,643,visits,January 2027,website-jan.csv,rows 2-4,
+N16,"Website booking requests, all channels",34,requests,January 2027,website-jan.csv,rows 2-4,
+N17,Posts published,5,posts,January 2027,social-jan.csv,row 2,posts began on 25 January: one week only
+N18,New followers,11,followers,January 2027,social-jan.csv,row 2,one week only

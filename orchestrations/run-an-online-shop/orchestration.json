@@ -23,7 +23,7 @@
  "first_prompt": "Run the run-an-online-shop workflow for: <what my shop sells and where I am>",
  "rules": [
   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
-  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
   "**People.** Customer and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved."
  ],
  "stages": [
@@ -99,7 +99,7 @@
   {
    "id": "customer-support-desk",
    "title": "Answer customers",
-   "goal": "Feed `shop` to business, and facts.md plus the shop's own policy to facts. Ask for messages. Put order and return messages aside in triage.md for the next stage; do not answer them twice.",
+   "goal": "Feed `shop` to business, and facts.md plus the shop's own policy to facts. Ask for messages. List order and return messages in triage.md with number, date and full text for the next stage; in reply-drafts.md write 'passed to orders and returns'.",
    "run": [
     {
      "autopilot": "customer-support-desk"
@@ -123,7 +123,7 @@
   {
    "id": "orders-and-returns-desk",
    "title": "Handle orders and returns",
-   "goal": "Feed the order and return messages set aside in customer-support-desk/triage.md, with their full pasted text, to messages. Ask for policy, orders and today. Refunds are made by the person, one yes each.",
+   "goal": "Feed the order and return messages set aside in customer-support-desk/triage.md, to messages. Reuse the policy given there; ask for orders and today. Refunds are made by the person, one yes each.",
    "run": [
     {
      "autopilot": "orders-and-returns-desk"
@@ -131,6 +131,7 @@
    ],
    "saves": [
     "return-rules.md",
+    "orders-matched.csv",
     "returns-queue.csv",
     "reply-drafts.md"
    ],
@@ -147,7 +148,7 @@
   {
    "id": "reviews-to-fixes",
    "title": "Fix what comes back",
-   "goal": "Ask for reviews. Feed repeated reasons in orders-and-returns-desk/returns-queue.csv to facts as counts, without names. can_offer: only what the policy allows.",
+   "goal": "Ask for reviews. Count customer reasons (customer_words, topic) from orders-and-returns-desk/orders-matched.csv into facts, without names. can_offer: only what the policy allows.",
    "run": [
     {
      "autopilot": "reviews-to-fixes"
@@ -170,7 +171,7 @@
   {
    "id": "weekly-business-report",
    "title": "Read the week",
-   "goal": "Ask for this week's sales numbers. Add counts from returns-queue.csv and triage.md and spend from data-check.md, each named with its file and dates; leave out any that cover another week.",
+   "goal": "Ask for this week's sales, ad spend and refunds really made; a decision is not a refund. Compare sales with the order export. Add counts from returns-queue.csv and triage.md, each named with its file and dates.",
    "run": [
     {
      "autopilot": "weekly-business-report"

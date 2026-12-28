@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 By company
+
+- New page, By company: find your kind of company and see its whole line of jobs. The first three are a software startup, a marketing agency and an online shop.
+- Three new jobs: welcome a new client, report results to a client, and handle orders and returns.
+
 ## 2026-12-29 New website
 
 - New website: choose a job and follow it from start to finish.

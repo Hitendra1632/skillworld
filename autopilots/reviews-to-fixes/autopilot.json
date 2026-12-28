@@ -153,7 +153,7 @@
     ]
   },
   "first_prompt": "Run the reviews-to-fixes autopilot. My business is <what you sell>. I will paste my reviews.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "category": "market-and-grow",
   "difficulty": "starter",
   "featured": false,
@@ -196,7 +196,7 @@
     },
     {
       "id": "fixes-traced",
-      "check": "Every row in fix-list.md names at least one review number that reports that problem, every problem raised in themes.md has a row, or the file says no problems were found.",
+      "check": "Every row in fix-list.md names at least one review number that reports that problem, or a count of customers given in facts, every problem raised in themes.md has a row, or the file says no problems were found.",
       "how_to_check": "Read each cited review.",
       "kind": "match"
     },
