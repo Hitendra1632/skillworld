@@ -19,7 +19,7 @@ ARROW = '<svg class="arrow" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5
 
 
 def words():
-    return J("site_src/simple.json")["words"]
+    return HP.all_words()
 
 
 def groups(autopilots):
@@ -79,8 +79,6 @@ def all_jobs_body(autopilots, root="../"):
 def job_top(rc, job, root):
     """A job's own page: the card, the whole path, how to start, then an example."""
     x = words()[rc["slug"]]
-    bad = HP.problems(rc["slug"], x, rc)
-    assert not bad, "the wording no longer matches: " + "; ".join(bad)
     paste = open(os.path.join(ROOT, "dist", "portable", rc["slug"], "paste.txt"), encoding="utf-8").read()
     upload = os.path.exists(os.path.join(ROOT, "dist", "portable", rc["slug"], rc["slug"] + ".zip"))
     gets = ", ".join(t[0].lower() + t[1:] if not t.startswith(("AI ", "PDF")) else t for _, _, t in x["gets"])

@@ -173,7 +173,7 @@ def page(title, desc, body, root, path, home=False, scripts=("start.js",)):
     return (f'<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">'
-            f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#35060f">'
+            f'<meta property="og:image" content="{BASE}/share.jpg"><meta property="og:image:alt" content="A fan of job cards, one of them gold: You know what you need. We tell your AI how to do it."><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#35060f">'
             f'<script>{THEME_JS}</script>{fonts_html(root)}<link rel="stylesheet" href="{root}style.css"></head><body{" class=" + Q + "home" + Q if home else ""}>'
             f'<a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{body}</main>{site_footer(root, home)}' + "".join(f'<script src="{root}{s}" defer></script>' for s in scripts) + '</body></html>')
 
@@ -795,6 +795,7 @@ def main():
     shutil.rmtree(SITE, ignore_errors=True)
     for sub in ("downloads/bundles", "downloads/packs", "downloads/autopilots", "downloads/recipes", "downloads/flows", "skills", "autopilots", "recipes", "workflows"): os.makedirs(os.path.join(SITE, sub))
     shutil.copy(os.path.join(SRC, "app.js"), os.path.join(SITE, "app.js"))
+    shutil.copy(os.path.join(SRC, "share.jpg"), os.path.join(SITE, "share.jpg"))
     for f in ("start.js", "find.js"): shutil.copy(os.path.join(SRC, f), os.path.join(SITE, f))
     os.makedirs(os.path.join(SITE, "data")); shutil.copy(os.path.join(SRC, "platforms.json"), os.path.join(SITE, "data", "platforms.json"))
     open(os.path.join(SITE, "style.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + open(os.path.join(SRC, "style.css")).read() + open(os.path.join(SRC, "simple.css")).read() + open(os.path.join(SRC, "home.css")).read())
@@ -1170,6 +1171,8 @@ def main():
     open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     update_readme(readme_blocks(autopilots, secs, paths, flows))
+    todo = sorted(k for k, w in PP.words().items() if w.get("unworded"))
+    if todo: print(f"::warning::{len(todo)} job(s) need plain wording in site_src/simple.json (the page uses the job's own words until then): {', '.join(todo)}")
     print(f"site built: {len(flows)} workflows, {len(autopilots)} autopilots, {len(recs)} skill pages, {nz} zips, {len(bundle_info) + 1} bundles, {len(packs)} packs")
 
 if __name__ == "__main__":

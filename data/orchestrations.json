@@ -21,7 +21,7 @@
    {
     "id": "chatbot-over-my-docs",
     "title": "Answer from documents",
-    "goal": "Feed `app_idea` to audience and docs_folder. Ask for model_choice; never put a key in chat.",
+    "goal": "Feed `app_idea` to audience and docs_folder. Ask for model_choice; never put a key in chat. Save the whole output folder with the documents and answer-prompt.md; chatbot.py needs them.",
     "run": [
      {
       "autopilot": "chatbot-over-my-docs"
@@ -57,7 +57,7 @@
    {
     "id": "build-an-ai-agent",
     "title": "Do one task",
-    "goal": "Ask which one task the app should do beyond answering. Feed that to task. Offer chatbot-over-my-docs/chatbot.py as a read-only tool for looking things up. Ask for access and stack. Skippable if answering is enough.",
+    "goal": "Ask which one task the app should do beyond answering; feed it to task. Copy chatbot.py, its documents and answer-prompt.md beside agent.py as a read-only tool: this is the app folder from now on. Ask for access and stack. Skippable if answering is enough.",
     "run": [
      {
       "autopilot": "build-an-ai-agent"
@@ -93,7 +93,7 @@
    {
     "id": "test-my-ai-app",
     "title": "Test it",
-    "goal": "Test the agent, or chatbot.py if the agent was skipped. Feed its run command to how_to_run and the misses in agent-report.md or eval-report.md to the failure groups. Ask for good_answer and real_questions; label made-up questions as made up.",
+    "goal": "Test the agent, or chatbot.py if the agent was skipped. Feed its run command to how_to_run and the misses in agent-report.md or eval-report.md to the failure groups. Ask for good_answer and real_questions; label made-up questions as made up. After a fix, say the score is on questions the fix has seen.",
     "run": [
      {
       "autopilot": "test-my-ai-app"
@@ -117,9 +117,10 @@
      }
     ],
     "gate": {
-     "ask": "Continue, revise, or skip the next one (protect it)?",
+     "ask": "Continue, fix the app first, revise the test, or skip the next one (protect it)?",
      "options": {
       "continue": "guard-my-ai-agent",
+      "fix the app": "build-an-ai-agent",
       "revise": "test-my-ai-app",
       "skip the next one": "deploy-my-app"
      }
@@ -163,7 +164,7 @@
    {
     "id": "deploy-my-app",
     "title": "Put it online",
-    "goal": "Feed the app folder to project_path and test-my-ai-app/run_tests.py to the checks before deploying. Show what still gets through at the top of guard-my-ai-agent/after.md first. Ask for host. Nothing goes to production without a yes.",
+    "goal": "First, after a yes, apply guard-my-ai-agent/guards.diff to the app folder: until then only the test copy is protected. Show what still gets through in after.md. If the app is only a command, add a small web page with a health address. Feed the app folder to project_path and run_tests.py to the checks. Ask for host. Nothing goes to production without a yes.",
     "run": [
      {
       "autopilot": "deploy-my-app"
@@ -198,7 +199,7 @@
    {
     "id": "cut-my-ai-bill",
     "title": "Cut the bill",
-    "goal": "Only when there is real usage: ask for a usage export or logs and the bill for the same period; without them, stop here and come back later. Feed the app folder to code and test-my-ai-app/run_tests.py to quality.",
+    "goal": "Only when the app calls a paid model and has real usage: ask for a usage export or logs and the bill for the same period; without them, stop and come back later. Feed the app folder to code and test-my-ai-app/run_tests.py to quality.",
     "run": [
      {
       "autopilot": "cut-my-ai-bill"
@@ -284,13 +285,13 @@
    "context-engineering"
   ],
   "judge": "autopilot-judge",
-  "has_example": false,
+  "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/build-an-ai-app-workflow.zip",
-  "bytes": 772761,
-  "sha256": "984c0d474b54e26763dffabadeebb6c6c1e10c0e7159168614edd6ad30aa540a",
+  "bytes": 773277,
+  "sha256": "8ae7e668f187ac61462e4bee9308caa96ea98deba6763517f2bc9019ac5614d3",
   "conductor_zip": "dist/flows/conductors/flow-build-an-ai-app.zip",
-  "conductor_sha256": "f07a7b4d5ac49b8b1d8c95d97c3c52fa3729f7cf763c48d813404f987286480c",
+  "conductor_sha256": "67268eb2dcdd9b0a22c38685ba90b7f1d5474be9fae25c5b80daddf627f56c45",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/build-an-ai-app-workflow.zip"
  },
  {
@@ -2779,7 +2780,7 @@
    "literature-review"
   ],
   "judge": "autopilot-judge",
-  "has_example": false,
+  "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/month-of-content-workflow.zip",
   "bytes": 862081,

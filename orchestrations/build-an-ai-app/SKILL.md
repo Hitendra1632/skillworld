@@ -48,6 +48,7 @@ flowchart TD
   build_an_ai_agent -->|revise| build_an_ai_agent
   build_an_ai_agent -->|skip the next one| guard_my_ai_agent
   test_my_ai_app -->|continue| guard_my_ai_agent
+  test_my_ai_app -->|fix the app| build_an_ai_agent
   test_my_ai_app -->|revise| test_my_ai_app
   test_my_ai_app -->|skip the next one| deploy_my_app
   guard_my_ai_agent -->|continue| deploy_my_app
@@ -63,32 +64,32 @@ flowchart TD
 
 ## Stages
 
-1. **chatbot-over-my-docs: Answer from documents.** Feed `app_idea` to audience and docs_folder. Ask for model_choice; never put a key in chat.
+1. **chatbot-over-my-docs: Answer from documents.** Feed `app_idea` to audience and docs_folder. Ask for model_choice; never put a key in chat. Save the whole output folder with the documents and answer-prompt.md; chatbot.py needs them.
    - run the **Chatbot over my docs** autopilot (skill `autopilot-chatbot-over-my-docs`)
    Save: design.md, eval-set.jsonl, chatbot.py, eval-report.md into `./build-an-ai-app/chatbot-over-my-docs/` (for a repeating or looping stage, `chatbot-over-my-docs-<run number>/`).
    **Judge checks** (`autopilot-judge`, before the gate): `files-saved`: Saved files are not empty. Check it by: Run wc -c. `chatbot-over-my-docs-passed`: Autopilot verdict is PASS. Check it by: Read autopilot-run.json.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (do one task)?" and wait for an answer. continue goes to `build-an-ai-agent`; revise goes to `chatbot-over-my-docs`; skip the next one goes to `test-my-ai-app`.
-2. **build-an-ai-agent: Do one task.** Ask which one task the app should do beyond answering. Feed that to task. Offer chatbot-over-my-docs/chatbot.py as a read-only tool for looking things up. Ask for access and stack. Skippable if answering is enough.
+2. **build-an-ai-agent: Do one task.** Ask which one task the app should do beyond answering; feed it to task. Copy chatbot.py, its documents and answer-prompt.md beside agent.py as a read-only tool: this is the app folder from now on. Ask for access and stack. Skippable if answering is enough.
    - run the **Build an AI agent** autopilot (skill `autopilot-build-an-ai-agent`)
    Save: agent-design.md, tools.md, agent.py, agent-report.md into `./build-an-ai-app/build-an-ai-agent/` (for a repeating or looping stage, `build-an-ai-agent-<run number>/`).
    **Judge checks** (`autopilot-judge`, before the gate): `files-saved`: Saved files are not empty. Check it by: Run wc -c. `build-an-ai-agent-passed`: Autopilot verdict is PASS. Check it by: Read autopilot-run.json.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (test it)?" and wait for an answer. continue goes to `test-my-ai-app`; revise goes to `build-an-ai-agent`; skip the next one goes to `guard-my-ai-agent`.
-3. **test-my-ai-app: Test it.** Test the agent, or chatbot.py if the agent was skipped. Feed its run command to how_to_run and the misses in agent-report.md or eval-report.md to the failure groups. Ask for good_answer and real_questions; label made-up questions as made up.
+3. **test-my-ai-app: Test it.** Test the agent, or chatbot.py if the agent was skipped. Feed its run command to how_to_run and the misses in agent-report.md or eval-report.md to the failure groups. Ask for good_answer and real_questions; label made-up questions as made up. After a fix, say the score is on questions the fix has seen.
    - run the **Test my AI app** autopilot (skill `autopilot-test-my-ai-app`)
    Save: test-set.jsonl, run_tests.py, test-report.md into `./build-an-ai-app/test-my-ai-app/` (for a repeating or looping stage, `test-my-ai-app-<run number>/`).
    **Judge checks** (`autopilot-judge`, before the gate): `files-saved`: Saved files are not empty. Check it by: Run wc -c. `test-my-ai-app-passed`: Autopilot verdict is PASS. Check it by: Read autopilot-run.json.
-   **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (protect it)?" and wait for an answer. continue goes to `guard-my-ai-agent`; revise goes to `test-my-ai-app`; skip the next one goes to `deploy-my-app`.
+   **Gate (after the judge has checked the stage):** ask "Continue, fix the app first, revise the test, or skip the next one (protect it)?" and wait for an answer. continue goes to `guard-my-ai-agent`; fix the app goes to `build-an-ai-agent`; revise goes to `test-my-ai-app`; skip the next one goes to `deploy-my-app`.
 4. **guard-my-ai-agent: Protect it.** Only on a test copy the person owns: ask ownership first. Feed build-an-ai-agent/tools.md to reach and test-my-ai-app/run_tests.py as the normal-use test. With no agent, test chatbot.py for tricks hidden in documents.
    - run the **Guard my AI agent** autopilot (skill `autopilot-guard-my-ai-agent`)
    Save: risk-map.md, guards.diff, after.md into `./build-an-ai-app/guard-my-ai-agent/` (for a repeating or looping stage, `guard-my-ai-agent-<run number>/`).
    **Judge checks** (`autopilot-judge`, before the gate): `files-saved`: Saved files are not empty. Check it by: Run wc -c. `guard-my-ai-agent-passed`: Autopilot verdict is PASS. Check it by: Read autopilot-run.json.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (put it online)?" and wait for an answer. continue goes to `deploy-my-app`; revise goes to `guard-my-ai-agent`; skip the next one goes to `cut-my-ai-bill`.
-5. **deploy-my-app: Put it online.** Feed the app folder to project_path and test-my-ai-app/run_tests.py to the checks before deploying. Show what still gets through at the top of guard-my-ai-agent/after.md first. Ask for host. Nothing goes to production without a yes.
+5. **deploy-my-app: Put it online.** First, after a yes, apply guard-my-ai-agent/guards.diff to the app folder: until then only the test copy is protected. Show what still gets through in after.md. If the app is only a command, add a small web page with a health address. Feed the app folder to project_path and run_tests.py to the checks. Ask for host. Nothing goes to production without a yes.
    - run the **Deploy my app** autopilot (skill `autopilot-deploy-my-app`)
    Save: deploy-config.md, ci.yml, rollback.md into `./build-an-ai-app/deploy-my-app/` (for a repeating or looping stage, `deploy-my-app-<run number>/`).
    **Judge checks** (`autopilot-judge`, before the gate): `files-saved`: Saved files are not empty. Check it by: Run wc -c. `deploy-my-app-passed`: Autopilot verdict is PASS. Check it by: Read autopilot-run.json.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (cut the bill)?" and wait for an answer. continue goes to `cut-my-ai-bill`; revise goes to `deploy-my-app`; skip the next one goes to `END`.
-6. **cut-my-ai-bill: Cut the bill.** Only when there is real usage: ask for a usage export or logs and the bill for the same period; without them, stop here and come back later. Feed the app folder to code and test-my-ai-app/run_tests.py to quality.
+6. **cut-my-ai-bill: Cut the bill.** Only when the app calls a paid model and has real usage: ask for a usage export or logs and the bill for the same period; without them, stop and come back later. Feed the app folder to code and test-my-ai-app/run_tests.py to quality.
    - run the **Cut my AI bill** autopilot (skill `autopilot-cut-my-ai-bill`)
    Save: spend.csv, savings.md into `./build-an-ai-app/cut-my-ai-bill/` (for a repeating or looping stage, `cut-my-ai-bill-<run number>/`).
    **Judge checks** (`autopilot-judge`, before the gate): `files-saved`: Saved files are not empty. Check it by: Run wc -c. `cut-my-ai-bill-passed`: Autopilot verdict is PASS. Check it by: Read autopilot-run.json.

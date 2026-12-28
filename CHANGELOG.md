@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 New website
+
+- New website: choose a job and follow it from start to finish.
+- Four new bigger goals: land a new job, build an AI app, turn one idea into a month of content, and get my home life in order.
+
 ## 2026-12-28
 
 - 6 new skills found upstream

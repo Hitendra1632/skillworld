@@ -4,14 +4,27 @@ The site at https://hitendra1632.github.io/skillworld/ is plain HTML, CSS and Ja
 
 ```
 scripts/build_site.py     reads the data, writes everything into site/
-site_src/style.css        all colours, fonts and layout
-site_src/app.js           search, filters, tabs, copy buttons, dark mode
+scripts/home_page.py      the home page, the cards and drawings, one job from start to finish
+scripts/plain_pages.py    All jobs, every job page, Bigger goals, every goal page
+site_src/simple.json      the plain wording: "words" for jobs, "goals" for bigger goals
+site_src/world.json       which group each kind of job is in (the build stops if one is missing)
+site_src/map.svg          the map on the All jobs page
+site_src/style.css        colours and fonts (first lines), and the older pages
+site_src/home.css         the ruby and gold pages
+site_src/start.js         choosing, copying, filters; find.js is the search
+site_src/app.js           the Browse page and the "For developers" parts
 site_src/install.sh       Claude Code installer (macOS / Linux)
 site_src/install.ps1      Claude Code installer (Windows PowerShell)
 ```
 
 `site/` is not committed. The daily GitHub Action rebuilds it and deploys it to GitHub Pages
 (`.github/workflows/daily-update.yml`), so the site refreshes itself every day.
+
+## Wording for a new job
+
+Add the job to "words" in `site_src/simple.json`. Each line names the part of the job it describes (a question, step, check or file),
+and `tests/test_home.py` fails if they stop matching. Until a job has wording, its page uses the words from its own file, and the build
+prints a warning with its name.
 
 ## Run it locally
 

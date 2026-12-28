@@ -15,6 +15,7 @@ flowchart TD
   build_an_ai_agent -->|revise| build_an_ai_agent
   build_an_ai_agent -->|skip the next one| guard_my_ai_agent
   test_my_ai_app -->|continue| guard_my_ai_agent
+  test_my_ai_app -->|fix the app| build_an_ai_agent
   test_my_ai_app -->|revise| test_my_ai_app
   test_my_ai_app -->|skip the next one| deploy_my_app
   guard_my_ai_agent -->|continue| deploy_my_app

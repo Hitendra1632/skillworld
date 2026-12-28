@@ -332,7 +332,7 @@ details.fold>summary:hover{color:var(--acc-fg)}details.fold[open]>summary{margin
 .app #rgrid .sec{display:none}.app.in-area #rgrid .sec.on,.app.searching #rgrid .sec:not([hidden]){display:block}
 .app.in-area .areas,.app.in-area #home h1,.app.in-area #autopilots .lead,.app.in-area #paths,.app #paths,.app.searching .back{display:none}
 .areas h2{margin:4px 0 12px}
-.ag{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line);--c:var(--gline)}
+.ag{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line);--c:var(--acc)}
 .ag h3{font:700 1.05rem/1.35 var(--sans);color:var(--c);margin:14px 0 0}
 .ag>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
 .area{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--c) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 35%,transparent);color:var(--ink);text-decoration:none}

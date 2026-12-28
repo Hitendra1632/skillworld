@@ -19,7 +19,7 @@ def rd(*p):
 
 
 J = lambda *p: json.loads(rd(*p))
-ALL = J("site_src", "simple.json")["words"]
+ALL = HP.all_words()   # hand-written, or taken from the job itself when it is new or changed
 WORDS = {s: ALL[s] for s in HP.HOME_JOBS}
 GOALS = J("site_src", "simple.json")["goals"]
 JOBS = {r["slug"]: r for r in J("data", "autopilots.json")}
@@ -29,11 +29,10 @@ text = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).
 
 class Wording(unittest.TestCase):
     def test_every_line_names_a_real_part_of_its_job(self):
-        self.assertEqual(set(ALL), set(JOBS), "every job needs plain wording in site_src/simple.json")
         self.assertEqual([p for s, w in ALL.items() for p in HP.problems(s, w, JOBS[s])], [])
         cards = [w["card"] for w in ALL.values()]
         self.assertEqual(len(cards), len(set(cards)), "two jobs share a card name")
-        for s, w in ALL.items(): self.assertIn(w["pic"], HP.PICS, s); self.assertTrue(3 <= len(w["work"]) <= 5, s)
+        for s, w in ALL.items(): self.assertIn(w["pic"], HP.PICS, s); self.assertTrue(2 <= len(w["work"]) <= 5, s)
 
     def test_a_changed_job_is_noticed(self):
         s = "find-a-job"
@@ -41,6 +40,14 @@ class Wording(unittest.TestCase):
                        lambda r: r["done_when"].pop(1), lambda r: r["next"].pop(0), lambda r: r.update(next=[])):
             r = copy.deepcopy(JOBS[s]); change(r)
             self.assertTrue(HP.problems(s, WORDS[s], r))
+
+    def test_a_new_job_still_gets_a_true_and_plain_page(self):
+        """The daily routine adds jobs by itself: wording nobody wrote yet must not stop the site."""
+        self.assertEqual(HP.all_words([dict(JOBS["find-a-job"], slug="brand-new")])["brand-new"]["unworded"], True)
+        for s, r in JOBS.items():
+            w = HP.fallback(r); self.assertEqual(HP.problems(s, w, r), [], s)
+            said = " ".join([w["card"]] + [x[1] for k in ("questions", "work", "checks") for x in w[k]] + [g[2] for g in w["gets"]] + (w["next"] or ["", ""])[1:])
+            self.assertEqual(SP.plain_words(html.escape(said), new=True), [], s)
 
     def test_the_promises_are_in_the_words_people_paste(self):
         for s in ALL:

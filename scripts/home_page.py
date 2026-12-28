@@ -129,6 +129,45 @@ def problems(slug, w, r):
     return [f"{slug}: {p}" for p in out]
 
 
+PLAIN = {"autopilot": "job", "workflow": "plan", "orchestration": "plan", "agent": "helper", "llm": "AI", "prompt": "message", "verifier": "check", "skill": "guide", "judge": "check", "plugin": "add-on",
+         "zip": "file", "powershell": "command line", "start line": "first message", "slash command": "command", "run": "do", "repo": "project", "repository": "project", "catalogue": "list", "terminal": "command line"}
+
+
+def tame(t):
+    """The job's own words, with engineer words swapped for plain ones."""
+    def swap(m):
+        w = m.group(0).lower().replace("plug-in", "plugin"); one = w if w in PLAIN else w[:-1]
+        new = PLAIN.get(one, "job") + ("s" if w != one and one not in ("run", "llm") else "")
+        return new.capitalize() if m.group(0)[0].isupper() else new
+    for rx in (SP.BANNED, SP.BANNED_NEW): t = rx.sub(swap, t)
+    return t
+
+
+def fallback(r):
+    """Wording taken from the job's own file, for a new job nobody has worded yet or one that changed. True, only less polished."""
+    one = lambda t: tame(re.split(r"(?<=[.?!]) ", BP.neutral(t).strip())[0])
+    steps = r["steps"]; pick = steps if len(steps) <= 5 else [steps[round(i * (len(steps) - 1) / 4)] for i in range(5)]
+    name = lambda f: tame(f.strip("/").rsplit(".", 1)[0].replace("-", " ").replace("_", " ").capitalize())
+    nxt = (r.get("next") or [None])[0]
+    titles = {x["slug"]: x["title"] for x in J("data/autopilots.json")}; done = J("site_src/simple.json")["words"]
+    return dict(card=tame(r["title"]), pic="ticks", ask="Help me with this", questions=[[i["name"], one(i["ask"])] for i in r["inputs"][:3]], work=[[[s["id"]], tame(s["plain"])] for s in pick],
+                checks=[[c["id"], one(c["check"])] for c in r["done_when"][:3]], gets=[[f, "sheet" if f.endswith((".csv", ".xlsx")) else "doc", name(f)] for f in r["outputs"][:4]],
+                next=[nxt["autopilot"], done.get(nxt["autopilot"], {}).get("card") or tame(titles[nxt["autopilot"]]), one(nxt["why"])] if nxt else None, asks_first=True, unworded=True)
+
+
+_WORDS = {}
+
+
+def all_words(jobs=None):
+    """{slug: wording}. Hand-written wording is used only while it still matches the job's file."""
+    if jobs is None and _WORDS: return _WORDS
+    mine = J("site_src/simple.json")["words"]; out = {}
+    for r in jobs if jobs is not None else J("data/autopilots.json"):
+        s = r["slug"]; out[s] = mine[s] if s in mine and not problems(s, mine[s], r) else fallback(r)
+    if jobs is None: _WORDS.update(out)
+    return out
+
+
 def first_question(r):
     return BP.neutral(r["inputs"][0]["ask"])
 
@@ -203,11 +242,9 @@ def goal_line(f, g, root="", who=""):
 
 
 def home_body(autopilots, flows, summary):
-    data = J("site_src/simple.json"); words, goals = data["words"], data["goals"]
+    data = J("site_src/simple.json"); words, goals = all_words(), data["goals"]
     have = {r["slug"]: r for r in autopilots}; fl = {f["slug"]: f for f in flows}
     js = [s for s in HOME_JOBS if s in have]
-    bad = [p for s in js for p in problems(s, words[s], have[s])]
-    assert not bad, "the home page wording no longer matches: " + "; ".join(bad)
     n_jobs, n_goals = len(autopilots), len(flows)
     paste = lambda s: open(os.path.join(ROOT, "dist", "portable", s, "paste.txt"), encoding="utf-8").read()
     cards = "".join(f'<button type="button" class="card" data-job="{s}" aria-pressed="{"true" if i == 0 else "false"}" style="--i:{i}"><svg class="fr" stroke="url(#fr)" aria-hidden="true"><use href="#frame"/></svg>'

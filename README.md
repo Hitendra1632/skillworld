@@ -1,5 +1,7 @@
 # 🌍 skillworld
 
+[![A fan of job cards, one of them gold](site_src/share.jpg)](https://hitendra1632.github.io/skillworld/)
+
 **World's best skills. Updated every day.**
 
 **One file for everything:** [download skillworld once](https://hitendra1632.github.io/skillworld/get/), add it to your AI and say what you need.
@@ -7,9 +9,7 @@ It gets the right job from here and does it with you. In apps that cannot open l
 
 **Skills are tools. Autopilots do the job.**
 
-### 👉 [**Pick a job and get it done: the autopilots**](https://hitendra1632.github.io/skillworld/#autopilots)
-
-[![The skillworld website](docs/site-preview.png)](https://hitendra1632.github.io/skillworld/)
+### 👉 [**Pick a job and get it done: the autopilots**](https://hitendra1632.github.io/skillworld/jobs/)
 
 An autopilot is one free pack that runs a whole job in Claude, from rough idea to finished files, using the right skills in the right order. An independent judge then checks the job is really done. Every autopilot has a worked example you can read first. Everything is free, and nothing is tracked.
 
@@ -23,7 +23,7 @@ An autopilot is one free pack that runs a whole job in Claude, from rough idea t
 
 ## How autopilots work
 
-1. **Pick one.** Choose the job on the [website](https://hitendra1632.github.io/skillworld/#autopilots), add the autopilot once, and start it with one line, for example `/autopilot launch-a-product`.
+1. **Pick one.** Choose the job on the [website](https://hitendra1632.github.io/skillworld/jobs/), add the autopilot once, and start it with one line, for example `/autopilot launch-a-product`.
 2. **It asks what you can connect (optional), so it uses your real data.** Say skip and it works from what you paste or attach.
 3. **It runs, and a judge checks it.** Claude runs the skills in order and saves your files. Then a separate judge tests every "done when" check with evidence from the files. Anything that fails is rerun (up to two times), and you are asked: "Is this what you wanted?"
 4. **Failures make it better.** If a job still fails, you can choose to send a short report with nothing private in it (`SKILLWORLD_ISSUES=never` turns this off). When three or more people hit the same failure, a draft fix is proposed, and the owner reviews and merges every change.
@@ -224,7 +224,7 @@ Data and ML, law and money, science and research and build games and robots.
 | [Test my AI app](https://hitendra1632.github.io/skillworld/autopilots/test-my-ai-app/) | developer | Find out how often your AI app is right, and get a test you can repeat after every change. | evaluation-methodology, eval-harness-first | `/autopilot test-my-ai-app` | No reports yet |
 <!-- END autopilots -->
 
-Install one in Claude Code with `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --autopilot <name>` (e.g. `--autopilot launch-a-product`), then start it with `/autopilot <name>`. In the Claude app, download it from its page on the website. The live list is on the [website](https://hitendra1632.github.io/skillworld/#autopilots).
+Install one in Claude Code with `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --autopilot <name>` (e.g. `--autopilot launch-a-product`), then start it with `/autopilot <name>`. In the Claude app, download it from its page on the website. The live list is on the [website](https://hitendra1632.github.io/skillworld/jobs/).
 
 ### Paths
 

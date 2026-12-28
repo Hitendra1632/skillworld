@@ -1,0 +1,38 @@
+name: Test and deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Booking tasks (must all pass)
+        run: |
+          python3 run_tasks.py | tee tasks.txt
+          grep -q "Missed: none" tasks.txt
+      - name: Question test (fails below 80 percent)
+        run: python3 tests/run_tests.py --app . --bar 80
+      - name: The page starts and is healthy
+        run: |
+          python3 server.py &
+          sleep 2
+          curl --fail http://127.0.0.1:8080/health
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production   # set "Required reviewers" on this environment: that is the manual yes
+    concurrency: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --remote-only --build-arg APP_VERSION=${{ github.sha }}
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
