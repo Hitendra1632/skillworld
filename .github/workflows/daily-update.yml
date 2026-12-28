@@ -56,6 +56,7 @@ jobs:
           python3 tests/test_run_events.py
           python3 tests/test_commit_update.py
           python3 tests/test_master.py
+          python3 tests/test_samples.py
         continue-on-error: true
 
       - name: Make sure the issue labels exist (autopilot failure reports, feedback and review)

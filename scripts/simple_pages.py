@@ -190,12 +190,30 @@ NEEDS_NOTE = {"make-a-documentary": "Making the film needs a computer with Pytho
 
 
 def sample_film(slug, root):
-    """A short finished film with its picture credits beside it, when docs/samples/ has one. Silent: the draft voice is not for publishing."""
+    """A short finished film with its picture credits beside it, when docs/samples/ has one."""
     if not os.path.exists(os.path.join(root, "docs", "samples", slug + ".mp4")): return ""
     rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in open(os.path.join(root, "autopilots", slug, "examples", "credits.md"), encoding="utf-8") if l.startswith("| P")]
     lis = "".join(f'<li><a href="{E(r[-1])}">{E(r[1])}</a>: {E(r[2])} ({E(r[3])})</li>' for r in rows)
     return (f'<div class="sample"><h2>A finished example film</h2><video controls preload="none" playsinline poster="sample.jpg" src="sample.mp4"></video>'
-            f'<p class="note">Made by this job from a made-up request. Shown without sound, with captions. Pictures:</p><ul>{lis}</ul></div>')
+            f'<p class="note">Made by this job from a made-up request. The voice is computer-generated. Pictures:</p><ul>{lis}</ul><p><a href="../../samples/">See more sample videos</a></p></div>')
+
+
+def samples_body():
+    """Short videos made with skillworld's film skill: each with what it is, its pictures and its sources."""
+    cards = ""
+    for v in J("site_src/videos.json"):
+        pics = "".join("<li>" + (f'<a class="ui" href="{E(x["url"])}">{E(x["text"])}</a>' if x.get("url") else f'<span class="ui">{E(x["text"])}</span>') + "</li>" for x in v["pictures"])
+        srcs = "".join(f'<li><a class="ui" href="{E(u)}">{E(u.split("//", 1)[1].split("/")[0].removeprefix("www."))}</a></li>' for u in v["sources"])
+        cards += (f'<article class="vid" id="{v["slug"]}"><video controls preload="none" playsinline poster="{v["slug"]}.jpg" src="{v["slug"]}.mp4" aria-label="{E(v["title"])}"></video>'
+                  f'<h2><span class="ui">{E(v["title"])}</span></h2><p class="kind"><span class="ui">{E(v["kind"])}</span>, {v["seconds"]} seconds</p>'
+                  f'<p><span class="ui">{E(v["about"])}</span></p>'
+                  f'<details><summary>Pictures and sources</summary><ul>{pics}</ul><p>Facts from:</p><ul>{srcs}</ul></details></article>')
+    return ('<div class="samples"><h1 class="plainh1">Sample videos</h1>'
+            '<p class="sub">Upright videos made by AI with skillworld. The voices are computer-generated, and every picture is free to use or drawn for the video.</p>'
+            '<p><a class="b" href="../autopilots/make-a-documentary/">Make your own</a></p>'
+            f'<div class="vids">{cards}</div>'
+            '<p>Made with the <a class="ui" href="../skills/cinematic-film/">cinematic-film skill</a>, which the <a href="../autopilots/make-a-documentary/">Make a documentary</a> job uses. '
+            'Making a film needs a computer with Python and ffmpeg (free programs that draw and save video).</p></div>')
 
 
 def job_example(rc, job, root):

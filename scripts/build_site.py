@@ -165,7 +165,7 @@ def site_header(root, path):
 
 def site_footer(root):
     return ('<footer class="p"><div class="row"><p>skillworld is free. Every skill keeps its author’s name and licence.<br>'
-            f'<span id="foot">{E(FOOT.split(" · ")[0])}</span> · <button id="theme" type="button">Light or dark</button></p>'
+            f'<span id="foot">{E(FOOT.split(" · ")[0])}</span> · <a href="{root}samples/">Sample videos</a> · <button id="theme" type="button">Light or dark</button></p>'
             f'<p><b>For developers:</b> <a href="{root}browse.html#browse">all {N_SKILLS} skills and scores</a> · <a href="{REPO}/blob/main/METHODOLOGY.md">how we score</a> · <a href="{REPO}">GitHub</a></p></div></footer>')
 
 def page(title, desc, body, root, path, scripts=("app.js", "start.js"), plain=False, dev=False):
@@ -178,6 +178,8 @@ def page(title, desc, body, root, path, scripts=("app.js", "start.js"), plain=Fa
             f'<meta property="og:image" content="{BASE}/share.jpg"><meta property="og:image:alt" content="Say what you need done. Your AI gets the best way to do it."><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fbf9f6">'
             f'<script>{THEME_JS}</script>{fonts_html(root)}<link rel="stylesheet" href="{root}{"plain" if plain and not dev else "style"}.css"></head><body{" class=" + Q + "plain" + Q if plain else ""}>'
             f'<a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{body}</main>{site_footer(root)}' + "".join(f'<script src="{root}{s}" defer></script>' for s in scripts) + '</body></html>')
+
+SAMPLES_LINK = '<p class="note"><a href="{root}samples/">Watch videos made with this skill</a></p>'
 
 # ---------- install block ----------
 def mock(kind, nm="skill-name"):
@@ -1000,6 +1002,14 @@ def main():
     start = HP.home_body(autopilots, flows, summary, PP.groups(autopilots), PP.search_data(autopilots), PP.goal_words)
     bad = SP.plain_words(HP.without_story(start), new=True)
     assert not bad, f"engineer words on the home page: {bad}"
+    shown = SP.samples_body()
+    bad = SP.plain_words(shown, new=True)
+    assert not bad, f"engineer words on /samples/: {bad}"
+    os.makedirs(os.path.join(SITE, "samples"))
+    for v in J("site_src/videos.json"):
+        for ext in ("mp4", "jpg"):
+            shutil.copy(os.path.join(ROOT, "docs", "samples", "videos", f'{v["slug"]}.{ext}'), os.path.join(SITE, "samples"))
+    open(os.path.join(SITE, "samples", "index.html"), "w").write(page("Sample videos · skillworld", "Short videos made by AI with skillworld, with their pictures and sources.", shown, "../", "samples/", plain=True, scripts=()))
     one = SP.get_body()
     bad = SP.plain_words(one.split('<details class="more dev">')[0], new=True)
     assert not bad, f"engineer words on the one-file page: {bad}"
@@ -1033,7 +1043,7 @@ def main():
         badges = ('<span class="hot">New this week</span>' if r["new"] else "") + f'<span>{E(r["vtitle"])}</span><span class="hot">#{r["rank"]} in {E(r["vtitle"])}</span><span>Score {r["score"]:g}/100</span><span>{E(s["license"] or "See source")}</span><span>★ {stars_fmt(s["stars"])}</span>' + ('<span class="hot">Top pick</span>' if s.get("pinned") else "")
         body = f'''<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}browse.html#browse">{E(r["vtitle"])}</a> / {E(r["name"])}</p>
 <div class="sp-head"><h1>{E(r["name"])}</h1><p class="lead">{E(r["summary"])}</p><div class="badges">{badges}</div></div>
-<div class="getbox" id="get"><h2>Get this skill</h2>{install_block(r, root=root)}</div>
+<div class="getbox" id="get"><h2>Get this skill</h2>{install_block(r, root=root)}</div>{SAMPLES_LINK.format(root=root) if r["slug"] == "cinematic-film" else ""}
 <div class="sp-grid"><div><h2 style="font-size:1.7rem">What it’s good for</h2><ul class="good">{"".join(f"<li>{E(g)}</li>" for g in good)}</ul>
 <p><b>Best for:</b> {E(c["who_its_for"])}<br><b>You get:</b> {E(c["you_get"])}</p><p><b>Try this in Claude:</b></p><pre class="try">{E(c["try_this"])}</pre>
 <button class="btn ghost" type="button" data-copy="{E(c["try_this"])}">{I_COPY}<span>Copy prompt</span></button>

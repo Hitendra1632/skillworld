@@ -115,3 +115,10 @@ html:not(.js) .js-only{display:none!important}.js .nojs{display:none!important}
 .plain .start h2{margin-top:44px;font-size:32px}.plain .start summary{display:flex;align-items:center;min-height:44px}.plain .start .more{text-align:left}.start .back a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:640px){.plain .support td,.plain .support th{padding:10px 12px}}
 pre.try{overflow-wrap:anywhere}
+
+/* sample videos: upright, side by side on a wide screen, one under another on a phone */
+.samples{max-width:1120px;margin:0 auto;padding:10px 24px 40px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:30px 22px;margin:26px 0}
+.vid video{width:100%;max-width:340px;height:auto;aspect-ratio:9/16;background:var(--ink);border-radius:12px;display:block}
+.vid h2{font-size:22px;margin:12px 0 2px}.vid p{margin:0 0 6px}.vid .kind{color:var(--mut);font-size:16px}
+.vid summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.vid li{overflow-wrap:anywhere;font-size:15px}
