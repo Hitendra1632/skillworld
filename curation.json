@@ -58,7 +58,8 @@
     "lucasmarkes/hairline::hairline-create": "design-frontend",
     "HKUDS/Vibe-Trading::dividend-analysis": "finance-legal",
     "android/skills::projected-hardware": "mobile",
-    "alirezarezvani/claude-skills::agent-designer": "agents-skills"
+    "alirezarezvani/claude-skills::agent-designer": "agents-skills",
+    "Moh4696/cinematic-skill::cinematic-film": "media"
   },
   "exclude": {
     "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -213,9 +214,11 @@
     "coreyhaines31/marketingskills::pricing",
     "coreyhaines31/marketingskills::social",
     "affaan-m/ECC::prompt-caching-strategy",
-    "alirezarezvani/claude-skills::agent-designer"
+    "alirezarezvani/claude-skills::agent-designer",
+    "Moh4696/cinematic-skill::cinematic-film"
   ],
   "extra_triggers": {
+    "make-a-documentary": ["make a documentary about", "turn a true story into a film"],
     "build-an-ai-agent": ["build me an ai agent", "make an agent that does a task for me"],
     "test-my-ai-app": ["is my chatbot any good", "how often is my ai app right"],
     "cut-my-ai-bill": ["my openai bill is too high", "cut my llm costs"],
@@ -432,6 +435,7 @@
     "coreyhaines31/marketingskills::pricing": "Used by an autopilot or workflow; pinned so the marketing cap cannot cut it.",
     "coreyhaines31/marketingskills::social": "Used by an autopilot or workflow; pinned so the marketing cap cannot cut it.",
     "affaan-m/ECC::prompt-caching-strategy": "Added 2026-12-28 for the cut-my-ai-bill autopilot: over the bar, but its category was full. data-ai went from 25 to 26 so nothing is pushed out.",
-    "alirezarezvani/claude-skills::agent-designer": "Added 2026-12-28 for the build-an-ai-agent autopilot: over the bar, but filed under design by mistake and cut. Moved to agents-skills, which went from 15 to 16. Its three scripts only read their input and write their output."
+    "alirezarezvani/claude-skills::agent-designer": "Added 2026-12-28 for the build-an-ai-agent autopilot: over the bar, but filed under design by mistake and cut. Moved to agents-skills, which went from 15 to 16. Its three scripts only read their input and write their output.",
+    "Moh4696/cinematic-skill::cinematic-film": "Added 2026-12-28 for the make-a-documentary autopilot, after its two test films rendered. media went from 20 to 21 so repo-launch-video, which launch-video falls back on, stays. Its scripts download only pictures, fonts and map outlines; its installer is not vendored."
   }
 }

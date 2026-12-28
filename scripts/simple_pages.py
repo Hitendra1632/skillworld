@@ -178,12 +178,26 @@ def examples(slug, outputs):
     d = os.path.join(ROOT, "autopilots", slug, "examples")
     if not os.path.isdir(d): return []
     have = [f for f in os.listdir(d) if f not in ("input.md", "RUN-NOTES.md") and not f.endswith(".html") and os.path.isfile(os.path.join(d, f))]
-    have.sort(key=lambda f: (next((i for i, o in enumerate(outputs) if f.startswith(o.rsplit(".", 1)[0])), 99), f))
+    have.sort(key=lambda f: (f.endswith(".json"), next((i for i, o in enumerate(outputs) if f.startswith(o.rsplit(".", 1)[0])), 99), f))
     out = []
     for f in have[:3]:
         lines = [re.sub(r"[#*_`>]", "", l).strip().strip("|").replace("|", " · ").strip() for l in open(os.path.join(d, f), encoding="utf-8", errors="replace")]
         out.append((f, [l for l in lines if l and set(l) - set("-: ·") and not BANNED.search(l) and not l.startswith("(")][:6]))
     return out
+
+
+# said on the page itself, for jobs that need more than a chat window
+NEEDS_NOTE = {"make-a-documentary": "Making the film needs a computer with Python and ffmpeg (free programs that draw and save video). "
+                                    "In ChatGPT or Gemini you get the script, the timing table, the picture list and the credits, not a film."}
+
+
+def sample_film(slug, root):
+    """A short finished film with its picture credits beside it, when docs/samples/ has one. Silent: the draft voice is not for publishing."""
+    if not os.path.exists(os.path.join(root, "docs", "samples", slug + ".mp4")): return ""
+    rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in open(os.path.join(root, "autopilots", slug, "examples", "credits.md"), encoding="utf-8") if l.startswith("| P")]
+    lis = "".join(f'<li><a href="{E(r[-1])}">{E(r[1])}</a>: {E(r[2])} ({E(r[3])})</li>' for r in rows)
+    return (f'<div class="sample"><h2>A finished example film</h2><video controls preload="none" playsinline poster="sample.jpg" src="sample.mp4"></video>'
+            f'<p class="note">Made by this autopilot from a made-up request. Shown without sound, with captions. Pictures:</p><ul>{lis}</ul></div>')
 
 
 def autopilot_top(rc, job, root):
@@ -199,6 +213,8 @@ def autopilot_top(rc, job, root):
         what += '<p><a href="example.html">Open the finished example page</a></p>'
     if os.path.exists(os.path.join(ROOT, "viewer", "samples", rc["slug"] + ".jsonl")):
         what += f'<p><a href="{root}watch/?sample={rc["slug"]}">Watch a sample of it working</a></p>'
+    if rc["slug"] in NEEDS_NOTE: what = f'<p class="note"><b>{E(NEEDS_NOTE[rc["slug"]])}</b></p>' + what
+    what += sample_film(rc["slug"], ROOT)
     title = job["button"] if BANNED.search(rc["title"]) else rc["title"]
     upload = os.path.exists(os.path.join(ROOT, "dist", "portable", rc["slug"], rc["slug"] + ".zip"))
     return (f'<h1>{E(title)}</h1><p class="lead">{E(job["sentence"])}</p>'

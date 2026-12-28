@@ -44,3 +44,5 @@ kbd{font:600 1rem Inter,system-ui,sans-serif;background:var(--tint);border:1px s
 .previews figure{max-height:250px;overflow:hidden;-webkit-mask-image:linear-gradient(black 70%,transparent);mask-image:linear-gradient(black 70%,transparent)}
 .previews figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.previews em{margin:0;font-size:.8rem;font-weight:500}
 .find input,.start textarea{border-color:var(--field)}
+.sample video{width:100%;max-width:640px;height:auto;aspect-ratio:16/9;background:var(--code-bg);border-radius:14px}
+.sample li{overflow-wrap:anywhere}

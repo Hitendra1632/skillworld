@@ -1072,6 +1072,9 @@ def main():
         d = os.path.join(SITE, "autopilots", rc["slug"]); os.makedirs(d)
         page_ = os.path.join(exd, "launch.html")
         if os.path.exists(page_): shutil.copy(page_, os.path.join(d, "example.html"))
+        for ext in ("mp4", "jpg"):
+            film = os.path.join(ROOT, "docs", "samples", f'{rc["slug"]}.{ext}')
+            if os.path.exists(film): shutil.copy(film, os.path.join(d, f"sample.{ext}"))
         open(os.path.join(d, "index.html"), "w").write(page(f'{rc["title"]} autopilot · skillworld', rc["one_liner"], body, root, f'autopilots/{rc["slug"]}/'))
 
     # --- section pages ---
