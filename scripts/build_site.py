@@ -10,6 +10,7 @@ import ast, datetime as dt, difflib, fnmatch, glob, hashlib, html, json, os, re,
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import home_page as HP  # noqa: E402
+import plain_pages as PP  # noqa: E402
 import simple_pages as SP  # noqa: E402
 SITE = os.path.join(ROOT, "site")
 SRC = os.path.join(ROOT, "site_src")
@@ -154,9 +155,9 @@ def views_nav(root, path):
 
 def site_header(root, path):
     """The same four links on every page."""
-    here = "" if not path else {"autopilots": "jobs", "workflows": "goals"}.get(path.split("/")[0], "none")
+    here = "" if not path else {"autopilots": "jobs", "jobs": "jobs", "workflows": "goals", "goals": "goals"}.get(path.split("/")[0], "none")
     links = "".join(f'<a href="{root}{h}"{" aria-current=" + Q + "page" + Q if k == here else ""}>{t}</a>' for k, h, t in
-                    (("", "" if root else "./", "Home"), ("jobs", "browse.html#autopilots", "All jobs"), ("goals", "browse.html#workflows", "Bigger goals"), ("watch", "watch/", "Watch it")))
+                    (("", "" if root else "./", "Home"), ("jobs", "jobs/", "All jobs"), ("goals", "goals/", "Bigger goals"), ("watch", "watch/", "Watch it")))
     return f'<header class="site"><div class="row"><a class="word" href="{root or "./"}">skillworld</a><nav aria-label="Main">{links}</nav></div><div class="rule"></div></header>'
 
 def site_footer(root, home=False):
@@ -164,15 +165,17 @@ def site_footer(root, home=False):
             f'<small id="foot">{E(FOOT.split(" · ")[0] if home else FOOT)}</small></p><div class="links"><a href="{REPO}">See it on GitHub</a><a href="{root}get/">One file for every job</a><a href="{root}browse.html">For developers</a>'
             '<button id="theme" type="button">Light or dark</button></div></div></footer>')
 
-def page(title, desc, body, root, path, home=False):
+def page(title, desc, body, root, path, home=False, scripts=("start.js",)):
+    """home=True is the ruby and gold layout: the page starts under the header, and only names the scripts it needs."""
     canon = f"{BASE}/{path}"
-    nav = site_header(root, path) + ("" if home else views_nav(root, path))
+    nav = site_header(root, path) + (views_nav(root, path) if path == "browse.html" or path.startswith("skills/") else "")
+    if not home: scripts = ("app.js", "start.js")
     return (f'<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">'
             f'<meta name="twitter:card" content="summary"><meta name="theme-color" content="#35060f">'
             f'<script>{THEME_JS}</script>{fonts_html(root)}<link rel="stylesheet" href="{root}style.css"></head><body{" class=" + Q + "home" + Q if home else ""}>'
-            f'<a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{body}</main>{site_footer(root, home)}' + ('' if home else f'<script src="{root}app.js" defer></script>') + f'<script src="{root}start.js" defer></script></body></html>')
+            f'<a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{body}</main>{site_footer(root, home)}' + "".join(f'<script src="{root}{s}" defer></script>' for s in scripts) + '</body></html>')
 
 # ---------- install block ----------
 def mock(kind, nm="skill-name"):
@@ -792,7 +795,7 @@ def main():
     shutil.rmtree(SITE, ignore_errors=True)
     for sub in ("downloads/bundles", "downloads/packs", "downloads/autopilots", "downloads/recipes", "downloads/flows", "skills", "autopilots", "recipes", "workflows"): os.makedirs(os.path.join(SITE, sub))
     shutil.copy(os.path.join(SRC, "app.js"), os.path.join(SITE, "app.js"))
-    shutil.copy(os.path.join(SRC, "start.js"), os.path.join(SITE, "start.js"))
+    for f in ("start.js", "find.js"): shutil.copy(os.path.join(SRC, f), os.path.join(SITE, f))
     os.makedirs(os.path.join(SITE, "data")); shutil.copy(os.path.join(SRC, "platforms.json"), os.path.join(SITE, "data", "platforms.json"))
     open(os.path.join(SITE, "style.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + open(os.path.join(SRC, "style.css")).read() + open(os.path.join(SRC, "simple.css")).read() + open(os.path.join(SRC, "home.css")).read())
     shutil.copytree(os.path.join(SRC, "fonts"), os.path.join(SITE, "fonts"))
@@ -993,11 +996,17 @@ def main():
     bad = SP.plain_words(start, new=True)
     assert not bad, f"engineer words on the home page: {bad}"
     one = SP.get_body()
-    bad = SP.plain_words(one.split('<details class="more dev">')[0])
+    bad = SP.plain_words(one.split('<details class="more dev">')[0], new=True)
     assert not bad, f"engineer words on the one-file page: {bad}"
     os.makedirs(os.path.join(SITE, "get"))
     open(os.path.join(SITE, "get", "index.html"), "w").write(page("Get everything in one file · skillworld", "One download for every job: say what you need and your AI gets the right one.", one, "../", "get/"))
     open(os.path.join(SITE, "index.html"), "w").write(page("skillworld: choose a job, and your AI gets the exact steps", "Choose a job. Your AI gets the exact steps, asks you simple questions, does the work, checks it, and leaves the decisions to you. Free.", start, "", "", home=True))
+    for rel, title, desc, html_ in (("jobs", f"All {len(autopilots)} jobs · skillworld", "Find the job you want done, on a map or in your own words. Your AI gets the exact steps.", PP.all_jobs_body(autopilots)),
+                                    ("goals", f"{len(flows)} bigger goals · skillworld", "Jobs joined in the right order, from the first step to the last. You decide before it goes on.", PP.goals_body(flows))):
+        bad = SP.plain_words(html_, new=True)
+        assert not bad, f"engineer words on /{rel}/: {bad}"
+        os.makedirs(os.path.join(SITE, rel))
+        open(os.path.join(SITE, rel, "index.html"), "w").write(page(title, desc, html_, "../", rel + "/", home=True, scripts=("find.js", "start.js") if rel == "jobs" else ("start.js",)))
 
     in_autopilots = {}
     for rc in autopilots:
@@ -1076,20 +1085,18 @@ def main():
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">How did it go?</h3><p class="note"><a href="{REPO}/issues/new?template=autopilot-feedback.yml">Tell us how it went</a> · <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a></p></div></aside></div>
 {ex_h}<p class="note" style="margin:30px 0 60px">Want suggestions like this automatically? <a href="{root}browse.html#scout">Get Skill Scout</a>.</p></div>"""
         job = every_job[rc["slug"]]
-        top = SP.autopilot_top(rc, job, root)
-        bad = SP.plain_words(top)
+        top = PP.job_top(rc, job, root)
+        bad = SP.plain_words(top, new=True)
         assert not bad, f"engineer words at the top of {rc['slug']}: {bad}"
-        a_, b_ = body.index('<div class="sp-head">'), body.index('<div class="sp-grid">')
-        dev = body[a_:b_].replace(f'<h1>{E(rc["title"])}</h1>', "")
-        body = (body[:a_] + f'<div class="simple"><!--top-->{top}<!--/top--></div>'
-                + body[b_:].replace('<p class="note" style="margin:30px 0 60px">', f'<details class="more dev"><summary>For developers</summary>{dev}</details><p class="note" style="margin:30px 0 60px">'))
+        body = (f'<!--top-->{top}<!--/top--><section class="devpart"><div class="in"><details class="more dev"><summary>For developers</summary>'
+                + body.replace(f'<h1>{E(rc["title"])}</h1>', f'<h2>{E(rc["title"])}</h2>') + '</details></div></section>')
         d = os.path.join(SITE, "autopilots", rc["slug"]); os.makedirs(d)
         page_ = os.path.join(exd, "launch.html")
         if os.path.exists(page_): shutil.copy(page_, os.path.join(d, "example.html"))
         for ext in ("mp4", "jpg"):
             film = os.path.join(ROOT, "docs", "samples", f'{rc["slug"]}.{ext}')
             if os.path.exists(film): shutil.copy(film, os.path.join(d, f"sample.{ext}"))
-        open(os.path.join(d, "index.html"), "w").write(page(f'{rc["title"]} autopilot · skillworld', rc["one_liner"], body, root, f'autopilots/{rc["slug"]}/'))
+        open(os.path.join(d, "index.html"), "w").write(page(f'{PP.words()[rc["slug"]]["card"]} · skillworld', rc["one_liner"], body, root, f'autopilots/{rc["slug"]}/', home=True, scripts=("app.js", "start.js")))
 
     # --- section pages ---
     for sid, title, helptxt, rs in secs:
@@ -1103,6 +1110,7 @@ def main():
         open(os.path.join(d, "index.html"), "w").write(page(f"{title} autopilots · skillworld", helptxt, body, root, f"autopilots/{sid}/"))
 
     # --- workflow pages ---
+    goal_names = J("site_src/simple.json")["goals"]
     for f in flows:
         root = "../../"
         def it_h(it):
@@ -1137,8 +1145,13 @@ def main():
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">Skills inside</h3><ul class="news">{credits}</ul><p class="note">Each keeps its own licence. Credit goes to its authors.</p></div>
 <div class="panel-box" style="margin-top:18px"><h3 style="font-size:1.4rem">How far did you get?</h3><p class="note"><a href="{REPO}/issues/new?template=workflow-feedback.yml">Tell us where it worked or broke</a></p></div></aside></div>
 {ex_h}<p class="note" style="margin:30px 0 60px">Want suggestions like this automatically? <a href="{root}browse.html#scout">Get Skill Scout</a>.</p></div>"""
+        top = PP.goal_top(f, root)
+        bad = SP.plain_words(top, new=True)
+        assert not bad, f"engineer words at the top of {f['slug']}: {bad}"
+        body = (f'<!--top-->{top}<!--/top--><section class="devpart"><div class="in"><details class="more dev"><summary>For developers</summary>'
+                + body.replace(f'<h1>{E(f["title"])}</h1>', f'<h2>{E(f["title"])}</h2>') + '</details></div></section>')
         d = os.path.join(SITE, "workflows", f["slug"]); os.makedirs(d)
-        open(os.path.join(d, "index.html"), "w").write(page(f'{f["title"]} workflow · skillworld', f["one_liner"], body, root, f'workflows/{f["slug"]}/'))
+        open(os.path.join(d, "index.html"), "w").write(page(f'{goal_names[f["slug"]]["heading"]} · skillworld', f["one_liner"], body, root, f'workflows/{f["slug"]}/', home=True, scripts=("app.js", "start.js")))
 
     # --- old URLs: /recipes/... redirects to /autopilots/... (static pages, no JavaScript needed) ---
     def redirect_page(rel_new, abs_new):
@@ -1153,7 +1166,7 @@ def main():
         open(os.path.join(d, "index.html"), "w").write(redirect_page(rel_new, abs_new))
 
     # --- sitemap / robots ---
-    urls = [f"{BASE}/", f"{BASE}/browse.html"] + [f'{BASE}/autopilots/{x["slug"]}/' for x in autopilots] + [f'{BASE}/autopilots/{x[0]}/' for x in secs] + [f'{BASE}/workflows/{x["slug"]}/' for x in flows] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
+    urls = [f"{BASE}/", f"{BASE}/jobs/", f"{BASE}/goals/", f"{BASE}/browse.html"] + [f'{BASE}/autopilots/{x["slug"]}/' for x in autopilots] + [f'{BASE}/autopilots/{x[0]}/' for x in secs] + [f'{BASE}/workflows/{x["slug"]}/' for x in flows] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
     open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     update_readme(readme_blocks(autopilots, secs, paths, flows))

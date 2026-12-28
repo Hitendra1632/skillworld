@@ -195,30 +195,22 @@ def sample_film(slug, root):
     rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in open(os.path.join(root, "autopilots", slug, "examples", "credits.md"), encoding="utf-8") if l.startswith("| P")]
     lis = "".join(f'<li><a href="{E(r[-1])}">{E(r[1])}</a>: {E(r[2])} ({E(r[3])})</li>' for r in rows)
     return (f'<div class="sample"><h2>A finished example film</h2><video controls preload="none" playsinline poster="sample.jpg" src="sample.mp4"></video>'
-            f'<p class="note">Made by this autopilot from a made-up request. Shown without sound, with captions. Pictures:</p><ul>{lis}</ul></div>')
+            f'<p class="note">Made by this job from a made-up request. Shown without sound, with captions. Pictures:</p><ul>{lis}</ul></div>')
 
 
-def autopilot_top(rc, job, root):
-    """One sentence, how it moves, what you get, a replay and the button."""
-    n = sum(1 for i in rc["inputs"] if i["required"])
-    boxes = [f"You answer {n} question{'' if n == 1 else 's'}", "AI does the work", "You check it", "You get your files"]
-    flow = '<ol class="four">' + "".join(f"<li>{E(b)}</li>" for b in boxes) + "</ol>"
-    prev = "".join(f'<figure><figcaption><span class="ui">{E(f)}</span> <em>Example</em></figcaption>' + "".join(f"<p>{E(l)}</p>" for l in ls) + "</figure>" for f, ls in examples(rc["slug"], rc["outputs"]))
-    chat = "".join(f'<li class="{w}"><span>{"AI" if w == "ai" else "You"}:</span> {E(t)}</li>' for w, t in job["replay"])
-    what = f'<h2>What you get</h2><div class="previews">{prev}</div>' if prev else (
-        '<h2>What you get</h2><ul>' + "".join(f'<li><span class="ui">{E(o)}</span></li>' for o in rc["outputs"]) + "</ul>")
+def job_example(rc, job, root):
+    """A real made-up run of this job: the first lines of its files, how the talk goes, and where it was tried."""
+    prev = "".join(f'<figure><figcaption><span class="ui">{E(f)}</span> <em>Example</em></figcaption>' + "".join(f'<p><span class="ui">{E(l)}</span></p>' for l in ls) + "</figure>" for f, ls in examples(rc["slug"], rc["outputs"]))
+    chat = "".join(f'<li class="{w}"><b>{"AI" if w == "ai" else "You"}:</b> <span class="ui">{E(t)}</span></li>' for w, t in job["replay"])
+    what = f'<h2>What you get</h2><p class="big">The first lines of a made-up example.</p><div class="previews">{prev}</div>' if prev else (
+        '<h2>What you get</h2><p class="big">Example names of the files.</p><ul>' + "".join(f'<li><span class="ui">{E(o)}</span></li>' for o in rc["outputs"]) + "</ul>")
     if os.path.exists(os.path.join(ROOT, "autopilots", rc["slug"], "examples", "launch.html")):
         what += '<p><a href="example.html">Open the finished example page</a></p>'
     if os.path.exists(os.path.join(ROOT, "viewer", "samples", rc["slug"] + ".jsonl")):
-        what += f'<p><a href="{root}watch/?sample={rc["slug"]}">Watch a sample of it working</a></p>'
+        what += f'<p><a href="{root}watch/?sample={rc["slug"]}">Watch an example, part by part</a></p>'
     if rc["slug"] in NEEDS_NOTE: what = f'<p class="note"><b>{E(NEEDS_NOTE[rc["slug"]])}</b></p>' + what
     what += sample_film(rc["slug"], ROOT)
-    title = job["button"] if BANNED.search(rc["title"]) else rc["title"]
     upload = os.path.exists(os.path.join(ROOT, "dist", "portable", rc["slug"], rc["slug"] + ".zip"))
-    return (f'<h1>{E(title)}</h1><p class="lead">{E(job["sentence"])}</p>'
-            f'<p class="gocta"><a class="btn main" href="{root}?job={rc["slug"]}#ai">Start this job</a></p>'
-            f'<p class="note">An autopilot is a ready-made plan your AI follows.</p>{flow}<p><a href="#how">See every step</a></p>'
-            f'{what}'
-            f'<h2>Watch how it goes</h2><div class="replay" data-replay><p><span class="ui">Example run</span>, about 30 seconds. '
+    return (f'{what}<h3>How the talk goes</h3><div class="replay" data-replay><p>About 30 seconds. '
             f'<button type="button" class="btn ghost" data-play aria-pressed="false">Play</button></p><ol>{chat}</ol></div>'
-            f'<p><a class="btn main" href="{root}?job={rc["slug"]}#ai">Start this job</a></p>{switching_line()}{support_table(rc["slug"], rc["audience"] == "developer", upload)}')
+            f'{switching_line()}{support_table(rc["slug"], rc["audience"] == "developer", upload)}')

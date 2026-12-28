@@ -4,21 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; font-src 'self'">
-<title>Watch an autopilot work</title>
+<title>See what your AI is doing, and why</title>
 <script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(../fonts/cormorant-garamond.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Figtree';font-style:normal;font-weight:400 600;font-display:swap;src:url(../fonts/figtree.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{--bg:#fdf4ec;--surface:#ffffff;--ink:#3a0710;--mut:#6e4146;--line:#e4cbab;--support:#3a0710;--acc:#7a5518;--acc-fg:#7a5518;--ok:#1f7a45;--warn:#8a5a00;--ruby:#35060f;--on-ruby:#fff3e4;--gold:#d9b566;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#24050b;--surface:#3a0710;--ink:#fff3e4;--mut:#f0c3bd;--line:#6e2f38;--support:#fff3e4;--acc:#d9b566;--acc-fg:#e9cb84;--ok:#7ed39a;--warn:#ffc866;color-scheme:dark}}
+:root{--bg:#fdf4ec;--surface:#ffffff;--ink:#3a0710;--mut:#6e4146;--line:#e4cbab;--support:#3a0710;--acc:#7a5518;--acc-fg:#7a5518;--ok:#1f7a45;--warn:#8a5a00;--line2:#a2762a;--ruby:#35060f;--glow:#8a1a2c;--card-a:#7a1828;--card-b:#3a0710;--on-ruby:#fff3e4;--on-ruby-mut:#f0c3bd;--gold:#d9b566;--gold-hi:#fbe9b7;--gold-lo:#bf9544;--draw:#f0d592;--not-yet:#b0606b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#24050b;--surface:#3a0710;--ink:#fff3e4;--mut:#f0c3bd;--line:#6e2f38;--support:#fff3e4;--acc:#d9b566;--acc-fg:#e9cb84;--ok:#7ed39a;--warn:#ffc866;--line2:#d9b566;color-scheme:dark}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,Arial,system-ui,sans-serif}
-main{max-width:920px;margin:0 auto;padding:20px 16px 60px}
-.home{display:inline-block;margin:0 0 22px;font-weight:600}
+main{max-width:1152px;margin:0 auto;padding:44px 24px 70px}
+.top{background:radial-gradient(ellipse 80% 80% at 50% 86%,var(--glow),var(--ruby));color:var(--on-ruby)}.top>*{max-width:1152px;margin:0 auto;padding-left:24px;padding-right:24px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:80px}.bar a{color:inherit;text-decoration:none}.word{font:600 30px/1 "Cormorant Garamond",Garamond,Georgia,serif;padding:8px 0}
+.bar nav{display:flex;gap:0 clamp(13px,2.4vw,26px);font-size:clamp(15px,4.4vw,17px)}.bar nav a{padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}.bar nav a:hover,.bar nav a[aria-current]{border-color:var(--gold)}
+.top h1{color:inherit;font-weight:500;font-size:clamp(44px,5.8vw,82px);line-height:.98;letter-spacing:-.015em;padding-top:28px;margin-bottom:0}.top h1 span{display:block;max-width:17ch}.top .lead{margin-top:16px;font-size:20px;color:var(--on-ruby-mut)}
+.four{list-style:none;padding-top:34px;padding-bottom:26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.four li{position:relative}.four li:before{content:"";position:absolute;top:50%;left:0;right:-14px;height:4px;background:var(--not-yet)}.four li:first-child:before{left:50%}.four li:last-child:before{right:50%}.four li.past:before{background:var(--gold)}
+.four button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;max-width:210px;min-height:178px;margin:0 auto;padding:14px 10px;border:2px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,var(--card-a),var(--card-b));color:var(--on-ruby);font:600 24px/1.05 "Cormorant Garamond",Garamond,Georgia,serif}
+.four svg{width:84px;height:70px;fill:none;stroke:var(--draw);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.four button[aria-current]{background:linear-gradient(135deg,var(--gold),var(--gold-hi) 45%,var(--gold));color:var(--card-b);box-shadow:0 0 50px color-mix(in srgb,var(--gold) 40%,transparent)}.four button[aria-current] svg{stroke:var(--card-b)}
+.board{padding-bottom:70px}.sheet{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.sheet header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:16px 28px;border-bottom:1px solid var(--line)}.sheet header span{color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:30px 50px;padding:32px 28px}.cols h2{margin:0 0 18px;font-weight:500;font-size:clamp(32px,3.6vw,44px);line-height:1.04}.cols h3{margin:0 0 12px;font:500 28px/1.1 "Cormorant Garamond",Garamond,Georgia,serif;color:var(--support)}
+.rows{list-style:none;margin:0;padding:0;font-size:19px;line-height:1.35}.rows li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.rows li:before{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-radius:50%;border:2px solid var(--line2)}.rows li.on:before{background:var(--line2)}
+.turn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:20px 28px;border-top:1px solid var(--line);background:var(--bg);font-size:19px}.turn b{font-weight:600}
+.gbtn{min-height:56px;padding:0 30px;border:0;border-radius:99px;background:linear-gradient(135deg,var(--gold),var(--gold-hi) 35%,var(--gold) 60%,var(--gold-hi) 82%,var(--gold-lo));color:var(--card-b);font-weight:600;font-size:18px}
+.top :focus-visible{outline-color:var(--gold)!important}
+@media(max-width:620px){.bar{padding-top:10px;min-height:104px}.bar nav{width:100%;justify-content:space-between}.four{grid-template-columns:1fr 1fr}.four li:before{display:none}.four button{min-height:150px}.cols{padding:26px 20px}.sheet header,.turn{padding-left:20px;padding-right:20px}.top>*,main{padding-left:20px;padding-right:20px}}
 h1,h2{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.15}
 h1{font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 10px}h2{font-size:1.6rem;margin:32px 0 10px}
 p.note{color:var(--mut);margin:4px 0}
-button,label.pick{font:inherit;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-block}
+button,label.pick{font:inherit;min-height:44px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-block}
 button:focus-visible,label.pick:focus-within,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}#samples{display:flex;flex-wrap:wrap;gap:8px}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:hover,label.pick:hover{border-color:var(--acc)}
@@ -42,14 +58,28 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 a{color:var(--acc-fg)}
 .msg{border:1.5px solid var(--warn);border-radius:10px;padding:10px 14px;margin:12px 0}.msg.info{border:0;padding:0;color:var(--mut)}
 summary{cursor:pointer;font-weight:600;margin-top:20px}
-h1,h2{color:var(--support)}
+h2{color:var(--support)}
 </style>
 </head>
 <body>
+<div class="top" id="top">
+  <div class="bar" id="home"><a class="word" href="https://hitendra1632.github.io/skillworld/">skillworld</a><nav aria-label="Main"><a href="https://hitendra1632.github.io/skillworld/">Home</a><a href="https://hitendra1632.github.io/skillworld/jobs/">All jobs</a><a href="https://hitendra1632.github.io/skillworld/goals/">Bigger goals</a><a href="https://hitendra1632.github.io/skillworld/watch/" aria-current="page">Watch it</a></nav></div>
+  <h1><span>See what your AI is doing, and why</span></h1>
+  <p class="lead" id="lead">You always know which part it is on, what is finished, and when it is your turn. Try it with an example.</p>
+  <ol class="four" id="four">
+    <li><button type="button" data-part="asks"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M26 22h54q8 0 8 8v26q0 8-8 8H54L38 80V64H26q-8 0-8-8V30q0-8 8-8zM34 38h38M34 48h26"/></svg>It asks you</button></li>
+    <li><button type="button" data-part="work"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M24 20h72v58H24zM24 33h72M34 44h26M34 53h20M34 62h24M70 44h16v22H70z"/></svg>It does the work</button></li>
+    <li><button type="button" data-part="check"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M34 16h52v68H34zM43 32l4 4 7-8M61 33h16M43 50l4 4 7-8M61 51h16M43 68l4 4 7-8M61 69h16"/></svg>It checks it</button></li>
+    <li><button type="button" data-part="decide"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 12l38 38-38 38-38-38zM60 34l16 16-16 16-16-16z"/></svg>You decide</button></li>
+  </ol>
+  <div class="board"><section class="sheet" aria-live="polite" id="sheet" hidden>
+    <header><b id="jobname"></b><span id="example"></span></header>
+    <div class="cols"><div><h2 id="nowhead"></h2><ul class="rows" id="nowrows"></ul></div><div><h3>Finished so far</h3><p class="note" id="nothing">Nothing yet. It needs your answers first.</p><ul class="rows" id="got"></ul></div></div>
+    <div class="turn"><b id="turn"></b><button type="button" class="gbtn" id="nextpart">Show the next part</button></div>
+  </section></div>
+</div>
 <main>
-  <a class="home" id="home" href="https://hitendra1632.github.io/skillworld/">← skillworld</a>
-  <h1>Watch an autopilot work</h1>
-  <p class="note">An <b>autopilot</b> is a ready-made plan your AI follows. A <b>step</b> is one piece of it. A <b>skill</b> is what the AI knows how to do for that step. An <b>agent</b> is a helper doing a step.</p>
+  <h2 id="more">Look at it more closely</h2>
   <p class="note">This page only shows progress. You answer questions in your AI app.</p>
   <div class="tools" id="pickers">
     <span id="samples"></span>
@@ -57,9 +87,9 @@ h1,h2{color:var(--support)}
   </div>
   <div class="msg" id="msg" role="alert" hidden></div>
   <div id="view" hidden>
-    <h2 id="title"></h2>
-    <div id="replay"><label for="slide" class="note">Drag to move through the run</label><input type="range" id="slide" min="0" value="0"></div>
-    <ol class="plan" id="plan" aria-label="The plan"></ol>
+    <h2 id="title" hidden></h2>
+    <div id="replay"><label for="slide" class="note">Drag to move through the job</label><input type="range" id="slide" min="0" value="0"></div>
+    <ol class="plan" id="plan" aria-label="The steps"></ol>
     <div class="now" id="now" role="status" aria-live="polite"></div>
     <p><progress id="bar" max="1" value="0" aria-label="Steps done"></progress><span class="note" id="count"></span></p>
     <section id="result" hidden></section>
@@ -71,7 +101,7 @@ h1,h2{color:var(--support)}
 (function(){
 'use strict';
 var SITE='https://hitendra1632.github.io/skillworld/';
-var SAMPLES=[['plan-my-week','A week planned'],['cut-my-ai-bill','Partly done'],['find-a-job','A job search']];
+var SAMPLES=[['find-a-job','A job search'],['plan-my-week','A week planned'],['cut-my-ai-bill','Partly done']];
 var events=[],run=null,shown=0,live=false,MAXLINES=5000;
 function $(id){return document.getElementById(id)}
 /* everything from a log is drawn as text, never as HTML */
@@ -115,7 +145,7 @@ function state(upto){
   if(run&&upto>=events.length&&!m.verdict&&run.judge_verdict)m.verdict=run.judge_verdict==='PASS'?'done':'not-done';
   return m;
 }
-var LABEL={waiting:['○','Waiting'],running:['▶','Running'],needs:['?','Needs you'],done:['✓','Done'],failed:['✕','Failed'],skipped:['–','Skipped']};
+var LABEL={waiting:['○','Waiting'],running:['▶','Working'],needs:['?','Needs you'],done:['✓','Done'],failed:['✕','Failed'],skipped:['–','Skipped']};
 var VERDICT={done:'✓ Done','partly':'◐ Partly done','not-done':'✕ Not done'};
 function sentence(m){
   if(m.asking)return 'Your turn: '+(m.asking.question||'answer the question in your AI app');
@@ -159,18 +189,18 @@ function result(m){
   if(m.missing.length){c.appendChild(el('b','What is missing'));var mu=el('ul');m.missing.forEach(function(x){mu.appendChild(el('li',x))});c.appendChild(mu)}
   var done=m.steps.filter(function(s){return s.status==='done'}).length;
   c.appendChild(el('p',done+' of '+m.steps.length+' steps done'+(seconds(m.start,m.last)?', in '+seconds(m.start,m.last):'')+'.'));
-  var skills=el('p','Skills used: ');m.steps.forEach(function(s){if(s.skill&&slugOk(s.skill)){var a=el('a',s.skill);a.href=SITE+'skills/'+s.skill+'/';a.target='_blank';a.rel='noopener';skills.appendChild(a);skills.appendChild(document.createTextNode(' '))}});c.appendChild(skills);
+  var skills=el('p','Instructions used: ');m.steps.forEach(function(s){if(s.skill&&slugOk(s.skill)){var a=el('a',s.skill);a.href=SITE+'skills/'+s.skill+'/';a.target='_blank';a.rel='noopener';skills.appendChild(a);skills.appendChild(document.createTextNode(' '))}});c.appendChild(skills);
   m.tools.forEach(function(t){if(t.state==='not-connected'&&t.saves)c.appendChild(el('p','Next time, connect '+t.tool+' to skip '+t.saves+'.'))});
   var row=el('div',null,'tools');c.appendChild(row);
   if(slugOk(m.slug)){
-    var again=el('button','Run again');again.type='button';again.onclick=function(){copy('Run the '+m.slug+' autopilot.',again)};row.appendChild(again);
+    var again=el('button','Do this job again');again.type='button';again.onclick=function(){copy('Run the '+m.slug+' autopilot.',again)};row.appendChild(again);
     var tools=el('button','Change my tools');tools.type='button';tools.onclick=function(){copy('Run the '+m.slug+' autopilot, and let me change which tools are connected.',tools)};row.appendChild(tools);
   }
-  var share=el('button','Share this run');share.type='button';share.onclick=function(){preview(m,c)};row.appendChild(share);
+  var share=el('button','Share this');share.type='button';share.onclick=function(){preview(m,c)};row.appendChild(share);
 }
 /* the shared page holds only step titles, their status, the time and the verdict: no answers, files, questions or paths */
 function shareText(m){
-  var lines=['Autopilot: '+(slugOk(m.slug)?m.slug:'unknown'),'Result: '+(VERDICT[m.verdict]||'not checked'),'Time: '+(seconds(m.start,m.last)||'not recorded'),''];
+  var lines=['Job: '+(slugOk(m.slug)?m.slug:'unknown'),'Result: '+(VERDICT[m.verdict]||'not checked'),'Time: '+(seconds(m.start,m.last)||'not recorded'),''];
   m.steps.forEach(function(s){lines.push((LABEL[s.status]||LABEL.waiting)[1]+' - '+s.plain)});
   return lines.join('\n');
 }
@@ -183,9 +213,47 @@ function preview(m,card){
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+d.documentElement.outerHTML],{type:'text/html'}));a.download='autopilot-run.html';a.click()};
   box.appendChild(save);card.appendChild(box);
 }
+/* The four parts. A question counts as "You decide" once that step has made something, or in the final check. */
+var stops=[],IDS=['asks','work','check','decide'];
+function partAt(n){
+  var made={},cur='asks',step='',at={part:'asks',question:''};
+  events.slice(0,n).forEach(function(e){
+    var s=str(e.step);
+    if(e.type==='step.start'){step=s;cur=s==='judge'?'check':'work';at={part:cur,question:''}}
+    else if(e.type==='artifact')made[s]=1;
+    else if(e.type==='ask')at={part:s==='judge'||made[s]?'decide':'asks',question:str(e.question)};
+    else if(e.type==='answer')at={part:cur,question:''};
+    else if(e.type==='judge')at={part:'check',question:''};
+    else if(e.type==='run.end')at={part:'decide',question:'',end:true};
+  });
+  at.step=step;return at;
+}
+function findStops(){
+  stops=[];events.forEach(function(e,i){if((e.type==='ask'&&e.step)||e.type==='step.start'||e.type==='judge'||e.type==='run.end')stops.push(i+1)});
+  if(!stops.length)stops=[events.length];
+}
+function rows(id,list){var u=$(id);u.textContent='';list.forEach(function(r){u.appendChild(el('li',r[0],r[1]?'on':''))})}
+function board(m){
+  var at=partAt(shown),k=IDS.indexOf(at.part),done=m.steps.filter(function(s){return s.status==='done'&&s.id!=='judge'}),now=m.by[at.step];
+  $('sheet').hidden=false;$('jobname').textContent=$('title').textContent;$('example').textContent=live?'':'Example, with made-up answers';
+  Array.prototype.forEach.call($('four').children,function(li,i){li.className=i<k?'past':'';var b=li.firstElementChild;if(i===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  var head,list=[];
+  if(at.end){head=m.ended==='done'?'Everything is ready for you to read':'It stopped before the end';list=[['You choose what to use.',0],['You send or publish it yourself.',0]]}
+  else if(at.part==='asks'){head=at.question||'It asks one thing at a time';list=[['It asks one thing at a time.',1],['Not sure? Say skip.',0]]}
+  else if(at.part==='work'){head=now?now.plain:'It is working';list=m.steps.filter(function(s){return s.id!=='judge'}).map(function(s){return [s.plain+(s.status==='done'?', done':s===now?', now':''),s.status==='done'||s===now]})}
+  else if(at.part==='check'){head=m.verdict?(m.verdict==='done'?'It passed its check':'The check found something missing'):'It goes through its list';list=m.missing.length?m.missing.map(function(x){return [x,0]}):[['It looks at what it made, not at what it remembers.',1],['It says what still fails.',1]]}
+  else{head=at.question||'You decide';list=[['Say yes, or say what to change.',1],['Nothing goes on without you.',0]]}
+  $('nowhead').textContent=head;rows('nowrows',list);
+  rows('got',m.files.filter(function(f){return f!=='autopilot-run.json'}).map(function(f){return [f,1]}));$('nothing').hidden=$('got').children.length>0;
+  $('turn').textContent=at.end?'That is the whole job.':at.part==='asks'||at.part==='decide'?'Your turn. You answer in your AI app.':'Its turn. You can wait, or come back later.';
+  var b=$('nextpart');b.hidden=live;b.textContent=shown>=events.length?'Start again':'Show the next part';
+}
+function moveTo(n){shown=n;$('slide').value=n;draw()}
+$('nextpart').addEventListener('click',function(){if(shown>=events.length)return moveTo(stops[0]);for(var i=0;i<stops.length;i++)if(stops[i]>shown)return moveTo(stops[i]);moveTo(events.length)});
+$('four').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||live||!events.length)return;var p=b.getAttribute('data-part');for(var i=0;i<stops.length;i++)if(partAt(stops[i]).part===p)return moveTo(stops[i])});
 function draw(){
   var m=state(shown);$('view').hidden=false;
-  $('title').textContent=slugOk(m.slug)?(m.slug.charAt(0).toUpperCase()+m.slug.slice(1)).replace(/-/g,' '):'An autopilot run';
+  $('title').textContent=slugOk(m.slug)?(m.slug.charAt(0).toUpperCase()+m.slug.slice(1)).replace(/-/g,' '):'This job';
   var plan=$('plan');plan.textContent='';
   m.steps.forEach(function(s){
     var li=el('li',null,'node '+s.status);li.appendChild(el('b',s.plain));if(s.skill)li.appendChild(skillLink(s.skill));
@@ -198,22 +266,22 @@ function draw(){
   $('bar').max=Math.max(1,m.steps.length);$('bar').value=done;$('count').textContent=' '+done+' of '+m.steps.length+' steps';
   var acts=$('acts');acts.textContent='';events.slice(0,shown).forEach(function(e){acts.appendChild(el('li',words(e,m)))});
   $('raw').textContent=events.slice(0,shown).map(function(e){return JSON.stringify(e)}).join('\n');
-  result(m);
+  result(m);board(m);
 }
 function load(text,label){
   var p=parse(text);events=p.events;run=null;
-  if(!events.length){$('view').hidden=true;message('Nothing to show: '+label+' is empty or not an autopilot log.');return}
+  if(!events.length){$('view').hidden=true;message('Nothing to show: '+label+' is empty or not a log of a job.');return}
   message(p.bad?p.bad+' line(s) could not be read and were left out.':'');
-  shown=events.length;$('slide').max=events.length;$('slide').value=events.length;draw();
+  findStops();$('slide').max=events.length;moveTo(stops[0]);
 }
 $('slide').addEventListener('input',function(){shown=Number(this.value);draw()});
 $('file').addEventListener('change',function(){var f=this.files[0];if(!f)return;if(f.size>5e6){message('That file is too large.');return}var r=new FileReader();r.onload=function(){load(r.result,'that file')};r.readAsText(f)});
 var q=new URLSearchParams(location.search),local=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 /* only the bundled samples can be named in the address */
 function sample(name){if(!SAMPLES.some(function(s){return s[0]===name}))return;
-  Array.prototype.forEach.call($('samples').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===name)});fetch('samples/'+name+'.jsonl').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){load(t,'the sample');if($('msg').hidden)message('Sample run, made from made-up answers.',true)},function(){message('The sample could not be loaded.')})}
+  Array.prototype.forEach.call($('samples').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===name)});fetch('samples/'+name+'.jsonl').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){load(t,'the sample');if($('msg').hidden)message('This is an example. The answers are made up.',true)},function(){message('The sample could not be loaded.')})}
 if(q.get('live')==='1'&&local){
-  live=true;$('home').hidden=true;$('pickers').hidden=true;$('replay').hidden=true;var last='';
+  live=true;$('home').hidden=true;$('lead').textContent='Which part it is on, what is finished, and when it is your turn.';$('pickers').hidden=true;$('replay').hidden=true;var last='';
   (function poll(){
     fetch('events.jsonl',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
       if(t&&t!==last){last=t;var p=parse(t);events=p.events;shown=events.length;if(shown){message('');draw()}}

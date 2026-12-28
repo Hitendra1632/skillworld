@@ -12,6 +12,7 @@ import simple_pages as SP  # noqa: E402
 E = html.escape
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 
+HOME_JOBS = ["find-a-job", "win-a-client", "launch-a-product", "chase-unpaid-invoices", "plan-my-week", "plan-a-trip", "get-found-locally", "household-budget"]
 HOME_GOALS = ["zero-to-launch", "first-ten-customers", "freelance-launch"]
 AIS = [("claude", "Claude", "claude"), ("chatgpt", "ChatGPT", ""), ("gemini", "Gemini", "gemini"), ("other", "Another AI", "other")]
 
@@ -36,6 +37,18 @@ PICS = {
     "mail": '<path d="M24 26h72v50H24zM24 28l36 28 36-28M24 76l26-27M96 76L70 49"/>',
     "speech": '<path d="M26 22h54q8 0 8 8v26q0 8-8 8H54L38 80V64H26q-8 0-8-8V30q0-8 8-8zM34 38h38M34 48h26"/>',
     "loop": '<path d="M92 50a32 32 0 1 1-10-23M84 12v17H67M48 52l9 9 17-20"/>',
+    "doc": '<path d="M34 14h36l18 18v52H34zM70 14v18h18M44 44h32M44 54h32M44 64h20"/>',
+    "sheet": '<path d="M24 22h72v56H24zM24 36h72M24 50h72M24 64h72M48 22v56M72 22v56"/>',
+    "code": '<path d="M24 20h72v60H24zM24 32h72M50 46L38 56l12 10M70 46l12 10-12 10M64 42l-8 28"/>',
+    "shield": '<path d="M60 12l32 12v22c0 20-14 32-32 40-18-8-32-20-32-40V24zM46 48l10 11 19-22"/>',
+    "video": '<path d="M22 24h76v52H22zM52 38l20 12-20 12zM22 34h10M22 45h10M22 56h10M22 67h10M88 34h10M88 45h10M88 56h10M88 67h10"/>',
+    "scales": '<path d="M60 14v66M42 82h36M28 28h64M28 28L16 56h24zM92 28L80 56h24zM16 56q2 10 12 10t12-10M80 56q2 10 12 10t12-10"/>',
+    "cap": '<path d="M60 20l42 18-42 18-42-18zM36 47v18q24 14 48 0V47M102 38v24M98 62h8v10h-8z"/>',
+    "mic": '<path d="M60 12q12 0 12 12v24q0 12-12 12t-12-12V24q0-12 12-12zM36 44v6q0 22 24 22t24-22v-6M60 72v14M46 86h28M48 32h10M48 42h10"/>',
+    "meal": '<path d="M26 46h68q0 34-34 34T26 46zM18 46h84M46 34q-6-6 0-12t0-12M60 34q-6-6 0-12t0-12M74 34q-6-6 0-12t0-12"/>',
+    "phone": '<path d="M42 10h36q6 0 6 6v68q0 6-6 6H42q-6 0-6-6V16q0-6 6-6zM36 22h48M36 76h48M46 34h28M46 44h28M46 54h18"/><circle cx="60" cy="83" r="2.5"/>',
+    "robot": '<path d="M34 30h52q8 0 8 8v24q0 8-8 8H34q-8 0-8-8V38q0-8 8-8zM60 30V16M44 70v12M76 70v12M36 82h48M20 44v14M100 44v14M50 60h20"/><circle cx="60" cy="13" r="3.5"/><circle cx="46" cy="47" r="5"/><circle cx="74" cy="47" r="5"/>',
+    "post": '<path d="M24 24h42v30H24zM54 40h42v38H54zM32 34h26M32 43h14M62 52h26M62 61h26M62 70h16"/>',
     "star": '<path d="M60 14l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z"/>',
 }
 
@@ -54,6 +67,8 @@ GETS = {
     "post": '<rect x="12" y="8" width="76" height="58" rx="9" class="o"/><circle cx="26" cy="23" r="7" class="g"/>' + _bar(38, 20, 34) + _bar(22, 36, 56) + _bar(22, 46, 44) + '<path d="M24 57h8M42 57h8M60 57h8" class="l"/>',
     "cal": '<rect x="14" y="12" width="72" height="54" rx="5" class="o"/><rect x="14" y="12" width="72" height="13" rx="4" class="g"/>' + "".join(f'<rect x="{21 + 15 * i}" y="{31 + 11 * r}" width="10" height="7" rx="2" class="{"k" if (i, r) in ((0, 0), (3, 0), (2, 1), (1, 2)) else "soft"}"/>' for r in range(3) for i in range(4)),
     "talk": '<path d="M12 12h60q8 0 8 8v24q0 8-8 8H36L22 66V52h-10z" class="o"/>' + _bar(22, 24, 42) + _bar(22, 35, 30, 5, "g"),
+    "video": '<rect x="8" y="10" width="84" height="54" rx="6" class="o"/><path d="M42 25l22 12-22 12z" class="g"/>' + _bar(18, 56, 64, 4),
+    "code": '<rect x="10" y="8" width="80" height="58" rx="5" class="o"/><rect x="10" y="8" width="80" height="12" rx="4" class="k"/><path d="M34 32l-9 9 9 9M66 32l9 9-9 9" class="l"/><path d="M55 30l-9 23" class="t"/>',
     "check": '<rect x="20" y="6" width="60" height="62" rx="5" class="o"/>' + "".join(f'<path d="M28 {y}l4 4 7-8" class="t"/>' + _bar(46, y - 2, 28) for y in (20, 36, 52)),
 }
 
@@ -118,7 +133,12 @@ def first_question(r):
     return BP.neutral(r["inputs"][0]["ask"])
 
 
-def path(r, w, on):
+def leaves(w):
+    """What we can promise at the end. A few jobs can publish or build something, but only after a yes."""
+    return "It asks you before anything is sent, paid or published." if w.get("asks_first") else "Nothing is sent, paid or published for you."
+
+
+def path(r, w, on, root=""):
     """One job from start to finish."""
     step = lambda mark, title, text, right, last="": (f'<li class="st{last}">{use(mark, "mark")}<div><h3>{title}</h3><p class="q">{text}</p></div><div class="right">{right}</div></li>')
     asks = "".join(f'<p class="bubble">{E(q)}</p>' for _, q in w["questions"])
@@ -128,7 +148,7 @@ def path(r, w, on):
     nxt = ""
     if w["next"]:
         s, name, why = w["next"]
-        nxt = f'<div class="nextjob"><p class="lab">A good next job</p><p class="nm"><a href="autopilots/{s}/">{E(name)}</a></p><p class="q">{E(why)}</p></div>'
+        nxt = f'<div class="nextjob"><p class="lab">A good next job</p><p class="nm"><a href="{root}autopilots/{s}/">{E(name)}</a></p><p class="q">{E(why)}</p></div>'
     go = f'<a class="gbtn" href="#start" data-start>Start this job</a>'
     return (f'<div class="jobpath{" on" if on else ""}" data-for="{r["slug"]}"><div class="lead-in"><h2>{E(w["card"])}, from start to finish</h2>'
             f'<p class="big">It takes about {E(minutes(r["time_estimate"]))}. Here is the whole path.</p></div><ol class="line">'
@@ -136,7 +156,7 @@ def path(r, w, on):
             + step("dot", "Your AI does the work", "It follows our steps in order. To carry on later, open the same chat again.", work)
             + step("dot", "It checks what it made", "It goes through a list before it says the job is done, and fixes what fails.", checks)
             + step("dot", "You get something you can use", "Read it, change it, make it yours.", gets)
-            + step("dia", "You decide what happens next", "Nothing is sent, paid or published for you.", nxt + go, " last")
+            + step("dia", "You decide what happens next", leaves(w), nxt + go, " last")
             + "</ol></div>")
 
 
@@ -151,33 +171,41 @@ def three_steps(slug, name, first, paste, on, link=""):
             + "</ol></div>")
 
 
-def which_ai():
-    ps = SP.platforms(); job = {"slug": "any", "button": "", "sentence": ""}
+def which_ai(root="", slug="any", upload=True):
+    """Which AI: a link, a way to keep the job, and help. On a job page the download is that job's own file."""
+    ps = SP.platforms(); job = {"slug": slug, "button": "", "sentence": ""}
     ais = "".join(f'<button type="button" class="pick" data-ai="{k}" data-pid="{pid}" aria-pressed="false">{E(n)}</button>' for k, n, pid in AIS)
-    keeps = "".join(SP.keep_block(p, job) for i, p in ps.items() if i != "none")
+    keeps = "".join(SP.keep_block(p, job, upload) for i, p in ps.items() if i != "none").replace('href="downloads/', f'href="{root}downloads/')
     return (f'<div class="which"><h3>Which AI do you use?</h3><p class="q">Choose it for a link, a way to keep this job for next time, and help if you get stuck.</p><div class="picks">{ais}</div>'
             '<div id="kind" hidden><p>Is your ChatGPT account personal or for work?</p><div class="picks"><button type="button" class="pick" data-pid="chatgpt-personal" aria-pressed="false">Personal</button>'
             '<button type="button" class="pick" data-pid="chatgpt-work" aria-pressed="false">Work</button></div></div>'
             f'<p class="openit" hidden><a target="_blank" rel="noopener" href="#">Open it in a new tab</a></p>{keeps}</div>')
 
 
-def goal_line(f, g):
+def gate_ask(step, stage):
+    """The question a goal stops on, in plain words."""
+    ask = stage["gate"]["ask"]
+    if step.get("ask"): return step["ask"]
+    return "Are you done, or should something change?" if ask.startswith("Are you done") else "Carry on, change something, or skip the next step?"
+
+
+def goal_line(f, g, root="", who=""):
     """A bigger goal as joined cards. The diamond stands only where the goal really stops and asks."""
     stages = {s["id"]: s for s in f["stages"]}
-    assert [s[0] for s in g["steps"]] == list(stages), f"{f['slug']}: the wording does not follow the goal's own steps"
+    assert [s["id"] for s in g["steps"]] == list(stages), f"{f['slug']}: the wording does not follow the goal's own steps"
     lis = ""
-    for i, (sid, name, pic) in enumerate(g["steps"]):
-        gate = bool(stages[sid].get("gate")); last = i == len(g["steps"]) - 1
+    for i, st in enumerate(g["steps"]):
+        gate = bool(stages[st["id"]].get("gate")); last = i == len(g["steps"]) - 1
         mark = f'{use("dia", "mark")}<span class="vh">Then you decide.</span>' if gate else ""
-        lis += (f'<li class="{"asks " if gate else ""}{"last" if last else ""}"><span class="mini-card">{use("frame-s", "fs")}<strong>{E(name)}</strong>{use("p-" + pic, "pic")}</span>{mark}</li>')
-    return (f'<div class="goal"><h3><a href="workflows/{f["slug"]}/">{E(g["title"])}</a></h3><p class="q">{E(g["line"])} {E(minutes(f["duration"]))}.</p>'
+        lis += (f'<li class="{"asks " if gate else ""}{"last" if last else ""}"><span class="mini-card">{use("frame-s", "fs")}<strong>{E(st["name"])}</strong>{use("p-" + st["pic"], "pic")}</span>{mark}</li>')
+    return (f'<div class="goal"{who}><h3><a href="{root}workflows/{f["slug"]}/">{E(g["title"])}</a></h3><p class="q">{E(g["line"])} {E(minutes(f["duration"]))}.</p>'
             f'<div class="scroller" tabindex="0" role="group" aria-label="The steps of: {E(g["title"])}"><ol class="cards">{lis}</ol></div></div>')
 
 
 def home_body(autopilots, flows, summary):
     data = J("site_src/simple.json"); words, goals = data["words"], data["goals"]
     have = {r["slug"]: r for r in autopilots}; fl = {f["slug"]: f for f in flows}
-    js = [s for s in words if s in have]
+    js = [s for s in HOME_JOBS if s in have]
     bad = [p for s in js for p in problems(s, words[s], have[s])]
     assert not bad, "the home page wording no longer matches: " + "; ".join(bad)
     n_jobs, n_goals = len(autopilots), len(flows)
@@ -187,8 +215,7 @@ def home_body(autopilots, flows, summary):
     paths = "".join(path(have[s], words[s], i == 0) for i, s in enumerate(js))
     gos = "".join(three_steps(s, words[s]["card"], first_question(have[s]), paste(s), i == 0) for i, s in enumerate(js))
     gos += three_steps("any", "", "", "", False, ' <a class="seeit" href="#">See what it does</a>') .replace('</ol></div>', f'</ol><p class="note codenote" hidden>{SP.CODE_NOTE}</p></div>')
-    every = SP.all_jobs(autopilots)
-    index = {s: {"n": every[s]["button"], "q": first_question(r), "code": r["audience"] == "developer", "up": os.path.exists(os.path.join(ROOT, "dist", "portable", s, s + ".zip"))}
+    index = {s: {"n": words[s]["card"], "q": first_question(r), "code": r["audience"] == "developer", "up": os.path.exists(os.path.join(ROOT, "dist", "portable", s, s + ".zip"))}
              for s, r in have.items() if s not in js}
     blob = json.dumps(index, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")
     why = "".join(f'<div class="two-ways{" on" if i == 0 else ""}" data-for="{s}"><div class="alone"><p class="lab">You ask on your own</p><p class="said">{E(words[s]["ask"])}</p><p class="say">You often get a list of tips. The work is still yours.</p></div>'
@@ -200,12 +227,12 @@ def home_body(autopilots, flows, summary):
         '<section class="top" id="choose"><svg class="scales" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sc)"/></svg><div class="say-it"><h1>You know what you need. We tell your AI how to do it.</h1>'
         '<p>Ask AI for help and you often get general tips. Choose a job, and it gets the exact steps to finish it with you.</p></div>'
         f'<div class="fan" id="fan" role="group" aria-label="Choose a job"><svg class="thread" viewBox="0 0 1280 326" aria-hidden="true"><path id="thread" d=""/></svg>{cards}</div>'
-        f'<p class="all"><a href="browse.html#autopilots">See all {n_jobs} jobs</a></p><p class="vh" id="chosen" aria-live="polite"></p></section>'
+        f'<p class="all"><a href="jobs/">See all {n_jobs} jobs</a></p><p class="vh" id="chosen" aria-live="polite"></p></section>'
         f'<section id="see"><div class="in">{paths}</div></section>'
         f'<section id="start" class="band"><div class="in"><h2 tabindex="-1">Start it in the AI you already use</h2><p class="big">These words carry all the steps, so you don’t have to write them.</p>{gos}{which_ai()}</div></section>'
         f'<section id="instead"><div class="in"><h2>Why not just ask your AI?</h2>{why}</div></section>'
         '<section id="goals"><div class="in"><h2>When one job isn’t enough</h2><p class="big">Bigger goals are jobs joined in the right order. Each one hands its result to the next, and it remembers where you stopped.</p>'
-        f'<p class="key">{use("dia", "mark")}<span>This mark means you decide before it goes on.</span></p>{lines}<p class="all"><a href="browse.html#workflows">See all {n_goals} bigger goals</a></p></div></section>'
+        f'<p class="key">{use("dia", "mark")}<span>This mark means you decide before it goes on.</span></p>{lines}<p class="all"><a href="goals/">See all {n_goals} bigger goals</a></p></div></section>'
         '<section id="source"><div class="in"><h2>Where the steps come from</h2><ol class="nums">'
         + num(summary["skills"], "sets of AI instructions scored", "People share these openly.") + num(summary["winners"], "kept", "The best one for each task.")
         + num(n_jobs, "jobs made from them", "Joined in the right order.") + num(n_goals, "bigger goals", "Jobs joined end to end.")

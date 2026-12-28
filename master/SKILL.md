@@ -1,6 +1,6 @@
 ---
 name: skillworld
-description: "Runs a ready-made skillworld job from start to finish: launch a product, find a job, win a client, fix a website and 120 jobs in all. Use when someone wants one of these jobs done, or says skillworld. Not for small talk or quick questions."
+description: "Runs a ready-made skillworld job from start to finish: launch a product, find a job, win a client, fix a website and 124 jobs in all. Use when someone wants one of these jobs done, or says skillworld. Not for small talk or quick questions."
 license: MIT
 ---
 
@@ -171,15 +171,19 @@ For a single skill: open `https://raw.githubusercontent.com/Hitendra1632/skillwo
 - weekly-newsletter: Give a topic and links, get a sourced newsletter issue, subject lines and short posts to promote it. You send everything yourself.
 
 ### Goals that take weeks and several jobs (inside copy: `jobs/workflows.md`)
+- build-an-ai-app: Build a chatbot over your documents, give it one task, test it, protect it, put it online and then cut what it costs.
 - build-software-end-to-end: Map a codebase, fix a bug with tests, ship a feature, review it, document it and run a security check.
 - codebase-health: Map and audit a codebase, rank the risks, fix them in test-first batches, tighten CI and docs, and report health every month.
 - content-engine: Set up a content machine: strategy and pillars, a search foundation, weekly production with an article, social posts and a…
 - first-ten-customers: Find your first ten paying customers: who to target, what to offer, outreach messages, call questions, proposals and a weekly…
 - freelance-launch: Set up a freelance business: a clear profile and portfolio, a brand, your prices and contract basics, and a weekly routine to win…
 - from-prototype-to-production: Take a working prototype to a tested feature, a live deployment, a security check and, if there is one, a mobile release.
+- home-life-in-order: Clear the inbox, build a budget that adds up, cancel what you do not use and end with one calm plan for the week.
 - idea-to-shipped-app: Take an app idea through spec, architecture, building in tested slices, docs and a release, with a post-release fix pass.
+- land-a-new-job: Go from looking for work to choosing an offer: openings, a tailored application, one strong project story and a fair comparison…
 - launch-and-sell-end-to-end: Take a product from launch plan and pricing through legal drafts, outreach, winning a client and a case study.
 - market-and-grow-end-to-end: Fix your site's search problems, write an article, reuse it, plan a week of content and build a signup page.
+- month-of-content: Start with one idea and get a short video, ten posts, up to four finished weeks of content and a weekly newsletter.
 - raise-a-seed-round: Prepare to raise: model and metrics, a story, an investor deck, a data room, and monthly investor updates.
 - run-in-production-end-to-end: Deploy your app, check its security, speed up slow queries and cut your cloud bill, with your yes before changes.
 - ship-mobile-apps-end-to-end: Health-check your mobile app, prepare a release and write the store launch kit, with your yes before anything ships.

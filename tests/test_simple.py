@@ -86,10 +86,10 @@ class Built(unittest.TestCase):
         for job in json.loads(rd("data", "autopilots.json")):
             p = rd("site", "autopilots", job["slug"], "index.html")
             top = p.split("<!--top-->")[1].split("<!--/top-->")[0]
-            self.assertEqual(SP.plain_words(top), [], job["slug"])
-            for text in ("What you get", "Example", "data-play", "Start this job", "See every step", "Which AI it works on"):
+            self.assertEqual(SP.plain_words(top, new=True), [], job["slug"])
+            for text in ("What you get", "Example", "data-play", "Start this job", "See every step", "Which AI it works on", "from start to finish", "Copy the words"):
                 self.assertIn(text, top, job["slug"])
-            self.assertLess(p.index("<!--/top-->"), p.index("For developers"))
+            self.assertLess(p.index("<!--/top-->"), p.index("<summary>For developers</summary>"))
             for ext in (".zip", ".txt"):
                 self.assertTrue(os.path.exists(os.path.join(SITE, "downloads", "simple", job["slug"] + ext)))
 

@@ -1,0 +1,169 @@
+{
+ "slug": "land-a-new-job",
+ "title": "Land a new job",
+ "audience": "jobseeker",
+ "duration": "4 weeks, about 30 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Go from looking for work to choosing an offer: openings, a tailored application, one strong project story and a fair comparison of offers.",
+ "inputs": [
+  {
+   "name": "goal",
+   "ask": "What job do you want, and where can you work? Say it in your own words.",
+   "required": true
+  },
+  {
+   "name": "resume",
+   "ask": "Paste your resume or describe your experience. You can remove your address and phone first.",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the land-a-new-job workflow for: <the job I want and where>",
+ "stages": [
+  {
+   "id": "find-a-job",
+   "title": "Find openings",
+   "goal": "Feed `goal` to goal and place, and `resume` to resume. Ask for limits and any posts already found; never invent an opening.",
+   "run": [
+    {
+     "autopilot": "find-a-job"
+    }
+   ],
+   "saves": [
+    "job-brief.md",
+    "checked-openings.md",
+    "job-tracker.csv"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "find-a-job-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (shape the application)?",
+    "options": {
+     "continue": "tailor-my-application",
+     "revise": "find-a-job",
+     "skip the next one": "portfolio-case-study"
+    }
+   }
+  },
+  {
+   "id": "tailor-my-application",
+   "title": "Shape the application",
+   "goal": "The person picks one opening marked keep in find-a-job/checked-openings.md and pastes its full post as job_post (a link or a row is not the post). Feed `resume` to resume. Ask for extra_facts. Save the full post as job-post.md. Put the job title and company at the top of job-match.md. The person applies, then update find-a-job/job-tracker.csv with what they say.",
+   "run": [
+    {
+     "autopilot": "tailor-my-application"
+    }
+   ],
+   "saves": [
+    "job-post.md",
+    "your-facts.md",
+    "job-match.md",
+    "resume-tailored.md",
+    "cover-letter.md",
+    "claims-check.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "tailor-my-application-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, make another application, revise this one, or skip the next one (show one project)?",
+    "options": {
+     "continue": "portfolio-case-study",
+     "another application": "tailor-my-application",
+     "revise": "tailor-my-application",
+     "skip the next one": "choose-between-job-offers"
+    }
+   }
+  },
+  {
+   "id": "portfolio-case-study",
+   "title": "Show one project",
+   "goal": "Show the met rows of tailor-my-application/job-match.md; the person picks the project that proves the most. Feed that line of `resume` to resume_bullet and the job title from job-match.md to target_role. Ask for project_facts; never fill them from the resume alone.",
+   "run": [
+    {
+     "autopilot": "portfolio-case-study"
+    }
+   ],
+   "saves": [
+    "case-study-final.md",
+    "portfolio-page-plan.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "portfolio-case-study-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (choose an offer)?",
+    "options": {
+     "continue": "choose-between-job-offers",
+     "revise": "portfolio-case-study",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "choose-between-job-offers",
+   "title": "Choose an offer",
+   "goal": "Needs two real offers, or one offer plus the current job if the person prefers not to wait; otherwise pause here and resume when an offer comes. Ask for offers, deadlines, savings, dependants and how long they want to stay. Show the deal-breakers in find-a-job/job-brief.md, confirm they still hold, and add them to my_situation. Openings are not offers.",
+   "run": [
+    {
+     "autopilot": "choose-between-job-offers"
+    }
+   ],
+   "saves": [
+    "priorities.md",
+    "offer-comparison.md",
+    "stress-test.md",
+    "decision-memo.docx"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "choose-between-job-offers-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "choose-between-job-offers"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

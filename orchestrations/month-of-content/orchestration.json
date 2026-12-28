@@ -1,0 +1,158 @@
+{
+ "slug": "month-of-content",
+ "title": "Turn one idea into a month of content",
+ "audience": "creator",
+ "duration": "4 weeks, about 30 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Start with one idea and get a short video, ten posts, up to four finished weeks of content and a weekly newsletter.",
+ "inputs": [
+  {
+   "name": "idea",
+   "ask": "What is the idea, and who is it for? One or two sentences.",
+   "required": true
+  },
+  {
+   "name": "your_take",
+   "ask": "What have you done or seen yourself about it? Say none if nothing yet.",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the month-of-content workflow for: <my idea and who it is for>",
+ "stages": [
+  {
+   "id": "idea-to-short-video",
+   "title": "Make a short video",
+   "goal": "Feed `idea` to idea and viewer, and `your_take` to your_take. Ask for voice, length and sources. If the computer cannot make the video, the script is still enough for the next stage; say so.",
+   "run": [
+    {
+     "autopilot": "idea-to-short-video"
+    }
+   ],
+   "saves": [
+    "brief.md",
+    "research-notes.md",
+    "script.md",
+    "video-status.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "idea-to-short-video-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (turn it into ten posts)?",
+    "options": {
+     "continue": "repurpose-one-into-ten",
+     "revise": "idea-to-short-video",
+     "skip the next one": "content-week"
+    }
+   }
+  },
+  {
+   "id": "repurpose-one-into-ten",
+   "title": "Turn it into ten posts",
+   "goal": "Feed idea-to-short-video/script.md to source_piece. Ask for platforms, send_rhythm and website. Keep every fact marker from research-notes.md.",
+   "run": [
+    {
+     "autopilot": "repurpose-one-into-ten"
+    }
+   ],
+   "saves": [
+    "ten-pieces.md",
+    "graphic-briefs.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "repurpose-one-into-ten-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (write one week)?",
+    "options": {
+     "continue": "content-week",
+     "revise": "repurpose-one-into-ten",
+     "skip the next one": "weekly-newsletter"
+    }
+   }
+  },
+  {
+   "id": "content-week",
+   "title": "Write one week",
+   "goal": "Week 1: feed `idea` to topic_and_audience and `your_take` to your_facts. For each later week, offer the angles in ten-pieces.md not used yet and let the person pick one. Do not repeat a post from ten-pieces.md. Keep each week in its own folder: week-1, week-2.",
+   "run": [
+    {
+     "autopilot": "content-week"
+    }
+   ],
+   "saves": [
+    "content-plan.md",
+    "article.md",
+    "social-posts.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "content-week-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Another week (up to four), revise this one, or go on to the newsletter?",
+    "options": {
+     "another week": "content-week",
+     "revise": "content-week",
+     "newsletter": "weekly-newsletter"
+    }
+   }
+  },
+  {
+   "id": "weekly-newsletter",
+   "title": "Every week: the newsletter",
+   "goal": "Feed the latest content-week article.md to sources as pasted text, and its topic to topic. Ask for readers. The person sends it.",
+   "run": [
+    {
+     "autopilot": "weekly-newsletter"
+    }
+   ],
+   "saves": [
+    "newsletter.md",
+    "subject-lines.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "weekly-newsletter-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "repeat": "weekly"
+  }
+ ],
+ "version": "1.0.0"
+}

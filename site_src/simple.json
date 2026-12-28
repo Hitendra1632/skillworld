@@ -845,110 +845,8913 @@
     "Cancel what you don’t use",
     "So the money goes to your goal instead."
    ]
+  },
+  "ab-test-readout": {
+   "card": "Read test results",
+   "pic": "scales",
+   "questions": [
+    [
+     "results",
+     "How many people saw each version, and how many bought or signed up?"
+    ],
+    [
+     "hypothesis",
+     "What did you change, and what did you hope for?"
+    ],
+    [
+     "daily_visitors",
+     "About how many visitors does each version get a day?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "numbers"
+     ],
+     "Works out each version’s rate and how sure you can be"
+    ],
+    [
+     [
+      "interpret"
+     ],
+     "Explains what the numbers do and do not show"
+    ],
+    [
+     [
+      "readout"
+     ],
+     "Writes one page with a clear next step"
+    ]
+   ],
+   "checks": [
+    [
+     "numbers-match-inputs",
+     "Do the counts match the ones you gave?"
+    ],
+    [
+     "difference-and-size-correct",
+     "Is the maths right?"
+    ],
+    [
+     "decision-line",
+     "Does it name the option you picked?"
+    ]
+   ],
+   "gets": [
+    [
+     "test-numbers.md",
+     "sheet",
+     "The numbers, worked out"
+    ],
+    [
+     "interpretation.md",
+     "talk",
+     "What they mean, in plain words"
+    ],
+    [
+     "readout.md",
+     "doc",
+     "A one-page summary to share"
+    ]
+   ],
+   "next": null
+  },
+  "ad-creative-set": {
+   "card": "Write my ads",
+   "pic": "star",
+   "questions": [
+    [
+     "product_and_offer",
+     "What are you advertising, and what does it cost?"
+    ],
+    [
+     "offer_details",
+     "Does the offer include anything extra, like free delivery?"
+    ],
+    [
+     "product_facts",
+     "What are three plain facts about the product?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "context"
+     ],
+     "Writes down who it is for and what makes it different"
+    ],
+    [
+     [
+      "language"
+     ],
+     "Finds the exact words your customers use"
+    ],
+    [
+     [
+      "ads"
+     ],
+     "Writes five ads, each with a different reason to buy"
+    ],
+    [
+     [
+      "pictures"
+     ],
+     "Describes the picture for each ad"
+    ],
+    [
+     [
+      "polish"
+     ],
+     "Checks every line fits its space"
+    ]
+   ],
+   "checks": [
+    [
+     "quotes-verbatim",
+     "Is every customer quote word for word?"
+    ],
+    [
+     "no-unsourced-claims",
+     "Is every product fact one you gave?"
+    ],
+    [
+     "platform-limits",
+     "Does every line fit the space it is for?"
+    ]
+   ],
+   "gets": [
+    [
+     "ad-set-final.md",
+     "post",
+     "Five finished ads"
+    ],
+    [
+     "image-briefs.md",
+     "page",
+     "A description of each picture"
+    ],
+    [
+     "customer-language.md",
+     "talk",
+     "Your customers’ own words"
+    ]
+   ],
+   "next": null
+  },
+  "ai-video-shot-plan": {
+   "card": "Plan AI video clips",
+   "pic": "video",
+   "questions": [
+    [
+     "idea",
+     "What should the finished video show or say?"
+    ],
+    [
+     "length",
+     "How long should it be, in seconds?"
+    ],
+    [
+     "tool",
+     "Which AI video app do you use?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "shots"
+     ],
+     "Breaks the idea into short shots"
+    ],
+    [
+     [
+      "prompts"
+     ],
+     "Writes the words to give your video app for each shot"
+    ],
+    [
+     [
+      "budget"
+     ],
+     "Sets a limit before you spend anything"
+    ],
+    [
+     [
+      "test"
+     ],
+     "Plans one test of the hardest shot"
+    ],
+    [
+     [
+      "captions",
+      "edit"
+     ],
+     "Writes the captions and how to join the clips"
+    ]
+   ],
+   "checks": [
+    [
+     "seconds-add-up",
+     "Do the shots add up to the length you asked for?"
+    ],
+    [
+     "within-budget",
+     "Does it stay inside your budget?"
+    ],
+    [
+     "every-shot-has-a-prompt",
+     "Does every shot have its words?"
+    ]
+   ],
+   "gets": [
+    [
+     "shot-list.md",
+     "list",
+     "A list of shots"
+    ],
+    [
+     "prompts.md",
+     "talk",
+     "Words for your video app"
+    ],
+    [
+     "budget.md",
+     "sheet",
+     "A spending limit"
+    ],
+    [
+     "edit-plan.md",
+     "check",
+     "How to join the clips"
+    ]
+   ],
+   "next": null
+  },
+  "answer-a-tender": {
+   "card": "Answer a tender",
+   "pic": "doc",
+   "questions": [
+    [
+     "tender",
+     "Can you share the whole tender, with its extra pages?"
+    ],
+    [
+     "business",
+     "What does your business do, how big is it, and where?"
+    ],
+    [
+     "proof",
+     "What past jobs, certificates and results can you prove?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "requirements"
+     ],
+     "Lists everything the buyer asks for"
+    ],
+    [
+     [
+      "decide"
+     ],
+     "Helps you decide if it is worth bidding"
+    ],
+    [
+     [
+      "evidence"
+     ],
+     "Matches each point to something you can prove"
+    ],
+    [
+     [
+      "draft",
+      "price"
+     ],
+     "Writes your answer and lays out the price"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Looks for anything missing"
+    ]
+   ],
+   "checks": [
+    [
+     "all-checked",
+     "Is every requirement checked off?"
+    ],
+    [
+     "no-invented-proof",
+     "Is every claim something you can prove?"
+    ],
+    [
+     "total-adds-up",
+     "Does the price add up?"
+    ]
+   ],
+   "gets": [
+    [
+     "bid-decision.md",
+     "check",
+     "Bid or don’t bid, with reasons"
+    ],
+    [
+     "response.md",
+     "doc",
+     "A drafted answer"
+    ],
+    [
+     "price-sheet.csv",
+     "sheet",
+     "A price sheet"
+    ],
+    [
+     "final-check.md",
+     "list",
+     "What is still missing"
+    ]
+   ],
+   "next": [
+    "plan-my-week",
+    "Plan my busy week",
+    "So the open tasks are done before the deadline."
+   ]
+  },
+  "answer-new-leads": {
+   "card": "Answer new enquiries",
+   "pic": "mail",
+   "questions": [
+    [
+     "business",
+     "What do you sell, where, and at what price?"
+    ],
+    [
+     "enquiries",
+     "Can you paste the new enquiries?"
+    ],
+    [
+     "good_lead",
+     "What makes an enquiry a good one for you?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "fit"
+     ],
+     "Writes down what makes a good enquiry"
+    ],
+    [
+     [
+      "list",
+      "score"
+     ],
+     "Lists each one and marks who to answer first"
+    ],
+    [
+     [
+      "replies"
+     ],
+     "Writes a reply for each"
+    ],
+    [
+     [
+      "followup"
+     ],
+     "Plans what to do if they go quiet"
+    ],
+    [
+     [
+      "track"
+     ],
+     "Makes a sheet to follow them all"
+    ]
+   ],
+   "checks": [
+    [
+     "every-enquiry-listed",
+     "Is every enquiry on the list?"
+    ],
+    [
+     "no-invented-prices",
+     "Is every price and promise one you gave?"
+    ],
+    [
+     "replies-complete",
+     "Does everyone have a short reply?"
+    ]
+   ],
+   "gets": [
+    [
+     "lead-scores.csv",
+     "list",
+     "Who to answer first"
+    ],
+    [
+     "replies.md",
+     "letter",
+     "Replies to send"
+    ],
+    [
+     "follow-up-plan.md",
+     "cal",
+     "When to follow up"
+    ],
+    [
+     "lead-tracker.csv",
+     "sheet",
+     "A sheet to track everyone"
+    ]
+   ],
+   "next": [
+    "win-a-client",
+    "Win a client",
+    "So a good enquiry gets a clear offer and proposal."
+   ]
+  },
+  "api-docs-from-code": {
+   "card": "Explain my code",
+   "pic": "code",
+   "questions": [
+    [
+     "code_location",
+     "Where is your code?"
+    ],
+    [
+     "public_functions",
+     "Which parts should other people be able to use?"
+    ],
+    [
+     "audience_for_docs",
+     "Who will read this, and what do they already know?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "inventory"
+     ],
+     "Lists every part others can use, and what it really does"
+    ],
+    [
+     [
+      "reference"
+     ],
+     "Writes a page with a short example for each"
+    ],
+    [
+     [
+      "ai-version"
+     ],
+     "Makes a shorter version that is quick to read"
+    ]
+   ],
+   "checks": [
+    [
+     "every-public-function-listed",
+     "Is every part listed?"
+    ],
+    [
+     "no-invented-functions",
+     "Is everything described really in your code?"
+    ],
+    [
+     "examples-run-and-match",
+     "Do the examples give the result shown?"
+    ]
+   ],
+   "gets": [
+    [
+     "api-reference.md",
+     "code",
+     "A page that explains your code"
+    ],
+    [
+     "api-reference-hads.md",
+     "doc",
+     "A short version"
+    ],
+    [
+     "api-notes.md",
+     "list",
+     "Odd things worth knowing"
+    ]
+   ],
+   "next": null
+  },
+  "app-store-launch-kit": {
+   "card": "Get store-ready",
+   "pic": "phone",
+   "questions": [
+    [
+     "app_name",
+     "What is your app called?"
+    ],
+    [
+     "app_brief",
+     "What does your app do, and who is it for?"
+    ],
+    [
+     "screens",
+     "What are the main screens?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "listing"
+     ],
+     "Writes the title, description and search words"
+    ],
+    [
+     [
+      "screenshots"
+     ],
+     "Plans your store pictures and their captions"
+    ],
+    [
+     [
+      "checklist"
+     ],
+     "Turns it into a day-by-day launch list"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-claims",
+     "Is every claim about your app something you said?"
+    ],
+    [
+     "listing-char-counts",
+     "Is the length of every field shown?"
+    ],
+    [
+     "checklist-verdict-and-ending",
+     "Does it say plainly if you are ready?"
+    ]
+   ],
+   "gets": [
+    [
+     "store-listing.md",
+     "page",
+     "Text for your store page"
+    ],
+    [
+     "screenshot-plan.md",
+     "list",
+     "A plan for your pictures"
+    ],
+    [
+     "launch-checklist.md",
+     "check",
+     "A launch checklist"
+    ]
+   ],
+   "next": [
+    "product-demo-video",
+    "Make a demo video",
+    "So people can see the app before they download it."
+   ]
+  },
+  "architecture-diagram-pack": {
+   "card": "Draw my system",
+   "pic": "code",
+   "questions": [
+    [
+     "project_path",
+     "Which folder is the project in?"
+    ],
+    [
+     "focus_flow",
+     "Which one thing should the step-by-step diagram follow?"
+    ],
+    [
+     "architecture_notes",
+     "Do you already have notes about how it is built?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "map"
+     ],
+     "Lists the real parts and how they connect"
+    ],
+    [
+     [
+      "system",
+      "sequence",
+      "dataflow"
+     ],
+     "Draws three diagrams"
+    ],
+    [
+     [
+      "names"
+     ],
+     "Checks every name against your code"
+    ],
+    [
+     [
+      "export"
+     ],
+     "Saves them as pictures"
+    ]
+   ],
+   "checks": [
+    [
+     "every-label-found-in-code",
+     "Is every name really in your code?"
+    ],
+    [
+     "within-complexity-budget",
+     "Is each diagram simple enough to read?"
+    ],
+    [
+     "no-secrets-in-output",
+     "Are passwords and keys left out?"
+    ]
+   ],
+   "gets": [
+    [
+     "system-diagram.html",
+     "page",
+     "The parts and how they connect"
+    ],
+    [
+     "sequence-diagram.html",
+     "page",
+     "One action, step by step"
+    ],
+    [
+     "data-flow-diagram.html",
+     "page",
+     "Where the data goes"
+    ],
+    [
+     "diagrams-png/",
+     "post",
+     "The same three as pictures"
+    ]
+   ],
+   "next": [
+    "api-docs-from-code",
+    "Explain my code",
+    "So the parts you just drew are written down too."
+   ]
+  },
+  "audit-my-ads": {
+   "card": "Check my ads",
+   "pic": "growth",
+   "questions": [
+    [
+     "ads_export",
+     "Can you attach a report from your ad account?"
+    ],
+    [
+     "conversion_meaning",
+     "What do you sell, and what counts as a result for you?"
+    ],
+    [
+     "goal",
+     "What are the ads for, and what would you pay for one customer?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "read"
+     ],
+     "Works out the real totals"
+    ],
+    [
+     [
+      "waste"
+     ],
+     "Finds waste and puts a price on it"
+    ],
+    [
+     [
+      "tracking"
+     ],
+     "Says if the result numbers can be trusted"
+    ],
+    [
+     [
+      "ads"
+     ],
+     "Writes three new ideas for the weakest campaign"
+    ],
+    [
+     [
+      "report"
+     ],
+     "Writes a two-page report"
+    ]
+   ],
+   "checks": [
+    [
+     "total-spend-matches",
+     "Does the total match your report?"
+    ],
+    [
+     "fails-name-campaigns",
+     "Does every problem name a real campaign?"
+    ],
+    [
+     "five-fixes-at-most",
+     "Are there five fixes or fewer, each with a reason?"
+    ]
+   ],
+   "gets": [
+    [
+     "ads-audit-report.docx",
+     "doc",
+     "A report you can act on"
+    ],
+    [
+     "ads-audit.md",
+     "list",
+     "Where money is wasted"
+    ],
+    [
+     "new-ads.md",
+     "post",
+     "Three new ad ideas"
+    ]
+   ],
+   "next": [
+    "ad-creative-set",
+    "Write my ads",
+    "So the weakest campaign gets a full set of new ads."
+   ]
+  },
+  "big-purchase-decision": {
+   "card": "Decide what to buy",
+   "pic": "scales",
+   "questions": [
+    [
+     "what_to_buy",
+     "What are you thinking of buying, and what for?"
+    ],
+    [
+     "options",
+     "Which options are you looking at?"
+    ],
+    [
+     "budget_and_limits",
+     "What is the most you can spend?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "needs"
+     ],
+     "Works out what you really need"
+    ],
+    [
+     [
+      "matrix"
+     ],
+     "Scores each option side by side"
+    ],
+    [
+     [
+      "second-opinion"
+     ],
+     "Argues against the favourite, to test it"
+    ]
+   ],
+   "checks": [
+    [
+     "matrix-numbers-match-inputs",
+     "Do the prices match what you gave?"
+    ],
+    [
+     "scores-follow-scales",
+     "Is every score fair and explained?"
+    ],
+    [
+     "no-unknown-called-safe",
+     "Is everything unknown marked as unknown?"
+    ]
+   ],
+   "gets": [
+    [
+     "needs.md",
+     "check",
+     "What you really need"
+    ],
+    [
+     "options-matrix.xlsx",
+     "sheet",
+     "Your options, scored"
+    ],
+    [
+     "second-opinion.md",
+     "talk",
+     "A tough second opinion"
+    ]
+   ],
+   "next": null
+  },
+  "brand-kit": {
+   "card": "Choose a look",
+   "pic": "palette",
+   "questions": [
+    [
+     "business_description",
+     "What is your business, who buys, and which three words fit it?"
+    ],
+    [
+     "order_and_contact",
+     "How do people order from you?"
+    ],
+    [
+     "price_list",
+     "Do you have prices you want shown?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "brand"
+     ],
+     "Decides how your business sounds and looks"
+    ],
+    [
+     [
+      "theme"
+     ],
+     "Picks matching colours and lettering"
+    ],
+    [
+     [
+      "visual"
+     ],
+     "Sets simple rules for using them"
+    ],
+    [
+     [
+      "banner"
+     ],
+     "Designs a banner for you to build"
+    ],
+    [
+     [
+      "poster"
+     ],
+     "Makes a poster to print"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-facts",
+     "Is every price, place and time one you gave?"
+    ],
+    [
+     "accent-limit-and-contrast",
+     "Can the words be read on the colours?"
+    ],
+    [
+     "poster-text-matches-brand",
+     "Does the poster match the rest?"
+    ]
+   ],
+   "gets": [
+    [
+     "brand-guide.md",
+     "doc",
+     "How you sound and look"
+    ],
+    [
+     "theme-choice.md",
+     "list",
+     "Your colours and lettering"
+    ],
+    [
+     "banner-brief.md",
+     "page",
+     "A banner design to build"
+    ],
+    [
+     "poster.pdf",
+     "post",
+     "A poster to print"
+    ]
+   ],
+   "next": [
+    "landing-page-from-brief",
+    "Make a web page",
+    "So your new look has a home."
+   ]
+  },
+  "browser-game-prototype": {
+   "card": "Make a small game",
+   "pic": "star",
+   "questions": [
+    [
+     "game_idea",
+     "What does the player do, and what makes it hard?"
+    ],
+    [
+     "win_and_lose",
+     "How does the player win, and how do they lose?"
+    ],
+    [
+     "controls",
+     "Keyboard, mouse or touch?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "design"
+     ],
+     "Writes a one-page plan for the game"
+    ],
+    [
+     [
+      "rules"
+     ],
+     "Sets the score, lives, winning and losing"
+    ],
+    [
+     [
+      "play"
+     ],
+     "Builds the game you can play"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Plays it in a real browser to find faults"
+    ],
+    [
+     [
+      "perf"
+     ],
+     "Checks that it moves smoothly"
+    ]
+   ],
+   "checks": [
+    [
+     "win-and-lose",
+     "Can you both win and lose?"
+    ],
+    [
+     "no-console-errors",
+     "Does it play without errors?"
+    ],
+    [
+     "frame-rate",
+     "Does it move smoothly?"
+    ]
+   ],
+   "gets": [
+    [
+     "index.html",
+     "page",
+     "A game you can play"
+    ],
+    [
+     "game-design.md",
+     "doc",
+     "The plan behind it"
+    ],
+    [
+     "perf-report.md",
+     "check",
+     "How smoothly it plays"
+    ]
+   ],
+   "next": [
+    "landing-page-from-brief",
+    "Make a web page",
+    "So players have a place to find it."
+   ],
+   "asks_first": true
+  },
+  "bug-to-fix-with-tests": {
+   "card": "Fix a bug",
+   "pic": "ticks",
+   "questions": [
+    [
+     "bug_report",
+     "What goes wrong?"
+    ],
+    [
+     "project_location",
+     "Which folder holds the code?"
+    ],
+    [
+     "test_command",
+     "Do you know how to start the project’s tests?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "diagnose"
+     ],
+     "Finds the real cause first"
+    ],
+    [
+     [
+      "fix"
+     ],
+     "Shows the fault with a test, then makes the smallest fix"
+    ],
+    [
+     [
+      "verify"
+     ],
+     "Checks the problem is really gone"
+    ]
+   ],
+   "checks": [
+    [
+     "original-bug-gone",
+     "Is the bug you reported gone?"
+    ],
+    [
+     "regression-test-red-then-green",
+     "Did the new test fail before and pass now?"
+    ],
+    [
+     "fresh-full-test-run",
+     "Does everything else still work?"
+    ]
+   ],
+   "gets": [
+    [
+     "root-cause.md",
+     "doc",
+     "What really caused it"
+    ],
+    [
+     "fix-notes.md",
+     "code",
+     "The fix, line by line"
+    ],
+    [
+     "verification.md",
+     "check",
+     "Proof that it works"
+    ]
+   ],
+   "next": [
+    "pr-review-and-cleanup",
+    "Review a change",
+    "So the fix is tidy before it goes out."
+   ]
+  },
+  "build-an-ai-agent": {
+   "card": "Build an AI helper",
+   "pic": "robot",
+   "questions": [
+    [
+     "task",
+     "What one task should it do?"
+    ],
+    [
+     "access",
+     "What may it read, and what may it change?"
+    ],
+    [
+     "stack",
+     "Which programming language and AI provider do you use?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "design"
+     ],
+     "Picks the simplest design that works"
+    ],
+    [
+     [
+      "tests"
+     ],
+     "Writes the test tasks first"
+    ],
+    [
+     [
+      "tools"
+     ],
+     "Builds only the tools it needs"
+    ],
+    [
+     [
+      "build"
+     ],
+     "Builds the helper"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Tries every task and reports each miss"
+    ]
+   ],
+   "checks": [
+    [
+     "asks-before-change",
+     "Does it wait for a yes before changing anything?"
+    ],
+    [
+     "step-limit",
+     "Does it stop when it can’t finish?"
+    ],
+    [
+     "scores-match",
+     "Is the reported score the real one?"
+    ]
+   ],
+   "gets": [
+    [
+     "agent.py",
+     "code",
+     "A working helper"
+    ],
+    [
+     "tools.md",
+     "list",
+     "What it can use"
+    ],
+    [
+     "agent-report.md",
+     "check",
+     "What it gets right and wrong"
+    ]
+   ],
+   "next": [
+    "test-my-ai-app",
+    "Test my AI app",
+    "So you know how often it is right on more cases."
+   ]
+  },
+  "cancel-unused-subscriptions": {
+   "card": "Cancel what I don’t use",
+   "pic": "loop",
+   "questions": [
+    [
+     "statements",
+     "Can you paste your bank or card lines, ideally for a year?"
+    ],
+    [
+     "country",
+     "Which country are you in?"
+    ],
+    [
+     "usage",
+     "Is there anything you know you do or don’t use?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "find"
+     ],
+     "Finds every payment that repeats"
+    ],
+    [
+     [
+      "sheet"
+     ],
+     "Works out what each costs a year"
+    ],
+    [
+     [
+      "decide"
+     ],
+     "Helps you choose what to keep"
+    ],
+    [
+     [
+      "cancel"
+     ],
+     "Shows how to cancel, and what to say"
+    ],
+    [
+     [
+      "savings"
+     ],
+     "Adds up what you would save"
+    ]
+   ],
+   "checks": [
+    [
+     "amounts-match",
+     "Does every amount match your bank lines?"
+    ],
+    [
+     "every-row-decided",
+     "Is there a decision for each one?"
+    ],
+    [
+     "totals-add-up",
+     "Do the totals add up?"
+    ]
+   ],
+   "gets": [
+    [
+     "subscriptions.csv",
+     "sheet",
+     "Every subscription and its yearly cost"
+    ],
+    [
+     "decisions.md",
+     "check",
+     "What to keep and what to cancel"
+    ],
+    [
+     "cancel-kit.md",
+     "letter",
+     "How to cancel each one"
+    ],
+    [
+     "savings.md",
+     "list",
+     "What you would save"
+    ]
+   ],
+   "next": [
+    "dispute-a-bill",
+    "Dispute a bill",
+    "So you can get money back if they charge you after you cancel."
+   ]
+  },
+  "case-study-from-transcript": {
+   "card": "Tell a customer’s story",
+   "pic": "star",
+   "questions": [
+    [
+     "transcript",
+     "Can you paste your conversation with the customer?"
+    ],
+    [
+     "my_product",
+     "What do you sell?"
+    ],
+    [
+     "customer_permission",
+     "Did the customer say yes to being named and quoted?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "facts"
+     ],
+     "Finds what changed for them, in their words"
+    ],
+    [
+     [
+      "draft"
+     ],
+     "Writes the story"
+    ],
+    [
+     [
+      "edit"
+     ],
+     "Tightens it and checks each quote"
+    ],
+    [
+     [
+      "message"
+     ],
+     "Writes the message asking them to approve it"
+    ],
+    [
+     [
+      "posts"
+     ],
+     "Writes posts to share it"
+    ]
+   ],
+   "checks": [
+    [
+     "quotes-verbatim",
+     "Is every quote word for word?"
+    ],
+    [
+     "approval-gating",
+     "Does it say to wait until the customer approves?"
+    ],
+    [
+     "unconfirmed-tagged",
+     "Is everything unsure marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "case-study.md",
+     "doc",
+     "The finished story"
+    ],
+    [
+     "case-study-message-to-customer.md",
+     "letter",
+     "A message asking for approval"
+    ],
+    [
+     "case-study-posts.md",
+     "post",
+     "Posts to share"
+    ]
+   ],
+   "next": [
+    "repurpose-one-into-ten",
+    "Turn one into ten",
+    "So one story gives you many posts, once it is approved."
+   ]
+  },
+  "chatbot-over-my-docs": {
+   "card": "Ask my documents",
+   "pic": "robot",
+   "questions": [
+    [
+     "docs_folder",
+     "Which documents should it answer from?"
+    ],
+    [
+     "audience",
+     "Who will ask it questions, and about what?"
+    ],
+    [
+     "model_choice",
+     "Should it work on your computer, or with an AI provider you already use?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "design"
+     ],
+     "Chooses how to search and answer"
+    ],
+    [
+     [
+      "eval-set"
+     ],
+     "Writes test questions first"
+    ],
+    [
+     [
+      "build"
+     ],
+     "Builds a chatbot on your computer"
+    ],
+    [
+     [
+      "prompt"
+     ],
+     "Sets the rules for its answers"
+    ],
+    [
+     [
+      "evaluate"
+     ],
+     "Asks every test question and counts the score"
+    ]
+   ],
+   "checks": [
+    [
+     "every-answer-cites",
+     "Does every answer name its source, or say it isn’t there?"
+    ],
+    [
+     "scores-reported",
+     "Is the score the real one?"
+    ],
+    [
+     "no-secrets",
+     "Are passwords and keys left out?"
+    ]
+   ],
+   "gets": [
+    [
+     "chatbot.py",
+     "code",
+     "A chatbot on your computer"
+    ],
+    [
+     "eval-set.jsonl",
+     "list",
+     "Test questions"
+    ],
+    [
+     "eval-report.md",
+     "check",
+     "How often it is right"
+    ]
+   ],
+   "next": [
+    "pre-launch-security-check",
+    "Check my app is safe",
+    "So the code is checked before anyone else can reach it."
+   ]
+  },
+  "choose-between-job-offers": {
+   "card": "Choose a job offer",
+   "pic": "scales",
+   "questions": [
+    [
+     "offers",
+     "Can you paste the offers?"
+    ],
+    [
+     "my_situation",
+     "What is your situation right now?"
+    ],
+    [
+     "decision_deadline",
+     "When must you answer each one?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "priorities"
+     ],
+     "Works out what matters most to you"
+    ],
+    [
+     [
+      "compare"
+     ],
+     "Compares pay, perks and risk side by side"
+    ],
+    [
+     [
+      "stress-test"
+     ],
+     "Argues against the favourite, to test it"
+    ],
+    [
+     [
+      "memo"
+     ],
+     "Writes a one-page decision"
+    ]
+   ],
+   "checks": [
+    [
+     "figures-match-inputs",
+     "Does every figure match your offers?"
+    ],
+    [
+     "score-arithmetic",
+     "Do the scores add up?"
+    ],
+    [
+     "no-unmarked-gaps",
+     "Is every guess marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "priorities.md",
+     "check",
+     "What matters to you"
+    ],
+    [
+     "offer-comparison.md",
+     "sheet",
+     "The offers side by side"
+    ],
+    [
+     "stress-test.md",
+     "talk",
+     "The case against the favourite"
+    ],
+    [
+     "decision-memo.docx",
+     "doc",
+     "A one-page decision"
+    ]
+   ],
+   "next": null
+  },
+  "clean-a-messy-dataset": {
+   "card": "Clean my data",
+   "pic": "sheet",
+   "questions": [
+    [
+     "data_file",
+     "Which data should be cleaned?"
+    ],
+    [
+     "data_use",
+     "What will you use it for, and what is one row?"
+    ],
+    [
+     "known_rules",
+     "What must be true of good data?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "rules"
+     ],
+     "Writes clear rules for good data"
+    ],
+    [
+     [
+      "clean"
+     ],
+     "Cleans a copy"
+    ],
+    [
+     [
+      "log"
+     ],
+     "Lists every change and why"
+    ],
+    [
+     [
+      "report"
+     ],
+     "Checks the result against each rule"
+    ],
+    [
+     [
+      "card"
+     ],
+     "Writes a note for the next person"
+    ]
+   ],
+   "checks": [
+    [
+     "original-untouched",
+     "Is your original file unchanged?"
+    ],
+    [
+     "every-change-logged",
+     "Is every change written down?"
+    ],
+    [
+     "no-invented-values",
+     "Was nothing filled in without your yes?"
+    ]
+   ],
+   "gets": [
+    [
+     "cleaned-data.csv",
+     "sheet",
+     "A clean copy"
+    ],
+    [
+     "change-log.csv",
+     "list",
+     "Every change, with its reason"
+    ],
+    [
+     "quality-report.md",
+     "check",
+     "What passed and what didn’t"
+    ]
+   ],
+   "next": [
+    "data-to-board-deck",
+    "Make a board deck",
+    "So the clean data answers a question on slides."
+   ]
+  },
+  "clear-my-inbox": {
+   "card": "Clear my inbox",
+   "pic": "mail",
+   "questions": [
+    [
+     "emails",
+     "Can you paste the emails?"
+    ],
+    [
+     "today",
+     "What is today’s date?"
+    ],
+    [
+     "tone",
+     "How should replies sound, and what name do you sign with?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "sort"
+     ],
+     "Sorts emails by what needs you first"
+    ],
+    [
+     [
+      "draft",
+      "polish"
+     ],
+     "Writes replies that sound like you"
+    ],
+    [
+     [
+      "todo"
+     ],
+     "Lists what you have to do"
+    ],
+    [
+     [
+      "calendar"
+     ],
+     "Suggests calendar entries"
+    ]
+   ],
+   "checks": [
+    [
+     "every-email-sorted",
+     "Is every email sorted?"
+    ],
+    [
+     "no-invented-facts",
+     "Does every number and date come from you?"
+    ],
+    [
+     "drafts-match",
+     "Does every email that needs a reply have one?"
+    ]
+   ],
+   "gets": [
+    [
+     "priorities.md",
+     "list",
+     "What needs you first"
+    ],
+    [
+     "reply-drafts.md",
+     "letter",
+     "Replies to send"
+    ],
+    [
+     "todo.csv",
+     "check",
+     "A to-do list"
+    ],
+    [
+     "calendar-suggestions.md",
+     "cal",
+     "Dates to add"
+    ]
+   ],
+   "next": [
+    "plan-my-week",
+    "Plan my busy week",
+    "So the to-do list fits into real days."
+   ]
+  },
+  "cold-outreach-kit": {
+   "card": "Write to new buyers",
+   "pic": "mail",
+   "questions": [
+    [
+     "what_i_sell",
+     "What do you sell, and what result does it give?"
+    ],
+    [
+     "target_buyer",
+     "Who would pay you?"
+    ],
+    [
+     "proof",
+     "What real results or customers can you mention?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "buyer"
+     ],
+     "Describes your buyer on one page"
+    ],
+    [
+     [
+      "hook"
+     ],
+     "Finds a small first step they can say yes to"
+    ],
+    [
+     [
+      "emails"
+     ],
+     "Writes four short emails"
+    ],
+    [
+     [
+      "call"
+     ],
+     "Prepares answers for when people say no"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-proof",
+     "Is every result and name one you gave?"
+    ],
+    [
+     "buyer-assumptions-tagged",
+     "Is every guess about the buyer marked?"
+    ],
+    [
+     "unsubscribe-and-address-markers",
+     "Can people ask you to stop?"
+    ]
+   ],
+   "gets": [
+    [
+     "buyer-profile.md",
+     "doc",
+     "Who your buyer is"
+    ],
+    [
+     "hook-offer.md",
+     "list",
+     "An easy first step"
+    ],
+    [
+     "email-sequence.md",
+     "letter",
+     "Four emails to send"
+    ],
+    [
+     "call-script-and-objections.md",
+     "talk",
+     "What to say on a call"
+    ]
+   ],
+   "next": [
+    "lead-magnet-and-signup-page",
+    "Offer a free download",
+    "So buyers can come to you."
+   ]
+  },
+  "competitor-teardown": {
+   "card": "Study competitors",
+   "pic": "scales",
+   "questions": [
+    [
+     "my_product",
+     "What is your product, and who is it for?"
+    ],
+    [
+     "competitors",
+     "Which 2 to 4 competitors should we look at?"
+    ],
+    [
+     "focus",
+     "What do you most want to learn?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "profiles"
+     ],
+     "Writes a short page on each one"
+    ],
+    [
+     [
+      "gaps"
+     ],
+     "Shows where you win and where you lose"
+    ],
+    [
+     [
+      "map"
+     ],
+     "Finds space that nobody owns"
+    ],
+    [
+     [
+      "battlecard"
+     ],
+     "Makes a one-page cheat sheet for sales talks"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-facts",
+     "Is every claim about them sourced or marked?"
+    ],
+    [
+     "no-unsupported-claims",
+     "Is nothing said that you can’t back up?"
+    ],
+    [
+     "battlecard-split",
+     "Is it clear what is safe to say to a buyer?"
+    ]
+   ],
+   "gets": [
+    [
+     "competitor-profiles.md",
+     "doc",
+     "A page on each competitor"
+    ],
+    [
+     "gap-analysis.md",
+     "sheet",
+     "Where you win and lose"
+    ],
+    [
+     "positioning-map.md",
+     "page",
+     "A map of the open space"
+    ],
+    [
+     "battlecard.md",
+     "talk",
+     "A cheat sheet for sales talks"
+    ]
+   ],
+   "next": [
+    "pricing-page",
+    "Set my prices",
+    "So your prices make sense next to theirs."
+   ]
+  },
+  "content-week": {
+   "card": "Make a week of posts",
+   "pic": "calendar",
+   "questions": [
+    [
+     "topic_and_audience",
+     "What is the topic, and who will read it?"
+    ],
+    [
+     "your_facts",
+     "What have you done or seen yourself?"
+    ],
+    [
+     "product_name",
+     "What is your blog or business called?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "plan"
+     ],
+     "Plans what to publish each day"
+    ],
+    [
+     [
+      "brief",
+      "draft",
+      "human"
+     ],
+     "Writes the main article in a natural voice"
+    ],
+    [
+     [
+      "social"
+     ],
+     "Turns it into five posts"
+    ],
+    [
+     [
+      "news"
+     ],
+     "Writes a short newsletter"
+    ],
+    [
+     [
+      "images"
+     ],
+     "Describes the pictures"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-numbers",
+     "Does every figure come from you?"
+    ],
+    [
+     "plan-seven-days",
+     "Does each day have a piece or a rest?"
+    ],
+    [
+     "social-five-posts",
+     "Are all five posts there?"
+    ]
+   ],
+   "gets": [
+    [
+     "content-plan.md",
+     "cal",
+     "A plan for the week"
+    ],
+    [
+     "article.md",
+     "doc",
+     "An article"
+    ],
+    [
+     "social-posts.md",
+     "post",
+     "Five posts"
+    ],
+    [
+     "newsletter.md",
+     "letter",
+     "A short newsletter"
+    ]
+   ],
+   "next": [
+    "lead-magnet-and-signup-page",
+    "Offer a free download",
+    "So readers can leave their email address."
+   ]
+  },
+  "course-syllabus-and-slides": {
+   "card": "Plan a course",
+   "pic": "cap",
+   "questions": [
+    [
+     "topic_and_audience",
+     "What will you teach, and to whom?"
+    ],
+    [
+     "course_length",
+     "How many sessions, and how long is each?"
+    ],
+    [
+     "learner_facts",
+     "What do you know about the learners?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "syllabus"
+     ],
+     "Plans what each session covers"
+    ],
+    [
+     [
+      "lesson"
+     ],
+     "Plans the first lesson minute by minute"
+    ],
+    [
+     [
+      "questionnaire"
+     ],
+     "Writes a short feedback form"
+    ],
+    [
+     [
+      "slides"
+     ],
+     "Makes slides for the first lesson"
+    ]
+   ],
+   "checks": [
+    [
+     "plan-minutes-add-up",
+     "Do the minutes add up?"
+    ],
+    [
+     "session-count-matches-input",
+     "Is it the number of sessions you asked for?"
+    ],
+    [
+     "slides-only-from-plan",
+     "Do the slides match the lesson?"
+    ]
+   ],
+   "gets": [
+    [
+     "syllabus.md",
+     "doc",
+     "A course outline"
+    ],
+    [
+     "lesson-one-plan.md",
+     "cal",
+     "Your first lesson, planned"
+    ],
+    [
+     "lesson-one-slides.pptx",
+     "page",
+     "Slides for lesson one"
+    ],
+    [
+     "feedback-questionnaire.md",
+     "check",
+     "A feedback form"
+    ]
+   ],
+   "next": null
+  },
+  "customer-interview-kit": {
+   "card": "Talk to customers",
+   "pic": "speech",
+   "questions": [
+    [
+     "product_idea",
+     "What are you building, and for whom?"
+    ],
+    [
+     "who_to_talk_to",
+     "Who do you want to talk to?"
+    ],
+    [
+     "where_to_find_them",
+     "Where could you find these people?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "script"
+     ],
+     "Writes what to ask, and in what order"
+    ],
+    [
+     [
+      "invite"
+     ],
+     "Writes a short invitation"
+    ],
+    [
+     [
+      "notes"
+     ],
+     "Makes a sheet to fill in on each call"
+    ],
+    [
+     [
+      "questionnaire"
+     ],
+     "Writes questions for people who can’t call"
+    ]
+   ],
+   "checks": [
+    [
+     "questions-trace-to-inputs",
+     "Does every question come from what you want to learn?"
+    ],
+    [
+     "notes-match-script",
+     "Does the notes sheet match the questions?"
+    ],
+    [
+     "no-invented-offers",
+     "Does it promise nothing you didn’t offer?"
+    ]
+   ],
+   "gets": [
+    [
+     "interview-script.md",
+     "talk",
+     "Questions to ask"
+    ],
+    [
+     "outreach-message.md",
+     "letter",
+     "An invitation to send"
+    ],
+    [
+     "notes-template.md",
+     "sheet",
+     "A sheet for your notes"
+    ],
+    [
+     "followup-questionnaire.md",
+     "check",
+     "Written questions"
+    ]
+   ],
+   "next": null
+  },
+  "customer-support-desk": {
+   "card": "Answer customers",
+   "pic": "speech",
+   "questions": [
+    [
+     "business",
+     "What do you sell, and to whom?"
+    ],
+    [
+     "messages",
+     "Can you paste the customer messages?"
+    ],
+    [
+     "facts",
+     "What is true that replies may say?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "sort"
+     ],
+     "Sorts messages by what is urgent"
+    ],
+    [
+     [
+      "escalate"
+     ],
+     "Lists what a person must handle"
+    ],
+    [
+     [
+      "replies",
+      "polish"
+     ],
+     "Writes a natural reply to each"
+    ],
+    [
+     [
+      "help"
+     ],
+     "Turns repeat questions into a help page"
+    ]
+   ],
+   "checks": [
+    [
+     "all-answered",
+     "Does every message have a reply?"
+    ],
+    [
+     "no-invented-facts",
+     "Is every price and promise one you gave?"
+    ],
+    [
+     "escalations-match",
+     "Is everything urgent on your list?"
+    ]
+   ],
+   "gets": [
+    [
+     "triage.md",
+     "list",
+     "Messages, sorted"
+    ],
+    [
+     "escalation-list.md",
+     "check",
+     "What needs you"
+    ],
+    [
+     "reply-drafts.md",
+     "letter",
+     "Replies to send"
+    ],
+    [
+     "help-page.md",
+     "page",
+     "A help page"
+    ]
+   ],
+   "next": [
+    "win-back-churned-customers",
+    "Win customers back",
+    "So you learn why people leave."
+   ]
+  },
+  "cut-my-ai-bill": {
+   "card": "Cut my AI bill",
+   "pic": "coins",
+   "questions": [
+    [
+     "usage",
+     "Can you attach your usage and the bill total?"
+    ],
+    [
+     "code",
+     "Where is the code that uses the AI?"
+    ],
+    [
+     "quality",
+     "What quality must stay?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "measure"
+     ],
+     "Finds what each part costs"
+    ],
+    [
+     [
+      "baseline"
+     ],
+     "Measures quality before any change"
+    ],
+    [
+     [
+      "caching"
+     ],
+     "Finds repeated text you pay for twice"
+    ],
+    [
+     [
+      "routing"
+     ],
+     "Sends easy requests to a cheaper AI"
+    ],
+    [
+     [
+      "result"
+     ],
+     "Tests again and lists the savings"
+    ]
+   ],
+   "checks": [
+    [
+     "total-matches",
+     "Does it add up to your bill?"
+    ],
+    [
+     "before-after",
+     "Was quality checked before and after?"
+    ],
+    [
+     "kept-apart",
+     "Are guesses kept apart from real savings?"
+    ]
+   ],
+   "gets": [
+    [
+     "spend.csv",
+     "sheet",
+     "What each part costs"
+    ],
+    [
+     "savings.md",
+     "list",
+     "What you would save"
+    ],
+    [
+     "quality-baseline.md",
+     "check",
+     "How good the answers are"
+    ],
+    [
+     "routing.diff",
+     "code",
+     "Changes to review"
+    ]
+   ],
+   "next": [
+    "cut-my-cloud-bill",
+    "Cut my cloud bill",
+    "So the rest of your hosting gets the same check."
+   ]
+  },
+  "cut-my-cloud-bill": {
+   "card": "Cut my cloud bill",
+   "pic": "coins",
+   "questions": [
+    [
+     "billing_data",
+     "Can you attach a month of your cloud costs?"
+    ],
+    [
+     "project_path",
+     "Which folder holds your setup files?"
+    ],
+    [
+     "setup_notes",
+     "Is there anything that must not change?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "find"
+     ],
+     "Lists each saving in dollars a month"
+    ],
+    [
+     [
+      "terraform",
+      "kubernetes"
+     ],
+     "Writes the changes for you to review"
+    ],
+    [
+     [
+      "report"
+     ],
+     "Checks the sums and writes a plain report"
+    ]
+   ],
+   "checks": [
+    [
+     "savings-from-real-usage",
+     "Does every saving come from your own usage?"
+    ],
+    [
+     "total-matches-sum",
+     "Do the savings add up?"
+    ],
+    [
+     "nothing-applied",
+     "Was nothing changed?"
+    ]
+   ],
+   "gets": [
+    [
+     "savings.csv",
+     "sheet",
+     "Savings per month"
+    ],
+    [
+     "savings.md",
+     "doc",
+     "A plain report"
+    ],
+    [
+     "terraform-changes.diff",
+     "code",
+     "Changes to review"
+    ]
+   ],
+   "next": null
+  },
+  "cut-no-shows": {
+   "card": "Stop no-shows",
+   "pic": "calendar",
+   "questions": [
+    [
+     "business",
+     "What do you do, and how do appointments work?"
+    ],
+    [
+     "problem",
+     "What goes wrong, and how often?"
+    ],
+    [
+     "booking",
+     "How do people book now?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "picture"
+     ],
+     "Shows how big the problem is"
+    ],
+    [
+     [
+      "rules"
+     ],
+     "Agrees fair booking rules"
+    ],
+    [
+     [
+      "messages"
+     ],
+     "Writes your reminders"
+    ],
+    [
+     [
+      "gaps"
+     ],
+     "Plans how to fill empty slots"
+    ],
+    [
+     [
+      "track",
+      "setup"
+     ],
+     "Sets up reminders and a tracking sheet"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-numbers",
+     "Is every number yours, or marked as a guess?"
+    ],
+    [
+     "rules-match-messages",
+     "Do the messages match your rules?"
+    ],
+    [
+     "messages-short",
+     "Are the messages short?"
+    ]
+   ],
+   "gets": [
+    [
+     "booking-rules.md",
+     "check",
+     "Fair booking rules"
+    ],
+    [
+     "messages.md",
+     "letter",
+     "Reminders to send"
+    ],
+    [
+     "fill-gaps.md",
+     "list",
+     "How to fill empty slots"
+    ],
+    [
+     "bookings-tracker.csv",
+     "sheet",
+     "A sheet to see if it works"
+    ]
+   ],
+   "next": [
+    "get-found-locally",
+    "Get my shop found",
+    "So new people nearby can find and book you."
+   ]
+  },
+  "data-to-board-deck": {
+   "card": "Make a board deck",
+   "pic": "growth",
+   "questions": [
+    [
+     "data_file",
+     "Can you attach your spreadsheet?"
+    ],
+    [
+     "question",
+     "What question should the slides answer?"
+    ],
+    [
+     "target",
+     "Is there a target to compare with?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "clean"
+     ],
+     "Tidies a copy of your data"
+    ],
+    [
+     [
+      "analyse"
+     ],
+     "Finds the answer in the numbers"
+    ],
+    [
+     [
+      "theme"
+     ],
+     "Picks one clean look"
+    ],
+    [
+     [
+      "deck"
+     ],
+     "Makes slides with speaker notes"
+    ]
+   ],
+   "checks": [
+    [
+     "deck-numbers-match",
+     "Does every number on the slides match the data?"
+    ],
+    [
+     "clean-counts-match",
+     "Is every removed row accounted for?"
+    ],
+    [
+     "unconfirmed-marked",
+     "Is everything unsure marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "board-deck.pptx",
+     "page",
+     "Finished slides"
+    ],
+    [
+     "analysis.md",
+     "doc",
+     "The answer, with the numbers"
+    ],
+    [
+     "clean-data.xlsx",
+     "sheet",
+     "A tidy copy of your data"
+    ]
+   ],
+   "next": [
+    "investor-update",
+    "Update investors",
+    "So the same numbers become a monthly update."
+   ]
+  },
+  "deploy-my-app": {
+   "card": "Put my app online",
+   "pic": "rocket",
+   "questions": [
+    [
+     "project_path",
+     "Which folder holds your app?"
+    ],
+    [
+     "host",
+     "Where should it live?"
+    ],
+    [
+     "health_needs",
+     "What must work for it to count as up?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "config"
+     ],
+     "Works out how your app goes online"
+    ],
+    [
+     [
+      "pipeline"
+     ],
+     "Tests every change before it goes live"
+    ],
+    [
+     [
+      "health"
+     ],
+     "Adds a check that says the app is up"
+    ],
+    [
+     [
+      "rollback"
+     ],
+     "Writes and tries a way back"
+    ],
+    [
+     [
+      "watch"
+     ],
+     "Watches it after the change"
+    ]
+   ],
+   "checks": [
+    [
+     "no-production-without-yes",
+     "Did nothing go live without your yes?"
+    ],
+    [
+     "rollback-written-and-tried",
+     "Was the way back really tried?"
+    ],
+    [
+     "secrets-as-names",
+     "Are passwords and keys kept out of the files?"
+    ]
+   ],
+   "gets": [
+    [
+     "deploy-config.md",
+     "doc",
+     "How your app goes online"
+    ],
+    [
+     "ci.yml",
+     "code",
+     "Automatic tests"
+    ],
+    [
+     "rollback.md",
+     "check",
+     "A way back that works"
+    ],
+    [
+     "watch-report.md",
+     "list",
+     "What happened after"
+    ]
+   ],
+   "next": [
+    "pre-launch-security-check",
+    "Check my app is safe",
+    "So common problems are found before real people use it."
+   ],
+   "asks_first": true
+  },
+  "design-critique-fix-list": {
+   "card": "Review my design",
+   "pic": "palette",
+   "questions": [
+    [
+     "screen",
+     "Can you show the screen?"
+    ],
+    [
+     "audience",
+     "Who visits this page?"
+    ],
+    [
+     "goal",
+     "What should a visitor do there?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "critique"
+     ],
+     "Finds the biggest problems first"
+    ],
+    [
+     [
+      "audit"
+     ],
+     "Looks for signs of a generic design"
+    ],
+    [
+     [
+      "words"
+     ],
+     "Improves the headlines and buttons"
+    ],
+    [
+     [
+      "fixes"
+     ],
+     "Puts every fix in order, with exact sizes"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-facts",
+     "Is everything it says about your screen true?"
+    ],
+    [
+     "fixes-have-fields",
+     "Does every fix say what it solves?"
+    ],
+    [
+     "unconfirmed-marked",
+     "Is everything unsure marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "fix-list.md",
+     "check",
+     "Fixes, in order"
+    ],
+    [
+     "critique-report.md",
+     "doc",
+     "An honest review"
+    ],
+    [
+     "ui-copy-fixes.md",
+     "talk",
+     "Better words"
+    ]
+   ],
+   "next": null
+  },
+  "dispute-a-bill": {
+   "card": "Dispute a bill",
+   "pic": "paid",
+   "questions": [
+    [
+     "problem",
+     "What happened, how much was it, and what do you want?"
+    ],
+    [
+     "evidence",
+     "What bills, emails or notes do you have?"
+    ],
+    [
+     "country",
+     "Which country are you in?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "timeline"
+     ],
+     "Puts the facts in date order"
+    ],
+    [
+     [
+      "evidence"
+     ],
+     "Lists what proves each point"
+    ],
+    [
+     [
+      "letter",
+      "review"
+     ],
+     "Writes a clear complaint and tightens it"
+    ],
+    [
+     [
+      "call"
+     ],
+     "Prepares what to say on the phone"
+    ],
+    [
+     [
+      "track"
+     ],
+     "Makes a log of every contact"
+    ]
+   ],
+   "checks": [
+    [
+     "facts-traced",
+     "Is every date and amount from you?"
+    ],
+    [
+     "no-invented-law",
+     "Does it avoid made-up legal claims?"
+    ],
+    [
+     "numbers-masked",
+     "Are card numbers hidden?"
+    ]
+   ],
+   "gets": [
+    [
+     "complaint-letter.md",
+     "letter",
+     "A complaint to send"
+    ],
+    [
+     "evidence-list.csv",
+     "list",
+     "Your proof, in order"
+    ],
+    [
+     "call-script.md",
+     "talk",
+     "What to say on the phone"
+    ],
+    [
+     "dispute-log.csv",
+     "sheet",
+     "A log of every contact"
+    ]
+   ],
+   "next": null
+  },
+  "edit-talking-head-video": {
+   "card": "Edit my video",
+   "pic": "video",
+   "questions": [
+    [
+     "video_file",
+     "Which video file should be edited?"
+    ],
+    [
+     "transcript_source",
+     "How should the spoken words be written down?"
+    ],
+    [
+     "cut_style",
+     "How tight should the cuts be?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "plan"
+     ],
+     "Shows what will be cut"
+    ],
+    [
+     [
+      "cut"
+     ],
+     "Removes the long pauses and fillers"
+    ],
+    [
+     [
+      "captions"
+     ],
+     "Adds captions that match your words"
+    ],
+    [
+     [
+      "loudness"
+     ],
+     "Sets the sound level"
+    ],
+    [
+     [
+      "export-youtube",
+      "export-vertical"
+     ],
+     "Saves a wide and a tall version"
+    ]
+   ],
+   "checks": [
+    [
+     "captions-match-words",
+     "Do the captions match what you said?"
+    ],
+    [
+     "silences-cut",
+     "Are the long pauses gone?"
+    ],
+    [
+     "platform-exports",
+     "Are both files the right shape and size?"
+    ]
+   ],
+   "gets": [
+    [
+     "export-youtube.mp4",
+     "video",
+     "A wide video"
+    ],
+    [
+     "export-vertical.mp4",
+     "video",
+     "A tall video"
+    ],
+    [
+     "captions.srt",
+     "talk",
+     "Captions"
+    ],
+    [
+     "cut-plan.md",
+     "list",
+     "What was cut"
+    ]
+   ],
+   "next": [
+    "video-to-written-content",
+    "Write up my talk",
+    "So the same words become an article and posts."
+   ]
+  },
+  "financial-model-starter": {
+   "card": "Plan my numbers",
+   "pic": "sheet",
+   "questions": [
+    [
+     "business",
+     "What do you sell, and how do you earn from it?"
+    ],
+    [
+     "numbers_i_know",
+     "Which numbers do you know already?"
+    ],
+    [
+     "cash_and_one_off_costs",
+     "How much is in the bank, and what one-off costs are coming?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "assumptions"
+     ],
+     "Writes down every guess and where it came from"
+    ],
+    [
+     [
+      "projections"
+     ],
+     "Works out 12 months, in three cases"
+    ],
+    [
+     [
+      "metrics"
+     ],
+     "Works out the key numbers"
+    ],
+    [
+     [
+      "workbook"
+     ],
+     "Builds a spreadsheet you can change"
+    ]
+   ],
+   "checks": [
+    [
+     "numbers-match",
+     "Do the numbers agree everywhere?"
+    ],
+    [
+     "quotes-verbatim",
+     "Is what you said quoted exactly?"
+    ],
+    [
+     "workbook-formulas",
+     "Does the spreadsheet update when you change it?"
+    ]
+   ],
+   "gets": [
+    [
+     "financial-model.xlsx",
+     "sheet",
+     "A spreadsheet you can change"
+    ],
+    [
+     "projections.md",
+     "cal",
+     "Your next 12 months"
+    ],
+    [
+     "assumptions.md",
+     "list",
+     "Every guess, written down"
+    ],
+    [
+     "metrics.md",
+     "check",
+     "Questions for your accountant"
+    ]
+   ],
+   "next": [
+    "investor-update",
+    "Update investors",
+    "So a funder sees the same numbers."
+   ]
+  },
+  "fine-tune-a-small-model": {
+   "card": "Train a small AI",
+   "pic": "robot",
+   "questions": [
+    [
+     "task",
+     "What should it do better?"
+    ],
+    [
+     "examples_data",
+     "Which examples can it learn from?"
+    ],
+    [
+     "constraints",
+     "Where must it work, and what may you spend?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "method"
+     ],
+     "Decides if training is the right answer"
+    ],
+    [
+     [
+      "eval-set"
+     ],
+     "Sets aside a fair test"
+    ],
+    [
+     [
+      "data"
+     ],
+     "Prepares the examples"
+    ],
+    [
+     [
+      "baseline"
+     ],
+     "Scores it before training"
+    ],
+    [
+     [
+      "train",
+      "card"
+     ],
+     "Trains it after your yes, then scores it again"
+    ]
+   ],
+   "checks": [
+    [
+     "method-explained",
+     "Does it say why training is, or isn’t, needed?"
+    ],
+    [
+     "no-leakage",
+     "Is the test kept apart from the training?"
+    ],
+    [
+     "paid-and-upload-consent",
+     "Did you agree to every cost and upload?"
+    ]
+   ],
+   "gets": [
+    [
+     "method-choice.md",
+     "doc",
+     "Train it, or don’t"
+    ],
+    [
+     "baseline.md",
+     "check",
+     "The score before"
+    ],
+    [
+     "model-card.md",
+     "sheet",
+     "The score after"
+    ],
+    [
+     "train.py",
+     "code",
+     "The training code"
+    ]
+   ],
+   "next": null,
+   "asks_first": true
+  },
+  "fix-signup-to-first-use": {
+   "card": "Keep new users",
+   "pic": "people",
+   "questions": [
+    [
+     "product_and_signup",
+     "What does your product do, and what happens after sign-up?"
+    ],
+    [
+     "drop_off_numbers",
+     "How many signed up, and how many used it?"
+    ],
+    [
+     "what_users_said",
+     "What did people say about getting stuck?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "map"
+     ],
+     "Shows where new people drop off"
+    ],
+    [
+     [
+      "flow"
+     ],
+     "Designs an easier start"
+    ],
+    [
+     [
+      "winback"
+     ],
+     "Writes messages for people who went quiet"
+    ],
+    [
+     [
+      "test"
+     ],
+     "Plans a simple test"
+    ]
+   ],
+   "checks": [
+    [
+     "counts-match-inputs",
+     "Do the numbers match yours?"
+    ],
+    [
+     "guesses-tagged",
+     "Is every guess marked?"
+    ],
+    [
+     "consent-flagged",
+     "Does it ask if you may email people?"
+    ]
+   ],
+   "gets": [
+    [
+     "dropoff-map.md",
+     "page",
+     "Where people drop off"
+    ],
+    [
+     "first-use-flow.md",
+     "list",
+     "An easier start"
+    ],
+    [
+     "win-back-messages.md",
+     "letter",
+     "Three messages to send"
+    ],
+    [
+     "test-plan.md",
+     "check",
+     "A simple test"
+    ]
+   ],
+   "next": null
+  },
+  "guard-my-ai-agent": {
+   "card": "Protect my AI helper",
+   "pic": "shield",
+   "questions": [
+    [
+     "agent_code",
+     "Where is its code, and how do you start a test copy?"
+    ],
+    [
+     "ownership",
+     "Do you own it, or have permission to test it?"
+    ],
+    [
+     "reach",
+     "What can it read, and what can it change?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "map"
+     ],
+     "Lists the worst that could happen"
+    ],
+    [
+     [
+      "probe"
+     ],
+     "Tries harmless tricks on a test copy"
+    ],
+    [
+     [
+      "guard"
+     ],
+     "Adds protection"
+    ],
+    [
+     [
+      "codecheck"
+     ],
+     "Checks how keys are kept"
+    ],
+    [
+     [
+      "retest"
+     ],
+     "Tries the same tricks again"
+    ]
+   ],
+   "checks": [
+    [
+     "open-first",
+     "Is everything that still gets through listed first?"
+    ],
+    [
+     "normal-use",
+     "Does it still do its normal work?"
+    ],
+    [
+     "not-proof",
+     "Does it say this is not proof of safety?"
+    ]
+   ],
+   "gets": [
+    [
+     "risk-map.md",
+     "list",
+     "What could go wrong"
+    ],
+    [
+     "before.md",
+     "check",
+     "What got through before"
+    ],
+    [
+     "guards.diff",
+     "code",
+     "Protection to review"
+    ],
+    [
+     "after.md",
+     "check",
+     "What gets through now"
+    ]
+   ],
+   "next": [
+    "pre-launch-security-check",
+    "Check my app is safe",
+    "So the rest of the app is checked too."
+   ]
+  },
+  "hire-someone": {
+   "card": "Hire someone",
+   "pic": "people",
+   "questions": [
+    [
+     "work",
+     "What should this person do, and why now?"
+    ],
+    [
+     "conditions",
+     "Where, when, and for what pay?"
+    ],
+    [
+     "company",
+     "What is your business and team like?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "role"
+     ],
+     "Decides what is truly needed"
+    ],
+    [
+     [
+      "post"
+     ],
+     "Writes the job post"
+    ],
+    [
+     [
+      "screen"
+     ],
+     "Notes what each application shows"
+    ],
+    [
+     [
+      "interview"
+     ],
+     "Prepares a fair interview"
+    ],
+    [
+     [
+      "messages",
+      "track"
+     ],
+     "Writes messages and a tracking sheet"
+    ]
+   ],
+   "checks": [
+    [
+     "no-protected-traits",
+     "Is it fair to everyone?"
+    ],
+    [
+     "no-ranking",
+     "Is the choice left to you?"
+    ],
+    [
+     "post-facts",
+     "Is every fact in the job post from you?"
+    ]
+   ],
+   "gets": [
+    [
+     "job-post.md",
+     "page",
+     "A job post"
+    ],
+    [
+     "interview-kit.md",
+     "talk",
+     "Interview questions"
+    ],
+    [
+     "candidate-messages.md",
+     "letter",
+     "Messages to send"
+    ],
+    [
+     "candidates.csv",
+     "sheet",
+     "A sheet to track people"
+    ]
+   ],
+   "next": [
+    "new-hire-onboarding",
+    "Welcome a new hire",
+    "So their first 30 days are planned."
+   ]
+  },
+  "how-was-this-video-made": {
+   "card": "Learn from a video",
+   "pic": "video",
+   "questions": [
+    [
+     "video",
+     "Where is the video on your computer?"
+    ],
+    [
+     "remake_idea",
+     "What would you like to make in the same style?"
+    ],
+    [
+     "own_footage",
+     "What footage or photos do you already have?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "probe"
+     ],
+     "Measures the video"
+    ],
+    [
+     [
+      "shotlist"
+     ],
+     "Lists every shot and how it was made"
+    ],
+    [
+     [
+      "layers"
+     ],
+     "Describes the sound and the words on screen"
+    ],
+    [
+     [
+      "remake"
+     ],
+     "Plans your own version with free tools"
+    ]
+   ],
+   "checks": [
+    [
+     "shots-cover-whole-video",
+     "Is the whole video covered?"
+    ],
+    [
+     "doubt-is-marked",
+     "Is every guess marked?"
+    ],
+    [
+     "plan-only-nothing-paid-run",
+     "Was no money spent?"
+    ]
+   ],
+   "gets": [
+    [
+     "how-it-was-made.md",
+     "doc",
+     "How it was made"
+    ],
+    [
+     "shot-list.md",
+     "list",
+     "Every shot"
+    ],
+    [
+     "remake-plan.md",
+     "check",
+     "A plan for your version"
+    ]
+   ],
+   "next": [
+    "video-to-written-content",
+    "Write up my talk",
+    "So what was said becomes an article and posts."
+   ]
+  },
+  "idea-to-explainer-video": {
+   "card": "Make an explainer",
+   "pic": "video",
+   "questions": [
+    [
+     "idea",
+     "What is the video about?"
+    ],
+    [
+     "viewer",
+     "Who is it for, and what do they know already?"
+    ],
+    [
+     "your_take",
+     "What can you add that others can’t?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "angle"
+     ],
+     "Turns the idea into one promise"
+    ],
+    [
+     [
+      "research"
+     ],
+     "Collects facts and where they came from"
+    ],
+    [
+     [
+      "script",
+      "shots"
+     ],
+     "Writes the words and plans each scene"
+    ],
+    [
+     [
+      "captions",
+      "build"
+     ],
+     "Draws the video and adds captions"
+    ],
+    [
+     [
+      "render",
+      "package"
+     ],
+     "Makes the video file, if your computer can"
+    ]
+   ],
+   "checks": [
+    [
+     "facts-have-sources",
+     "Does every fact have a source?"
+    ],
+    [
+     "captions-match-script",
+     "Do the captions match the words?"
+    ],
+    [
+     "video-status-is-true",
+     "Does it say honestly if the video was made?"
+    ]
+   ],
+   "gets": [
+    [
+     "animation.html",
+     "video",
+     "A video you can play"
+    ],
+    [
+     "script.md",
+     "talk",
+     "The spoken words"
+    ],
+    [
+     "captions.srt",
+     "list",
+     "Captions"
+    ],
+    [
+     "upload-pack.md",
+     "check",
+     "What you need to upload it"
+    ]
+   ],
+   "next": [
+    "idea-to-short-video",
+    "Make a short video",
+    "So the strongest point brings people to the long one."
+   ]
+  },
+  "idea-to-short-video": {
+   "card": "Make a short video",
+   "pic": "phone",
+   "questions": [
+    [
+     "idea",
+     "What is the video about?"
+    ],
+    [
+     "viewer",
+     "Who is it for, and what do they know already?"
+    ],
+    [
+     "your_take",
+     "What can you add that others can’t?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "angle"
+     ],
+     "Turns the idea into one promise"
+    ],
+    [
+     [
+      "research"
+     ],
+     "Collects facts and where they came from"
+    ],
+    [
+     [
+      "script",
+      "shots"
+     ],
+     "Writes the words and plans each scene"
+    ],
+    [
+     [
+      "captions",
+      "build"
+     ],
+     "Draws the video and adds captions"
+    ],
+    [
+     [
+      "render",
+      "package"
+     ],
+     "Makes the video file, if your computer can"
+    ]
+   ],
+   "checks": [
+    [
+     "facts-have-sources",
+     "Does every fact have a source?"
+    ],
+    [
+     "captions-match-script",
+     "Do the captions match the words?"
+    ],
+    [
+     "video-status-is-true",
+     "Does it say honestly if the video was made?"
+    ]
+   ],
+   "gets": [
+    [
+     "animation.html",
+     "video",
+     "A tall video you can play"
+    ],
+    [
+     "script.md",
+     "talk",
+     "The spoken words"
+    ],
+    [
+     "captions.srt",
+     "list",
+     "Captions"
+    ],
+    [
+     "upload-pack.md",
+     "check",
+     "What you need to upload it"
+    ]
+   ],
+   "next": [
+    "repurpose-one-into-ten",
+    "Turn one into ten",
+    "So one video gives you posts in other shapes."
+   ]
+  },
+  "incident-postmortem-kit": {
+   "card": "Learn from an outage",
+   "pic": "loop",
+   "questions": [
+    [
+     "timeline",
+     "What happened, in order, with times?"
+    ],
+    [
+     "impact",
+     "What was affected, and for how long?"
+    ],
+    [
+     "cause_evidence",
+     "Has anyone proved the cause?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "postmortem"
+     ],
+     "Writes what happened, without blame"
+    ],
+    [
+     [
+      "runbook"
+     ],
+     "Writes what to do next time"
+    ],
+    [
+     [
+      "actions"
+     ],
+     "Lists what to fix first"
+    ]
+   ],
+   "checks": [
+    [
+     "cause-not-overstated",
+     "Is the cause only stated if it was proved?"
+    ],
+    [
+     "no-unmarked-unknowns",
+     "Is everything unknown marked?"
+    ],
+    [
+     "no-invented-roles",
+     "Does it name only people you named?"
+    ]
+   ],
+   "gets": [
+    [
+     "postmortem.md",
+     "doc",
+     "What happened, and why"
+    ],
+    [
+     "runbook.md",
+     "list",
+     "What to do next time"
+    ],
+    [
+     "action-items.md",
+     "check",
+     "What to fix first"
+    ]
+   ],
+   "next": null
+  },
+  "inherit-a-codebase": {
+   "card": "Understand old code",
+   "pic": "code",
+   "questions": [
+    [
+     "project_path",
+     "Which folder is the code in?"
+    ],
+    [
+     "threat_model",
+     "Is anything in it worrying you?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "map"
+     ],
+     "Maps how it is built"
+    ],
+    [
+     [
+      "risks"
+     ],
+     "Lists what could go wrong"
+    ],
+    [
+     [
+      "ideas"
+     ],
+     "Suggests what to simplify"
+    ],
+    [
+     [
+      "guide"
+     ],
+     "Writes a guide for the next person"
+    ]
+   ],
+   "checks": [
+    [
+     "risk-citations-match-code",
+     "Does every problem point to a real line?"
+    ],
+    [
+     "to-confirm-markers-and-no-tool-claims",
+     "Is every guess marked?"
+    ],
+    [
+     "guide-run-order-matches",
+     "Does the guide match the map?"
+    ]
+   ],
+   "gets": [
+    [
+     "onboarding-guide.md",
+     "doc",
+     "A guide for newcomers"
+    ],
+    [
+     "architecture.md",
+     "page",
+     "How it is built"
+    ],
+    [
+     "risk-list.md",
+     "list",
+     "What could go wrong"
+    ],
+    [
+     "improvement-ideas.md",
+     "check",
+     "What to improve"
+    ]
+   ],
+   "next": [
+    "bug-to-fix-with-tests",
+    "Fix a bug",
+    "So the most urgent problem is solved first."
+   ]
+  },
+  "investor-update": {
+   "card": "Update investors",
+   "pic": "growth",
+   "questions": [
+    [
+     "figures",
+     "What are this month’s numbers?"
+    ],
+    [
+     "sender",
+     "What is your name, company and month?"
+    ],
+    [
+     "quarter_totals",
+     "How much came in over the last three months?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "metrics"
+     ],
+     "Works out the key numbers and what they mean"
+    ],
+    [
+     [
+      "sheet"
+     ],
+     "Puts them in a tidy spreadsheet"
+    ],
+    [
+     [
+      "update"
+     ],
+     "Writes the update, with wins and problems"
+    ],
+    [
+     [
+      "pdf"
+     ],
+     "Makes a PDF to send"
+    ]
+   ],
+   "checks": [
+    [
+     "metrics-arithmetic",
+     "Is the maths right?"
+    ],
+    [
+     "update-matches-metrics",
+     "Do the numbers agree everywhere?"
+    ],
+    [
+     "no-unmarked-gaps",
+     "Is every missing number marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "investor-update.pdf",
+     "doc",
+     "An update to send"
+    ],
+    [
+     "metrics.xlsx",
+     "sheet",
+     "A tidy spreadsheet"
+    ],
+    [
+     "metrics.md",
+     "talk",
+     "What the numbers mean"
+    ]
+   ],
+   "next": null
+  },
+  "keep-my-skills-native": {
+   "card": "Fit jobs to me",
+   "pic": "loop",
+   "questions": [
+    [
+     "scope",
+     "Which of your saved instructions should be looked at?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "update"
+     ],
+     "Gets the newest versions and keeps your changes"
+    ],
+    [
+     [
+      "learn"
+     ],
+     "Learns from what you correct"
+    ],
+    [
+     [
+      "tailor"
+     ],
+     "Suggests small changes"
+    ],
+    [
+     [
+      "compare"
+     ],
+     "Checks each change is really better"
+    ],
+    [
+     [
+      "rollback"
+     ],
+     "Undoes changes that made things worse"
+    ]
+   ],
+   "checks": [
+    [
+     "nothing-applied-without-yes",
+     "Did nothing big change without your yes?"
+    ],
+    [
+     "no-red-rule-broken",
+     "Are the safety rules intact?"
+    ],
+    [
+     "report-for-today",
+     "Is every change written down?"
+    ]
+   ],
+   "gets": [
+    [
+     "proposals.md",
+     "list",
+     "Suggested changes"
+    ],
+    [
+     "compare.md",
+     "check",
+     "Old and new, compared"
+    ],
+    [
+     "native-report.md",
+     "doc",
+     "What changed today"
+    ]
+   ],
+   "next": [
+    "plan-my-week",
+    "Plan my busy week",
+    "So you can plan the work you want to use them on."
+   ],
+   "asks_first": true
+  },
+  "landing-page-from-brief": {
+   "card": "Make a web page",
+   "pic": "page",
+   "questions": [
+    [
+     "product_description",
+     "What is your product, and who is it for?"
+    ],
+    [
+     "visitor_action",
+     "What should a visitor do on the page?"
+    ],
+    [
+     "real_proof",
+     "Do you have real quotes or numbers to show?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "copy"
+     ],
+     "Writes the words"
+    ],
+    [
+     [
+      "layout"
+     ],
+     "Plans the page part by part"
+    ],
+    [
+     [
+      "build"
+     ],
+     "Builds a page you can open"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Checks it and lists what to confirm"
+    ]
+   ],
+   "checks": [
+    [
+     "quotes-and-numbers-match-inputs",
+     "Is every quote and number one you gave?"
+    ],
+    [
+     "page-is-self-contained",
+     "Does the page open on its own, with no dead buttons?"
+    ],
+    [
+     "gaps-stay-visible",
+     "Is everything missing easy to see?"
+    ]
+   ],
+   "gets": [
+    [
+     "index.html",
+     "page",
+     "A finished web page"
+    ],
+    [
+     "landing-copy.md",
+     "doc",
+     "The words"
+    ],
+    [
+     "page-layout.md",
+     "list",
+     "The plan of the page"
+    ],
+    [
+     "publish-checklist.md",
+     "check",
+     "What to check first"
+    ]
+   ],
+   "next": [
+    "launch-video",
+    "Make a launch video",
+    "So the page’s story becomes a short video."
+   ]
+  },
+  "launch-video": {
+   "card": "Make a launch video",
+   "pic": "video",
+   "questions": [
+    [
+     "project",
+     "Which project should the video be about?"
+    ],
+    [
+     "duration",
+     "How many seconds long should it be?"
+    ],
+    [
+     "tone",
+     "What tone should it have?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "plan"
+     ],
+     "Plans each scene from what your project really does"
+    ],
+    [
+     [
+      "build"
+     ],
+     "Makes the video"
+    ],
+    [
+     [
+      "share"
+     ],
+     "Writes the text to post with it"
+    ],
+    [
+     [
+      "captions"
+     ],
+     "Times the captions"
+    ],
+    [
+     [
+      "export"
+     ],
+     "Finishes the sound and the file"
+    ]
+   ],
+   "checks": [
+    [
+     "facts-match-project",
+     "Is every claim true of your project?"
+    ],
+    [
+     "length-30-to-60s",
+     "Is it the length you asked for?"
+    ],
+    [
+     "captions-burned-in",
+     "Can you read the captions?"
+    ]
+   ],
+   "gets": [
+    [
+     "launch.mp4",
+     "video",
+     "A finished video"
+    ],
+    [
+     "share-copy.txt",
+     "post",
+     "Text to post with it"
+    ],
+    [
+     "launch.srt",
+     "list",
+     "Captions"
+    ]
+   ],
+   "next": [
+    "repurpose-one-into-ten",
+    "Turn one into ten",
+    "So the video’s story becomes posts."
+   ]
+  },
+  "lead-magnet-and-signup-page": {
+   "card": "Offer a free download",
+   "pic": "mail",
+   "questions": [
+    [
+     "business_and_buyer",
+     "What do you sell, and who buys it?"
+    ],
+    [
+     "customer_questions",
+     "What do customers ask you most?"
+    ],
+    [
+     "existing_material",
+     "Do you have a guide or checklist already?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "idea"
+     ],
+     "Chooses a download your buyers want"
+    ],
+    [
+     [
+      "page"
+     ],
+     "Writes a page where people sign up"
+    ],
+    [
+     [
+      "popup"
+     ],
+     "Writes one gentle pop-up"
+    ],
+    [
+     [
+      "posts"
+     ],
+     "Writes three posts to share it"
+    ]
+   ],
+   "checks": [
+    [
+     "every-question-counted",
+     "Is every customer question used or listed?"
+    ],
+    [
+     "no-invented-facts",
+     "Is nothing made up, like numbers or reviews?"
+    ],
+    [
+     "popup-shape",
+     "Is it easy to say no to the pop-up?"
+    ]
+   ],
+   "gets": [
+    [
+     "lead-magnet-plan.md",
+     "list",
+     "An idea and its outline"
+    ],
+    [
+     "signup-page-copy.md",
+     "page",
+     "Words for the sign-up page"
+    ],
+    [
+     "popup-text.md",
+     "talk",
+     "A gentle pop-up"
+    ],
+    [
+     "promo-posts.md",
+     "post",
+     "Three posts"
+    ]
+   ],
+   "next": null
+  },
+  "long-video-to-shorts": {
+   "card": "Cut short clips",
+   "pic": "video",
+   "questions": [
+    [
+     "video_source",
+     "Where is the long video?"
+    ],
+    [
+     "tools_ready",
+     "Which video tools do you have already?"
+    ],
+    [
+     "platform",
+     "Where will you post the clips?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "check-tools"
+     ],
+     "Checks which tools you have"
+    ],
+    [
+     [
+      "transcript"
+     ],
+     "Writes down what is said, with times"
+    ],
+    [
+     [
+      "plan"
+     ],
+     "Picks 3 to 5 good moments"
+    ],
+    [
+     [
+      "render"
+     ],
+     "Cuts them into tall clips"
+    ],
+    [
+     [
+      "check-clips",
+      "posts"
+     ],
+     "Checks each clip and writes its text"
+    ]
+   ],
+   "checks": [
+    [
+     "each-under-60s",
+     "Is every clip under a minute?"
+    ],
+    [
+     "hook-in-first-3s",
+     "Does each one start strong?"
+    ],
+    [
+     "post-text-from-transcript",
+     "Does the text only say what the video says?"
+    ]
+   ],
+   "gets": [
+    [
+     "clips/",
+     "video",
+     "3 to 5 short clips"
+    ],
+    [
+     "post-text.md",
+     "post",
+     "A title and caption for each"
+    ],
+    [
+     "clip-plan.md",
+     "list",
+     "Why these moments"
+    ]
+   ],
+   "next": [
+    "video-to-written-content",
+    "Write up my talk",
+    "So the same video becomes an article and posts."
+   ]
+  },
+  "make-a-documentary": {
+   "card": "Make a documentary",
+   "pic": "video",
+   "questions": [
+    [
+     "story",
+     "What true story should the film tell?"
+    ],
+    [
+     "audience",
+     "Who will watch it, and where?"
+    ],
+    [
+     "own_photos",
+     "Do you have photos you may use?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "research"
+     ],
+     "Checks the facts and their sources"
+    ],
+    [
+     [
+      "script",
+      "timing"
+     ],
+     "Writes the words and their timing"
+    ],
+    [
+     [
+      "photos",
+      "credits"
+     ],
+     "Finds old photos and records who made them"
+    ],
+    [
+     [
+      "draft"
+     ],
+     "Shows you the first 30 seconds"
+    ],
+    [
+     [
+      "film",
+      "captions"
+     ],
+     "Makes the full film with captions"
+    ]
+   ],
+   "checks": [
+    [
+     "facts-sourced",
+     "Does every fact have a source that opens?"
+    ],
+    [
+     "licences-free",
+     "May every picture be used?"
+    ],
+    [
+     "recreations-labelled",
+     "Is every recreated page labelled?"
+    ]
+   ],
+   "gets": [
+    [
+     "documentary.mp4",
+     "video",
+     "A short film"
+    ],
+    [
+     "facts.md",
+     "list",
+     "Facts and their sources"
+    ],
+    [
+     "credits.md",
+     "doc",
+     "Picture credits"
+    ],
+    [
+     "post.md",
+     "post",
+     "Text to post with it"
+    ]
+   ],
+   "next": [
+    "repurpose-one-into-ten",
+    "Turn one into ten",
+    "So the film becomes posts for other places."
+   ]
+  },
+  "make-slow-queries-fast": {
+   "card": "Speed up my database",
+   "pic": "sheet",
+   "questions": [
+    [
+     "queries",
+     "Which database questions are slow?"
+    ],
+    [
+     "database_kind",
+     "Which database do you use?"
+    ],
+    [
+     "safe_copy",
+     "Is there a copy where it is safe to try things?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "before"
+     ],
+     "Finds why each one is slow"
+    ],
+    [
+     [
+      "rewrite"
+     ],
+     "Writes a faster version"
+    ],
+    [
+     [
+      "indexes"
+     ],
+     "Suggests changes you apply yourself"
+    ],
+    [
+     [
+      "verify"
+     ],
+     "Checks the results are still the same"
+    ]
+   ],
+   "checks": [
+    [
+     "results-match",
+     "Are the results exactly the same?"
+    ],
+    [
+     "claims-measured",
+     "Was every speed figure measured?"
+    ],
+    [
+     "no-writes",
+     "Was your real data left alone?"
+    ]
+   ],
+   "gets": [
+    [
+     "plans-before.md",
+     "doc",
+     "Why it is slow"
+    ],
+    [
+     "queries-after.sql",
+     "code",
+     "Faster versions"
+    ],
+    [
+     "index-migration.sql",
+     "code",
+     "Changes to apply"
+    ],
+    [
+     "plans-after.md",
+     "check",
+     "Before and after"
+    ]
+   ],
+   "next": [
+    "pr-review-and-cleanup",
+    "Review a change",
+    "So the changes are checked before you apply them."
+   ]
+  },
+  "make-writing-human": {
+   "card": "Sound like me",
+   "pic": "doc",
+   "questions": [
+    [
+     "draft",
+     "Can you paste the text?"
+    ],
+    [
+     "voice_sample",
+     "Do you have something you wrote yourself?"
+    ],
+    [
+     "voice_words",
+     "How should it sound?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "scan"
+     ],
+     "Finds the parts that sound like a machine"
+    ],
+    [
+     [
+      "rewrite"
+     ],
+     "Rewrites those parts"
+    ],
+    [
+     [
+      "human"
+     ],
+     "Gives it a natural rhythm"
+    ],
+    [
+     [
+      "edit"
+     ],
+     "Tightens and corrects it"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-numbers",
+     "Is every number from your text?"
+    ],
+    [
+     "scan-lists-claims",
+     "Is every claim you should check listed?"
+    ],
+    [
+     "final-no-notes",
+     "Is the final text clean and ready?"
+    ]
+   ],
+   "gets": [
+    [
+     "final.md",
+     "doc",
+     "The finished text"
+    ],
+    [
+     "scan.md",
+     "list",
+     "What sounded wrong, and why"
+    ]
+   ],
+   "next": [
+    "repurpose-one-into-ten",
+    "Turn one into ten",
+    "So the finished text becomes ten posts."
+   ]
+  },
+  "marketing-plan-90-days": {
+   "card": "Plan my marketing",
+   "pic": "calendar",
+   "questions": [
+    [
+     "business",
+     "What do you sell, at what price, and where?"
+    ],
+    [
+     "customers",
+     "Who buys now, and how do they find you?"
+    ],
+    [
+     "goal",
+     "What should be different in 90 days?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "position"
+     ],
+     "Says who you help and why they pick you"
+    ],
+    [
+     [
+      "channels"
+     ],
+     "Picks up to three places to be seen"
+    ],
+    [
+     [
+      "calendar"
+     ],
+     "Plans 13 weeks"
+    ],
+    [
+     [
+      "drafts"
+     ],
+     "Writes the first two weeks"
+    ],
+    [
+     [
+      "scoreboard"
+     ],
+     "Makes a sheet to see if it works"
+    ]
+   ],
+   "checks": [
+    [
+     "within-budget",
+     "Does it fit your time and money?"
+    ],
+    [
+     "channel-limit",
+     "Are there three channels or fewer?"
+    ],
+    [
+     "no-invented-facts",
+     "Is every price and quote from you?"
+    ]
+   ],
+   "gets": [
+    [
+     "calendar.csv",
+     "cal",
+     "A plan for 13 weeks"
+    ],
+    [
+     "channels.md",
+     "list",
+     "Where to be seen"
+    ],
+    [
+     "first-drafts.md",
+     "post",
+     "The first two weeks, written"
+    ],
+    [
+     "scoreboard.csv",
+     "sheet",
+     "A sheet to see if it works"
+    ]
+   ],
+   "next": [
+    "content-week",
+    "Make a week of posts",
+    "So one week of the plan is finished."
+   ]
+  },
+  "match-a-design": {
+   "card": "Build from a design",
+   "pic": "page",
+   "questions": [
+    [
+     "rights",
+     "Is this your own design, or may you rebuild it?"
+    ],
+    [
+     "design",
+     "Can you share the design?"
+    ],
+    [
+     "stack",
+     "What should it be built in?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "study"
+     ],
+     "Writes down where everything sits"
+    ],
+    [
+     [
+      "build"
+     ],
+     "Builds the page"
+    ],
+    [
+     [
+      "compare"
+     ],
+     "Compares it with the design and fixes what is off"
+    ]
+   ],
+   "checks": [
+    [
+     "elements-present",
+     "Is everything in the design on the page?"
+    ],
+    [
+     "colours-exact",
+     "Are the colours the same?"
+    ],
+    [
+     "no-scroll-no-errors",
+     "Does it fit a phone, without errors?"
+    ]
+   ],
+   "gets": [
+    [
+     "index.html",
+     "page",
+     "A working page"
+    ],
+    [
+     "design-spec.md",
+     "list",
+     "What the design contains"
+    ],
+    [
+     "match-report.md",
+     "check",
+     "How close it is"
+    ]
+   ],
+   "next": [
+    "refresh-my-website",
+    "Refresh my website",
+    "So a page that looks generic gets a new look."
+   ]
+  },
+  "messy-spreadsheet-to-report": {
+   "card": "Fix a spreadsheet",
+   "pic": "sheet",
+   "questions": [
+    [
+     "spreadsheet",
+     "Which spreadsheet should we use?"
+    ],
+    [
+     "question",
+     "What do you want to find out?"
+    ],
+    [
+     "date_order",
+     "Is 03/02 the 3rd of February or the 2nd of March?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "audit"
+     ],
+     "Lists every problem and a fix"
+    ],
+    [
+     [
+      "clean"
+     ],
+     "Applies the fixes you approve, on a copy"
+    ],
+    [
+     [
+      "workbook"
+     ],
+     "Builds totals that update"
+    ],
+    [
+     [
+      "report"
+     ],
+     "Writes one page that answers your question"
+    ]
+   ],
+   "checks": [
+    [
+     "report-numbers-match-data",
+     "Does every total match the data?"
+    ],
+    [
+     "row-counts-reconcile",
+     "Is every row accounted for?"
+    ],
+    [
+     "approval-recorded-on-disk",
+     "Were the fixes the ones you approved?"
+    ]
+   ],
+   "gets": [
+    [
+     "report.md",
+     "doc",
+     "An answer on one page"
+    ],
+    [
+     "summary.xlsx",
+     "sheet",
+     "Totals that update"
+    ],
+    [
+     "cleaned-data.csv",
+     "sheet",
+     "A clean copy"
+    ],
+    [
+     "data-issues.md",
+     "list",
+     "What was wrong"
+    ]
+   ],
+   "next": [
+    "data-to-board-deck",
+    "Make a board deck",
+    "So you can show the numbers to others."
+   ]
+  },
+  "mobile-app-health-check": {
+   "card": "Check my phone app",
+   "pic": "phone",
+   "questions": [
+    [
+     "project_path",
+     "Which folder holds your app?"
+    ],
+    [
+     "worries",
+     "What bothers you about it?"
+    ],
+    [
+     "test_command",
+     "How do you start your tests?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "code"
+     ],
+     "Looks for mistakes, risks and slow parts"
+    ],
+    [
+     [
+      "stack"
+     ],
+     "Looks for problems common in apps like yours"
+    ],
+    [
+     [
+      "ui"
+     ],
+     "Checks that everyone can use it"
+    ],
+    [
+     [
+      "rank"
+     ],
+     "Picks the five fixes that matter most"
+    ],
+    [
+     [
+      "fix"
+     ],
+     "Makes the ones you choose"
+    ]
+   ],
+   "checks": [
+    [
+     "findings-cite-lines",
+     "Does every problem point to a real line?"
+    ],
+    [
+     "top-fixes-ranked",
+     "Are there five fixes or fewer, in order?"
+    ],
+    [
+     "tests-pass",
+     "Do the tests pass after the fixes?"
+    ]
+   ],
+   "gets": [
+    [
+     "top-fixes.md",
+     "check",
+     "Five fixes, in order"
+    ],
+    [
+     "code-findings.md",
+     "list",
+     "What is wrong"
+    ],
+    [
+     "fix-report.md",
+     "code",
+     "What was fixed"
+    ]
+   ],
+   "next": [
+    "ship-a-mobile-release",
+    "Release my app",
+    "So the fixes reach your testers."
+   ]
+  },
+  "nda-and-contract-starter": {
+   "card": "Keep it confidential",
+   "pic": "sign",
+   "questions": [
+    [
+     "parties",
+     "Who are the two sides?"
+    ],
+    [
+     "purpose",
+     "Why are you sharing information, and what kind?"
+    ],
+    [
+     "term_and_place",
+     "Which law should apply, and for how long?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "terms"
+     ],
+     "Puts the facts in one table"
+    ],
+    [
+     [
+      "draft"
+     ],
+     "Writes the agreement"
+    ],
+    [
+     [
+      "review"
+     ],
+     "Lists what is unclear or missing"
+    ],
+    [
+     [
+      "word"
+     ],
+     "Makes a Word file ready to sign later"
+    ]
+   ],
+   "checks": [
+    [
+     "fields-filled-or-marked",
+     "Is every name and date yours, or marked?"
+    ],
+    [
+     "not-advice-first",
+     "Does it say a lawyer should read it?"
+    ],
+    [
+     "lawyer-notes-cover",
+     "Is every doubtful part listed for the lawyer?"
+    ]
+   ],
+   "gets": [
+    [
+     "nda.docx",
+     "doc",
+     "A draft agreement"
+    ],
+    [
+     "lawyer-notes.md",
+     "check",
+     "Questions for a lawyer"
+    ],
+    [
+     "terms-sheet.md",
+     "sheet",
+     "The facts on one page"
+    ]
+   ],
+   "next": null
+  },
+  "new-hire-onboarding": {
+   "card": "Welcome a new hire",
+   "pic": "people",
+   "questions": [
+    [
+     "role",
+     "What will the new person do?"
+    ],
+    [
+     "team",
+     "Who is on the team, and who do they report to?"
+    ],
+    [
+     "start",
+     "When do they start, and where?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "role"
+     ],
+     "Agrees what they can do by day 30"
+    ],
+    [
+     [
+      "plan"
+     ],
+     "Plans the first 30 days"
+    ],
+    [
+     [
+      "checklist"
+     ],
+     "Makes one list to tick off"
+    ],
+    [
+     [
+      "welcome"
+     ],
+     "Writes a warm welcome"
+    ],
+    [
+     [
+      "faq"
+     ],
+     "Answers what they are likely to ask"
+    ]
+   ],
+   "checks": [
+    [
+     "faq-grounded",
+     "Does every answer come from you?"
+    ],
+    [
+     "plan-sections",
+     "Is every week planned?"
+    ],
+    [
+     "welcome-short",
+     "Is the welcome short?"
+    ]
+   ],
+   "gets": [
+    [
+     "30-day-plan.md",
+     "cal",
+     "A plan for 30 days"
+    ],
+    [
+     "checklist.csv",
+     "check",
+     "A list to tick off"
+    ],
+    [
+     "welcome-message.md",
+     "letter",
+     "A welcome message"
+    ],
+    [
+     "faq.md",
+     "talk",
+     "Answers to likely questions"
+    ]
+   ],
+   "next": [
+    "turn-meetings-into-actions",
+    "Write up meetings",
+    "So weekly check-ins turn into clear tasks."
+   ]
+  },
+  "plan-an-event": {
+   "card": "Plan an event",
+   "pic": "calendar",
+   "questions": [
+    [
+     "event",
+     "What is the event, and who is it for?"
+    ],
+    [
+     "date",
+     "When is it?"
+    ],
+    [
+     "place",
+     "Where is it?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "brief"
+     ],
+     "Agrees what matters"
+    ],
+    [
+     [
+      "timeline"
+     ],
+     "Works backwards into dated tasks"
+    ],
+    [
+     [
+      "budget"
+     ],
+     "Shows where the money goes"
+    ],
+    [
+     [
+      "guests",
+      "invites"
+     ],
+     "Makes a guest list and invitations"
+    ],
+    [
+     [
+      "runsheet"
+     ],
+     "Plans the day itself"
+    ]
+   ],
+   "checks": [
+    [
+     "tasks-dated",
+     "Does every task have a date?"
+    ],
+    [
+     "total-adds-up",
+     "Does the budget add up?"
+    ],
+    [
+     "costs-labelled",
+     "Is every guess marked as a guess?"
+    ]
+   ],
+   "gets": [
+    [
+     "timeline.md",
+     "cal",
+     "Tasks with dates"
+    ],
+    [
+     "budget.csv",
+     "sheet",
+     "What it will cost"
+    ],
+    [
+     "invitations.md",
+     "letter",
+     "Invitations to send"
+    ],
+    [
+     "run-sheet.md",
+     "list",
+     "A plan for the day"
+    ]
+   ],
+   "next": [
+    "plan-my-week",
+    "Plan my busy week",
+    "So the event tasks fit into your week."
+   ]
+  },
+  "plan-weekly-meals": {
+   "card": "Plan my meals",
+   "pic": "meal",
+   "questions": [
+    [
+     "people",
+     "Who is eating?"
+    ],
+    [
+     "rules",
+     "Any allergies, or food people won’t eat?"
+    ],
+    [
+     "cooking",
+     "How long can you cook on a weekday?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "brief"
+     ],
+     "Notes who eats and what to avoid"
+    ],
+    [
+     [
+      "plan"
+     ],
+     "Chooses dinners for the week"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Checks every ingredient"
+    ],
+    [
+     [
+      "shopping"
+     ],
+     "Makes one shopping list"
+    ],
+    [
+     [
+      "prep"
+     ],
+     "Plans what to cook ahead"
+    ]
+   ],
+   "checks": [
+    [
+     "rules-kept",
+     "Is every food rule kept?"
+    ],
+    [
+     "days-covered",
+     "Does every day have a dinner?"
+    ],
+    [
+     "list-complete",
+     "Is everything on the shopping list?"
+    ]
+   ],
+   "gets": [
+    [
+     "meal-plan.md",
+     "cal",
+     "A dinner for each day"
+    ],
+    [
+     "shopping-list.csv",
+     "list",
+     "One shopping list"
+    ],
+    [
+     "allergen-check.md",
+     "check",
+     "Food rules, checked"
+    ],
+    [
+     "prep-plan.md",
+     "doc",
+     "What to cook ahead"
+    ]
+   ],
+   "next": [
+    "plan-my-week",
+    "Plan my busy week",
+    "So cooking fits around the rest."
+   ]
+  },
+  "podcast-episode-kit": {
+   "card": "Publish an episode",
+   "pic": "mic",
+   "questions": [
+    [
+     "transcript",
+     "Can you paste what was said, with times?"
+    ],
+    [
+     "show_info",
+     "What is the show called, and who is the guest?"
+    ],
+    [
+     "links",
+     "Any links to mention?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "notes"
+     ],
+     "Writes titles, a description and chapters"
+    ],
+    [
+     [
+      "clips"
+     ],
+     "Picks five moments to share"
+    ],
+    [
+     [
+      "cover"
+     ],
+     "Describes the cover picture"
+    ],
+    [
+     [
+      "final"
+     ],
+     "Checks every time and quote"
+    ]
+   ],
+   "checks": [
+    [
+     "quotes-verbatim",
+     "Is every quote word for word?"
+    ],
+    [
+     "chapter-times-in-transcript",
+     "Is every chapter time real?"
+    ],
+    [
+     "no-invented-details",
+     "Is nothing made up?"
+    ]
+   ],
+   "gets": [
+    [
+     "show-notes-final.md",
+     "doc",
+     "Titles, notes and chapters"
+    ],
+    [
+     "clips-and-posts.md",
+     "post",
+     "Moments to share"
+    ],
+    [
+     "cover-art-brief.md",
+     "page",
+     "An idea for the cover"
+    ]
+   ],
+   "next": [
+    "repurpose-one-into-ten",
+    "Turn one into ten",
+    "So one episode becomes ten posts."
+   ]
+  },
+  "portfolio-case-study": {
+   "card": "Show my best work",
+   "pic": "star",
+   "questions": [
+    [
+     "resume_bullet",
+     "Which line from your resume is it about?"
+    ],
+    [
+     "project_facts",
+     "What do you remember about the project?"
+    ],
+    [
+     "target_role",
+     "What job do you want next?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "draft"
+     ],
+     "Turns one line into a full story"
+    ],
+    [
+     [
+      "voice"
+     ],
+     "Makes it sound like you"
+    ],
+    [
+     [
+      "page-plan"
+     ],
+     "Plans how it looks on your page"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-numbers",
+     "Is every number yours?"
+    ],
+    [
+     "sections-present",
+     "Does it tell the problem, the work and the result?"
+    ],
+    [
+     "markers-preserved",
+     "Is every gap still marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "case-study-final.md",
+     "doc",
+     "The finished story"
+    ],
+    [
+     "portfolio-page-plan.md",
+     "page",
+     "A plan for your page"
+    ]
+   ],
+   "next": [
+    "make-writing-human",
+    "Sound like me",
+    "So anything you add later still sounds like you."
+   ]
+  },
+  "pr-review-and-cleanup": {
+   "card": "Review a change",
+   "pic": "ticks",
+   "questions": [
+    [
+     "change",
+     "Which change should be reviewed?"
+    ],
+    [
+     "change_goal",
+     "What is it supposed to do?"
+    ],
+    [
+     "project_location",
+     "Which folder holds the code?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "review"
+     ],
+     "Checks that it is correct, clear and safe"
+    ],
+    [
+     [
+      "cleanup"
+     ],
+     "Fixes what you approve and simplifies the rest"
+    ],
+    [
+     [
+      "pr"
+     ],
+     "Writes a clear description of the change"
+    ]
+   ],
+   "checks": [
+    [
+     "cleanup-test-evidence",
+     "Were the tests tried before and after?"
+    ],
+    [
+     "pr-open-findings",
+     "Is every open problem listed?"
+    ],
+    [
+     "cleanup-before-after-real",
+     "Can you see each change, before and after?"
+    ]
+   ],
+   "gets": [
+    [
+     "review.md",
+     "list",
+     "What was found"
+    ],
+    [
+     "cleanup-notes.md",
+     "code",
+     "What was changed"
+    ],
+    [
+     "pr-description.md",
+     "doc",
+     "A description to paste"
+    ]
+   ],
+   "next": null
+  },
+  "prd-from-rough-idea": {
+   "card": "Shape my idea",
+   "pic": "idea",
+   "questions": [
+    [
+     "rough_idea",
+     "What is your idea, in your own words?"
+    ],
+    [
+     "who_its_for",
+     "Who is it for?"
+    ],
+    [
+     "problem",
+     "What problem do they have today?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "brief"
+     ],
+     "Turns the idea into a clear statement"
+    ],
+    [
+     [
+      "prd"
+     ],
+     "Writes what it must do, on one page"
+    ],
+    [
+     [
+      "stories"
+     ],
+     "Lists what each person can do with it"
+    ],
+    [
+     [
+      "rank"
+     ],
+     "Puts the features in order"
+    ]
+   ],
+   "checks": [
+    [
+     "scope-traces-to-input",
+     "Does everything in it come from you?"
+    ],
+    [
+     "no-unmarked-gaps",
+     "Is every guess marked?"
+    ],
+    [
+     "rice-ends-with-build-list",
+     "Is it clear what to build first?"
+    ]
+   ],
+   "gets": [
+    [
+     "idea-brief.md",
+     "doc",
+     "Your idea, made clear"
+    ],
+    [
+     "prd.md",
+     "page",
+     "What it must do"
+    ],
+    [
+     "user-stories.md",
+     "list",
+     "What people can do with it"
+    ],
+    [
+     "rice-priorities.md",
+     "check",
+     "What to build first"
+    ]
+   ],
+   "next": [
+    "validate-an-idea",
+    "Check my idea",
+    "So you know people want it before you build."
+   ]
+  },
+  "pre-launch-security-check": {
+   "card": "Check my app is safe",
+   "pic": "shield",
+   "questions": [
+    [
+     "project_path",
+     "Which folder holds your web app?"
+    ],
+    [
+     "app_description",
+     "What does your app do, and what personal data does it keep?"
+    ],
+    [
+     "worries",
+     "Is there one part you worry about most?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "review"
+     ],
+     "Finds common security problems"
+    ],
+    [
+     [
+      "fixes"
+     ],
+     "Lists the fixes, worst first"
+    ],
+    [
+     [
+      "checklist"
+     ],
+     "Makes a list for launch day"
+    ]
+   ],
+   "checks": [
+    [
+     "findings-numbered-located",
+     "Does every problem point to a real line?"
+    ],
+    [
+     "fix-cites-finding",
+     "Is there a fix for every problem?"
+    ],
+    [
+     "checklist-ready-verdict",
+     "Does it say plainly if you are ready?"
+    ]
+   ],
+   "gets": [
+    [
+     "security-findings.md",
+     "list",
+     "What was found"
+    ],
+    [
+     "fix-list.md",
+     "code",
+     "How to fix it"
+    ],
+    [
+     "prelaunch-checklist.md",
+     "check",
+     "A list for launch day"
+    ]
+   ],
+   "next": null
+  },
+  "pricing-page": {
+   "card": "Set my prices",
+   "pic": "tag",
+   "questions": [
+    [
+     "product_brief",
+     "What does your product do, and who uses it?"
+    ],
+    [
+     "current_customers",
+     "Does anyone pay you today?"
+    ],
+    [
+     "competitor_prices",
+     "What do similar products charge?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "plan"
+     ],
+     "Chooses what you charge for, and how much"
+    ],
+    [
+     [
+      "guarantee"
+     ],
+     "Adds a fair promise and answers worries"
+    ],
+    [
+     [
+      "copy"
+     ],
+     "Writes your pricing page"
+    ],
+    [
+     [
+      "test"
+     ],
+     "Plans a simple price test"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-facts",
+     "Is every customer and number real?"
+    ],
+    [
+     "refund-consistent",
+     "Is the promise the same everywhere?"
+    ],
+    [
+     "no-unmarked-guesses",
+     "Is every guess marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "pricing-plan.md",
+     "sheet",
+     "Your plans and prices"
+    ],
+    [
+     "guarantee.md",
+     "check",
+     "A fair promise"
+    ],
+    [
+     "pricing-page-copy.md",
+     "page",
+     "Words for the page"
+    ],
+    [
+     "price-test-plan.md",
+     "list",
+     "A simple price test"
+    ]
+   ],
+   "next": null
+  },
+  "product-demo-video": {
+   "card": "Make a demo video",
+   "pic": "video",
+   "questions": [
+    [
+     "product_page",
+     "Which page or app should it show?"
+    ],
+    [
+     "what_to_show",
+     "Which 3 to 5 things must it show?"
+    ],
+    [
+     "length",
+     "How long should it be?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "plan"
+     ],
+     "Plans each shot"
+    ],
+    [
+     [
+      "capture"
+     ],
+     "Takes real pictures of your pages"
+    ],
+    [
+     [
+      "build"
+     ],
+     "Joins them into one video"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Checks every shot"
+    ]
+   ],
+   "checks": [
+    [
+     "every-shot-is-a-capture",
+     "Is every shot your real page?"
+    ],
+    [
+     "video-length-matches",
+     "Is it the length you asked for?"
+    ],
+    [
+     "data-note-on-every-shot",
+     "Is private data left out?"
+    ]
+   ],
+   "gets": [
+    [
+     "product-demo.mp4",
+     "video",
+     "A silent demo video"
+    ],
+    [
+     "shot-plan.md",
+     "list",
+     "The plan of shots"
+    ],
+    [
+     "shot-check.md",
+     "check",
+     "Every shot, checked"
+    ]
+   ],
+   "next": [
+    "launch-a-product",
+    "Launch my product",
+    "So the video has a launch around it."
+   ]
+  },
+  "product-listing-pack": {
+   "card": "List a product",
+   "pic": "shop",
+   "questions": [
+    [
+     "product_facts",
+     "What are you selling?"
+    ],
+    [
+     "shops",
+     "Where will you sell it?"
+    ],
+    [
+     "buyer",
+     "Who will buy it, and why?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "facts"
+     ],
+     "Writes down only what is true"
+    ],
+    [
+     [
+      "words"
+     ],
+     "Finds words buyers may type"
+    ],
+    [
+     [
+      "listing"
+     ],
+     "Writes a listing for each shop"
+    ],
+    [
+     [
+      "images"
+     ],
+     "Plans the photos"
+    ],
+    [
+     [
+      "posts"
+     ],
+     "Writes your launch posts"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-numbers",
+     "Is every size and price one you gave?"
+    ],
+    [
+     "shops-covered",
+     "Does every shop have its listing?"
+    ],
+    [
+     "gaps-listed",
+     "Is everything missing listed?"
+    ]
+   ],
+   "gets": [
+    [
+     "listings.md",
+     "page",
+     "A listing for each shop"
+    ],
+    [
+     "image-brief.md",
+     "list",
+     "Photos to take"
+    ],
+    [
+     "launch-posts.md",
+     "post",
+     "Posts to share"
+    ],
+    [
+     "listing-check.md",
+     "check",
+     "What to fix first"
+    ]
+   ],
+   "next": [
+    "content-week",
+    "Make a week of posts",
+    "So people keep hearing about it."
+   ]
+  },
+  "prospect-list-to-first-meetings": {
+   "card": "Find new buyers",
+   "pic": "people",
+   "questions": [
+    [
+     "what_you_sell",
+     "What do you sell, and what problem does it solve?"
+    ],
+    [
+     "ideal_customer",
+     "Who is a good fit?"
+    ],
+    [
+     "how_many",
+     "How many buyers should we look for?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "list"
+     ],
+     "Finds likely buyers from public pages"
+    ],
+    [
+     [
+      "points"
+     ],
+     "Prepares what to say to them"
+    ],
+    [
+     [
+      "emails"
+     ],
+     "Writes a short email for each"
+    ],
+    [
+     [
+      "meetings"
+     ],
+     "Plans the first meeting"
+    ]
+   ],
+   "checks": [
+    [
+     "sources-present",
+     "Does every buyer have a public source?"
+    ],
+    [
+     "no-guessed-emails",
+     "Are no email addresses guessed?"
+    ],
+    [
+     "email-per-prospect",
+     "Does every email use a real fact?"
+    ]
+   ],
+   "gets": [
+    [
+     "prospects.csv",
+     "sheet",
+     "A list of likely buyers"
+    ],
+    [
+     "email-drafts.md",
+     "letter",
+     "An email for each"
+    ],
+    [
+     "talking-points.md",
+     "talk",
+     "What to say"
+    ],
+    [
+     "meeting-plan.md",
+     "cal",
+     "A plan for the first meeting"
+    ]
+   ],
+   "next": [
+    "win-a-client",
+    "Win a client",
+    "So a meeting turns into an offer."
+   ]
+  },
+  "receipts-to-expense-sheet": {
+   "card": "Sort my receipts",
+   "pic": "coins",
+   "questions": [
+    [
+     "receipts",
+     "Can you paste or attach your receipts?"
+    ],
+    [
+     "business",
+     "What are these costs for?"
+    ],
+    [
+     "period",
+     "Which months should this cover?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "collect"
+     ],
+     "Reads every receipt"
+    ],
+    [
+     [
+      "sort"
+     ],
+     "Puts them in one sheet"
+    ],
+    [
+     [
+      "problems"
+     ],
+     "Lists what needs your attention"
+    ],
+    [
+     [
+      "summary"
+     ],
+     "Adds up each month"
+    ],
+    [
+     [
+      "note"
+     ],
+     "Writes a note for your accountant"
+    ]
+   ],
+   "checks": [
+    [
+     "every-document-listed",
+     "Is every receipt in the sheet?"
+    ],
+    [
+     "values-match",
+     "Does every amount match its receipt?"
+    ],
+    [
+     "totals-add-up",
+     "Do the totals add up?"
+    ]
+   ],
+   "gets": [
+    [
+     "expenses.csv",
+     "sheet",
+     "An expense sheet"
+    ],
+    [
+     "problems.md",
+     "check",
+     "What to fix"
+    ],
+    [
+     "monthly-summary.csv",
+     "list",
+     "Totals for each month"
+    ],
+    [
+     "accountant-note.md",
+     "letter",
+     "A note for your accountant"
+    ]
+   ],
+   "next": [
+    "messy-spreadsheet-to-report",
+    "Fix a spreadsheet",
+    "So several months become one clear report."
+   ]
+  },
+  "refresh-my-website": {
+   "card": "Refresh my website",
+   "pic": "page",
+   "questions": [
+    [
+     "current_site",
+     "Which page should look better?"
+    ],
+    [
+     "visitor_action",
+     "What should a visitor do there?"
+    ],
+    [
+     "must_keep",
+     "Is there anything that must not change?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "copy"
+     ],
+     "Saves your page first"
+    ],
+    [
+     [
+      "audit"
+     ],
+     "Lists what makes it look generic"
+    ],
+    [
+     [
+      "redesign"
+     ],
+     "Gives a copy a new look, with your words"
+    ],
+    [
+     [
+      "signature"
+     ],
+     "Suggests one small drawing that fits"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Checks it on a phone and with a keyboard"
+    ]
+   ],
+   "checks": [
+    [
+     "original-untouched",
+     "Is your original page safe?"
+    ],
+    [
+     "links-kept",
+     "Does every link still work?"
+    ],
+    [
+     "no-new-numbers",
+     "Is every price and number yours?"
+    ]
+   ],
+   "gets": [
+    [
+     "index.html",
+     "page",
+     "Your page, with a new look"
+    ],
+    [
+     "site-audit.md",
+     "list",
+     "What looked generic"
+    ],
+    [
+     "before-after.md",
+     "check",
+     "What changed"
+    ]
+   ],
+   "next": [
+    "design-critique-fix-list",
+    "Review my design",
+    "So the new page gets a second look."
+   ]
+  },
+  "repurpose-one-into-ten": {
+   "card": "Turn one into ten",
+   "pic": "post",
+   "questions": [
+    [
+     "source_piece",
+     "Can you paste the piece you want to reuse?"
+    ],
+    [
+     "platforms",
+     "Where do you post?"
+    ],
+    [
+     "send_rhythm",
+     "Which day should the first one go out?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "posts"
+     ],
+     "Writes short pieces from the best parts"
+    ],
+    [
+     [
+      "newsletter"
+     ],
+     "Writes a piece for your newsletter"
+    ],
+    [
+     [
+      "graphics"
+     ],
+     "Describes the pictures"
+    ],
+    [
+     [
+      "polish"
+     ],
+     "Puts them in order, with dates"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-facts",
+     "Is every fact from your piece?"
+    ],
+    [
+     "pieces-numbered",
+     "Are all the pieces there?"
+    ],
+    [
+     "schedule-matches-inputs",
+     "Does it start on your day?"
+    ]
+   ],
+   "gets": [
+    [
+     "ten-pieces.md",
+     "post",
+     "Your pieces, ready to post"
+    ],
+    [
+     "newsletter-section.md",
+     "letter",
+     "A piece for your newsletter"
+    ],
+    [
+     "graphic-briefs.md",
+     "page",
+     "Ideas for pictures"
+    ]
+   ],
+   "next": null
+  },
+  "research-paper": {
+   "card": "Improve my paper",
+   "pic": "cap",
+   "questions": [
+    [
+     "topic",
+     "What is your research question?"
+    ],
+    [
+     "place",
+     "Which country or place is it about?"
+    ],
+    [
+     "draft",
+     "Can you paste your draft or notes?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "sources"
+     ],
+     "Finds papers you can use"
+    ],
+    [
+     [
+      "review"
+     ],
+     "Shows how they fit your draft"
+    ],
+    [
+     [
+      "polish"
+     ],
+     "Improves your writing"
+    ],
+    [
+     [
+      "critique"
+     ],
+     "Gives fair, useful feedback"
+    ],
+    [
+     [
+      "talk"
+     ],
+     "Makes slides for a talk"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-citations",
+     "Is every paper real and listed?"
+    ],
+    [
+     "draft-numbers-match-inputs",
+     "Is every number yours or from a source?"
+    ],
+    [
+     "unmarked-gaps",
+     "Is everything missing marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "polished-draft.md",
+     "doc",
+     "A better draft"
+    ],
+    [
+     "sources.md",
+     "list",
+     "Papers you can use"
+    ],
+    [
+     "critique.md",
+     "check",
+     "What to improve"
+    ],
+    [
+     "talk-slides.pptx",
+     "page",
+     "Slides for a talk"
+    ]
+   ],
+   "next": [
+    "make-writing-human",
+    "Sound like me",
+    "So it reads as your own writing."
+   ]
+  },
+  "review-the-literature": {
+   "card": "Review the research",
+   "pic": "cap",
+   "questions": [
+    [
+     "question",
+     "What question should it answer?"
+    ],
+    [
+     "scope",
+     "Any limits, like years or field?"
+    ],
+    [
+     "my_papers",
+     "Which papers do you have already?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "search"
+     ],
+     "Searches and writes down every search"
+    ],
+    [
+     [
+      "screen"
+     ],
+     "Chooses the papers that fit"
+    ],
+    [
+     [
+      "table"
+     ],
+     "Lays them side by side"
+    ],
+    [
+     [
+      "appraise"
+     ],
+     "Judges how strong the evidence is"
+    ],
+    [
+     [
+      "write"
+     ],
+     "Writes the review by theme"
+    ]
+   ],
+   "checks": [
+    [
+     "links-resolve",
+     "Does every link open?"
+    ],
+    [
+     "claims-cited",
+     "Does every claim name its source?"
+    ],
+    [
+     "enough-papers",
+     "Are there enough papers, or does it say so?"
+    ]
+   ],
+   "gets": [
+    [
+     "review.md",
+     "doc",
+     "A finished review"
+    ],
+    [
+     "synthesis-table.md",
+     "sheet",
+     "Papers side by side"
+    ],
+    [
+     "references.bib",
+     "list",
+     "Your references"
+    ],
+    [
+     "search-log.md",
+     "check",
+     "Every search"
+    ]
+   ],
+   "next": [
+    "research-paper",
+    "Improve my paper",
+    "So the review becomes part of a full paper."
+   ]
+  },
+  "reviews-to-fixes": {
+   "card": "Learn from reviews",
+   "pic": "star",
+   "questions": [
+    [
+     "business",
+     "What do you sell, and to whom?"
+    ],
+    [
+     "reviews",
+     "Can you paste your reviews?"
+    ],
+    [
+     "voice",
+     "How should replies sound?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "themes"
+     ],
+     "Finds what people praise and complain about"
+    ],
+    [
+     [
+      "replies",
+      "polish"
+     ],
+     "Writes a natural reply to each"
+    ],
+    [
+     [
+      "fixes"
+     ],
+     "Puts the problems in order"
+    ],
+    [
+     [
+      "lines"
+     ],
+     "Finds lines you can use in your marketing"
+    ]
+   ],
+   "checks": [
+    [
+     "every-review-answered",
+     "Does every review have a reply?"
+    ],
+    [
+     "quotes-exact",
+     "Is every quote word for word?"
+    ],
+    [
+     "fixes-traced",
+     "Does every fix come from a real review?"
+    ]
+   ],
+   "gets": [
+    [
+     "themes.md",
+     "list",
+     "What people say"
+    ],
+    [
+     "replies-final.md",
+     "letter",
+     "A reply to each review"
+    ],
+    [
+     "fix-list.md",
+     "check",
+     "What to fix first"
+    ],
+    [
+     "marketing-lines.md",
+     "post",
+     "Lines your customers support"
+    ]
+   ],
+   "next": [
+    "content-week",
+    "Make a week of posts",
+    "So the praise becomes posts."
+   ]
+  },
+  "scholarship-or-grant-application": {
+   "card": "Apply for funding",
+   "pic": "cap",
+   "questions": [
+    [
+     "prompt_and_rules",
+     "What are the question and the rules?"
+    ],
+    [
+     "about_me",
+     "What should they know about you?"
+    ],
+    [
+     "writing_sample",
+     "Do you have something you wrote yourself?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "story"
+     ],
+     "Finds your true story"
+    ],
+    [
+     [
+      "draft"
+     ],
+     "Writes a full first draft"
+    ],
+    [
+     [
+      "voice"
+     ],
+     "Makes it sound like you"
+    ],
+    [
+     [
+      "finish"
+     ],
+     "Fits it to the word limit"
+    ]
+   ],
+   "checks": [
+    [
+     "word-limit-met",
+     "Is it inside the word limit?"
+    ],
+    [
+     "no-invented-facts",
+     "Is every sentence true to what you said?"
+    ],
+    [
+     "criteria-checklist-present",
+     "Is each rule checked off?"
+    ]
+   ],
+   "gets": [
+    [
+     "application-final.md",
+     "doc",
+     "An application to check and send"
+    ],
+    [
+     "my-story.md",
+     "talk",
+     "Your story"
+    ]
+   ],
+   "next": null
+  },
+  "security-compliance-starter": {
+   "card": "Prepare for an audit",
+   "pic": "shield",
+   "questions": [
+    [
+     "project_path",
+     "Which folder holds your project?"
+    ],
+    [
+     "product_and_data",
+     "What does your product do, and what private data does it hold?"
+    ],
+    [
+     "framework",
+     "Which standard are you asked about?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "review"
+     ],
+     "Finds weak points in your setup"
+    ],
+    [
+     [
+      "map"
+     ],
+     "Matches each gap to the standard"
+    ],
+    [
+     [
+      "plan"
+     ],
+     "Makes a 30-day plan, worst first"
+    ]
+   ],
+   "checks": [
+    [
+     "evidence-real",
+     "Does every gap have real evidence?"
+    ],
+    [
+     "plan-covers-gaps",
+     "Is every gap in the plan?"
+    ],
+    [
+     "note-present",
+     "Does it say this is not a certificate?"
+    ]
+   ],
+   "gets": [
+    [
+     "gap-list.md",
+     "list",
+     "What is missing"
+    ],
+    [
+     "plan-30-days.md",
+     "cal",
+     "A 30-day plan"
+    ],
+    [
+     "findings.md",
+     "doc",
+     "What was found"
+    ]
+   ],
+   "next": [
+    "pre-launch-security-check",
+    "Check my app is safe",
+    "So the code gets a closer look."
+   ]
+  },
+  "seo-article-from-keyword": {
+   "card": "Write for Google",
+   "pic": "doc",
+   "questions": [
+    [
+     "keyword",
+     "Which search phrase is it for?"
+    ],
+    [
+     "business_description",
+     "What do you sell, and who will read it?"
+    ],
+    [
+     "my_experience",
+     "What do you know about this from experience?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "brief"
+     ],
+     "Plans the article"
+    ],
+    [
+     [
+      "draft"
+     ],
+     "Writes it from your own facts"
+    ],
+    [
+     [
+      "edit"
+     ],
+     "Makes it clear and natural"
+    ],
+    [
+     [
+      "schema"
+     ],
+     "Adds the page details search engines read"
+    ]
+   ],
+   "checks": [
+    [
+     "numbers-match-inputs",
+     "Is every number yours?"
+    ],
+    [
+     "keyword-in-h1-and-first-sentence",
+     "Is the search phrase in the right places?"
+    ],
+    [
+     "no-unmarked-gaps",
+     "Is every gap marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "article.md",
+     "doc",
+     "A finished article"
+    ],
+    [
+     "article-brief.md",
+     "list",
+     "The plan behind it"
+    ],
+    [
+     "article-schema.json",
+     "code",
+     "Details for search engines"
+    ]
+   ],
+   "next": [
+    "repurpose-one-into-ten",
+    "Turn one into ten",
+    "So one article becomes ten pieces."
+   ]
+  },
+  "seo-site-audit": {
+   "card": "Get found on Google",
+   "pic": "growth",
+   "questions": [
+    [
+     "website_url",
+     "What is your website address?"
+    ],
+    [
+     "what_changed",
+     "Did anything change when visitors dropped?"
+    ],
+    [
+     "key_pages",
+     "Which product do you most want to sell more of?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "audit"
+     ],
+     "Checks if Google can find your pages"
+    ],
+    [
+     [
+      "technical"
+     ],
+     "Checks speed and phones"
+    ],
+    [
+     [
+      "briefs"
+     ],
+     "Plans better text for key pages"
+    ],
+    [
+     [
+      "schema",
+      "sitemap"
+     ],
+     "Checks what search engines read"
+    ],
+    [
+     [
+      "fix-list"
+     ],
+     "Puts every fix in order"
+    ]
+   ],
+   "checks": [
+    [
+     "fix-list-complete",
+     "Is every problem in the list?"
+    ],
+    [
+     "do-this-first-single",
+     "Is there one clear first step?"
+    ],
+    [
+     "unopenable-site-honest",
+     "Does it say so if the site would not open?"
+    ]
+   ],
+   "gets": [
+    [
+     "fix-list.md",
+     "check",
+     "Every fix, in order"
+    ],
+    [
+     "audit.md",
+     "doc",
+     "What was found"
+    ],
+    [
+     "content-briefs.md",
+     "page",
+     "Plans for better text"
+    ]
+   ],
+   "next": [
+    "seo-article-from-keyword",
+    "Write for Google",
+    "So you answer one search with your own experience."
+   ]
+  },
+  "ship-a-feature": {
+   "card": "Build a feature",
+   "pic": "code",
+   "questions": [
+    [
+     "feature_request",
+     "What should the feature do?"
+    ],
+    [
+     "project_path",
+     "Where is the project on your computer?"
+    ],
+    [
+     "test_command",
+     "How do you start the tests?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "spec"
+     ],
+     "Agrees what to build"
+    ],
+    [
+     [
+      "plan"
+     ],
+     "Splits it into steps"
+    ],
+    [
+     [
+      "build"
+     ],
+     "Writes the tests, then the code"
+    ],
+    [
+     [
+      "review"
+     ],
+     "Checks the work"
+    ],
+    [
+     [
+      "pr",
+      "launch"
+     ],
+     "Writes the description and a launch list"
+    ]
+   ],
+   "checks": [
+    [
+     "tests-green",
+     "Do all the new tests pass?"
+    ],
+    [
+     "review-blocks-unfixed",
+     "Is every open problem listed?"
+    ],
+    [
+     "so-that-from-user",
+     "Is it what you asked for?"
+    ]
+   ],
+   "gets": [
+    [
+     "code-and-tests.md",
+     "code",
+     "The code, tested"
+    ],
+    [
+     "spec.md",
+     "doc",
+     "What was agreed"
+    ],
+    [
+     "pr-description.md",
+     "page",
+     "A description to paste"
+    ],
+    [
+     "launch-checklist.md",
+     "check",
+     "A launch list"
+    ]
+   ],
+   "next": [
+    "api-docs-from-code",
+    "Explain my code",
+    "So the new feature is written down."
+   ]
+  },
+  "ship-a-mobile-release": {
+   "card": "Release my app",
+   "pic": "phone",
+   "questions": [
+    [
+     "project_path",
+     "Which folder holds your app?"
+    ],
+    [
+     "release_goal",
+     "What is this release, and who gets it first?"
+    ],
+    [
+     "since",
+     "What was the last version you released?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "notes"
+     ],
+     "Writes what is new, from real changes"
+    ],
+    [
+     [
+      "pipeline"
+     ],
+     "Sets up the build"
+    ],
+    [
+     [
+      "screenshots"
+     ],
+     "Makes store pictures in the right sizes"
+    ],
+    [
+     [
+      "listing"
+     ],
+     "Writes the store text"
+    ],
+    [
+     [
+      "release"
+     ],
+     "Builds and sends it, only with your yes"
+    ]
+   ],
+   "checks": [
+    [
+     "nothing-sent-without-yes",
+     "Was nothing sent without your yes?"
+    ],
+    [
+     "notes-match-changes",
+     "Is every note a real change?"
+    ],
+    [
+     "listing-within-limits",
+     "Does the text fit the store’s limits?"
+    ]
+   ],
+   "gets": [
+    [
+     "release-notes.md",
+     "doc",
+     "What is new"
+    ],
+    [
+     "store-listing.md",
+     "page",
+     "Text for the store"
+    ],
+    [
+     "screenshot-plan.md",
+     "list",
+     "Store pictures"
+    ],
+    [
+     "release-report.md",
+     "check",
+     "What was done"
+    ]
+   ],
+   "next": [
+    "app-store-launch-kit",
+    "Get store-ready",
+    "So launch day and the store page are planned."
+   ],
+   "asks_first": true
+  },
+  "tailor-my-application": {
+   "card": "Shape my resume",
+   "pic": "doc",
+   "questions": [
+    [
+     "job_post",
+     "Can you paste the job post?"
+    ],
+    [
+     "resume",
+     "Can you paste your resume?"
+    ],
+    [
+     "extra_facts",
+     "Is there anything useful that is not on it?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "facts"
+     ],
+     "Keeps your own words as the only facts"
+    ],
+    [
+     [
+      "match"
+     ],
+     "Compares the job with what you have done"
+    ],
+    [
+     [
+      "resume"
+     ],
+     "Shapes your resume to this job"
+    ],
+    [
+     [
+      "letter"
+     ],
+     "Writes a short cover letter"
+    ],
+    [
+     [
+      "claims"
+     ],
+     "Checks every claim"
+    ]
+   ],
+   "checks": [
+    [
+     "claims-traced",
+     "Is every claim something you said?"
+    ],
+    [
+     "gaps-not-claimed",
+     "Are your gaps left out of the claims?"
+    ],
+    [
+     "no-new-numbers",
+     "Is every number yours?"
+    ]
+   ],
+   "gets": [
+    [
+     "resume-tailored.md",
+     "doc",
+     "A resume for this job"
+    ],
+    [
+     "cover-letter.md",
+     "letter",
+     "A cover letter"
+    ],
+    [
+     "job-match.md",
+     "check",
+     "What fits and what is missing"
+    ]
+   ],
+   "next": [
+    "portfolio-case-study",
+    "Show my best work",
+    "So one project proves what you can do."
+   ]
+  },
+  "test-my-ai-app": {
+   "card": "Test my AI app",
+   "pic": "ticks",
+   "questions": [
+    [
+     "how_to_run",
+     "How do you start your app?"
+    ],
+    [
+     "good_answer",
+     "What does a good answer look like?"
+    ],
+    [
+     "real_questions",
+     "Do you have real questions people asked?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "failures"
+     ],
+     "Finds what goes wrong"
+    ],
+    [
+     [
+      "testset"
+     ],
+     "Writes the test questions"
+    ],
+    [
+     [
+      "checks"
+     ],
+     "Turns them into a test you can repeat"
+    ],
+    [
+     [
+      "judgecheck"
+     ],
+     "Compares its marks with yours"
+    ],
+    [
+     [
+      "report"
+     ],
+     "Reports the score and what to fix"
+    ]
+   ],
+   "checks": [
+    [
+     "numbers-match",
+     "Is the score the real one?"
+    ],
+    [
+     "groups-covered",
+     "Is every kind of mistake tested?"
+    ],
+    [
+     "misses-listed",
+     "Is every wrong answer listed?"
+    ]
+   ],
+   "gets": [
+    [
+     "test-report.md",
+     "check",
+     "How often it is right"
+    ],
+    [
+     "failure-types.md",
+     "list",
+     "What goes wrong"
+    ],
+    [
+     "test-set.jsonl",
+     "sheet",
+     "Test questions"
+    ],
+    [
+     "run_tests.py",
+     "code",
+     "A test you can repeat"
+    ]
+   ],
+   "next": [
+    "cut-my-ai-bill",
+    "Cut my AI bill",
+    "So it costs less and stays as good."
+   ]
+  },
+  "translate-and-localize": {
+   "card": "Translate my text",
+   "pic": "speech",
+   "questions": [
+    [
+     "source_text",
+     "Can you paste the text?"
+    ],
+    [
+     "target_language",
+     "Into which language, and for which country?"
+    ],
+    [
+     "readers",
+     "Who will read it, and how should it sound?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "terms"
+     ],
+     "Agrees the key words first"
+    ],
+    [
+     [
+      "draft"
+     ],
+     "Translates everything"
+    ],
+    [
+     [
+      "edit",
+      "natural"
+     ],
+     "Checks the meaning and makes it natural"
+    ],
+    [
+     [
+      "verify"
+     ],
+     "Lists what a person should still check"
+    ]
+   ],
+   "checks": [
+    [
+     "all-strings",
+     "Is everything translated?"
+    ],
+    [
+     "placeholders-unchanged",
+     "Are the names, links and numbers unchanged?"
+    ],
+    [
+     "notes-honest",
+     "Does it say if a native speaker checked it?"
+    ]
+   ],
+   "gets": [
+    [
+     "translations.csv",
+     "sheet",
+     "The finished translation"
+    ],
+    [
+     "glossary.csv",
+     "list",
+     "Key words, agreed"
+    ],
+    [
+     "translation-notes.md",
+     "check",
+     "What a person should check"
+    ]
+   ],
+   "next": null
+  },
+  "turn-meetings-into-actions": {
+   "card": "Write up meetings",
+   "pic": "ticks",
+   "questions": [
+    [
+     "meeting",
+     "Can you paste what was said, or attach the recording?"
+    ],
+    [
+     "meeting_date",
+     "What date was the meeting?"
+    ],
+    [
+     "people",
+     "Who was there?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "transcript"
+     ],
+     "Gets a clean text of the meeting"
+    ],
+    [
+     [
+      "actions"
+     ],
+     "Finds who promised what, and when"
+    ],
+    [
+     [
+      "recap"
+     ],
+     "Writes a short summary"
+    ],
+    [
+     [
+      "drafts"
+     ],
+     "Prepares the tasks for your task list"
+    ]
+   ],
+   "checks": [
+    [
+     "quotes-verbatim",
+     "Is every quote word for word?"
+    ],
+    [
+     "owners-grounded",
+     "Was every person really named?"
+    ],
+    [
+     "same-actions",
+     "Is every action in the summary?"
+    ]
+   ],
+   "gets": [
+    [
+     "actions.csv",
+     "check",
+     "Who does what by when"
+    ],
+    [
+     "meeting-recap.md",
+     "doc",
+     "A short summary"
+    ],
+    [
+     "task-drafts.md",
+     "list",
+     "Tasks to add"
+    ]
+   ],
+   "next": [
+    "plan-my-week",
+    "Plan my busy week",
+    "So your own tasks fit into real days."
+   ],
+   "asks_first": true
+  },
+  "user-research-synthesis": {
+   "card": "Learn from interviews",
+   "pic": "people",
+   "questions": [
+    [
+     "interview_notes",
+     "Can you paste notes from 3 or more talks?"
+    ],
+    [
+     "research_question",
+     "What were you trying to find out?"
+    ],
+    [
+     "readout_audience",
+     "Who will read the summary?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "themes"
+     ],
+     "Finds what comes up again and again"
+    ],
+    [
+     [
+      "opportunities"
+     ],
+     "Puts the problems worth solving in order"
+    ],
+    [
+     [
+      "readout"
+     ],
+     "Writes a short summary for your team"
+    ]
+   ],
+   "checks": [
+    [
+     "quotes-verbatim",
+     "Is every quote word for word?"
+    ],
+    [
+     "confidence-rules",
+     "Does it say how sure you can be?"
+    ],
+    [
+     "readout-numbers-match",
+     "Do the counts agree everywhere?"
+    ]
+   ],
+   "gets": [
+    [
+     "research-readout.md",
+     "doc",
+     "A summary for your team"
+    ],
+    [
+     "research-themes.md",
+     "list",
+     "What people said"
+    ],
+    [
+     "opportunities.md",
+     "check",
+     "What to solve first"
+    ]
+   ],
+   "next": [
+    "customer-interview-kit",
+    "Talk to customers",
+    "So more people can confirm what you found."
+   ]
+  },
+  "validate-an-idea": {
+   "card": "Check my idea",
+   "pic": "idea",
+   "questions": [
+    [
+     "idea",
+     "What is your idea, and who is it for?"
+    ],
+    [
+     "known_competitors",
+     "Who does something like this already?"
+    ],
+    [
+     "customer_notes",
+     "Do you have anything real from customers?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "clarify"
+     ],
+     "Makes the idea clear"
+    ],
+    [
+     [
+      "demand"
+     ],
+     "Looks for signs that people want it"
+    ],
+    [
+     [
+      "competitors"
+     ],
+     "Looks at what people use instead"
+    ],
+    [
+     [
+      "pricing"
+     ],
+     "Suggests a price"
+    ],
+    [
+     [
+      "report"
+     ],
+     "Tells you go, no-go or not yet"
+    ]
+   ],
+   "checks": [
+    [
+     "verdict-is-valid",
+     "Is there one clear answer?"
+    ],
+    [
+     "demand-claims-labelled",
+     "Is real proof kept apart from single remarks?"
+    ],
+    [
+     "no-invented-competitors",
+     "Is every competitor real or marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "validation-report.md",
+     "check",
+     "Go, no-go or not yet"
+    ],
+    [
+     "demand-check.md",
+     "list",
+     "Who wants this"
+    ],
+    [
+     "competitors.md",
+     "sheet",
+     "What people use instead"
+    ],
+    [
+     "pricing.md",
+     "doc",
+     "A first price"
+    ]
+   ],
+   "next": [
+    "customer-interview-kit",
+    "Talk to customers",
+    "So you can test it with real people."
+   ]
+  },
+  "video-to-written-content": {
+   "card": "Write up my talk",
+   "pic": "doc",
+   "questions": [
+    [
+     "transcript",
+     "What did you say? Paste the words."
+    ],
+    [
+     "author",
+     "What name should appear as the author?"
+    ],
+    [
+     "reader",
+     "Who is the article for?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "clean"
+     ],
+     "Makes the spoken words easy to read"
+    ],
+    [
+     [
+      "outline"
+     ],
+     "Plans the article"
+    ],
+    [
+     [
+      "draft"
+     ],
+     "Writes it in your words"
+    ],
+    [
+     [
+      "posts"
+     ],
+     "Writes a summary and three posts"
+    ],
+    [
+     [
+      "final"
+     ],
+     "Checks every claim against what you said"
+    ]
+   ],
+   "checks": [
+    [
+     "quotes-are-spoken",
+     "Did you really say every quote?"
+    ],
+    [
+     "numbers-match-transcript",
+     "Is every number from the talk?"
+    ],
+    [
+     "no-unmarked-gaps",
+     "Is everything missing marked?"
+    ]
+   ],
+   "gets": [
+    [
+     "blog-post-final.md",
+     "doc",
+     "An article"
+    ],
+    [
+     "summary-and-posts.md",
+     "post",
+     "A summary and three posts"
+    ],
+    [
+     "clean-transcript.md",
+     "talk",
+     "What you said, tidied"
+    ]
+   ],
+   "next": null
+  },
+  "website-legal-pages": {
+   "card": "Write a privacy page",
+   "pic": "shield",
+   "questions": [
+    [
+     "product_facts",
+     "What does your site collect, and why?"
+    ],
+    [
+     "services_used",
+     "Which other services get your users’ data?"
+    ],
+    [
+     "user_location",
+     "Where do your users live?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "data-map"
+     ],
+     "Lists what you really collect"
+    ],
+    [
+     [
+      "policy"
+     ],
+     "Writes a draft privacy policy"
+    ],
+    [
+     [
+      "summary"
+     ],
+     "Explains it in a minute"
+    ],
+    [
+     [
+      "checklist"
+     ],
+     "Lists what a lawyer should check"
+    ]
+   ],
+   "checks": [
+    [
+     "no-invented-facts",
+     "Does it list only what you said you collect?"
+    ],
+    [
+     "unknowns-marked",
+     "Is everything unknown marked?"
+    ],
+    [
+     "draft-disclaimer-first",
+     "Does it say a lawyer should read it?"
+    ]
+   ],
+   "gets": [
+    [
+     "privacy-policy-draft.md",
+     "doc",
+     "A draft privacy policy"
+    ],
+    [
+     "plain-summary.md",
+     "talk",
+     "A short summary for customers"
+    ],
+    [
+     "lawyer-checklist.md",
+     "check",
+     "What a lawyer should check"
+    ]
+   ],
+   "next": null
+  },
+  "weekly-business-report": {
+   "card": "Read my week",
+   "pic": "growth",
+   "questions": [
+    [
+     "numbers",
+     "What are this week’s numbers?"
+    ],
+    [
+     "reader",
+     "Who reads the report?"
+    ],
+    [
+     "targets",
+     "Do you have targets?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "table"
+     ],
+     "Puts your numbers in one table"
+    ],
+    [
+     [
+      "checks"
+     ],
+     "Checks them first"
+    ],
+    [
+     [
+      "changes"
+     ],
+     "Finds what changed and what looks odd"
+    ],
+    [
+     [
+      "digest"
+     ],
+     "Writes one page with what to do next"
+    ]
+   ],
+   "checks": [
+    [
+     "values-match",
+     "Does every number match yours?"
+    ],
+    [
+     "maths-right",
+     "Is the maths right?"
+    ],
+    [
+     "actions-sourced",
+     "Does every suggestion come from a number?"
+    ]
+   ],
+   "gets": [
+    [
+     "digest.md",
+     "doc",
+     "Your week on one page"
+    ],
+    [
+     "changes.md",
+     "list",
+     "What changed"
+    ],
+    [
+     "numbers.csv",
+     "sheet",
+     "Your numbers in one table"
+    ]
+   ],
+   "next": [
+    "data-to-board-deck",
+    "Make a board deck",
+    "So you can show the numbers to others."
+   ]
+  },
+  "weekly-newsletter": {
+   "card": "Write my newsletter",
+   "pic": "mail",
+   "questions": [
+    [
+     "topic",
+     "What is this week’s topic, and what do you think about it?"
+    ],
+    [
+     "readers",
+     "Who reads it?"
+    ],
+    [
+     "sources",
+     "Which sources should it use?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "plan"
+     ],
+     "Picks one clear idea"
+    ],
+    [
+     [
+      "research"
+     ],
+     "Notes what each source really says"
+    ],
+    [
+     [
+      "draft",
+      "edit"
+     ],
+     "Writes the issue and checks it"
+    ],
+    [
+     [
+      "subjects"
+     ],
+     "Suggests five subject lines"
+    ],
+    [
+     [
+      "posts"
+     ],
+     "Writes posts to share it"
+    ]
+   ],
+   "checks": [
+    [
+     "links-traced",
+     "Is every link from a real source?"
+    ],
+    [
+     "numbers-traced",
+     "Does every number have a source?"
+    ],
+    [
+     "sources-labelled",
+     "Does it say which sources were opened?"
+    ]
+   ],
+   "gets": [
+    [
+     "newsletter.md",
+     "letter",
+     "This week’s issue"
+    ],
+    [
+     "subject-lines.md",
+     "list",
+     "Five subject lines"
+    ],
+    [
+     "source-notes.md",
+     "check",
+     "What each source says"
+    ],
+    [
+     "social-posts.md",
+     "post",
+     "Posts to share it"
+    ]
+   ],
+   "next": [
+    "repurpose-one-into-ten",
+    "Turn one into ten",
+    "So one issue becomes posts for other places."
+   ]
+  },
+  "win-back-churned-customers": {
+   "card": "Win customers back",
+   "pic": "loop",
+   "questions": [
+    [
+     "product_summary",
+     "What do you sell, to whom, and at what price?"
+    ],
+    [
+     "churn_data",
+     "Can you attach a list of who cancelled?"
+    ],
+    [
+     "date_range",
+     "Which cancellations should count?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "list"
+     ],
+     "Lists who cancelled"
+    ],
+    [
+     [
+      "segments"
+     ],
+     "Groups them by why they left"
+    ],
+    [
+     [
+      "offers"
+     ],
+     "Chooses one honest offer, or none"
+    ],
+    [
+     [
+      "emails"
+     ],
+     "Writes one email for each group"
+    ]
+   ],
+   "checks": [
+    [
+     "list-from-data",
+     "Is everyone on the list from your data?"
+    ],
+    [
+     "offers-within-limits",
+     "Is every offer within your limits?"
+    ],
+    [
+     "segments-add-up",
+     "Do the groups add up?"
+    ]
+   ],
+   "gets": [
+    [
+     "churn-segments.md",
+     "list",
+     "Why people left"
+    ],
+    [
+     "win-back-offers.md",
+     "check",
+     "An honest offer for each"
+    ],
+    [
+     "win-back-emails.md",
+     "letter",
+     "Emails to send"
+    ],
+    [
+     "churned-customers.csv",
+     "sheet",
+     "Who cancelled"
+    ]
+   ],
+   "next": [
+    "pricing-page",
+    "Set my prices",
+    "So you can rethink your plans if price was the reason."
+   ]
+  },
+  "work-with-creators": {
+   "card": "Work with creators",
+   "pic": "star",
+   "questions": [
+    [
+     "business",
+     "What do you sell, and who buys it?"
+    ],
+    [
+     "goal",
+     "What do you want from creators?"
+    ],
+    [
+     "budget",
+     "What can you spend?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "plan"
+     ],
+     "Chooses the right kind of deal"
+    ],
+    [
+     [
+      "shortlist"
+     ],
+     "Lists creators worth checking"
+    ],
+    [
+     [
+      "vet"
+     ],
+     "Checks each one first"
+    ],
+    [
+     [
+      "messages"
+     ],
+     "Writes a personal message"
+    ],
+    [
+     [
+      "brief",
+      "tracker"
+     ],
+     "Writes the deal and a sheet to follow it"
+    ]
+   ],
+   "checks": [
+    [
+     "creators-sourced",
+     "Does every creator have a real source?"
+    ],
+    [
+     "disclosure",
+     "Does it say paid posts must be labelled?"
+    ],
+    [
+     "messages-short",
+     "Is every message short?"
+    ]
+   ],
+   "gets": [
+    [
+     "shortlist.csv",
+     "list",
+     "Creators to check"
+    ],
+    [
+     "outreach.md",
+     "letter",
+     "Messages to send"
+    ],
+    [
+     "creator-brief.md",
+     "doc",
+     "What you agree on"
+    ],
+    [
+     "creator-tracker.csv",
+     "sheet",
+     "What paid off"
+    ]
+   ],
+   "next": [
+    "ad-creative-set",
+    "Write my ads",
+    "So the best ideas become ads you can test."
+   ]
+  },
+  "write-down-a-process": {
+   "card": "Write a how-to",
+   "pic": "ticks",
+   "questions": [
+    [
+     "job",
+     "Which job do you want written down?"
+    ],
+    [
+     "how",
+     "How do you do it, from start to finish?"
+    ],
+    [
+     "who",
+     "Who will follow it?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "facts"
+     ],
+     "Gets the job straight"
+    ],
+    [
+     [
+      "gaps"
+     ],
+     "Asks only about what is missing"
+    ],
+    [
+     [
+      "guide"
+     ],
+     "Writes a guide a newcomer can follow"
+    ],
+    [
+     [
+      "checklist",
+      "trouble"
+     ],
+     "Makes a short list and a what-if page"
+    ],
+    [
+     [
+      "test"
+     ],
+     "Plans a try-out with someone new"
+    ]
+   ],
+   "checks": [
+    [
+     "steps-checkable",
+     "Can you tell when each step worked?"
+    ],
+    [
+     "no-invented-steps",
+     "Is every step one you described?"
+    ],
+    [
+     "no-secrets",
+     "Are passwords and codes left out?"
+    ]
+   ],
+   "gets": [
+    [
+     "guide.md",
+     "doc",
+     "A step-by-step guide"
+    ],
+    [
+     "checklist.md",
+     "check",
+     "A one-page list"
+    ],
+    [
+     "when-it-goes-wrong.md",
+     "list",
+     "What to do if it goes wrong"
+    ]
+   ],
+   "next": [
+    "new-hire-onboarding",
+    "Welcome a new hire",
+    "So a new person has a guide from day one."
+   ]
+  },
+  "write-my-self-review": {
+   "card": "Write my self-review",
+   "pic": "star",
+   "questions": [
+    [
+     "role",
+     "What is your job, and which months does it cover?"
+    ],
+    [
+     "work",
+     "What did you work on?"
+    ],
+    [
+     "form",
+     "What questions does your company ask?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "evidence"
+     ],
+     "Collects what you did and what came of it"
+    ],
+    [
+     [
+      "choose"
+     ],
+     "Picks the points worth making"
+    ],
+    [
+     [
+      "draft",
+      "voice"
+     ],
+     "Writes the review in your voice"
+    ],
+    [
+     [
+      "goals"
+     ],
+     "Suggests goals for next time"
+    ],
+    [
+     [
+      "talk"
+     ],
+     "Prepares you for the meeting"
+    ]
+   ],
+   "checks": [
+    [
+     "claims-proven",
+     "Is every result backed by your notes?"
+    ],
+    [
+     "credit-honest",
+     "Does it share credit fairly?"
+    ],
+    [
+     "form-followed",
+     "Is every question answered?"
+    ]
+   ],
+   "gets": [
+    [
+     "self-review.md",
+     "doc",
+     "Your self-review"
+    ],
+    [
+     "next-goals.md",
+     "check",
+     "Goals for next time"
+    ],
+    [
+     "talk-notes.md",
+     "talk",
+     "What to say in the meeting"
+    ],
+    [
+     "evidence.csv",
+     "sheet",
+     "What you did, with proof"
+    ]
+   ],
+   "next": [
+    "portfolio-case-study",
+    "Show my best work",
+    "So your strongest result becomes a story."
+   ]
   }
  },
  "goals": {
   "zero-to-launch": {
    "title": "Launch an idea",
+   "heading": "From an idea to people using it",
    "line": "From a rough idea to people using it.",
    "steps": [
-    [
-     "validate",
-     "Check the idea",
-     "idea"
-    ],
-    [
-     "position",
-     "Say what it is",
-     "tag"
-    ],
-    [
-     "brand",
-     "Choose a look",
-     "palette"
-    ],
-    [
-     "page-and-content",
-     "Write the page",
-     "page"
-    ],
-    [
-     "launch-day",
-     "Get ready for the day",
-     "ticks"
-    ],
-    [
-     "growth-loop",
-     "Keep it growing",
-     "growth"
-    ]
+    {
+     "id": "validate",
+     "name": "Check the idea",
+     "pic": "idea",
+     "what": "Is anyone looking for this? It looks for signs, rivals and risks.",
+     "hands": "what people want and what could go wrong",
+     "ask": "Go, change direction, or stop?"
+    },
+    {
+     "id": "position",
+     "name": "Say what it is",
+     "pic": "tag",
+     "what": "One clear sentence, who it is for, and a price to start with.",
+     "hands": "your sentence and your price"
+    },
+    {
+     "id": "brand",
+     "name": "Choose a look",
+     "pic": "palette",
+     "what": "A voice, colours and lettering, so everything matches.",
+     "hands": "your voice and colours"
+    },
+    {
+     "id": "page-and-content",
+     "name": "Write the page",
+     "pic": "page",
+     "what": "The words for your web page and your launch posts.",
+     "hands": "your page and posts"
+    },
+    {
+     "id": "launch-day",
+     "name": "Get ready for the day",
+     "pic": "ticks",
+     "what": "A list of what to do, in order. You press publish.",
+     "hands": "a launch day you can follow",
+     "ask": "Are you ready, or is there something to fix first?"
+    },
+    {
+     "id": "growth-loop",
+     "name": "Keep it growing",
+     "pic": "growth",
+     "what": "New posts each week, and what the numbers are telling you.",
+     "hands": ""
+    }
    ]
   },
   "first-ten-customers": {
    "title": "Get your first customers",
+   "heading": "From nobody knowing you to ten paying customers",
    "line": "From nobody knowing you to ten paying customers.",
    "steps": [
-    [
-     "buyer",
-     "Pick who to help",
-     "people"
-    ],
-    [
-     "offer",
-     "Make an offer",
-     "tag"
-    ],
-    [
-     "outreach-kit",
-     "Write the messages",
-     "mail"
-    ],
-    [
-     "discovery",
-     "Prepare the calls",
-     "speech"
-    ],
-    [
-     "proposal",
-     "Send a proposal",
-     "sign"
-    ],
-    [
-     "pipeline-review",
-     "Follow up weekly",
-     "loop"
-    ]
+    {
+     "id": "buyer",
+     "name": "Pick who to help",
+     "pic": "people",
+     "what": "Describes the person most likely to buy first.",
+     "hands": "who your buyer is"
+    },
+    {
+     "id": "offer",
+     "name": "Make an offer",
+     "pic": "tag",
+     "what": "Decides what they get, and what it costs.",
+     "hands": "your offer and price",
+     "ask": "Happy with this offer, or change it?"
+    },
+    {
+     "id": "outreach-kit",
+     "name": "Write the messages",
+     "pic": "mail",
+     "what": "First messages, follow-ups and one page about what you sell.",
+     "hands": "messages you can send"
+    },
+    {
+     "id": "discovery",
+     "name": "Prepare the calls",
+     "pic": "speech",
+     "what": "Questions to ask, so you learn what they really need.",
+     "hands": "what to ask on a call"
+    },
+    {
+     "id": "proposal",
+     "name": "Send a proposal",
+     "pic": "sign",
+     "what": "When someone is ready, it writes the proposal. You send it.",
+     "hands": "a proposal for each person",
+     "ask": "Another person to write for, or on to the weekly check?"
+    },
+    {
+     "id": "pipeline-review",
+     "name": "Follow up weekly",
+     "pic": "loop",
+     "what": "Goes through your list and says who to write to next.",
+     "hands": ""
+    }
    ]
   },
   "freelance-launch": {
    "title": "Go freelance",
+   "heading": "From a job title to your own clients",
    "line": "From a job title to your own clients.",
    "steps": [
-    [
-     "profile",
-     "Show your work",
-     "star"
-    ],
-    [
-     "brand",
-     "Choose a look",
-     "palette"
-    ],
-    [
-     "portfolio-site",
-     "Make your site",
-     "page"
-    ],
-    [
-     "prices-and-terms",
-     "Set your prices",
-     "tag"
-    ],
-    [
-     "win-clients",
-     "Win a client",
-     "sign"
-    ]
+    {
+     "id": "profile",
+     "name": "Show your work",
+     "pic": "star",
+     "what": "Writes your profile and two or three project stories.",
+     "hands": "your profile and stories"
+    },
+    {
+     "id": "brand",
+     "name": "Choose a look",
+     "pic": "palette",
+     "what": "A voice, colours and lettering that fit you.",
+     "hands": "your look"
+    },
+    {
+     "id": "portfolio-site",
+     "name": "Make your site",
+     "pic": "page",
+     "what": "Puts your stories on one simple web page.",
+     "hands": "a page to show people",
+     "ask": "Happy with the page, or change it?"
+    },
+    {
+     "id": "prices-and-terms",
+     "name": "Set your prices",
+     "pic": "tag",
+     "what": "Sets your offers and prices, and drafts an agreement for a lawyer to check.",
+     "hands": "your prices and terms"
+    },
+    {
+     "id": "win-clients",
+     "name": "Win a client",
+     "pic": "sign",
+     "what": "Each week, it helps you answer a client with a proposal.",
+     "hands": ""
+    }
+   ]
+  },
+  "content-engine": {
+   "title": "Post every week",
+   "heading": "From posting now and then to posting every week",
+   "line": "From posting now and then to posting every week.",
+   "steps": [
+    {
+     "id": "strategy",
+     "name": "Choose your topics",
+     "pic": "idea",
+     "what": "Decides what you talk about, and for whom.",
+     "hands": "your main topics",
+     "ask": "Does this plan fit, or should it change?"
+    },
+    {
+     "id": "search-foundation",
+     "name": "Get found on Google",
+     "pic": "growth",
+     "what": "Finds what stops people from finding your site.",
+     "hands": "what to fix, and what people search for"
+    },
+    {
+     "id": "weekly-production",
+     "name": "Write the week",
+     "pic": "calendar",
+     "what": "An article, posts and a newsletter, every week.",
+     "hands": "a finished week"
+    },
+    {
+     "id": "monthly-review",
+     "name": "See what worked",
+     "pic": "scales",
+     "what": "Looks at your numbers and picks one thing to try next.",
+     "hands": ""
+    }
+   ]
+  },
+  "market-and-grow-end-to-end": {
+   "title": "Get more visitors",
+   "heading": "From a quiet website to people signing up",
+   "line": "From a quiet website to people signing up.",
+   "steps": [
+    {
+     "id": "seo-site-audit",
+     "name": "Check your website",
+     "pic": "growth",
+     "what": "Finds why people can’t find you on Google.",
+     "hands": "what to fix, and what to write about"
+    },
+    {
+     "id": "seo-article-from-keyword",
+     "name": "Write one article",
+     "pic": "doc",
+     "what": "Answers one thing people search for, from your own experience.",
+     "hands": "a finished article"
+    },
+    {
+     "id": "repurpose-one-into-ten",
+     "name": "Turn one into ten",
+     "pic": "post",
+     "what": "Turns the article into ten short posts.",
+     "hands": "ten posts"
+    },
+    {
+     "id": "content-week",
+     "name": "Plan a week",
+     "pic": "calendar",
+     "what": "Plans what goes out each day.",
+     "hands": "a week of posts"
+    },
+    {
+     "id": "lead-magnet-and-signup-page",
+     "name": "Collect sign-ups",
+     "pic": "mail",
+     "what": "Offers a free download, so readers leave their email address.",
+     "hands": ""
+    }
+   ]
+  },
+  "launch-and-sell-end-to-end": {
+   "title": "Launch and sell",
+   "heading": "From a finished product to a happy customer",
+   "line": "From a finished product to a happy customer.",
+   "steps": [
+    {
+     "id": "launch-a-product",
+     "name": "Plan the launch",
+     "pic": "rocket",
+     "what": "Writes your web page, posts and a short pitch.",
+     "hands": "what you promise, and to whom"
+    },
+    {
+     "id": "pricing-page",
+     "name": "Set the price",
+     "pic": "tag",
+     "what": "Chooses your plans and prices.",
+     "hands": "your prices"
+    },
+    {
+     "id": "website-legal-pages",
+     "name": "Write a privacy page",
+     "pic": "shield",
+     "what": "Drafts a privacy policy for a lawyer to check.",
+     "hands": "a draft policy"
+    },
+    {
+     "id": "cold-outreach-kit",
+     "name": "Start conversations",
+     "pic": "mail",
+     "what": "Writes messages to people who may buy. You send them.",
+     "hands": "messages and who they are for"
+    },
+    {
+     "id": "win-a-client",
+     "name": "Win a client",
+     "pic": "sign",
+     "what": "Writes an offer and a proposal for one client.",
+     "hands": "a proposal"
+    },
+    {
+     "id": "case-study-from-transcript",
+     "name": "Tell their story",
+     "pic": "star",
+     "what": "Turns a happy customer’s words into a story.",
+     "hands": ""
+    }
+   ]
+  },
+  "start-and-validate-end-to-end": {
+   "title": "Test an idea properly",
+   "heading": "From a rough idea to knowing if it can work",
+   "line": "From a rough idea to knowing if it can work.",
+   "steps": [
+    {
+     "id": "prd-from-rough-idea",
+     "name": "Write it down",
+     "pic": "doc",
+     "what": "Makes the idea clear, and what it must do.",
+     "hands": "your idea on one page"
+    },
+    {
+     "id": "validate-an-idea",
+     "name": "Is it worth building?",
+     "pic": "idea",
+     "what": "Looks for signs that people want it. Says go, no-go or not yet.",
+     "hands": "what is still unsure"
+    },
+    {
+     "id": "customer-interview-kit",
+     "name": "Talk to customers",
+     "pic": "speech",
+     "what": "Writes the questions and an invitation. You make the calls.",
+     "hands": "what to ask"
+    },
+    {
+     "id": "competitor-teardown",
+     "name": "Study the rivals",
+     "pic": "scales",
+     "what": "Shows where you win and where you lose.",
+     "hands": "where there is space for you"
+    },
+    {
+     "id": "financial-model-starter",
+     "name": "First numbers",
+     "pic": "sheet",
+     "what": "Works out 12 months, in three cases.",
+     "hands": ""
+    }
+   ]
+  },
+  "raise-a-seed-round": {
+   "title": "Raise money",
+   "heading": "From your numbers to a meeting with investors",
+   "line": "From your numbers to a meeting with investors.",
+   "steps": [
+    {
+     "id": "numbers",
+     "name": "Get the numbers right",
+     "pic": "sheet",
+     "what": "Works out what you earn, spend and need.",
+     "hands": "your numbers",
+     "ask": "Do the numbers look right to you?"
+    },
+    {
+     "id": "story",
+     "name": "Tell the story",
+     "pic": "speech",
+     "what": "Says why this, why now and why you.",
+     "hands": "your story"
+    },
+    {
+     "id": "deck",
+     "name": "Make the slides",
+     "pic": "page",
+     "what": "Puts the story and numbers on slides.",
+     "hands": "your slides",
+     "ask": "Happy with the slides?"
+    },
+    {
+     "id": "data-room",
+     "name": "Prepare the papers",
+     "pic": "ticks",
+     "what": "Lists what investors ask for, and drafts what is missing.",
+     "hands": "a list of papers",
+     "ask": "Has a lawyer read these drafts, or do you want to stop here for now?"
+    },
+    {
+     "id": "investor-updates",
+     "name": "Keep them informed",
+     "pic": "mail",
+     "what": "Writes a short update every month. You send it.",
+     "hands": ""
+    }
+   ]
+  },
+  "build-software-end-to-end": {
+   "title": "Take over a project",
+   "heading": "From code you don’t know to a safe new feature",
+   "line": "From code you don’t know to a safe new feature.",
+   "steps": [
+    {
+     "id": "inherit-a-codebase",
+     "name": "Understand the code",
+     "pic": "code",
+     "what": "Maps how it is built and what could go wrong.",
+     "hands": "a map and a list of risks"
+    },
+    {
+     "id": "bug-to-fix-with-tests",
+     "name": "Fix a bug",
+     "pic": "ticks",
+     "what": "Finds the real cause and proves the fix.",
+     "hands": "a tested fix"
+    },
+    {
+     "id": "ship-a-feature",
+     "name": "Build a feature",
+     "pic": "rocket",
+     "what": "Agrees what to build, then builds and tests it.",
+     "hands": "a tested feature"
+    },
+    {
+     "id": "pr-review-and-cleanup",
+     "name": "Review the change",
+     "pic": "scales",
+     "what": "Checks it is correct, clear and safe.",
+     "hands": "what still needs work"
+    },
+    {
+     "id": "api-docs-from-code",
+     "name": "Explain the code",
+     "pic": "doc",
+     "what": "Writes a page others can follow.",
+     "hands": "a page that explains it"
+    },
+    {
+     "id": "pre-launch-security-check",
+     "name": "Check it is safe",
+     "pic": "shield",
+     "what": "Looks for common security problems.",
+     "hands": ""
+    }
+   ]
+  },
+  "codebase-health": {
+   "title": "Keep a project healthy",
+   "heading": "From messy code to a project you trust",
+   "line": "From messy code to a project you trust.",
+   "steps": [
+    {
+     "id": "map",
+     "name": "Map the project",
+     "pic": "code",
+     "what": "Finds how it is built and where it is weak.",
+     "hands": "a map and its risks"
+    },
+    {
+     "id": "backlog",
+     "name": "Put risks in order",
+     "pic": "ticks",
+     "what": "Decides what to fix first.",
+     "hands": "one ordered list",
+     "ask": "Do you agree with the order of work?"
+    },
+    {
+     "id": "fix-batch",
+     "name": "Fix a few at a time",
+     "pic": "loop",
+     "what": "Fixes a small group, with tests.",
+     "hands": "tested fixes",
+     "ask": "Another group, or go on?"
+    },
+    {
+     "id": "ci-and-docs",
+     "name": "Test every change",
+     "pic": "shield",
+     "what": "Sets up automatic tests and writes things down.",
+     "hands": "tests and notes"
+    },
+    {
+     "id": "monthly-report",
+     "name": "Check every month",
+     "pic": "calendar",
+     "what": "One page on what was fixed and what is still risky.",
+     "hands": ""
+    }
+   ]
+  },
+  "from-prototype-to-production": {
+   "title": "Put a prototype online",
+   "heading": "From a demo to something people can use",
+   "line": "From a demo to something people can use.",
+   "steps": [
+    {
+     "id": "feature",
+     "name": "Finish it",
+     "pic": "code",
+     "what": "Finishes the feature and tests it.",
+     "hands": "tested code",
+     "ask": "Is it good enough to put online?"
+    },
+    {
+     "id": "deploy",
+     "name": "Put it online",
+     "pic": "rocket",
+     "what": "Sets it up, with a way back if something breaks.",
+     "hands": "how it goes online",
+     "ask": "It is ready to go online. Carry on to the safety check?"
+    },
+    {
+     "id": "secure",
+     "name": "Check it is safe",
+     "pic": "shield",
+     "what": "Looks for common security problems.",
+     "hands": "what to fix before launch",
+     "ask": "Is there a phone app to release too?"
+    },
+    {
+     "id": "mobile",
+     "name": "Release the phone app",
+     "pic": "phone",
+     "what": "Prepares the build and the store text.",
+     "hands": ""
+    }
+   ]
+  },
+  "idea-to-shipped-app": {
+   "title": "Build an app",
+   "heading": "From an app idea to an app people use",
+   "line": "From an app idea to an app people use.",
+   "steps": [
+    {
+     "id": "spec",
+     "name": "Decide what it does",
+     "pic": "idea",
+     "what": "Turns the idea into a clear list of what to build.",
+     "hands": "what to build",
+     "ask": "Is this what you want to build?"
+    },
+    {
+     "id": "architecture",
+     "name": "Plan how to build it",
+     "pic": "code",
+     "what": "Chooses the parts and how they fit together.",
+     "hands": "a plan of the parts",
+     "ask": "Do you agree with this plan?"
+    },
+    {
+     "id": "slice",
+     "name": "Build one piece",
+     "pic": "ticks",
+     "what": "Builds and tests one piece at a time.",
+     "hands": "a tested piece",
+     "ask": "Another piece, or get ready to release?"
+    },
+    {
+     "id": "docs",
+     "name": "Explain how it works",
+     "pic": "doc",
+     "what": "Writes a guide for the people who use it.",
+     "hands": "a guide"
+    },
+    {
+     "id": "release",
+     "name": "Get ready to release",
+     "pic": "rocket",
+     "what": "A list of what to do on the day.",
+     "hands": "a release list",
+     "ask": "Is it released, and ready for the first fixes?"
+    },
+    {
+     "id": "post-release",
+     "name": "Fix what comes up",
+     "pic": "loop",
+     "what": "Puts the first problems in order.",
+     "hands": ""
+    }
+   ]
+  },
+  "run-in-production-end-to-end": {
+   "title": "Keep an app running well",
+   "heading": "From working on your computer to safe, fast and cheaper",
+   "line": "From working on your computer to safe, fast and cheaper.",
+   "steps": [
+    {
+     "id": "deploy-my-app",
+     "name": "Put it online",
+     "pic": "rocket",
+     "what": "Sets it up, with a way back if something breaks.",
+     "hands": "how it goes online"
+    },
+    {
+     "id": "security-compliance-starter",
+     "name": "Find security gaps",
+     "pic": "shield",
+     "what": "Shows what is missing, and a 30-day plan.",
+     "hands": "what to close first"
+    },
+    {
+     "id": "make-slow-queries-fast",
+     "name": "Speed it up",
+     "pic": "growth",
+     "what": "Finds why the database is slow and suggests fixes.",
+     "hands": "changes to apply"
+    },
+    {
+     "id": "cut-my-cloud-bill",
+     "name": "Cut the bill",
+     "pic": "coins",
+     "what": "Lists what you could save each month.",
+     "hands": ""
+    }
+   ]
+  },
+  "ship-mobile-apps-end-to-end": {
+   "title": "Release a phone app",
+   "heading": "From an app with problems to one in the store",
+   "line": "From an app with problems to one in the store.",
+   "steps": [
+    {
+     "id": "mobile-app-health-check",
+     "name": "Check the app",
+     "pic": "phone",
+     "what": "Finds what is wrong and the five fixes that matter most.",
+     "hands": "what was fixed"
+    },
+    {
+     "id": "ship-a-mobile-release",
+     "name": "Prepare the release",
+     "pic": "rocket",
+     "what": "Writes what is new and gets the build ready.",
+     "hands": "notes and store text"
+    },
+    {
+     "id": "app-store-launch-kit",
+     "name": "Get store-ready",
+     "pic": "page",
+     "what": "Finishes your store page and a launch list.",
+     "hands": ""
+    }
+   ]
+  },
+  "thesis-or-long-paper": {
+   "title": "Write a long paper",
+   "heading": "From a question to a finished paper",
+   "line": "From a question to a finished paper.",
+   "steps": [
+    {
+     "id": "question",
+     "name": "Choose the question",
+     "pic": "idea",
+     "what": "Makes the question clear, and what you leave out.",
+     "hands": "your question",
+     "ask": "Is this the right size?"
+    },
+    {
+     "id": "sources",
+     "name": "Find the sources",
+     "pic": "cap",
+     "what": "Finds papers and shows how they fit together.",
+     "hands": "a list of papers",
+     "ask": "Have you checked that these papers are real and useful?"
+    },
+    {
+     "id": "outline",
+     "name": "Plan the chapters",
+     "pic": "ticks",
+     "what": "Puts your argument in order.",
+     "hands": "a plan of chapters",
+     "ask": "Do you agree with this plan?"
+    },
+    {
+     "id": "chapter",
+     "name": "Write a chapter",
+     "pic": "doc",
+     "what": "One chapter at a time, from your notes and sources.",
+     "hands": "a chapter",
+     "ask": "Another chapter, or ready to polish?"
+    },
+    {
+     "id": "polish",
+     "name": "Polish it",
+     "pic": "star",
+     "what": "Makes it read well and checks every claim has a source.",
+     "hands": "the finished text"
+    },
+    {
+     "id": "defence",
+     "name": "Prepare the talk",
+     "pic": "speech",
+     "what": "Slides, and the questions you are likely to get.",
+     "hands": ""
+    }
+   ]
+  },
+  "work-with-data-end-to-end": {
+   "title": "Make sense of numbers",
+   "heading": "From a messy spreadsheet to a clear answer",
+   "line": "From a messy spreadsheet to a clear answer.",
+   "steps": [
+    {
+     "id": "messy-spreadsheet-to-report",
+     "name": "Clean it up",
+     "pic": "sheet",
+     "what": "Fixes the spreadsheet and answers your question.",
+     "hands": "clean numbers and the answer"
+    },
+    {
+     "id": "data-to-board-deck",
+     "name": "Make the slides",
+     "pic": "page",
+     "what": "Turns the answer into a few clear slides.",
+     "hands": "slides and the numbers in them"
+    },
+    {
+     "id": "investor-update",
+     "name": "Write the update",
+     "pic": "mail",
+     "what": "Turns the same numbers into a monthly update.",
+     "hands": ""
+    }
+   ]
+  },
+  "land-a-new-job": {
+   "title": "Land a new job",
+   "heading": "From looking for work to choosing an offer",
+   "line": "From looking for work to choosing an offer.",
+   "steps": [
+    {
+     "id": "find-a-job",
+     "name": "Find openings",
+     "pic": "case",
+     "what": "Finds job titles that suit you, and openings to look at.",
+     "hands": "openings worth your time"
+    },
+    {
+     "id": "tailor-my-application",
+     "name": "Shape your resume",
+     "pic": "doc",
+     "what": "Fits your resume and cover letter to one opening.",
+     "hands": "a resume for that job",
+     "ask": "Carry on, apply for another job, change this one, or skip the next step?"
+    },
+    {
+     "id": "portfolio-case-study",
+     "name": "Show your best work",
+     "pic": "star",
+     "what": "Turns the project that fits best into a story.",
+     "hands": "a story that proves it"
+    },
+    {
+     "id": "choose-between-job-offers",
+     "name": "Choose an offer",
+     "pic": "scales",
+     "what": "Compares your offers and argues against the favourite.",
+     "hands": ""
+    }
+   ]
+  },
+  "build-an-ai-app": {
+   "title": "Build an AI app",
+   "heading": "From your documents to an AI app people can use",
+   "line": "From your documents to an AI app people can use.",
+   "steps": [
+    {
+     "id": "chatbot-over-my-docs",
+     "name": "Ask your documents",
+     "pic": "speech",
+     "what": "Builds a chatbot that answers from your documents.",
+     "hands": "a chatbot that names its sources"
+    },
+    {
+     "id": "build-an-ai-agent",
+     "name": "Let it do one task",
+     "pic": "robot",
+     "what": "Builds a helper that does one job, and asks before it changes anything.",
+     "hands": "a helper that works"
+    },
+    {
+     "id": "test-my-ai-app",
+     "name": "Test it",
+     "pic": "ticks",
+     "what": "Finds out how often it is right.",
+     "hands": "a test you can repeat"
+    },
+    {
+     "id": "guard-my-ai-agent",
+     "name": "Protect it",
+     "pic": "shield",
+     "what": "Tries harmless tricks, then adds protection.",
+     "hands": "what is safe, and what isn’t yet"
+    },
+    {
+     "id": "deploy-my-app",
+     "name": "Put it online",
+     "pic": "rocket",
+     "what": "Sets it up, with a way back if something breaks.",
+     "hands": "a way to put it online"
+    },
+    {
+     "id": "cut-my-ai-bill",
+     "name": "Cut the bill",
+     "pic": "coins",
+     "what": "Once people use it, finds what costs too much.",
+     "hands": ""
+    }
+   ]
+  },
+  "month-of-content": {
+   "title": "Fill a month with posts",
+   "heading": "From one idea to a month of posts",
+   "line": "From one idea to a month of posts.",
+   "steps": [
+    {
+     "id": "idea-to-short-video",
+     "name": "Make a short video",
+     "pic": "video",
+     "what": "Turns your idea into a script and a short video.",
+     "hands": "the script"
+    },
+    {
+     "id": "repurpose-one-into-ten",
+     "name": "Turn one into ten",
+     "pic": "post",
+     "what": "Turns the script into ten posts.",
+     "hands": "ten posts"
+    },
+    {
+     "id": "content-week",
+     "name": "Write a week",
+     "pic": "calendar",
+     "what": "An article, posts and a newsletter for one week.",
+     "hands": "an article",
+     "ask": "Another week, change this one, or go on to the newsletter?"
+    },
+    {
+     "id": "weekly-newsletter",
+     "name": "Send a newsletter",
+     "pic": "mail",
+     "what": "Turns the best article into an issue. You send it.",
+     "hands": ""
+    }
+   ]
+  },
+  "home-life-in-order": {
+   "title": "Get my home life in order",
+   "heading": "From a full inbox to a calm week",
+   "line": "From a full inbox to a calm week.",
+   "steps": [
+    {
+     "id": "clear-my-inbox",
+     "name": "Clear your inbox",
+     "pic": "mail",
+     "what": "Finds what needs you, and writes the replies.",
+     "hands": "bills and tasks from your emails"
+    },
+    {
+     "id": "household-budget",
+     "name": "Sort out your money",
+     "pic": "coins",
+     "what": "Builds a monthly budget that adds up.",
+     "hands": "where your money goes"
+    },
+    {
+     "id": "cancel-unused-subscriptions",
+     "name": "Cancel what you don’t use",
+     "pic": "loop",
+     "what": "Finds payments that repeat, and how to stop them.",
+     "hands": "what to cancel, and how"
+    },
+    {
+     "id": "plan-my-week",
+     "name": "Plan a calm week",
+     "pic": "calendar",
+     "what": "Puts every task from the other steps into real days.",
+     "hands": ""
+    }
    ]
   }
  }

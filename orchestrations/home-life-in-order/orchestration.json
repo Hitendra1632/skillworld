@@ -1,0 +1,163 @@
+{
+ "slug": "home-life-in-order",
+ "title": "Get my home life in order",
+ "audience": "everyday",
+ "duration": "1 week, about 30 min a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Clear the inbox, build a budget that adds up, cancel what you do not use and end with one calm plan for the week.",
+ "inputs": [
+  {
+   "name": "worry",
+   "ask": "What feels most out of control right now? One or two sentences.",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the home-life-in-order workflow. What worries me most: <say it here>",
+ "stages": [
+  {
+   "id": "clear-my-inbox",
+   "title": "Clear the inbox",
+   "goal": "Use `worry` only to choose which emails to start with. Ask for emails, today and tone. Private numbers stay out.",
+   "run": [
+    {
+     "autopilot": "clear-my-inbox"
+    }
+   ],
+   "saves": [
+    "priorities.md",
+    "todo.csv",
+    "reply-drafts.md",
+    "calendar-suggestions.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "clear-my-inbox-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (sort out the money)?",
+    "options": {
+     "continue": "household-budget",
+     "revise": "clear-my-inbox",
+     "skip the next one": "cancel-unused-subscriptions"
+    }
+   }
+  },
+  {
+   "id": "household-budget",
+   "title": "Sort out the money",
+   "goal": "Show the bills and amounts in clear-my-inbox/priorities.md and todo.csv. Ask if each is new, yearly, one-off or a line already in spending: then use the new amount and count it once. Ask for income, spending, debts and goal; never estimate them. Not financial advice.",
+   "run": [
+    {
+     "autopilot": "household-budget"
+    }
+   ],
+   "saves": [
+    "money-brief.md",
+    "spending.csv",
+    "budget.csv",
+    "money-calendar.md",
+    "next-steps.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "household-budget-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (cancel what is not used)?",
+    "options": {
+     "continue": "cancel-unused-subscriptions",
+     "revise": "household-budget",
+     "skip the next one": "plan-my-week"
+    }
+   }
+  },
+  {
+   "id": "cancel-unused-subscriptions",
+   "title": "Cancel what is not used",
+   "goal": "Use the dated rows in household-budget/spending.csv as statements. If there are none, or under two months, ask for more: one month cannot show what repeats. Ask for country, usage and a monthly amount to save. The person cancels.",
+   "run": [
+    {
+     "autopilot": "cancel-unused-subscriptions"
+    }
+   ],
+   "saves": [
+    "subscriptions.csv",
+    "decisions.md",
+    "cancel-kit.md",
+    "next-steps.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "cancel-unused-subscriptions-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (plan the week)?",
+    "options": {
+     "continue": "plan-my-week",
+     "revise": "cancel-unused-subscriptions",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "plan-my-week",
+   "title": "Plan the week",
+   "goal": "Feed clear-my-inbox/todo.csv and the Today and This week tasks in both next-steps.md files to todo_list: merge repeats, strike out what is done. Dates in calendar-suggestions.md and money-calendar.md go to fixed_dates. Ask for free_time.",
+   "run": [
+    {
+     "autopilot": "plan-my-week"
+    }
+   ],
+   "saves": [
+    "what-matters.md",
+    "week-plan.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "plan-my-week-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "plan-my-week"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

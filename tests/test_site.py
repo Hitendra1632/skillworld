@@ -152,7 +152,8 @@ class BuiltSite(unittest.TestCase):
         builder = rd("scripts", "build_site.py")
         self.assertEqual(set(re.findall(r'(?<![&\w])#[0-9a-fA-F]{6}\b', builder)), {v["ruby"]})        # the browser's theme colour
         self.assertEqual(set(re.findall(r"%23([0-9a-f]{6}|fff)", builder)), {v["card-b"][1:], v["gold"][1:]})   # the tab icon
-        self.assertEqual(colour.findall(rd("scripts", "home_page.py").replace("url(#", "url(")), [])
+        for name in ("home_page.py", "plain_pages.py"): self.assertEqual(colour.findall(rd("scripts", name).replace("url(#", "url(")), [], name)
+        self.assertEqual(colour.findall(rd("site_src", "map.svg")), [])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+{
+ "_about": "The eight groups on the All jobs page. Every job category must be in exactly one group; the build stops if one is missing. x and y place the name on the map, in percent.",
+ "groups": [
+  {"id": "idea", "name": "Test an idea", "what": "Test an idea before you spend time on it", "categories": ["start-and-validate"], "x": 11.69, "y": 66.77},
+  {"id": "build", "name": "Build an app", "what": "Ship features, fix bugs and put apps online", "categories": ["build-software", "run-in-production", "ship-mobile-apps", "build-games-and-robots"], "x": 27.02, "y": 8.06},
+  {"id": "studio", "name": "Make pages and videos", "what": "Brands, pages, videos, articles and newsletters", "categories": ["design-and-brand", "write-and-publish"], "x": 27.02, "y": 82.58},
+  {"id": "launch", "name": "Launch and sell", "what": "Get a product out and win the first customers", "categories": ["launch-and-sell"], "x": 42.34, "y": 66.77},
+  {"id": "data", "name": "Work with numbers", "what": "Turn messy numbers and AI apps into answers", "categories": ["work-with-data", "data-and-ml"], "x": 57.66, "y": 9.68},
+  {"id": "home", "name": "Life at home", "what": "Plan the week, sort bills and keep daily life going", "categories": ["everyday-life", "law-and-money"], "x": 57.66, "y": 82.58},
+  {"id": "growth", "name": "Get more customers", "what": "Be found, post steadily and keep people coming back", "categories": ["market-and-grow"], "x": 72.98, "y": 66.77},
+  {"id": "career", "name": "Work and study", "what": "Find work, study and write research", "categories": ["get-hired", "study-and-teach", "science-and-research"], "x": 88.31, "y": 82.58}
+ ]
+}

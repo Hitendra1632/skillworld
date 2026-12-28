@@ -1,5 +1,299 @@
 [
  {
+  "slug": "build-an-ai-app",
+  "title": "Build an AI app",
+  "one_liner": "Build a chatbot over your documents, give it one task, test it, protect it, put it online and then cut what it costs.",
+  "audience": "developer",
+  "duration": "2 weeks, about 1 hour a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "app_idea",
+    "ask": "What should the app help with, who will use it, and which documents should it know?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the build-an-ai-app workflow for: <what the app should help with>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "chatbot-over-my-docs",
+    "title": "Answer from documents",
+    "goal": "Feed `app_idea` to audience and docs_folder. Ask for model_choice; never put a key in chat.",
+    "run": [
+     {
+      "autopilot": "chatbot-over-my-docs"
+     }
+    ],
+    "saves": [
+     "design.md",
+     "eval-set.jsonl",
+     "chatbot.py",
+     "eval-report.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "chatbot-over-my-docs-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (do one task)?",
+     "options": {
+      "continue": "build-an-ai-agent",
+      "revise": "chatbot-over-my-docs",
+      "skip the next one": "test-my-ai-app"
+     }
+    }
+   },
+   {
+    "id": "build-an-ai-agent",
+    "title": "Do one task",
+    "goal": "Ask which one task the app should do beyond answering. Feed that to task. Offer chatbot-over-my-docs/chatbot.py as a read-only tool for looking things up. Ask for access and stack. Skippable if answering is enough.",
+    "run": [
+     {
+      "autopilot": "build-an-ai-agent"
+     }
+    ],
+    "saves": [
+     "agent-design.md",
+     "tools.md",
+     "agent.py",
+     "agent-report.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "build-an-ai-agent-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (test it)?",
+     "options": {
+      "continue": "test-my-ai-app",
+      "revise": "build-an-ai-agent",
+      "skip the next one": "guard-my-ai-agent"
+     }
+    }
+   },
+   {
+    "id": "test-my-ai-app",
+    "title": "Test it",
+    "goal": "Test the agent, or chatbot.py if the agent was skipped. Feed its run command to how_to_run and the misses in agent-report.md or eval-report.md to the failure groups. Ask for good_answer and real_questions; label made-up questions as made up.",
+    "run": [
+     {
+      "autopilot": "test-my-ai-app"
+     }
+    ],
+    "saves": [
+     "test-set.jsonl",
+     "run_tests.py",
+     "test-report.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "test-my-ai-app-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (protect it)?",
+     "options": {
+      "continue": "guard-my-ai-agent",
+      "revise": "test-my-ai-app",
+      "skip the next one": "deploy-my-app"
+     }
+    }
+   },
+   {
+    "id": "guard-my-ai-agent",
+    "title": "Protect it",
+    "goal": "Only on a test copy the person owns: ask ownership first. Feed build-an-ai-agent/tools.md to reach and test-my-ai-app/run_tests.py as the normal-use test. With no agent, test chatbot.py for tricks hidden in documents.",
+    "run": [
+     {
+      "autopilot": "guard-my-ai-agent"
+     }
+    ],
+    "saves": [
+     "risk-map.md",
+     "guards.diff",
+     "after.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "guard-my-ai-agent-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (put it online)?",
+     "options": {
+      "continue": "deploy-my-app",
+      "revise": "guard-my-ai-agent",
+      "skip the next one": "cut-my-ai-bill"
+     }
+    }
+   },
+   {
+    "id": "deploy-my-app",
+    "title": "Put it online",
+    "goal": "Feed the app folder to project_path and test-my-ai-app/run_tests.py to the checks before deploying. Show what still gets through at the top of guard-my-ai-agent/after.md first. Ask for host. Nothing goes to production without a yes.",
+    "run": [
+     {
+      "autopilot": "deploy-my-app"
+     }
+    ],
+    "saves": [
+     "deploy-config.md",
+     "ci.yml",
+     "rollback.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "deploy-my-app-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (cut the bill)?",
+     "options": {
+      "continue": "cut-my-ai-bill",
+      "revise": "deploy-my-app",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "cut-my-ai-bill",
+    "title": "Cut the bill",
+    "goal": "Only when there is real usage: ask for a usage export or logs and the bill for the same period; without them, stop here and come back later. Feed the app folder to code and test-my-ai-app/run_tests.py to quality.",
+    "run": [
+     {
+      "autopilot": "cut-my-ai-bill"
+     }
+    ],
+    "saves": [
+     "spend.csv",
+     "savings.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "cut-my-ai-bill-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "cut-my-ai-bill"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "chatbot-over-my-docs",
+   "build-an-ai-agent",
+   "test-my-ai-app",
+   "guard-my-ai-agent",
+   "deploy-my-app",
+   "cut-my-ai-bill"
+  ],
+  "skills": [
+   "rag-architect",
+   "eval-harness-first",
+   "prompt-engineering-patterns",
+   "agent-designer",
+   "mcp-builder",
+   "evaluation-methodology",
+   "ai-security",
+   "security-and-hardening",
+   "secure-code-guardian",
+   "setup-deploy",
+   "ci-cd-and-automation",
+   "observability-and-instrumentation",
+   "shipping-and-launch",
+   "canary",
+   "cost-optimization",
+   "prompt-caching-strategy",
+   "context-engineering"
+  ],
+  "install_items": [
+   "autopilots/autopilot-chatbot-over-my-docs",
+   "autopilots/autopilot-build-an-ai-agent",
+   "autopilots/autopilot-test-my-ai-app",
+   "autopilots/autopilot-guard-my-ai-agent",
+   "autopilots/autopilot-deploy-my-app",
+   "autopilots/autopilot-cut-my-ai-bill",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "rag-architect",
+   "eval-harness-first",
+   "prompt-engineering-patterns",
+   "agent-designer",
+   "mcp-builder",
+   "evaluation-methodology",
+   "ai-security",
+   "security-and-hardening",
+   "secure-code-guardian",
+   "setup-deploy",
+   "ci-cd-and-automation",
+   "observability-and-instrumentation",
+   "shipping-and-launch",
+   "canary",
+   "cost-optimization",
+   "prompt-caching-strategy",
+   "context-engineering"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": false,
+  "zip_file": "dist/flows/build-an-ai-app-workflow.zip",
+  "bytes": 772761,
+  "sha256": "984c0d474b54e26763dffabadeebb6c6c1e10c0e7159168614edd6ad30aa540a",
+  "conductor_zip": "dist/flows/conductors/flow-build-an-ai-app.zip",
+  "conductor_sha256": "f07a7b4d5ac49b8b1d8c95d97c3c52fa3729f7cf763c48d813404f987286480c",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/build-an-ai-app-workflow.zip"
+ },
+ {
   "slug": "build-software-end-to-end",
   "title": "Build software, end to end",
   "one_liner": "Map a codebase, fix a bug with tests, ship a feature, review it, document it and run a security check.",
@@ -1119,6 +1413,210 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/from-prototype-to-production-workflow.zip"
  },
  {
+  "slug": "home-life-in-order",
+  "title": "Get my home life in order",
+  "one_liner": "Clear the inbox, build a budget that adds up, cancel what you do not use and end with one calm plan for the week.",
+  "audience": "everyday",
+  "duration": "1 week, about 30 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "worry",
+    "ask": "What feels most out of control right now? One or two sentences.",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the home-life-in-order workflow. What worries me most: <say it here>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "clear-my-inbox",
+    "title": "Clear the inbox",
+    "goal": "Use `worry` only to choose which emails to start with. Ask for emails, today and tone. Private numbers stay out.",
+    "run": [
+     {
+      "autopilot": "clear-my-inbox"
+     }
+    ],
+    "saves": [
+     "priorities.md",
+     "todo.csv",
+     "reply-drafts.md",
+     "calendar-suggestions.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "clear-my-inbox-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (sort out the money)?",
+     "options": {
+      "continue": "household-budget",
+      "revise": "clear-my-inbox",
+      "skip the next one": "cancel-unused-subscriptions"
+     }
+    }
+   },
+   {
+    "id": "household-budget",
+    "title": "Sort out the money",
+    "goal": "Show the bills and amounts in clear-my-inbox/priorities.md and todo.csv. Ask if each is new, yearly, one-off or a line already in spending: then use the new amount and count it once. Ask for income, spending, debts and goal; never estimate them. Not financial advice.",
+    "run": [
+     {
+      "autopilot": "household-budget"
+     }
+    ],
+    "saves": [
+     "money-brief.md",
+     "spending.csv",
+     "budget.csv",
+     "money-calendar.md",
+     "next-steps.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "household-budget-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (cancel what is not used)?",
+     "options": {
+      "continue": "cancel-unused-subscriptions",
+      "revise": "household-budget",
+      "skip the next one": "plan-my-week"
+     }
+    }
+   },
+   {
+    "id": "cancel-unused-subscriptions",
+    "title": "Cancel what is not used",
+    "goal": "Use the dated rows in household-budget/spending.csv as statements. If there are none, or under two months, ask for more: one month cannot show what repeats. Ask for country, usage and a monthly amount to save. The person cancels.",
+    "run": [
+     {
+      "autopilot": "cancel-unused-subscriptions"
+     }
+    ],
+    "saves": [
+     "subscriptions.csv",
+     "decisions.md",
+     "cancel-kit.md",
+     "next-steps.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "cancel-unused-subscriptions-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (plan the week)?",
+     "options": {
+      "continue": "plan-my-week",
+      "revise": "cancel-unused-subscriptions",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "plan-my-week",
+    "title": "Plan the week",
+    "goal": "Feed clear-my-inbox/todo.csv and the Today and This week tasks in both next-steps.md files to todo_list: merge repeats, strike out what is done. Dates in calendar-suggestions.md and money-calendar.md go to fixed_dates. Ask for free_time.",
+    "run": [
+     {
+      "autopilot": "plan-my-week"
+     }
+    ],
+    "saves": [
+     "what-matters.md",
+     "week-plan.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "plan-my-week-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "plan-my-week"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "clear-my-inbox",
+   "household-budget",
+   "cancel-unused-subscriptions",
+   "plan-my-week"
+  ],
+  "skills": [
+   "planning-and-task-breakdown",
+   "doc-coauthoring",
+   "humanizer",
+   "xlsx",
+   "pdf",
+   "copywriting",
+   "interview-me",
+   "i-have-adhd"
+  ],
+  "install_items": [
+   "autopilots/autopilot-clear-my-inbox",
+   "autopilots/autopilot-household-budget",
+   "autopilots/autopilot-cancel-unused-subscriptions",
+   "autopilots/autopilot-plan-my-week",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "planning-and-task-breakdown",
+   "doc-coauthoring",
+   "humanizer",
+   "xlsx",
+   "pdf",
+   "copywriting",
+   "interview-me",
+   "i-have-adhd"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/flows/home-life-in-order-workflow.zip",
+  "bytes": 810313,
+  "sha256": "8d2c4c23b9bea3a2e9d52b29bb3ecbaf3507a87074846442f4be7254acd0fbb9",
+  "conductor_zip": "dist/flows/conductors/flow-home-life-in-order.zip",
+  "conductor_sha256": "3d995d48ccac1a733f95b461ea98505a35806c19485e141da6a776f8e877125d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/home-life-in-order-workflow.zip"
+ },
+ {
   "slug": "idea-to-shipped-app",
   "title": "Idea to shipped app",
   "one_liner": "Take an app idea through spec, architecture, building in tested slices, docs and a release, with a post-release fix pass.",
@@ -1321,6 +1819,238 @@
   "conductor_zip": "dist/flows/conductors/flow-idea-to-shipped-app.zip",
   "conductor_sha256": "d7d6051ef2d9eb11e0db323b20663bb9f0549223a855867625a6d9fdd54548cb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-shipped-app-workflow.zip"
+ },
+ {
+  "slug": "land-a-new-job",
+  "title": "Land a new job",
+  "one_liner": "Go from looking for work to choosing an offer: openings, a tailored application, one strong project story and a fair comparison of offers.",
+  "audience": "jobseeker",
+  "duration": "4 weeks, about 30 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "goal",
+    "ask": "What job do you want, and where can you work? Say it in your own words.",
+    "required": true
+   },
+   {
+    "name": "resume",
+    "ask": "Paste your resume or describe your experience. You can remove your address and phone first.",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the land-a-new-job workflow for: <the job I want and where>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "find-a-job",
+    "title": "Find openings",
+    "goal": "Feed `goal` to goal and place, and `resume` to resume. Ask for limits and any posts already found; never invent an opening.",
+    "run": [
+     {
+      "autopilot": "find-a-job"
+     }
+    ],
+    "saves": [
+     "job-brief.md",
+     "checked-openings.md",
+     "job-tracker.csv"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "find-a-job-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (shape the application)?",
+     "options": {
+      "continue": "tailor-my-application",
+      "revise": "find-a-job",
+      "skip the next one": "portfolio-case-study"
+     }
+    }
+   },
+   {
+    "id": "tailor-my-application",
+    "title": "Shape the application",
+    "goal": "The person picks one opening marked keep in find-a-job/checked-openings.md and pastes its full post as job_post (a link or a row is not the post). Feed `resume` to resume. Ask for extra_facts. Save the full post as job-post.md. Put the job title and company at the top of job-match.md. The person applies, then update find-a-job/job-tracker.csv with what they say.",
+    "run": [
+     {
+      "autopilot": "tailor-my-application"
+     }
+    ],
+    "saves": [
+     "job-post.md",
+     "your-facts.md",
+     "job-match.md",
+     "resume-tailored.md",
+     "cover-letter.md",
+     "claims-check.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "tailor-my-application-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, make another application, revise this one, or skip the next one (show one project)?",
+     "options": {
+      "continue": "portfolio-case-study",
+      "another application": "tailor-my-application",
+      "revise": "tailor-my-application",
+      "skip the next one": "choose-between-job-offers"
+     }
+    }
+   },
+   {
+    "id": "portfolio-case-study",
+    "title": "Show one project",
+    "goal": "Show the met rows of tailor-my-application/job-match.md; the person picks the project that proves the most. Feed that line of `resume` to resume_bullet and the job title from job-match.md to target_role. Ask for project_facts; never fill them from the resume alone.",
+    "run": [
+     {
+      "autopilot": "portfolio-case-study"
+     }
+    ],
+    "saves": [
+     "case-study-final.md",
+     "portfolio-page-plan.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "portfolio-case-study-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (choose an offer)?",
+     "options": {
+      "continue": "choose-between-job-offers",
+      "revise": "portfolio-case-study",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "choose-between-job-offers",
+    "title": "Choose an offer",
+    "goal": "Needs two real offers, or one offer plus the current job if the person prefers not to wait; otherwise pause here and resume when an offer comes. Ask for offers, deadlines, savings, dependants and how long they want to stay. Show the deal-breakers in find-a-job/job-brief.md, confirm they still hold, and add them to my_situation. Openings are not offers.",
+    "run": [
+     {
+      "autopilot": "choose-between-job-offers"
+     }
+    ],
+    "saves": [
+     "priorities.md",
+     "offer-comparison.md",
+     "stress-test.md",
+     "decision-memo.docx"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "choose-between-job-offers-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "choose-between-job-offers"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "find-a-job",
+   "tailor-my-application",
+   "portfolio-case-study",
+   "choose-between-job-offers"
+  ],
+  "skills": [
+   "job-search-brief",
+   "linkedin-search-plan",
+   "job-research",
+   "job-check",
+   "linkedin-profile-optimizer",
+   "cold-email-writer",
+   "xlsx",
+   "interview-prep-generator",
+   "doc-coauthoring",
+   "job-description-analyzer",
+   "resume-tailor",
+   "cover-letter-generator",
+   "portfolio-case-study-writer",
+   "humanizer",
+   "interactive-portfolio",
+   "interview-me",
+   "offer-comparison-analyzer",
+   "idea-refine",
+   "docx"
+  ],
+  "install_items": [
+   "autopilots/autopilot-find-a-job",
+   "autopilots/autopilot-tailor-my-application",
+   "autopilots/autopilot-portfolio-case-study",
+   "autopilots/autopilot-choose-between-job-offers",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "job-search-brief",
+   "linkedin-search-plan",
+   "job-research",
+   "job-check",
+   "linkedin-profile-optimizer",
+   "cold-email-writer",
+   "xlsx",
+   "interview-prep-generator",
+   "doc-coauthoring",
+   "job-description-analyzer",
+   "resume-tailor",
+   "cover-letter-generator",
+   "portfolio-case-study-writer",
+   "humanizer",
+   "interactive-portfolio",
+   "interview-me",
+   "offer-comparison-analyzer",
+   "idea-refine",
+   "docx"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/flows/land-a-new-job-workflow.zip",
+  "bytes": 1009521,
+  "sha256": "30f4428573c7d51505dbb5c2f4a5f5fa3ecc2fd5c70782258bf133a03e7cc41c",
+  "conductor_zip": "dist/flows/conductors/flow-land-a-new-job.zip",
+  "conductor_sha256": "571d55ceb232ddfb5893438d2df5d5d07e20dbe5c25492eb60c5d1a26e8a8220",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/land-a-new-job-workflow.zip"
  },
  {
   "slug": "launch-and-sell-end-to-end",
@@ -1852,6 +2582,211 @@
   "conductor_zip": "dist/flows/conductors/flow-market-and-grow-end-to-end.zip",
   "conductor_sha256": "1eb1eb3d879c696381c754f76a44958808a676a9956c4de15d9168c077a255c1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/market-and-grow-end-to-end-workflow.zip"
+ },
+ {
+  "slug": "month-of-content",
+  "title": "Turn one idea into a month of content",
+  "one_liner": "Start with one idea and get a short video, ten posts, up to four finished weeks of content and a weekly newsletter.",
+  "audience": "creator",
+  "duration": "4 weeks, about 30 min a day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "idea",
+    "ask": "What is the idea, and who is it for? One or two sentences.",
+    "required": true
+   },
+   {
+    "name": "your_take",
+    "ask": "What have you done or seen yourself about it? Say none if nothing yet.",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the month-of-content workflow for: <my idea and who it is for>",
+  "version": "1.0.0",
+  "stages": [
+   {
+    "id": "idea-to-short-video",
+    "title": "Make a short video",
+    "goal": "Feed `idea` to idea and viewer, and `your_take` to your_take. Ask for voice, length and sources. If the computer cannot make the video, the script is still enough for the next stage; say so.",
+    "run": [
+     {
+      "autopilot": "idea-to-short-video"
+     }
+    ],
+    "saves": [
+     "brief.md",
+     "research-notes.md",
+     "script.md",
+     "video-status.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "idea-to-short-video-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (turn it into ten posts)?",
+     "options": {
+      "continue": "repurpose-one-into-ten",
+      "revise": "idea-to-short-video",
+      "skip the next one": "content-week"
+     }
+    }
+   },
+   {
+    "id": "repurpose-one-into-ten",
+    "title": "Turn it into ten posts",
+    "goal": "Feed idea-to-short-video/script.md to source_piece. Ask for platforms, send_rhythm and website. Keep every fact marker from research-notes.md.",
+    "run": [
+     {
+      "autopilot": "repurpose-one-into-ten"
+     }
+    ],
+    "saves": [
+     "ten-pieces.md",
+     "graphic-briefs.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "repurpose-one-into-ten-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (write one week)?",
+     "options": {
+      "continue": "content-week",
+      "revise": "repurpose-one-into-ten",
+      "skip the next one": "weekly-newsletter"
+     }
+    }
+   },
+   {
+    "id": "content-week",
+    "title": "Write one week",
+    "goal": "Week 1: feed `idea` to topic_and_audience and `your_take` to your_facts. For each later week, offer the angles in ten-pieces.md not used yet and let the person pick one. Do not repeat a post from ten-pieces.md. Keep each week in its own folder: week-1, week-2.",
+    "run": [
+     {
+      "autopilot": "content-week"
+     }
+    ],
+    "saves": [
+     "content-plan.md",
+     "article.md",
+     "social-posts.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "content-week-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "gate": {
+     "ask": "Another week (up to four), revise this one, or go on to the newsletter?",
+     "options": {
+      "another week": "content-week",
+      "revise": "content-week",
+      "newsletter": "weekly-newsletter"
+     }
+    }
+   },
+   {
+    "id": "weekly-newsletter",
+    "title": "Every week: the newsletter",
+    "goal": "Feed the latest content-week article.md to sources as pasted text, and its topic to topic. Ask for readers. The person sends it.",
+    "run": [
+     {
+      "autopilot": "weekly-newsletter"
+     }
+    ],
+    "saves": [
+     "newsletter.md",
+     "subject-lines.md"
+    ],
+    "done_when": [
+     {
+      "id": "files-saved",
+      "check": "Saved files are not empty.",
+      "how_to_check": "Run wc -c."
+     },
+     {
+      "id": "weekly-newsletter-passed",
+      "check": "Autopilot verdict is PASS.",
+      "how_to_check": "Read autopilot-run.json."
+     }
+    ],
+    "repeat": "weekly"
+   }
+  ],
+  "autopilots": [
+   "idea-to-short-video",
+   "repurpose-one-into-ten",
+   "content-week",
+   "weekly-newsletter"
+  ],
+  "skills": [
+   "content-strategy",
+   "copywriting",
+   "video",
+   "javascript-animation",
+   "social",
+   "image",
+   "copy-editing",
+   "seo-content-brief",
+   "doc-coauthoring",
+   "humanizer",
+   "literature-review"
+  ],
+  "install_items": [
+   "autopilots/autopilot-idea-to-short-video",
+   "autopilots/autopilot-repurpose-one-into-ten",
+   "autopilots/autopilot-content-week",
+   "autopilots/autopilot-weekly-newsletter",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "content-strategy",
+   "copywriting",
+   "video",
+   "javascript-animation",
+   "social",
+   "image",
+   "copy-editing",
+   "seo-content-brief",
+   "doc-coauthoring",
+   "humanizer",
+   "literature-review"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": false,
+  "zip_file": "dist/flows/month-of-content-workflow.zip",
+  "bytes": 862081,
+  "sha256": "c3e305b4321e5197fc6b4a3c869727311a77b3b83b6a621716b2d2d74b08849f",
+  "conductor_zip": "dist/flows/conductors/flow-month-of-content.zip",
+  "conductor_sha256": "51db2441c80539758719f5a9859c1b25589a37f812346ca08c0ac2249a35029e",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/month-of-content-workflow.zip"
  },
  {
   "slug": "raise-a-seed-round",

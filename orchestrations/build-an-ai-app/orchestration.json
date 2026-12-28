@@ -1,0 +1,231 @@
+{
+ "slug": "build-an-ai-app",
+ "title": "Build an AI app",
+ "audience": "developer",
+ "duration": "2 weeks, about 1 hour a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Build a chatbot over your documents, give it one task, test it, protect it, put it online and then cut what it costs.",
+ "inputs": [
+  {
+   "name": "app_idea",
+   "ask": "What should the app help with, who will use it, and which documents should it know?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the build-an-ai-app workflow for: <what the app should help with>",
+ "stages": [
+  {
+   "id": "chatbot-over-my-docs",
+   "title": "Answer from documents",
+   "goal": "Feed `app_idea` to audience and docs_folder. Ask for model_choice; never put a key in chat.",
+   "run": [
+    {
+     "autopilot": "chatbot-over-my-docs"
+    }
+   ],
+   "saves": [
+    "design.md",
+    "eval-set.jsonl",
+    "chatbot.py",
+    "eval-report.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "chatbot-over-my-docs-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (do one task)?",
+    "options": {
+     "continue": "build-an-ai-agent",
+     "revise": "chatbot-over-my-docs",
+     "skip the next one": "test-my-ai-app"
+    }
+   }
+  },
+  {
+   "id": "build-an-ai-agent",
+   "title": "Do one task",
+   "goal": "Ask which one task the app should do beyond answering. Feed that to task. Offer chatbot-over-my-docs/chatbot.py as a read-only tool for looking things up. Ask for access and stack. Skippable if answering is enough.",
+   "run": [
+    {
+     "autopilot": "build-an-ai-agent"
+    }
+   ],
+   "saves": [
+    "agent-design.md",
+    "tools.md",
+    "agent.py",
+    "agent-report.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "build-an-ai-agent-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (test it)?",
+    "options": {
+     "continue": "test-my-ai-app",
+     "revise": "build-an-ai-agent",
+     "skip the next one": "guard-my-ai-agent"
+    }
+   }
+  },
+  {
+   "id": "test-my-ai-app",
+   "title": "Test it",
+   "goal": "Test the agent, or chatbot.py if the agent was skipped. Feed its run command to how_to_run and the misses in agent-report.md or eval-report.md to the failure groups. Ask for good_answer and real_questions; label made-up questions as made up.",
+   "run": [
+    {
+     "autopilot": "test-my-ai-app"
+    }
+   ],
+   "saves": [
+    "test-set.jsonl",
+    "run_tests.py",
+    "test-report.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "test-my-ai-app-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (protect it)?",
+    "options": {
+     "continue": "guard-my-ai-agent",
+     "revise": "test-my-ai-app",
+     "skip the next one": "deploy-my-app"
+    }
+   }
+  },
+  {
+   "id": "guard-my-ai-agent",
+   "title": "Protect it",
+   "goal": "Only on a test copy the person owns: ask ownership first. Feed build-an-ai-agent/tools.md to reach and test-my-ai-app/run_tests.py as the normal-use test. With no agent, test chatbot.py for tricks hidden in documents.",
+   "run": [
+    {
+     "autopilot": "guard-my-ai-agent"
+    }
+   ],
+   "saves": [
+    "risk-map.md",
+    "guards.diff",
+    "after.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "guard-my-ai-agent-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (put it online)?",
+    "options": {
+     "continue": "deploy-my-app",
+     "revise": "guard-my-ai-agent",
+     "skip the next one": "cut-my-ai-bill"
+    }
+   }
+  },
+  {
+   "id": "deploy-my-app",
+   "title": "Put it online",
+   "goal": "Feed the app folder to project_path and test-my-ai-app/run_tests.py to the checks before deploying. Show what still gets through at the top of guard-my-ai-agent/after.md first. Ask for host. Nothing goes to production without a yes.",
+   "run": [
+    {
+     "autopilot": "deploy-my-app"
+    }
+   ],
+   "saves": [
+    "deploy-config.md",
+    "ci.yml",
+    "rollback.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "deploy-my-app-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (cut the bill)?",
+    "options": {
+     "continue": "cut-my-ai-bill",
+     "revise": "deploy-my-app",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "cut-my-ai-bill",
+   "title": "Cut the bill",
+   "goal": "Only when there is real usage: ask for a usage export or logs and the bill for the same period; without them, stop here and come back later. Feed the app folder to code and test-my-ai-app/run_tests.py to quality.",
+   "run": [
+    {
+     "autopilot": "cut-my-ai-bill"
+    }
+   ],
+   "saves": [
+    "spend.csv",
+    "savings.md"
+   ],
+   "done_when": [
+    {
+     "id": "files-saved",
+     "check": "Saved files are not empty.",
+     "how_to_check": "Run wc -c."
+    },
+    {
+     "id": "cut-my-ai-bill-passed",
+     "check": "Autopilot verdict is PASS.",
+     "how_to_check": "Read autopilot-run.json."
+    }
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "cut-my-ai-bill"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

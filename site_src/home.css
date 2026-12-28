@@ -37,7 +37,7 @@ footer.site small{display:block;color:var(--on-ruby-mut);font-size:15px;margin-t
 .gbtn:hover{filter:brightness(1.05)}.gbtn:disabled{opacity:.7;cursor:default}
 
 /* 1. choose */
-.top{position:relative;background:var(--top);color:var(--on-ruby);margin-top:-82px}
+.top{position:relative;overflow-x:clip;background:var(--top);color:var(--on-ruby);margin-top:-82px}
 .scales{position:absolute;inset:0;width:100%;height:100%;opacity:.13}
 .say-it{position:relative;max-width:1240px;margin:0 auto;padding:116px 24px 0;text-align:center}
 .top h1{color:inherit;margin:0 auto;max-width:21ch;font:500 clamp(44px,6vw,84px)/.98 var(--display);letter-spacing:-.015em;text-wrap:balance}
@@ -129,3 +129,54 @@ footer.site small{display:block;color:var(--on-ruby-mut);font-size:15px;margin-t
 .home h1,.home h2,.home h3,.home .nums strong{font-variant-numeric:lining-nums}
 .home main>section{scroll-margin-top:-64px}   /* no fixed bar here, so a jump lands on the section itself */
 .openit a{display:inline-flex;align-items:center;min-height:44px}
+
+/* the tops of the other pages */
+.top h1+p,.split p{font-size:20px;color:var(--on-ruby-mut);margin:16px 0 0;max-width:46ch}
+.split{position:relative;max-width:1200px;margin:0 auto;padding:116px 24px 44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:18px 56px;align-items:end}
+.split h1{margin:0;max-width:none;text-align:left}.split .q{font-size:17px;color:var(--on-ruby-mut)}.split .cta-line{margin-top:26px}.split a{color:var(--gold-hi)}.split a.gbtn{color:var(--on-gold)}
+.wide-top,.job-top{--top:radial-gradient(ellipse 80% 80% at 50% 86%,var(--glow),var(--ruby));overflow:hidden}
+.split .words summary{color:var(--on-ruby)}
+.pillrow{position:relative;max-width:1200px;margin:0 auto;padding:0 24px 34px;display:none;flex-wrap:wrap;gap:10px}.pillrow.always{display:flex}
+.card.chosen{position:relative;left:auto;top:auto;width:210px;height:333px;margin:0 auto;transform:rotate(3deg);cursor:default;background:var(--gold-card);color:var(--on-gold);--gem:var(--on-gold);
+ box-shadow:0 0 0 1px var(--gold-hi),0 0 60px color-mix(in srgb,var(--gold) 40%,transparent),0 26px 50px color-mix(in srgb,var(--foot) 70%,transparent)}
+.card.chosen:hover{top:auto}.card.chosen svg{stroke:var(--on-gold)}.card.chosen strong{font-size:28px}.card.chosen .pic{width:121px;height:101px}
+.job-top .split{align-items:center;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+
+/* All jobs */
+#ask label{display:block;margin-bottom:8px;font-weight:600}.row2{display:flex;gap:10px}
+#goal{flex:1;min-width:0;height:60px;padding:0 20px;border:1.5px solid var(--field);border-radius:99px;background:var(--on-ruby);color:var(--card-b);font:400 18px var(--sans)}#goal::placeholder{color:var(--card-a);opacity:.85}
+#ask p{margin:8px 0 0;min-height:27px;font-size:17px;color:var(--gold-hi)}html:not(.js) #ask{display:none}
+.mapwrap{position:relative;overflow-x:auto;scrollbar-width:thin}.mapbox{position:relative;min-width:860px;max-width:1240px;margin:0 auto}.map{display:block;width:100%;height:auto}.place{cursor:pointer}
+.tag-btn{position:absolute;transform:translate(-50%,0);display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px;padding:4px 16px;border:1.5px solid var(--gold-deep);border-radius:99px;background:var(--on-ruby);color:var(--card-b);font:600 16px/1 var(--sans);cursor:pointer}
+.tag-btn .c{font-weight:400}.tag-btn[aria-pressed=true]{background:var(--gold-btn)}
+.js .group:not(.on){display:none}.group+.group{margin-top:64px}.group h2:focus,#hits h2:focus{outline:none}#hits{margin-bottom:64px}
+#list{background:var(--bg)}
+.joblist{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:0 56px}
+.joblist li{border-top:1px solid var(--line)}.joblist a{display:block;padding:15px 0;color:inherit;text-decoration:none}.joblist a:hover .jt{text-decoration:underline;text-decoration-thickness:1px}
+.jt{display:block;font:600 26px/1.12 var(--display)}.joblist .q{display:block}.then{display:flex;align-items:center;gap:9px;margin-top:4px;color:var(--acc-fg)}
+.arrow{flex:none;width:26px;height:10px;fill:none;stroke:var(--gline);stroke-width:2}
+@media(max-width:820px){.pillrow{display:flex}.job-top .split{grid-template-columns:minmax(0,1fr)}.job-top .card{display:none}}
+
+/* one goal, step by step */
+.home .in.narrow{max-width:1000px}.jsteps{list-style:none;margin:0;padding:0}
+.jr{position:relative;display:grid;grid-template-columns:150px 44px minmax(0,1fr);gap:0 30px;min-height:236px}
+.jr:before{content:"";position:absolute;left:200px;top:0;bottom:0;width:4px;background:var(--gline)}.jr:first-child:before{top:20px}.jr.last:before{bottom:calc(100% - 24px)}
+.jr>.mark{position:relative;margin:4px 0 0 7px}.jr>div{padding-bottom:44px}.home .jr h2{font-size:38px;line-height:1.04;margin:0 0 6px}
+.jr .mini-card{width:146px;height:195px}.jr .mini-card .pic{left:28px;top:91px;width:91px;height:76px}
+.what{font-size:20px;max-width:46ch;margin:0 0 14px}.decide{display:inline-block;margin:0 0 14px;padding:14px 20px;background:var(--acc-soft);border-radius:12px}.hands{margin:0 0 8px;color:var(--mut)}.hands b{color:var(--acc-fg);font-weight:600}
+.ends{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}.ends>div{max-width:720px}.ends .big+.big{margin-top:12px}
+@media(max-width:820px){.jr{grid-template-columns:44px minmax(0,1fr);gap:0 16px;min-height:0}.jr:before{left:20px}.jr .mini-card{display:none}}
+
+/* the example, every step, and the part for developers */
+#example{background:var(--tint)}.simple2 .previews{margin-top:26px}.simple2 h3{margin:44px 0 10px}.home .simple2 .previews p,.simple2 td,.simple2 th{font-size:17px}
+.home .simple2 h2+.tablewrap,.home .simple2 .switching+h2{margin-top:20px}.home .simple2 h2:not(:first-of-type){font-size:34px;margin-top:44px}
+.every{margin-top:40px}.every>summary,.devpart>.in>details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:19px;color:var(--ink)}
+.steplist{list-style:none;margin:16px 0 0;padding:0}.steplist li{display:flex;gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.35}.steplist small{display:block;font-size:17px;color:var(--mut)}
+.home .devpart .in{padding-top:26px;padding-bottom:40px}.dev .wrap{padding:0}
+.home .dev h2{font:600 1.8rem/1.1 var(--display);margin:0 0 10px}.home .dev h3{font:600 1.4rem/1.15 var(--display);margin:0 0 10px}.home .dev .vh{position:absolute}
+
+/* the map: rose, and gold for the chosen place */
+:root{--maa:#a66972;--maa-g:#a6833f;--mab:#f1e0dd;--mab-g:#f5e2b1;--mac:#dfc3c3;--mac-g:#e9c97b;--mad:#fff6f1;--mad-g:#fff6dc;--mae:#dbbcbd;--mae-g:#e4c375;--maf:#c4979c;--maf-g:#c9a65d;--mag:#c69b9f;--mag-g:#ccaa5f;--mah:#b57f86;--mah-g:#b7944d;--mai:#a56770;--mai-g:#a5823e;--maj:#c79ca0;--maj-g:#ccaa60;--mak:#edd9d7;--mak-g:#f2dca5;--mal:#dcbdbe;--mal-g:#e5c475;--mam:#f8ebe7;--mam-g:#faecc7;--man:#b58086;--man-g:#b7944d;--mao:#d8b7b9;--mao-g:#e0bf71;--map:#9e5b65;--map-g:#9c7836;--maq:#b37d84;--maq-g:#b6934c;--mar:#c29499;--mar-g:#c6a45b;--mas:#d0acae;--mas-g:#d8b66a;--mat:#ba898e;--mat-g:#be9b53;--mau:#b37c83;--mau-g:#b5924b;--mav:#eddad7;--mav-g:#f2dca6;--maw:#e0c5c5;--maw-g:#e9ca7e;--max:#e9d3d2;--max-g:#f0d79a;--may:#e2c7c7;--may-g:#eacc82;--maz:#cba4a7;--maz-g:#d2b065;--road-a:#d4b2b4;--road-b:#f6e8e5;--land-a:#e0c5c4;--land-b:#ecd7d5;--land-c:#fff6f1;--sea:#260409}
+.place.on{--maa:var(--maa-g);--mab:var(--mab-g);--mac:var(--mac-g);--mad:var(--mad-g);--mae:var(--mae-g);--maf:var(--maf-g);--mag:var(--mag-g);--mah:var(--mah-g);--mai:var(--mai-g);--maj:var(--maj-g);--mak:var(--mak-g);--mal:var(--mal-g);--mam:var(--mam-g);--man:var(--man-g);--mao:var(--mao-g);--map:var(--map-g);--maq:var(--maq-g);--mar:var(--mar-g);--mas:var(--mas-g);--mat:var(--mat-g);--mau:var(--mau-g);--mav:var(--mav-g);--maw:var(--maw-g);--max:var(--max-g);--may:var(--may-g);--maz:var(--maz-g)}
+.cta-line{margin:26px 0 0}.cmd button svg{flex:none;width:16px;height:16px}.simple2 .support td,.simple2 .support th{padding:12px 18px}
+pre.try{overflow-wrap:anywhere}
