@@ -20,6 +20,7 @@ class Samples(unittest.TestCase):
             self.assertIn(f'src="{v["slug"]}.mp4"', body)
         self.assertIn("computer-generated", body)
         self.assertEqual(SP.plain_words(body, new=True), [])
+        self.assertNotRegex(body, r"(?i)\bskills?\b(?!/)")   # not even inside a link
 
 
 if __name__ == "__main__":

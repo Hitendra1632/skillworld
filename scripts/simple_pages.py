@@ -212,7 +212,7 @@ def samples_body():
             '<p class="sub">Upright videos made by AI with skillworld. The voices are computer-generated, and every picture is free to use or drawn for the video.</p>'
             '<p><a class="b" href="../autopilots/make-a-documentary/">Make your own</a></p>'
             f'<div class="vids">{cards}</div>'
-            '<p>Made with the <a class="ui" href="../skills/cinematic-film/">cinematic-film skill</a>, which the <a href="../autopilots/make-a-documentary/">Make a documentary</a> job uses. '
+            '<p>Made with the same <a href="../skills/cinematic-film/">film instructions</a> that the <a href="../autopilots/make-a-documentary/">Make a documentary</a> job uses. '
             'Making a film needs a computer with Python and ffmpeg (free programs that draw and save video).</p></div>')
 
 

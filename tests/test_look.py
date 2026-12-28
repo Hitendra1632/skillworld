@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every kind of page in a real browser: nothing scrolls sideways, text can be read, buttons can be tapped (tests/look.js).
+"""Every kind of page in a real browser: nothing scrolls sideways, text can be read, buttons can be tapped, "Light or dark" works (tests/look.js).
 Needs a built site, node 22+ and Chrome; skipped without them. Run: python3 tests/test_look.py
 """
 import functools, http.server, json, os, shutil, subprocess, tempfile, threading, unittest
@@ -31,7 +31,7 @@ class Look(unittest.TestCase):
             srv.shutdown(); srv.server_close()
         self.assertEqual(p.returncode, 0, p.stderr[-800:])
         out = json.loads(p.stdout)
-        self.assertEqual(out["found"], []); self.assertGreaterEqual(out["views"], 78)
+        self.assertEqual(out["found"], []); self.assertGreaterEqual(out["views"], 84)
 
 
 if __name__ == "__main__":

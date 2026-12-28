@@ -121,4 +121,5 @@ pre.try{overflow-wrap:anywhere}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:30px 22px;margin:26px 0}
 .vid video{width:100%;max-width:340px;height:auto;aspect-ratio:9/16;background:var(--ink);border-radius:12px;display:block}
 .vid h2{font-size:22px;margin:12px 0 2px}.vid p{margin:0 0 6px}.vid .kind{color:var(--mut);font-size:16px}
-.vid summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.vid li{overflow-wrap:anywhere;font-size:15px}
+.vid summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.vid li{overflow-wrap:anywhere}
+@media(max-width:640px){.samples{padding-left:20px;padding-right:20px}}

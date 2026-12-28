@@ -1009,7 +1009,7 @@ def main():
     for v in J("site_src/videos.json"):
         for ext in ("mp4", "jpg"):
             shutil.copy(os.path.join(ROOT, "docs", "samples", "videos", f'{v["slug"]}.{ext}'), os.path.join(SITE, "samples"))
-    open(os.path.join(SITE, "samples", "index.html"), "w").write(page("Sample videos · skillworld", "Short videos made by AI with skillworld, with their pictures and sources.", shown, "../", "samples/", plain=True, scripts=()))
+    open(os.path.join(SITE, "samples", "index.html"), "w").write(page("Sample videos · skillworld", "Short videos made by AI with skillworld, with their pictures and sources.", shown, "../", "samples/", plain=True, scripts=("home.js",)))
     one = SP.get_body()
     bad = SP.plain_words(one.split('<details class="more dev">')[0], new=True)
     assert not bad, f"engineer words on the one-file page: {bad}"
