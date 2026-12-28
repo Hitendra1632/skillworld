@@ -4,14 +4,14 @@ The site at https://hitendra1632.github.io/skillworld/ is plain HTML, CSS and Ja
 
 ```
 scripts/build_site.py     reads the data, writes everything into site/
-scripts/home_page.py      the home page, the cards and drawings, one job from start to finish
+scripts/home_page.py      the home page, the job box, the job list and the goal rows
 scripts/plain_pages.py    All jobs, every job page, Bigger goals, every goal page, By company
 site_src/simple.json      the plain wording: "words" for jobs, "goals" for bigger goals
 site_src/world.json       which group each kind of job is in (the build stops if one is missing)
-site_src/map.svg          the map on the All jobs page
 site_src/style.css        colours and fonts (first lines), and the older pages
-site_src/home.css         the ruby and gold pages
-site_src/start.js         choosing, copying, filters; find.js is the search
+site_src/plain.css        the plain look of every visitor page
+site_src/home.js          the search, the job box, copying the words, filters
+site_src/start.js         job pages: the example talk and "which AI do you use"; find.js holds the search rules
 site_src/app.js           the Browse page and the "For developers" parts
 site_src/install.sh       Claude Code installer (macOS / Linux)
 site_src/install.ps1      Claude Code installer (Windows PowerShell)

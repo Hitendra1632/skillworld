@@ -141,7 +141,7 @@ class BuiltSite(unittest.TestCase):
 
     def test_no_fixed_colour_outside_the_variables(self):
         colour = re.compile(r"#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\(|hsl\(")
-        for name in ("style.css", "simple.css", "home.css", "plain.css"):
+        for name in ("style.css", "simple.css", "plain.css"):
             for line in rd("site_src", name).split("\n"):
                 if line.startswith((":root{", "[data-theme=dark]{", "/*")): continue
                 self.assertEqual(colour.findall(line), [], f"{name}: {line[:90]}")
