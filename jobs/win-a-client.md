@@ -1,6 +1,6 @@
 # skillworld job: Win a client
 
-Job `win-a-client`, version 1.1.1.
+Job `win-a-client`, version 1.1.2.
 
 Help me with this job: win a client.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.

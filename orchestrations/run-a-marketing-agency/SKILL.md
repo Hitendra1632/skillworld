@@ -52,13 +52,13 @@ Find clients → Win one client → Welcome them → Set the client's look → M
 3. **client-onboarding-pack: Welcome them.** Ask what was signed: feed that to agreement, not proposal.md as it stood. Not signed: pause.
    - autopilot `autopilot-client-onboarding-pack`. Save: scope-summary.md, kickoff-plan.md, welcome-email.md. **Judge checks**: standard.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (set the client's look)?"
-4. **brand-kit: Set the client's look.** For the client, not the agency. Feed scope-summary.md and their answers to business_description. They have a brand: use it and skip.
+4. **brand-kit: Set the client's look.** For the client, not the agency. Feed scope-summary.md and their answers to business_description. They have a brand: use it and skip. Working rules only: promise no brand kit unless agreed.
    - autopilot `autopilot-brand-kit`. Save: brand-guide.md, theme-choice.md, visual-rules.md. **Judge checks**: standard.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (make a week of content)?"
-5. **content-week: Make a week of content.** Repeats weekly. Only if in scope-summary.md. Feed brand-guide.md to voice; ask for topic and the client's own facts.
+5. **content-week: Make a week of content.** Repeats weekly. Only if in scope-summary.md. Use brand-guide.md for wording; ask for topic and the client's own facts. Newsletter not agreed: mark it 'do not send'.
    - autopilot `autopilot-content-week`. Save: content-plan.md, article.md, social-posts.md. **Judge checks**: standard.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (write the ads)?"
-6. **ad-creative-set: Write the ads.** Only if in scope. Feed the client's offer and brand-guide.md. Ask for real customer words; none: say so.
+6. **ad-creative-set: Write the ads.** Only if in scope. Feed the client's offer and brand-guide.md. Ask how a result is counted and for real customer words; none: say so.
    - autopilot `autopilot-ad-creative-set`. Save: ad-angles-and-copy.md, ad-set-final.md. **Judge checks**: standard.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (check the ads)?"
 7. **audit-my-ads: Check the ads.** Repeats monthly. Needs a real export after ads have run; else pause. goal: the target in scope-summary.md.
@@ -67,7 +67,7 @@ Find clients → Win one client → Welcome them → Set the client's look → M
 8. **client-results-report: Report to the client.** Repeats monthly. Feed the same exports, data-check.md problems and scope-summary.md targets. what_you_did: what really went out; ask.
    - autopilot `autopilot-client-results-report`. Save: numbers.csv, report-draft.md, monthly-report.pptx. **Judge checks**: standard.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (get paid)?"
-9. **chase-unpaid-invoices: Get paid.** Repeats weekly. Ask for invoices; amounts and terms as signed, not from pricing.md.
+9. **chase-unpaid-invoices: Get paid.** Repeats weekly. Ask for invoices; amounts and terms as signed, not from pricing.md. Missed work in report-draft.md may explain a short payment: ask first.
    - autopilot `autopilot-chase-unpaid-invoices`. Save: overdue.csv, reminders.md. **Judge checks**: standard.
    **Gate (after the judge has checked the stage):** ask "Continue, revise, or skip the next one (tell their story)?"
 10. **case-study-from-transcript: Tell their story.** Needs a real client conversation and permission. extra_facts: figures from numbers.csv the client agrees to publish.

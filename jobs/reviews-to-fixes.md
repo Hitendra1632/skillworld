@@ -1,6 +1,6 @@
 # skillworld job: Turn customer reviews into replies and fixes
 
-Job `reviews-to-fixes`, version 1.0.2.
+Job `reviews-to-fixes`, version 1.0.3.
 
 Help me with this job: turn customer reviews into replies and fixes.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.
@@ -37,7 +37,7 @@ Before you say the job is done, check each of these against what you made, say p
 - All six files exist and are not empty.
 - Every customer quote in themes.md and marketing-lines.md appears word for word in the pasted reviews.
 - replies-final.md has one reply under its R number for every pasted review.
-- Every row in fix-list.md names at least one review number that reports that problem, every problem raised in themes.md has a row, or the file says no problems were found.
+- Every row in fix-list.md names at least one review number that reports that problem, or a count of customers given in facts, every problem raised in themes.md has a row, or the file says no problems were found.
 - Every line in marketing-lines.md names a review number or a stated fact, and every quote is marked 'ask permission first'.
 - The replies, fix list and marketing lines state no price, date, refund, discount or completed fix that is not in the inputs; unknowns are marked [to confirm].
 - next-steps.md has headings Now, Today and Every week.

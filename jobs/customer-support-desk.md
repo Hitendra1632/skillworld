@@ -1,6 +1,6 @@
 # skillworld job: Clear your customer support inbox
 
-Job `customer-support-desk`, version 1.0.1.
+Job `customer-support-desk`, version 1.0.2.
 
 Help me with this job: clear your customer support inbox.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.

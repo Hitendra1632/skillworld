@@ -10,7 +10,7 @@ A plan or a draft is not proof that something was done. If the chat ends, the pe
 
 RULES
 - Start anywhere. Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed'.
-- One yes, one action. Each send, booking, payment, refund, post or deploy needs its own yes. A plan or proposal is never proof that work was done: ask what really happened.
+- One yes, one action. Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.
 - People. Customer and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.
 
 STAGES
@@ -23,13 +23,13 @@ STAGES
 3. Welcome them. Ask what was signed: feed that to agreement, not proposal.md as it stood. Not signed: pause.
    - Use job `client-onboarding-pack`.
    STOP and ask: Continue, revise, or skip the next one (set the client's look)?
-4. Set the client's look. For the client, not the agency. Feed scope-summary.md and their answers to business_description. They have a brand: use it and skip.
+4. Set the client's look. For the client, not the agency. Feed scope-summary.md and their answers to business_description. They have a brand: use it and skip. Working rules only: promise no brand kit unless agreed.
    - Use job `brand-kit`.
    STOP and ask: Continue, revise, or skip the next one (make a week of content)?
-5. Make a week of content. Repeats weekly. Only if in scope-summary.md. Feed brand-guide.md to voice; ask for topic and the client's own facts.
+5. Make a week of content. Repeats weekly. Only if in scope-summary.md. Use brand-guide.md for wording; ask for topic and the client's own facts. Newsletter not agreed: mark it 'do not send'.
    - Use job `content-week`.
    STOP and ask: Continue, revise, or skip the next one (write the ads)?
-6. Write the ads. Only if in scope. Feed the client's offer and brand-guide.md. Ask for real customer words; none: say so.
+6. Write the ads. Only if in scope. Feed the client's offer and brand-guide.md. Ask how a result is counted and for real customer words; none: say so.
    - Use job `ad-creative-set`.
    STOP and ask: Continue, revise, or skip the next one (check the ads)?
 7. Check the ads. Repeats monthly. Needs a real export after ads have run; else pause. goal: the target in scope-summary.md.
@@ -38,7 +38,7 @@ STAGES
 8. Report to the client. Repeats monthly. Feed the same exports, data-check.md problems and scope-summary.md targets. what_you_did: what really went out; ask.
    - Use job `client-results-report`.
    STOP and ask: Continue, revise, or skip the next one (get paid)?
-9. Get paid. Repeats weekly. Ask for invoices; amounts and terms as signed, not from pricing.md.
+9. Get paid. Repeats weekly. Ask for invoices; amounts and terms as signed, not from pricing.md. Missed work in report-draft.md may explain a short payment: ask first.
    - Use job `chase-unpaid-invoices`.
    STOP and ask: Continue, revise, or skip the next one (tell their story)?
 10. Tell their story. Needs a real client conversation and permission. extra_facts: figures from numbers.csv the client agrees to publish.
