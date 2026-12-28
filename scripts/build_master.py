@@ -47,7 +47,8 @@ def flow_file(f):
              f"{f['one_liner']} This is several jobs in a row ({f['duration']}).", "",
              "Do the stages in order. For each job named in a stage, get its file the same way you got this one (`jobs/<name>.md`) and follow it.",
              "Reuse earlier answers and results, never ask twice, and never invent what is missing. Where a stage says STOP, ask and wait; after the other stages, show the result and carry on only when the person says so.",
-             "A plan or a draft is not proof that something was done. If the chat ends, the person says which stage they reached.", "", "STAGES"]
+             "A plan or a draft is not proof that something was done. If the chat ends, the person says which stage they reached.", "",
+             *(["RULES", *[f"- {BP.neutral(r.replace('**', '').replace(' in STATE.md', ''))}" for r in f["rules"]], ""] if f.get("rules") else []), "STAGES"]
     for n, st in enumerate(f["stages"], 1):
         head = f"{n}. {st['title']}." + (f" Repeats {st['repeat']}." if st.get("repeat") else "")
         lines.append(" ".join([head, BP.neutral(st.get("goal") or "")]).rstrip())

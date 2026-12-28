@@ -8908,6 +8908,257 @@
     "Show my best work",
     "So your strongest result becomes a story."
    ]
+  },
+  "client-onboarding-pack": {
+   "card": "Welcome a client",
+   "pic": "people",
+   "questions": [
+    [
+     "agreement",
+     "What did you agree with the client?"
+    ],
+    [
+     "client",
+     "Who is the client, and who will you talk to?"
+    ],
+    [
+     "already_known",
+     "What did they already send you?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "scope"
+     ],
+     "Writes down what was agreed, and what is still open"
+    ],
+    [
+     [
+      "questions"
+     ],
+     "Lists only the questions you still need to ask"
+    ],
+    [
+     [
+      "access"
+     ],
+     "Lists the access you need, and no more than that"
+    ],
+    [
+     [
+      "plan"
+     ],
+     "Plans the first 30 days"
+    ],
+    [
+     [
+      "welcome"
+     ],
+     "Writes the welcome message"
+    ]
+   ],
+   "checks": [
+    [
+     "promises-in-scope",
+     "Is every promise something you agreed?"
+    ],
+    [
+     "no-repeat-questions",
+     "Does it ask nothing they already told you?"
+    ],
+    [
+     "no-passwords",
+     "Does it never ask for a password?"
+    ]
+   ],
+   "gets": [
+    [
+     "welcome-email.md",
+     "letter",
+     "A welcome message to send"
+    ],
+    [
+     "client-questions.md",
+     "check",
+     "Questions still open"
+    ],
+    [
+     "access-list.md",
+     "list",
+     "The access you need"
+    ],
+    [
+     "kickoff-plan.md",
+     "cal",
+     "A plan for the first 30 days"
+    ]
+   ],
+   "next": [
+    "client-results-report",
+    "Report to a client",
+    "So they see what happened in the first month."
+   ]
+  },
+  "client-results-report": {
+   "card": "Report to a client",
+   "pic": "growth",
+   "questions": [
+    [
+     "exports",
+     "Can you attach this month’s numbers?"
+    ],
+    [
+     "period",
+     "Which month is it, and in which currency?"
+    ],
+    [
+     "last_period",
+     "Do you have the month before?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "numbers"
+     ],
+     "Cleans the numbers and checks the totals"
+    ],
+    [
+     [
+      "changes"
+     ],
+     "Compares with last month and the target"
+    ],
+    [
+     [
+      "report"
+     ],
+     "Explains what changed, and what didn’t go well"
+    ],
+    [
+     [
+      "slides"
+     ],
+     "Makes the slides"
+    ]
+   ],
+   "checks": [
+    [
+     "numbers-traced",
+     "Can every number be traced to its source?"
+    ],
+    [
+     "says-what-went-wrong",
+     "Does it say what didn’t go well?"
+    ],
+    [
+     "causes-honest",
+     "Does it say \"may be\" when it isn’t sure why?"
+    ]
+   ],
+   "gets": [
+    [
+     "monthly-report.pptx",
+     "page",
+     "Slides for the client"
+    ],
+    [
+     "report-draft.md",
+     "doc",
+     "The report in plain words"
+    ],
+    [
+     "numbers.csv",
+     "sheet",
+     "Every number, with its source"
+    ]
+   ],
+   "next": [
+    "chase-unpaid-invoices",
+    "Get paid on time",
+    "So the month’s work is paid."
+   ]
+  },
+  "orders-and-returns-desk": {
+   "card": "Handle returns",
+   "pic": "loop",
+   "questions": [
+    [
+     "policy",
+     "What is your returns and delivery policy?"
+    ],
+    [
+     "messages",
+     "Can you paste the customer messages?"
+    ],
+    [
+     "orders",
+     "Can you attach the orders they are about?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "rules"
+     ],
+     "Turns your policy into clear rules"
+    ],
+    [
+     [
+      "match"
+     ],
+     "Matches each message to its order"
+    ],
+    [
+     [
+      "queue"
+     ],
+     "Suggests an answer, with the rule behind it"
+    ],
+    [
+     [
+      "replies"
+     ],
+     "Writes a reply to each message"
+    ]
+   ],
+   "checks": [
+    [
+     "each-message-once",
+     "Is every message on the list once?"
+    ],
+    [
+     "rule-quoted",
+     "Does every answer quote your own rule?"
+    ],
+    [
+     "no-unapproved-promise",
+     "Is no refund promised without your yes?"
+    ]
+   ],
+   "gets": [
+    [
+     "returns-queue.csv",
+     "sheet",
+     "Every request, with a suggested answer"
+    ],
+    [
+     "reply-drafts.md",
+     "letter",
+     "Replies to send"
+    ],
+    [
+     "return-rules.md",
+     "check",
+     "Your policy as clear rules"
+    ]
+   ],
+   "next": [
+    "reviews-to-fixes",
+    "Learn from reviews",
+    "So the problem that keeps coming back gets fixed."
+   ]
   }
  },
  "goals": {
@@ -9754,6 +10005,215 @@
      "hands": ""
     }
    ]
+  },
+  "run-a-software-startup": {
+   "title": "Your software startup",
+   "heading": "From an idea to paying users",
+   "line": "From an idea worth building to people who use it.",
+   "steps": [
+    {
+     "id": "validate-an-idea",
+     "name": "Check the idea",
+     "pic": "idea",
+     "what": "Looks for signs that people want it. Says go, no-go or not yet.",
+     "hands": "what people want"
+    },
+    {
+     "id": "prd-from-rough-idea",
+     "name": "Decide what to build",
+     "pic": "doc",
+     "what": "Writes what it must do, and what comes first.",
+     "hands": "what to build first"
+    },
+    {
+     "id": "ship-a-feature",
+     "name": "Build it",
+     "pic": "code",
+     "what": "Builds the first version and tests it.",
+     "hands": "a tested first version"
+    },
+    {
+     "id": "pre-launch-security-check",
+     "name": "Check it is safe",
+     "pic": "shield",
+     "what": "Looks for common security problems.",
+     "hands": "what to fix before launch"
+    },
+    {
+     "id": "deploy-my-app",
+     "name": "Put it online",
+     "pic": "rocket",
+     "what": "Sets it up, with a way back if something breaks.",
+     "hands": "what really works today"
+    },
+    {
+     "id": "launch-a-product",
+     "name": "Launch it",
+     "pic": "star",
+     "what": "Writes your web page, posts and a short pitch.",
+     "hands": "what you promise, and to whom"
+    },
+    {
+     "id": "fix-signup-to-first-use",
+     "name": "Keep new users",
+     "pic": "people",
+     "what": "Finds where new people drop off.",
+     "hands": "an easier start"
+    },
+    {
+     "id": "customer-support-desk",
+     "name": "Answer customers",
+     "pic": "speech",
+     "what": "Sorts messages and writes the replies.",
+     "hands": "what customers struggle with"
+    },
+    {
+     "id": "investor-update",
+     "name": "Update investors",
+     "pic": "growth",
+     "what": "Turns the month into a short, honest update.",
+     "hands": ""
+    }
+   ],
+   "company": "Software startup",
+   "pic": "rocket"
+  },
+  "run-a-marketing-agency": {
+   "title": "Your marketing agency",
+   "heading": "From cold prospect to paid client",
+   "line": "From the first message to a client who has paid.",
+   "steps": [
+    {
+     "id": "prospect-list-to-first-meetings",
+     "name": "Find clients",
+     "pic": "people",
+     "what": "Finds likely clients and writes a first email to each.",
+     "hands": "who said yes to a meeting"
+    },
+    {
+     "id": "win-a-client",
+     "name": "Win one client",
+     "pic": "sign",
+     "what": "Writes your offer and the proposal.",
+     "hands": "a proposal to sign"
+    },
+    {
+     "id": "client-onboarding-pack",
+     "name": "Welcome them",
+     "pic": "mail",
+     "what": "Lists what is agreed, what is open and what happens first.",
+     "hands": "what was really agreed"
+    },
+    {
+     "id": "brand-kit",
+     "name": "Set their look",
+     "pic": "palette",
+     "what": "Colours, lettering and a voice for the client.",
+     "hands": "the client’s look and voice"
+    },
+    {
+     "id": "content-week",
+     "name": "Make the content",
+     "pic": "calendar",
+     "what": "An article, posts and a newsletter for one week.",
+     "hands": "a week of content"
+    },
+    {
+     "id": "ad-creative-set",
+     "name": "Write the ads",
+     "pic": "post",
+     "what": "Five ads, each with a different reason to buy.",
+     "hands": "ads ready to check"
+    },
+    {
+     "id": "audit-my-ads",
+     "name": "Check the ads",
+     "pic": "scales",
+     "what": "Shows where the money goes and what is wasted.",
+     "hands": "what worked and what didn’t"
+    },
+    {
+     "id": "client-results-report",
+     "name": "Report to them",
+     "pic": "growth",
+     "what": "Explains the month, good and bad, with every number traced.",
+     "hands": "an honest report"
+    },
+    {
+     "id": "chase-unpaid-invoices",
+     "name": "Get paid",
+     "pic": "paid",
+     "what": "Writes a polite reminder for each unpaid bill.",
+     "hands": "a paid month"
+    },
+    {
+     "id": "case-study-from-transcript",
+     "name": "Tell their story",
+     "pic": "star",
+     "what": "Turns a happy client’s words into a story.",
+     "hands": ""
+    }
+   ],
+   "company": "Marketing agency",
+   "pic": "post"
+  },
+  "run-an-online-shop": {
+   "title": "Your online shop",
+   "heading": "From product to repeat orders",
+   "line": "From the first listing to customers who come back.",
+   "steps": [
+    {
+     "id": "product-listing-pack",
+     "name": "List the product",
+     "pic": "shop",
+     "what": "Writes your listing from true facts only.",
+     "hands": "the facts and the listing"
+    },
+    {
+     "id": "ad-creative-set",
+     "name": "Write the ads",
+     "pic": "post",
+     "what": "Five ads, each with a different reason to buy.",
+     "hands": "ads ready to check"
+    },
+    {
+     "id": "audit-my-ads",
+     "name": "Check the ads",
+     "pic": "scales",
+     "what": "Shows where the money goes and what is wasted.",
+     "hands": "what the ads cost and bring"
+    },
+    {
+     "id": "customer-support-desk",
+     "name": "Answer customers",
+     "pic": "speech",
+     "what": "Sorts messages by what is urgent and writes replies.",
+     "hands": "messages about orders"
+    },
+    {
+     "id": "orders-and-returns-desk",
+     "name": "Handle returns",
+     "pic": "loop",
+     "what": "Checks each request against your own policy.",
+     "hands": "why things come back"
+    },
+    {
+     "id": "reviews-to-fixes",
+     "name": "Fix the causes",
+     "pic": "ticks",
+     "what": "Finds what people complain about, and what to fix first.",
+     "hands": "what to fix first"
+    },
+    {
+     "id": "weekly-business-report",
+     "name": "Read the week",
+     "pic": "calendar",
+     "what": "One page on what changed and what to do next.",
+     "hands": ""
+    }
+   ],
+   "company": "Online shop",
+   "pic": "shop"
   }
  }
 }

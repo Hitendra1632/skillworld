@@ -1,6 +1,36 @@
 {
  "cases": [
   {
+   "task": "answer return requests from my shop customers",
+   "expect": [
+    "orders-and-returns-desk"
+   ]
+  },
+  {
+   "task": "onboard a new client after they signed",
+   "expect": [
+    "client-onboarding-pack"
+   ]
+  },
+  {
+   "task": "I have a startup, where do I begin",
+   "expect": [
+    "run-a-software-startup"
+   ]
+  },
+  {
+   "task": "run my online shop",
+   "expect": [
+    "run-an-online-shop"
+   ]
+  },
+  {
+   "task": "run my agency",
+   "expect": [
+    "run-a-marketing-agency"
+   ]
+  },
+  {
    "task": "I need a pitch deck for my startup",
    "expect": [
     "launch-a-product",
@@ -597,10 +627,35 @@
     "rea-video"
    ]
   },
-  {"task": "build me an AI agent that sorts my support emails", "expect": ["build-an-ai-agent"]},
-  {"task": "is my chatbot any good", "expect": ["test-my-ai-app"]},
-  {"task": "my OpenAI bill is too high", "expect": ["cut-my-ai-bill"]},
-  {"task": "can my AI agent be tricked into leaking data", "expect": ["guard-my-ai-agent"]},
-  {"task": "make a documentary about the first flight", "expect": ["make-a-documentary"]}
+  {
+   "task": "build me an AI agent that sorts my support emails",
+   "expect": [
+    "build-an-ai-agent"
+   ]
+  },
+  {
+   "task": "is my chatbot any good",
+   "expect": [
+    "test-my-ai-app"
+   ]
+  },
+  {
+   "task": "my OpenAI bill is too high",
+   "expect": [
+    "cut-my-ai-bill"
+   ]
+  },
+  {
+   "task": "can my AI agent be tricked into leaking data",
+   "expect": [
+    "guard-my-ai-agent"
+   ]
+  },
+  {
+   "task": "make a documentary about the first flight",
+   "expect": [
+    "make-a-documentary"
+   ]
+  }
  ]
 }

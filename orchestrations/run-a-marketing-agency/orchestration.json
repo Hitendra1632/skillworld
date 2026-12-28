@@ -1,0 +1,261 @@
+{
+ "slug": "run-a-marketing-agency",
+ "title": "From cold prospect to paid client",
+ "company": "Marketing agency",
+ "audience": "marketer",
+ "duration": "First client in about 6 weeks, then monthly",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Run a marketing agency from the first cold message to a signed client, good work, an honest report, a paid invoice and a case study.",
+ "inputs": [
+  {
+   "name": "agency",
+   "ask": "What is your agency called, what do you sell and for how much?",
+   "required": true
+  },
+  {
+   "name": "where",
+   "ask": "Where are you: looking for clients, talking to one, or working for one?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the run-a-marketing-agency workflow for: <what my agency sells and where I am>",
+ "rules": [
+  "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**People.** Customer and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved."
+ ],
+ "stages": [
+  {
+   "id": "prospect-list-to-first-meetings",
+   "title": "Find clients",
+   "goal": "Feed `agency` to what_you_sell. Ask for ideal_customer, proof and sender_name. The person sends.",
+   "run": [
+    {
+     "autopilot": "prospect-list-to-first-meetings"
+    }
+   ],
+   "saves": [
+    "prospects.csv",
+    "email-drafts.md",
+    "meeting-plan.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (win one client)?",
+    "options": {
+     "continue": "win-a-client",
+     "revise": "prospect-list-to-first-meetings",
+     "skip the next one": "client-onboarding-pack"
+    }
+   }
+  },
+  {
+   "id": "win-a-client",
+   "title": "Win one client",
+   "goal": "Feed what the client said (ask for notes; prospects.csv is not their words) to client_info, `agency` to my_services.",
+   "run": [
+    {
+     "autopilot": "win-a-client"
+    }
+   ],
+   "saves": [
+    "offer.md",
+    "pricing.md",
+    "proposal.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (welcome them)?",
+    "options": {
+     "continue": "client-onboarding-pack",
+     "revise": "win-a-client",
+     "skip the next one": "brand-kit"
+    }
+   }
+  },
+  {
+   "id": "client-onboarding-pack",
+   "title": "Welcome them",
+   "goal": "Ask what was signed: feed that to agreement, not proposal.md as it stood. Not signed: pause.",
+   "run": [
+    {
+     "autopilot": "client-onboarding-pack"
+    }
+   ],
+   "saves": [
+    "scope-summary.md",
+    "kickoff-plan.md",
+    "welcome-email.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (set the client's look)?",
+    "options": {
+     "continue": "brand-kit",
+     "revise": "client-onboarding-pack",
+     "skip the next one": "content-week"
+    }
+   }
+  },
+  {
+   "id": "brand-kit",
+   "title": "Set the client's look",
+   "goal": "For the client, not the agency. Feed scope-summary.md and their answers to business_description. They have a brand: use it and skip.",
+   "run": [
+    {
+     "autopilot": "brand-kit"
+    }
+   ],
+   "saves": [
+    "brand-guide.md",
+    "theme-choice.md",
+    "visual-rules.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (make a week of content)?",
+    "options": {
+     "continue": "content-week",
+     "revise": "brand-kit",
+     "skip the next one": "ad-creative-set"
+    }
+   }
+  },
+  {
+   "id": "content-week",
+   "title": "Make a week of content",
+   "goal": "Only if in scope-summary.md. Feed brand-guide.md to voice; ask for topic and the client's own facts.",
+   "run": [
+    {
+     "autopilot": "content-week"
+    }
+   ],
+   "saves": [
+    "content-plan.md",
+    "article.md",
+    "social-posts.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (write the ads)?",
+    "options": {
+     "continue": "ad-creative-set",
+     "revise": "content-week",
+     "skip the next one": "audit-my-ads"
+    }
+   }
+  },
+  {
+   "id": "ad-creative-set",
+   "title": "Write the ads",
+   "goal": "Only if in scope. Feed the client's offer and brand-guide.md. Ask for real customer words; none: say so.",
+   "run": [
+    {
+     "autopilot": "ad-creative-set"
+    }
+   ],
+   "saves": [
+    "ad-angles-and-copy.md",
+    "ad-set-final.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (check the ads)?",
+    "options": {
+     "continue": "audit-my-ads",
+     "revise": "ad-creative-set",
+     "skip the next one": "client-results-report"
+    }
+   }
+  },
+  {
+   "id": "audit-my-ads",
+   "title": "Check the ads",
+   "goal": "Needs a real export after ads have run; else pause. goal: the target in scope-summary.md.",
+   "run": [
+    {
+     "autopilot": "audit-my-ads"
+    }
+   ],
+   "saves": [
+    "data-check.md",
+    "ads-audit.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (report to the client)?",
+    "options": {
+     "continue": "client-results-report",
+     "revise": "audit-my-ads",
+     "skip the next one": "chase-unpaid-invoices"
+    }
+   }
+  },
+  {
+   "id": "client-results-report",
+   "title": "Report to the client",
+   "goal": "Feed the same exports, data-check.md problems and scope-summary.md targets. what_you_did: what really went out; ask.",
+   "run": [
+    {
+     "autopilot": "client-results-report"
+    }
+   ],
+   "saves": [
+    "numbers.csv",
+    "report-draft.md",
+    "monthly-report.pptx"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (get paid)?",
+    "options": {
+     "continue": "chase-unpaid-invoices",
+     "revise": "client-results-report",
+     "skip the next one": "case-study-from-transcript"
+    }
+   }
+  },
+  {
+   "id": "chase-unpaid-invoices",
+   "title": "Get paid",
+   "goal": "Ask for invoices; amounts and terms as signed, not from pricing.md.",
+   "run": [
+    {
+     "autopilot": "chase-unpaid-invoices"
+    }
+   ],
+   "saves": [
+    "overdue.csv",
+    "reminders.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (tell their story)?",
+    "options": {
+     "continue": "case-study-from-transcript",
+     "revise": "chase-unpaid-invoices",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "case-study-from-transcript",
+   "title": "Tell their story",
+   "goal": "Needs a real client conversation and permission. extra_facts: figures from numbers.csv the client agrees to publish.",
+   "run": [
+    {
+     "autopilot": "case-study-from-transcript"
+    }
+   ],
+   "saves": [
+    "case-study.md",
+    "case-study-message-to-customer.md"
+   ],
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "case-study-from-transcript"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

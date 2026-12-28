@@ -186,6 +186,20 @@
     },
     "version": {
       "type": "string"
+    },
+    "company": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Optional. Set for a company line: the kind of company it is for. It then also appears on the By company page."
+    },
+    "rules": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 20
+      },
+      "description": "Optional. Extra rules for this workflow, added after the standard ones."
     }
   }
 }

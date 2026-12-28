@@ -1,0 +1,194 @@
+{
+ "slug": "run-an-online-shop",
+ "title": "From product to repeat orders",
+ "company": "Online shop",
+ "audience": "founder",
+ "duration": "First 2 weeks, then daily and weekly",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Run an online shop from the first listing to ads that pay, answered customers, fair returns and a one-page report every week.",
+ "inputs": [
+  {
+   "name": "shop",
+   "ask": "What is your shop called, what do you sell and where do you sell it?",
+   "required": true
+  },
+  {
+   "name": "where",
+   "ask": "Where are you: nothing listed yet, selling, or busy with orders?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the run-an-online-shop workflow for: <what my shop sells and where I am>",
+ "rules": [
+  "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**People.** Customer and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved."
+ ],
+ "stages": [
+  {
+   "id": "product-listing-pack",
+   "title": "List the product",
+   "goal": "Feed `shop` to shops. Ask for product_facts, price and shop_rules; never invent a size or material.",
+   "run": [
+    {
+     "autopilot": "product-listing-pack"
+    }
+   ],
+   "saves": [
+    "facts.md",
+    "listings.md",
+    "image-brief.md",
+    "listing-check.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (write the ads)?",
+    "options": {
+     "continue": "ad-creative-set",
+     "revise": "product-listing-pack",
+     "skip the next one": "audit-my-ads"
+    }
+   }
+  },
+  {
+   "id": "ad-creative-set",
+   "title": "Write the ads",
+   "goal": "Feed product-listing-pack/facts.md to product_facts and product_and_offer. Ask for audience, platforms and real customer_words. Open lines in listing-check.md stay out of ads.",
+   "run": [
+    {
+     "autopilot": "ad-creative-set"
+    }
+   ],
+   "saves": [
+    "ad-angles-and-copy.md",
+    "ad-set-final.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (check the ads)?",
+    "options": {
+     "continue": "audit-my-ads",
+     "revise": "ad-creative-set",
+     "skip the next one": "customer-support-desk"
+    }
+   }
+  },
+  {
+   "id": "audit-my-ads",
+   "title": "Check the ads",
+   "goal": "Needs a real export after the ads have run; with none, pause here or skip. Ask for conversion_meaning, goal and margin. Name which ad in ad-set-final.md each result belongs to only if the export shows it.",
+   "run": [
+    {
+     "autopilot": "audit-my-ads"
+    }
+   ],
+   "saves": [
+    "data-check.md",
+    "ads-audit.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (answer customers)?",
+    "options": {
+     "continue": "customer-support-desk",
+     "revise": "audit-my-ads",
+     "skip the next one": "orders-and-returns-desk"
+    }
+   }
+  },
+  {
+   "id": "customer-support-desk",
+   "title": "Answer customers",
+   "goal": "Feed `shop` to business, and facts.md plus the shop's own policy to facts. Ask for messages. Put order and return messages aside in triage.md for the next stage; do not answer them twice.",
+   "run": [
+    {
+     "autopilot": "customer-support-desk"
+    }
+   ],
+   "saves": [
+    "triage.md",
+    "escalation-list.md",
+    "reply-drafts.md"
+   ],
+   "repeat": "daily",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (handle orders and returns)?",
+    "options": {
+     "continue": "orders-and-returns-desk",
+     "revise": "customer-support-desk",
+     "skip the next one": "reviews-to-fixes"
+    }
+   }
+  },
+  {
+   "id": "orders-and-returns-desk",
+   "title": "Handle orders and returns",
+   "goal": "Feed the order and return messages set aside in customer-support-desk/triage.md, with their full pasted text, to messages. Ask for policy, orders and today. Refunds are made by the person, one yes each.",
+   "run": [
+    {
+     "autopilot": "orders-and-returns-desk"
+    }
+   ],
+   "saves": [
+    "return-rules.md",
+    "returns-queue.csv",
+    "reply-drafts.md"
+   ],
+   "repeat": "daily",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (fix what comes back)?",
+    "options": {
+     "continue": "reviews-to-fixes",
+     "revise": "orders-and-returns-desk",
+     "skip the next one": "weekly-business-report"
+    }
+   }
+  },
+  {
+   "id": "reviews-to-fixes",
+   "title": "Fix what comes back",
+   "goal": "Ask for reviews. Feed repeated reasons in orders-and-returns-desk/returns-queue.csv to facts as counts, without names. can_offer: only what the policy allows.",
+   "run": [
+    {
+     "autopilot": "reviews-to-fixes"
+    }
+   ],
+   "saves": [
+    "themes.md",
+    "fix-list.md",
+    "replies-final.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (read the week)?",
+    "options": {
+     "continue": "weekly-business-report",
+     "revise": "reviews-to-fixes",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "weekly-business-report",
+   "title": "Read the week",
+   "goal": "Ask for this week's sales numbers. Add counts from returns-queue.csv and triage.md and spend from data-check.md, each named with its file and dates; leave out any that cover another week.",
+   "run": [
+    {
+     "autopilot": "weekly-business-report"
+    }
+   ],
+   "saves": [
+    "numbers.csv",
+    "digest.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "weekly-business-report"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

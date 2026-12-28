@@ -1,6 +1,6 @@
 ---
 name: skillworld
-description: "Runs a ready-made skillworld job from start to finish: launch a product, find a job, win a client, fix a website and 124 jobs in all. Use when someone wants one of these jobs done, or says skillworld. Not for small talk or quick questions."
+description: "Runs a ready-made skillworld job from start to finish: launch a product, find a job, win a client, fix a website and 130 jobs in all. Use when someone wants one of these jobs done, or says skillworld. Not for small talk or quick questions."
 license: MIT
 ---
 
@@ -90,10 +90,12 @@ For a single skill: open `https://raw.githubusercontent.com/Hitendra1632/skillwo
 - app-store-launch-kit: Get your store listing text, a screenshot plan with captions and a launch-day checklist for your mobile app.
 - case-study-from-transcript: Turn a recorded or typed customer conversation into a case study that uses their real words, plus a social post, with a checklist…
 - chase-unpaid-invoices: Turn a list of unpaid invoices into a clear overdue sheet, polite reminders, a follow-up plan and a tracker.
+- client-onboarding-pack: Turn a signed deal into a welcome message, the questions still open, an access list and a plan for the first 30 days.
 - cold-outreach-kit: Write the messages that start sales conversations: a clear picture of your buyer, a reason to reply, a 4-email sequence and a…
 - investor-update: Turn your monthly numbers into a clear update with a metrics sheet and a PDF.
 - launch-a-product: Launch a product or a new app, or make its pitch: web page, Product Hunt listing, posts for X and a 30-second pitch. The usual pick for “help me launch”.
 - launch-video: Turn your project's own code or website into a 30 to 60 second 1080p launch video with captions, music and post-ready share text…
+- orders-and-returns-desk: Sort order questions and return requests, check each one against your own policy, and get a reply drafted for every message.
 - pricing-page: Choose your plans and prices, add a guarantee, write the pricing page and plan a simple price test.
 - product-demo-video: Turn a web page or web app you built into a silent product demo video where every shot is a real capture of your own pages, cut…
 - product-listing-pack: Turn plain product facts into shop listings, a photo plan, search words and launch posts you can paste in yourself.
@@ -151,6 +153,7 @@ For a single skill: open `https://raw.githubusercontent.com/Hitendra1632/skillwo
 
 ### Work with data (inside copy: `jobs/work-with-data.md`)
 - ab-test-readout: Turn the numbers from a finished A/B test into a fair verdict, the caveats, and a one-page readout your team can act on.
+- client-results-report: Turn your exports into a monthly client report in plain words, where every number can be traced to its source.
 - data-to-board-deck: Clean a spreadsheet, find what it says and turn it into a themed slide deck.
 - messy-spreadsheet-to-report: Find what is wrong in a messy spreadsheet, clean it with your approval, and get a summary workbook and a short report that…
 - user-research-synthesis: Turn a pile of interview notes into clear themes, a ranked list of opportunities and a short readout for your team.
@@ -185,6 +188,9 @@ For a single skill: open `https://raw.githubusercontent.com/Hitendra1632/skillwo
 - market-and-grow-end-to-end: Fix your site's search problems, write an article, reuse it, plan a week of content and build a signup page.
 - month-of-content: Start with one idea and get a short video, ten posts, up to four finished weeks of content and a weekly newsletter.
 - raise-a-seed-round: Prepare to raise: model and metrics, a story, an investor deck, a data room, and monthly investor updates.
+- run-a-marketing-agency: Run a marketing agency from the first cold message to a signed client, good work, an honest report, a paid invoice and a case…
+- run-a-software-startup: Take a software startup from an idea worth building to a launched product, happy users and a monthly investor update.
+- run-an-online-shop: Run an online shop from the first listing to ads that pay, answered customers, fair returns and a one-page report every week.
 - run-in-production-end-to-end: Deploy your app, check its security, speed up slow queries and cut your cloud bill, with your yes before changes.
 - ship-mobile-apps-end-to-end: Health-check your mobile app, prepare a release and write the store launch kit, with your yes before anything ships.
 - start-and-validate-end-to-end: Take a rough idea through requirements, validation, customer interviews, competitors and a first financial model.

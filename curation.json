@@ -218,11 +218,26 @@
     "Moh4696/cinematic-skill::cinematic-film"
   ],
   "extra_triggers": {
-    "make-a-documentary": ["make a documentary about", "turn a true story into a film"],
-    "build-an-ai-agent": ["build me an ai agent", "make an agent that does a task for me"],
-    "test-my-ai-app": ["is my chatbot any good", "how often is my ai app right"],
-    "cut-my-ai-bill": ["my openai bill is too high", "cut my llm costs"],
-    "guard-my-ai-agent": ["can my ai agent be tricked", "protect my agent from prompt injection"],
+    "make-a-documentary": [
+      "make a documentary about",
+      "turn a true story into a film"
+    ],
+    "build-an-ai-agent": [
+      "build me an ai agent",
+      "make an agent that does a task for me"
+    ],
+    "test-my-ai-app": [
+      "is my chatbot any good",
+      "how often is my ai app right"
+    ],
+    "cut-my-ai-bill": [
+      "my openai bill is too high",
+      "cut my llm costs"
+    ],
+    "guard-my-ai-agent": [
+      "can my ai agent be tricked",
+      "protect my agent from prompt injection"
+    ],
     "zero-to-launch": [
       "take my idea to a launched product",
       "launch my startup from scratch",
@@ -392,6 +407,36 @@
       "help me find a job",
       "search for jobs",
       "I am looking for work"
+    ],
+    "run-a-software-startup": [
+      "I have a startup, where do I begin",
+      "run my startup",
+      "run my software company"
+    ],
+    "run-a-marketing-agency": [
+      "run my agency",
+      "run my marketing agency",
+      "from cold prospect to paid client"
+    ],
+    "run-an-online-shop": [
+      "run my online shop",
+      "run my web store",
+      "run my ecommerce shop"
+    ],
+    "client-onboarding-pack": [
+      "onboard a new client",
+      "welcome a new client",
+      "client kickoff plan"
+    ],
+    "client-results-report": [
+      "monthly client report",
+      "report results to a client",
+      "client performance slides"
+    ],
+    "orders-and-returns-desk": [
+      "handle returns and refunds",
+      "answer return requests",
+      "where is my order messages"
     ]
   },
   "pin_reasons": {

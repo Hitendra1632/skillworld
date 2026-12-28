@@ -880,8 +880,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/content-engine-workflow.zip",
-  "bytes": 736726,
-  "sha256": "655960b57e72e0666d828a2c959c1bcb4754c55bd2da34b47a45ae5e1261d2ec",
+  "bytes": 734836,
+  "sha256": "53247d56d4401eb65f56f4c1e2636a2062dec1d82d7e73f281f22da7ea62bcb7",
   "conductor_zip": "dist/flows/conductors/flow-content-engine.zip",
   "conductor_sha256": "1a1ea631daa114d458193aa984eb62fdbbd938a95515d6610b3f6e9700bc10ef",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-engine-workflow.zip"
@@ -1611,8 +1611,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/home-life-in-order-workflow.zip",
-  "bytes": 852847,
-  "sha256": "a70f08808086b5cb70ef37cba9f8ac8be7803ec7790556a009063e19995efeee",
+  "bytes": 850957,
+  "sha256": "99d5b386760eabbb6cf58d45515685bb10c44dd2ec22e714a81ed0630bc58d07",
   "conductor_zip": "dist/flows/conductors/flow-home-life-in-order.zip",
   "conductor_sha256": "3d995d48ccac1a733f95b461ea98505a35806c19485e141da6a776f8e877125d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/home-life-in-order-workflow.zip"
@@ -2047,8 +2047,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/land-a-new-job-workflow.zip",
-  "bytes": 1052055,
-  "sha256": "f4bd5d69ff878b30ffd91ebedd6d689f8415e02f22e40d807a5b5af7f5c395a0",
+  "bytes": 1050165,
+  "sha256": "e20d23f7f985d29de0f67beeef10f24683a5422014aaebf5caae0dff8334eaeb",
   "conductor_zip": "dist/flows/conductors/flow-land-a-new-job.zip",
   "conductor_sha256": "571d55ceb232ddfb5893438d2df5d5d07e20dbe5c25492eb60c5d1a26e8a8220",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/land-a-new-job-workflow.zip"
@@ -2578,8 +2578,8 @@
   "has_example": false,
   "sensitive": false,
   "zip_file": "dist/flows/market-and-grow-end-to-end-workflow.zip",
-  "bytes": 992424,
-  "sha256": "37ce2d7c1caac76dd9581a8614aceeb91a7f893dff8b0064a1956df7f1273629",
+  "bytes": 990534,
+  "sha256": "18a054dbc3e2846ec6feca114e7385bf03f170092bb98d762a9b9104e564ba5b",
   "conductor_zip": "dist/flows/conductors/flow-market-and-grow-end-to-end.zip",
   "conductor_sha256": "1eb1eb3d879c696381c754f76a44958808a676a9956c4de15d9168c077a255c1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/market-and-grow-end-to-end-workflow.zip"
@@ -2783,8 +2783,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/month-of-content-workflow.zip",
-  "bytes": 904958,
-  "sha256": "38230c19f9763db890eef338660d61f536710a8978d47de4d9b58119a3438ae3",
+  "bytes": 903068,
+  "sha256": "7b2260bf950d7413261db84aa1afb76bfa148eeb34e4495594d471b4d40ebf35",
   "conductor_zip": "dist/flows/conductors/flow-month-of-content.zip",
   "conductor_sha256": "281166efffd82314e58c59afc0772ed80474fac8c462cc66776408ce9fdabb5b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/month-of-content-workflow.zip"
@@ -2958,6 +2958,967 @@
   "conductor_zip": "dist/flows/conductors/flow-raise-a-seed-round.zip",
   "conductor_sha256": "ef641c9efc89e74e55a365a22ffb1d4e9902b13bd422fc15a798d04e50cad2c7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/raise-a-seed-round-workflow.zip"
+ },
+ {
+  "slug": "run-a-marketing-agency",
+  "title": "From cold prospect to paid client",
+  "one_liner": "Run a marketing agency from the first cold message to a signed client, good work, an honest report, a paid invoice and a case study.",
+  "audience": "marketer",
+  "duration": "First client in about 6 weeks, then monthly",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "agency",
+    "ask": "What is your agency called, what do you sell and for how much?",
+    "required": true
+   },
+   {
+    "name": "where",
+    "ask": "Where are you: looking for clients, talking to one, or working for one?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the run-a-marketing-agency workflow for: <what my agency sells and where I am>",
+  "version": "1.0.0",
+  "company": "Marketing agency",
+  "rules": [
+   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+   "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes. A plan or proposal is never proof that work was done: ask what really happened.",
+   "**People.** Customer and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved."
+  ],
+  "stages": [
+   {
+    "id": "prospect-list-to-first-meetings",
+    "title": "Find clients",
+    "goal": "Feed `agency` to what_you_sell. Ask for ideal_customer, proof and sender_name. The person sends.",
+    "run": [
+     {
+      "autopilot": "prospect-list-to-first-meetings"
+     }
+    ],
+    "saves": [
+     "prospects.csv",
+     "email-drafts.md",
+     "meeting-plan.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (win one client)?",
+     "options": {
+      "continue": "win-a-client",
+      "revise": "prospect-list-to-first-meetings",
+      "skip the next one": "client-onboarding-pack"
+     }
+    }
+   },
+   {
+    "id": "win-a-client",
+    "title": "Win one client",
+    "goal": "Feed what the client said (ask for notes; prospects.csv is not their words) to client_info, `agency` to my_services.",
+    "run": [
+     {
+      "autopilot": "win-a-client"
+     }
+    ],
+    "saves": [
+     "offer.md",
+     "pricing.md",
+     "proposal.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (welcome them)?",
+     "options": {
+      "continue": "client-onboarding-pack",
+      "revise": "win-a-client",
+      "skip the next one": "brand-kit"
+     }
+    }
+   },
+   {
+    "id": "client-onboarding-pack",
+    "title": "Welcome them",
+    "goal": "Ask what was signed: feed that to agreement, not proposal.md as it stood. Not signed: pause.",
+    "run": [
+     {
+      "autopilot": "client-onboarding-pack"
+     }
+    ],
+    "saves": [
+     "scope-summary.md",
+     "kickoff-plan.md",
+     "welcome-email.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (set the client's look)?",
+     "options": {
+      "continue": "brand-kit",
+      "revise": "client-onboarding-pack",
+      "skip the next one": "content-week"
+     }
+    }
+   },
+   {
+    "id": "brand-kit",
+    "title": "Set the client's look",
+    "goal": "For the client, not the agency. Feed scope-summary.md and their answers to business_description. They have a brand: use it and skip.",
+    "run": [
+     {
+      "autopilot": "brand-kit"
+     }
+    ],
+    "saves": [
+     "brand-guide.md",
+     "theme-choice.md",
+     "visual-rules.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (make a week of content)?",
+     "options": {
+      "continue": "content-week",
+      "revise": "brand-kit",
+      "skip the next one": "ad-creative-set"
+     }
+    }
+   },
+   {
+    "id": "content-week",
+    "title": "Make a week of content",
+    "goal": "Only if in scope-summary.md. Feed brand-guide.md to voice; ask for topic and the client's own facts.",
+    "run": [
+     {
+      "autopilot": "content-week"
+     }
+    ],
+    "saves": [
+     "content-plan.md",
+     "article.md",
+     "social-posts.md"
+    ],
+    "repeat": "weekly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (write the ads)?",
+     "options": {
+      "continue": "ad-creative-set",
+      "revise": "content-week",
+      "skip the next one": "audit-my-ads"
+     }
+    }
+   },
+   {
+    "id": "ad-creative-set",
+    "title": "Write the ads",
+    "goal": "Only if in scope. Feed the client's offer and brand-guide.md. Ask for real customer words; none: say so.",
+    "run": [
+     {
+      "autopilot": "ad-creative-set"
+     }
+    ],
+    "saves": [
+     "ad-angles-and-copy.md",
+     "ad-set-final.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (check the ads)?",
+     "options": {
+      "continue": "audit-my-ads",
+      "revise": "ad-creative-set",
+      "skip the next one": "client-results-report"
+     }
+    }
+   },
+   {
+    "id": "audit-my-ads",
+    "title": "Check the ads",
+    "goal": "Needs a real export after ads have run; else pause. goal: the target in scope-summary.md.",
+    "run": [
+     {
+      "autopilot": "audit-my-ads"
+     }
+    ],
+    "saves": [
+     "data-check.md",
+     "ads-audit.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (report to the client)?",
+     "options": {
+      "continue": "client-results-report",
+      "revise": "audit-my-ads",
+      "skip the next one": "chase-unpaid-invoices"
+     }
+    }
+   },
+   {
+    "id": "client-results-report",
+    "title": "Report to the client",
+    "goal": "Feed the same exports, data-check.md problems and scope-summary.md targets. what_you_did: what really went out; ask.",
+    "run": [
+     {
+      "autopilot": "client-results-report"
+     }
+    ],
+    "saves": [
+     "numbers.csv",
+     "report-draft.md",
+     "monthly-report.pptx"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (get paid)?",
+     "options": {
+      "continue": "chase-unpaid-invoices",
+      "revise": "client-results-report",
+      "skip the next one": "case-study-from-transcript"
+     }
+    }
+   },
+   {
+    "id": "chase-unpaid-invoices",
+    "title": "Get paid",
+    "goal": "Ask for invoices; amounts and terms as signed, not from pricing.md.",
+    "run": [
+     {
+      "autopilot": "chase-unpaid-invoices"
+     }
+    ],
+    "saves": [
+     "overdue.csv",
+     "reminders.md"
+    ],
+    "repeat": "weekly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (tell their story)?",
+     "options": {
+      "continue": "case-study-from-transcript",
+      "revise": "chase-unpaid-invoices",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "case-study-from-transcript",
+    "title": "Tell their story",
+    "goal": "Needs a real client conversation and permission. extra_facts: figures from numbers.csv the client agrees to publish.",
+    "run": [
+     {
+      "autopilot": "case-study-from-transcript"
+     }
+    ],
+    "saves": [
+     "case-study.md",
+     "case-study-message-to-customer.md"
+    ],
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "case-study-from-transcript"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "prospect-list-to-first-meetings",
+   "win-a-client",
+   "client-onboarding-pack",
+   "brand-kit",
+   "content-week",
+   "ad-creative-set",
+   "audit-my-ads",
+   "client-results-report",
+   "chase-unpaid-invoices",
+   "case-study-from-transcript"
+  ],
+  "skills": [
+   "prospecting",
+   "sales-enablement",
+   "copywriting",
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "to-questionnaire",
+   "planning-and-task-breakdown",
+   "brand",
+   "theme-factory",
+   "visual-design-foundations",
+   "banner-design",
+   "canvas-design",
+   "content-strategy",
+   "seo-content-brief",
+   "humanizer",
+   "social",
+   "image",
+   "product-marketing",
+   "ad-creative",
+   "copy-editing",
+   "pandas-pro",
+   "ads",
+   "attribution",
+   "analytics",
+   "pptx",
+   "xlsx",
+   "churn-prevention"
+  ],
+  "install_items": [
+   "autopilots/autopilot-prospect-list-to-first-meetings",
+   "autopilots/autopilot-win-a-client",
+   "autopilots/autopilot-client-onboarding-pack",
+   "autopilots/autopilot-brand-kit",
+   "autopilots/autopilot-content-week",
+   "autopilots/autopilot-ad-creative-set",
+   "autopilots/autopilot-audit-my-ads",
+   "autopilots/autopilot-client-results-report",
+   "autopilots/autopilot-chase-unpaid-invoices",
+   "autopilots/autopilot-case-study-from-transcript",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "prospecting",
+   "sales-enablement",
+   "copywriting",
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "to-questionnaire",
+   "planning-and-task-breakdown",
+   "brand",
+   "theme-factory",
+   "visual-design-foundations",
+   "banner-design",
+   "canvas-design",
+   "content-strategy",
+   "seo-content-brief",
+   "humanizer",
+   "social",
+   "image",
+   "product-marketing",
+   "ad-creative",
+   "copy-editing",
+   "pandas-pro",
+   "ads",
+   "attribution",
+   "analytics",
+   "pptx",
+   "xlsx",
+   "churn-prevention"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": true,
+  "zip_file": "dist/flows/run-a-marketing-agency-workflow.zip",
+  "bytes": 5154035,
+  "sha256": "6d84d3e51493c3141ee78d673f45d37c92c747e9095c31babe5309d43b331d44",
+  "conductor_zip": "dist/flows/conductors/flow-run-a-marketing-agency.zip",
+  "conductor_sha256": "d45cb561fe88ca488a0774c7f546678071eddaf0ab8fc5a794290b5577465b8d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-a-marketing-agency-workflow.zip"
+ },
+ {
+  "slug": "run-a-software-startup",
+  "title": "From an idea to paying users",
+  "one_liner": "Take a software startup from an idea worth building to a launched product, happy users and a monthly investor update.",
+  "audience": "founder",
+  "duration": "2 to 3 months, a few hours a week",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "company",
+    "ask": "What is your startup called, what does it do and who is it for? A rough idea is fine.",
+    "required": true
+   },
+   {
+    "name": "where",
+    "ask": "How far are you: idea, building, launched, or have users?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the run-a-software-startup workflow for: <what my startup does and how far I am>",
+  "version": "1.0.0",
+  "company": "Software startup",
+  "rules": [
+   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+   "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes. A plan or proposal is never proof that work was done: ask what really happened.",
+   "**People.** Customer and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved."
+  ],
+  "stages": [
+   {
+    "id": "validate-an-idea",
+    "title": "Check the idea",
+    "goal": "Feed `company` to idea. Ask for known_competitors and customer_notes; never invent demand.",
+    "run": [
+     {
+      "autopilot": "validate-an-idea"
+     }
+    ],
+    "saves": [
+     "validation-report.md",
+     "demand-check.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (decide what to build)?",
+     "options": {
+      "continue": "prd-from-rough-idea",
+      "revise": "validate-an-idea",
+      "skip the next one": "ship-a-feature"
+     }
+    }
+   },
+   {
+    "id": "prd-from-rough-idea",
+    "title": "Decide what to build",
+    "goal": "Feed `company` and what validation-report.md found to rough_idea, who_its_for and problem. A no-go verdict: say so first and ask.",
+    "run": [
+     {
+      "autopilot": "prd-from-rough-idea"
+     }
+    ],
+    "saves": [
+     "prd.md",
+     "rice-priorities.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (build the first version)?",
+     "options": {
+      "continue": "ship-a-feature",
+      "revise": "prd-from-rough-idea",
+      "skip the next one": "pre-launch-security-check"
+     }
+    }
+   },
+   {
+    "id": "ship-a-feature",
+    "title": "Build the first version",
+    "goal": "Feed the first item under 'build first' in rice-priorities.md, with its prd.md lines, to feature_request. One feature per run. Ask for project_path.",
+    "run": [
+     {
+      "autopilot": "ship-a-feature"
+     }
+    ],
+    "saves": [
+     "spec.md",
+     "code-and-tests.md",
+     "review.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (check it is safe)?",
+     "options": {
+      "continue": "pre-launch-security-check",
+      "revise": "ship-a-feature",
+      "skip the next one": "deploy-my-app"
+     }
+    }
+   },
+   {
+    "id": "pre-launch-security-check",
+    "title": "Check it is safe",
+    "goal": "Same project_path; feed prd.md to app_description. Unfixed Must do items: show them at the gate.",
+    "run": [
+     {
+      "autopilot": "pre-launch-security-check"
+     }
+    ],
+    "saves": [
+     "security-findings.md",
+     "prelaunch-checklist.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (put it online)?",
+     "options": {
+      "continue": "deploy-my-app",
+      "revise": "pre-launch-security-check",
+      "skip the next one": "launch-a-product"
+     }
+    }
+   },
+   {
+    "id": "deploy-my-app",
+    "title": "Put it online",
+    "goal": "Same project_path. Show open Must do items from prelaunch-checklist.md first. Ask for host. Going live needs its own yes.",
+    "run": [
+     {
+      "autopilot": "deploy-my-app"
+     }
+    ],
+    "saves": [
+     "deploy-config.md",
+     "rollback.md",
+     "watch-report.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (launch it)?",
+     "options": {
+      "continue": "launch-a-product",
+      "revise": "deploy-my-app",
+      "skip the next one": "fix-signup-to-first-use"
+     }
+    }
+   },
+   {
+    "id": "launch-a-product",
+    "title": "Launch it",
+    "goal": "Feed what really works today (code-and-tests.md, watch-report.md), not all of prd.md, to product_brief. Ask for price_idea and target_timeline.",
+    "run": [
+     {
+      "autopilot": "launch-a-product"
+     }
+    ],
+    "saves": [
+     "positioning.md",
+     "landing-page-copy.md",
+     "launch-posts.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (keep new users)?",
+     "options": {
+      "continue": "fix-signup-to-first-use",
+      "revise": "launch-a-product",
+      "skip the next one": "customer-support-desk"
+     }
+    }
+   },
+   {
+    "id": "fix-signup-to-first-use",
+    "title": "Keep new users",
+    "goal": "Feed positioning.md to product_and_signup. Ask for real sign-up numbers; none yet: pause and come back.",
+    "run": [
+     {
+      "autopilot": "fix-signup-to-first-use"
+     }
+    ],
+    "saves": [
+     "dropoff-map.md",
+     "first-use-flow.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (answer customers)?",
+     "options": {
+      "continue": "customer-support-desk",
+      "revise": "fix-signup-to-first-use",
+      "skip the next one": "investor-update"
+     }
+    }
+   },
+   {
+    "id": "customer-support-desk",
+    "title": "Answer customers",
+    "goal": "Feed positioning.md to business. facts: only what the person confirms is true. Ask for messages.",
+    "run": [
+     {
+      "autopilot": "customer-support-desk"
+     }
+    ],
+    "saves": [
+     "triage.md",
+     "reply-drafts.md",
+     "help-page.md"
+    ],
+    "repeat": "daily",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (update investors)?",
+     "options": {
+      "continue": "investor-update",
+      "revise": "customer-support-desk",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "investor-update",
+    "title": "Update investors",
+    "goal": "Ask for this month's figures and sender. Offer, for highlights, finished stages in STATE.md and topics in triage.md; the person confirms each.",
+    "run": [
+     {
+      "autopilot": "investor-update"
+     }
+    ],
+    "saves": [
+     "metrics.md",
+     "investor-update.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "investor-update"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "validate-an-idea",
+   "prd-from-rough-idea",
+   "ship-a-feature",
+   "pre-launch-security-check",
+   "deploy-my-app",
+   "launch-a-product",
+   "fix-signup-to-first-use",
+   "customer-support-desk",
+   "investor-update"
+  ],
+  "skills": [
+   "interview-me",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring",
+   "product-manager-toolkit",
+   "to-spec",
+   "writing-plans",
+   "test-driven-development",
+   "code-review-and-quality",
+   "pr",
+   "shipping-and-launch",
+   "security-audit",
+   "secure-code-guardian",
+   "security-and-hardening",
+   "setup-deploy",
+   "ci-cd-and-automation",
+   "observability-and-instrumentation",
+   "canary",
+   "product-marketing",
+   "copywriting",
+   "frontend-design",
+   "launch",
+   "social",
+   "copy-editing",
+   "analytics",
+   "onboarding",
+   "churn-prevention",
+   "ab-testing",
+   "customer-research",
+   "incident-runbook-templates",
+   "humanizer",
+   "startup-metrics-framework",
+   "xlsx",
+   "pdf"
+  ],
+  "install_items": [
+   "autopilots/autopilot-validate-an-idea",
+   "autopilots/autopilot-prd-from-rough-idea",
+   "autopilots/autopilot-ship-a-feature",
+   "autopilots/autopilot-pre-launch-security-check",
+   "autopilots/autopilot-deploy-my-app",
+   "autopilots/autopilot-launch-a-product",
+   "autopilots/autopilot-fix-signup-to-first-use",
+   "autopilots/autopilot-customer-support-desk",
+   "autopilots/autopilot-investor-update",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "interview-me",
+   "before-you-build",
+   "competitive-landscape",
+   "pricing",
+   "doc-coauthoring",
+   "product-manager-toolkit",
+   "to-spec",
+   "writing-plans",
+   "test-driven-development",
+   "code-review-and-quality",
+   "pr",
+   "shipping-and-launch",
+   "security-audit",
+   "secure-code-guardian",
+   "security-and-hardening",
+   "setup-deploy",
+   "ci-cd-and-automation",
+   "observability-and-instrumentation",
+   "canary",
+   "product-marketing",
+   "copywriting",
+   "frontend-design",
+   "launch",
+   "social",
+   "copy-editing",
+   "analytics",
+   "onboarding",
+   "churn-prevention",
+   "ab-testing",
+   "customer-research",
+   "incident-runbook-templates",
+   "humanizer",
+   "startup-metrics-framework",
+   "xlsx",
+   "pdf"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": true,
+  "zip_file": "dist/flows/run-a-software-startup-workflow.zip",
+  "bytes": 2332907,
+  "sha256": "509358c45ddd05f352ce63c54dbc538456841e6c188d73972dc049b26b6b4c79",
+  "conductor_zip": "dist/flows/conductors/flow-run-a-software-startup.zip",
+  "conductor_sha256": "e50ea6536fd8b90d7c73be52482f44f5ed401d41931af5d20ef640f615ee9a90",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-a-software-startup-workflow.zip"
+ },
+ {
+  "slug": "run-an-online-shop",
+  "title": "From product to repeat orders",
+  "one_liner": "Run an online shop from the first listing to ads that pay, answered customers, fair returns and a one-page report every week.",
+  "audience": "founder",
+  "duration": "First 2 weeks, then daily and weekly",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "shop",
+    "ask": "What is your shop called, what do you sell and where do you sell it?",
+    "required": true
+   },
+   {
+    "name": "where",
+    "ask": "Where are you: nothing listed yet, selling, or busy with orders?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the run-an-online-shop workflow for: <what my shop sells and where I am>",
+  "version": "1.0.0",
+  "company": "Online shop",
+  "rules": [
+   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+   "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes. A plan or proposal is never proof that work was done: ask what really happened.",
+   "**People.** Customer and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved."
+  ],
+  "stages": [
+   {
+    "id": "product-listing-pack",
+    "title": "List the product",
+    "goal": "Feed `shop` to shops. Ask for product_facts, price and shop_rules; never invent a size or material.",
+    "run": [
+     {
+      "autopilot": "product-listing-pack"
+     }
+    ],
+    "saves": [
+     "facts.md",
+     "listings.md",
+     "image-brief.md",
+     "listing-check.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (write the ads)?",
+     "options": {
+      "continue": "ad-creative-set",
+      "revise": "product-listing-pack",
+      "skip the next one": "audit-my-ads"
+     }
+    }
+   },
+   {
+    "id": "ad-creative-set",
+    "title": "Write the ads",
+    "goal": "Feed product-listing-pack/facts.md to product_facts and product_and_offer. Ask for audience, platforms and real customer_words. Open lines in listing-check.md stay out of ads.",
+    "run": [
+     {
+      "autopilot": "ad-creative-set"
+     }
+    ],
+    "saves": [
+     "ad-angles-and-copy.md",
+     "ad-set-final.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (check the ads)?",
+     "options": {
+      "continue": "audit-my-ads",
+      "revise": "ad-creative-set",
+      "skip the next one": "customer-support-desk"
+     }
+    }
+   },
+   {
+    "id": "audit-my-ads",
+    "title": "Check the ads",
+    "goal": "Needs a real export after the ads have run; with none, pause here or skip. Ask for conversion_meaning, goal and margin. Name which ad in ad-set-final.md each result belongs to only if the export shows it.",
+    "run": [
+     {
+      "autopilot": "audit-my-ads"
+     }
+    ],
+    "saves": [
+     "data-check.md",
+     "ads-audit.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (answer customers)?",
+     "options": {
+      "continue": "customer-support-desk",
+      "revise": "audit-my-ads",
+      "skip the next one": "orders-and-returns-desk"
+     }
+    }
+   },
+   {
+    "id": "customer-support-desk",
+    "title": "Answer customers",
+    "goal": "Feed `shop` to business, and facts.md plus the shop's own policy to facts. Ask for messages. Put order and return messages aside in triage.md for the next stage; do not answer them twice.",
+    "run": [
+     {
+      "autopilot": "customer-support-desk"
+     }
+    ],
+    "saves": [
+     "triage.md",
+     "escalation-list.md",
+     "reply-drafts.md"
+    ],
+    "repeat": "daily",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (handle orders and returns)?",
+     "options": {
+      "continue": "orders-and-returns-desk",
+      "revise": "customer-support-desk",
+      "skip the next one": "reviews-to-fixes"
+     }
+    }
+   },
+   {
+    "id": "orders-and-returns-desk",
+    "title": "Handle orders and returns",
+    "goal": "Feed the order and return messages set aside in customer-support-desk/triage.md, with their full pasted text, to messages. Ask for policy, orders and today. Refunds are made by the person, one yes each.",
+    "run": [
+     {
+      "autopilot": "orders-and-returns-desk"
+     }
+    ],
+    "saves": [
+     "return-rules.md",
+     "returns-queue.csv",
+     "reply-drafts.md"
+    ],
+    "repeat": "daily",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (fix what comes back)?",
+     "options": {
+      "continue": "reviews-to-fixes",
+      "revise": "orders-and-returns-desk",
+      "skip the next one": "weekly-business-report"
+     }
+    }
+   },
+   {
+    "id": "reviews-to-fixes",
+    "title": "Fix what comes back",
+    "goal": "Ask for reviews. Feed repeated reasons in orders-and-returns-desk/returns-queue.csv to facts as counts, without names. can_offer: only what the policy allows.",
+    "run": [
+     {
+      "autopilot": "reviews-to-fixes"
+     }
+    ],
+    "saves": [
+     "themes.md",
+     "fix-list.md",
+     "replies-final.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (read the week)?",
+     "options": {
+      "continue": "weekly-business-report",
+      "revise": "reviews-to-fixes",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "weekly-business-report",
+    "title": "Read the week",
+    "goal": "Ask for this week's sales numbers. Add counts from returns-queue.csv and triage.md and spend from data-check.md, each named with its file and dates; leave out any that cover another week.",
+    "run": [
+     {
+      "autopilot": "weekly-business-report"
+     }
+    ],
+    "saves": [
+     "numbers.csv",
+     "digest.md"
+    ],
+    "repeat": "weekly",
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "weekly-business-report"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "product-listing-pack",
+   "ad-creative-set",
+   "audit-my-ads",
+   "customer-support-desk",
+   "orders-and-returns-desk",
+   "reviews-to-fixes",
+   "weekly-business-report"
+  ],
+  "skills": [
+   "product-marketing",
+   "content-strategy",
+   "copywriting",
+   "image",
+   "social",
+   "copy-editing",
+   "doc-coauthoring",
+   "customer-research",
+   "ad-creative",
+   "pandas-pro",
+   "ads",
+   "attribution",
+   "docx",
+   "incident-runbook-templates",
+   "humanizer",
+   "xlsx",
+   "product-manager-toolkit",
+   "analytics"
+  ],
+  "install_items": [
+   "autopilots/autopilot-product-listing-pack",
+   "autopilots/autopilot-ad-creative-set",
+   "autopilots/autopilot-audit-my-ads",
+   "autopilots/autopilot-customer-support-desk",
+   "autopilots/autopilot-orders-and-returns-desk",
+   "autopilots/autopilot-reviews-to-fixes",
+   "autopilots/autopilot-weekly-business-report",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "product-marketing",
+   "content-strategy",
+   "copywriting",
+   "image",
+   "social",
+   "copy-editing",
+   "doc-coauthoring",
+   "customer-research",
+   "ad-creative",
+   "pandas-pro",
+   "ads",
+   "attribution",
+   "docx",
+   "incident-runbook-templates",
+   "humanizer",
+   "xlsx",
+   "product-manager-toolkit",
+   "analytics"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": false,
+  "sensitive": false,
+  "zip_file": "dist/flows/run-an-online-shop-workflow.zip",
+  "bytes": 1663034,
+  "sha256": "d94f5b39112bbb80414223a861b625c4a0ba5886c573d6cefb134afab84bafec",
+  "conductor_zip": "dist/flows/conductors/flow-run-an-online-shop.zip",
+  "conductor_sha256": "4682e048bd8d4a25c1f80a59e873f3d858775ab6b2d793ec7cddbcdffd815a04",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-an-online-shop-workflow.zip"
  },
  {
   "slug": "run-in-production-end-to-end",
@@ -3778,8 +4739,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/thesis-or-long-paper-workflow.zip",
-  "bytes": 902230,
-  "sha256": "fe214ad2e3e2f5c6048f7a737bba7577a306d36684da2b05842a6fdbdb5c6d30",
+  "bytes": 900340,
+  "sha256": "f215ca0c1c935696be34f113704b4d456ba59cdf5ac05c70764194fcdb241c57",
   "conductor_zip": "dist/flows/conductors/flow-thesis-or-long-paper.zip",
   "conductor_sha256": "c472f5d8db8748d4131ad3d1dc693a61a341dc5c54f7a36e9b243cc98831c572",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/thesis-or-long-paper-workflow.zip"
@@ -4139,8 +5100,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/zero-to-launch-workflow.zip",
-  "bytes": 3618058,
-  "sha256": "196833443f7e77e8ebe18261064a195c42f9cd76f217127294cd032dd33f5a69",
+  "bytes": 3616168,
+  "sha256": "4754b4d4ebe299b49ccaabce7f6426cc6118e32e9dce75c2a661d0bd030116c8",
   "conductor_zip": "dist/flows/conductors/flow-zero-to-launch.zip",
   "conductor_sha256": "02362e1c23e2922aac75d4182ca2ee3dd2c90dca8f6cd3e43b4caad32b56f628",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/zero-to-launch-workflow.zip"

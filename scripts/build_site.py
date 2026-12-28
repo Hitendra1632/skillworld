@@ -155,7 +155,7 @@ def views_nav(root, path):
 
 def site_header(root, path):
     """The same four links on every page."""
-    here = "" if not path else {"autopilots": "jobs", "jobs": "jobs", "workflows": "goals", "goals": "goals"}.get(path.split("/")[0], "none")
+    here = "" if not path else {"autopilots": "jobs", "jobs": "jobs", "workflows": "goals", "goals": "goals", "companies": "goals"}.get(path.split("/")[0], "none")
     links = "".join(f'<a href="{root}{h}"{" aria-current=" + Q + "page" + Q if k == here else ""}>{t}</a>' for k, h, t in
                     (("", "" if root else "./", "Home"), ("jobs", "jobs/", "All jobs"), ("goals", "goals/", "Bigger goals"), ("watch", "watch/", "Watch it")))
     return f'<header class="site"><div class="row"><a class="word" href="{root or "./"}">skillworld</a><nav aria-label="Main">{links}</nav></div><div class="rule"></div></header>'
@@ -1003,7 +1003,8 @@ def main():
     open(os.path.join(SITE, "get", "index.html"), "w").write(page("Get everything in one file · skillworld", "One download for every job: say what you need and your AI gets the right one.", one, "../", "get/"))
     open(os.path.join(SITE, "index.html"), "w").write(page("skillworld: choose a job, and your AI gets the exact steps", "Choose a job. Your AI gets the exact steps, asks you simple questions, does the work, checks it, and leaves the decisions to you. Free.", start, "", "", home=True))
     for rel, title, desc, html_ in (("jobs", f"All {len(autopilots)} jobs · skillworld", "Find the job you want done, on a map or in your own words. Your AI gets the exact steps.", PP.all_jobs_body(autopilots)),
-                                    ("goals", f"{len(flows)} bigger goals · skillworld", "Jobs joined in the right order, from the first step to the last. You decide before it goes on.", PP.goals_body(flows))):
+                                    ("goals", f"{len(flows)} bigger goals · skillworld", "Jobs joined in the right order, from the first step to the last. You decide before it goes on.", PP.goals_body(flows)),
+                                    ("companies", "By company · skillworld", "Find your kind of company and see its whole line of jobs, in the right order.", PP.companies_body(flows))):
         bad = SP.plain_words(html_, new=True)
         assert not bad, f"engineer words on /{rel}/: {bad}"
         os.makedirs(os.path.join(SITE, rel))
@@ -1167,7 +1168,7 @@ def main():
         open(os.path.join(d, "index.html"), "w").write(redirect_page(rel_new, abs_new))
 
     # --- sitemap / robots ---
-    urls = [f"{BASE}/", f"{BASE}/jobs/", f"{BASE}/goals/", f"{BASE}/browse.html"] + [f'{BASE}/autopilots/{x["slug"]}/' for x in autopilots] + [f'{BASE}/autopilots/{x[0]}/' for x in secs] + [f'{BASE}/workflows/{x["slug"]}/' for x in flows] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
+    urls = [f"{BASE}/", f"{BASE}/jobs/", f"{BASE}/goals/", f"{BASE}/companies/", f"{BASE}/browse.html"] + [f'{BASE}/autopilots/{x["slug"]}/' for x in autopilots] + [f'{BASE}/autopilots/{x[0]}/' for x in secs] + [f'{BASE}/workflows/{x["slug"]}/' for x in flows] + [f'{BASE}/skills/{r["slug"]}/' for r in recs]
     open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     update_readme(readme_blocks(autopilots, secs, paths, flows))

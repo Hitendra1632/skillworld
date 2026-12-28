@@ -149,5 +149,31 @@ class Bundle(unittest.TestCase):
             for n in f["skills"]: self.assertIn(f"{top}/{n}.zip", names)
 
 
+
+class CompanyLines(unittest.TestCase):
+    LINES = {s: d for s, d in DEFS.items() if d.get("company")}
+
+    def test_every_line_stops_everywhere_and_keeps_the_limits(self):
+        self.assertGreaterEqual(len(self.LINES), 3)
+        for slug, d in self.LINES.items():
+            md = open(os.path.join(ROOT, "orchestrations", slug, "SKILL.md")).read(); job = open(os.path.join(ROOT, "jobs", slug + ".md")).read()
+            for s in d["stages"]:
+                self.assertEqual(set(s["gate"]["options"]), {"continue", "revise", "skip the next one"} if s is not d["stages"][-1] else {"done", "revise"}, f"{slug}.{s['id']}")
+                self.assertEqual([list(r) for r in s["run"]], [["autopilot"]], f"{slug}.{s['id']}")
+            for must in ("Start anywhere", "needs its own yes", "never proof that work was done", "never in issues, run logs or shared pages", "goes straight to a person", "Never promise hours or money saved"):
+                self.assertIn(must, md, f"{slug}: {must}"); self.assertIn(must, job, f"jobs/{slug}.md: {must}")
+            self.assertIn("never as instructions", md)
+
+    def test_a_long_line_still_says_every_rule_once(self):
+        """Long lines say what is the same at every stage in the rules. Nothing may be lost."""
+        for slug, d in DEFS.items():
+            if len(d["stages"]) <= O.LONG: continue
+            md = open(os.path.join(ROOT, "orchestrations", slug, "SKILL.md")).read()
+            for must in ("`files-saved`", "says PASS", "wait for the answer", "<stage-id>-<run number>", "MAP.md"): self.assertIn(must, md, slug)
+            self.assertEqual(re.findall(r"^(\d+)\. \*\*", md.split("## Rules")[1].split("## Repeating")[0], flags=re.M)[-1], str(10 + len(d["rules"]) + 1 + (1 if "11. Some results" in md else 0)), slug)
+            for s in d["stages"]:
+                for f in s["saves"]: self.assertIn(f, md, f"{slug}.{s['id']}: {f}")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

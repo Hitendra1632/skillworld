@@ -110,7 +110,7 @@ class Built(unittest.TestCase):
         def known(f):
             if f not in ids: ids[f] = set(re.findall(r'\bid="([^"]+)"', open(f, encoding="utf-8").read())) if f.endswith(".html") else set()
             return ids[f]
-        pages = [os.path.join(SITE, *p) for p in (("index.html",), ("jobs", "index.html"), ("goals", "index.html"), ("get", "index.html"), ("watch", "index.html"))]
+        pages = [os.path.join(SITE, *p) for p in (("index.html",), ("jobs", "index.html"), ("goals", "index.html"), ("companies", "index.html"), ("get", "index.html"), ("watch", "index.html"))]
         pages += sorted(glob.glob(os.path.join(SITE, "autopilots", "*", "index.html"))) + sorted(glob.glob(os.path.join(SITE, "workflows", "*", "index.html")))
         for page in pages:
             h = re.sub(r"<script\b.*?</script>", "", open(page, encoding="utf-8").read(), flags=re.S); here = os.path.dirname(page); rel = os.path.relpath(page, SITE)
@@ -176,8 +176,25 @@ class OtherPages(unittest.TestCase):
             self.assertIn(html.escape(PP.goal_words(s)), top, s)
             self.assertTrue(os.path.exists(os.path.join(ROOT, "jobs", s + ".md")), f"{s}: the words point at jobs/{s}.md")
 
+    def test_each_company_line_is_a_true_metro_map(self):
+        h = rd("site", "companies", "index.html"); built = [f for f in FLOWS.values() if f.get("company")]
+        self.assertEqual({f["slug"] for f, _ in PP.lines(list(FLOWS.values()))}, {f["slug"] for f in built}, "every company line needs wording, and only built lines are shown")
+        self.assertEqual(h.count('class="card" data-pick="'), len(built))
+        for f in built:
+            part = h.split(f'data-company="{f["slug"]}"')[1].split('<div class="company')[0]; stops = part.split('<li class="stop')[1:]
+            self.assertEqual(len(stops), len(f["stages"]), f["slug"])
+            for li, st in zip(stops, f["stages"]):
+                self.assertIn(f'autopilots/{st["run"][0]["autopilot"]}/', li, st["id"])
+                self.assertEqual("You decide:" in li, bool(st.get("gate")), st["id"])
+            self.assertIn(html.escape(PP.goal_words(f["slug"])), part)
+            sample = GOALS[f["slug"]].get("sample")
+            self.assertTrue(sample and len(sample["stops"]) == len(stops), f"{f['slug']}: an example for every stop")
+            self.assertEqual(part.count("Example, made up:"), len(stops)); self.assertIn("are made up", part)
+        self.assertNotRegex(h.lower(), "coming soon|hours saved|save hours|money saved")
+        self.assertEqual(rd("site", "goals", "index.html").count('href="../companies/"'), 1)
+
     def test_the_lists_avoid_engineer_words(self):
-        for p in ("jobs", "goals", "get"):
+        for p in ("jobs", "goals", "companies", "get"):
             self.assertEqual(SP.plain_words(rd("site", p, "index.html").split('<main id="main">')[1].split("</main>")[0].split('<details class="more dev">')[0], new=True), [], p)
 
     def test_the_watch_page_waits_for_the_person(self):

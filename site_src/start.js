@@ -77,6 +77,27 @@ if(mapwrap){
   });
   group((/^#g-([a-z]+)$/.exec(location.hash)||[])[1]||$('.group.on').getAttribute('data-group'));
 }
+/* By company: pick a kind of company, open a stop, or go along the line one stop at a time. Nothing moves by itself. */
+$$('.company').forEach(function(c){
+  var stops=$$('.stop',c),ride=$('[data-ride]',c),live=$('.watchit [aria-live]',c),cur=0,riding=false;
+  function at(n,say){
+    cur=n;stops.forEach(function(s,i){s.classList.toggle('now',i===n);s.classList.toggle('past',i<n);$('button',s).setAttribute('aria-expanded',i===n)});
+    if(ride)ride.textContent=!riding?'Watch an example, stop by stop':n>=stops.length-1?'Start the line again':'Show the next stop';
+    if(say&&live)live.textContent='Stop '+$('.stopinfo h3',stops[n]).textContent;
+  }
+  stops.forEach(function(s,i){$('button',s).addEventListener('click',function(){riding=true;at(i)})});
+  if(ride)ride.addEventListener('click',function(){var n=!riding||cur>=stops.length-1?0:cur+1;riding=true;at(n,true);
+    if(window.matchMedia('(max-width:900px)').matches)$('button',stops[n]).scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'center'})});
+  at(0);
+});
+function company(s){
+  if(!$('.company[data-company="'+s+'"]'))return;
+  $$('[data-pick]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pick')===s)});
+  $$('.company').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-company')===s)});
+}
+$$('[data-pick]').forEach(function(b){b.addEventListener('click',function(){var s=b.getAttribute('data-pick');company(s);history.replaceState(null,'','#c-'+s);$('.company.on h2').focus({preventScroll:true});if(small.matches)go($('#line'))})});
+if($('.company'))company((/^#c-([a-z-]+)$/.exec(location.hash)||[])[1]||'');
+
 /* Bigger goals: who it is for */
 $$('[data-who]').forEach(function(b){b.addEventListener('click',function(){
   var w=b.getAttribute('data-who'),n=0;

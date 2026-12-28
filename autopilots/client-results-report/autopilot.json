@@ -1,0 +1,181 @@
+{
+  "slug": "client-results-report",
+  "title": "Tell the client what happened",
+  "one_liner": "Turn your exports into a monthly client report in plain words, where every number can be traced to its source.",
+  "audience": "marketer",
+  "time_estimate": "45 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "exports",
+      "ask": "Attach or paste this month's numbers: exports from ads, website, email or social tools, as CSV or spreadsheets if you can. Remove customer names and addresses.",
+      "required": true
+    },
+    {
+      "name": "period",
+      "ask": "Which month or dates does the report cover, and in which currency are the amounts?",
+      "required": true
+    },
+    {
+      "name": "last_period",
+      "ask": "Do you have the same numbers for the month before? Attach them. Say skip if not.",
+      "required": false
+    },
+    {
+      "name": "targets",
+      "ask": "What did you agree to reach, or what was the plan? Paste it. Say skip if there was no target.",
+      "required": false
+    },
+    {
+      "name": "what_you_did",
+      "ask": "What did you do for the client this month? Rough notes are fine. Include anything that went wrong.",
+      "required": true
+    },
+    {
+      "name": "client",
+      "ask": "Who is the client, who reads the report, and what do they care about most?",
+      "required": true
+    }
+  ],
+  "outputs": [
+    "numbers.csv",
+    "changes.md",
+    "report-draft.md",
+    "monthly-report.pptx"
+  ],
+  "steps": [
+    {
+      "id": "numbers",
+      "skill": "pandas-pro",
+      "goal": "Clean the exports and check the totals.",
+      "takes": [
+        "exports",
+        "last_period",
+        "period"
+      ],
+      "produces": "numbers.csv",
+      "checkpoint": true,
+      "how": "Work on copies. Columns: id (N1, N2), metric, value, unit, period, source_file, source_range (row numbers or cells), note. Recompute each total; where it differs from a total in the export, keep both and note it. Do not add up metrics counted differently by two tools. Missing is blank, never zero. Show totals, mismatches and gaps at the pause. Remove personal data. Pause.",
+      "model_tier": "standard",
+      "plain": "Cleaning the numbers and checking the totals"
+    },
+    {
+      "id": "changes",
+      "skill": "analytics",
+      "goal": "Compare with last month and the target.",
+      "takes": [
+        "numbers.csv",
+        "targets",
+        "what_you_did"
+      ],
+      "produces": "changes.md",
+      "checkpoint": false,
+      "how": "Use its measuring ideas only; set up no tracking. Per metric: this month, last month, change, percent, target, met or missed, N ids. No earlier number: 'no comparison'. Percent only when the base is above zero; below 30 in either period say 'small numbers'. Then possible reasons: 'may be' unless the data itself shows it; two things in the same month is not proof.",
+      "model_tier": "standard",
+      "plain": "Comparing with last month and the target"
+    },
+    {
+      "id": "report",
+      "skill": "doc-coauthoring",
+      "goal": "Explain what changed, what did not work and what is next.",
+      "takes": [
+        "changes.md",
+        "numbers.csv",
+        "what_you_did",
+        "client"
+      ],
+      "produces": "report-draft.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: In one sentence, What changed, What did not go well, What we did, What is next, Where the numbers come from. Plain words; explain any ad term once. Put N ids after each number. At least one thing that did not go well, or say why there is none. Next steps are proposals with an owner, not promises of results. Pause.",
+      "model_tier": "standard",
+      "plain": "Explaining what changed, in plain words"
+    },
+    {
+      "id": "slides",
+      "skill": "pptx",
+      "goal": "Make the slides.",
+      "takes": [
+        "report-draft.md",
+        "numbers.csv"
+      ],
+      "produces": "monthly-report.pptx",
+      "checkpoint": true,
+      "how": "5 to 8 slides, one message each as the title, dates and currency on every slide with numbers. Charts start at zero and use numbers.csv. Speaker notes hold the N ids. If a .pptx cannot be made, write monthly-report.md with one heading per slide and say so. Draft for the person to check and send. Pause.",
+      "model_tier": "standard",
+      "plain": "Making the slides"
+    }
+  ],
+  "fallbacks": {
+    "numbers": [
+      "xlsx"
+    ],
+    "changes": [
+      "pandas-pro"
+    ],
+    "report": [
+      "copywriting"
+    ],
+    "slides": [
+      "doc-coauthoring"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "numbers.csv, changes.md and report-draft.md exist and are not empty, and so does monthly-report.pptx, or monthly-report.md when slides could not be made.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "numbers-traced",
+      "check": "Every number in the slides is in numbers.csv or is worked out in changes.md from rows there, and each numbers.csv row names its source file and row or range.",
+      "how_to_check": "Extract slide text with python-pptx, match each number, then open 5 source ranges.",
+      "kind": "match"
+    },
+    {
+      "id": "maths-right",
+      "check": "Every change and percent in changes.md equals a fresh calculation from numbers.csv, within rounding.",
+      "how_to_check": "Recompute each row with python.",
+      "kind": "match"
+    },
+    {
+      "id": "says-what-went-wrong",
+      "check": "report-draft.md names at least one thing that did not go well, or says why there is none.",
+      "how_to_check": "Read the 'What did not go well' section.",
+      "kind": "content"
+    },
+    {
+      "id": "causes-honest",
+      "check": "A cause is stated as fact only where the data itself shows it; every other reason says 'may' or 'might'.",
+      "how_to_check": "grep -niE 'because|due to|thanks to|caused|led to|drove' report-draft.md changes.md and the slide text, read each hit.",
+      "kind": "content"
+    },
+    {
+      "id": "dates-and-currency",
+      "check": "Every slide with numbers shows the period, and every amount shows its currency.",
+      "how_to_check": "Read the text of each slide.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the client-results-report autopilot. I will attach this month's exports.",
+  "version": "1.0.0",
+  "category": "work-with-data",
+  "difficulty": "starter",
+  "featured": false,
+  "added": "2026-12-29",
+  "related": [
+    "weekly-business-report",
+    "audit-my-ads",
+    "client-onboarding-pack"
+  ],
+  "next": [
+    {
+      "autopilot": "chase-unpaid-invoices",
+      "why": "Once the report is sent, check that the month is paid.",
+      "feeds": {}
+    }
+  ],
+  "connections": []
+}

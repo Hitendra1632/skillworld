@@ -148,8 +148,11 @@ def item_line(it, rmap):
     return f"use the `{it['skill']}` skill" + (f". {it['goal'] if it.get('goal') else ''}" if it.get("goal") else "") + (f" {it['how']}" if it.get("how") else "")
 
 
+LONG = 6   # more stages than this: what is the same for every stage is said once, in the rules, so the conductor stays under its size cap
+
+
 def conductor(o, rmap, names):
-    stg = []
+    stg = []; long_ = len(o["stages"]) > LONG
     for n, s in enumerate(o["stages"], 1):
         par = " These items are independent: run them side by side with subagents if this tool has them, otherwise one after another." if s.get("parallel") and len(s["run"]) > 1 else ""
         rep = f" **Repeating stage ({s['repeat']}).** After the first run, say how to repeat it (see Repeating stages), then continue to the next stage." if s.get("repeat") else ""
@@ -157,13 +160,28 @@ def conductor(o, rmap, names):
         if s.get("gate"):
             gate = f" **Gate (after the judge has checked the stage):** ask \"{s['gate']['ask']}\" and wait for an answer. " + "; ".join(f"{k} goes to `{v}`" for k, v in s["gate"]["options"].items()) + "."
         nx = f" Then go to `{s['next']}`." if s.get("next") else ""
+        if long_:
+            opts = (s.get("gate") or {}).get("options") or {}; ids = [x["id"] for x in o["stages"]] + ["END", "END"]
+            usual = opts == ({"continue": ids[n], "revise": s["id"], "skip the next one": ids[n + 1]} if n < len(o["stages"]) else {"done": "END", "revise": s["id"]})
+            if rep: rep = f" Repeats {s['repeat']}."
+            if gate and usual: gate = f' **Gate (after the judge has checked the stage):** ask "{s["gate"]["ask"]}"'
+            checks = "standard" if not s.get("done_when") else judge_line(o, s).split(": ", 1)[1]
+            stg.append(f"{n}. **{s['id']}: {s['title']}.**{rep} {s.get('goal', '')}{par}\n   " + "\n   ".join(f"- {item_line(it, rmap)}" if "skill" in it or it.get("how") else f"- autopilot `autopilot-{it['autopilot']}`" for it in s["run"])
+                       + f". Save: {', '.join(s.get('saves', [])) or 'the results'}. **Judge checks**: {checks}.\n  {gate}{nx}")
+            continue
         stg.append(f"{n}. **{s['id']}: {s['title']}.** {s.get('goal', '')}{par}\n   " + "\n   ".join(f"- {item_line(it, rmap)}" for it in s["run"]) + f"\n   Save: {', '.join(s.get('saves', [])) or 'the results'} into `./{o['slug']}/{s['id']}/` (for a repeating or looping stage, `{s['id']}-<run number>/`)." + f"\n   {judge_line(o, s)}" + (f"\n  {rep}{gate}" if rep or gate else "") + nx)
     asks = "\n".join(f"- `{i['name']}`: \"{i['ask']}\"" + ("" if i["required"] else " (optional)") for i in o["inputs"])
     desc = (f"{o['one_liner']} Use when someone describes this whole goal ({o['title'].lower()}) or says 'run the {o['slug']} workflow'. "
             f"Runs {len(o['stages'])} stages over {o['duration']}, saves progress in STATE.md and stops at every decision.")[:900]
     sens = ""
+    n_rule = 10
     if any(it.get("autopilot") in SENSITIVE_AUTOPILOTS for s in o["stages"] for it in s["run"]):
-        sens = "\n11. Some results contain legal or financial drafts. Say clearly that they are drafts for a qualified professional to review, not advice.\n"
+        n_rule += 1; sens = "\n11. Some results contain legal or financial drafts. Say clearly that they are drafts for a qualified professional to review, not advice.\n"
+    more = list(o.get("rules", []))
+    if long_:
+        more.append("**The same at every stage.** Repeating or looping stages save into `<stage-id>-<run number>/`. Judge checks 'standard' means: `files-saved`, every saved file exists and is not empty (wc -c); `<autopilot>-passed`, its autopilot-run.json, copied into the stage folder, says PASS. At a gate, wait for the answer: continue is the next stage, revise is this one again, skip the next one jumps over it, done ends.")
+    sens = sens.rstrip("\n") + "".join(f"\n{n_rule + k}. {r}" for k, r in enumerate(more, 1)) + ("\n" if sens.endswith("\n") and not more else "")
+    the_map = mermaid(o) if not long_ else " → ".join(s["title"] for s in o["stages"]) + ". `MAP.md` has the drawing."
     union = {c["id"]: c for s in o["stages"] for it in s["run"] if "autopilot" in it for c in rmap[it["autopilot"]].get("connections", [])}
     connect = ("## Step 0: connect once (optional)\n\n"
                f"Before collecting inputs, run the `{CONNECT}` skill **once** for every connection this workflow can use: "
@@ -200,7 +218,7 @@ Explain the options and do nothing until they pick one: a scheduled task or recu
 
 ## The map
 
-{mermaid(o)}
+{the_map}
 
 ## Stages
 
@@ -302,7 +320,7 @@ def main():
                 z.writestr(zipfile.ZipInfo(f"{slug}-workflow/{n}.zip", FIXED), open(os.path.join(ROOT, dl[n]["zip_file"]), "rb").read())
             z.writestr(zipfile.ZipInfo(f"{slug}-workflow/START-HERE.md", FIXED), "\n".join(md))
         ex = os.path.join(base, slug, "examples")
-        out.append({**{k: o[k] for k in ("slug", "title", "one_liner", "audience", "duration", "needs", "inputs", "first_prompt", "version")},
+        out.append({**{k: o[k] for k in ("slug", "title", "one_liner", "audience", "duration", "needs", "inputs", "first_prompt", "version")}, **{k: o[k] for k in ("company", "rules") if o.get(k)},
                     "stages": o["stages"], "autopilots": rs, "skills": allskills, "install_items": [f"autopilots/autopilot-{r}" for r in rs] + [f"autopilots/{JUDGE}", f"autopilots/{CONNECT}"] + allskills, "judge": JUDGE,
                     "has_example": os.path.isdir(ex) and bool(os.listdir(ex)),
                     "sensitive": any(r in SENSITIVE_AUTOPILOTS for r in rs) or "draft-nda" in allskills,
