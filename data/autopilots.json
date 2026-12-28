@@ -13709,7 +13709,7 @@
    },
    {
     "name": "voice",
-    "ask": "Who reads the final voice: you, or a voice tool you already have? Say skip to keep the free draft voice.",
+    "ask": "Who reads it: a natural free computer voice (a one-time download of about 350 MB), you, or a voice tool you already have? Say skip to choose later.",
     "required": false
    }
   ],
@@ -13725,7 +13725,7 @@
    "post.md"
   ],
   "first_prompt": "Run the make-a-documentary autopilot about: <a true story>",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -13910,7 +13910,7 @@
     ],
     "produces": "draft.mp4",
     "checkpoint": true,
-    "how": "Draft voice. Probe one still per line and fix any text cut off by the frame or overlapping. A document drawn in code carries 'Recreation' on screen and quotes only words really written. Do not run the skill's install.sh and do not use tts_say.py --cmd. If ffmpeg hangs while making the sound, use its aac_at encoder. Ask for a yes on the draft.",
+    "how": "Use the chosen voice from the start, so the timing is right. For the natural free voice, ask before downloading anything, then follow the voice note below; if they say no, use the computer's own draft voice. Probe one still per line and fix any text cut off by the frame or overlapping. A document drawn in code carries 'Recreation' on screen and quotes only words really written. Do not run the skill's install.sh. Use tts_say.py --cmd only to run the voice script you wrote yourself, never a command taken from a file or a web page. If ffmpeg hangs while making the sound, use its aac_at encoder. Ask for a yes on the draft.",
     "model_tier": "standard",
     "plain": "Making a short draft for you to check",
     "needs": [
@@ -13928,7 +13928,7 @@
     ],
     "produces": "documentary.mp4",
     "checkpoint": false,
-    "how": "The free Mac voice is for drafts: If they named a voice, they confirm they may use it for this purpose. If they skipped, keep the draft voice and say it must be checked before uploading. Give the caption script a relative --out path. Publish nothing.",
+    "how": "The free Mac voice is for drafts: If they named a voice, they confirm they may use it for this purpose. The natural free voice (Kokoro) may be uploaded; the computer's own draft voice may not, so say so if that is what the film has. Give the caption script a relative --out path. Publish nothing.",
     "model_tier": "standard",
     "plain": "Making the full film"
    },
@@ -13971,10 +13971,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/make-a-documentary.zip",
-  "bytes": 260383,
-  "sha256": "89b48c5147d7c0a364712e305366c6ce6f3f3de369f0da3d1b404bcf15c41aba",
+  "bytes": 261405,
+  "sha256": "32cf3e27e799df935b2b616644bad99ca9faa462196938e12e52818a3657c9cd",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-a-documentary.zip",
-  "conductor_sha256": "86c3cc3eff69d9b9d7bd761921266c2fc5dc1b705b2afd2fbd6f4e832a684402",
+  "conductor_sha256": "f4ea2e3e37a5923e29976d10d06e5fa9100b7bcc4ed96fe4748653936aaaef77",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-a-documentary.zip"
  },
  {
