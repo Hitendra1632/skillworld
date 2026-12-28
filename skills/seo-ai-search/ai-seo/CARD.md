@@ -6,7 +6,7 @@
 - **You get:** Advice to make your content more likely to be cited in AI answers.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 96.9/100
+- **Score:** 97.0/100
 
 **Try this in Claude:**
 

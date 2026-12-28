@@ -537,7 +537,7 @@ _Last updated 2026-12-28 · 8451 skills scored from 107 repos. Full ranking: [LE
 
 | Skill | Score | From | What it does |
 |---|--:|---|---|
-| [`ai-seo`](skills/seo-ai-search/ai-seo) | 96.9 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo) | When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites |
+| [`ai-seo`](skills/seo-ai-search/ai-seo) | 97.0 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo) | When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites |
 | [`programmatic-seo`](skills/seo-ai-search/programmatic-seo) | 93.8 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills/tree/main/skills/programmatic-seo) | When the user wants SEO pages at scale from templates and data, or asks whether a page set will rank or look thin: locat |
 | [`seo-image-gen`](skills/seo-ai-search/seo-image-gen) | 92.9 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-image-gen) | AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photography, info |
 | [`seo-geo`](skills/seo-ai-search/seo-geo) | 92.9 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo/tree/main/skills/seo-geo) | Audit and improve content for AI Overviews and answer engines, including citability, entity clarity, crawler access, bra |
