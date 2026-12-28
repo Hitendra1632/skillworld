@@ -163,7 +163,7 @@ def start_body(autopilots):
              f'{"".join(keep_block(p, other) for p in ps.values())}<p><a class="seeit" href="#">See what it does, with an example</a></p></div>')
     data = json.dumps(index, ensure_ascii=False).replace("<", chr(92) + "u003c")
     return (f'<script type="application/json" id="jobs">{data}</script>'
-            f'<div class="start"><section id="job" class="screen"><h1>What do you need done?</h1><div class="choices">{cards}</div>'
+            f'<div class="start"><section id="job" class="screen"><h1>What do you need done?</h1><p class="lead">Pick a job, pick your AI, and start. Free, no setup needed.</p><div class="choices">{cards}</div>'
             '<label class="find">Or type what you need<input id="need" type="search" autocomplete="off" placeholder="For example: invoices, interview, logo"></label>'
             f'<ul class="found" aria-live="polite">{every}</ul><p class="none" hidden>Nothing matches yet. <a href="browse.html#autopilots">Browse everything</a>.</p></section>'
             f'<section id="ai" class="screen"><p class="back"><a href="./" data-back="job">← Change the job</a></p><h2>Which AI do you use?</h2><div class="choices small">{ais}</div>'
@@ -202,6 +202,7 @@ def autopilot_top(rc, job, root):
     title = job["button"] if BANNED.search(rc["title"]) else rc["title"]
     upload = os.path.exists(os.path.join(ROOT, "dist", "portable", rc["slug"], rc["slug"] + ".zip"))
     return (f'<h1>{E(title)}</h1><p class="lead">{E(job["sentence"])}</p>'
+            f'<p class="gocta"><a class="btn main" href="{root}?job={rc["slug"]}#ai">Start this job</a></p>'
             f'<p class="note">An autopilot is a ready-made plan your AI follows.</p>{flow}<p><a href="#how">See every step</a></p>'
             f'{what}'
             f'<h2>Watch how it goes</h2><div class="replay" data-replay><p><span class="ui">Example run</span>, about 30 seconds. '

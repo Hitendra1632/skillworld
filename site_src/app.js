@@ -24,23 +24,6 @@ document.addEventListener('click',function(e){
   var d=e.target.closest('[data-dl]');if(d&&!d.classList.contains('done'))flash(d,'Downloading');
 });
 
-/* left menu: drawer on narrow screens, and it follows the scroll on the home page */
-(function(){var side=$('#side'),b=$('#menu'),scrim=$('#scrim');if(!side||!b)return;
-  function set(o){document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}
-  function isOpen(){return document.body.classList.contains('menu-open')}
-  b.addEventListener('click',function(){set(!isOpen())});
-  scrim.addEventListener('click',function(){set(false)});
-  side.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){set(false);b.focus()}});
-  if(!$('#home'))return;
-  var marks=$$('#autopilots,.sec,#paths,#workflows,#why,#how,#browse,#list,#scout,#install,#how-we-rank'),cur=null,wait=false;
-  var alias={list:'browse'};
-  function paint(){wait=false;var id='';marks.forEach(function(m){if(!m.hidden&&m.getBoundingClientRect().top<=innerHeight*.4)id=m.id});
-    id=alias[id]||id;if(id===cur)return;cur=id;
-    $$('a[data-nav]',side).forEach(function(a){if(id&&a.getAttribute('data-nav')===id){a.setAttribute('aria-current','location');
-      var r=a.getBoundingClientRect(),s=side.getBoundingClientRect();if(r.height&&(r.top<s.top||r.bottom>s.bottom))side.scrollTop+=r.top-s.top-s.height/2}else a.removeAttribute('aria-current')})}
-  addEventListener('scroll',function(){if(!wait){wait=true;requestAnimationFrame(paint)}},{passive:true});paint()})();
-
 /* a link into a folded block opens it */
 function unfold(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(!t)return;var d=t.querySelector('details.fold')||t.closest('details');if(d&&!d.open){d.open=true;t.scrollIntoView({behavior:'instant'})}}
 addEventListener('hashchange',unfold);unfold();
@@ -56,12 +39,19 @@ addEventListener('hashchange',unfold);unfold();
     document.body.setAttribute('data-view',view);document.body.classList.toggle('in-area',!!area);
     $$('#rgrid .sec').forEach(function(s){s.classList.toggle('on',s.id===area)});
     $$('.views a').forEach(function(a){if(a.getAttribute('data-view')===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-    if(h&&h!=='list')scrollTo({top:0,behavior:'instant'})}
-  addEventListener('hashchange',function(){if(q.value){q.value='';q.dispatchEvent(new Event('input'))}route()});route();
+    var fold=t&&t.querySelector('details.fold');
+    if(fold){fold.open=true;t.scrollIntoView({behavior:'instant'})}else if(h&&h!=='list')scrollTo({top:0,behavior:'instant'});
+    q.placeholder=view==='skills'?'Search the single skills':'What job do you want done?'}
+  /* the "also in single skills" link keeps the search; every other move starts clean */
+  var keep=false;
+  function clear(){if(q.value){q.value='';q.dispatchEvent(new Event('input'))}}
+  $('#also').addEventListener('click',function(e){if(e.target.closest('a'))keep=true});
+  addEventListener('hashchange',function(){if(!keep)clear();keep=false;route()});route();
+  $$('.views a').forEach(function(a){a.addEventListener('click',function(){if(a.hash===location.hash)clear()})});
   q.addEventListener('input',function(){document.body.classList.toggle('searching',!!q.value.trim())});
   $$('#rgrid .sec').forEach(function(s){var a=document.createElement('a');a.className='back';a.href='#autopilots';a.textContent='← All areas';s.insertBefore(a,s.firstChild)});
 
-  var dlg=document.createElement('dialog');dlg.className='start';document.body.appendChild(dlg);
+  var dlg=document.createElement('dialog');dlg.className='startbox';document.body.appendChild(dlg);
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function open(row){var a=$('h3 a',row),text=$('[data-copy]',row).getAttribute('data-copy'),gets=$('.gets',row).textContent.replace(/^You get:\s*/,'');
     dlg.innerHTML='<form method="dialog"><button class="x" aria-label="Close">×</button></form><h2>'+esc(a.firstChild.textContent)+'</h2><p>'+esc($('.one',row).textContent)+'</p>'+
@@ -116,12 +106,13 @@ function apply(){
   if(mb){mb.hidden=n<=state.lim;mb.textContent='Show '+Math.min(PAGE,n-state.lim)+' more ('+(n-state.lim)+' left)'}
   $('#count').textContent=(n>shown?'Showing '+shown+' of '+n:n)+' skill'+(n===1?'':'s');
   $('#empty').hidden=n!==0;
-  var t=$('#listtitle');t.textContent=state.q?'Results for “'+state.q+'”':state.v?(vt[state.v]||'Skills'):state.g?$('.pill[data-g="'+state.g+'"]').textContent:'All skills';
+  var al=$('#also');al.hidden=!state.q||!n;al.innerHTML='Also '+n+' single skill'+(n===1?'':'s')+' for \u201c'+esc(state.q)+'\u201d. <a href="#browse">See '+(n===1?'it':'them')+'</a>';
+  var t=$('#listtitle');t.textContent=state.q?'Results for “'+state.q+'”':state.v?(vt[state.v]||'Skills'):state.g?$('.pill[data-g="'+state.g+'"]').getAttribute('data-name'):'All skills';
 }
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function stars(n){return n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':String(n)}
 function build(s){var a=document.createElement('article');a.className='sk';
-  a.innerHTML=(s.new?'<span class="ribbon">New this week</span>':'')+'<h3><a href="skills/'+esc(s.slug)+'/">'+esc(s.name)+'</a></h3><p>'+esc(s.summary)+'</p><div class="meta"><span class="tag">'+esc(s.vtitle)+'</span><span class="rank">#'+s.rank+' \u00b7 '+s.score+'</span><span>'+esc(s.repo)+' \u2605 '+stars(s.stars)+'</span><span>'+esc(s.lic||'see source')+'</span></div><a class="btn" href="skills/'+esc(s.slug)+'/#get">Get this skill</a>';return a}
+  a.innerHTML=(s.new?'<span class="ribbon">New this week</span>':'')+'<h3><a href="skills/'+esc(s.slug)+'/">'+esc(s.name)+'</a></h3><p>'+esc(s.summary)+'</p><div class="meta"><span class="tag">'+esc(s.vtitle)+'</span><span class="rank">Score '+s.score+'</span><span>'+esc(s.repo)+' \u2605 '+stars(s.stars)+'</span><span>'+esc(s.lic||'see source')+'</span></div><a class="btn ghost" href="skills/'+esc(s.slug)+'/#get">Get this skill</a>';return a}
 fetch('skills.json').then(function(r){return r.json()}).then(function(d){data=d;
   var f=document.createDocumentFragment();for(var i=cards.length;i<data.length;i++){var el=build(data[i]);f.appendChild(el);cards.push(el)}grid.appendChild(f);
   prep();if(tg&&$('.pill[data-g="'+tg[1]+'"]')){state.g=tg[1];sync();apply();$('#list').scrollIntoView({behavior:'instant'})}else apply()});
@@ -129,8 +120,10 @@ fetch('skills.json').then(function(r){return r.json()}).then(function(d){data=d;
 var mo=$('#more');if(mo)mo.addEventListener('click',function(){state.lim+=PAGE;apply()});
 var rg=$('#rgrid');
 function autopilotFilter(){if(!rg)return;var qs=words(state.q).filter(function(w){return !STOP[w]}),shown=0;
-  $$('.rc',rg).forEach(function(c){var t=c.getAttribute('data-t'),ok=qs.every(function(w){if(t.indexOf(w)>-1)return true;var al=(SYN[w]||'').split(' ').filter(Boolean);return al.some(function(x){return t.indexOf(x)>-1})});if(qs.length&&c.hasAttribute('data-dup'))ok=false;c.hidden=!ok;if(ok)shown++});
-  $$('.sec',rg).forEach(function(s){s.hidden=qs.length>0&&!$$('.rc',s).some(function(c){return !c.hidden})});
+  $$('.rc',rg).forEach(function(c){var t=c.getAttribute('data-t'),ok=qs.every(function(w){if(t.indexOf(w)>-1)return true;var al=(SYN[w]||'').split(' ').filter(Boolean);return al.some(function(x){return t.indexOf(x)>-1})});if(qs.length&&c.hasAttribute('data-dup'))ok=false;c.hidden=!ok;if(ok)shown++;
+    var ti=$('h3',c).textContent.toLowerCase(),one=$('.one',c).textContent.toLowerCase();
+    c._s=ok?qs.reduce(function(n,w){return n+(ti.indexOf(w)>-1?9:one.indexOf(w)>-1?3:t.indexOf(w)>-1?1:0)},0):-1;c.style.order=qs.length?-c._s:''});
+  $$('.sec',rg).forEach(function(s){var top=Math.max.apply(null,$$('.rc',s).map(function(c){return c._s}));s.hidden=qs.length>0&&top<0;s.style.order=qs.length?-top:''});
   $$('[data-hide-search]').forEach(function(x){x.hidden=qs.length>0});
   var re=$('#rempty');if(re)re.hidden=shown!==0||!qs.length}
 var q=$('#q');q.addEventListener('input',function(){state.q=q.value.trim();autopilotFilter();$$('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});if(data)apply()});
@@ -142,13 +135,10 @@ function subs(){var box=$('#subs');box.innerHTML='';if(!state.g||!data){box.hidd
   var all=document.createElement('button');all.type='button';all.className='pill';all.textContent='Everything';all.setAttribute('aria-pressed',!state.v);all.onclick=function(){state.v='';sync();apply()};box.appendChild(all);
   list.forEach(function(v){var p=document.createElement('button');p.type='button';p.className='pill';p.textContent=vt[v];p.setAttribute('aria-pressed',state.v===v);p.onclick=function(){state.v=state.v===v?'':v;sync();apply()};box.appendChild(p)});
   box.hidden=false}
-function sync(){$$('.pill[data-g]').forEach(function(p){p.setAttribute('aria-pressed',p.getAttribute('data-g')===state.g)});$$('.tile').forEach(function(t){t.setAttribute('aria-pressed',t.getAttribute('data-g')===state.g)});subs()}
+function sync(){$$('.pill[data-g]').forEach(function(p){p.setAttribute('aria-pressed',p.getAttribute('data-g')===state.g)});subs()}
 function pickG(g,scroll){state.g=state.g===g&&g?'':g;state.v='';if(g){state.q='';q.value='';$$('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')})}sync();apply();if(scroll)$('#list').scrollIntoView()}
 $$('.pill[data-g]').forEach(function(p){p.addEventListener('click',function(){pickG(p.getAttribute('data-g'),false)})});
-/* skill topics in the left menu: filter in place on the home page, or arrive with ?g= from another page */
-$$('a[data-topic]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();state.g='';if(data)pickG(a.getAttribute('data-topic'),true);else location.href=a.href})});
 var tg=/[?&]g=([a-z]+)/.exec(location.search);
-$$('.tile').forEach(function(t){t.addEventListener('click',function(){state.g='';pickG(t.getAttribute('data-g'),true)})});
 
 /* path progress is saved in this browser only */
 (function(){var KEY='sw-paths';function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}

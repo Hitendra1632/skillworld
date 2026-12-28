@@ -38,3 +38,8 @@ kbd{font:600 1rem Inter,system-ui,sans-serif;background:var(--tint);border:1px s
 .replay li.wait{visibility:hidden}
 .support td,.support th{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
 .dev{margin-top:32px}
+.start h1+.lead{margin-top:10px}
+.gocta{margin:22px 0 26px}
+/* previews are a taste of each file: same height, fading out where the file goes on */
+.previews figure{max-height:250px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.previews figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.previews em{margin:0;font-size:.8rem;font-weight:500}

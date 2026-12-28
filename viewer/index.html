@@ -3,19 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; font-src 'self'">
 <title>Watch an autopilot work</title>
+<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <style>
 :root{--bg:#f7f8fa;--surface:#fff;--ink:#0f1218;--mut:#5b6472;--line:#e3e6eb;--acc:#cf3f1a;--acc-fg:#c0370f;--ok:#1f7a45;--warn:#8a5a00;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--surface:#171b22;--ink:#eef1f5;--mut:#9aa4b2;--line:#262c36;--acc:#ff7a59;--acc-fg:#ff7a59;--ok:#7ed39a;--warn:#ffc866;color-scheme:dark}}
+[data-theme=dark]{--bg:#0e1116;--surface:#171b22;--ink:#eef1f5;--mut:#9aa4b2;--line:#262c36;--acc:#ff7a59;--acc-fg:#ff7a59;--ok:#7ed39a;--warn:#ffc866;color-scheme:dark}
+/* the site's fonts when this page is on the site; a local copy falls back to the system ones */
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:920px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 8px}
+.home{display:inline-block;margin:0 0 22px;font-weight:600}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 10px}h2{font-size:1.4rem;margin:32px 0 10px}
 p.note{color:var(--mut);margin:4px 0}
 button,label.pick{font:inherit;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-block}
 button:focus-visible,label.pick:focus-within,summary:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}#samples{display:flex;flex-wrap:wrap;gap:8px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:hover,label.pick:hover{border-color:var(--acc)}
+#pickers label.pick{background:none;border-color:transparent;color:var(--acc-fg);text-decoration:underline;text-underline-offset:3px}
 .plan{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .node{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
 .node b{display:block;font-size:.98rem}.node small{display:block;color:var(--mut)}
@@ -25,33 +33,35 @@ button:focus-visible,label.pick:focus-within,summary:focus-visible,input:focus-v
 @keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}}
 @media(prefers-reduced-motion:reduce){.node.running{animation:none}}
 .lane{border-top:1px dashed var(--line);margin-top:6px;padding-top:4px;font-size:.9rem}
-.now{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:1.1rem}
+.now{background:var(--surface);border:1.5px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:1.1rem}
 progress{width:100%;height:12px;accent-color:var(--acc)}
 ol.acts{padding-left:20px}ol.acts li{margin:4px 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.82rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
 .card ul{padding-left:20px;margin:6px 0}
-input[type=range]{width:100%}
+input[type=range]{width:100%;accent-color:var(--acc)}
 a{color:var(--acc-fg)}
-.msg{border:1.5px solid var(--warn);border-radius:10px;padding:10px 14px;margin:12px 0}
+.msg{border:1.5px solid var(--warn);border-radius:10px;padding:10px 14px;margin:12px 0}.msg.info{border:0;padding:0;color:var(--mut)}
+summary{cursor:pointer;font-weight:600;margin-top:20px}
 </style>
 </head>
 <body>
 <main>
+  <a class="home" id="home" href="https://hitendra1632.github.io/skillworld/">← skillworld</a>
   <h1>Watch an autopilot work</h1>
   <p class="note">An <b>autopilot</b> is a ready-made plan your AI follows. A <b>step</b> is one piece of it. A <b>skill</b> is what the AI knows how to do for that step. An <b>agent</b> is a helper doing a step.</p>
   <p class="note">This page only shows progress. You answer questions in your AI app.</p>
   <div class="tools" id="pickers">
-    <label class="pick">Open a log file <input type="file" id="file" accept=".jsonl,.json,.txt" style="position:absolute;opacity:0;width:1px"></label>
     <span id="samples"></span>
+    <label class="pick">Or open your own log file <input type="file" id="file" accept=".jsonl,.json,.txt" style="position:absolute;opacity:0;width:1px"></label>
   </div>
   <div class="msg" id="msg" role="alert" hidden></div>
   <div id="view" hidden>
     <h2 id="title"></h2>
+    <div id="replay"><label for="slide" class="note">Drag to move through the run</label><input type="range" id="slide" min="0" value="0"></div>
     <ol class="plan" id="plan" aria-label="The plan"></ol>
     <div class="now" id="now" role="status" aria-live="polite"></div>
     <p><progress id="bar" max="1" value="0" aria-label="Steps done"></progress><span class="note" id="count"></span></p>
-    <div id="replay"><label for="slide" class="note">Move through the run</label><input type="range" id="slide" min="0" value="0"></div>
     <section id="result" hidden></section>
     <details id="activity" open><summary>Activity</summary><ol class="acts" id="acts"></ol>
       <details><summary>Show technical details</summary><pre id="raw"></pre></details></details>
@@ -69,7 +79,7 @@ function el(tag,text,cls){var e=document.createElement(tag);if(text!==undefined&
 function str(v){return typeof v==='string'?v.slice(0,300):''}
 function slugOk(v){return typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,80}$/.test(v)}
 function skillLink(name){if(!slugOk(name))return el('small',str(name));var a=el('a',name);a.href=SITE+'skills/'+name+'/';a.rel='noopener';a.target='_blank';var s=el('small');s.appendChild(a);return s}
-function message(t){var m=$('msg');m.textContent=t||'';m.hidden=!t}
+function message(t,info){var m=$('msg');m.textContent=t||'';m.hidden=!t;m.className=info?'msg info':'msg'}
 function parse(text){
   var out=[],bad=0;
   String(text).split('\n').slice(0,MAXLINES).forEach(function(line){
@@ -91,8 +101,8 @@ function state(upto){
       case 'step.start':if(s){s.status='running';s.from=t}m.asking=null;break;
       case 'step.progress':if(s&&s.status==='waiting')s.status='running';if(e.message)m.latest=str(e.message);break;
       case 'agent.spawn':if(s){s.agents[str(e.agent)||'agent']=str(e.plain)||s.plain;if(s.status==='waiting')s.status='running'}break;
-      case 'ask':m.asking={step:s,question:str(e.question)};if(s)s.status='needs';break;
-      case 'answer':if(m.asking&&m.asking.step&&m.asking.step.status==='needs')m.asking.step.status='running';m.asking=null;break;
+      case 'ask':m.asking={step:s,question:str(e.question),was:s?s.status:''};if(s)s.status='needs';break;
+      case 'answer':if(m.asking&&m.asking.step&&m.asking.step.status==='needs')m.asking.step.status=/^(done|failed|skipped)$/.test(m.asking.was)?m.asking.was:'running';m.asking=null;break;
       case 'step.end':if(s){s.status=e.status==='failed'?'failed':e.status==='skipped'?'skipped':'done';s.to=t}break;
       case 'tool.request':m.tools.push({tool:str(e.tool),state:str(e.state),saves:str(e.saves)});break;
       case 'tool.connected':m.tools.push({tool:str(e.tool),state:'connected',saves:''});break;
@@ -175,12 +185,12 @@ function preview(m,card){
 }
 function draw(){
   var m=state(shown);$('view').hidden=false;
-  $('title').textContent=slugOk(m.slug)?m.slug.replace(/-/g,' '):'An autopilot run';
+  $('title').textContent=slugOk(m.slug)?(m.slug.charAt(0).toUpperCase()+m.slug.slice(1)).replace(/-/g,' '):'An autopilot run';
   var plan=$('plan');plan.textContent='';
   m.steps.forEach(function(s){
     var li=el('li',null,'node '+s.status);li.appendChild(el('b',s.plain));if(s.skill)li.appendChild(skillLink(s.skill));
-    var l=LABEL[s.status]||LABEL.waiting;li.appendChild(el('span',l[0]+' '+l[1]+(s.to&&seconds(s.from,s.to)?' · '+seconds(s.from,s.to):''),'st'));
-    Object.keys(s.agents).forEach(function(a){li.appendChild(el('div',a+': '+s.agents[a],'lane'))});
+    var l=LABEL[s.status]||LABEL.waiting;li.appendChild(el('span',l[0]+' '+l[1]+(s.to&&seconds(s.from,s.to)&&seconds(s.from,s.to)!=='0 s'?' · '+seconds(s.from,s.to):''),'st'));
+    Object.keys(s.agents).forEach(function(a){if(s.agents[a]!==s.plain)li.appendChild(el('div','Helper: '+s.agents[a],'lane'))});
     plan.appendChild(li);
   });
   $('now').textContent=sentence(m);
@@ -200,9 +210,10 @@ $('slide').addEventListener('input',function(){shown=Number(this.value);draw()})
 $('file').addEventListener('change',function(){var f=this.files[0];if(!f)return;if(f.size>5e6){message('That file is too large.');return}var r=new FileReader();r.onload=function(){load(r.result,'that file')};r.readAsText(f)});
 var q=new URLSearchParams(location.search),local=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 /* only the bundled samples can be named in the address */
-function sample(name){if(!SAMPLES.some(function(s){return s[0]===name}))return;fetch('samples/'+name+'.jsonl').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){load(t,'the sample');var n=$('msg');if(n.hidden){n.textContent='Sample run, made from made-up answers.';n.hidden=false}},function(){message('The sample could not be loaded.')})}
+function sample(name){if(!SAMPLES.some(function(s){return s[0]===name}))return;
+  Array.prototype.forEach.call($('samples').children,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===name)});fetch('samples/'+name+'.jsonl').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){load(t,'the sample');if($('msg').hidden)message('Sample run, made from made-up answers.',true)},function(){message('The sample could not be loaded.')})}
 if(q.get('live')==='1'&&local){
-  live=true;$('pickers').hidden=true;$('replay').hidden=true;var last='';
+  live=true;$('home').hidden=true;$('pickers').hidden=true;$('replay').hidden=true;var last='';
   (function poll(){
     fetch('events.jsonl',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
       if(t&&t!==last){last=t;var p=parse(t);events=p.events;shown=events.length;if(shown){message('');draw()}}
@@ -210,7 +221,7 @@ if(q.get('live')==='1'&&local){
     }).catch(function(){message('The local viewer stopped. Start it again from your AI app.')}).then(function(){return fetch('autopilot-run.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){run=j;if(shown)draw()}}).catch(function(){})}).then(function(){setTimeout(poll,1000)});
   })();
 }else{
-  SAMPLES.forEach(function(s){var b=el('button','Sample run: '+s[1]);b.type='button';b.onclick=function(){sample(s[0])};$('samples').appendChild(b);$('samples').appendChild(document.createTextNode(' '))});
+  SAMPLES.forEach(function(s){var b=el('button',s[1]);b.type='button';b.setAttribute('data-s',s[0]);b.onclick=function(){sample(s[0])};$('samples').appendChild(b)});
   sample(q.get('sample')||SAMPLES[0][0]);
 }
 })();

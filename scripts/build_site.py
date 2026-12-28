@@ -73,7 +73,6 @@ I_DL = svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>')
 I_COPY = svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>')
 I_SEARCH = svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')
 I_MOON = svg('<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>')
-I_MENU = svg('<path d="M4 7h16M4 12h16M4 17h16"/>')
 I_SUN = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>')
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 6l2.6 7.4L26 16l-7.4 2.6L16 26l-2.6-7.4L6 16l7.4-2.6z" fill="#fff"/></svg>'
 
@@ -138,43 +137,24 @@ def fonts_html(root):
             f'<link rel="preload" href="{root}fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>'
             f'<link rel="preload" href="{root}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>')
 FOOT = ""
-SIDE = {"secs": [], "sec_of": {}, "flows": [], "count": 0, "new": {}, "newtopics": set()}   # left menu contents, filled by main() before any page is written
 PRERENDER = 24   # cards in the HTML; the rest are added from skills.json by app.js (keeps the DOM small)
 
-def side_menu(root, path):
-    """The left menu (a slide-out drawer on narrow screens). `path` marks where the reader is; on the home page app.js follows the scroll instead."""
-    part = path.split("/")
-    cur = ""
-    if part[0] == "autopilots" and len(part) > 1: cur = "s-" + SIDE["sec_of"].get(part[1], part[1])
-    elif part[0] == "workflows" and len(part) > 1: cur = "w-" + part[1]
-    elif part[0] == "skills": cur = "browse"
-    def mark(key):
-        n = SIDE["new"].get(key[2:]) if key.startswith("s-") else (key in SIDE["newtopics"])
-        return f' <em class="navnew">{"New" if n is True else f"{n} new"}</em>' if n else ""
-    def a(href, label, key="", extra=""):
-        on = ' aria-current="page"' if key and key == cur else ""
-        return f'<a href="{href}" data-nav="{key}"{extra}{on}>{E(label)}{mark(key)}</a>'
-    ico = {"Autopilots": '<path d="M13 3L5 13h5l-1 8 8-10h-5z"/>', "Workflows": '<rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h7.5v7"/>',
-           "Skills by topic": '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>', "Install": '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', "How we rank": '<path d="M5 20V11M12 20V4M19 20v-6"/>'}
-    def group(label, items, is_open):
-        return f'<details{" open" if is_open else ""}><summary>{svg(ico[label])}<span>{E(label)}</span></summary><div class="sub">{items}</div></details>'
-    def top(href, label, key):
-        return a(href, label, key).replace('>' + E(label) + '</a>', ' class="top-link">' + svg(ico[label]) + f'<span>{E(label)}</span></a>')
-    autos = "".join(a(f'{root}browse.html#s-{sid}', t, f's-{sid}') for sid, t in SIDE["secs"])
-    flows = a(f'{root}browse.html#workflows', "All workflows", "workflows") + "".join(a(f'{root}workflows/{s}/', t, f'w-{s}') for s, t in SIDE["flows"])
-    topics = a(f'{root}browse.html#browse', "All skills", "browse") + "".join(f'<a href="{root}browse.html?g={g[0]}#list" data-nav="" data-topic="{g[0]}">{E(g[1])}{mark("g-" + g[0])}</a>' for g in GROUPS)
-    return (f'<nav class="side" id="side" aria-label="Main">'
-            + f'<a class="top-link" href="{root}browse.html#autopilots" data-nav="autopilots">{svg(ico["Autopilots"])}<span>Autopilots</span><b>{SIDE["count"]}</b></a><div class="sub">{autos}</div>'
-            + group("Workflows", flows, cur.startswith("w-"))
-            + group("Skills by topic", topics, cur == "browse")
-            + '<hr>' + top(f'{root}browse.html#install', "Install", "install") + top(f'{root}browse.html#how-we-rank', "How we rank", "how-we-rank")
-            + '</nav><div class="scrim" id="scrim"></div>')
+VIEWS = [("autopilots", "jobs", "Jobs"), ("workflows", "workflows", "Workflows"), ("browse", "skills", "Single skills"), ("install", "help", "Install and help")]
+
+def views_nav(root, path):
+    """The same tabs on every page but the Start flow. On browse.html app.js marks the open one; elsewhere the page's folder does."""
+    here = {"autopilots": "jobs", "workflows": "workflows", "skills": "skills"}.get(path.split("/")[0], "")
+    base = "" if path == "browse.html" else f"{root}browse.html"
+    links = ""
+    for h, v, label in VIEWS:
+        on = ' aria-current="true"' if v == here else ""
+        links += f'<a href="{base}#{h}" data-view="{v}"{on}>{label}</a>'
+    return f'<nav class="views" aria-label="Main">{links}</nav>'
 
 def page(title, desc, body, root, path, bare=False):
     canon = f"{BASE}/{path}"
-    nav = (f'<header class="top"><div class="wrap"><button id="menu" class="iconbtn" aria-label="Open menu" aria-expanded="false" aria-controls="side" type="button">{I_MENU}</button>'
-           f'<a class="logo" href="{root or "./"}">{LOGO} skillworld</a><div class="nav"><a href="{REPO}">GitHub</a><button id="theme" class="iconbtn" aria-label="Toggle dark mode" type="button">'
-           f'<span class="moon">{I_MOON}</span><span class="sun">{I_SUN}</span></button></div></div></header>' + side_menu(root, path))
+    nav = (f'<header class="top"><div class="wrap"><a class="logo" href="{root or "./"}">{LOGO} skillworld</a><div class="nav"><a href="{REPO}">GitHub</a><button id="theme" class="iconbtn" aria-label="Toggle dark mode" type="button">'
+           f'<span class="moon">{I_MOON}</span><span class="sun">{I_SUN}</span></button></div></div></header>' + views_nav(root, path))
     foot = (f'<footer><div class="wrap"><div class="cols"><div><a class="logo" href="{root or "./"}">{LOGO} skillworld</a>'
             f'<p>Free autopilots that get a whole job done in Claude, built from the best open-source Agent Skills.</p>'
             f'<p>Each skill keeps its original licence, and the credit goes to its authors. We curate; we do not claim ownership.</p></div>'
@@ -216,7 +196,7 @@ def install_block(s=None, packs=(), bundle_info=(), root=""):
                   'or <code>.claude/skills/</code> inside one project. Restart Claude Code and it is ready.</p></details>')
         win = cmd(f"irm {BASE}/install.ps1 -OutFile install.ps1; .\\install.ps1 {s['slug']}") if s["zip"] else ""
     else:
-        app_first = '<p>Find a skill above, open it, and press <b>Download .zip</b>. Do not unzip the file; Claude wants it as it is.</p>'
+        app_first = '<p>Open a skill under <a href="#browse">Single skills</a> and press <b>Download .zip</b>. Do not unzip the file; Claude wants it as it is.</p>'
         code1 = cmd(sh + "--autopilot launch-a-product") + '<p class="note">Or install a single skill:</p>' + cmd(sh + "<skill-name>")
         manual = ('<details class="more"><summary>Prefer to do it by hand?</summary><p>Unzip a skill into <code>~/.claude/skills/</code> (every project) or '
                   '<code>.claude/skills/</code> inside one project. Restart Claude Code and it is ready.</p></details>')
@@ -313,7 +293,7 @@ def section_get(sid, rs, root):
     names = {s[0]: s[1] for s in SECTIONS}
     parts = [c for c in names if c == sid or any(r.get("category") == c for r in rs)]  # a merged section can hold two runs
     runs = [c for c in parts if os.path.exists(os.path.join(ROOT, "orchestrations", f"{c}-end-to-end", "orchestration.json"))]
-    e2e = "".join(f'<a class="btn ghost" href="{root}workflows/{c}-end-to-end/">{E("Run it end to end" if len(runs) == 1 else "Run end to end: " + names[c].lower())}</a>' for c in runs)
+    e2e = "".join(f'<a class="btn ghost" href="{root}workflows/{c}-end-to-end/">{E("Run them as one workflow" if len(runs) == 1 else "Run end to end: " + names[c].lower())}</a>' for c in runs)
     return (f'<div class="secget"><a class="btn" data-dl href="{root}downloads/sections/{sid}.zip" download>{I_DL}<span>Download all {n} autopilots</span></a>{e2e}'
             f'<span>One plugin file. In Claude: Plugins, Add, Upload plugin.</span></div>')
 
@@ -357,9 +337,13 @@ SECTIONS = [("start-and-validate", "Start and validate", "Test an idea before yo
 
 
 STAGES = [("start", "Start and grow a business", ["start-and-validate", "launch-and-sell", "market-and-grow"]),
-          ("build", "Build a product", ["build-software", "run-in-production", "everyday-life", "design-and-brand"]),
+          ("build", "Build a product", ["build-software", "run-in-production", "design-and-brand"]),
           ("career", "Your career and study", ["get-hired", "study-and-teach"]),
-          ("work", "Everyday work", ["work-with-data", "write-and-publish", "data-and-ml"])]
+          ("work", "Everyday life and work", ["everyday-life", "work-with-data", "write-and-publish", "data-and-ml"])]
+
+def count(n, word):
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
 
 def area_picker(secs):
     """Step 1 of the browse page: the areas, grouped by what a person is trying to do. A section missing from STAGES joins the last group."""
@@ -368,7 +352,7 @@ def area_picker(secs):
     out = ""
     for key, label, ids in STAGES:
         ids = [x for x in ids if x in by] + ([x for x in by if x not in placed] if key == STAGES[-1][0] else [])
-        cards = "".join(f'<a class="area" href="#s-{x}"><b>{E(by[x][0])}</b><small>{E(by[x][1].split(". ")[0].rstrip("."))}</small><span>{len(by[x][2])} jobs</span></a>' for x in ids)
+        cards = "".join(f'<a class="area" href="#s-{x}"><b>{E(by[x][0])}</b><small>{E(by[x][1].split(". ")[0].rstrip("."))}</small><span>{count(len(by[x][2]), "job")}</span></a>' for x in ids)
         out += f'<div class="ag ag-{key}"><h3>{label}</h3><div>{cards}</div></div>'
     return f'<div class="areas" data-hide-search><h2>What are you working on?</h2>{out}</div>'
 
@@ -378,7 +362,7 @@ def plan_sections(autopilots):
     ids = [s[0] for s in SECTIONS]; info = {s[0]: s for s in SECTIONS}
     cnt = {i: sum(1 for r in autopilots if r.get("category") == i) for i in ids}
     target = {i: i for i in ids}
-    pref = {"get-hired": "study-and-teach", "everyday-life": "study-and-teach", "design-and-brand": "write-and-publish"}
+    pref = {"ship-mobile-apps": "build-software", "get-hired": "study-and-teach", "everyday-life": "study-and-teach", "design-and-brand": "write-and-publish"}
     keep = set(pref.values())
     for k, sid in enumerate(ids):
         if 0 < cnt[sid] < 3 and sid not in keep:
@@ -397,6 +381,9 @@ def plan_sections(autopilots):
         # three or more merged names would fill the left menu, so they share one short label
         title = "Specialist fields" if len(parts) > 2 else info[parts[0]][1] + "".join(", " + info[p][1][0].lower() + info[p][1][1:] for p in parts[1:])
         helptxt = " ".join(info[p][2] for p in parts)
+        if len(parts) > 2:  # the short label says nothing about what is inside, so the help line does
+            names = [info[p][1] if p == parts[0] else info[p][1][0].lower() + info[p][1][1:] for p in parts]
+            helptxt = ", ".join(names[:-1]) + " and " + names[-1] + "."
         out.append((sid, title, helptxt, [r for r in autopilots if target.get(r.get("category")) == sid]))
     return out, target
 
@@ -452,6 +439,9 @@ def flow_install(f, root):
     tabs = (f'<div class="tabs" role="tablist" aria-label="Install method"><button class="tab" role="tab" id="t1-{uid}" aria-selected="true" aria-controls="p1-{uid}" type="button">Claude app</button>'
             f'<button class="tab" role="tab" id="t2-{uid}" aria-selected="false" tabindex="-1" aria-controls="p2-{uid}" type="button">Claude Code</button></div>')
     return tabs + app + code
+
+
+GATE_KEY = '<p class="note"><span class="gk" aria-hidden="true">◇</span> You decide before it goes on.</p>'
 
 
 def timeline(f):
@@ -556,7 +546,7 @@ def different_section():
 def flow_card(f, root=""):
     text = " ".join([f["title"], f["one_liner"], f["audience"], " ".join(f["autopilots"]), " ".join(s["title"] for s in f["stages"])]).lower()
     return (f'<article class="rc fc" data-t="{E(text)}"><span class="aud" data-aud="{E(f["audience"])}">{E(f["audience"])}</span><h3><a href="{root}workflows/{f["slug"]}/">{E(f["title"])}</a></h3><p>{E(f["one_liner"])}</p>'
-            f'{timeline(f)}<div class="rmeta"><span>{len(f["stages"])} stages</span><span>{len(f["autopilots"])} autopilots</span><span>{E(f["duration"])}</span><span>Free</span></div>'
+            f'{timeline(f)}<div class="rmeta"><span>{count(len(f["stages"]), "stage")}</span><span>{count(len(f["autopilots"]), "autopilot")}</span><span>{E(f["duration"])}</span></div>'
             f'<a class="btn" href="{root}workflows/{f["slug"]}/#get">Get this workflow</a></article>')
 
 
@@ -902,17 +892,12 @@ def main():
         s = r["s"]
         ribbon = '<span class="ribbon">New this week</span>' if r["new"] else ""
         return (f'<article class="sk">{ribbon}<h3><a href="skills/{r["slug"]}/">{E(r["name"])}</a></h3><p>{E(r["summary"])}</p>'
-                f'<div class="meta"><span class="tag">{E(r["vtitle"])}</span><span class="rank">#{r["rank"]} · {r["score"]:g}</span>'
+                f'<div class="meta"><span class="tag">{E(r["vtitle"])}</span><span class="rank">Score {r["score"]:g}</span>'
                 f'<span>{E(s["repo"])} ★ {stars_fmt(s["stars"])}</span><span>{E(s["license"] or "see source")}</span></div>'
-                f'<a class="btn" href="skills/{r["slug"]}/#get">Get this skill</a></article>')
-    tiles = ""
-    for gk, gt, gb, gv, gi in GROUPS:
-        rs = [r for r in recs if r["v"] in gv]
-        if not rs: continue
-        tiles += (f'<button class="tile" type="button" data-g="{gk}" aria-pressed="false"><div class="ti">{svg(gi)}<span class="n">{len(rs)}</span></div>'
-                  f'<b>{E(gt)}</b><small>{E(gb)}</small></button>')
+                f'<a class="btn ghost" href="skills/{r["slug"]}/#get">Get this skill</a></article>')
     pills = '<button class="pill" type="button" data-g="" aria-pressed="true">All</button>' + "".join(
-        f'<button class="pill" type="button" data-g="{g[0]}" aria-pressed="false">{E(g[1])}</button>' for g in GROUPS)
+        f'<button class="pill" type="button" data-g="{g[0]}" data-name="{E(g[1])}" aria-pressed="false">{E(g[1])} <b>{sum(1 for r in recs if r["v"] in g[3])}</b></button>'
+        for g in GROUPS if any(r["v"] in g[3] for r in recs))
     nz = sum(1 for r in recs if r["zip"])
     news_h, news_items = changelog[0] if changelog else (today, [])
     grab = lambda it: re.search(r"`([^`]+)`", it).group(1).split("::")[-1]
@@ -939,12 +924,8 @@ def main():
         for rc in autopilots:  # also_in: show in a second section too (hidden duplicates in search)
             if rc not in rs and sec_of.get(rc.get("also_in", [None])[0] if rc.get("also_in") else None) == sid:
                 cards += autopilot_card(rc, "", dup=True, today=today)
-        rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a><span class="seccount">{len(rs)}</span></h3><p class="sechelp">{E(helptxt)}</p>{journey(sid, sec_of, built, "")}{section_get(sid, rs, "")}<div class="rgrid">{cards}</div></section>'
+        rsections += f'<section class="sec" id="s-{sid}"><h3 class="sech"><a href="autopilots/{sid}/">{E(title)}</a><span class="seccount">{len(rs)}</span></h3><p class="sechelp">{E(helptxt)}</p>{journey(sid, sec_of, built, "")}<div class="rgrid">{cards}</div>{section_get(sid, rs, "")}</section>'
     PROMPTS.update({r["slug"]: portable_prompt(r) for r in autopilots})
-    SIDE.update(secs=[(sid, t) for sid, t, _, _ in secs], sec_of={r["slug"]: sec_of.get(r.get("category"), "") for r in autopilots},
-                flows=[(f["slug"], f["title"]) for f in flows if not f["slug"].endswith("-end-to-end")], count=len(autopilots))
-    SIDE["new"] = {sid: sum(1 for r in rs if is_new(r, today)) for sid, _, _, rs in secs}
-    SIDE["newtopics"] = {"g-" + g[0] for g in GROUPS if any(r["new"] and r["v"] in g[3] and r["seen"] and (dt.date.fromisoformat(today) - dt.date.fromisoformat(r["seen"])).days <= 1 for r in recs)}
     feat = [r for r in autopilots if r.get("featured")][:4]
     start_h = (f'<div class="strip" data-hide-search><h3>Start here</h3><p class="note">Four to try first.</p><div class="minis">{"".join(mini(r) for r in feat)}</div></div>' if feat else "")
     pop = popular(autopilots)
@@ -955,36 +936,36 @@ def main():
     fcards = "".join(flow_card(f) for f in flows)
     drift = "".join(f'<span><i></i>{E(o)}</span>' for o in ["pitch-deck.pptx", "launch-plan.md", "board-deck.pptx", "investor-update.pdf", "audit.md", "proposal.docx"][:6])
     chips = "".join(f'<button class="chip" type="button" aria-pressed="false">{E(t)}</button>' for t in ["Launch a product", "Investor update", "Win a client", "SEO audit", "Research paper"])
-    home = f'''<nav class="views" aria-label="Browse"><a href="#autopilots" data-view="jobs">Jobs</a><a href="#workflows" data-view="workflows">Workflows</a><a href="#browse" data-view="skills">Single skills</a><a href="#install" data-view="help">Install and help</a></nav>
-<section class="hero" id="home"><div class="wrap"><h1>Pick a job. <em>AI does it with you.</em></h1>
+    home = f'''<section class="hero" id="home"><div class="wrap"><h1>Pick a job. <em>AI does it with you.</em></h1>
 <div class="search" role="search">{I_SEARCH}<input id="q" type="search" placeholder="What job do you want done?" aria-label="Search autopilots and skills" autocomplete="off"></div></div></section>
-<section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><h2 class="vh">Autopilots</h2>{SP.switching_line()}
+<section id="autopilots" class="tight"><span id="recipes"></span><div class="wrap"><h2 class="vh">Autopilots</h2>
 <p class="lead">Press <b>Copy</b> and paste into Claude or another AI that can open links. Nothing to install.</p>
 {area_picker(secs)}
+<p class="also" id="also" hidden></p>
 <div id="rgrid">{rsections}</div>
 {paths_h}
-<div class="empty" id="rempty" hidden>No autopilot for that yet. <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a>, or look at the single skills <a href="#list">further down</a>.</div>
-<p class="note" style="margin-top:22px">Missing a job? <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a>.</p></div></section>
-<section id="workflows"><div class="wrap"><p class="eyebrow">Workflows</p><h2>Running something bigger? Take a whole workflow.</h2>
+<div class="empty" id="rempty" hidden>No ready-made job for that yet. Try a simpler word, or <a href="{REPO}/issues/new?template=request-an-autopilot.yml">request an autopilot</a>.</div>
+<div class="after" data-hide-search><p class="note">Missing a job? <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a>.</p>{SP.switching_line()}</div></div></section>
+<section id="workflows"><div class="wrap"><h2>Running something bigger? Take a whole workflow.</h2>
 <p class="lead">An autopilot does one job. A workflow runs the whole system: autopilots and skills in stages, with decisions you make, progress it saves, and a weekly or monthly rhythm where it fits.</p>
-<div class="levels" aria-label="Skill, Autopilot, Workflow"><div><b>Skill</b><span>One ability</span></div><i>→</i><div><b>Autopilot</b><span>One job</span></div><i>→</i><div class="on"><b>Workflow</b><span>The whole system</span></div></div>
 <div class="rgrid">{fcards}</div></div></section>
-<section id="why"><div class="wrap"><details class="fold"><summary>Why autopilots</summary><p class="eyebrow">Why autopilots</p><h2>A skill is a tool. An autopilot is the finished job.</h2>
+<section id="install"><div class="wrap"><div class="install"><h2>Add an autopilot or a single skill.</h2><p class="lead">You only need this to keep one for next time. To try a job once, open <a href="#autopilots">Jobs</a> and press Start.</p>{install_block(None, packs, bundle_info)}</div></div></section>
+<section id="why"><div class="wrap"><details class="fold"><summary>Why autopilots</summary><h2>A skill is a tool. An autopilot is the finished job.</h2>
 <p class="lead">Most people do not want a skill. They want the pitch deck, the audit, the proposal. An autopilot is built around that result.</p>
 <div class="vs"><div class="vs-a"><h3>Loose skills</h3><ul><li>Hundreds to choose from, and you have to know which</li><li>Each one does a small piece of the job</li><li>You work out the order and what to hand over between them</li><li>Results end up scattered across chats</li><li>You only find a missing step when something breaks</li></ul></div>
 <div class="vs-b"><h3>An autopilot</h3><ul><li>You pick the job, not the tools</li><li>Skills chosen and ordered for you</li><li>Handoffs worked out, with checkpoints where you approve</li><li>Everything saved as files in one folder</li><li>A real worked example you can read before you start</li></ul></div></div></details></div></section>
-<section id="how"><div class="wrap"><details class="fold"><summary>How autopilots work</summary><p class="eyebrow">How autopilots work</p><h2>Pick one. Connect what you like. A judge checks it.</h2>
+<section id="how"><div class="wrap"><details class="fold"><summary>How autopilots work</summary><h2>Pick one. Connect what you like. A judge checks it.</h2>
 <p class="lead">No agent to build and nothing to configure. Claude does the work, a separate checker decides if it is done, and every failure makes the autopilot better.</p>
 <div class="steps"><div class="step"><div class="art" aria-hidden="true"><div class="mock-search">{svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 16)} /autopilot brand-kit<b></b></div></div><h3>Pick one</h3><p>Choose the job, add the autopilot once, then paste its start line. It asks what you can connect (optional), so it uses your real data.</p></div>
 <div class="step"><div class="art" aria-hidden="true"><div class="mock-tog">judge <i></i></div></div><h3>It runs, a judge checks it</h3><p>Claude runs the skills in order and saves your files. A separate judge tests every “done when” check with evidence, and reruns what fails.</p></div>
 <div class="step"><div class="art" aria-hidden="true"><div class="mock-dl">{svg('<path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/>')}</div></div><h3>Failures make it better</h3><p>If a check still fails, you can send a private-by-default report. Three or more of the same failure open a proposed fix, and the owner approves every change.</p></div></div></details></div></section>
-<section id="browse"><div class="wrap"><h2>Or browse all {len(recs)} single skills.</h2><p class="lead">Every autopilot is made of these. Add one on its own if you only need a single job done.</p><div class="tiles">{tiles}</div></div></section>
-<section id="list" class="tight"><div class="wrap"><h2 id="listtitle">All skills</h2>
+<section id="browse"><div class="wrap"><h2>All {len(recs)} single skills.</h2><p class="lead">Every autopilot is made of these. Add one on its own if you only need a single job done.</p></div></section>
+<section id="list" class="tight"><div class="wrap"><h2 class="vh" id="listtitle">All skills</h2>
 <div class="pills" id="pills" role="group" aria-label="Category">{pills}</div><div class="pills sub" id="subs" role="group" aria-label="Sub-category" hidden></div>
 <div class="count" id="count" aria-live="polite">{len(recs)} skills</div>
 <div class="grid" id="grid">{"".join(card(r) for r in recs[:PRERENDER])}</div><div class="morewrap"><button class="btn ghost" id="more" type="button" hidden>Show more</button></div><div class="empty" id="empty" hidden>No skill matches that yet. Try a simpler word, or <a href="{REPO}/issues/new?template=suggest-a-repo.md">suggest a repo</a>.</div></div></section>
 {yours_section()}
-<section id="scout"><div class="wrap"><details class="fold"><summary>Skill Scout: the right autopilot when you need it</summary><div class="scoutbox"><div><p class="eyebrow">Skill Scout</p><h2>Get the right autopilot, right when you need it.</h2>
+<section id="scout"><div class="wrap"><details class="fold"><summary>Skill Scout: the right autopilot when you need it</summary><div class="scoutbox"><div><h2>Get the right autopilot, right when you need it.</h2>
 <p class="lead">A tiny free skill that notices when you start a big job an autopilot already covers, and offers it once. It never pushes, and it installs only after you say yes.</p>
 <div class="cta" style="justify-content:flex-start;margin-top:22px"><a class="btn" data-dl href="downloads/skill-scout.zip" download>{I_DL}<span>Download Skill Scout</span></a></div></div>
 <div class="demo" aria-hidden="true"><div class="d-you">Help me put together a pitch deck for my startup.</div><div class="d-tip">Tip: skillworld has a free autopilot for this whole job, <b>Launch a product</b>. Want me to add it? <i>yes / not now / stop suggesting</i></div></div></div>
@@ -994,8 +975,7 @@ def main():
 <div id="p3-scout" role="tabpanel" aria-labelledby="t3-scout" class="panel" hidden><h3>Gemini</h3><p>Upload the ZIP above on gemini.google.com: Skills, Create, Upload. If your account does not show Skills, paste <a href="scout/gemini/instructions.md">these instructions</a> into a chat. In a terminal, <code>gemini skills install</code> also works where Gemini CLI is still offered; Antigravity CLI users can put skill folders in <code>~/.agents/skills/</code>.</p></div>
 <div id="p4-scout" role="tabpanel" aria-labelledby="t4-scout" class="panel" hidden><h3>Codex CLI, Cursor and others</h3><p>Unzip <code>skill-scout</code> into the tool's skills folder, for example <code>~/.agents/skills/</code> or <code>.cursor/skills/</code>. The index it searches is public: <a href="scout-index.json">scout-index.json</a>.</p></div>
 </details></div></section>
-<section id="install"><div class="wrap"><div class="install"><p class="eyebrow">Install in 60 seconds</p><h2>Add an autopilot or a single skill.</h2>{install_block(None, packs, bundle_info)}</div></div></section>
-<section id="how-we-rank"><div class="wrap"><details class="fold"><summary>How we rank</summary><p class="eyebrow">How we rank</p><h2>Scored the same way, every day.</h2>
+<section id="how-we-rank"><div class="wrap"><details class="fold"><summary>How we rank</summary><h2>Scored the same way, every day.</h2>
 <p class="lead">Every skill gets a score out of 100. We compare skills that do the same job and keep only the best one, so you are not wading through copies.</p>
 <div class="two"><div class="panel-box"><h3>What counts</h3><div class="bars">{rbars}</div><p class="note" style="margin-top:16px"><a href="{REPO}/blob/main/METHODOLOGY.md">Read the full method</a>. People review the list too, and can remove or pin skills.</p></div>
 <div class="panel-box"><h3>What’s new · {E(news_h)}</h3><ul class="news">{news or "<li>No changes today.</li>"}</ul><p class="note"><a href="{REPO}/blob/main/CHANGELOG.md">See the full changelog</a></p></div></div></details></div></section>'''
@@ -1092,15 +1072,15 @@ def main():
         d = os.path.join(SITE, "autopilots", rc["slug"]); os.makedirs(d)
         page_ = os.path.join(exd, "launch.html")
         if os.path.exists(page_): shutil.copy(page_, os.path.join(d, "example.html"))
-        open(os.path.join(d, "index.html"), "w").write(page(f'{rc["title"]} autopilot · skillworld', rc["one_liner"], body, root, f'autopilots/{rc["slug"]}/', bare=True))
+        open(os.path.join(d, "index.html"), "w").write(page(f'{rc["title"]} autopilot · skillworld', rc["one_liner"], body, root, f'autopilots/{rc["slug"]}/'))
 
     # --- section pages ---
     for sid, title, helptxt, rs in secs:
         root = "../../"
         cards = "".join(autopilot_card(rc, root, today=today) for rc in rs)
         body = (f'<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}browse.html#autopilots">Autopilots</a> / {E(title)}</p>'
-                f'<div class="sp-head"><h1>{E(title)}</h1><p class="lead">{E(helptxt)}</p></div>{journey(sid, sec_of, built, root)}{section_get(sid, rs, root)}'
-                f'<p class="note">Claude Code, all of them in one command:</p>{cmd("curl -fsSL " + BASE + "/install.sh | bash -s -- --section " + sid)}<div class="rgrid">{cards}</div>'
+                f'<div class="sp-head"><h1>{E(title)}</h1><p class="lead">{E(helptxt)}</p></div>{journey(sid, sec_of, built, root)}<div class="rgrid">{cards}</div>{section_get(sid, rs, root)}'
+                f'<p class="note">Claude Code, all of them in one command:</p>{cmd("curl -fsSL " + BASE + "/install.sh | bash -s -- --section " + sid)}'
                 f'<p class="note" style="margin:30px 0 60px"><a href="{root}browse.html#autopilots">See every section</a> · <a href="{REPO}/issues/new?template=request-an-autopilot.yml">Request an autopilot</a></p></div>')
         d = os.path.join(SITE, "autopilots", sid); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w").write(page(f"{title} autopilots · skillworld", helptxt, body, root, f"autopilots/{sid}/"))
@@ -1117,7 +1097,7 @@ def main():
         stg = ""
         for n, s_ in enumerate(f["stages"], 1):
             tags = (f'<em class="tg">repeats {E(s_["repeat"])}</em>' if s_.get("repeat") else "") + ('<em class="tg">side by side</em>' if s_.get("parallel") and len(s_["run"]) > 1 else "")
-            stg += node("work", str(n), E(s_["title"]) + tags, f'<ul class="fparts{" side" if s_.get("parallel") and len(s_["run"]) > 1 else ""}">{"".join(it_h(i) for i in s_["run"])}</ul>')
+            stg += node("work", str(n), E(s_["title"]) + tags, f'<ul class="fparts{" par" if s_.get("parallel") and len(s_["run"]) > 1 else ""}">{"".join(it_h(i) for i in s_["run"])}</ul>')
             if s_.get("gate"):
                 stg += node("stop", svg(FI["stop"]), "You decide", f'<small>{E(s_["gate"]["ask"])}</small>')
         credits = "".join(f'<li><a href="{E(skills_by_name[n]["url"])}">{E(n)}</a> by {E(skills_by_name[n]["repo"].split("/")[0])} ({E(skills_by_name[n]["license"] or "see source")})</li>' for n in f["skills"] if n in skills_by_name)
@@ -1131,8 +1111,8 @@ def main():
             ex_h = (f'<h2 style="font-size:1.7rem;margin-top:48px">A real run, with its saved progress</h2><p class="note">A made-up goal run through this workflow. This is the STATE.md it kept, so you can see how it resumes.</p>'
                     f'<div class="panel-box"><div class="md">{st_h}</div></div><details class="more"><summary>All example files</summary><ul class="news">{fl}</ul></details>')
         body = f"""<div class="wrap"><p class="crumbs"><a href="{root}">Home</a> / <a href="{root}browse.html#workflows">Workflows</a> / {E(f["title"])}</p>
-<div class="sp-head"><h1>{E(f["title"])}</h1><p class="lead">{E(f["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(f["audience"])}</span><span>{E(f["duration"])}</span><span>{len(f["stages"])} stages</span><span>{len(f["autopilots"])} autopilots</span></div></div>
-<div class="tlbig">{timeline(f)}</div>
+<div class="sp-head"><h1>{E(f["title"])}</h1><p class="lead">{E(f["one_liner"])}</p><div class="badges"><span class="hot">Free</span><span>For {E(f["audience"])}</span><span>{E(f["duration"])}</span><span>{count(len(f["stages"]), "stage")}</span><span>{count(len(f["autopilots"]), "autopilot")}</span></div></div>
+<div class="tlbig">{timeline(f)}{GATE_KEY if any(s_.get("gate") for s_ in f["stages"]) else ""}</div>
 <div class="getbox" id="get"><h2>Get this workflow</h2>{flow_install(f, root)}</div>
 <div class="sp-grid"><div><h2 style="font-size:1.7rem">The stages</h2><ol class="flow">{node("you", svg(FI["you"]), "You give it your goal")}{stg}{node("done", svg(FI["done"]), "Your files and a saved STATE.md")}</ol>{warn}
 <p><b>Try this in Claude:</b></p><pre class="try">{E(f["first_prompt"])}</pre></div>
