@@ -19,6 +19,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          # a queued run would otherwise check out main as it was when the run was asked for, before the run ahead of it pushed
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -31,42 +34,11 @@ jobs:
           key: sources-${{ github.run_id }}
           restore-keys: sources-
 
-      - name: Record download counts (before the release is replaced)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/usage.py
-        continue-on-error: true
-
-      - name: Pull every source repo
+      - name: Pull sources, score, and build everything
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/fetch.py
-
-      - name: Score, rank and rebuild the final set
-        run: python3 scripts/evaluate.py
-
-      - name: Autopilot health (counts only the reports people filed; zeros if none)
-        env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/autopilot_health.py --repo "$GITHUB_REPOSITORY"
-        continue-on-error: true
-
-      - name: Cards, ZIPs, packs and website
-        run: |
-          python3 scripts/cards.py --build
-          python3 scripts/package.py
-          python3 scripts/packs.py
-          python3 scripts/autopilots.py
-          python3 scripts/orchestrations.py
-          python3 scripts/scout_index.py
-          python3 scripts/check_zips.py
-          python3 scripts/build_portable.py
-          python3 scripts/check_portable.py
-          python3 scripts/build_site.py
-
-      - name: Audit autopilot definitions (informational; WARNs and ERRORs never stop the publish)
-        run: python3 scripts/autopilot_audit.py --out data/autopilots_audit.json
-        continue-on-error: true
+        run: bash scripts/daily_build.sh
 
       - name: Scout, autopilot and workflow tests (informational)
         run: |
@@ -81,6 +53,7 @@ jobs:
           python3 tests/test_release_sync.py
           python3 tests/test_palette.py
           python3 tests/test_run_events.py
+          python3 tests/test_commit_update.py
         continue-on-error: true
 
       - name: Make sure the issue labels exist (autopilot failure reports, feedback and review)
@@ -104,20 +77,14 @@ jobs:
         run: python3 scripts/platform_check.py
         continue-on-error: true
 
-      - name: Commit if anything changed
+      - name: Commit if anything changed (builds again if main moved, never merges)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "skillworld-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A skills data LEADERBOARD.md CHANGELOG.md README.md docs/README.head.md USAGE.md autopilots orchestrations scout/index
-          if git diff --cached --quiet; then
-            echo "No changes today."
-          else
-            MSG=$(python3 -c "import json;s=json.load(open('data/summary.json'));print('%s skills in final set, %s scored' % (s['winners'], s['skills']))")
-            git commit -m "Daily update $(date -u +%Y-%m-%d): ${MSG}"
-            # someone may have pushed while this ran; keep the freshly generated files on conflict
-            git pull --rebase -X theirs
-            git push
-          fi
+          python3 scripts/commit_update.py
 
       - name: Publish ZIPs to the skills-latest release (only what changed)
         id: release
