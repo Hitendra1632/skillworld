@@ -46,7 +46,7 @@
       ],
       "produces": "spend.csv",
       "checkpoint": true,
-      "how": "From real usage only. One row per feature: requests, input tokens, output tokens, price per token with the provider's source link and today's date, cost. Read prices from the provider's own page today; write none from memory. Compare the total with the bill and ask the person to agree.",
+      "how": "From real usage only. One row per feature: requests, input tokens, output tokens, price per token with the provider's source link and today's date, cost. Read prices from the provider's own page today; write none from memory. Compare the total with the bill and ask the person to agree. If you cannot open that page, ask the person to paste the price rows with the link and the date they read them; with none, give token counts only and mark cost [to confirm].",
       "model_tier": "standard",
       "plain": "Finding what each feature and request costs"
     },
@@ -60,7 +60,7 @@
       ],
       "produces": "quality-baseline.md",
       "checkpoint": false,
-      "how": "Reuse a test set from the test-my-ai-app autopilot if there is one, else write at least 10 cases. Record the score and how it was run. If the model cannot be called, say the scores are not measured. Use the skill's test-first idea only: no model training, no collected traces and no eval/ folder.",
+      "how": "Reuse a test set from the test-my-ai-app autopilot if there is one, else write at least 10 cases. Record the score and how it was run. If the model cannot be called, say the scores are not measured. Use the skill's test-first idea only: no model training, no collected traces and no eval/ folder. Before any paid model call, say how many calls and roughly what they cost, and wait for a yes; otherwise write not measured.",
       "model_tier": "standard",
       "plain": "Measuring quality before changing anything"
     },
@@ -104,14 +104,14 @@
       ],
       "produces": "savings.md",
       "checkpoint": false,
-      "how": "For each change: score before and after on a copy of the code, saving as requests × tokens × price with link and date. State any drop. Keep estimates and measured savings in separate tables.",
+      "how": "For each change: score before and after on a copy of the code, saving as requests × tokens × price with link and date. State any drop. Keep estimates and measured savings in separate tables. Before any paid model call, say how many calls and roughly what they cost, and wait for a yes; otherwise write not measured.",
       "model_tier": "deep",
       "plain": "Testing each change and listing the savings"
     }
   ],
   "fallbacks": {},
   "first_prompt": "Run the cut-my-ai-bill autopilot.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "data-and-ml",
   "difficulty": "standard",
   "added": "2026-12-28",
@@ -126,7 +126,7 @@
   "done_when": [
     {
       "id": "total-matches",
-      "check": "spend.csv adds up to the bill total within 2 percent, or the gap is explained.",
+      "check": "spend.csv adds up to the bill total within 2 percent, or the gap is explained, or it says the person gave no total and the sum is unchecked.",
       "how_to_check": "sum the cost column and compare",
       "kind": "match"
     },

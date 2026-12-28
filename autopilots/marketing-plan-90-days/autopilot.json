@@ -77,7 +77,7 @@
       "checkpoint": true,
       "how": "Skip the skill's phases and idea library; save only here. If hours or money are vague, agree a number first. Pick two, at most three, channels; show weekly hours and monthly money per line, within their limits; give why, what to skip, when to stop one. State their weekly hours and monthly money at the top. No benchmarks or promised results. Unrealistic goal: say so, offer smaller. Pause.",
       "model_tier": "standard",
-      "plain": "Picking a few places you can keep up with"
+      "plain": "Picking a few channels you can keep up"
     },
     {
       "id": "calendar",
@@ -121,7 +121,7 @@
       "checkpoint": false,
       "how": "Columns: week, channel, leads, sales, money_spent, hours_spent, note. One row per chosen channel for each of weeks 1 to 13, values blank. No example or legend rows. No targets they did not give. Plain CSV.",
       "model_tier": "fast",
-      "plain": "Making a sheet to see whether it works"
+      "plain": "Making a sheet to see if it works"
     },
     {
       "id": "next",
@@ -134,9 +134,9 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "One pass. Headings: How this works, Today, Every week, Every month. Today: check [to confirm] items and do week 1's first task. Every week: fill the scoreboard. Every month: compare leads and sales per channel with hours and money, keep, change or stop one. Name the files. Promise no result.",
+      "how": "One pass. Headings: How this works, Today, Every week, Every month. Today: check [to confirm] items and do week 1's first task. Every week: fill the scoreboard. Every month: compare leads and sales per channel with hours and money, keep, change or stop one. Name the files. Promise no result. If they change hours, money or a channel here, first update channels.md, calendar.csv, first-drafts.md and scoreboard.csv to match, say what changed, and use the new figures as their answers for the final check.",
       "model_tier": "standard",
-      "plain": "Writing down what to do first"
+      "plain": "Working out what to do first"
     }
   ],
   "fallbacks": {
@@ -150,7 +150,7 @@
       "xlsx"
     ],
     "drafts": [
-      "copywriting"
+      "doc-coauthoring"
     ],
     "scoreboard": [
       "pandas-pro"
@@ -160,7 +160,7 @@
     ]
   },
   "first_prompt": "Run the marketing-plan-90-days autopilot. I will tell you about my business.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "market-and-grow",
   "difficulty": "starter",
   "featured": false,

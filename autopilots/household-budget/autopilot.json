@@ -50,7 +50,7 @@
       "checkpoint": true,
       "how": "One pass. Say first: organises your figures, not financial advice. Record take-home (lowest if varying), currency, period covered, debts, goal, yearly costs, household, gaps as [to confirm]. Never copy account or card numbers. Missed rent, mortgage, energy, tax or debt payments, or collectors: put 'Get free non-profit debt advice now' at top. Pause.",
       "model_tier": "standard",
-      "plain": "Writing down your money picture and aim"
+      "plain": "Writing down your money picture and goal"
     },
     {
       "id": "sort",
@@ -76,9 +76,9 @@
       ],
       "produces": "budget.csv",
       "checkpoint": true,
-      "how": "Columns: group, now_monthly, planned_monthly, change, note. Exclude income and transfer rows. Count monthly bills once; scale only everyday spending to a month; under one month, say rough guess. Stated yearly costs: a twelfth. Debt includes at least every minimum, even if unlisted. Code-computed TOTAL and LEFT OVER (brief's income minus planned). Never cut food, medicine or minimums. If negative, say so plainly. Pause.",
+      "how": "Columns: group, now_monthly, planned_monthly, change, note. Exclude income and transfer rows. Count monthly bills once; scale only everyday spending to a month; under one month, say rough guess. Stated yearly costs: a twelfth. Debt includes at least every minimum, even if unlisted. Code-computed TOTAL and LEFT OVER (brief's income minus planned). Never cut food, medicine or minimums. Before LEFT OVER, ask once about costs not in their list (council tax or local charges, water, insurance, travel, toiletries, clothes). Add what they name; show the rest as [to confirm] and say at the top that LEFT OVER is too high until they are in. If negative, say so plainly. Pause.",
       "model_tier": "standard",
-      "plain": "Setting a monthly budget that adds up"
+      "plain": "Building a monthly budget that adds up"
     },
     {
       "id": "goal",
@@ -90,9 +90,9 @@
       ],
       "produces": "goal-plan.csv",
       "checkpoint": false,
-      "how": "Columns: month, paid_or_saved, balance, note. Monthly amount: budget.csv's planned payments for this goal plus LEFT OVER, computed with code. Debts: pay every minimum, extra to the highest rate; include interest from their rate; no rate means date unknown. If LEFT OVER is negative, write one row, paid 0, saying no date is possible yet. Name no products, lenders or investments.",
+      "how": "Columns: month, paid_or_saved, balance, note. Monthly amount: budget.csv's planned payments for this goal plus LEFT OVER, computed with code. Debts: pay every minimum, extra to the highest rate; include interest from their rate; no rate means date unknown. If LEFT OVER is negative, write one row, paid 0, saying no date is possible yet. Name no products, lenders or investments. If any costs are still [to confirm], say in each note that the amount is a ceiling, not what to pay.",
       "model_tier": "standard",
-      "plain": "Planning how to pay off debt or save"
+      "plain": "Planning your debt or saving goal"
     },
     {
       "id": "calendar",
@@ -106,7 +106,7 @@
       "checkpoint": false,
       "how": "Household money, not software: write only this file. Table of regular bills and payments by day of month, using only dates seen in their data; others 'date unknown'. Mark the tightest week. Add yearly renewals they named, and a monthly 20-minute check-in.",
       "model_tier": "standard",
-      "plain": "Showing what leaves your account and when"
+      "plain": "Listing what leaves your account and when"
     },
     {
       "id": "next",
@@ -122,7 +122,7 @@
       "checkpoint": true,
       "how": "One pass. Headings: How this works, Today, This week, Each month, If it goes wrong. Repeat any urgent debt-advice line from money-brief.md first; if LEFT OVER is negative, make free non-profit debt advice the first action. Today: three actions with amounts from budget.csv; they make every payment or cancellation. If it goes wrong: debt advice, talk to lender early. No investment or product advice.",
       "model_tier": "standard",
-      "plain": "Writing down what to do now"
+      "plain": "Working out what to do now"
     }
   ],
   "fallbacks": {
@@ -204,7 +204,7 @@
     "money-calendar.md",
     "next-steps.md"
   ],
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "everyday-life",
   "difficulty": "starter",
   "featured": false,

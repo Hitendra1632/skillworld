@@ -21,7 +21,7 @@ See where your AI spending goes and get changes that cut it without making answe
 
 Every check must hold before the job counts as done:
 
-- `total-matches`: spend.csv adds up to the bill total within 2 percent, or the gap is explained. Check it by: sum the cost column and compare
+- `total-matches`: spend.csv adds up to the bill total within 2 percent, or the gap is explained, or it says the person gave no total and the sum is unchecked. Check it by: sum the cost column and compare
 - `sums-shown`: Every saving shows requests × tokens × price with the price's source link and date. Check it by: read savings.md and redo one sum
 - `diffs-apply`: caching.diff and routing.diff apply cleanly, and neither has been applied to the code. Check it by: run git apply --check on each
 - `before-after`: Every change has a quality score before and after, or says it was not measured, and any drop is stated. Check it by: read savings.md

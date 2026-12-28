@@ -4,6 +4,18 @@
 
 - Every step has a plain sentence. Where scripts run, an autopilot keeps a log (no keys, contents or answers) that a viewer shows live or as a replay. Sample runs at /watch/.
 
+## 2026-12-28
+
+- 8 new skills found upstream
+
+## 2026-12-27
+
+- 4 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+- ➕ entered final set: `affaan-m/ECC::prompt-caching-strategy`
+- ➕ entered final set: `alirezarezvani/claude-skills::agent-designer`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-image-gen`
+
 ## 2026-12-28 Four autopilots for building AI apps
 
 - Build an agent, test it, cut its cost, guard it. Path: build-an-ai-app. Adds the prompt-caching-strategy and agent-designer skills.

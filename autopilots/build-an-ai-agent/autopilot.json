@@ -73,7 +73,7 @@
       ],
       "produces": "tools.md",
       "checkpoint": false,
-      "how": "Write the tool code and describe each tool in tools.md. Check every input. Any tool that changes data has a dry run and waits for a yes. Read access variables from the environment only. Use plain functions in the person's language; build an MCP server only if they ask for one.",
+      "how": "Write the tool code into agent.py and describe each tool in tools.md. Check every input. Any tool that changes data has a dry run and waits for a yes. Read access variables from the environment only. Use plain functions in the person's language; build an MCP server only if they ask for one.",
       "model_tier": "standard",
       "plain": "Building only the tools that are needed"
     },
@@ -102,14 +102,14 @@
       ],
       "produces": "agent-report.md",
       "checkpoint": false,
-      "how": "Save run_tasks.py that runs every task and prints the score. Report counts, each missed id and why, and what the limits did. Never edit a task to raise the score. Use the skill's test-first idea only: no model training, no collected traces and no eval/ folder. run_tasks.py is part of what you hand over.",
+      "how": "Save run_tasks.py that runs every task and prints the score. Report counts, each missed id and why, and what the limits did. Never edit a task to raise the score. Use the skill's test-first idea only: no model training, no collected traces and no eval/ folder. run_tasks.py is part of what you hand over. Before calling a paid model, say how many calls it will make and the spending limit, and wait for a yes; on a no, use the stand-in. If a stand-in was used, the report's first line says the score only shows the written rules match these tasks, not how a model would do.",
       "model_tier": "standard",
       "plain": "Running every test task and reporting each miss"
     }
   ],
   "fallbacks": {},
   "first_prompt": "Run the build-an-ai-agent autopilot.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "data-and-ml",
   "difficulty": "standard",
   "added": "2026-12-28",

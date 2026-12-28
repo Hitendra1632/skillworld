@@ -1,7 +1,7 @@
 {
- "autopilots": 96,
+ "autopilots": 100,
  "errors": 0,
- "warnings": 238,
+ "warnings": 245,
  "findings": [
   {
    "level": "WARN",
@@ -182,6 +182,12 @@
    "autopilot": "bug-to-fix-with-tests",
    "code": "long-how",
    "message": "step diagnose: how-note is 108 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "build-an-ai-agent",
+   "code": "long-how",
+   "message": "step check: how-note is 107 words (over 80)"
   },
   {
    "level": "WARN",
@@ -371,6 +377,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "cut-my-ai-bill",
+   "code": "long-how",
+   "message": "step measure: how-note is 83 words (over 80)"
+  },
+  {
+   "level": "WARN",
    "autopilot": "cut-my-cloud-bill",
    "code": "long-how",
    "message": "step find: how-note is 184 words (over 80)"
@@ -533,9 +545,27 @@
   },
   {
    "level": "WARN",
+   "autopilot": "guard-my-ai-agent",
+   "code": "long-how",
+   "message": "step probe: how-note is 127 words (over 80)"
+  },
+  {
+   "level": "WARN",
    "autopilot": "hire-someone",
    "code": "no-path",
    "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "household-budget",
+   "code": "long-how",
+   "message": "step budget: how-note is 109 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "household-budget",
+   "code": "long-how",
+   "message": "step goal: how-note is 81 words (over 80)"
   },
   {
    "level": "WARN",
@@ -816,6 +846,12 @@
   {
    "level": "WARN",
    "autopilot": "marketing-plan-90-days",
+   "code": "long-how",
+   "message": "step next: how-note is 83 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "marketing-plan-90-days",
    "code": "no-path",
    "message": "in no path in paths.json"
   },
@@ -1087,7 +1123,7 @@
    "level": "WARN",
    "autopilot": "refresh-my-website",
    "code": "long-how",
-   "message": "step audit: how-note is 164 words (over 80)"
+   "message": "step audit: how-note is 212 words (over 80)"
   },
   {
    "level": "WARN",
@@ -1100,6 +1136,12 @@
    "autopilot": "refresh-my-website",
    "code": "long-how",
    "message": "step copy: how-note is 99 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "refresh-my-website",
+   "code": "long-how",
+   "message": "step redesign: how-note is 81 words (over 80)"
   },
   {
    "level": "WARN",
