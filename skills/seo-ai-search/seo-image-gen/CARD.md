@@ -1,16 +1,16 @@
-# seo-ecommerce
+# seo-image-gen
 
-**Checks how well online store product pages do in search.**
+**AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product…**
 
 - **Who it's for:** Online store owners and ecommerce marketers
 - **You get:** Product page findings, schema fixes and keyword gaps
 - **Needs:** a terminal, web search
 - **Level:** intermediate
-- **Score:** 84.9/100
+- **Score:** 92.9/100
 
 **Try this in Claude:**
 
-> Audit the SEO of this product page: <URL>
+> Use the seo-image-gen skill to help me with: <your task>
 
 ### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-ecommerce.zip)
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28
+
+- 5 new skills found upstream
+- ➕ entered final set: `AgriciDaniel/claude-seo::seo-image-gen`
+- ➖ left final set: `AgriciDaniel/claude-seo::seo-ecommerce`
+
 ## 2026-12-28 Watch an autopilot work
 
 - Every step has a plain sentence. Where scripts run, an autopilot keeps a log (no keys, contents or answers) that a viewer shows live or as a replay. Sample runs at /watch/.
