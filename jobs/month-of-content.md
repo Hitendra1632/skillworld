@@ -12,13 +12,13 @@ STAGES
 1. Make a short video. Feed `idea` to idea and viewer, and `your_take` to your_take. Ask for voice, length and sources. If the computer cannot make the video, the script is still enough for the next stage; say so.
    - Use job `idea-to-short-video`.
    STOP and ask: Continue, revise, or skip the next one (turn it into ten posts)?
-2. Turn it into ten posts. Feed idea-to-short-video/script.md to source_piece. Ask for platforms, send_rhythm and website. Keep every fact marker from research-notes.md.
+2. Turn it into ten posts. Feed idea-to-short-video/script.md to source_piece. Ask for platforms, send_rhythm and website. Keep every fact marker from research-notes.md. If a video was made, give it the first day in the schedule.
    - Use job `repurpose-one-into-ten`.
    STOP and ask: Continue, revise, or skip the next one (write one week)?
-3. Write one week. Week 1: feed `idea` to topic_and_audience and `your_take` to your_facts. For each later week, offer the angles in ten-pieces.md not used yet and let the person pick one. Do not repeat a post from ten-pieces.md. Keep each week in its own folder: week-1, week-2.
+3. Write one week. Week 1: feed `idea` and `your_take`, then ask for more facts; two lines cannot fill an article. Later weeks: offer angles from ten-pieces.md that have not been an article yet, and ask for new facts. Start after the last ten-pieces date. Read every sentence against what the person said: invented statements count, not only numbers. Move last week's output away first. Save in content-week-1, content-week-2.
    - Use job `content-week`.
    STOP and ask: Another week (up to four), revise this one, or go on to the newsletter?
-4. Every week: the newsletter. Repeats weekly. Feed the latest content-week article.md to sources as pasted text, and its topic to topic. Ask for readers. The person sends it.
+4. Every week: the newsletter. Repeats weekly. Feed the latest content-week article.md to sources as pasted text, and its topic to topic. Ask for readers. Use this instead of that week's newsletter.md. With no new article since the last issue, make a new week first or ask for a new source. The person sends it.
    - Use job `weekly-newsletter`.
 
 FINAL CHECK
