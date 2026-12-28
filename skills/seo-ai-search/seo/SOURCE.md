@@ -6,7 +6,7 @@ Vendored by skillworld from **[AgriciDaniel/claude-seo](https://github.com/Agric
 |---|---|---|---|---|---|---|
 | **83.9** | 17.9/25 | 10.0/10 | 15/15 | 21.0/30 | 15/15 | 5/5 |
 
-Rank 24 in SEO & AI Search. Beat 4 similar skill(s).
+Rank 21 in SEO & AI Search. Beat 4 similar skill(s).
 
 Also considered:
 

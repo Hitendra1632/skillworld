@@ -10,6 +10,7 @@ Turn a web page or web app you built into a silent product demo video where ever
 2. **video-shotcraft** (Vincentwei1021): Take a real screenshot of every page state in the plan, with safe data.
 3. **video-shotcraft** (Vincentwei1021): Cut the captures into one video that matches the plan's seconds.
 4. **ffmpeg-skill** (kajisho5): Prove the video is the right length and each shot is the planned real page.
+5. **stageshow** (benjitaylor): Offer one drawn product picture or short cursor demo for a web page, kept apart from the video.
 
 ## Works better connected (optional)
 
@@ -19,7 +20,7 @@ Turn a web page or web app you built into a silent product demo video where ever
 
 Every check must hold before the job counts as done:
 
-- `all-outputs-exist`: shot-plan.md, capture-manifest.md, product-demo.mp4 and shot-check.md exist and are not empty, and the captures/ folder holds at least one PNG. Check it by: Run ls -l on the output folder (test -s for each name) and ls captures/*.png | wc -l; every file has size above 0 and the PNG count is at least 3.
+- `all-outputs-exist`: shot-plan.md, capture-manifest.md, product-demo.mp4, shot-check.md and drawn-picture.md exist and are not empty, the captures/ folder holds at least one PNG, and drawn-picture.md says Not wanted, Not made with a reason, or Drawn illustration with a file that exists. Check it by: Run ls -l on the output folder (test -s for each name) and ls captures/*.png | wc -l; every file has size above 0 and the PNG count is at least 3. Open drawn-picture.md; if it names a file, run test -s on it.
 - `every-shot-is-a-capture`: Every shot row in shot-plan.md has a matching row in capture-manifest.md that names a PNG in captures/ and its page URL, and each PNG is a real screenshot of that page, with no drawn stand-in or lorem ipsum text in the picture. Check it by: Count shot rows in shot-plan.md and rows in capture-manifest.md (the counts are equal), run test -f on each PNG named, confirm each row has a page URL, then open every named PNG and look: it shows the real page, not a drawing or mock-up made in its place, and no lorem ipsum.
 - `captures-are-sharp`: Every desktop shot PNG named in capture-manifest.md is at least 1920 pixels wide, and every shot the plan calls a phone view is at least 1080 pixels wide. Check it by: Run ffprobe -v error -show_entries stream=width,height -of csv=p=0 on each PNG in captures/ and read the first number; match each file to its shot through capture-manifest.md and shot-plan.md. Phone-view shots are 1080 or more, all others 1920 or more.
 - `plan-adds-up-to-length`: The seconds column of shot-plan.md adds up to the length the person asked for (30 seconds if they skipped; the 'Agreed length' line in shot-plan.md if their number was outside 15 to 60), within 0.5 seconds. Check it by: Add up the seconds column of the table with awk or by hand and compare it with the 'Agreed length' line, else the length input (or 30).

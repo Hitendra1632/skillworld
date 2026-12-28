@@ -32,11 +32,12 @@
       "goal": "Map the code and write the architecture notes. Writes nothing except architecture.md and opens only the files the plan lists.",
       "takes": [
         "project_path",
-        "conn:github"
+        "conn:github",
+        "conn:graphify"
       ],
       "produces": "architecture.md",
       "checkpoint": true,
-      "how": "Line 1: \"Part covered, as given by the person: ...\"; no \"you\". Before opening files, show total lines (wc -l), Will not do, Open in full (run-order docs if asked), Open in part (ranges), Search only; allow one narrowing, await yes, copy into architecture.md. Cut reads are not \"in full\". Unseen facts: [to confirm]. Workflows: Runtime line (version, trigger, permissions, secrets). Run order: every step name, else \"none found [to confirm]\". Test command, or \"none found\", then [not run]. Never invent. Note git results or errors. Data flow: 5 sentences maximum.",
+      "how": "Line 1: \"Part covered, as given by the person: ...\"; no \"you\". Before opening files, show total lines (wc -l), Will not do, Open in full (run-order docs if asked), Open in part (ranges), Search only; allow one narrowing, await yes, copy into architecture.md. Cut reads are not \"in full\". Unseen facts: [to confirm]. Workflows: Runtime line (version, trigger, permissions, secrets). Run order: every step name, else \"none found [to confirm]\". Test command, or \"none found\", then [not run]. Never invent. Note git results or errors. Data flow: 5 sentences maximum. Graphify, only if connected and the approved plan names it: map code files only, keep graphify-out/ out of the project, set no key, and use the map to choose what to open. Its links are hints: open the file before stating anything.",
       "model_tier": "deep", "needs": ["long_context"],
       "plain": "Mapping your code and how it fits together"
     },
@@ -138,7 +139,7 @@
     }
   ],
   "first_prompt": "Run the inherit-a-codebase autopilot for the project at: <path>",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "category": "build-software",
   "difficulty": "standard",
   "added": "2026-12-01",
@@ -211,6 +212,32 @@
         "chatgpt": "Settings → Plugins, pick Sentry if it is listed, then Connect."
       },
       "privacy": "Reads error reports for this project in the period you choose."
+    },
+    {
+      "id": "graphify",
+      "name": "Graphify",
+      "kind": "cli",
+      "unlocks": "Draws a map of how the code fits together first, so big projects are read faster.",
+      "required": false,
+      "without_it": "Reads the files directly, as usual.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "graphify"
+        ],
+        "commands": [
+          "graphify --version"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Free and open source, runs on your computer. It needs Python 3.11.5 or newer and uv: run `uv tool install graphifyy` in your terminal, then say done.",
+        "codex": "Free and open source, runs on your computer. It needs Python 3.11.5 or newer and uv: run `uv tool install graphifyy` in your terminal, then say done.",
+        "gemini_cli": "Free and open source, runs on your computer. It needs Python 3.11.5 or newer and uv: run `uv tool install graphifyy` in your terminal, then say done.",
+        "chatgpt": null
+      },
+      "privacy": "Reads the code folder on your computer. This job uses it on code only, never on documents or pictures."
     }
   ]
 }

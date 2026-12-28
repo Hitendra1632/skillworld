@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 Two repos from Instagram
+
+- New: Stageshow draws product pictures and short cursor demos for a web page. The product demo job now offers one at the end, marked as a drawing and kept out of the video.
+- Twelve jobs that change code now follow four short rules: say what you assume, make the smallest change, touch only what is needed, and prove it works. They are shortened from the Karpathy guidelines skill, which is based on Andrej Karpathy's notes and was not written by him.
+- More choices, never installed without a yes: Graphify maps a big project in "Inherit a codebase", Crawl4AI reads difficult rival pages, Coolify and Supabase for hosting it yourself, and Headroom is named in "Cut my AI bill".
+- Bigger goals write their plan down before the first step, not only after it.
+- Fixed: when a repo keeps several copies of a skill, the same one is now picked on every computer. "Planning with files" had been the copy for another app.
+- Entered the final set: `benjitaylor/skills::stageshow`. Left: `garrytan/gstack::design-motion`. Scored, not in the final set: `multica-ai/andrej-karpathy-skills::karpathy-guidelines`.
+- Not added: Career Ops, AI Job Search and Graphify work only with their own programs; Get Shit Done is archived; Everything Claude Code was already here. None are queued.
+
 ## 2026-12-28
 
 - 37 new skills found upstream

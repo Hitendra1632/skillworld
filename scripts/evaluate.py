@@ -130,9 +130,13 @@ RISK = [  # (regex, points, label, scope)  scope: "skill" = SKILL.md + shell scr
     (r"red[- ]team(ing)? (op|engagement)|exploit (dev|chain)|weaponi[sz]|c2 (server|framework)|phishing kit|malware dev|bypass (edr|antivirus)", 8, "offensive-security content", "skill"),
 ]
 
+# Of two equal copies the first one found is kept: Claude's own, then ordinary folders, then those for other apps. The same on every computer.
+FOLDER_ORDER = lambda x: (x != ".claude", x.startswith("."), x)
+
+
 def text_files(d):
     for root, ds, fs in os.walk(d):
-        ds[:] = [x for x in ds if x not in (".git", "node_modules")]
+        ds[:] = sorted((x for x in ds if x not in (".git", "node_modules")), key=FOLDER_ORDER)
         for f in fs:
             if f.endswith((".md", ".sh", ".py", ".js", ".ts", ".mjs", ".txt", ".json", ".yaml", ".yml")):
                 p = os.path.join(root, f)
@@ -301,7 +305,7 @@ def main():
             print("missing clone", src["repo"], file=sys.stderr); continue
         found = {}
         for root, ds, fs in os.walk(rdir):
-            ds[:] = [x for x in ds if x not in (".git", "node_modules")]
+            ds[:] = sorted((x for x in ds if x not in (".git", "node_modules")), key=FOLDER_ORDER)
             sk_file = next((f for f in fs if f.lower() == "skill.md"), None)
             if not sk_file: continue
             rel = "/" + os.path.relpath(root, rdir) + "/"
@@ -312,7 +316,7 @@ def main():
             if not wanted(src, name): continue
             if name in src.get("exclude_skills", []) or os.path.basename(root) in src.get("exclude_skills", []): continue
             # within a repo keep the shallowest copy of each name
-            if name in found and found[name]["rel"].count("/") <= rel.count("/"): continue
+            if name in found and found[name]["rel"].count("/") <= rel.strip("/").count("/"): continue
             found[name] = dict(name=name, rel=rel.strip("/"), dir=root, md=md, fm=fm, body=body)
         rm = meta.get(src["repo"].lower(), {})
         kept = 0
@@ -320,6 +324,8 @@ def main():
             h = hashlib.sha1(re.sub(r"\s+", " ", sk["body"]).strip().encode()).hexdigest()
             if h in seen_hash:  # exact copy of a skill from another repo: credit the original
                 seen_hash[h]["copies"].append(src["repo"]); continue
+            # GitHub finds no licence, but a person read it (sources.json: license, license_note)
+            if src.get("license") and rm.get("license") in (None, "NOASSERTION"): rm = dict(rm, license=src["license"])
             sc = score_skill(sk, rm, src, len(found), now)
             desc = sk["fm"].get("description", "")
             lic = rm.get("license")

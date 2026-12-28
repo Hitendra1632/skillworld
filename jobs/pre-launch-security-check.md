@@ -1,6 +1,6 @@
 # skillworld job: Pre-launch security check
 
-Job `pre-launch-security-check`, version 1.1.1.
+Job `pre-launch-security-check`, version 1.1.2.
 
 Help me with this job: pre-launch security check.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.
@@ -27,6 +27,12 @@ RULES
 - If a step needs commands to be typed or files to be opened and you cannot do that, tell the person exactly what to do and ask them to paste what they see.
 - If you cannot make files, put each result in the chat under its file name as a heading.
 - If you cannot start a separate helper for the final check, do it yourself in a fresh pass and say that you checked your own work.
+
+WHEN YOU CHANGE CODE
+- Say what you are assuming before you change code. If the request could mean two things, ask which.
+- Make the smallest change that does the job. Add no features, options or layers nobody asked for.
+- Touch only the lines this job needs, in the project's own style. Point out other problems, do not fix them.
+- Decide how you will prove the change works before you make it, then check it before moving on.
 
 FINAL CHECK
 Before you say the job is done, check each of these against what you made, say pass or fail for each, and fix any fail:

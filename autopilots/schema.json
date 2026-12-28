@@ -214,6 +214,10 @@
         "type": "string"
       }
     },
+    "code_rules": {
+      "type": "boolean",
+      "description": "True when the autopilot changes code: scripts/code_rules.py adds its four rules."
+    },
     "featured": {
       "type": "boolean"
     },

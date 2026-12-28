@@ -342,6 +342,32 @@ class Judge(unittest.TestCase):
         self.assertNotIn("judge", DEFS)
 
 
+class CodeRules(unittest.TestCase):
+    """Autopilots that change code carry the same four rules in both versions; the others never do."""
+    def test_rules_are_in_both_versions(self):
+        import code_rules as CR
+        on = {s for s, d in DEFS.items() if d.get("code_rules")}
+        self.assertGreaterEqual(len(on), 12)
+        for s in DEFS:
+            md = open(os.path.join(ROOT, "autopilots", s, "SKILL.md"), encoding="utf-8").read()
+            paste = open(os.path.join(ROOT, "dist", "portable", s, "paste.txt"), encoding="utf-8").read()
+            for t in CR.RULES: self.assertEqual((t in md, t in paste), (s in on, s in on), s)
+            self.assertEqual("was not written by him" in md, s in on, s)
+
+    def test_outside_tools_are_offered_not_needed(self):
+        for s, c in (("inherit-a-codebase", "graphify"), ("competitor-teardown", "crawl4ai")):
+            x = next(x for x in DEFS[s]["connections"] if x["id"] == c)
+            self.assertFalse(x["required"]); self.assertEqual(x["access"], "read"); self.assertIn("as usual" if c == "graphify" else "the usual way", x["without_it"])
+        bill = json.dumps(DEFS["cut-my-ai-bill"]); self.assertIn("Never install it, and count no saving for it", bill)
+        self.assertIn("never set up a server or run an install script without a yes", json.dumps(DEFS["deploy-my-app"]))
+
+    def test_a_drawn_picture_never_enters_the_demo_video(self):
+        d = DEFS["product-demo-video"]; ids = [s["id"] for s in d["steps"]]
+        self.assertEqual(ids[-1], "picture"); how = d["steps"][-1]["how"]
+        for t in ("Not wanted", "Drawn illustration, not a screenshot", "Never put it in the video"): self.assertIn(t, how)
+        self.assertNotIn("drawn-picture.md", json.dumps(d["steps"][:-1]))
+
+
 class Coverage(unittest.TestCase):
     def test_enough_autopilots(self):
         print(f"\n{len(BUILT)} autopilots built")

@@ -67,7 +67,6 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - deep-think-maximum-cognitive-effort-protocol-mq8kvw92: Runs a maximum-effort reasoning process for hard, high-stakes problems. By nexu-io (Apache-2.0). `skills/design-frontend/deep-think-maximum-cognitive-effort-protocol-mq8kvw92`
 - design: Brand identity, logos, banners, icons and slides in one design toolkit. By nextlevelbuilder (MIT). `skills/design-frontend/design`
 - design-consultation: Researches your space and proposes a full design system with fonts and colors. By garrytan (MIT). `skills/design-frontend/design-consultation`
-- design-motion: Turns a finished design into a looping animation, video or GIF. By garrytan (MIT). `skills/design-frontend/design-motion`
 - design-shotgun: Generates several design variants and collects your feedback to refine them. By garrytan (MIT). `skills/design-frontend/design-shotgun`
 - design-system: Defines design tokens, component rules and on-brand slides. By nextlevelbuilder (MIT). `skills/design-frontend/design-system`
 - design-taste-frontend: Designs distinctive, non-generic websites and landing pages. By Leonxlnx (MIT). `skills/design-frontend/design-taste-frontend`
@@ -85,6 +84,7 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - mobile-native: Fixes small web app quirks so it feels like an installed phone app. By emilkowalski (MIT). `skills/design-frontend/mobile-native`
 - playground: Builds an interactive web page where you adjust controls and preview results. By anthropics (Apache-2.0). `skills/design-frontend/playground`
 - pptx-html-fidelity-audit: Checks a PowerPoint export against its web source and fixes layout drift. By nexu-io (Apache-2.0). `skills/design-frontend/pptx-html-fidelity-audit`
+- stageshow: Draws product pictures and short cursor demos for a web page. They are drawings, not screenshots. By benjitaylor (MIT). `skills/design-frontend/stageshow`
 - theme-factory: Applies one of ten ready-made color and font themes to slides, docs and pages. By anthropics (Apache-2.0). `skills/design-frontend/theme-factory`
 - ui-styling: Builds clean interfaces using shadcn/ui components and Tailwind styling. By nextlevelbuilder (MIT). `skills/design-frontend/ui-styling`
 - ui-ux-pro-max: Searchable design guidance for building and reviewing web and app interfaces. By nextlevelbuilder (MIT). `skills/design-frontend/ui-ux-pro-max`
@@ -333,7 +333,7 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - seo-geo: Improve content so AI answer engines can quote it. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-geo`
 - seo-google: Use Google search and speed data to check site performance. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-google`
 - seo-hreflang: Check and generate language and region tags for multilingual sites. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-hreflang`
-- seo-image-gen: AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product… By AgriciDaniel (MIT). `skills/seo-ai-search/seo-image-gen`
+- seo-image-gen: Makes preview, blog and product images for web pages, using Google Gemini. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-image-gen`
 - seo-publish: Run pre-publish checks on a finished blog post and place it. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-publish`
 - seo-schema: Detect, check or generate structured data for a page. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-schema`
 - seo-sitemap: Check or build XML sitemaps for a website. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-sitemap`

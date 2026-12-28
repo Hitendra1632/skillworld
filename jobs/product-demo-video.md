@@ -1,6 +1,6 @@
 # skillworld job: Product demo video from your real pages
 
-Job `product-demo-video`, version 1.1.2.
+Job `product-demo-video`, version 1.1.3.
 
 Help me with this job: product demo video from your real pages.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.
@@ -18,6 +18,7 @@ STEPS
 2. Take a real screenshot of every page state in the plan, with safe data. Result: capture-manifest.md. Run ffmpeg -version and ffprobe -version; if either fails, say what to install and stop after the manifest: no video. Start the project if given. Adapt the usual capture-template.mjs (without Node: Python Playwright or headless Chrome; stop only if neither works). Hide unsafe data first. One screenshot per shot in captures/ (desktop 1920x1080 at 2x; phone 390 wide at 3x); cutouts in cutouts/. capture-manifest.md: shot, file, URL, pixel size, data note (public, invented, hidden). Never draw screenshots.
 3. Cut the captures into one video that matches the plan's seconds. Result: product-demo.mp4. Make a Remotion project (npx create-video), copy the usual PageCam and helpers, place each capture on its planned seconds (30 fps, 1920x1080) and render with npx remotion render. Silent: download no sound effects, publish nothing, and skip the usual closing messages (author mention, showcase, workbench, Jianying, posting). If Node or Remotion will not install, say so and build a plainer version from the same captures with ffmpeg (one zoompan clip per shot, joined); state which version was made.
 4. Prove the video is the right length and each shot is the planned real page. Result: shot-check.md. Measure duration, size and frame rate with ffprobe; run ffmpeg blackdetect and freezedetect. Save one mid-shot frame per planned shot as frames/shot-N.png. Write shot-check.md: the numbers, then one row per shot: planned seconds, frame file, capture file, 'shows page' (only yes or no), 'title seen' (the page title you can read). Report failures plainly and name the step to rerun; do not edit the video. If Python 3.10 is missing, call ffmpeg and ffprobe directly. End in chat with the full path of product-demo.mp4 (or why there is none) and what to do next. STOP and ask me before going on.
+5. Offer one drawn product picture or short cursor demo for a web page, kept apart from the video. Result: drawn-picture.md. The video is finished; this is an extra. Ask once: 'Would you also like one drawn picture of your product for a web page? It is an illustration, not a screenshot. (yes or skip)'. On skip: write 'Not wanted' and finish. On yes: read stageshow's SKILL.md and show one thing from what_to_show, with only features and words seen on the real pages, invented data, and no other company's logo. Install its parts in drawn-picture/, never in their project. Look at the result before showing it. In drawn-picture.md write the file name, 'Drawn illustration, not a screenshot', and what was simplified. Never put it in the video. If Node.js 20.19 or a browser is missing, write 'Not made' and the reason.
 
 RULES
 - Invent nothing. If you were not told something, write [to confirm] or [ADD: what is needed].
@@ -31,7 +32,7 @@ RULES
 
 FINAL CHECK
 Before you say the job is done, check each of these against what you made, say pass or fail for each, and fix any fail:
-- shot-plan.md, capture-manifest.md, product-demo.mp4 and shot-check.md exist and are not empty, and the captures/ folder holds at least one PNG.
+- shot-plan.md, capture-manifest.md, product-demo.mp4, shot-check.md and drawn-picture.md exist and are not empty, the captures/ folder holds at least one PNG, and drawn-picture.md says Not wanted, Not made with a reason, or Drawn illustration with a file that exists.
 - Every shot row in shot-plan.md has a matching row in capture-manifest.md that names a PNG in captures/ and its page URL, and each PNG is a real screenshot of that page, with no drawn stand-in or lorem ipsum text in the picture.
 - Every desktop shot PNG named in capture-manifest.md is at least 1920 pixels wide, and every shot the plan calls a phone view is at least 1080 pixels wide.
 - The seconds column of shot-plan.md adds up to the length the person asked for (30 seconds if they skipped; the 'Agreed length' line in shot-plan.md if their number was outside 15 to 60), within 0.5 seconds.

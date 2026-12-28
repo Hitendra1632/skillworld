@@ -104,14 +104,15 @@
       ],
       "produces": "savings.md",
       "checkpoint": false,
-      "how": "For each change: score before and after on a copy of the code, saving as requests × tokens × price with link and date. State any drop. Keep estimates and measured savings in separate tables. Before any paid model call, say how many calls and roughly what they cost, and wait for a yes; otherwise write not measured.",
+      "how": "For each change: score before and after on a copy of the code, saving as requests × tokens × price with link and date. State any drop. Keep estimates and measured savings in separate tables. Before any paid model call, say how many calls and roughly what they cost, and wait for a yes; otherwise write not measured. If spend.csv shows long repeated tool results, logs or JSON being sent, add one section \"Worth a look\": Headroom (headroomlabs-ai/headroom, free, Apache-2.0) runs on their own computer or server and shortens such text before it is sent. Say its makers report the savings and nothing was measured here, that it helps little with ordinary writing, and that they should run the quality test again with it. Never install it, and count no saving for it.",
       "model_tier": "deep",
       "plain": "Testing each change and listing the savings"
     }
   ],
   "fallbacks": {},
   "first_prompt": "Run the cut-my-ai-bill autopilot.",
-  "version": "1.0.1",
+  "version": "1.0.2",
+  "code_rules": true,
   "category": "data-and-ml",
   "difficulty": "standard",
   "added": "2026-12-28",

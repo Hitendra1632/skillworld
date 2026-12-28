@@ -17,7 +17,7 @@
     },
     {
       "name": "host",
-      "ask": "Where should it run? Example: \"Vercel\", \"Cloudflare\", \"AWS\". Skip and I will suggest one from your code.",
+      "ask": "Where should it run? Example: \"Vercel\", \"Cloudflare\", \"AWS\", or \"my own server\". Skip and I will suggest one from your code.",
       "required": false
     },
     {
@@ -50,7 +50,7 @@
       ],
       "produces": "deploy-config.md",
       "checkpoint": true,
-      "how": "Show the proposed settings and wait for a yes before adding them to CLAUDE.md. Fields: platform, project type, preview and production address (or [to confirm]), deploy command, health check, merge method. Skill helpers not installed: do the steps by hand. Never open accounts, accept terms or choose a paid plan; the person does. Never print a secret value.",
+      "how": "Show the proposed settings and wait for a yes before adding them to CLAUDE.md. Fields: platform, project type, preview and production address (or [to confirm]), deploy command, health check, merge method. Skill helpers not installed: do the steps by hand. Never open accounts, accept terms or choose a paid plan; the person does. Never print a secret value. If they want to host it themselves, name Coolify (free, open source, on a server they own) for the app and Supabase (hosted, or self-hosted) for a database. Say what each means for them: updates, backups and security become their job. They choose; never set up a server or run an install script without a yes to that exact command.",
       "model_tier": "standard",
       "plain": "Working out how your app goes live"
     },
@@ -126,7 +126,8 @@
     ]
   },
   "first_prompt": "Run the deploy-my-app autopilot for: <my app folder and where I want it to run>",
-  "version": "1.0.3",
+  "version": "1.0.4",
+  "code_rules": true,
   "category": "run-in-production",
   "difficulty": "standard",
   "added": "2026-12-22",

@@ -15,6 +15,7 @@ Study 2 to 4 competitors, see where you win and lose, find your open space and g
 
 - **Google Drive**: Uses your own notes and past research. Without it: Uses public pages and what you tell it.
 - **HubSpot**: Uses real reasons you won or lost deals. Without it: Asks you why people choose or leave you.
+- **Crawl4AI**: Reads rival pages that do not open as plain text. Without it: Opens the pages the usual way, and asks you to paste any it cannot read.
 
 ## Done when
 

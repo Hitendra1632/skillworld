@@ -15,6 +15,7 @@ Map an unfamiliar codebase, list its risks and write an onboarding guide.
 
 - **GitHub**: Reads history, open issues and pull requests. Without it: Reads only the local folder.
 - **Sentry**: Ranks risks by what really breaks. Without it: Ranks risks from the code alone.
+- **Graphify**: Draws a map of how the code fits together first, so big projects are read faster. Without it: Reads the files directly, as usual.
 
 ## Done when
 

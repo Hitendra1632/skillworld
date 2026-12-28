@@ -6,4 +6,4 @@ Vendored by skillworld from **[addyosmani/agent-skills](https://github.com/addyo
 |---|---|---|---|---|---|---|
 | **90.9** | 21.9/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 4/5 |
 
-Rank 35 in Engineering Workflow. Beat 0 similar skill(s).
+Rank 33 in Engineering Workflow. Beat 0 similar skill(s).

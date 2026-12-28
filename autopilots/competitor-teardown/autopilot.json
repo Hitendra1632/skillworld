@@ -39,11 +39,12 @@
         "my_product",
         "competitors",
         "focus",
-        "conn:google-drive"
+        "conn:google-drive",
+        "conn:crawl4ai"
       ],
       "produces": "competitor-profiles.md",
       "checkpoint": true,
-      "how": "One file. Rivals 2 to 4: over four, ask which four; if one, ask for another; never pick. Mostly bare names? Offer before planning: (a) they look up basics, (b) they send addresses, (c) go on, no map. Wait. Open only given addresses. Unreadable page or price: say which, ask for text or mark [to confirm]; never use memory/search. Page facts: Reported (address, date). Use Done-when headings. 'What to check' lists, per rival, every missing item (price, features, audience, how they describe themselves) and where to look, in priority order. Gloss [to confirm], [ADD], map, battlecard. Keep hedges; changes update everywhere.",
+      "how": "One file. Rivals 2 to 4: over four, ask which four; if one, ask for another; never pick. Mostly bare names? Offer before planning: (a) they look up basics, (b) they send addresses, (c) go on, no map. Wait. Open only given addresses. Unreadable page or price: say which, ask for text or mark [to confirm]; never use memory/search. Page facts: Reported (address, date). Use Done-when headings. 'What to check' lists, per rival, every missing item (price, features, audience, how they describe themselves) and where to look, in priority order. Gloss [to confirm], [ADD], map, battlecard. Keep hedges; changes update everywhere. Crawl4AI, if connected: only for a given address that did not open; one page at a time (`crwl <address> -o markdown`), no whole-site crawl, no login or block bypassed.",
       "model_tier": "standard",
       "plain": "Writing a short profile of each competitor"
     },
@@ -105,7 +106,7 @@
     ]
   },
   "first_prompt": "Run the competitor-teardown autopilot. My product is: <describe it>. The competitors are: <names and what you know>",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "category": "start-and-validate",
   "difficulty": "standard",
   "related": [
@@ -225,6 +226,32 @@
         "chatgpt": "Settings → Plugins, pick HubSpot if it is listed, then Connect."
       },
       "privacy": "Reads the contacts, companies and deals you name."
+    },
+    {
+      "id": "crawl4ai",
+      "name": "Crawl4AI",
+      "kind": "cli",
+      "unlocks": "Reads rival pages that do not open as plain text.",
+      "required": false,
+      "without_it": "Opens the pages the usual way, and asks you to paste any it cannot read.",
+      "access": "read",
+      "detect": {
+        "tool_patterns": [
+          "crawl4ai"
+        ],
+        "commands": [
+          "crawl4ai-doctor"
+        ],
+        "env": []
+      },
+      "how_to_connect": {
+        "claude_ai": null,
+        "claude_code": "Free and open source, runs on your computer. Run `pip install -U crawl4ai`, then `crawl4ai-setup` in your terminal (it downloads a browser once), then say done.",
+        "codex": "Free and open source, runs on your computer. Run `pip install -U crawl4ai`, then `crawl4ai-setup` in your terminal (it downloads a browser once), then say done.",
+        "gemini_cli": "Free and open source, runs on your computer. Run `pip install -U crawl4ai`, then `crawl4ai-setup` in your terminal (it downloads a browser once), then say done.",
+        "chatgpt": null
+      },
+      "privacy": "Opens only the public pages you name, from your own computer."
     }
   ]
 }

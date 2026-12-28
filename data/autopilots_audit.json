@@ -1,7 +1,7 @@
 {
  "autopilots": 107,
  "errors": 0,
- "warnings": 254,
+ "warnings": 257,
  "findings": [
   {
    "level": "WARN",
@@ -301,7 +301,7 @@
    "level": "WARN",
    "autopilot": "competitor-teardown",
    "code": "long-how",
-   "message": "step profiles: how-note is 101 words (over 80)"
+   "message": "step profiles: how-note is 130 words (over 80)"
   },
   {
    "level": "WARN",
@@ -401,6 +401,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "cut-my-ai-bill",
+   "code": "long-how",
+   "message": "step result: how-note is 133 words (over 80)"
+  },
+  {
+   "level": "WARN",
    "autopilot": "cut-my-cloud-bill",
    "code": "long-how",
    "message": "step find: how-note is 184 words (over 80)"
@@ -428,6 +434,12 @@
    "autopilot": "data-to-board-deck",
    "code": "long-how",
    "message": "step deck: how-note is 98 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "deploy-my-app",
+   "code": "long-how",
+   "message": "step config: how-note is 118 words (over 80)"
   },
   {
    "level": "WARN",
@@ -721,7 +733,7 @@
    "level": "WARN",
    "autopilot": "inherit-a-codebase",
    "code": "long-how",
-   "message": "step map: how-note is 91 words (over 80)"
+   "message": "step map: how-note is 133 words (over 80)"
   },
   {
    "level": "WARN",
@@ -1124,6 +1136,12 @@
    "autopilot": "product-demo-video",
    "code": "long-how",
    "message": "step check: how-note is 94 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "product-demo-video",
+   "code": "long-how",
+   "message": "step picture: how-note is 120 words (over 80)"
   },
   {
    "level": "WARN",

@@ -16,6 +16,7 @@ Usage: python3 scripts/autopilots.py
 import hashlib, json, os, re, sys, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import code_rules as CR  # noqa: E402
 import package as PK  # noqa: E402  (builds the shared judge skill ZIP)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -375,7 +376,7 @@ Check that these skills are installed: {', '.join('`%s`' % n for n in names)}. S
 how to add it (in the Claude app: download it, then Plugins, Add, Upload plugin), give the download link from https://hitendra1632.github.io/skillworld/ and offer to continue without that step only if they agree.
 Never skip a step silently. Also look for the `{JUDGE}` skill, the independent checker that runs at the end. If it is missing, say so now and carry on; the final check then becomes a weaker self-check (see Final step: the judge).
 
-{connect_section(r)}{native_section(r)}{MODEL_SECTION}{PROGRESS_SECTION.replace("{slug}", r["slug"])}{reuse}{extra_sections(r)}## Talking to the person
+{connect_section(r)}{native_section(r)}{MODEL_SECTION}{PROGRESS_SECTION.replace("{slug}", r["slug"])}{reuse}{extra_sections(r)}{CR.section(r)}## Talking to the person
 
 These rules cover every message, including the ones the steps and other skills ask for.
 
@@ -570,7 +571,7 @@ def main():
                     "done_when": r.get("done_when") or [], "judge": JUDGE, "connections": r["connections"], "connect": CONNECT,
                     "steps": steps, "skills": names, "fallbacks_used": used_fb,
                     "has_example": os.path.isdir(ex) and bool(os.listdir(ex)),
-                    "sensitive": r["slug"] in HEALTH_LEGAL_FIN,
+                    "sensitive": r["slug"] in HEALTH_LEGAL_FIN, **({"code_rules": True} if r.get("code_rules") else {}),
                     "zip_file": f"dist/autopilots/{slug}.zip", "bytes": os.path.getsize(bpath), "sha256": hashlib.sha256(open(bpath, "rb").read()).hexdigest(),
                     "conductor_zip": f"dist/autopilots/conductors/autopilot-{slug}.zip", "conductor_sha256": hashlib.sha256(cb).hexdigest(),
                     "download_url": BASE + f"{slug}.zip"})

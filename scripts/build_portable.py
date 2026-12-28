@@ -9,6 +9,9 @@ Run after evaluate.py, package.py and autopilots.py. Deterministic: the same inp
 """
 import glob, json, os, re, sys, zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import code_rules as CR  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "dist", "portable")
 FIXED = (2020, 1, 1, 0, 0, 0)
@@ -73,7 +76,7 @@ def paste_text(r, job):
     lines += ["", "STEPS"]
     for n, st in enumerate(r["steps"], 1):
         lines.append(f"{n}. {neutral(st['goal'])} Result: {st['produces']}. {step_how(job, st)}" + (" STOP and ask me before going on." if st["checkpoint"] else ""))
-    lines += ["", "RULES", *[f"- {x}" for x in RULES], *legal_note(r), "", "FINAL CHECK",
+    lines += ["", "RULES", *[f"- {x}" for x in RULES], *legal_note(r), *CR.lines(r), "", "FINAL CHECK",
               "Before you say the job is done, check each of these against what you made, say pass or fail for each, and fix any fail:"]
     lines += checks(r, job)
     return "\n".join(lines).strip() + "\n"
@@ -86,7 +89,7 @@ def skill_md(r, job):
              f"# {job['button']}", "", job["sentence"], "",
              "## Start", "",
              "Ask the questions below one at a time and wait for each answer. Your first reply is question 1 and nothing else.", "",
-             *questions(r), "", "## Rules", "", *[f"- {x}" for x in RULES], *legal_note(r), "", "## Steps", "",
+             *questions(r), "", "## Rules", "", *[f"- {x}" for x in RULES], *legal_note(r), "", *([CR.section(r).strip().split("\n\nShortened")[0], ""] if r.get("code_rules") else []), "## Steps", "",
              "Do them in order. Before each step, read its guide. Where a guide and the step below disagree, the step below wins.", ""]
     for n, st in enumerate(r["steps"], 1):
         lines += [f"### {n}. {neutral(st['goal'])}", "",
