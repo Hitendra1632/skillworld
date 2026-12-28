@@ -31,7 +31,7 @@ try {
   $sums = @{}
   $text = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/checksums.txt").Content
   foreach ($line in $text -split "`n") { $p = $line.Trim() -split '\s+'; if ($p.Count -ge 2) { $sums[$p[1]] = $p[0] } }
-  if ($List) { $sums.Keys | Where-Object { ($_ -notlike 'bundles/*') -and ($_ -notlike 'autopilots/*') -and ($_ -notlike 'recipes/*') -and ($_ -notlike 'flows/*') -and ($_ -ne 'native.zip') } | ForEach-Object { $_ -replace '\.zip$','' } | Sort-Object; return }
+  if ($List) { $sums.Keys | Where-Object { ($_ -notlike 'bundles/*') -and ($_ -notlike 'autopilots/*') -and ($_ -notlike 'recipes/*') -and ($_ -notlike 'flows/*') -and ($_ -ne 'native.zip') -and ($_ -ne 'skillworld.zip') } | ForEach-Object { $_ -replace '\.zip$','' } | Sort-Object; return }
   if ($ListAutopilots -or $Autopilot) {
     $tsv = (Invoke-WebRequest -UseBasicParsing "$Base/downloads/autopilots.tsv").Content -split "`n" | Where-Object { $_.Trim() }
     if ($ListAutopilots) { foreach ($l in $tsv) { $f = $l -split "`t"; '{0,-22} {1}' -f $f[0], $f[1] }; return }
@@ -206,7 +206,7 @@ print(len(conflicts) + len(red))
     Write-Host "`nThen start Claude Code and say: $($f[3])"
   }
   elseif ($Bundle) { Install-Zip "bundles/$Bundle.zip" }
-  elseif ($All) { $sums.Keys | Where-Object { ($_ -notlike 'bundles/*') -and ($_ -notlike 'autopilots/*') -and ($_ -notlike 'recipes/*') -and ($_ -notlike 'flows/*') -and ($_ -ne 'native.zip') } | Sort-Object | ForEach-Object { Install-Zip $_ } }
+  elseif ($All) { $sums.Keys | Where-Object { ($_ -notlike 'bundles/*') -and ($_ -notlike 'autopilots/*') -and ($_ -notlike 'recipes/*') -and ($_ -notlike 'flows/*') -and ($_ -ne 'native.zip') -and ($_ -ne 'skillworld.zip') } | Sort-Object | ForEach-Object { Install-Zip $_ } }
   elseif ($Skills) { foreach ($s in $Skills) { if ($s -match '^[a-z0-9][a-z0-9._-]*$' -and $s -ne 'native') { Install-Zip "$s.zip" } else { Write-Host "  skipped '$s' (not a valid skill name)" } } }
   else { Write-Host 'Usage: .\install.ps1 <skill> [<skill> ...] | -List | -Bundle top-25 | -All  [-Project] [-Force]'; return }
   Write-Host "`nDone: $installed installed, $skipped skipped."

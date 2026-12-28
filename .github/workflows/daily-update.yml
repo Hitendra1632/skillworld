@@ -54,6 +54,7 @@ jobs:
           python3 tests/test_palette.py
           python3 tests/test_run_events.py
           python3 tests/test_commit_update.py
+          python3 tests/test_master.py
         continue-on-error: true
 
       - name: Make sure the issue labels exist (autopilot failure reports, feedback and review)
@@ -95,7 +96,7 @@ jobs:
           gh release view skills-latest >/dev/null 2>&1 || \
             gh release create skills-latest --title "Latest skills" \
               --notes "Rebuilt daily. Download any skill ZIP and upload it to Claude. See INSTALL.md."
-          python3 scripts/release_sync.py dist/zips/*.zip dist/packs/*.zip dist/autopilots/*.zip dist/autopilots/conductors/*.zip dist/flows/*.zip dist/flows/conductors/*.zip dist/scout/skill-scout.zip
+          python3 scripts/release_sync.py dist/zips/*.zip dist/packs/*.zip dist/autopilots/*.zip dist/autopilots/conductors/*.zip dist/flows/*.zip dist/flows/conductors/*.zip dist/scout/skill-scout.zip dist/master/skillworld.zip dist/master/skillworld.md
 
       - name: Say so if the release was not updated
         if: steps.release.outcome == 'failure'

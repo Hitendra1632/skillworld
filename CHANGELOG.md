@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28 One file for everything
+
+- One file for everything: download skillworld once, say what you need, and it gets the right job.
+
 ## 2026-12-28
 
 - 1 new skills found upstream

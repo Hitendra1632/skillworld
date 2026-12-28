@@ -2,7 +2,7 @@
 # skillworld installer for Claude Code (macOS / Linux)
 #   curl -fsSL __BASE__/install.sh | bash -s -- <skill> [<skill> ...]
 # (--recipe and --list-recipes still work: they are the old names of --autopilot and --list-autopilots)
-# Options: --list  --bundle <name>  --autopilot <slug>  --list-autopilots  --flow <slug>  --list-flows  --path <slug>  --list-paths  --section <name>  --all  --native  --project  --force  --help
+# Options: --list  --bundle <name>  --autopilot <slug>  --list-autopilots  --flow <slug>  --list-flows  --path <slug>  --list-paths  --section <name>  --all  --master  --native  --project  --force  --help
 # Installs into ~/.claude/skills (or ./.claude/skills with --project). Never uses sudo.
 # A skill you have made your own (it has a .native/ folder) keeps your changes when you reinstall it.
 set -euo pipefail
@@ -16,6 +16,7 @@ fail() { printf 'Error: %s\n' "$*" >&2; exit 1; }
 usage() {
   say "skillworld installer: puts skills into $DEST"
   say ""
+  say "  install.sh --master                one skill that does every job: it fetches what it needs"
   say "  install.sh <skill> [<skill> ...]   install one or more skills"
   say "  install.sh --list                  show every skill name"
   say "  install.sh --bundle top-25         install a starter bundle (or a category bundle)"
@@ -40,6 +41,7 @@ while [ $# -gt 0 ]; do
     --project) DEST="$PWD/.claude/skills" ;;
     --list) MODE=list ;;
     --all) MODE=all ;;
+    --master) MODE=master ;;
     --list-autopilots|--list-recipes) MODE=listautopilots ;;
     --list-flows) MODE=listflows ;;
     --list-paths) MODE=listpaths ;;
@@ -70,7 +72,7 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 curl -fsSL "$BASE/downloads/checksums.txt" -o "$TMP/checksums.txt" || fail "could not reach $BASE"
 
 if [ "$MODE" = list ]; then
-  awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | grep -v '^autopilots/' | grep -v '^recipes/' | grep -v '^flows/' | grep -v '^native\.zip$' | sed 's/\.zip$//' | sort
+  awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | grep -v '^autopilots/' | grep -v '^recipes/' | grep -v '^flows/' | grep -v '^native\.zip$' | grep -v '^skillworld\.zip$' | sed 's/\.zip$//' | sort
   exit 0
 fi
 if [ "$MODE" = listautopilots ] || [ "$MODE" = autopilot ]; then
@@ -246,11 +248,12 @@ fi
 
 case "$MODE" in
   bundle) say "Installing bundle $BUNDLE into $DEST"; fetch "bundles/$BUNDLE.zip" || exit 1 ;;
+  master) say "Installing the skillworld skill into $DEST"; fetch skillworld.zip || exit 1 ;;
   all)    say "Installing every skill into $DEST (this can take a minute)"
           while read -r name; do
             [ "$name" = "bundles" ] && continue
             fetch "$name.zip" || true
-          done < <(awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | grep -v '^autopilots/' | grep -v '^recipes/' | grep -v '^flows/' | grep -v '^native\.zip$' | sed 's/\.zip$//') ;;
+          done < <(awk '{print $2}' "$TMP/checksums.txt" | grep -v '^bundles/' | grep -v '^autopilots/' | grep -v '^recipes/' | grep -v '^flows/' | grep -v '^native\.zip$' | grep -v '^skillworld\.zip$' | sed 's/\.zip$//') ;;
   autopilot) [[ "$AUTOPILOT" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || fail "'$AUTOPILOT' is not a valid autopilot name (try --list-autopilots)"
           line="$(awk -F'\t' -v r="$AUTOPILOT" '$1==r' "$TMP/autopilots.tsv")"
           [ -n "$line" ] || fail "no autopilot called $AUTOPILOT (try --list-autopilots)"

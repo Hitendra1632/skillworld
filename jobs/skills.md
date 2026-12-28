@@ -1,0 +1,353 @@
+# skillworld single skills
+
+One line per skill: what it does, author, licence, and its folder in this repository.
+
+- agent-designer: Designs teams of AI agents and finds what slows them down. By alirezarezvani (MIT). `skills/agents-skills/agent-designer`
+- agent-development: Guides you through building helper agents for Claude Code plugins. By anthropics (Apache-2.0). `skills/agents-skills/agent-development`
+- build-mcp-app: Helps add interactive forms, pickers, or dashboards that show up in chat. By anthropics (Apache-2.0). `skills/agents-skills/build-mcp-app`
+- build-mcp-server: Guides you through building a connector that lets Claude use your service. By anthropics (Apache-2.0). `skills/agents-skills/build-mcp-server`
+- build-mcpb: Packages a local Claude connector into one installable file. By anthropics (Apache-2.0). `skills/agents-skills/build-mcpb`
+- claude-api: Helps you build apps that use Claude, with models, pricing and features. By anthropics (Apache-2.0). `skills/agents-skills/claude-api`
+- claude-md-improver: Checks your project's CLAUDE.md files and improves them. By anthropics (Apache-2.0). `skills/agents-skills/claude-md-improver`
+- command-development: Teaches how to write custom slash commands for Claude Code. By anthropics (Apache-2.0). `skills/agents-skills/command-development`
+- context7-cli: Looks up current documentation for code libraries from your command line. By upstash (MIT). `skills/agents-skills/context7-cli`
+- mcp-builder: Guides building high-quality connectors that let Claude use outside services. By anthropics (Apache-2.0). `skills/agents-skills/mcp-builder`
+- mcp-integration: Shows how to add external service connectors to a Claude plugin. By anthropics (Apache-2.0). `skills/agents-skills/mcp-integration`
+- plugin-settings: Shows how plugins can store per-project settings in local files. By anthropics (Apache-2.0). `skills/agents-skills/plugin-settings`
+- plugin-structure: Explains how to lay out and organize a Claude Code plugin. By anthropics (Apache-2.0). `skills/agents-skills/plugin-structure`
+- skill-creator: Create well-organized new Claude Code skills. By anthropics (Apache-2.0). `skills/agents-skills/skill-creator`
+- subagent-driven-development: Carries out an implementation plan by handing independent tasks to helper Claudes. By obra (MIT). `skills/agents-skills/subagent-driven-development`
+- writing-skills: Helps you write and check new skills before you rely on them. By obra (MIT). `skills/agents-skills/writing-skills`
+- cold-email-writer: Write a short, honest email to a hiring manager or founder. By Paramchoudhary (MIT). `skills/career/cold-email-writer`
+- cover-letter-generator: Write a cover letter from your resume and a job description. By Paramchoudhary (MIT). `skills/career/cover-letter-generator`
+- interactive-portfolio: Helps build a portfolio site that wins jobs or clients. By davila7 (MIT). `skills/career/interactive-portfolio`
+- interview-prep-generator: Practise the interview questions you are likely to get. By Paramchoudhary (MIT). `skills/career/interview-prep-generator`
+- job-check: Spot fake or risky job posts before you apply. By pedrambuilds (MIT). `skills/career/job-check`
+- job-description-analyzer: Break down a job post and compare it with your experience. By Paramchoudhary (MIT). `skills/career/job-description-analyzer`
+- job-research: Find and check openings from public pages or posts you paste. By ArsenOria (MIT). `skills/career/job-research`
+- job-search-brief: Turn your experience and wishes into a clear plan of which jobs to aim for. By ArsenOria (MIT). `skills/career/job-search-brief`
+- linkedin-profile-optimizer: Rewrite your LinkedIn profile so recruiters can find you. By Paramchoudhary (MIT). `skills/career/linkedin-profile-optimizer`
+- linkedin-search-plan: Get ready-to-click LinkedIn job searches for the roles you want. By ArsenOria (MIT). `skills/career/linkedin-search-plan`
+- offer-comparison-analyzer: Compares job offers side by side, including total pay and benefits. By davila7 (MIT). `skills/career/offer-comparison-analyzer`
+- portfolio-case-study-writer: Turns resume bullets into full portfolio case studies. By davila7 (MIT). `skills/career/portfolio-case-study-writer`
+- resume-tailor: Adjust your resume for one job posting while keeping it truthful. By Paramchoudhary (MIT). `skills/career/resume-tailor`
+- checkpoint-promotion: Decides whether a newly fine-tuned model is safe to ship. By wshobson (MIT). `skills/data-ai/checkpoint-promotion`
+- cocoindex: Builds pipelines that turn your files and data into searchable indexes. By davila7 (MIT). `skills/data-ai/cocoindex`
+- data-quality-frameworks: Sets up data checks with Great Expectations, dbt tests and data contracts. By wshobson (MIT). `skills/data-ai/data-quality-frameworks`
+- dataset-curation: Prepares and checks datasets for training language models. By wshobson (MIT). `skills/data-ai/dataset-curation`
+- eval-harness-first: Builds the test set and graders before starting model fine-tuning. By wshobson (MIT). `skills/data-ai/eval-harness-first`
+- eval-plan: Plans an AI model experiment within budget, or checks one before publishing numbers. By garrytan (MIT). `skills/data-ai/eval-plan`
+- evaluation-methodology: Explains how plugin quality is scored and how to raise a low score. By wshobson (MIT). `skills/data-ai/evaluation-methodology`
+- fine-tuning-expert: Helps fine-tune language models with LoRA, datasets and settings. By Jeffallan (MIT). `skills/data-ai/fine-tuning-expert`
+- finetuning-method-selection: Helps decide whether to fine-tune a model and which method to use. By wshobson (MIT). `skills/data-ai/finetuning-method-selection`
+- hads: Writes technical docs that are easy for both people and AI to read. By wshobson (MIT). `skills/data-ai/hads`
+- hf-cloud-serving-image-selection: Picks the right AWS SageMaker container and current image address for a model. By huggingface (Apache-2.0). `skills/data-ai/hf-cloud-serving-image-selection`
+- huggingface-spaces: Builds, publishes and fixes machine-learning demo apps on Hugging Face Spaces. By huggingface (Apache-2.0). `skills/data-ai/huggingface-spaces`
+- huggingface-vision-trainer: Trains image detection, classification and segmentation models on rented cloud graphics processors. By huggingface (Apache-2.0). `skills/data-ai/huggingface-vision-trainer`
+- langchain-architecture: Designs AI apps with LangChain and LangGraph. By wshobson (MIT). `skills/data-ai/langchain-architecture`
+- litert-lm: Adds an offline text chat model to an Android app. By android (Apache-2.0). `skills/data-ai/litert-lm`
+- litert-runtime: Runs image, audio or embedding models directly on Android phones. By android (Apache-2.0). `skills/data-ai/litert-runtime`
+- lora-qlora-recipes: Sets good starting settings for LoRA and QLoRA fine-tuning. By wshobson (MIT). `skills/data-ai/lora-qlora-recipes`
+- ml-pipeline-workflow: Builds machine learning pipelines from data prep through deployment. By wshobson (MIT). `skills/data-ai/ml-pipeline-workflow`
+- pandas-pro: Does data cleaning, grouping, merging and time series work with pandas. By Jeffallan (MIT). `skills/data-ai/pandas-pro`
+- preference-optimization: Tunes a model using preference data with DPO, ORPO, KTO or SimPO. By wshobson (MIT). `skills/data-ai/preference-optimization`
+- prompt-caching-strategy: Rearranges prompts so repeat AI calls can reuse the cache. By affaan-m (MIT). `skills/data-ai/prompt-caching-strategy`
+- prompt-engineering-patterns: Helps write, test and improve prompts for language models. By wshobson (MIT). `skills/data-ai/prompt-engineering-patterns`
+- rag-architect: Designs search-based AI systems that answer from your documents. By Jeffallan (MIT). `skills/data-ai/rag-architect`
+- spark-engineer: Writes and tunes Apache Spark jobs for big data. By Jeffallan (MIT). `skills/data-ai/spark-engineer`
+- sql-optimization-patterns: Speeds up slow SQL queries with indexing and query analysis. By wshobson (MIT). `skills/data-ai/sql-optimization-patterns`
+- sql-pro: Writes and tunes SQL queries and database designs. By Jeffallan (MIT). `skills/data-ai/sql-pro`
+- accessibility-engineering: Checks interfaces against accessibility standards and fixes the problems. By addyosmani (MIT). `skills/design-frontend/accessibility-engineering`
+- algorithmic-art: Creates generative art with p5.js that you can tweak interactively. By anthropics (Apache-2.0). `skills/design-frontend/algorithmic-art`
+- apple-design: Applies Apple-style fluid motion and gestures to web interfaces. By emilkowalski (MIT). `skills/design-frontend/apple-design`
+- banner-design: Designs banners for social media, ads, website heroes and print. By nextlevelbuilder (MIT). `skills/design-frontend/banner-design`
+- baoyu-diagram: Creates clean light/dark technical and concept diagrams. By JimLiu (MIT). `skills/design-frontend/baoyu-diagram`
+- brand: Keeps brand voice, visual identity and messaging consistent. By nextlevelbuilder (MIT). `skills/design-frontend/brand`
+- canvas-design: Creates posters and static art as PNG or PDF files. By anthropics (Apache-2.0). `skills/design-frontend/canvas-design`
+- deep-think-maximum-cognitive-effort-protocol-mq8kvw92: Runs a maximum-effort reasoning process for hard, high-stakes problems. By nexu-io (Apache-2.0). `skills/design-frontend/deep-think-maximum-cognitive-effort-protocol-mq8kvw92`
+- design: Brand identity, logos, banners, icons and slides in one design toolkit. By nextlevelbuilder (MIT). `skills/design-frontend/design`
+- design-consultation: Researches your space and proposes a full design system with fonts and colors. By garrytan (MIT). `skills/design-frontend/design-consultation`
+- design-motion: Turns a finished design into a looping animation, video or GIF. By garrytan (MIT). `skills/design-frontend/design-motion`
+- design-shotgun: Generates several design variants and collects your feedback to refine them. By garrytan (MIT). `skills/design-frontend/design-shotgun`
+- design-system: Defines design tokens, component rules and on-brand slides. By nextlevelbuilder (MIT). `skills/design-frontend/design-system`
+- design-taste-frontend: Designs distinctive, non-generic websites and landing pages. By Leonxlnx (MIT). `skills/design-frontend/design-taste-frontend`
+- diagram-design: Creates many kinds of branded diagrams and charts. By cathrynlavery (MIT). `skills/design-frontend/diagram-design`
+- emil-design-eng: Adds or polishes one piece of interface motion, with the reasoning. By emilkowalski (MIT). `skills/design-frontend/emil-design-eng`
+- frontend-design: Guides the look of new interfaces so they feel intentional, not templated. By anthropics (Apache-2.0). `skills/design-frontend/frontend-design`
+- frontend-ui-engineering: Builds accessible, responsive web interfaces ready for real use. By addyosmani (MIT). `skills/design-frontend/frontend-ui-engineering`
+- gsap-scrolltrigger: Adds scroll-triggered animations like pinned sections and parallax to web pages. By nexu-io (Apache-2.0). `skills/design-frontend/gsap-scrolltrigger`
+- hairline-create: Draws one interactive line-art figure from your idea, as a single web file. By lucasmarkes (MIT). `skills/design-frontend/hairline-create`
+- hallmark: Designs new websites and pages that look crafted rather than machine-made. By Nutlope (MIT). `skills/design-frontend/hallmark`
+- hatch-pet: Creates animated pet characters from character art or an idea. By nexu-io (Apache-2.0). `skills/design-frontend/hatch-pet`
+- impeccable: Designs, critiques and polishes websites, app screens and design systems. By pbakaus (Apache-2.0). `skills/design-frontend/impeccable`
+- interaction-design: Adds small animations and feedback that make interfaces feel polished. By wshobson (MIT). `skills/design-frontend/interaction-design`
+- mobile-ios-design: Guides building native iPhone app screens following Apple's design rules. By wshobson (MIT). `skills/design-frontend/mobile-ios-design`
+- mobile-native: Fixes small web app quirks so it feels like an installed phone app. By emilkowalski (MIT). `skills/design-frontend/mobile-native`
+- playground: Builds an interactive web page where you adjust controls and preview results. By anthropics (Apache-2.0). `skills/design-frontend/playground`
+- pptx-html-fidelity-audit: Checks a PowerPoint export against its web source and fixes layout drift. By nexu-io (Apache-2.0). `skills/design-frontend/pptx-html-fidelity-audit`
+- theme-factory: Applies one of ten ready-made color and font themes to slides, docs and pages. By anthropics (Apache-2.0). `skills/design-frontend/theme-factory`
+- ui-styling: Builds clean interfaces using shadcn/ui components and Tailwind styling. By nextlevelbuilder (MIT). `skills/design-frontend/ui-styling`
+- ui-ux-pro-max: Searchable design guidance for building and reviewing web and app interfaces. By nextlevelbuilder (MIT). `skills/design-frontend/ui-ux-pro-max`
+- unslop: Turns generic AI-looking UI into a distinctive, polished interface. By heydamir (CC-BY-4.0). `skills/design-frontend/unslop`
+- visual-design-foundations: Teaches typography, color, spacing and icon basics for cohesive visual design. By wshobson (MIT). `skills/design-frontend/visual-design-foundations`
+- web-artifacts-builder: Builds larger interactive pages for claude.ai with React and Tailwind. By anthropics (Apache-2.0). `skills/design-frontend/web-artifacts-builder`
+- web-component-design: Shows patterns for building reusable screen parts in React, Vue or Svelte. By wshobson (MIT). `skills/design-frontend/web-component-design`
+- canary: Watches a site after launch and flags problems. By garrytan (MIT). `skills/devops-cloud/canary`
+- ci-cd-and-automation: Sets up automated build, test and deploy pipelines. By addyosmani (MIT). `skills/devops-cloud/ci-cd-and-automation`
+- cli-developer: Helps you design and build command-line tools people find easy to use. By Jeffallan (MIT). `skills/devops-cloud/cli-developer`
+- cost-optimization: Finds ways to cut cloud bills on AWS, Azure, Google Cloud and Oracle Cloud. By wshobson (MIT). `skills/devops-cloud/cost-optimization`
+- deployment-pipeline-design: Designs multi-stage deployment pipelines with approvals and safe rollouts. By wshobson (MIT). `skills/devops-cloud/deployment-pipeline-design`
+- hybrid-cloud-networking: Plans secure links between company data centers and cloud platforms. By wshobson (MIT). `skills/devops-cloud/hybrid-cloud-networking`
+- incident-runbook-templates: Writes step-by-step runbooks for handling outages and incidents. By wshobson (MIT). `skills/devops-cloud/incident-runbook-templates`
+- kubernetes-patterns: Helps write and debug Kubernetes setups for production apps. By affaan-m (MIT). `skills/devops-cloud/kubernetes-patterns`
+- land-and-deploy: Merges and deploys your code changes to production. By garrytan (MIT). `skills/devops-cloud/land-and-deploy`
+- observability-and-instrumentation: Adds logging, metrics and alerts so you can see how your app behaves. By addyosmani (MIT). `skills/devops-cloud/observability-and-instrumentation`
+- postmortem-writing: Writes blameless postmortems after incidents with causes and action items. By wshobson (MIT). `skills/devops-cloud/postmortem-writing`
+- python-observability: Adds logging, metrics and tracing to Python apps. By wshobson (MIT). `skills/devops-cloud/python-observability`
+- setup-deploy: Sets up how your project gets deployed so deploy commands work. By garrytan (MIT). `skills/devops-cloud/setup-deploy`
+- terraform-engineer: Writes and checks Terraform code for cloud infrastructure, and asks before applying it. By Jeffallan (MIT). `skills/devops-cloud/terraform-engineer`
+- terraform-module-library: Builds reusable Terraform modules for cloud infrastructure. By wshobson (MIT). `skills/devops-cloud/terraform-module-library`
+- baoyu-slide-deck: Turns your content into a set of designed slide images. By JimLiu (MIT). `skills/docs-office/baoyu-slide-deck`
+- baoyu-url-to-markdown: Saves any web page, tweet or video transcript as markdown. By JimLiu (MIT). `skills/docs-office/baoyu-url-to-markdown`
+- doc-coauthoring: Walks you through co-writing documents, proposals and specs step by step. By anthropics (Apache-2.0). `skills/docs-office/doc-coauthoring`
+- docx: Creates, reads and edits Word documents. By anthropics (Apache-2.0). `skills/docs-office/docx`
+- esign-field-placement: Places signature and date fields in an e-signature tool the same way each time. By affaan-m (MIT). `skills/docs-office/esign-field-placement`
+- make-pdf: Turns a markdown file into a polished PDF with one command. By garrytan (MIT). `skills/docs-office/make-pdf`
+- markdown-html-orchestrator: Turns a markdown file into a single interactive web page. By alirezarezvani (MIT). `skills/docs-office/markdown-html-orchestrator`
+- pdf: Reads, merges, splits, fills and creates PDF files. By anthropics (Apache-2.0). `skills/docs-office/pdf`
+- pdf-processing-pro: Handles large or tricky PDF jobs like forms, tables and scanned pages. By davila7 (MIT). `skills/docs-office/pdf-processing-pro`
+- pptx: Creates and edits PowerPoint slide decks. By anthropics (Apache-2.0). `skills/docs-office/pptx`
+- presenting-conference-talks: Makes conference talk slides and speaker notes from a research paper. By Orchestra-Research (MIT). `skills/docs-office/presenting-conference-talks`
+- xlsx: Reads, edits and creates spreadsheets and CSV files. By anthropics (Apache-2.0). `skills/docs-office/xlsx`
+- syllabus: Find recent research papers to add to a course syllabus. By alirezarezvani (MIT). `skills/education/syllabus`
+- api-and-interface-design: Design clear, stable interfaces between parts of software. By addyosmani (MIT). `skills/engineering/api-and-interface-design`
+- brainstorming: Explore what you really want before building or planning something new. By obra (MIT). `skills/engineering/brainstorming`
+- browser-testing-with-devtools: Tests and debugs web pages in a real Chrome browser. By addyosmani (MIT). `skills/engineering/browser-testing-with-devtools`
+- code-review-and-quality: Review code changes from several angles before merging. By addyosmani (MIT). `skills/engineering/code-review-and-quality`
+- code-simplification: Make working code easier to read without changing what it does. By addyosmani (MIT). `skills/engineering/code-simplification`
+- codebase-design: Design software modules that are simple on the outside and capable inside. By mattpocock (MIT). `skills/engineering/codebase-design`
+- constraint-driven-development: Write down your project's quality bar and keep it from slipping. By addyosmani (MIT). `skills/engineering/constraint-driven-development`
+- debugging-and-error-recovery: Find the root cause when tests fail or something breaks. By addyosmani (MIT). `skills/engineering/debugging-and-error-recovery`
+- deprecation-and-migration: Plans the safe removal of old features, APIs or database columns. By addyosmani (MIT). `skills/engineering/deprecation-and-migration`
+- diagnosing-bugs: Work through hard bugs and slowdowns with a repeatable diagnosis loop. By mattpocock (MIT). `skills/engineering/diagnosing-bugs`
+- documentation-and-adrs: Record design decisions and keep docs in step with the code. By addyosmani (MIT). `skills/engineering/documentation-and-adrs`
+- doubt-driven-development: Challenge every important decision with a fresh critical review. By addyosmani (MIT). `skills/engineering/doubt-driven-development`
+- executing-plans: Carry out a written implementation plan step by step. By obra (MIT). `skills/engineering/executing-plans`
+- find-docs: Look up current documentation and examples for a tool or library. By upstash (MIT). `skills/engineering/find-docs`
+- git-workflow-and-versioning: Keep code changes organized with clean commits, branches and pull requests. By addyosmani (MIT). `skills/engineering/git-workflow-and-versioning`
+- grill-me: Get quizzed hard about your plan until it holds up. By mattpocock (MIT). `skills/engineering/grill-me`
+- handoff: Summarize this conversation so someone else can pick up the work. By mattpocock (MIT). `skills/engineering/handoff`
+- hook-development: Create automatic checks and actions that run during Claude Code work. By anthropics (Apache-2.0). `skills/engineering/hook-development`
+- idea-refine: Turn a vague idea into a sharp concept you can act on. By addyosmani (MIT). `skills/engineering/idea-refine`
+- incremental-implementation: Build features in small, checked steps instead of one big change. By addyosmani (MIT). `skills/engineering/incremental-implementation`
+- performance-optimization: Find and fix low frame rates in games. By addyosmani (MIT). `skills/engineering/performance-optimization`
+- planning-with-files: Keeps plans and progress in files so long tasks survive resets. By OthmanAdi (MIT). `skills/engineering/planning-with-files`
+- ponytail: Make the smallest change that solves the task, and explain it briefly. By DietrichGebert (MIT). `skills/engineering/ponytail`
+- ponytail-review: Review a code change in plain English for correctness, safety and speed. By DietrichGebert (MIT). `skills/engineering/ponytail-review`
+- pr: Write a clear description for a pull request. By mattpocock (MIT). `skills/engineering/pr`
+- prototype: Build a throwaway prototype to answer a design question. By mattpocock (MIT). `skills/engineering/prototype`
+- receiving-code-review: Handle code review feedback carefully instead of agreeing blindly. By obra (MIT). `skills/engineering/receiving-code-review`
+- shipping-and-launch: Prepare a safe production launch with checklists and rollback plans. By addyosmani (MIT). `skills/engineering/shipping-and-launch`
+- source-driven-development: Base code decisions on official documentation, with sources cited. By addyosmani (MIT). `skills/engineering/source-driven-development`
+- systematic-debugging: Find the cause of a bug before proposing any fix. By obra (MIT). `skills/engineering/systematic-debugging`
+- tdd: Build features or fix bugs by writing the test first. By mattpocock (MIT). `skills/engineering/tdd`
+- test-driven-development: Write tests before implementation code for any feature or fix. By obra (MIT). `skills/engineering/test-driven-development`
+- to-spec: Turn the conversation so far into a spec on your issue tracker. By mattpocock (MIT). `skills/engineering/to-spec`
+- triage: Sort incoming issues and outside pull requests into clear next steps. By mattpocock (MIT). `skills/engineering/triage`
+- using-git-worktrees: Set up an isolated workspace before starting feature work. By obra (MIT). `skills/engineering/using-git-worktrees`
+- verification-before-completion: Check that work really passes before claiming it is done. By obra (MIT). `skills/engineering/verification-before-completion`
+- wayfinder: Break a huge project into decision tickets and resolve them one by one. By mattpocock (MIT). `skills/engineering/wayfinder`
+- webapp-testing: Test a local web app with a real browser and screenshots. By anthropics (Apache-2.0). `skills/engineering/webapp-testing`
+- wizard: Create a guided script that walks a person through manual setup steps. By mattpocock (MIT). `skills/engineering/wizard`
+- writing-plans: Turn requirements into a clear multi-step plan before coding. By obra (MIT). `skills/engineering/writing-plans`
+- context-budget: Check how much of Claude's context is left. By affaan-m (MIT). `skills/finance-legal/context-budget`
+- dividend-analysis: Checks whether a company's dividend looks sustainable. Not trading advice. By HKUDS (MIT). `skills/finance-legal/dividend-analysis`
+- draft-nda: Draft a non-disclosure agreement between two parties. By phuryn (MIT). `skills/finance-legal/draft-nda`
+- privacy-policy: Draft a privacy policy with compliance points flagged. By phuryn (MIT). `skills/finance-legal/privacy-policy`
+- stock-analysis: Research and value a listed company with ratios and scores. By alirezarezvani (MIT). `skills/finance-legal/stock-analysis`
+- ai-behavior-trees-utility-ai: Write game character decision logic using behavior trees and scoring. By gamedev-skills (Apache-2.0). `skills/gamedev/ai-behavior-trees-utility-ai`
+- godot-multiplayer: Set up online or LAN multiplayer in Godot 4. By gamedev-skills (Apache-2.0). `skills/gamedev/godot-multiplayer`
+- godot-nodes-scenes: Organizes Godot game scenes and fixes missing or broken node errors. By gamedev-skills (Apache-2.0). `skills/gamedev/godot-nodes-scenes`
+- godot-signals-groups: Connect Godot game parts using signals and groups. By gamedev-skills (Apache-2.0). `skills/gamedev/godot-signals-groups`
+- performance-optimization: Find and fix low frame rates in games. By gamedev-skills (Apache-2.0). `skills/gamedev/performance-optimization`
+- phaser-arcade-physics: Adds movement and collisions to Phaser games and fixes physics bugs. By gamedev-skills (Apache-2.0). `skills/gamedev/phaser-arcade-physics`
+- phaser-core: Sets up and debugs the foundations of Phaser browser games. By gamedev-skills (Apache-2.0). `skills/gamedev/phaser-core`
+- pixijs-rendering: Builds and fixes 2D browser game graphics with PixiJS. By gamedev-skills (Apache-2.0). `skills/gamedev/pixijs-rendering`
+- threejs-gltf-loading: Loads 3D models and their animations into three.js scenes. By gamedev-skills (Apache-2.0). `skills/gamedev/threejs-gltf-loading`
+- threejs-materials-lighting: Fixes black, flat or washed out 3D scenes in three.js. By gamedev-skills (Apache-2.0). `skills/gamedev/threejs-materials-lighting`
+- ab-testing: Plan and read A/B tests, including sample size and results. By coreyhaines31 (MIT). `skills/marketing-growth/ab-testing`
+- ad-creative: Write and judge ad headlines and text for Google, Meta, LinkedIn and TikTok. By coreyhaines31 (MIT). `skills/marketing-growth/ad-creative`
+- ads: Helps you plan, check and fix paid ads, using your own numbers. By coreyhaines31 (MIT). `skills/marketing-growth/ads`
+- analytics: Plans and checks tracking so your product and marketing numbers are right. By coreyhaines31 (MIT). `skills/marketing-growth/analytics`
+- attribution: Work out which marketing channels really bring in revenue. By coreyhaines31 (MIT). `skills/marketing-growth/attribution`
+- churn-prevention: Cut customer cancellations with better cancel flows, save offers and payment recovery. By coreyhaines31 (MIT). `skills/marketing-growth/churn-prevention`
+- content-engine: Turns one source into posts shaped for each platform, in your voice. By affaan-m (MIT). `skills/marketing-growth/content-engine`
+- content-strategy: Plan what content to create, in what order, and why. By coreyhaines31 (MIT). `skills/marketing-growth/content-strategy`
+- copywriting: Write or rewrite website copy such as homepage, landing and pricing pages. By coreyhaines31 (MIT). `skills/marketing-growth/copywriting`
+- emails: Plans and writes automatic email series, such as welcome and win-back. By coreyhaines31 (MIT). `skills/marketing-growth/emails`
+- image: Create, edit and improve marketing images like blog headers and social graphics. By coreyhaines31 (MIT). `skills/marketing-growth/image`
+- influencer-marketing: Find, vet and work with creators and influencers for your brand. By coreyhaines31 (MIT). `skills/marketing-growth/influencer-marketing`
+- landing: Builds a single animated web page for your product from a description. By alirezarezvani (MIT). `skills/marketing-growth/landing`
+- launch: Plan a product or feature launch, from early access to announcement day. By coreyhaines31 (MIT). `skills/marketing-growth/launch`
+- lead-magnets: Plan a free giveaway such as a checklist or ebook to collect emails. By coreyhaines31 (MIT). `skills/marketing-growth/lead-magnets`
+- marketing-council: Get several simulated expert opinions on a marketing decision. By coreyhaines31 (MIT). `skills/marketing-growth/marketing-council`
+- marketing-plan: Build a full marketing or go-to-market plan with priorities. By coreyhaines31 (MIT). `skills/marketing-growth/marketing-plan`
+- offers: Design a stronger offer with bonuses, guarantees and honest urgency. By coreyhaines31 (MIT). `skills/marketing-growth/offers`
+- onboarding: Improve how new users get started so they stick around. By coreyhaines31 (MIT). `skills/marketing-growth/onboarding`
+- paywalls: Design upgrade screens that ask free users to pay at the right time. By coreyhaines31 (MIT). `skills/marketing-growth/paywalls`
+- popups: Create popups and banners that help instead of annoy. By coreyhaines31 (MIT). `skills/marketing-growth/popups`
+- postmortem: Works out why something failed, without blame, and what to change. By alirezarezvani (MIT). `skills/marketing-growth/postmortem`
+- pricing: Set prices and pricing tiers for your product. By coreyhaines31 (MIT). `skills/marketing-growth/pricing`
+- prospecting: Finds and qualifies potential customers and builds a scored lead list. By coreyhaines31 (MIT). `skills/marketing-growth/prospecting`
+- sales-enablement: Create sales materials like one-pagers, objection answers and demo scripts. By coreyhaines31 (MIT). `skills/marketing-growth/sales-enablement`
+- social: Create posts for LinkedIn, X, Instagram, TikTok and Facebook. By coreyhaines31 (MIT). `skills/marketing-growth/social`
+- autoclip: Turns a long video or link into short clips, covers and post text. By zhouxiaoka (MIT). `skills/media/autoclip`
+- baoyu-image-gen: Generates images from text prompts using many AI image services. By JimLiu (MIT). `skills/media/baoyu-image-gen`
+- brag: Turns your project's website code into a short, shareable launch video. By latent-spaces (MIT). `skills/media/brag`
+- cinematic-film: Make a narrated film from code, with real photos and their credits. By Moh4696 (MIT). `skills/media/cinematic-film`
+- ffmpeg-skill: Edits video and audio on your own computer with FFmpeg. By kajisho5 (MIT). `skills/media/ffmpeg-skill`
+- imagegen: Generate and edit images with OpenAI's image tool. By davila7 (MIT). `skills/media/imagegen`
+- javascript-animation: Make animations by drawing every frame in code, with no image files. By iart-ai (MIT). `skills/media/javascript-animation`
+- luma-imagegen: Generate images with Luma AI from your prompt. By davila7 (MIT). `skills/media/luma-imagegen`
+- manim-video: Makes 3Blue1Brown-style math and algorithm animation videos with code. By browser-use (MIT). `skills/media/manim-video`
+- rea-video: Breaks down how a video was made, shot by shot, and how to remake it. By JuneYaooo (Apache-2.0). `skills/media/rea-video`
+- remotion-motion-graphics: Make motion graphics and videos with Remotion. By haidrrrry (MIT). `skills/media/remotion-motion-graphics`
+- repo-launch-video: Make a short launch video for a software project from its own files. By iart-ai (MIT). `skills/media/repo-launch-video`
+- slack-gif-creator: Create animated GIFs sized and tuned for Slack. By anthropics (Apache-2.0). `skills/media/slack-gif-creator`
+- sora: Generate and manage videos with OpenAI's Sora. By davila7 (MIT). `skills/media/sora`
+- tasteforge-video: Explore image, video and 3D references and build style guides and edit files. By affaan-m (MIT). `skills/media/tasteforge-video`
+- transcribe: Turn audio or video recordings into text, with speaker labels. By davila7 (MIT). `skills/media/transcribe`
+- video: Pick how to make videos with AI tools or code, then make them repeatably. By coreyhaines31 (MIT). `skills/media/video`
+- video-editing: Guides video editing from raw footage to final polish. By affaan-m (MIT). `skills/media/video-editing`
+- video-shotcraft: Makes cinematic product promo videos from real page captures with Remotion. By Vincentwei1021 (Apache-2.0). `skills/media/video-shotcraft`
+- video-use: Edits video by conversation: cuts, color, captions and animations. By browser-use (MIT). `skills/media/video-use`
+- videodb: Index, search and edit video and audio with the VideoDB SDK. By affaan-m (MIT). `skills/media/videodb`
+- android-for-cars-parked-apps: Adapts Android video, game and browser apps for use in parked cars. By android (Apache-2.0). `skills/mobile/android-for-cars-parked-apps`
+- app-store-optimization: Improve App Store or Google Play listings, keywords and rankings. By alirezarezvani (MIT). `skills/mobile/app-store-optimization`
+- app-store-screenshots: Builds a Next.js editor to design and export App Store and Play screenshots. By ParthJadhav (MIT). `skills/mobile/app-store-screenshots`
+- cisco-ios-patterns: Review Cisco IOS and IOS-XE configs and plan safe changes. By affaan-m (MIT). `skills/mobile/cisco-ios-patterns`
+- code-review: Reviews a Flutter or Dart pull request against a repeatable checklist. By evanca (MIT). `skills/mobile/code-review`
+- eas-app-stores: Builds your mobile app with EAS and submits it to the app stores. By expo (MIT). `skills/mobile/eas-app-stores`
+- eas-workflows: Write EAS workflow files for building and deploying Expo apps. By expo (MIT). `skills/mobile/eas-workflows`
+- expo-app-clip: Add an iOS App Clip to an Expo app. By expo (MIT). `skills/mobile/expo-app-clip`
+- expo-migrate-module: Move an Expo native module to the newer version 2 format. By expo (MIT). `skills/mobile/expo-migrate-module`
+- flutter-expert: Build cross-platform apps with Flutter and Dart. By Jeffallan (MIT). `skills/mobile/flutter-expert`
+- ios-clean: Remove the debug bridge from an iOS app. By garrytan (MIT). `skills/mobile/ios-clean`
+- ios-fix: Finds and fixes iOS app bugs, after first reproducing them. By garrytan (MIT). `skills/mobile/ios-fix`
+- ios-sync: Regenerate the iOS debug bridge from the latest templates. By garrytan (MIT). `skills/mobile/ios-sync`
+- jetpack-compose-performance: Finds and fixes what makes an Android Compose screen lag. By android (Apache-2.0). `skills/mobile/jetpack-compose-performance`
+- leanback-to-compose-tv-migration: Moves old Android TV screens from Leanback to Compose for TV. By android (Apache-2.0). `skills/mobile/leanback-to-compose-tv-migration`
+- projected-hardware: Guides using camera and microphone on Android smart glasses apps. By android (Apache-2.0). `skills/mobile/projected-hardware`
+- react-native-expert: Build and debug mobile apps with React Native and Expo. By Jeffallan (MIT). `skills/mobile/react-native-expert`
+- swift-expert: Builds and debugs Swift apps for iPhone, Mac, Watch and TV. By Jeffallan (MIT). `skills/mobile/swift-expert`
+- ui-review: Checks SwiftUI screens against Apple's design and accessibility guidelines. By rshankras (MIT). `skills/mobile/ui-review`
+- wear-compose-m3: Builds and upgrades Android watch screens using Wear Compose Material 3. By android (Apache-2.0). `skills/mobile/wear-compose-m3`
+- before-you-build: Checks demand, pricing and risks before you build a product or feature. By wshobson (MIT). `skills/product-strategy/before-you-build`
+- breakdown-diagnosis: Finds why a machine failed using sensor data and maintenance notes. By anthropics (Apache-2.0). `skills/product-strategy/breakdown-diagnosis`
+- ceo-advisor: Gives executive guidance on strategy, organization and stakeholders. By davila7 (MIT). `skills/product-strategy/ceo-advisor`
+- competitive-intel: Tracks your competitors and builds battlecards that feed sales and roadmap. By alirezarezvani (MIT). `skills/product-strategy/competitive-intel`
+- competitive-landscape: Analyzes competitors and finds ways to stand out in the market. By wshobson (MIT). `skills/product-strategy/competitive-landscape`
+- competitor-profiling: Researches competitors into dated profiles of pricing, claims and moves. By coreyhaines31 (MIT). `skills/product-strategy/competitor-profiling`
+- cto-advisor: Gives technical leadership guidance on architecture, tech debt and team scaling. By davila7 (MIT). `skills/product-strategy/cto-advisor`
+- customer-research: Turns customer quotes and reviews into conclusions you can trust. By coreyhaines31 (MIT). `skills/product-strategy/customer-research`
+- daily-production-report: Writes the morning factory report: output, OEE, downtime and scrap. By anthropics (Apache-2.0). `skills/product-strategy/daily-production-report`
+- interview-me: Interviews you one question at a time to find out what you really want. By addyosmani (MIT). `skills/product-strategy/interview-me`
+- paypal-integration: Adds PayPal checkout, subscriptions and refunds to a website or app. By wshobson (MIT). `skills/product-strategy/paypal-integration`
+- play-billing-library-version-upgrade: Upgrades an Android app to the latest Google Play Billing Library. By android (Apache-2.0). `skills/product-strategy/play-billing-library-version-upgrade`
+- product-manager-toolkit: Tools for prioritizing features, analyzing interviews and writing product specs. By davila7 (MIT). `skills/product-strategy/product-manager-toolkit`
+- product-marketing: Creates the document that captures your product's positioning and audience. By coreyhaines31 (MIT). `skills/product-strategy/product-marketing`
+- seo-competitor-pages: Writes search-friendly 'X vs Y' and 'alternatives to X' comparison pages. By AgriciDaniel (MIT). `skills/product-strategy/seo-competitor-pages`
+- startup-financial-modeling: Builds a 3-5 year startup financial model with revenue, costs and cash flow. By wshobson (MIT). `skills/product-strategy/startup-financial-modeling`
+- startup-metrics-framework: Calculates and tracks the key numbers for SaaS and startup businesses. By wshobson (MIT). `skills/product-strategy/startup-metrics-framework`
+- stripe-integration: Adds Stripe checkout, subscriptions and payment handling to an app. By wshobson (MIT). `skills/product-strategy/stripe-integration`
+- team-composition-analysis: Plans team structure, hiring, pay and equity for an early-stage startup. By wshobson (MIT). `skills/product-strategy/team-composition-analysis`
+- to-questionnaire: Turns a decision you can't answer yourself into a questionnaire for someone else. By mattpocock (MIT). `skills/product-strategy/to-questionnaire`
+- caveman: Makes Claude answer in short, blunt sentences that keep all the facts. By JuliusBrussee (Apache-2.0). `skills/productivity/caveman`
+- caveman-compress: Shortens a notes or memory file to save space while keeping a backup. By JuliusBrussee (Apache-2.0). `skills/productivity/caveman-compress`
+- context-engineering: Sets up the right background information so Claude's answers stay good. By addyosmani (MIT). `skills/productivity/context-engineering`
+- dispatching-parallel-agents: Splits two or more independent tasks so they can run at the same time. By obra (MIT). `skills/productivity/dispatching-parallel-agents`
+- i-have-adhd: Shapes answers for ADHD readers: next step first, numbered steps, no tangents. By ayghri (MIT). `skills/productivity/i-have-adhd`
+- json-canvas: Creates and edits JSON Canvas files with nodes, connections and groups. By obsidianmd (MIT). `skills/productivity/json-canvas`
+- obsidian-bases: Create and edit Obsidian Bases views, filters and formulas. By obsidianmd (MIT). `skills/productivity/obsidian-bases`
+- obsidian-markdown: Writes Obsidian notes with links, embeds, callouts and properties. By obsidianmd (MIT). `skills/productivity/obsidian-markdown`
+- planning-and-task-breakdown: Breaks a spec or requirements into ordered, doable tasks. By addyosmani (MIT). `skills/productivity/planning-and-task-breakdown`
+- task-coordination-strategies: Breaks a big job into tasks with dependencies for several helpers to share. By wshobson (MIT). `skills/productivity/task-coordination-strategies`
+- using-agent-skills: Helps Claude pick which skill or workflow fits the work at hand. By addyosmani (MIT). `skills/productivity/using-agent-skills`
+- using-superpowers: Makes Claude look for and use a matching skill before it answers. By obra (MIT). `skills/productivity/using-superpowers`
+- embedded-iot-mentor: Guides hardware projects like ESP32 and Arduino, including what to buy first. By alirezarezvani (MIT). `skills/robotics/embedded-iot-mentor`
+- embedded-systems: Develops microcontroller firmware and tunes it for low power. By Jeffallan (MIT). `skills/robotics/embedded-systems`
+- imitation-learning: Helps decide if teaching a robot by demonstration fits, and how to collect demos. By arpitg1304 (Apache-2.0). `skills/robotics/imitation-learning`
+- lerobot: Guides the LeRobot toolkit from install to training and running robot policies. By arpitg1304 (Apache-2.0). `skills/robotics/lerobot`
+- mujoco: Builds and debugs MuJoCo physics simulations of robots. By arpitg1304 (Apache-2.0). `skills/robotics/mujoco`
+- physical-safety-protocol: Makes Claude ask before every motion on a real robot, after previewing what it will do. By arpitg1304 (Apache-2.0). `skills/robotics/physical-safety-protocol`
+- pylabrobot: Controls lab equipment like liquid handlers and plate readers with code. By davila7 (MIT). `skills/robotics/pylabrobot`
+- robot-data-quality: Judges and improves the quality of robot training data. By arpitg1304 (Apache-2.0). `skills/robotics/robot-data-quality`
+- robot-reinforcement-learning: Guides trial-and-error learning for robots and when it beats other methods. By arpitg1304 (Apache-2.0). `skills/robotics/robot-reinforcement-learning`
+- trial-evaluation: Helps judge whether a robot program or change really works without fooling yourself. By arpitg1304 (Apache-2.0). `skills/robotics/trial-evaluation`
+- aeon: Applies machine learning to time series data such as forecasts and anomalies. By K-Dense-AI (MIT). `skills/science-research/aeon`
+- benchling-integration: Automates Benchling lab data: registry, inventory, notebook entries and queries. By K-Dense-AI (MIT). `skills/science-research/benchling-integration`
+- cellxgene-census: Queries a large public collection of single-cell biology data. By K-Dense-AI (MIT). `skills/science-research/cellxgene-census`
+- flowkit: Analyzes flow cytometry data: compensation, gating and population percentages. By K-Dense-AI (MIT). `skills/science-research/flowkit`
+- last30days: Researches what people said about a topic in the last 30 days. By mvanhorn (MIT). `skills/science-research/last30days`
+- literature-review: Runs systematic, scoping or narrative literature reviews across research databases. By K-Dense-AI (MIT). `skills/science-research/literature-review`
+- neurokit2: Processes body signals like heart and skin data with NeuroKit2 workflows. By K-Dense-AI (MIT). `skills/science-research/neurokit2`
+- neuropixels-analysis: Processes Neuropixels brain recordings into sorted and checked neuron signals. By K-Dense-AI (MIT). `skills/science-research/neuropixels-analysis`
+- openpiv: Measures fluid flow from particle image pairs and computes vorticity and strain. By K-Dense-AI (MIT). `skills/science-research/openpiv`
+- paper-lookup: Searches many scholarly sources for papers, citations and free full texts. By K-Dense-AI (MIT). `skills/science-research/paper-lookup`
+- pennylane: Builds and trains quantum circuits and hybrid machine learning models. By K-Dense-AI (MIT). `skills/science-research/pennylane`
+- polars-bio: Compares genome regions and reads or writes common genomics file types. By K-Dense-AI (MIT). `skills/science-research/polars-bio`
+- pybamm: Simulates lithium-ion battery charge and discharge and checks it against data. By K-Dense-AI (MIT). `skills/science-research/pybamm`
+- pyhealth: Builds and tests health-data machine learning models on patient records. By K-Dense-AI (MIT). `skills/science-research/pyhealth`
+- qutip: Model and simulate quantum systems with QuTiP. By K-Dense-AI (MIT). `skills/science-research/qutip`
+- scholar-evaluation: Review scholarly work with evidence-based, constructive feedback. By K-Dense-AI (MIT). `skills/science-research/scholar-evaluation`
+- shap: Explain why a machine-learning model made its predictions. By K-Dense-AI (MIT). `skills/science-research/shap`
+- simpy: Simulates queues and processes to test how a system behaves. By K-Dense-AI (MIT). `skills/science-research/simpy`
+- treatment-plans: Formats and checks treatment-plan paperwork after a clinician has made the decisions. By K-Dense-AI (MIT). `skills/science-research/treatment-plans`
+- uncertainty-and-units: Checks units and works out how uncertain a measured result is. By K-Dense-AI (MIT). `skills/science-research/uncertainty-and-units`
+- ai-security: Check an AI system for prompt injection, jailbreaks and other attacks. By alirezarezvani (MIT). `skills/security/ai-security`
+- android-permissions-security: Checks and fixes permission and app-to-app security gaps in Android apps. By android (Apache-2.0). `skills/security/android-permissions-security`
+- attack-surface-analysis: Audit how much of a system an attacker could reach. By anthropics (Apache-2.0). `skills/security/attack-surface-analysis`
+- auth-implementation-patterns: Learn patterns for secure login and access control. By wshobson (MIT). `skills/security/auth-implementation-patterns`
+- claude-security: Scan code or changes for security problems. By anthropics (Apache-2.0). `skills/security/claude-security`
+- information-security-manager-iso27001: Plan and run an ISO 27001 security program for health tech. By alirezarezvani (MIT). `skills/security/information-security-manager-iso27001`
+- k8s-security-policies: Set up Kubernetes network rules, permissions and pod security. By wshobson (MIT). `skills/security/k8s-security-policies`
+- pci-compliance: Meet PCI DSS rules when handling payment card data. By wshobson (MIT). `skills/security/pci-compliance`
+- post-quantum-cryptography-check: Check whether a site is ready for post-quantum encryption. By davila7 (MIT). `skills/security/post-quantum-cryptography-check`
+- rails-security: Secure a Ruby on Rails app against common attacks. By affaan-m (MIT). `skills/security/rails-security`
+- sast-configuration: Set up automatic code scanning for security flaws. By wshobson (MIT). `skills/security/sast-configuration`
+- secure-code-guardian: Write code that avoids the most common web security flaws. By Jeffallan (MIT). `skills/security/secure-code-guardian`
+- security-and-hardening: Harden code against attacks when handling input, logins and data. By addyosmani (MIT). `skills/security/security-and-hardening`
+- security-audit: Review a codebase or service for security issues. By cloudflare (MIT). `skills/security/security-audit`
+- security-reviewer: Find security flaws and write a rated audit report. By Jeffallan (MIT). `skills/security/security-reviewer`
+- ai-seo: Get your content cited by AI answers like ChatGPT and Perplexity. By coreyhaines31 (MIT). `skills/seo-ai-search/ai-seo`
+- programmatic-seo: Plan and build many search-optimized pages from templates and data. By coreyhaines31 (MIT). `skills/seo-ai-search/programmatic-seo`
+- schema: Add, fix or check structured data markup for search results. By coreyhaines31 (MIT). `skills/seo-ai-search/schema`
+- seo: Run a full SEO analysis of any website or business. By AgriciDaniel (MIT). `skills/seo-ai-search/seo`
+- seo-agentic: Check how ready your site is for AI browsing assistants. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-agentic`
+- seo-audit: Find out why your site is not ranking or lost traffic. By coreyhaines31 (MIT). `skills/seo-ai-search/seo-audit`
+- seo-cluster: Group keywords by search results and plan connected content. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-cluster`
+- seo-content-brief: Create a detailed SEO brief for a page or article. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-content-brief`
+- seo-dataforseo: Pull live keyword, ranking and backlink data from DataForSEO. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-dataforseo`
+- seo-drift: Track changes to SEO-critical page elements over time. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-drift`
+- seo-firecrawl: Crawl a whole website to map pages and find broken links. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-firecrawl`
+- seo-geo: Improve content so AI answer engines can quote it. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-geo`
+- seo-google: Use Google search and speed data to check site performance. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-google`
+- seo-hreflang: Check and generate language and region tags for multilingual sites. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-hreflang`
+- seo-image-gen: AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product… By AgriciDaniel (MIT). `skills/seo-ai-search/seo-image-gen`
+- seo-publish: Run pre-publish checks on a finished blog post and place it. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-publish`
+- seo-schema: Detect, check or generate structured data for a page. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-schema`
+- seo-sitemap: Check or build XML sitemaps for a website. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-sitemap`
+- seo-sxo: Find why a page misses what searchers actually want. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-sxo`
+- seo-technical: Audit technical SEO issues like crawling, speed and indexing. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-technical`
+- ai-writing-detector: Scan text for AI-writing patterns without changing it. By conorbronsdon (MIT). `skills/writing/ai-writing-detector`
+- avoid-ai-writing: Find and rewrite text that sounds like a machine wrote it. By wshobson (MIT). `skills/writing/avoid-ai-writing`
+- baoyu-article-illustrator: Adds fitting illustrations at the right spots in your article. By JimLiu (MIT). `skills/writing/baoyu-article-illustrator`
+- baoyu-cover-image: Generates article cover images in many styles and sizes. By JimLiu (MIT). `skills/writing/baoyu-cover-image`
+- baoyu-post-to-wechat: Publishes articles and image posts to a WeChat Official Account. By JimLiu (MIT). `skills/writing/baoyu-post-to-wechat`
+- baoyu-translate: Translates articles and files in quick, normal or refined modes. By JimLiu (MIT). `skills/writing/baoyu-translate`
+- content-humanizer: Make robotic drafts sound human with rhythm and personality. By alirezarezvani (MIT). `skills/writing/content-humanizer`
+- copy-editing: Tighten, proofread and refresh existing copy. By coreyhaines31 (MIT). `skills/writing/copy-editing`
+- humanizer: Rewrite AI-sounding text so it reads like you. By blader (MIT). `skills/writing/humanizer`
+- research-paper-writing: Improve the writing of academic machine-learning papers. By Master-cai (MIT). `skills/writing/research-paper-writing`
+- visa-doc-translate: Translate visa supporting documents into English with a bilingual PDF. By affaan-m (MIT). `skills/writing/visa-doc-translate`
+- writing-for-agents: Write clear documents and instructions for AI assistants. By mattpocock (MIT). `skills/writing/writing-for-agents`

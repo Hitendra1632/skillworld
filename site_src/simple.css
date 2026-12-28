@@ -46,3 +46,6 @@ kbd{font:600 1rem Inter,system-ui,sans-serif;background:var(--tint);border:1px s
 .find input,.start textarea{border-color:var(--field)}
 .sample video{width:100%;max-width:640px;height:auto;aspect-ratio:16/9;background:var(--code-bg);border-radius:14px}
 .sample li{overflow-wrap:anywhere}
+.onefile{margin:0 0 18px;font-weight:600}
+.onepage textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--field);background:var(--surface);color:var(--ink)}
+.onepage details{margin:10px 0}

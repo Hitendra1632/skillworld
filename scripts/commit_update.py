@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import check_data  # noqa: E402
 
-PATHS = ["skills", "data", "LEADERBOARD.md", "CHANGELOG.md", "README.md", "docs/README.head.md", "USAGE.md", "autopilots", "orchestrations", "scout/index"]
+PATHS = ["skills", "data", "LEADERBOARD.md", "CHANGELOG.md", "README.md", "docs/README.head.md", "USAGE.md", "autopilots", "orchestrations", "scout/index", "jobs", "master"]
 TRIES = 3
 
 

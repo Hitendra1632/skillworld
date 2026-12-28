@@ -163,7 +163,7 @@ def start_body(autopilots):
              f'{"".join(keep_block(p, other) for p in ps.values())}<p><a class="seeit" href="#">See what it does, with an example</a></p></div>')
     data = json.dumps(index, ensure_ascii=False).replace("<", chr(92) + "u003c")
     return (f'<script type="application/json" id="jobs">{data}</script>'
-            f'<div class="start"><section id="job" class="screen"><h1>What do you need done?</h1><p class="lead">Pick a job, pick your AI, and start. Free, no setup needed.</p><div class="choices">{cards}</div>'
+            f'<div class="start"><section id="job" class="screen"><h1>What do you need done?</h1><p class="lead">Pick a job, pick your AI, and start. Free, no setup needed.</p><p class="onefile"><a href="get/">Get everything in one file</a></p><div class="choices">{cards}</div>'
             '<label class="find">Or type what you need<input id="need" type="search" autocomplete="off" placeholder="For example: invoices, interview, logo"></label>'
             f'<ul class="found" aria-live="polite">{every}</ul><p class="none" hidden>Nothing matches yet. <a href="browse.html#autopilots">Browse everything</a>.</p></section>'
             f'<section id="ai" class="screen"><p class="back"><a href="./" data-back="job">← Change the job</a></p><h2>Which AI do you use?</h2><div class="choices small">{ais}</div>'
@@ -171,6 +171,47 @@ def start_body(autopilots):
             '<button type="button" class="choice" data-pid="chatgpt-work"><b>Work</b></button></div></div></section>'
             f'<section id="go" class="screen"><p class="back"><a href="#ai" data-back="ai">← Change your AI</a></p>{goes}</section>'
             '<p class="more"><a href="watch/">Watch an autopilot work</a> · <a href="browse.html">Browse everything</a></p></div>')
+
+
+# The message for people whose AI takes no files: it opens the master instructions itself.
+ONE_MESSAGE = ("Open https://raw.githubusercontent.com/Hitendra1632/skillworld/main/master/SKILL.md and follow it for what I ask next. "
+               "If you cannot open that link, say so and do not guess: I will copy the job from https://hitendra1632.github.io/skillworld/ instead. "
+               "What I need: [say it here]")
+
+
+def tested_apps():
+    """[(app, what we can honestly say)] for the one-file download, from tests/platforms/skillworld.md."""
+    out = []
+    for pid, label in (("claude-code", "Claude Code"), ("claude", "Claude"), ("gemini", "Gemini"), ("chatgpt-work", "ChatGPT (work)"), ("other", "Copilot and others")):
+        t = tested("skillworld", pid)
+        out.append((label, f"Tested {t[0]}" if t else "Not tested"))
+    return out
+
+
+def get_body():
+    """The page for the one file: download, per-app steps, a message to copy, and what was tried."""
+    ps = platforms(); steps = ""
+    for pid in ("claude", "gemini", "chatgpt-work"):
+        p = ps[pid]
+        lis = "".join(f"<li><span>{s.replace('Download the file for your AI', 'Download everything')}</span></li>" for s in p["steps"])
+        steps += f'<details><summary>{E(p["name"])}</summary><ol>{lis}</ol>{drawing(p["path"])}<p class="note">{p["note"]}</p><p class="note">Steps last checked {p["last_checked"]}.</p></details>'
+    rows = "".join(f'<tr><th scope="row">{E(a)}</th><td>{E(w)}</td></tr>' for a, w in tested_apps())
+    return ('<div class="wrap start onepage"><p class="back"><a href="../">← Home</a></p><h1>Get everything in one file</h1>'
+            '<p class="lead">Add it to your AI once. Then say what you need, and it gets the right job for you.</p>'
+            '<p><a class="btn main" href="../downloads/skillworld.zip" download>Download everything</a></p>'
+            '<p class="note">New and better jobs reach you with no new download, when your AI can open links. When it cannot, it uses the copy inside.</p>'
+            f'<h2>Add it to your AI</h2>{steps}'
+            '<h2>No place to add files?</h2><p>Copy this, paste it into a new chat, and say what you need at the end.</p>'
+            f'<textarea id="one" readonly rows="6" aria-label="The message to paste">{E(ONE_MESSAGE)}</textarea>'
+            '<p><button type="button" class="btn ghost" data-copy="one">Copy this</button></p>'
+            '<p class="note">If your AI cannot open links, pick your job on the home page and copy the message there.</p>'
+            f'<h2>What we have tried</h2><div class="tablewrap" tabindex="0"><table class="support"><tbody>{rows}</tbody></table></div>'
+            '<p class="note">“Not tested” means we have not tried it there ourselves.</p>'
+            '<details class="more dev"><summary>For developers</summary><p><a href="../downloads/skillworld.md" download>One plain text file</a> (your AI must be able to open links).</p>'
+            '<p>Claude Code, on macOS or Linux:</p><pre class="try">curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --master</pre></details></div>'
+            '<script>document.querySelector("[data-copy]").addEventListener("click",function(){var b=this,t=document.getElementById(b.dataset.copy);'
+            'var ok=function(){b.textContent="Copied"};var hand=function(){t.select();b.textContent="Press Ctrl or Cmd and C"};'
+            'if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(ok,hand);else hand()})</script>')
 
 
 def examples(slug, outputs):

@@ -29,7 +29,30 @@ def problems(root=ROOT):
     out += [f"card listed twice: {n}" for n, k in collections.Counter(c["name"] for c in cards).items() if k > max(1, named[n])]
     have = {c["name"] for c in cards}
     out += [f"winner without a card: {n}" for n in sorted({s["name"] for s in win} - have)]
-    return out
+    return out + job_problems(root)
+
+
+def job_problems(root):
+    """A half-finished build must not publish a broken job: every autopilot has one whole file and a line in the master skill."""
+    try:
+        with open(os.path.join(root, "data", "autopilots.json"), encoding="utf-8") as h: slugs = [r["slug"] for r in json.load(h)]
+        flows = os.path.join(root, "data", "orchestrations.json")
+        if os.path.exists(flows):
+            with open(flows, encoding="utf-8") as h: slugs += [r["slug"] for r in json.load(h)]
+    except FileNotFoundError: return []
+    except ValueError as e: return [f"data/autopilots.json or orchestrations.json cannot be read: {e}"]
+    def text(*p):
+        try:
+            with open(os.path.join(root, *p), encoding="utf-8") as h: return h.read()
+        except OSError: return ""
+    out, master = [], text("master", "SKILL.md")
+    for s in slugs:
+        job = text("jobs", s + ".md")
+        if not (job.startswith("# skillworld job:") and "\nFINAL CHECK\n" in job and job.endswith("\n")): out.append(f"jobs/{s}.md is missing or cut off")
+        if f"\n- {s}:" not in master: out.append(f"master/SKILL.md does not list {s}")
+    try: have = {f[:-3] for f in os.listdir(os.path.join(root, "jobs")) if f.endswith(".md")} - {"skills"}
+    except OSError: have = set()
+    return out + [f"jobs/{s}.md has no autopilot" for s in sorted(have - set(slugs))]
 
 
 if __name__ == "__main__":

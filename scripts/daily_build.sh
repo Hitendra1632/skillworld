@@ -19,5 +19,6 @@ step python3 scripts/scout_index.py
 step python3 scripts/check_zips.py
 step python3 scripts/build_portable.py
 step python3 scripts/check_portable.py
+step python3 scripts/build_master.py
 step python3 scripts/build_site.py
 optional python3 scripts/autopilot_audit.py --out data/autopilots_audit.json   # its WARNs and ERRORs never stop the publish

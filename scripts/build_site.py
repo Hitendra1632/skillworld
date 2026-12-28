@@ -824,6 +824,12 @@ def main():
     for pk in packs:
         if pk.get("zip_file") and os.path.exists(os.path.join(ROOT, pk["zip_file"])):
             shutil.copy(os.path.join(ROOT, pk["zip_file"]), os.path.join(SITE, "downloads", "packs", pk["slug"] + ".zip"))
+    # The one file for every job (scripts/build_master.py).
+    for f in ("skillworld.zip", "skillworld.md"):
+        src = os.path.join(ROOT, "dist", "master", f)
+        assert os.path.exists(src), f"{f} is missing: run scripts/build_master.py first"
+        shutil.copy(src, os.path.join(SITE, "downloads", f))
+        if f.endswith(".zip"): sums.append((sha(src), f))
     tsv = []
     # The independent checker every autopilot and workflow installs next to its conductor (skill name autopilot-judge).
     jsrc = os.path.join(ROOT, "dist", "autopilots", "conductors", "autopilot-judge.zip")
@@ -983,6 +989,11 @@ def main():
     start = SP.start_body(autopilots)
     bad = SP.plain_words(start)
     assert not bad, f"engineer words on the Start flow: {bad}"
+    one = SP.get_body()
+    bad = SP.plain_words(one.split('<details class="more dev">')[0])
+    assert not bad, f"engineer words on the one-file page: {bad}"
+    os.makedirs(os.path.join(SITE, "get"))
+    open(os.path.join(SITE, "get", "index.html"), "w").write(page("Get everything in one file · skillworld", "One download for every job: say what you need and your AI gets the right one.", one, "../", "get/"))
     open(os.path.join(SITE, "index.html"), "w").write(page("skillworld: what do you need done?", "Pick a job, pick your AI, and start in under three minutes. Free, no setup needed.", start, "", "", bare=True))
 
     in_autopilots = {}

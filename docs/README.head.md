@@ -2,6 +2,9 @@
 
 **World's best skills. Updated every day.**
 
+**One file for everything:** [download skillworld once](https://hitendra1632.github.io/skillworld/get/), add it to your AI and say what you need.
+It gets the right job from here and does it with you. In apps that cannot open links it uses the copy inside the download.
+
 **Skills are tools. Autopilots do the job.**
 
 ### 👉 [**Pick a job and get it done: the autopilots**](https://hitendra1632.github.io/skillworld/#autopilots)
