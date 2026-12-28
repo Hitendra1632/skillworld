@@ -1,7 +1,7 @@
 {
- "autopilots": 100,
+ "autopilots": 103,
  "errors": 0,
- "warnings": 245,
+ "warnings": 248,
  "findings": [
   {
    "level": "WARN",
@@ -62,6 +62,12 @@
    "autopilot": "ai-video-shot-plan",
    "code": "long-how",
    "message": "step budget: how-note is 136 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "answer-a-tender",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -1470,6 +1476,18 @@
   {
    "level": "WARN",
    "autopilot": "work-with-creators",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "write-down-a-process",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "write-my-self-review",
    "code": "no-path",
    "message": "in no path in paths.json"
   }
