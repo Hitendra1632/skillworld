@@ -1,7 +1,7 @@
 {
  "autopilots": 107,
  "errors": 0,
- "warnings": 253,
+ "warnings": 254,
  "findings": [
   {
    "level": "WARN",
@@ -842,6 +842,12 @@
    "autopilot": "long-video-to-shorts",
    "code": "long-how",
    "message": "step check-tools: how-note is 119 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-a-documentary",
+   "code": "long-how",
+   "message": "step draft: how-note is 115 words (over 80)"
   },
   {
    "level": "WARN",
