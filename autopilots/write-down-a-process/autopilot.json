@@ -1,0 +1,238 @@
+{
+  "slug": "write-down-a-process",
+  "title": "Write down how a job is done so someone else can do it",
+  "one_liner": "Talk through a job you do from memory and get a step-by-step guide, a one-page checklist, a what-if sheet and a test to prove it works.",
+  "audience": "founder",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing: describe the job in your own words, or paste a transcript or old notes"
+  ],
+  "inputs": [
+    {
+      "name": "job",
+      "ask": "Which job do you want written down? Pick one. Example: \"closing the shop at night\".",
+      "required": true
+    },
+    {
+      "name": "how",
+      "ask": "How do you do it, start to finish? Ramble if you like, or paste notes or a transcript. Leave out passwords.",
+      "required": true
+    },
+    {
+      "name": "who",
+      "ask": "Who will follow the guide, and what do they already know?",
+      "required": true
+    },
+    {
+      "name": "tools",
+      "ask": "Which tools, forms, keys or accounts does it need? Names only, no passwords. Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "trouble",
+      "ask": "What goes wrong, and what must never happen? Say skip if nothing.",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "facts",
+      "skill": "doc-coauthoring",
+      "goal": "Get the job straight before writing it up.",
+      "takes": [
+        "job",
+        "how",
+        "who",
+        "tools",
+        "trouble"
+      ],
+      "produces": "process-facts.md",
+      "checkpoint": true,
+      "how": "One pass, no interview stages. Headings: Starts when, Finished when, Steps in order, Who does what, Tools, Decisions, What goes wrong, Must never happen, Not clear yet. Use only what the person said. If they gave several jobs, ask which one first. Put contradictions and missing steps under Not clear yet; never fill them with usual practice. Never copy passwords, codes or customer details; say where access is kept, or [ADD]. Pause.",
+      "model_tier": "standard",
+      "plain": "Getting the job straight before writing it up"
+    },
+    {
+      "id": "gaps",
+      "skill": "doc-coauthoring",
+      "goal": "Ask only about the gaps that would stop someone.",
+      "takes": [
+        "process-facts.md"
+      ],
+      "produces": "answers.md",
+      "checkpoint": true,
+      "how": "Ask at most seven questions in one message: missing steps, how you know a step worked, limits, who to ask, what must never happen. Wait, then save each question with their answer. 'Don't know' or skipped becomes [ADD: ...] with who might know. Never save passwords or codes. If nothing is missing, write 'No open questions'. If an answer changes an earlier fact, record the newer one and say so. Pause.",
+      "model_tier": "standard",
+      "plain": "Asking about the gaps that would stop someone"
+    },
+    {
+      "id": "guide",
+      "skill": "doc-coauthoring",
+      "goal": "Write the guide a newcomer can follow.",
+      "takes": [
+        "process-facts.md",
+        "answers.md",
+        "who"
+      ],
+      "produces": "guide.md",
+      "checkpoint": true,
+      "how": "Top: purpose, starts when, finished when, who, what you need, owner [ADD if unknown], last checked. Then numbered steps, one action each, with 'You know it worked when'. Sign not given: [ADD]. Newer answers win. Put warnings before the step they protect. Explain words this reader may not know. Safety, legal, food or medical points not given by the person: [check with who is responsible]. Keep [ADD]. Add corrections to answers.md too. Pause.",
+      "model_tier": "standard",
+      "plain": "Writing the guide a newcomer can follow"
+    },
+    {
+      "id": "checklist",
+      "skill": "doc-coauthoring",
+      "goal": "Make a one-page version for every day.",
+      "takes": [
+        "guide.md"
+      ],
+      "produces": "checklist.md",
+      "checkpoint": false,
+      "how": "One pass. Checkboxes in the guide's order, each with its guide step number, under 12 words each. Include every step marked with a warning. Up to 25 boxes; if the guide has more steps, group neighbours and show the range, such as 'Steps 4 to 6'. Add no step that is not in the guide. End with: done by, date, problems.",
+      "model_tier": "fast",
+      "plain": "Making a one-page version for every day"
+    },
+    {
+      "id": "trouble",
+      "skill": "doc-coauthoring",
+      "goal": "Say what to do when something goes wrong.",
+      "takes": [
+        "trouble",
+        "process-facts.md",
+        "answers.md",
+        "guide.md"
+      ],
+      "produces": "when-it-goes-wrong.md",
+      "checkpoint": false,
+      "how": "One pass. Table: what you see, what to do, when to stop and ask, who to ask. Use only problems the person named, plus a row for any step whose check fails, with 'stop and ask [name or role]' where no fix was given. Never invent a fix. Anything risking people, money or data says stop first. Roles are fine instead of names; unknown is [ADD].",
+      "model_tier": "standard",
+      "plain": "Saying what to do when something goes wrong"
+    },
+    {
+      "id": "test",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Plan a real try-out with someone new.",
+      "takes": [
+        "guide.md",
+        "checklist.md",
+        "when-it-goes-wrong.md",
+        "who"
+      ],
+      "produces": "try-out.md",
+      "checkpoint": false,
+      "how": "A try-out sheet, not software: write only this file. Part 1, Paper read: go through guide.md as the newcomer and list steps where they would stop or guess, or 'none found'; say this is not a real test. Part 2, Real try-out: safe conditions, a watcher who stays quiet unless there is risk, and a table of step, got stuck, fix, left blank for them. Do not change the guide.",
+      "model_tier": "standard",
+      "plain": "Planning a real try-out with someone new"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you how to finish it and keep it true.",
+      "takes": [
+        "guide.md",
+        "answers.md",
+        "try-out.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: How this works, Today, This week, Keep it true. Today: every [ADD] and [check] with who can answer, then stuck points from the paper read. This week: do the real try-out, fix the guide, choose an owner and where to keep it. Keep it true: when to review, and what change should trigger it. Say the guide is untested until someone has followed it. They share it themselves.",
+      "model_tier": "standard",
+      "plain": "Writing down how to finish it and keep it true"
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "steps-checkable",
+      "check": "Every numbered step in guide.md has a 'You know it worked when' line.",
+      "how_to_check": "Count the numbered steps and the lines, and compare.",
+      "kind": "count"
+    },
+    {
+      "id": "no-invented-steps",
+      "check": "Every step, warning and 'You know it worked when' sign in guide.md comes from process-facts.md or answers.md, or carries [ADD] or a [check marker.",
+      "how_to_check": "Read each step, warning and sign and find its source.",
+      "kind": "match"
+    },
+    {
+      "id": "checklist-matches",
+      "check": "Every numbered step in guide.md is covered by a step number or range in checklist.md, and no box points to a missing step.",
+      "how_to_check": "Compare the step numbers in both files.",
+      "kind": "match"
+    },
+    {
+      "id": "warnings-kept",
+      "check": "Every problem and 'must never happen' the person gave appears in guide.md or when-it-goes-wrong.md.",
+      "how_to_check": "List them from the trouble input and process-facts.md and find each one.",
+      "kind": "match"
+    },
+    {
+      "id": "no-secrets",
+      "check": "No output file holds a password, PIN, alarm code or key code.",
+      "how_to_check": "Search all files for password, PIN, code and key, read every number of four or more digits, and search for any secret the person pasted.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, This week and Keep it true, and lists every [ADD] left in guide.md.",
+      "how_to_check": "Run grep '^#' next-steps.md; compare grep '\\[ADD' guide.md with the list.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the write-down-a-process autopilot. I want to write down how I do <job> so someone else can do it.",
+  "category": "start-and-validate",
+  "related": [
+    "new-hire-onboarding",
+    "hire-someone",
+    "turn-meetings-into-actions"
+  ],
+  "next": [
+    {
+      "autopilot": "new-hire-onboarding",
+      "why": "Give the finished guide to a new person in their first 30 days.",
+      "feeds": {}
+    }
+  ],
+  "outputs": [
+    "process-facts.md",
+    "answers.md",
+    "guide.md",
+    "checklist.md",
+    "when-it-goes-wrong.md",
+    "try-out.md",
+    "next-steps.md"
+  ],
+  "fallbacks": {
+    "facts": [
+      "copywriting"
+    ],
+    "gaps": [
+      "copywriting"
+    ],
+    "guide": [
+      "copywriting"
+    ],
+    "checklist": [
+      "copywriting"
+    ],
+    "trouble": [
+      "copywriting"
+    ],
+    "test": [
+      "doc-coauthoring"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "version": "1.0.0",
+  "difficulty": "starter",
+  "added": "2026-12-28",
+  "connections": []
+}

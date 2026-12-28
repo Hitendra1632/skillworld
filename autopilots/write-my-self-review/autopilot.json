@@ -1,0 +1,243 @@
+{
+  "slug": "write-my-self-review",
+  "title": "Write your self-review and prepare for the talk",
+  "one_liner": "Turn a year of scattered notes into proven results, a self-review in your own voice, goals for next year and notes for the talk with your manager.",
+  "audience": "everyday",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing: rough notes about your work are enough; a calendar or old task list helps you remember"
+  ],
+  "inputs": [
+    {
+      "name": "role",
+      "ask": "What is your job, and which months does the review cover?",
+      "required": true
+    },
+    {
+      "name": "work",
+      "ask": "What did you work on? Rough notes, a task list or anything you remember. Leave out customer names and secrets.",
+      "required": true
+    },
+    {
+      "name": "form",
+      "ask": "Paste the review questions, ratings or word limits your company uses. Say skip if there are none.",
+      "required": false
+    },
+    {
+      "name": "goals",
+      "ask": "Goals you were given for this period. Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "feedback",
+      "ask": "Praise or criticism you received, and what went badly. Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "want",
+      "ask": "What do you want from this review: a raise, promotion, training, a change, or just to get it done?",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "evidence",
+      "skill": "xlsx",
+      "goal": "Collect what you did and what came of it.",
+      "takes": [
+        "role",
+        "work",
+        "goals",
+        "feedback"
+      ],
+      "produces": "evidence.csv",
+      "checkpoint": true,
+      "how": "Columns: id, what I did, my part (led, shared, helped, unclear), result, proof, goal it fits, dates. One row per piece of work or feedback, only from what they gave. Unknown results stay [ADD]; never estimate a number. Drop customer names and confidential details. Then ask at most five questions, about the strongest rows first, and add the answers. Work outside the review months is flagged, not used. Pause.",
+      "model_tier": "standard",
+      "plain": "Collecting what you did and what came of it"
+    },
+    {
+      "id": "choose",
+      "skill": "doc-coauthoring",
+      "goal": "Pick the few points worth making.",
+      "takes": [
+        "evidence.csv",
+        "form",
+        "goals",
+        "feedback",
+        "want"
+      ],
+      "produces": "main-points.md",
+      "checkpoint": true,
+      "how": "One pass. Three to five points, fewer if evidence is thin, each with evidence ids and why it matters to the team. Then: each given goal as met, partly, missed or unknown; one or two honest things that went less well and what changed, only from their notes, else [ADD]. List the form's questions and limits, or say none. Never upgrade 'helped' to 'led'. Pause.",
+      "model_tier": "standard",
+      "plain": "Picking the few points worth making"
+    },
+    {
+      "id": "draft",
+      "skill": "doc-coauthoring",
+      "goal": "Draft the review.",
+      "takes": [
+        "main-points.md",
+        "evidence.csv",
+        "form",
+        "want"
+      ],
+      "produces": "draft-review.md",
+      "checkpoint": false,
+      "how": "One pass, first person. With a form: its questions in order, within its limits. Without: What I did, What went less well, What I learned, What I want next, 300 to 600 words; shorter if evidence is thin. Every claim comes from evidence.csv. Say 'we' for shared work and name the person's part. Leave ratings as [YOU CHOOSE] with evidence both ways. Learning or wishes they did not give: [ADD]. Keep [ADD].",
+      "model_tier": "standard",
+      "plain": "Drafting the review"
+    },
+    {
+      "id": "voice",
+      "skill": "humanizer",
+      "goal": "Make it sound like you.",
+      "takes": [
+        "draft-review.md",
+        "work",
+        "evidence.csv"
+      ],
+      "produces": "self-review.md",
+      "checkpoint": true,
+      "how": "Use the person's notes as the voice sample. Remove stock phrases and inflated words. Change no fact, number, role or date; add none. Keep the form's order, limits, [ADD] and [YOU CHOOSE]. Save the full review only, no commentary in the file. Show it, name anything still open and ask what is not true or not theirs. Apply corrections, here and in evidence.csv, then pause.",
+      "model_tier": "standard",
+      "plain": "Making it sound like you"
+    },
+    {
+      "id": "goals",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Suggest goals for the next period.",
+      "takes": [
+        "main-points.md",
+        "want",
+        "role"
+      ],
+      "produces": "next-goals.md",
+      "checkpoint": false,
+      "how": "Work goals, not software: write only this file. Two or three suggested goals, each tied to a point or wish: what changes, how you would know, by when, help needed, first small step. Label them 'suggestion, agree with your manager'. Targets without a known starting number are [ADD]. Without a stated wish, build on what went less well.",
+      "model_tier": "standard",
+      "plain": "Suggesting goals for the next period"
+    },
+    {
+      "id": "talk",
+      "skill": "doc-coauthoring",
+      "goal": "Prepare what to say in the meeting.",
+      "takes": [
+        "self-review.md",
+        "evidence.csv",
+        "next-goals.md",
+        "feedback",
+        "want"
+      ],
+      "produces": "talk-notes.md",
+      "checkpoint": false,
+      "how": "One pass, one page. A one-minute opening, three points with proof, likely hard questions with honest answers from the evidence, questions to ask, and what to say if they disagree. If they want a raise or promotion: a clear ask using their results; pay figures only if given, otherwise [check a pay source]. No threats, no claims about colleagues, no legal advice.",
+      "model_tier": "standard",
+      "plain": "Preparing what to say in the meeting"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now.",
+      "takes": [
+        "self-review.md",
+        "next-goals.md",
+        "talk-notes.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: How this works, Today, Before the meeting, After the meeting. Today: every [ADD] and [YOU CHOOSE] left in self-review.md, how to find it, and check every line is true. Remind them to follow their company's rules on AI tools and private information. After: write down what was agreed, and note one win a week for next time. They submit it themselves. Promise no raise or rating.",
+      "model_tier": "standard",
+      "plain": "Writing down what to do now"
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "claims-proven",
+      "check": "Every result and number in self-review.md is in evidence.csv or marked [ADD].",
+      "how_to_check": "List the claims and numbers in self-review.md and find each in evidence.csv.",
+      "kind": "match"
+    },
+    {
+      "id": "credit-honest",
+      "check": "No work marked shared, helped or unclear in evidence.csv is described in self-review.md as led or done alone.",
+      "how_to_check": "Compare the 'my part' column with the wording for each item.",
+      "kind": "match"
+    },
+    {
+      "id": "form-followed",
+      "check": "self-review.md answers every question in the form within its stated limits, where a [YOU CHOOSE] rating or an [ADD] counts as answered; with no form it has the headings What I did, What went less well, What I learned and What I want next.",
+      "how_to_check": "Match the headings to the form or list; count each answer separately, in the unit the form states.",
+      "kind": "format"
+    },
+    {
+      "id": "goals-labelled",
+      "check": "Every goal in next-goals.md is labelled as a suggestion and has a first small step.",
+      "how_to_check": "Read each goal.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, Before the meeting and After the meeting, and lists every open marker in self-review.md.",
+      "how_to_check": "Run grep '^#' next-steps.md; compare grep -E '\\[(ADD|YOU CHOOSE)' self-review.md with the list.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the write-my-self-review autopilot. I am a <job> and my review covers <months>. I will paste my notes.",
+  "category": "get-hired",
+  "related": [
+    "portfolio-case-study",
+    "make-writing-human",
+    "choose-between-job-offers"
+  ],
+  "next": [
+    {
+      "autopilot": "portfolio-case-study",
+      "why": "Turn your strongest result into a project story you can reuse.",
+      "feeds": {}
+    }
+  ],
+  "outputs": [
+    "evidence.csv",
+    "main-points.md",
+    "draft-review.md",
+    "self-review.md",
+    "next-goals.md",
+    "talk-notes.md",
+    "next-steps.md"
+  ],
+  "fallbacks": {
+    "evidence": [
+      "pandas-pro"
+    ],
+    "choose": [
+      "copywriting"
+    ],
+    "draft": [
+      "copywriting"
+    ],
+    "voice": [
+      "copy-editing"
+    ],
+    "goals": [
+      "doc-coauthoring"
+    ],
+    "talk": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "version": "1.0.0",
+  "difficulty": "starter",
+  "added": "2026-12-28",
+  "connections": []
+}
