@@ -10256,5 +10256,118 @@
     ]
    }
   }
+ },
+ "_search": "Words people type that the jobs do not use themselves. 'means' is only used by the search box when the strict match finds nothing; 'also' are extra phrases for one job.",
+ "search": {
+  "means": {
+   "holiday": "trip",
+   "vacation": "trip",
+   "travel": "trip",
+   "party": "event",
+   "wedding": "event",
+   "birthday": "event",
+   "staff": "hire",
+   "employee": "hire",
+   "recruit": "hire",
+   "cv": "resume",
+   "groceries": "meals",
+   "cooking": "meals",
+   "recipes": "meals",
+   "dinner": "meals",
+   "logo": "brand",
+   "homepage": "website",
+   "site": "website",
+   "mail": "inbox",
+   "emails": "inbox",
+   "email": "inbox",
+   "debt": "budget",
+   "language": "translate",
+   "film": "video",
+   "clip": "clips",
+   "excel": "spreadsheet",
+   "essay": "scholarship",
+   "taxes": "receipts",
+   "refund": "dispute",
+   "returns": "returns",
+   "contract": "nda",
+   "sue": "dispute"
+  },
+  "also": {
+   "prospect-list-to-first-meetings": [
+    "get more customers",
+    "find customers",
+    "find clients",
+    "new customers"
+   ],
+   "get-found-locally": [
+    "get more customers nearby",
+    "google maps"
+   ],
+   "ship-a-feature": [
+    "build an app",
+    "make an app",
+    "build software"
+   ],
+   "idea-to-short-video": [
+    "make a video",
+    "tiktok video"
+   ],
+   "household-budget": [
+    "save money",
+    "pay off debt",
+    "make a budget"
+   ],
+   "tailor-my-application": [
+    "write my cv",
+    "write a cover letter",
+    "fix my resume"
+   ],
+   "find-a-job": [
+    "new job",
+    "get a job",
+    "look for work"
+   ],
+   "landing-page-from-brief": [
+    "make a website",
+    "build a website"
+   ],
+   "content-week": [
+    "write social media posts",
+    "instagram posts"
+   ],
+   "plan-an-event": [
+    "organise a party",
+    "plan a wedding"
+   ],
+   "translate-and-localize": [
+    "translate my website"
+   ],
+   "brand-kit": [
+    "make a logo",
+    "design a logo"
+   ],
+   "weekly-newsletter": [
+    "write a newsletter"
+   ],
+   "make-writing-human": [
+    "sound less like ai"
+   ],
+   "plan-my-week": [
+    "get organised",
+    "too much to do"
+   ],
+   "dispute-a-bill": [
+    "wrong bill",
+    "get my money back",
+    "get a refund"
+   ],
+   "chase-unpaid-invoices": [
+    "chase my invoices",
+    "unpaid invoice"
+   ],
+   "bug-to-fix-with-tests": [
+    "fix a bug"
+   ]
+  }
  }
 }

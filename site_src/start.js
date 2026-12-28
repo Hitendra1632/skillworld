@@ -49,34 +49,6 @@ var known=store.get('ai');if(known&&picks.some(function(b){return b.getAttribute
 /* "Stuck?" links open their list */
 $$('[data-open]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var d=$(a.getAttribute('href'));if(d){d.open=true;d.scrollIntoView({block:'nearest'})}})});
 
-/* All jobs: the map, the group names and the search choose which jobs are shown */
-var mapwrap=$('#mapwrap');
-if(mapwrap){
-  var gsay=$('#said'),hits=$('#hits');
-  var middle=function(g){var t=$('.tag-btn[data-group="'+g+'"]');if(t&&mapwrap.scrollWidth>mapwrap.clientWidth+4)mapwrap.scrollLeft=t.offsetLeft-mapwrap.clientWidth/2};
-  var group=function(g){
-    if(!$('.group[data-group="'+g+'"]'))return;
-    $$('[data-group]').forEach(function(x){var on=x.getAttribute('data-group')===g;if(x.classList.contains('group'))x.classList.toggle('on',on);else x.setAttribute('aria-pressed',on)});
-    $$('.place').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-place')===g)});
-    middle(g);
-  };
-  var pickGroup=function(g){hits.hidden=true;gsay.textContent='';group(g);history.replaceState(null,'','#g-'+g);var t=$('.group.on h2');$('#said').textContent='Showing: '+t.textContent};
-  $$('button[data-group]').forEach(function(b){b.addEventListener('click',function(){pickGroup(b.getAttribute('data-group'))})});
-  $$('.place').forEach(function(p){p.addEventListener('click',function(){pickGroup(p.getAttribute('data-place'))})});
-  var words=JSON.parse($('#search').textContent);
-  $('#ask').addEventListener('submit',function(e){
-    e.preventDefault();
-    var q=$('#goal').value,r=swFind(q,words),ul=$('ul',hits);
-    ul.textContent='';hits.hidden=!r.jobs.length;
-    if(!q.trim()){gsay.textContent='Type a few words first.';return}
-    r.jobs.slice(0,5).forEach(function(j){var li=$('.group li[data-slug="'+j.slug+'"]');if(li)ul.appendChild(li.cloneNode(true))});
-    var name=function(g){return $('.group[data-group="'+g+'"] h2').textContent};
-    if(r.jobs.length){group(r.jobs[0].group);gsay.textContent=(ul.children.length===1?'One job fits':ul.children.length+' jobs fit')+', listed below.';go($('#list'));$('h2',hits).focus({preventScroll:true})}
-    else if(r.near){group(r.near);gsay.textContent='No job fits that yet. The closest group is “'+name(r.near)+'”, shown below.'}
-    else gsay.textContent='No job fits that yet. Try other words, or tap a place on the map.';
-  });
-  group((/^#g-([a-z]+)$/.exec(location.hash)||[])[1]||$('.group.on').getAttribute('data-group'));
-}
 /* By company: pick a kind of company, open a stop, or go along the line one stop at a time. Nothing moves by itself. */
 $$('.company').forEach(function(c){
   var stops=$$('.stop',c),ride=$('[data-ride]',c),live=$('.watchit [aria-live]',c),cur=0,riding=false;
@@ -105,49 +77,4 @@ $$('[data-who]').forEach(function(b){b.addEventListener('click',function(){
   $$('[data-for-who]').forEach(function(g){var ok=!w||g.getAttribute('data-for-who')===w;g.hidden=!ok;if(ok)n++});
   $('#shown').textContent=n+(n===1?' goal':' goals')+' shown.';
 })});
-
-/* the home page */
-var fan=$('#fan');if(!fan)return;
-
-/* links that used to point at parts of the old home page */
-var h=location.hash,mine={'':1,'#job':1,'#ai':1,'#go':1,'#main':1,'#choose':1,'#see':1,'#start':1,'#goals':1,'#source':1};
-if(!mine[h]||/[?&]g=/.test(location.search)){location.replace('browse.html'+location.search+h);return}
-
-
-var cards=$$('.card',fan),others=JSON.parse($('#jobs').textContent);
-var asked=function(){return (/[?&]job=([a-z0-9-]+)/.exec(location.search)||[])[1]||''};
-var card=function(j){return cards.filter(function(c){return c.getAttribute('data-job')===j})[0]};
-var has=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
-var first=cards[0].getAttribute('data-job'),job=first;
-
-/* the gold line runs from the chosen card down into the next section */
-function thread(i){
-  var x=640+1330*Math.sin((i-3.5)*5.62*Math.PI/180);
-  $('#thread').setAttribute('d','M'+x.toFixed(1)+' 0V204Q'+x.toFixed(1)+' 222 '+(x-18).toFixed(1)+' 222H104Q84 222 84 242V326');
-}
-/* a job without a card takes the shared block: its name, its words, its first question */
-function fill(j){
-  var o=others[j],g=$('.jobgo[data-for="any"]'),t=$('textarea',g),b=$('[data-paste]',g);
-  $('.jn',g).textContent=o.n;$('.first .ui',g).textContent=o.q;$('.seeit',g).href='autopilots/'+j+'/';$('.codenote',g).hidden=!o.code;
-  t.value='';b.disabled=true;b.textContent='Getting the words…';
-  fetch('downloads/simple/'+j+'.txt').then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){if(job!==j)return;t.value=x;b.disabled=false;b.textContent='Copy the words'})
-    .catch(function(){if(job===j)b.textContent='Could not get the words. Reload the page.'});
-}
-function choose(j){
-  var c=card(j);if(!c&&!has(others,j)){j=first;c=cards[0]}
-  job=j;body.classList.toggle('other',!c);
-  cards.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
-  $$('[data-for]').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-for')===(c?j:'any'))});
-  if(c)thread(cards.indexOf(c));else fill(j);
-  $$('.gbtn[data-paste]').forEach(function(b){if(!b.disabled)b.textContent='Copy the words'});
-  $$('.keep a[data-file]').forEach(function(a){a.href='downloads/simple/'+j+'.zip';a.closest('details').hidden=!!(others[j]&&!others[j].up)});
-}
-cards.forEach(function(c){c.addEventListener('click',function(){
-  choose(c.getAttribute('data-job'));history.replaceState(null,'','?job='+job);
-  $('#chosen').textContent=$('strong',c).textContent+' chosen. The whole path is below.';
-  if(small.matches)go($('#see'));   /* the path is far below the cards on a phone */
-})});
-choose(asked()||first);
-if(h==='#ai'||h==='#go'||(asked()&&!card(job)))toStart();
-window.addEventListener('popstate',function(){choose(asked()||first)});
 })();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for the ruby and gold pages (build-new-website.md): what they say must match each job's and each goal's own file.
+"""Tests for the site's pages (build-new-website.md): what they say must match each job's and each goal's own file.
 Run after build_portable.py and build_site.py: python3 tests/test_home.py
 """
 import copy, glob, html, json, os, re, shutil, subprocess, sys, unittest
@@ -20,7 +20,6 @@ def rd(*p):
 
 J = lambda *p: json.loads(rd(*p))
 ALL = HP.all_words()   # hand-written, or taken from the job itself when it is new or changed
-WORDS = {s: ALL[s] for s in HP.HOME_JOBS}
 GOALS = J("site_src", "simple.json")["goals"]
 JOBS = {r["slug"]: r for r in J("data", "autopilots.json")}
 FLOWS = {f["slug"]: f for f in J("data", "orchestrations.json")}
@@ -39,7 +38,7 @@ class Wording(unittest.TestCase):
         for change in (lambda r: r["inputs"].insert(0, dict(r["inputs"][0], name="new")), lambda r: r["outputs"].remove("job-tracker.csv"), lambda r: r["steps"].pop(5),
                        lambda r: r["done_when"].pop(1), lambda r: r["next"].pop(0), lambda r: r.update(next=[])):
             r = copy.deepcopy(JOBS[s]); change(r)
-            self.assertTrue(HP.problems(s, WORDS[s], r))
+            self.assertTrue(HP.problems(s, ALL[s], r))
 
     def test_a_new_job_still_gets_a_true_and_plain_page(self):
         """The daily routine adds jobs by itself: wording nobody wrote yet must not stop the site."""
@@ -62,47 +61,93 @@ class Built(unittest.TestCase):
     @classmethod
     def setUpClass(cls): cls.h = rd("site", "index.html")
 
-    def part(self, cls_, slug):
-        return re.search(rf'<div class="{cls_}(?: on)?" data-for="{slug}">(.*?)(?=<div class="{cls_}(?: on)?" data-for=|</section>)', self.h, re.S).group(1)
+    def data(self):
+        return json.loads(re.search(r'id="data">(.*?)</script>', self.h, re.S).group(1))
 
     def test_seven_parts_in_order(self):
-        at = [self.h.index(x) for x in ('id="choose"', 'id="see"', 'id="start"', 'id="instead"', 'id="goals"', 'id="source"', '<footer')]
+        at = [self.h.index(x) for x in ('class="need"', 'id="job"', 'id="how"', 'id="jobs"', 'id="goals"', 'id="file"', '<footer')]
         self.assertEqual(at, sorted(at))
+        self.assertEqual(len(re.findall(r"<h1[ >]", self.h)), 1)
         heads = [text(x) for x in re.findall(r"<h2[^>]*>(.*?)</h2>", self.h)]
-        self.assertEqual(heads[len(WORDS):], ["Start it in the AI you already use", "Why not just ask your AI?", "When one job isn’t enough", "Where the steps come from"])
+        self.assertEqual(heads, [ALL[HP.FIRST_JOB]["card"], "How skillworld works", f"All {len(JOBS)} jobs", f"{len(FLOWS)} bigger goals", f"Use it often? Keep all {len(JOBS)} jobs in one file."])
 
-    def test_all_eight_jobs_are_whole(self):
-        self.assertEqual(len(WORDS), 8)
-        for s, w in WORDS.items():
-            p = text(self.part("jobpath", s))
-            for line in [w["card"] + ", from start to finish", *[q for _, q in w["questions"]], *[x for _, x in w["work"]], *[c for _, c in w["checks"]], *[n for _, _, n in w["gets"]]]:
-                self.assertIn(line, p, s)
-            self.assertIn("It takes about " + JOBS[s]["time_estimate"].replace("min", "minutes"), p)
-            if w["next"]: self.assertIn(w["next"][1], p)
-            else: self.assertNotIn("A good next job", p)
-            self.assertIn("Start this job", p)
+    def test_the_box_is_true_for_every_job(self):
+        """Name, results, time, first question and next job of all jobs, each from the job's own file."""
+        d = self.data(); self.assertEqual(set(d["jobs"]), set(JOBS))
+        for s, r in JOBS.items():
+            group, card, takes, gets, ask, nxt = d["jobs"][s]; w = ALL[s]
+            self.assertEqual((card, gets), (w["card"], [n for _, _, n in w["gets"]]), s)
+            self.assertIn(r["category"], next(g for g in J("site_src", "world.json")["groups"] if g["id"] == group)["categories"], s)
+            self.assertEqual(takes.replace("about ", ""), re.sub(r"\bmin\b", "minutes", r["time_estimate"]), s)
+            self.assertEqual(ask, HP.first_question(r), s)
+            self.assertEqual(nxt, r["next"][0]["autopilot"] if r.get("next") else "", s)
+        box = text(self.h.split('id="job"')[1].split("</section>")[0]); w = ALL[HP.FIRST_JOB]
+        for line in [w["card"], *[n for _, _, n in w["gets"]], text(HP.first_question(JOBS[HP.FIRST_JOB])), "Copy the words", "They hold every step", "Open ChatGPT", "Open Claude", "Open Gemini", "More about this job"]: self.assertIn(line, box)
 
-    def test_copy_gives_the_jobs_own_words_and_first_question(self):
-        for s in WORDS:
-            g = self.part("jobgo", s)
-            self.assertEqual(html.unescape(re.search(r"<textarea[^>]*>(.*?)</textarea>", g, re.S).group(1)), rd("dist", "portable", s, "paste.txt"), s)
-            self.assertIn(text(HP.first_question(JOBS[s])), text(g), s)
-        rest = json.loads(re.search(r'id="jobs">(.*?)</script>', self.h, re.S).group(1))
-        self.assertEqual(set(rest) | set(WORDS), set(JOBS))
+    def test_copy_gives_exactly_the_jobs_own_words(self):
+        """The words are fetched on the click, not carried in the page."""
+        js = rd("site_src", "home.js")
+        self.assertIn("fetch('downloads/simple/'+s+'.txt')", js)
+        for s in JOBS: self.assertEqual(rd("site", "downloads", "simple", s + ".txt"), rd("dist", "portable", s, "paste.txt"), s)
+        self.assertNotIn("QUESTIONS", self.h); self.assertNotIn("FINAL CHECK", self.h)
+
+    def test_every_job_once_in_the_list(self):
+        for page, root in ((self.h, ""), (rd("site", "jobs", "index.html"), "../")):
+            part = page.split('<div class="cols">')[1].split("</section>")[0]
+            self.assertEqual(sorted(re.findall(rf'<a href="{re.escape(root)}autopilots/([a-z0-9-]+)/" data-job="\1">', part)), sorted(JOBS))
+            counts = [int(n) for n in re.findall(r"<h3>[^<]+<span>(\d+)</span></h3>", part)]
+            self.assertEqual(len(counts), 8); self.assertEqual(sum(counts), len(JOBS))
+            for g, js in PP.groups(list(JOBS.values())):
+                own = part.split(f'data-g="{g["id"]}">')[1].split("</ul>")[0]
+                self.assertEqual(sorted(re.findall(r'data-job="([^"]+)"', own)), sorted(r["slug"] for r in js), g["id"])
+        self.assertNotIn("<svg", rd("site", "jobs", "index.html").split("<main")[1])
 
     def test_a_diamond_only_where_the_goal_stops(self):
-        goals = re.findall(r'<div class="goal">(.*?)</ol>', self.h, re.S)
-        self.assertEqual(len(goals), 3)
-        for slug, g in zip(HP.HOME_GOALS, goals):
-            self.assertIn(f"workflows/{slug}/", g)
-            lis = re.findall(r"<li class=.*?</li>", g, re.S)
-            self.assertEqual(['href="#dia"' in li for li in lis], [bool(s.get("gate")) for s in FLOWS[slug]["stages"]], slug)
+        part = self.h.split('id="goals"')[1].split("</section>")[0]; rows = part.split('<div class="goalrow')[1:]
+        self.assertEqual(len(rows), len(FLOWS)); seen = []
+        for g in rows:
+            slug = re.search(r"workflows/([a-z0-9-]+)/", g).group(1); seen.append(slug); lis = re.findall(r"<li>.*?</li>", g, re.S)
+            self.assertEqual(['class="d"' in li for li in lis], [bool(s.get("gate")) for s in FLOWS[slug]["stages"]], slug)
             self.assertEqual([s["id"] for s in GOALS[slug]["steps"]], [s["id"] for s in FLOWS[slug]["stages"]])
+            self.assertIn(f'data-goal="{slug}"', g)
+        self.assertEqual(sorted(seen), sorted(FLOWS)); self.assertEqual(seen[:5], HP.HOME_GOALS)
+        self.assertEqual([" rest" in g[:8] for g in rows], [False] * 5 + [True] * (len(FLOWS) - 5))
+        tpl = re.search(r'id="goalwords">(.*?)</script>', self.h, re.S).group(1)
+        for slug in FLOWS: self.assertEqual(tpl.replace("{goal}", slug), PP.goal_words(slug))
 
     def test_numbers_come_from_the_data(self):
         d = J("data", "summary.json"); nums = re.findall(r"<strong>([\d,]+)</strong>", self.h)
         self.assertEqual(nums, [f"{n:,}" for n in (d["skills"], d["winners"], len(JOBS), len(FLOWS))])
-        self.assertIn(f"See all {len(JOBS)} jobs", self.h); self.assertIn(f"See all {len(FLOWS)} bigger goals", self.h)
+        t = text(self.h.split("<main")[1])
+        for x in (f"We score {d['skills']:,} of them", f"into {len(JOBS)} ready jobs", f"From {d['repos']} public collections", f"Show all {len(FLOWS)} bigger goals"): self.assertIn(x, t)
+        self.assertIn(f"all {d['winners']} skills and scores", text(self.h.split("<footer")[1]))
+
+    def test_the_four_claims_hold_for_every_job(self):
+        t = text(self.h)
+        self.assertIn("It never sends, pays or publishes anything without your yes.", t)
+        self.assertNotIn("Tested", t)
+
+    def test_skill_is_explained_once_and_said_nowhere_else(self):
+        main = self.h.split('<main id="main">')[1].split("</main>")[0]
+        self.assertEqual(SP.plain_words(HP.without_story(main), new=True), [])
+        self.assertEqual(SP.plain_words(main, new=True), ["skill", "skills"])
+        self.assertIn("A skill is a set of instructions that teaches AI one task.", main)
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_plain_requests_find_the_right_job(self):
+        want = {"chase my invoices": "chase-unpaid-invoices", "chase an unpaid invoice": "chase-unpaid-invoices", "invoi": "chase-unpaid-invoices", "I need a new job": "find-a-job", "fix a bug": "bug-to-fix-with-tests",
+                "plan a holiday": "plan-a-trip", "write my cv": "tailor-my-application", "get more customers": "prospect-list-to-first-meetings", "cook dinner this week": "plan-weekly-meals", "make a video": "idea-to-short-video",
+                "organise a party": "plan-an-event", "translate my website": "translate-and-localize", "reply to emails": "clear-my-inbox", "hire a waiter": "hire-someone", "save money": "household-budget", "sort out receipts": "receipts-to-expense-sheet",
+                "make a website": "landing-page-from-brief", "my website is not on google": "seo-site-audit", "write a newsletter": "weekly-newsletter", "I got a wrong bill": "dispute-a-bill", "launch my product": "launch-a-product",
+                "clean my spreadsheet": "messy-spreadsheet-to-report", "plan my week": "plan-my-week", "fly to the moon": None, "qqqq": None, "climb everest": None}
+        js = "const f=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const i=JSON.parse(s);console.log(JSON.stringify(i.a.map(a=>f(a,i.d,true).jobs.map(j=>j.slug))))})"
+        out = json.loads(subprocess.run(["node", "-e", js, os.path.join(ROOT, "site_src", "find.js")], input=json.dumps({"a": list(want), "d": self.data()["search"]}), capture_output=True, text=True, check=True).stdout)
+        self.assertEqual({a: (r[0] if r else None) for a, r in zip(want, out)}, want)
+        # a job's own name always finds that job first
+        names = {ALL[s]["card"]: s for s in JOBS}
+        out = json.loads(subprocess.run(["node", "-e", js, os.path.join(ROOT, "site_src", "find.js")], input=json.dumps({"a": list(names), "d": self.data()["search"]}), capture_output=True, text=True, check=True).stdout)
+        self.assertEqual([n for n, r in zip(names, out) if not r or r[0] != names[n]], [])
+        self.assertIn("Nothing fits yet. Try other words, or look through all the jobs below.", rd("site_src", "home.js"))
 
     def test_links_open_pages_that_exist(self):
         """Every kind of page, and every id a link points at."""
@@ -125,29 +170,30 @@ class Built(unittest.TestCase):
                 if frag: self.assertIn(frag, known(f), f"{rel}: {u}")
 
     def test_light_and_nothing_from_other_sites(self):
-        size = sum(os.path.getsize(os.path.join(SITE, f)) for f in ("index.html", "style.css", "start.js"))
-        self.assertLess(size, 300 * 1024)
+        size = sum(os.path.getsize(os.path.join(SITE, f)) for f in ("index.html", "plain.css", "find.js", "home.js"))
+        self.assertLess(size, 250 * 1024)
+        self.assertEqual(re.findall(r'<(?:script|link)[^>]+(?:src|href)="([a-z./]+\.(?:js|css))"', self.h), ["plain.css", "find.js", "home.js"])
         self.assertEqual(re.findall(r'(?:src|href)="(https?://[^"]+\.(?:js|css|woff2?))"', self.h), [])
         self.assertNotIn("fonts.g", rd("site", "style.css"))
         for f in re.findall(r"url\((fonts/[^)]+)\)", rd("site", "style.css")): self.assertTrue(os.path.exists(os.path.join(SITE, f)), f)
 
-    def test_all_jobs_can_be_read_without_javascript(self):
-        css = rd("site_src", "home.css")
-        self.assertIn(".js .jobpath:not(.on)", css); self.assertIn(".js .jobgo:not(.on)", css)   # hidden only once the script class is there
-        self.assertNotRegex(self.h, r"<textarea[^>]*hidden")
+    def test_without_javascript_the_story_jobs_and_goals_are_there(self):
+        css = rd("site_src", "plain.css")
+        self.assertIn("html:not(.js) .js-only{display:none!important}", css); self.assertIn(".js .grp:not(.on){display:none}", css)   # hidden only once the script class is there
+        self.assertRegex(self.h, r'<form id="find" class="js-only"'); self.assertNotIn(" hidden>", self.h.split('id="jobs"')[1])
+        self.assertIn('class="nojs"><a href="downloads/simple/', self.h)
+
+    def test_the_look_is_plain(self):
+        """One colour, no gradients, patterns, shadows or movement."""
+        css = re.sub(r"/\*.*?\*/", "", rd("site_src", "plain.css"), flags=re.S)
+        for word in ("gradient", "box-shadow", "text-shadow", "animation", "transition", "@keyframes", "url("): self.assertNotIn(word, css, word)
+        self.assertNotIn("<svg", self.h.split("<main")[1]); self.assertNotIn("<img", self.h)
+        self.assertEqual(sorted(os.listdir(os.path.join(ROOT, "site_src", "fonts"))), ["fraunces-italic.woff2", "fraunces.woff2", "inter.woff2"])
+        for word in ("gradient", "animation"): self.assertNotIn(word, rd("viewer", "index.html").split("</style>")[0], word)
 
 
 @unittest.skipUnless(os.path.isdir(SITE), "site/ not built")
 class OtherPages(unittest.TestCase):
-    def test_every_job_is_in_one_group_and_the_counts_add_up(self):
-        h = rd("site", "jobs", "index.html"); gs = PP.groups(list(JOBS.values()))
-        self.assertEqual(len(gs), 8)
-        self.assertEqual(sorted(r["slug"] for _, js in gs for r in js), sorted(JOBS))
-        for slug in JOBS: self.assertEqual(h.count(f'<li data-slug="{slug}">'), 1, slug)
-        shown = [int(n) for n in re.findall(r'<span class="c">(\d+)</span>', h)]
-        self.assertEqual(shown, [len(js) for _, js in gs]); self.assertEqual(sum(shown), len(JOBS))
-        self.assertEqual({g["id"] for g, _ in gs}, set(re.findall(r'data-place="(\w+)"', h)))
-
     def test_a_category_without_a_group_stops_the_build(self):
         with self.assertRaises(AssertionError): PP.groups([dict(next(iter(JOBS.values())), category="brand-new")])
 
@@ -210,7 +256,7 @@ class OtherPages(unittest.TestCase):
         sys.path.insert(0, os.path.join(ROOT, "scout", "scripts"))
         import find
         data = PP.search_data(list(JOBS.values()))
-        docs = [({"name": s, "kind": "autopilot", "one_liner": "", "author": "", "license": "", "needs": []}, set(nm), [t for t, n in count.items() for _ in range(n)]) for s, _, nm, count in data["docs"]]
+        docs = [({"name": s, "kind": "autopilot", "one_liner": "", "author": "", "license": "", "needs": []}, set(nm), [t for t, n in count.items() for _ in range(n)]) for s, _, nm, count, _ in data["docs"]]
         asks = [c["task"] for c in J("tests", "scout_cases.json")["cases"]] + ["chase my invoices", "sort out my bills", "fly to the moon"]
         js = "const f=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const i=JSON.parse(s);console.log(JSON.stringify(i.asks.map(a=>{const r=f(a,i.data);return r.jobs.map(j=>j.slug)})))})"
         out = json.loads(subprocess.run(["node", "-e", js, os.path.join(ROOT, "site_src", "find.js")], input=json.dumps({"asks": asks, "data": data}), capture_output=True, text=True, check=True).stdout)

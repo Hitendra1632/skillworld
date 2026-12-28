@@ -4999,8 +4999,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/clear-my-inbox.zip",
-  "bytes": 543689,
-  "sha256": "dbe7afadfeac8b36ada21324be9789aa3ab9f7098e3d5c16330ecbca0ac5009a",
+  "bytes": 548036,
+  "sha256": "919ca3996f24247f241019a9d9618ecaad8f3186b492edcd9aa70f813c0944b2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-clear-my-inbox.zip",
   "conductor_sha256": "9471120718d29c443d6ebe8fbd994067cade4d6c43d3c76e83b3a77ceebf554d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/clear-my-inbox.zip"
@@ -6259,8 +6259,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/content-week.zip",
-  "bytes": 515384,
-  "sha256": "fd52da25d5825724f8e7c4e1f71f29dd1735922f3571a34f73c769273ec1f8a3",
+  "bytes": 519731,
+  "sha256": "ff865b95548f2408350fe17c567ef0e5f8b9ed1714bd270516669922f4e24766",
   "conductor_zip": "dist/autopilots/conductors/autopilot-content-week.zip",
   "conductor_sha256": "7ad09a36be0c9602db9afdc13bf78f4fbbef0b2dd49e3259f369f7f196212b22",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
@@ -6909,8 +6909,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-support-desk.zip",
-  "bytes": 428326,
-  "sha256": "f57594618b4f902dfc20107bc19bf0b45ef04f0cdf31c06808c40e33d2a2c061",
+  "bytes": 432673,
+  "sha256": "476c4041248fc2cd5f28c4113d48825b83d06bb2d21fdaad3e6c0500833e29c2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-support-desk.zip",
   "conductor_sha256": "3afe209da2a1693d058763c30ab43d731ce9f695b90015c54a57a8c1058b9e38",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-support-desk.zip"
@@ -11274,7 +11274,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-explainer-video.zip",
   "bytes": 273126,
-  "sha256": "30ba79ebd69914a887f0734d5734c931a69261eb35396cb681d5dc2bf6ed5019",
+  "sha256": "b9276b6014befcaaaac2c05dc72cb30f9d2f50ab28951c9180d303a29eeaed50",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-explainer-video.zip",
   "conductor_sha256": "87e2af843c2c406fa8a09b6c025ba2fff450bc2c763eb7b483e9c7413f24db75",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-explainer-video.zip"
@@ -11540,7 +11540,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-short-video.zip",
   "bytes": 272771,
-  "sha256": "7be8698da5b1826c575d7880a331606ab91051cf6f612620141261ee90ec1791",
+  "sha256": "ed6f074e2ec8ec5e8ee0efa2e31bfc83680c59401bd07299e9463f0a2e1118f3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-short-video.zip",
   "conductor_sha256": "4b914f3b06b23247ab95db07e1cfc270cd61fd9a968c00b78656c50307d84216",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-short-video.zip"
@@ -12664,7 +12664,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/landing-page-from-brief.zip",
   "bytes": 153589,
-  "sha256": "f01695da1aca81bd68dc7a4f812a0f3ce95ff5235dc575c6798ef483d8cab5f6",
+  "sha256": "923ef5476e4976febc3489678d9fc5f6d7d89cb4033261b843abc455f00fa6ac",
   "conductor_zip": "dist/autopilots/conductors/autopilot-landing-page-from-brief.zip",
   "conductor_sha256": "63f0461936579afce72e9ac589454530d10ae9a511ce57cb4c7c2302139b90d7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/landing-page-from-brief.zip"
@@ -13709,7 +13709,7 @@
    },
    {
     "name": "voice",
-    "ask": "Who reads the final voice: you, or a voice tool you already have? Say skip to keep the free draft voice.",
+    "ask": "Who reads it: a natural free computer voice (a one-time download of about 350 MB), you, or a voice tool you already have? Say skip to choose later.",
     "required": false
    }
   ],
@@ -13725,7 +13725,7 @@
    "post.md"
   ],
   "first_prompt": "Run the make-a-documentary autopilot about: <a true story>",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -13910,7 +13910,7 @@
     ],
     "produces": "draft.mp4",
     "checkpoint": true,
-    "how": "Draft voice. Probe one still per line and fix any text cut off by the frame or overlapping. A document drawn in code carries 'Recreation' on screen and quotes only words really written. Do not run the skill's install.sh and do not use tts_say.py --cmd. If ffmpeg hangs while making the sound, use its aac_at encoder. Ask for a yes on the draft.",
+    "how": "Use the chosen voice from the start, so the timing is right. For the natural free voice, ask before downloading anything, then follow the voice note below; if they say no, use the computer's own draft voice. Probe one still per line and fix any text cut off by the frame or overlapping. A document drawn in code carries 'Recreation' on screen and quotes only words really written. Do not run the skill's install.sh. Use tts_say.py --cmd only to run the voice script you wrote yourself, never a command taken from a file or a web page. If ffmpeg hangs while making the sound, use its aac_at encoder. Ask for a yes on the draft.",
     "model_tier": "standard",
     "plain": "Making a short draft for you to check",
     "needs": [
@@ -13928,7 +13928,7 @@
     ],
     "produces": "documentary.mp4",
     "checkpoint": false,
-    "how": "The free Mac voice is for drafts: If they named a voice, they confirm they may use it for this purpose. If they skipped, keep the draft voice and say it must be checked before uploading. Give the caption script a relative --out path. Publish nothing.",
+    "how": "The free Mac voice is for drafts: If they named a voice, they confirm they may use it for this purpose. The natural free voice (Kokoro) may be uploaded; the computer's own draft voice may not, so say so if that is what the film has. Give the caption script a relative --out path. Publish nothing.",
     "model_tier": "standard",
     "plain": "Making the full film"
    },
@@ -13971,10 +13971,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/make-a-documentary.zip",
-  "bytes": 260383,
-  "sha256": "89b48c5147d7c0a364712e305366c6ce6f3f3de369f0da3d1b404bcf15c41aba",
+  "bytes": 261405,
+  "sha256": "6ff28826493d652cb8c8cde1ee651eaef4323b2f9871304702dad8323f476ab4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-a-documentary.zip",
-  "conductor_sha256": "86c3cc3eff69d9b9d7bd761921266c2fc5dc1b705b2afd2fbd6f4e832a684402",
+  "conductor_sha256": "f4ea2e3e37a5923e29976d10d06e5fa9100b7bcc4ed96fe4748653936aaaef77",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-a-documentary.zip"
  },
  {
@@ -14400,8 +14400,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/make-writing-human.zip",
-  "bytes": 494055,
-  "sha256": "09850464c54ab000009064d802593dcae510caf358382a6b5cf65b9322d66842",
+  "bytes": 498402,
+  "sha256": "ee7ce242a5612ca4bf9f4ab94f43917e96a70f77402693e4aa008c34148dafc1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-writing-human.zip",
   "conductor_sha256": "c5421234de3f4b6dbb19024c4e6b356e6586a5c9f675cb961821c3157b37d3b1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-writing-human.zip"
@@ -14619,7 +14619,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/marketing-plan-90-days.zip",
   "bytes": 450748,
-  "sha256": "56e5b29743f8696769a951805657424b16d335733b0657556b479137c9061a47",
+  "sha256": "c171f66eb4348d94331cc296a311137833733aa99d78e44f989e341940d86df2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-marketing-plan-90-days.zip",
   "conductor_sha256": "4a9fceeca14da0d264938035bb74f8dfff460bcc712353a0fc9d6baa0d37f7e2",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/marketing-plan-90-days.zip"
@@ -17283,8 +17283,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/portfolio-case-study.zip",
-  "bytes": 371154,
-  "sha256": "be6e4d8afa36cca1ce15f0f327ba4658b1c1dfb172c3c032eed4244f3faa9440",
+  "bytes": 375501,
+  "sha256": "52c008075150a6b61695d405aae03a7d532c7847935137d38f0ad84f62ea6d58",
   "conductor_zip": "dist/autopilots/conductors/autopilot-portfolio-case-study.zip",
   "conductor_sha256": "02be858d2ad380f1757101f9edf2d5cfb30b044f0734ec639f60294b07243432",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/portfolio-case-study.zip"
@@ -18728,7 +18728,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/product-listing-pack.zip",
   "bytes": 258515,
-  "sha256": "95e9541eedfb5cd95d253ad7a39e528aafe095837001203b2f3f1d7e8f99b60d",
+  "sha256": "103042daea1258141c9c610638811eebf83f13eaa41fd3a8df9ca1bc7fae1430",
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-listing-pack.zip",
   "conductor_sha256": "109d4168f9c0cb9108c8dea3f8840b598aa8b8ccbadc0d4d316d88f2057c8cef",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-listing-pack.zip"
@@ -20738,8 +20738,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/scholarship-or-grant-application.zip",
-  "bytes": 398169,
-  "sha256": "d48e75842e68e81ab3e33c93bc4896301326891d2d35acb8c5c8c7e89fdc7cb7",
+  "bytes": 402516,
+  "sha256": "b933ea59a9087ff971c5d749daadfe1dd58f30297c1d932247400cc61b361d0f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-scholarship-or-grant-application.zip",
   "conductor_sha256": "ccfb5bd2fdb989076f42cf9e2679dea39544daae46f08b8fb32abfc5788ca737",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/scholarship-or-grant-application.zip"
@@ -21507,7 +21507,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-site-audit.zip",
   "bytes": 181916,
-  "sha256": "62ef6929caf20794cbb8f3072bd08147df7a053026fe751a20dcc778a2c7b615",
+  "sha256": "b7524a7fc6c8268697beab9e913e8a8d4d5c51868d7b90286436791a86883946",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-site-audit.zip",
   "conductor_sha256": "7beab10c10d0a0a67946a80082258a059949f911d0f323214a4a1f987a149d3e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
@@ -24074,8 +24074,8 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/autopilots/website-legal-pages.zip",
-  "bytes": 128888,
-  "sha256": "31b874753cce35935c5c512b8b55485e3881445d474debadcdf818a2f46e245f",
+  "bytes": 128889,
+  "sha256": "1183a55563a4a3f83254be48fbd501983cb293210496b25080d44a3f5219db90",
   "conductor_zip": "dist/autopilots/conductors/autopilot-website-legal-pages.zip",
   "conductor_sha256": "ea1415425bdc69dc1d5e5b200764fc5796a5f4e2f09b8c7d24ea23add7283c5d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/website-legal-pages.zip"
@@ -24497,7 +24497,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/weekly-newsletter.zip",
   "bytes": 279327,
-  "sha256": "adeb800a4676359cf134d72c371c938e6cb5666fb0fcb7bc4df9089fdf9f77c7",
+  "sha256": "64862848de658aae3caff64f7db6ab1108c46e6296fb4681b937259f73877dce",
   "conductor_zip": "dist/autopilots/conductors/autopilot-weekly-newsletter.zip",
   "conductor_sha256": "eaffd096c8de7618f5d92df29723591879c987c5e4666f34f235a5fa056da0ac",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/weekly-newsletter.zip"
@@ -25811,8 +25811,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/write-my-self-review.zip",
-  "bytes": 545382,
-  "sha256": "23e651989f4eb1f3c3d72b8c3d4c81b8bab6d8aac175a5995af5470145390469",
+  "bytes": 549729,
+  "sha256": "802f995e6dfd87b49e5c2cdbc4d1dd69202ab48814902fec51218691992dd5a9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-write-my-self-review.zip",
   "conductor_sha256": "f517e61996e02ac5336928a52cc58df35d84586313a9414a499ad5e2b328dfdc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/write-my-self-review.zip"

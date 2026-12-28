@@ -73,14 +73,15 @@ class Support(unittest.TestCase):
 class Built(unittest.TestCase):
     def test_home_is_the_start_flow(self):
         h = rd("site", "index.html")
-        for text in ("You know what you need. We tell your AI how to do it.", "Which AI do you use?", "Copy the words", "Keep it for next time", "For developers"):
+        for text in ("Say what you need done. Your AI gets the best way to do it.", "What do you need done?", "Start it now", "Copy the words", "More about this job", "For developers"):
             self.assertIn(text, h)
-        self.assertEqual(h.count('class="card" data-job="'), 8)
         self.assertNotIn('class="cmd', h)
         self.assertNotIn('id="side"', h)
-        self.assertEqual(SP.plain_words(h.split('<main id="main">')[1].split("</main>")[0], new=True), [])
         self.assertTrue(os.path.exists(os.path.join(SITE, "browse.html")))
         self.assertTrue(os.path.exists(os.path.join(SITE, "data", "platforms.json")))
+        for job in json.loads(rd("data", "autopilots.json")):   # what left the home page is on the job's own page
+            p = rd("site", "autopilots", job["slug"], "index.html")
+            for text in ("Which AI do you use?", "Keep it for next time", "Stuck?"): self.assertIn(text, p, job["slug"])
 
     def test_every_autopilot_page_has_the_plain_top(self):
         for job in json.loads(rd("data", "autopilots.json")):

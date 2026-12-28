@@ -1,4 +1,4 @@
-"""The ruby and gold home page (build-new-website.md): choose a job, see it from start to finish, start it.
+"""The home page (build-new-website.md): say what you need, see the job, copy the words. Then the story and everything skillworld can do.
 
 build_site.py calls home_body(). Wording is in site_src/simple.json ("words" and "goals"); every number comes from data/.
 Drawings are symbols, used many times, coloured by site_src/home.css.
@@ -12,8 +12,11 @@ import simple_pages as SP  # noqa: E402
 E = html.escape
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 
-HOME_JOBS = ["find-a-job", "win-a-client", "launch-a-product", "chase-unpaid-invoices", "plan-my-week", "plan-a-trip", "get-found-locally", "household-budget"]
-HOME_GOALS = ["zero-to-launch", "first-ten-customers", "freelance-launch"]
+FIRST_JOB = "find-a-job"
+TRY = [("Find a job", "find-a-job"), ("Launch my product", "launch-a-product"), ("Get paid", "chase-unpaid-invoices"), ("Plan my week", "plan-my-week"), ("Fix a bug", "bug-to-fix-with-tests"), ("Clean messy data", "clean-a-messy-dataset")]
+HOME_GOALS = ["zero-to-launch", "land-a-new-job", "run-an-online-shop", "home-life-in-order", "first-ten-customers"]
+REPO = "https://github.com/Hitendra1632/skillworld"
+OPEN = [("ChatGPT", "https://chatgpt.com/"), ("Claude", "https://claude.ai/new"), ("Gemini", "https://gemini.google.com/app")]
 AIS = [("claude", "Claude", "claude"), ("chatgpt", "ChatGPT", ""), ("gemini", "Gemini", "gemini"), ("other", "Another AI", "other")]
 
 _stack = lambda x, n: "".join(f'<path d="M{x - 17} {72 - 12 * i}v7q0 6 17 6t17-6v-7"/><ellipse cx="{x}" cy="{72 - 12 * i}" rx="17" ry="6"/>' for i in range(n))
@@ -241,36 +244,83 @@ def goal_line(f, g, root="", who=""):
             f'<div class="scroller" tabindex="0" role="group" aria-label="The steps of: {E(g["title"])}"><ol class="cards">{lis}</ol></div></div>')
 
 
-def home_body(autopilots, flows, summary):
-    data = J("site_src/simple.json"); words, goals = all_words(), data["goals"]
-    have = {r["slug"]: r for r in autopilots}; fl = {f["slug"]: f for f in flows}
-    js = [s for s in HOME_JOBS if s in have]
-    n_jobs, n_goals = len(autopilots), len(flows)
-    paste = lambda s: open(os.path.join(ROOT, "dist", "portable", s, "paste.txt"), encoding="utf-8").read()
-    cards = "".join(f'<button type="button" class="card" data-job="{s}" aria-pressed="{"true" if i == 0 else "false"}" style="--i:{i}"><svg class="fr" stroke="url(#fr)" aria-hidden="true"><use href="#frame"/></svg>'
-                    f'<strong>{E(words[s]["card"])}</strong><svg class="pic" stroke="url(#mt)" aria-hidden="true"><use href="#p-{words[s]["pic"]}"/></svg></button>' for i, s in enumerate(js))
-    paths = "".join(path(have[s], words[s], i == 0) for i, s in enumerate(js))
-    gos = "".join(three_steps(s, words[s]["card"], first_question(have[s]), paste(s), i == 0) for i, s in enumerate(js))
-    gos += three_steps("any", "", "", "", False, ' <a class="seeit" href="#">See what it does</a>') .replace('</ol></div>', f'</ol><p class="note codenote" hidden>{SP.CODE_NOTE}</p></div>')
-    index = {s: {"n": words[s]["card"], "q": first_question(r), "code": r["audience"] == "developer", "up": os.path.exists(os.path.join(ROOT, "dist", "portable", s, s + ".zip"))}
-             for s, r in have.items() if s not in js}
-    blob = json.dumps(index, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")
-    why = "".join(f'<div class="two-ways{" on" if i == 0 else ""}" data-for="{s}"><div class="alone"><p class="lab">You ask on your own</p><p class="said">{E(words[s]["ask"])}</p><p class="say">You often get a list of tips. The work is still yours.</p></div>'
-                  f'<div class="ours"><p class="lab">You start with skillworld</p><p class="said">{E(words[s]["ask"])}, with our steps</p><p class="say">You get the work itself:</p><ul>'
-                  + "".join(f"<li>{E(t)}</li>" for _, _, t in words[s]["gets"]) + "</ul></div></div>" for i, s in enumerate(js))
-    lines = "".join(goal_line(fl[s], goals[s]) for s in HOME_GOALS if s in fl)
-    num = lambda n, a, b: f'<li><strong>{n:,}</strong><span>{a}</span><small>{b}</small></li>'
-    return (sprite() + f'<script type="application/json" id="jobs">{blob}</script>'
-        '<section class="top" id="choose"><svg class="scales" aria-hidden="true"><rect width="100%" height="100%" fill="url(#sc)"/></svg><div class="say-it"><h1>You know what you need. We tell your AI how to do it.</h1>'
-        '<p>Ask AI for help and you often get general tips. Choose a job, and it gets the exact steps to finish it with you.</p></div>'
-        f'<div class="fan" id="fan" role="group" aria-label="Choose a job"><svg class="thread" viewBox="0 0 1280 326" aria-hidden="true"><path id="thread" d=""/></svg>{cards}</div>'
-        f'<p class="all"><a href="jobs/">See all {n_jobs} jobs</a></p><p class="vh" id="chosen" aria-live="polite"></p></section>'
-        f'<section id="see"><div class="in">{paths}</div></section>'
-        f'<section id="start" class="band"><div class="in"><h2 tabindex="-1">Start it in the AI you already use</h2><p class="big">These words carry all the steps, so you don’t have to write them.</p>{gos}{which_ai()}</div></section>'
-        f'<section id="instead"><div class="in"><h2>Why not just ask your AI?</h2>{why}</div></section>'
-        '<section id="goals"><div class="in"><h2>When one job isn’t enough</h2><p class="big">Bigger goals are jobs joined in the right order. Each one hands its result to the next, and it remembers where you stopped.</p>'
-        f'<p class="key">{use("dia", "mark")}<span>This mark means you decide before it goes on.</span></p>{lines}<p class="all"><a href="goals/">See all {n_goals} bigger goals</a></p></div></section>'
-        '<section id="source"><div class="in"><h2>Where the steps come from</h2><ol class="nums">'
-        + num(summary["skills"], "sets of AI instructions scored", "People share these openly.") + num(summary["winners"], "kept", "The best one for each task.")
-        + num(n_jobs, "jobs made from them", "Joined in the right order.") + num(n_goals, "bigger goals", "Jobs joined end to end.")
-        + '</ol><p class="all"><a href="browse.html#how-we-rank">See how they are scored</a></p></div></section>')
+def takes(r):
+    t = minutes(r["time_estimate"])
+    return ("about " if t[:1].isdigit() else "") + t
+
+
+def job_box(r, w, area, words_of, root="", level="h2", more=True):
+    """One job: what you get, how it starts, and three things to do. The same box on the home page and on the job's own page."""
+    s = r["slug"]; gets = "".join(f"<li>{E(t)}</li>" for _, _, t in w["gets"]); nx = w["next"]
+    nxt = f'<p class="nextjob"{"" if nx else " hidden"}>A good next job: <a href="{root}autopilots/{nx[0] if nx else s}/" data-job="{nx[0] if nx else s}">{E(words_of[nx[0]]["card"]) if nx else ""}</a></p>'
+    link = f'<p class="more"><a href="{root}autopilots/{s}/">More about this job</a></p>' if more else ""
+    opens = "".join(f'<a href="{u}" target="_blank" rel="noopener">Open {n}</a>' for n, u in OPEN)
+    return (f'<div class="job" id="job" tabindex="-1" role="group" aria-label="The job you chose"><div><p class="area">{E(area)}</p><{level}>{E(w["card"])}</{level}><p class="t">You get</p><ul>{gets}</ul>'
+            f'<p class="quiet">Takes <span id="takes">{E(takes(r))}</span>. It starts by asking:</p><p class="asks ui">{E(first_question(r))}</p>{nxt}{link}</div>'
+            f'<div class="go"><h3>Start it now</h3><ol><li><div><button type="button" class="b js-only" id="copy">Copy the words</button><p class="quiet">They hold every step, so you write nothing.</p>'
+            f'<p class="nojs"><a href="{root}downloads/simple/{s}.txt">Open the words, then copy them</a></p></div></li>'
+            f'<li><div><p>Paste them in the AI you already use.</p>{opens}</div></li><li><div><p>Answer its questions. It does the work, checks it, and shows you.</p></div></li></ol></div></div>')
+
+
+def job_list(grouped, words_of, root=""):
+    """Every job once, by kind of work. Real links; on the home page a click fills the box."""
+    first = grouped[0][0]["id"]
+    tabs = "".join(f'<button type="button" class="pill" data-g="{g["id"]}" aria-pressed="{"true" if g["id"] == first else "false"}">{E(g["name"])}</button>' for g, _ in grouped)
+    out = ""
+    for g, js in grouped:
+        lis = "".join(f'<li><a href="{root}autopilots/{r["slug"]}/" data-job="{r["slug"]}">{E(words_of[r["slug"]]["card"])}</a></li>' for r in sorted(js, key=lambda r: words_of[r["slug"]]["card"].lower()))
+        out += f'<div class="grp{" on" if g["id"] == first else ""}" data-g="{g["id"]}"><h3>{E(g["name"])} <span>{len(js)}</span></h3><ul>{lis}</ul></div>'
+    return f'<div class="tabs8" role="group" aria-label="Kinds of job">{tabs}</div><div class="cols">{out}</div>'
+
+
+def goal_row(f, g, root="", rest=False, attr=""):
+    """A bigger goal in one row. The diamond stands only where the goal really stops and asks."""
+    stages = {x["id"]: x for x in f["stages"]}
+    assert [x["id"] for x in g["steps"]] == list(stages), f"{f['slug']}: the wording does not follow the goal's own steps"
+    lis = "".join(f'<li><span>{"<i class=d></i>" if stages[x["id"]].get("gate") else ""}{E(x["name"])}{"<span class=vh>, then you decide</span>" if stages[x["id"]].get("gate") else ""}</span></li>' for x in g["steps"]).replace("<i class=d>", '<i class="d">').replace("<span class=vh>", '<span class="vh">')
+    return (f'<div class="goalrow{" rest" if rest else ""}"{attr}><div><h3><a href="{root}workflows/{f["slug"]}/">{E(g["title"])}</a> <span>{E(minutes(f["duration"]))}</span></h3><p class="quiet">{E(g["line"])}</p><ol class="steps">{lis}</ol></div>'
+            f'<button type="button" class="b line js-only" data-goal="{f["slug"]}">Copy the words to start</button></div>')
+
+
+LEGEND = '<p class="legend"><i class="d"></i> It stops here and you decide before it goes on.</p>'
+
+
+def home_body(autopilots, flows, summary, grouped, search, goal_words):
+    goals = J("site_src/simple.json")["goals"]; words = all_words(); have = {r["slug"]: r for r in autopilots}; fl = {f["slug"]: f for f in flows}
+    n_jobs, n_goals = len(autopilots), len(flows); area = {r["slug"]: g for g, js in grouped for r in js}
+    first = FIRST_JOB if FIRST_JOB in have else autopilots[0]["slug"]
+    jobs = {s: [area[s]["id"], words[s]["card"], takes(r), [t for _, _, t in words[s]["gets"]], first_question(r), words[s]["next"][0] if words[s]["next"] else ""] for s, r in have.items()}
+    blob = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")
+    data = blob({"first": first, "groups": {g["id"]: g["name"] for g, _ in grouped}, "jobs": jobs, "search": search})
+    tries = "".join(f'<button type="button" class="pill" data-job="{s}">{E(t)}</button>' for t, s in TRY if s in have)
+    row = lambda n, name, text, width, dim: f'<li><strong>{n:,}</strong><div><p class="n">{name}</p><p class="quiet">{text}</p><i aria-hidden="true" style="width:{width}%;opacity:{dim}"></i></div></li>'
+    sums = (row(summary["skills"], "skills found and scored", f'From {summary["repos"]} public collections. Each one gets a score, by <a href="{REPO}/blob/main/METHODOLOGY.md">rules anyone can read</a>.', 100, .3)
+            + row(summary["winners"], "kept", "Only the best one for each task stays. This is checked again every day.", 42, .5)
+            + row(n_jobs, "ready jobs", "We join the best ones, in the right order, so a whole job gets finished.", 20, .75)
+            + row(n_goals, "bigger goals", "Jobs joined end to end, such as taking an idea all the way to launch.", 8, 1))
+    fact = lambda t, x: f"<div><h3>{t}</h3><p>{x}</p></div>"
+    facts = (fact("It asks before it starts", "One simple question at a time, so the work is built on your facts.")
+             + fact("It checks its own work", "Before it says the job is done, it checks the result against a list and fixes what fails.")
+             + fact("You stay in charge", "It never sends, pays or publishes anything without your yes. You read it first.")
+             + fact("It works where you already are", "ChatGPT, Claude, Gemini and others. Nothing to install to try it."))
+    order = [s for s in HOME_GOALS if s in fl] + [f["slug"] for f in flows if f["slug"] not in HOME_GOALS]; shown = len([s for s in HOME_GOALS if s in fl])
+    rows = "".join(goal_row(fl[s], goals[s], rest=i >= shown) for i, s in enumerate(order))
+    return (f'<script type="application/json" id="data">{data}</script><script type="text/plain" id="goalwords">{goal_words("{goal}")}</script>'
+        '<section class="need"><p class="free">Free. Updated every day.</p><h1>Say what you need done. Your AI gets the best way to do it.</h1>'
+        f'<p class="sub">People around the world share instructions that make AI good at one task. We score {summary["skills"]:,} of them every day, keep the best, and join them into {n_jobs} ready jobs.</p>'
+        '<form id="find" class="js-only" role="search"><label for="need">What do you need done?</label><div class="field"><input id="need" type="text" autocomplete="off" placeholder="For example: chase an unpaid invoice"><button type="submit" class="b">Find</button></div>'
+        f'<ul id="hits"></ul><p id="said" role="status"></p><p class="vh" id="count" role="status"></p><div class="try"><span>Try:</span>{tries}</div></form></section>'
+        f'<section class="boxed">{job_box(have[first], words[first], area[first]["name"], words)}<p class="vh" id="now" role="status"></p></section>'
+        f'<section id="how"><div class="in"><h2>How skillworld works</h2><p class="sub">A skill is a set of instructions that teaches AI one task. There are thousands, and nobody has time to try them all. So we do it for you.</p><ol class="sums">{sums}</ol>'
+        f'<div class="facts">{facts}</div><p><a href="watch/">Watch a job being done</a></p></div></section>'
+        f'<section id="jobs" class="white"><div class="in"><h2>All {n_jobs} jobs</h2><p class="sub">Tap any job to see what you get and start it.</p>{job_list(grouped, words)}</div></section>'
+        f'<section id="goals"><div class="in"><h2>{n_goals} bigger goals</h2><p class="sub">When one job isn’t enough, these join several in the right order. Each step hands its result to the next.</p>{LEGEND}'
+        '<p class="company quiet">Running a company? There is a whole line of jobs for <a href="companies/">a startup, an agency or an online shop</a>.</p>'
+        f'{rows}<p class="allgoals js-only"><button type="button" class="b line" id="moregoals" aria-expanded="false" data-all="Show all {n_goals} bigger goals">Show all {n_goals} bigger goals</button></p></div></section>'
+        f'<section id="file" class="onefile-band"><div class="in"><div><h2>Use it often? Keep all {n_jobs} jobs in one file.</h2><p>Add one file to your AI, once. After that you just say what you need, and it picks the right job by itself.</p></div><a class="b" href="get/">Get the one file</a></div></section>')
+
+
+def without_story(page):
+    """The home page without the one section that explains what a skill is. Everywhere else visitors never read that word."""
+    a = page.index('<section id="how">'); b = page.index("</section>", a)
+    return page[:a] + page[b:]

@@ -131,14 +131,15 @@ def sentences(desc):
 
 # ---------- page shell ----------
 THEME_JS = "document.documentElement.classList.add('js');(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()"
-FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a0710'/%3E%3Cpath d='M16 5l2.8 8.2L27 16l-8.2 2.8L16 27l-2.8-8.2L5 16l8.2-2.8z' fill='%23d9b566'/%3E%3C/svg%3E"
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238a1a2c'/%3E%3Cpath d='M16 5l2.8 8.2L27 16l-8.2 2.8L16 27l-2.8-8.2L5 16l8.2-2.8z' fill='%23fff'/%3E%3C/svg%3E"
 
 def fonts_html(root):
     # Fonts are self-hosted (site_src/fonts); preload the two used above the fold.
     return (f'<link rel="icon" href="{FAVICON}">'
-            f'<link rel="preload" href="{root}fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>'
-            f'<link rel="preload" href="{root}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>')
+            f'<link rel="preload" href="{root}fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>'
+            f'<link rel="preload" href="{root}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>')
 FOOT = ""
+N_SKILLS = 0
 PRERENDER = 24   # cards in the HTML; the rest are added from skills.json by app.js (keeps the DOM small)
 
 VIEWS = [("autopilots", "jobs", "Jobs"), ("workflows", "workflows", "Workflows"), ("browse", "skills", "Single skills"), ("install", "help", "Install and help")]
@@ -154,28 +155,30 @@ def views_nav(root, path):
     return f'<nav class="views" aria-label="Main">{links}</nav>'
 
 def site_header(root, path):
-    """The same four links on every page."""
-    here = "" if not path else {"autopilots": "jobs", "jobs": "jobs", "workflows": "goals", "goals": "goals", "companies": "goals"}.get(path.split("/")[0], "none")
-    links = "".join(f'<a href="{root}{h}"{" aria-current=" + Q + "page" + Q if k == here else ""}>{t}</a>' for k, h, t in
-                    (("", "" if root else "./", "Home"), ("jobs", "jobs/", "All jobs"), ("goals", "goals/", "Bigger goals"), ("watch", "watch/", "Watch it")))
-    return f'<header class="site"><div class="row"><a class="word" href="{root or "./"}">skillworld</a><nav aria-label="Main">{links}</nav></div><div class="rule"></div></header>'
+    """The same four links on every page. On the home page they jump down it."""
+    here = {"autopilots": "jobs", "jobs": "jobs", "workflows": "goals", "goals": "goals", "companies": "goals", "get": "file"}.get(path.split("/")[0], "")
+    home = not path; at = lambda a, b: a if home else root + b
+    links = "".join(f'<a href="{h}"{" aria-current=" + Q + "page" + Q if k == here and k else ""}>{t}</a>' for k, h, t in
+                    (("", at("#how", "#how"), "How it works"), ("jobs", at("#jobs", "jobs/"), '<span class="lg">All jobs</span><span class="sm">Jobs</span>'),
+                     ("goals", at("#goals", "goals/"), '<span class="lg">Bigger goals</span><span class="sm">Goals</span>'), ("file", at("#file", "get/"), "One file")))
+    return f'<header class="p"><a class="word" href="{root or "./"}">skillworld</a><nav aria-label="Main">{links}</nav></header>'
 
-def site_footer(root, home=False):
-    return ('<footer class="site"><div class="row"><p>skillworld is free. The instructions come from open work, with credit to the people who wrote them.'
-            f'<small id="foot">{E(FOOT.split(" · ")[0] if home else FOOT)}</small></p><div class="links"><a href="{REPO}">See it on GitHub</a><a href="{root}get/">One file for every job</a><a href="{root}browse.html">For developers</a>'
-            '<button id="theme" type="button">Light or dark</button></div></div></footer>')
+def site_footer(root):
+    return ('<footer class="p"><div class="row"><p>skillworld is free. Every skill keeps its author’s name and licence.<br>'
+            f'<span id="foot">{E(FOOT.split(" · ")[0])}</span> · <button id="theme" type="button">Light or dark</button></p>'
+            f'<p><b>For developers:</b> <a href="{root}browse.html#browse">all {N_SKILLS} skills and scores</a> · <a href="{REPO}/blob/main/METHODOLOGY.md">how we score</a> · <a href="{REPO}">GitHub</a></p></div></footer>')
 
-def page(title, desc, body, root, path, home=False, scripts=("start.js",)):
-    """home=True is the ruby and gold layout: the page starts under the header, and only names the scripts it needs."""
+def page(title, desc, body, root, path, home=False, scripts=("start.js",), plain=False):
+    """plain=True is the plain layout with its own small stylesheet. home=True is the older layout of the job, goal and company pages."""
     canon = f"{BASE}/{path}"
     nav = site_header(root, path) + (views_nav(root, path) if path == "browse.html" or path.startswith("skills/") else "")
-    if not home: scripts = ("app.js", "start.js")
+    if not home and not plain: scripts = ("app.js", "start.js")
     return (f'<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">'
             f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}">'
-            f'<meta property="og:image" content="{BASE}/share.jpg"><meta property="og:image:alt" content="A fan of job cards, one of them gold: You know what you need. We tell your AI how to do it."><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#35060f">'
-            f'<script>{THEME_JS}</script>{fonts_html(root)}<link rel="stylesheet" href="{root}style.css"></head><body{" class=" + Q + "home" + Q if home else ""}>'
-            f'<a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{body}</main>{site_footer(root, home)}' + "".join(f'<script src="{root}{s}" defer></script>' for s in scripts) + '</body></html>')
+            f'<meta property="og:image" content="{BASE}/share.jpg"><meta property="og:image:alt" content="A fan of job cards, one of them gold: You know what you need. We tell your AI how to do it."><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fbf9f6">'
+            f'<script>{THEME_JS}</script>{fonts_html(root)}<link rel="stylesheet" href="{root}{"plain" if plain else "style"}.css"></head><body{" class=" + Q + ("plain" if plain else "home") + Q if home or plain else ""}>'
+            f'<a class="skip" href="#main">Skip to content</a>{nav}<main id="main">{body}</main>{site_footer(root)}' + "".join(f'<script src="{root}{s}" defer></script>' for s in scripts) + '</body></html>')
 
 # ---------- install block ----------
 def mock(kind, nm="skill-name"):
@@ -729,7 +732,7 @@ def update_readme(blocks):
 
 
 def main():
-    global FOOT
+    global FOOT, N_SKILLS
     titles = vertical_titles()
     cards = {c["name"]: c for c in J("data/cards.json")}
     dls = {d["folder"]: d for d in J("data/downloads.json")}
@@ -742,7 +745,7 @@ def main():
     try: HEALTH.update(J("data/autopilots_health.json").get("autopilots", {}))
     except (OSError, ValueError): pass
     flows = J("data/orchestrations.json") if os.path.exists(os.path.join(ROOT, "data/orchestrations.json")) else []
-    today = summary["updated"][:10]
+    today = summary["updated"][:10]; N_SKILLS = summary["winners"]
     FOOT = f"Updated {today} · {summary['skills']:,} skills scored from {summary['repos']} repos"
     changelog = load_changelog()
 
@@ -796,9 +799,11 @@ def main():
     for sub in ("downloads/bundles", "downloads/packs", "downloads/autopilots", "downloads/recipes", "downloads/flows", "skills", "autopilots", "recipes", "workflows"): os.makedirs(os.path.join(SITE, sub))
     shutil.copy(os.path.join(SRC, "app.js"), os.path.join(SITE, "app.js"))
     shutil.copy(os.path.join(SRC, "share.jpg"), os.path.join(SITE, "share.jpg"))
-    for f in ("start.js", "find.js"): shutil.copy(os.path.join(SRC, f), os.path.join(SITE, f))
+    for f in ("start.js", "find.js", "home.js"): shutil.copy(os.path.join(SRC, f), os.path.join(SITE, f))
     os.makedirs(os.path.join(SITE, "data")); shutil.copy(os.path.join(SRC, "platforms.json"), os.path.join(SITE, "data", "platforms.json"))
-    open(os.path.join(SITE, "style.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + open(os.path.join(SRC, "style.css")).read() + open(os.path.join(SRC, "simple.css")).read() + open(os.path.join(SRC, "home.css")).read())
+    open(os.path.join(SITE, "style.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + open(os.path.join(SRC, "style.css")).read() + open(os.path.join(SRC, "simple.css")).read() + open(os.path.join(SRC, "home.css")).read() + open(os.path.join(SRC, "plain.css")).read())
+    colours = "\n".join(l for l in open(os.path.join(SRC, "style.css")).read().split("\n")[:4] if l.startswith((":root{", "[data-theme=dark]{")))
+    open(os.path.join(SITE, "plain.css"), "w").write(open(os.path.join(SRC, "fonts.css")).read() + colours + "\nbody{margin:0}.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;z-index:20}.skip:focus{top:12px}\n" + open(os.path.join(SRC, "plain.css")).read())
     shutil.copytree(os.path.join(SRC, "fonts"), os.path.join(SITE, "fonts"))
     for f in ("install.sh", "install.ps1"):
         open(os.path.join(SITE, f), "w", newline="\n").write(open(os.path.join(SRC, f)).read().replace("__BASE__", BASE))
@@ -993,22 +998,22 @@ def main():
 <div class="two"><div class="panel-box"><h3>What counts</h3><div class="bars">{rbars}</div><p class="note" style="margin-top:16px"><a href="{REPO}/blob/main/METHODOLOGY.md">Read the full method</a>. People review the list too, and can remove or pin skills.</p></div>
 <div class="panel-box"><h3>What’s new · {E(news_h)}</h3><ul class="news">{news or "<li>No changes today.</li>"}</ul><p class="note"><a href="{REPO}/blob/main/CHANGELOG.md">See the full changelog</a></p></div></div></details></div></section>'''
     open(os.path.join(SITE, "browse.html"), "w").write(page("Browse everything · skillworld", "Every free autopilot, workflow and skill: ready-made plans that run a whole job from idea to finished files.", home, "", "browse.html"))
-    start = HP.home_body(autopilots, flows, summary)
-    bad = SP.plain_words(start, new=True)
+    start = HP.home_body(autopilots, flows, summary, PP.groups(autopilots), PP.search_data(autopilots), PP.goal_words)
+    bad = SP.plain_words(HP.without_story(start), new=True)
     assert not bad, f"engineer words on the home page: {bad}"
     one = SP.get_body()
     bad = SP.plain_words(one.split('<details class="more dev">')[0], new=True)
     assert not bad, f"engineer words on the one-file page: {bad}"
     os.makedirs(os.path.join(SITE, "get"))
     open(os.path.join(SITE, "get", "index.html"), "w").write(page("Get everything in one file · skillworld", "One download for every job: say what you need and your AI gets the right one.", one, "../", "get/"))
-    open(os.path.join(SITE, "index.html"), "w").write(page("skillworld: choose a job, and your AI gets the exact steps", "Choose a job. Your AI gets the exact steps, asks you simple questions, does the work, checks it, and leaves the decisions to you. Free.", start, "", "", home=True))
-    for rel, title, desc, html_ in (("jobs", f"All {len(autopilots)} jobs · skillworld", "Find the job you want done, on a map or in your own words. Your AI gets the exact steps.", PP.all_jobs_body(autopilots)),
+    open(os.path.join(SITE, "index.html"), "w").write(page("skillworld: say what you need done", f"Say what you need done. Your AI gets the best way to do it: {len(autopilots)} ready jobs and {len(flows)} bigger goals, free and updated every day.", start, "", "", plain=True, scripts=("find.js", "home.js")))
+    for rel, title, desc, html_ in (("jobs", f"All {len(autopilots)} jobs · skillworld", "Every job skillworld can do, by kind of work. Your AI gets the exact steps.", PP.all_jobs_body(autopilots)),
                                     ("goals", f"{len(flows)} bigger goals · skillworld", "Jobs joined in the right order, from the first step to the last. You decide before it goes on.", PP.goals_body(flows)),
                                     ("companies", "By company · skillworld", "Find your kind of company and see its whole line of jobs, in the right order.", PP.companies_body(flows))):
         bad = SP.plain_words(html_, new=True)
         assert not bad, f"engineer words on /{rel}/: {bad}"
         os.makedirs(os.path.join(SITE, rel))
-        open(os.path.join(SITE, rel, "index.html"), "w").write(page(title, desc, html_, "../", rel + "/", home=True, scripts=("find.js", "start.js") if rel == "jobs" else ("start.js",)))
+        open(os.path.join(SITE, rel, "index.html"), "w").write(page(title, desc, html_, "../", rel + "/", **(dict(plain=True, scripts=("home.js",)) if rel == "jobs" else dict(home=True))))
 
     in_autopilots = {}
     for rc in autopilots:

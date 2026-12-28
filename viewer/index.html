@@ -7,31 +7,31 @@
 <title>See what your AI is doing, and why</title>
 <script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 <style>
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 600;font-display:swap;src:url(../fonts/cormorant-garamond.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Figtree';font-style:normal;font-weight:400 600;font-display:swap;src:url(../fonts/figtree.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{--bg:#fdf4ec;--surface:#ffffff;--ink:#3a0710;--mut:#6e4146;--line:#e4cbab;--support:#3a0710;--acc:#7a5518;--acc-fg:#7a5518;--ok:#1f7a45;--warn:#8a5a00;--line2:#a2762a;--ruby:#35060f;--glow:#8a1a2c;--card-a:#7a1828;--card-b:#3a0710;--on-ruby:#fff3e4;--on-ruby-mut:#f0c3bd;--gold:#d9b566;--gold-hi:#fbe9b7;--gold-lo:#bf9544;--draw:#f0d592;--not-yet:#b0606b;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#24050b;--surface:#3a0710;--ink:#fff3e4;--mut:#f0c3bd;--line:#6e2f38;--support:#fff3e4;--acc:#d9b566;--acc-fg:#e9cb84;--ok:#7ed39a;--warn:#ffc866;--line2:#d9b566;color-scheme:dark}}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/fraunces.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/inter.woff2) format('woff2')}
+:root{--bg:#fbf9f6;--surface:#ffffff;--ink:#1d1719;--mut:#5d5154;--line:#e6dcd6;--support:#1d1719;--acc:#8a1a2c;--acc-fg:#8a1a2c;--acc-ink:#ffffff;--acc-soft:#f7ebe8;--ok:#8a1a2c;--warn:#8a1a2c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#171213;--surface:#221b1c;--ink:#f6efea;--mut:#c9bcb8;--line:#3d3133;--support:#f6efea;--acc:#e58a97;--acc-fg:#f0a3ad;--acc-ink:#2a0c12;--acc-soft:#3a2226;--ok:#f0a3ad;--warn:#f0a3ad;color-scheme:dark}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,Arial,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,system-ui,sans-serif}
 main{max-width:1152px;margin:0 auto;padding:44px 24px 70px}
-.top{background:radial-gradient(ellipse 80% 80% at 50% 86%,var(--glow),var(--ruby));color:var(--on-ruby)}.top>*{max-width:1152px;margin:0 auto;padding-left:24px;padding-right:24px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:80px}.bar a{color:inherit;text-decoration:none}.word{font:600 30px/1 "Cormorant Garamond",Garamond,Georgia,serif;padding:8px 0}
-.bar nav{display:flex;gap:0 clamp(13px,2.4vw,26px);font-size:clamp(15px,4.4vw,17px)}.bar nav a{padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}.bar nav a:hover,.bar nav a[aria-current]{border-color:var(--gold)}
-.top h1{color:inherit;font-weight:500;font-size:clamp(44px,5.8vw,82px);line-height:.98;letter-spacing:-.015em;padding-top:28px;margin-bottom:0}.top h1 span{display:block;max-width:17ch}.top .lead{margin-top:16px;font-size:20px;color:var(--on-ruby-mut)}
+.top{border-bottom:1px solid var(--line)}.top>*{max-width:1152px;margin:0 auto;padding-left:24px;padding-right:24px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:80px}.bar a{color:inherit;text-decoration:none}.word{font:600 26px/1 Fraunces,Georgia,serif;padding:8px 0}
+.bar nav{display:flex;gap:0 clamp(13px,2.4vw,26px);font-size:clamp(15px,4.4vw,17px)}.bar nav a{padding:10px 0;border-bottom:2px solid transparent;white-space:nowrap}.bar nav a:hover,.bar nav a[aria-current]{border-color:var(--acc)}
+.top h1{color:inherit;font-weight:500;font-size:clamp(38px,5vw,60px);line-height:1.04;letter-spacing:-.015em;padding-top:28px;margin-bottom:0}.top h1 span{display:block;max-width:17ch}.top .lead{margin-top:16px;font-size:20px;color:var(--mut)}
 .four{list-style:none;padding-top:34px;padding-bottom:26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.four li{position:relative}.four li:before{content:"";position:absolute;top:50%;left:0;right:-14px;height:4px;background:var(--not-yet)}.four li:first-child:before{left:50%}.four li:last-child:before{right:50%}.four li.past:before{background:var(--gold)}
-.four button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;max-width:210px;min-height:178px;margin:0 auto;padding:14px 10px;border:2px solid var(--gold);border-radius:16px;background:linear-gradient(160deg,var(--card-a),var(--card-b));color:var(--on-ruby);font:600 24px/1.05 "Cormorant Garamond",Garamond,Georgia,serif}
-.four svg{width:84px;height:70px;fill:none;stroke:var(--draw);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
-.four button[aria-current]{background:linear-gradient(135deg,var(--gold),var(--gold-hi) 45%,var(--gold));color:var(--card-b);box-shadow:0 0 50px color-mix(in srgb,var(--gold) 40%,transparent)}.four button[aria-current] svg{stroke:var(--card-b)}
-.board{padding-bottom:70px}.sheet{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.four li{position:relative}.four li:before{content:"";position:absolute;top:50%;left:0;right:-14px;height:2px;background:var(--line)}.four li:first-child:before{left:50%}.four li:last-child:before{right:50%}.four li.past:before{background:var(--acc)}
+.four button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;max-width:210px;min-height:150px;margin:0 auto;padding:14px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:600 19px/1.2 Inter,Arial,system-ui,sans-serif}
+.four svg{width:84px;height:70px;fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.four button[aria-current]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.four button[aria-current] svg{stroke:var(--acc-ink)}
+.board{padding-bottom:70px}.sheet{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .sheet header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:16px 28px;border-bottom:1px solid var(--line)}.sheet header span{color:var(--mut)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:30px 50px;padding:32px 28px}.cols h2{margin:0 0 18px;font-weight:500;font-size:clamp(32px,3.6vw,44px);line-height:1.04}.cols h3{margin:0 0 12px;font:500 28px/1.1 "Cormorant Garamond",Garamond,Georgia,serif;color:var(--support)}
-.rows{list-style:none;margin:0;padding:0;font-size:19px;line-height:1.35}.rows li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.rows li:before{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-radius:50%;border:2px solid var(--line2)}.rows li.on:before{background:var(--line2)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:30px 50px;padding:32px 28px}.cols h2{margin:0 0 18px;font-weight:500;font-size:clamp(32px,3.6vw,44px);line-height:1.04}.cols h3{margin:0 0 12px;font:500 28px/1.1 Fraunces,Georgia,serif;color:var(--support)}
+.rows{list-style:none;margin:0;padding:0;font-size:19px;line-height:1.35}.rows li{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.rows li:before{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-radius:50%;border:2px solid var(--acc)}.rows li.on:before{background:var(--acc)}
 .turn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:20px 28px;border-top:1px solid var(--line);background:var(--bg);font-size:19px}.turn b{font-weight:600}
-.gbtn{min-height:56px;padding:0 30px;border:0;border-radius:99px;background:linear-gradient(135deg,var(--gold),var(--gold-hi) 35%,var(--gold) 60%,var(--gold-hi) 82%,var(--gold-lo));color:var(--card-b);font-weight:600;font-size:18px}
-.top :focus-visible{outline-color:var(--gold)!important}
-@media(max-width:620px){.bar{padding-top:10px;min-height:104px}.bar nav{width:100%;justify-content:space-between}.four{grid-template-columns:1fr 1fr}.four li:before{display:none}.four button{min-height:150px}.cols{padding:26px 20px}.sheet header,.turn{padding-left:20px;padding-right:20px}.top>*,main{padding-left:20px;padding-right:20px}}
-h1,h2{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.gbtn{min-height:52px;padding:0 26px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:17px}
+.sm{display:none}
+@media(max-width:620px){.sm{display:inline}.lg{display:none}.bar{padding-top:10px;min-height:104px}.bar nav{width:100%;justify-content:space-between}.four{grid-template-columns:1fr 1fr}.four li:before{display:none}.four button{min-height:150px}.cols{padding:26px 20px}.sheet header,.turn{padding-left:20px;padding-right:20px}.top>*,main{padding-left:20px;padding-right:20px}}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.15}
 h1{font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 10px}h2{font-size:1.6rem;margin:32px 0 10px}
 p.note{color:var(--mut);margin:4px 0}
 button,label.pick{font:inherit;min-height:44px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-block}
@@ -43,10 +43,8 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .node{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
 .node b{display:block;font-size:.98rem}.node small{display:block;color:var(--mut)}
 .node .st{font-weight:600;font-size:.9rem;margin-top:6px;display:block;color:var(--mut)}
-.node.running{border-color:var(--acc);animation:pulse 1.6s ease-in-out infinite}.node.running .st{color:var(--acc-fg)}
+.node.running{border-color:var(--acc)}.node.running .st{color:var(--acc-fg)}
 .node.done .st{color:var(--ok)}.node.needs{border-color:var(--warn)}.node.needs .st{color:var(--warn)}.node.failed{border-color:var(--acc)}.node.failed .st{color:var(--acc-fg)}
-@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}}
-@media(prefers-reduced-motion:reduce){.node.running{animation:none}}
 .lane{border-top:1px dashed var(--line);margin-top:6px;padding-top:4px;font-size:.9rem}
 .now{background:var(--surface);border:1.5px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:1.1rem}
 progress{width:100%;height:12px;accent-color:var(--acc)}
@@ -63,7 +61,7 @@ h2{color:var(--support)}
 </head>
 <body>
 <div class="top" id="top">
-  <div class="bar" id="home"><a class="word" href="https://hitendra1632.github.io/skillworld/">skillworld</a><nav aria-label="Main"><a href="https://hitendra1632.github.io/skillworld/">Home</a><a href="https://hitendra1632.github.io/skillworld/jobs/">All jobs</a><a href="https://hitendra1632.github.io/skillworld/goals/">Bigger goals</a><a href="https://hitendra1632.github.io/skillworld/watch/" aria-current="page">Watch it</a></nav></div>
+  <div class="bar" id="home"><a class="word" href="https://hitendra1632.github.io/skillworld/">skillworld</a><nav aria-label="Main"><a href="https://hitendra1632.github.io/skillworld/#how">How it works</a><a href="https://hitendra1632.github.io/skillworld/jobs/"><span class="lg">All jobs</span><span class="sm">Jobs</span></a><a href="https://hitendra1632.github.io/skillworld/goals/"><span class="lg">Bigger goals</span><span class="sm">Goals</span></a><a href="https://hitendra1632.github.io/skillworld/get/">One file</a></nav></div>
   <h1><span>See what your AI is doing, and why</span></h1>
   <p class="lead" id="lead">You always know which part it is on, what is finished, and when it is your turn. Try it with an example.</p>
   <ol class="four" id="four">

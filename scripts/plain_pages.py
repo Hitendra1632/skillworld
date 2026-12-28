@@ -1,6 +1,6 @@
-"""The other ruby and gold pages (build-new-website.md): All jobs, one page per job, Bigger goals, one page per goal.
+"""The other pages (build-new-website.md): All jobs, one page per job, Bigger goals, one page per goal.
 
-build_site.py calls these. Wording is in site_src/simple.json, the eight groups in site_src/world.json, the map in site_src/map.svg.
+build_site.py calls these. Wording is in site_src/simple.json, the eight groups in site_src/world.json.
 """
 import json, os, re, sys
 
@@ -37,15 +37,16 @@ def groups(autopilots):
 def search_data(autopilots):
     """What the search needs: Skill Scout's own word rules, and for each job the words Scout matches plus our plain ones."""
     index = {e["slug"]: e for e in J("scout/index/scout-index.json")["entries"] if e["kind"] == "autopilot"}
-    w = words(); docs = []
+    w = words(); docs = []; mine = J("site_src/simple.json")["search"]
     for g, js in groups(autopilots):
         for r in js:
             e = index.get(r["slug"], {"triggers": [r["title"]], "one_liner": r["one_liner"]}); x = w[r["slug"]]
-            text = " ".join(e["triggers"]) + " " + e["one_liner"] + " " + " ".join([x["card"]] + [t for _, t in x["work"]] + [t for _, _, t in x["gets"]])
+            text = " ".join(t for t in e["triggers"] if not t.startswith("run the ")) + " " + e["one_liner"] + " " + " ".join([x["card"]] + [t for _, t in x["work"]] + [t for _, _, t in x["gets"]])
+            also = mine["also"].get(r["slug"], []); text += " " + " ".join(also)
             count = {}
             for t in SCOUT.toks(text): t = SCOUT.stem(t); count[t] = count.get(t, 0) + 1
-            docs.append([r["slug"], g["id"], sorted({SCOUT.stem(t) for t in SCOUT.toks(r["slug"].replace("-", " ") + " " + x["card"])}), count])
-    return {"stop": sorted(SCOUT.STOP), "syn": SCOUT.SYN, "docs": docs}
+            docs.append([r["slug"], g["id"], sorted({SCOUT.stem(t) for t in SCOUT.toks(r["slug"].replace("-", " ") + " " + x["card"] + " " + " ".join(also))}), count, [re.sub(r"[^a-z0-9]+", " ", p.lower().replace("’", "")).strip() for p in [x["card"]] + also]])
+    return {"stop": sorted(SCOUT.STOP), "syn": SCOUT.SYN, "means": mine["means"], "docs": docs}
 
 
 def as_json(x):
@@ -53,27 +54,10 @@ def as_json(x):
 
 
 def all_jobs_body(autopilots, root="../"):
-    w = words(); gs = groups(autopilots); n = len(autopilots)
+    gs = groups(autopilots); n = len(autopilots)
     assert sum(len(js) for _, js in gs) == n
-    svg = open(os.path.join(ROOT, "site_src", "map.svg"), encoding="utf-8").read().strip()
-    first = gs[-1][0]["id"]
-    tags = "".join(f'<button type="button" class="tag-btn" data-group="{g["id"]}" aria-pressed="{"true" if g["id"] == first else "false"}" style="left:{g["x"]}%;top:{g["y"]}%"><span>{E(g["name"])}</span> <span class="c">{len(js)}</span></button>' for g, js in gs)
-    pills = "".join(f'<button type="button" class="pick" data-group="{g["id"]}" aria-pressed="{"true" if g["id"] == first else "false"}">{E(g["name"])} {len(js)}</button>' for g, js in gs)
-    secs = ""
-    for g, js in gs:
-        lis = ""
-        for r in sorted(js, key=lambda r: not r.get("featured")):
-            x = w[r["slug"]]
-            then = f'<span class="then">{ARROW}then {E(x["next"][1])}</span>' if x["next"] else ""
-            lis += f'<li data-slug="{r["slug"]}"><a href="{root}autopilots/{r["slug"]}/"><span class="jt">{E(x["card"])}</span><span class="q">{E(x["gets"][0][2])}, {E(x["gets"][1][2][0].lower() + x["gets"][1][2][1:])}</span>{then}</a></li>'
-        secs += f'<div class="group{" on" if g["id"] == first else ""}" data-group="{g["id"]}" id="g-{g["id"]}"><h2 tabindex="-1">{E(g["name"])}</h2><p class="big">{E(g["what"])}.</p><ul class="joblist">{lis}</ul></div>'
-    svg = svg.replace(f'class="place" data-place="{first}"', f'class="place on" data-place="{first}"')
-    return (f'<script type="application/json" id="search">{as_json(search_data(autopilots))}</script>'
-            f'<section class="top wide-top"><div class="split"><div><h1>Find the job you want done</h1><p>{n} jobs, grouped by what you need. Tap a place, or search.</p></div>'
-            '<form id="ask" role="search"><label for="goal">Say it in your own words</label><div class="row2"><input id="goal" type="search" autocomplete="off" placeholder="For example: chase my invoices"><button class="gbtn" type="submit">Find</button></div><p id="said" role="status"></p></form></div>'
-            f'<div class="pillrow" role="group" aria-label="Groups of jobs">{pills}</div>'
-            f'<div class="mapwrap" id="mapwrap"><div class="mapbox">{svg}<div role="group" aria-label="Places on the map">{tags}</div></div></div></section>'
-            f'<section id="list"><div class="in"><div id="hits" hidden><h2 tabindex="-1">These fit best</h2><ul class="joblist"></ul></div>{secs}</div></section>')
+    return (f'<section class="white"><div class="in"><h1 class="plainh1">All {n} jobs</h1><p class="sub">Every job, by kind of work. Open one to see what you get and start it. '
+            f'<a href="{root}">Or say what you need</a>.</p>{HP.job_list(gs, words(), root)}</div></section>')
 
 
 def job_top(rc, job, root):
