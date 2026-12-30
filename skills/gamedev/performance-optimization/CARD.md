@@ -6,7 +6,7 @@
 - **You get:** Measured findings and fixes for frame-rate problems.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 86.3/100
+- **Score:** 86.4/100
 
 **Try this in Claude:**
 

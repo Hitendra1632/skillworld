@@ -6,7 +6,7 @@
 - **You get:** Fixed scenes and scripts, checked for broken file paths
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 86.3/100
+- **Score:** 86.4/100
 
 **Try this in Claude:**
 

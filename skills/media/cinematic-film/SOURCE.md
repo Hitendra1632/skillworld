@@ -6,4 +6,4 @@ Vendored by skillworld from **[Moh4696/cinematic-skill](https://github.com/Moh46
 |---|---|---|---|---|---|---|
 | **74.8** | 9.8/25 | 9.0/10 | 15/15 | 24.0/30 | 15/15 | 2/5 |
 
-Rank 49 in Media, Video & Audio. Beat 0 similar skill(s).
+Rank 50 in Media, Video & Audio. Beat 0 similar skill(s).

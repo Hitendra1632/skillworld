@@ -2663,19 +2663,6 @@
   "source_hash": "d3bbeb19bc0e81e197d74806fba15e0a5f5694a0cdf33f0a2348bffe8472a27b"
  },
  {
-  "name": "cinematic-film",
-  "one_liner": "Make a narrated film from code, with real photos and their credits.",
-  "who_its_for": "Creators, teachers and anyone telling a true story",
-  "try_this": "Make a 60 second documentary about <a true story>.",
-  "you_get": "A narrated video with captions and an image credits file.",
-  "needs": [
-   "code execution",
-   "Python and ffmpeg on a computer"
-  ],
-  "level": "intermediate",
-  "source_hash": "507be652654aa4e1ccb4aa508fab73ca9f2a718a9779b940a5081b62aeb5ad12"
- },
- {
   "name": "ffmpeg-skill",
   "one_liner": "Edits video and audio on your own computer with FFmpeg.",
   "who_its_for": "Creators editing recordings, reels and shorts",
@@ -2687,6 +2674,19 @@
   "level": "engineer",
   "source_hash": "470b405a2dbfa31a4c102a4ef29c593f92ce48408e600aa3e974eea7f2059405",
   "stale": true
+ },
+ {
+  "name": "cinematic-film",
+  "one_liner": "Make a narrated film from code, with real photos and their credits.",
+  "who_its_for": "Creators, teachers and anyone telling a true story",
+  "try_this": "Make a 60 second documentary about <a true story>.",
+  "you_get": "A narrated video with captions and an image credits file.",
+  "needs": [
+   "code execution",
+   "Python and ffmpeg on a computer"
+  ],
+  "level": "intermediate",
+  "source_hash": "507be652654aa4e1ccb4aa508fab73ca9f2a718a9779b940a5081b62aeb5ad12"
  },
  {
   "name": "autoclip",
