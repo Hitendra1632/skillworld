@@ -1,6 +1,6 @@
 ---
 name: skillworld
-description: "Runs a ready-made skillworld job from start to finish: launch a product, find a job, win a client, fix a website and 130 jobs in all. Use when someone wants one of these jobs done, or says skillworld. Not for small talk or quick questions."
+description: "Runs a ready-made skillworld job from start to finish: launch a product, find a job, win a client, fix a website and 133 jobs in all. Use when someone wants one of these jobs done, or says skillworld. Not for small talk or quick questions."
 license: MIT
 ---
 
@@ -69,8 +69,10 @@ For a single skill: open `https://raw.githubusercontent.com/Hitendra1632/skillwo
 - cancel-unused-subscriptions: Paste your bank or card lines and get every repeating charge, what it costs a year, what to cancel and how to prove you cancelled.
 - clear-my-inbox: Paste your emails and get priorities, reply drafts, a to-do list and calendar suggestions. Nothing is sent or added for you.
 - dispute-a-bill: Turn your messy story into a timeline, an evidence list, a clear complaint letter, a call script and a tracker.
+- home-insurance-claim: After a leak, fire, storm or theft, get your facts in order: what your policy says, a list of what was lost, the proof, a clear…
 - household-budget: Sort your spending, set a monthly budget that adds up, plan one debt or saving goal and see when bills leave.
 - keep-my-skills-native: Keeps the things your AI has learned to do up to date and fitted to how you work, on your own computer.
+- move-home: Get a dated moving plan, a list of who needs your new address, a fair way to compare movers, a packing plan, a budget and…
 - plan-a-trip: Get travel and area options, a day-by-day plan, a trip budget, a booking checklist and a packing list.
 - plan-an-event: Get a plan with deadlines, a budget sheet, a guest list, invitation messages, a timed schedule for the day and a backup plan.
 - plan-my-week: Break a big to-do list into small steps, get a realistic one-week plan with an easy first task each day, and a gentle plan for a…
@@ -150,6 +152,7 @@ For a single skill: open `https://raw.githubusercontent.com/Hitendra1632/skillwo
 - course-syllabus-and-slides: Get a course outline from your topic and audience, a lesson-one plan, a short feedback questionnaire and lesson-one slides.
 - research-paper: Find sources, review the literature, polish your draft, critique it and make talk slides.
 - scholarship-or-grant-application: Find your real story, draft the essay or statement to the funder's rules, make it sound like you and trim it to the word limit.
+- study-for-an-exam: Turn an exam date and a topic list into a realistic study plan, short notes from your own material, practice questions with…
 
 ### Work with data (inside copy: `jobs/work-with-data.md`)
 - ab-test-readout: Turn the numbers from a finished A/B test into a fair verdict, the caveats, and a one-page readout your team can act on.

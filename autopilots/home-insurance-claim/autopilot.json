@@ -1,0 +1,270 @@
+{
+  "slug": "home-insurance-claim",
+  "title": "Make a home insurance claim and check the offer",
+  "one_liner": "After a leak, fire, storm or theft, get your facts in order: what your policy says, a list of what was lost, the proof, a clear claim and a way to check the offer.",
+  "audience": "everyday",
+  "time_estimate": "40 min",
+  "needs": [
+    "nothing: tell what happened in your own words; your policy text and photos make it stronger, and you send everything yourself"
+  ],
+  "inputs": [
+    {
+      "name": "event",
+      "ask": "If anyone is in danger (fire, gas, water near electrics), stop and call the emergency number now. If water is still running, turn it off if that is safe. Then tell me: what happened, when, and what was damaged or taken?",
+      "required": true
+    },
+    {
+      "name": "country",
+      "ask": "Which country or state is the home in? Do you own or rent it?",
+      "required": true
+    },
+    {
+      "name": "items",
+      "ask": "List what was damaged, lost or taken: what, how old, what you paid if you know. Rough is fine.",
+      "required": true
+    },
+    {
+      "name": "policy",
+      "ask": "Paste the parts of your policy about what is covered, what is not, the amount you pay first, and how to claim. Cover policy and account numbers. Say skip if you do not have it.",
+      "required": false
+    },
+    {
+      "name": "proof",
+      "ask": "What do you have: photos, receipts, repair quotes, a police or fire report? Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "contact",
+      "ask": "What have you and the insurer said so far? Paste any letter, deadline or offer. Say skip if nothing.",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "facts",
+      "skill": "doc-coauthoring",
+      "goal": "Get the facts and anything urgent straight.",
+      "takes": [
+        "event",
+        "country",
+        "contact",
+        "proof"
+      ],
+      "produces": "claim-facts.md",
+      "checkpoint": true,
+      "how": "Danger now (fire, gas, live electrics, someone hurt): say call the emergency number, before any file. Then: tell the insurer soon, stop further damage if safe, photograph before cleaning, keep damaged things, report theft to police. Deadlines given go first. Dated facts, each 'from a document' or 'you said'; cause only as known, else [to confirm]. Mask policy numbers. If they ask to change or inflate facts, refuse plainly: it can void the claim. Pause.",
+      "model_tier": "standard",
+      "plain": "Getting the facts and anything urgent straight"
+    },
+    {
+      "id": "policy",
+      "skill": "doc-coauthoring",
+      "goal": "Find what the policy says about this.",
+      "takes": [
+        "claim-facts.md",
+        "policy",
+        "country"
+      ],
+      "produces": "policy-check.md",
+      "checkpoint": true,
+      "how": "One pass. Table: question, exact words quoted from the pasted policy, what it seems to mean, still to ask. Questions: is this event covered, what is excluded, amount paid first, limits, new or used value, temporary housing, duties, deadlines. Not in the text: 'not in what you pasted, ask the insurer'. No policy: questions only. Include words against the claim. Never say it is or is not covered; the insurer decides. Pause.",
+      "model_tier": "deep",
+      "plain": "Finding what the policy says about this"
+    },
+    {
+      "id": "items",
+      "skill": "xlsx",
+      "goal": "List what was damaged or lost.",
+      "takes": [
+        "items",
+        "claim-facts.md",
+        "proof",
+        "country"
+      ],
+      "produces": "loss-list.csv",
+      "checkpoint": true,
+      "how": "Columns: id, item, room, damaged, lost or taken, age, price paid, price source, repair or replace, replacement price, proof. Price paid: theirs, marked 'receipt' or 'from memory'; unknown is [ADD]. Replacement price: only from their quote or link, else [get quote]. Never raise or guess. Ask room by room what is missing, without suggesting items. Renting: only what they own, not landlord's parts. Total only if every price is known; else 'known so far'. Pause.",
+      "model_tier": "standard",
+      "plain": "Listing what was damaged or lost"
+    },
+    {
+      "id": "proof",
+      "skill": "xlsx",
+      "goal": "List the proof and how to get what is missing.",
+      "takes": [
+        "claim-facts.md",
+        "loss-list.csv",
+        "proof",
+        "policy-check.md"
+      ],
+      "produces": "proof-list.csv",
+      "checkpoint": false,
+      "how": "Columns: supports (item id or fact), proof you have, missing, honest way to get it, asked on. One row per loss-list item, plus the event, its cause and any report. Ways: bank statements, order emails, old photos, shop records, repairer's written report. Describe only proof they said they have. Never suggest making, editing or backdating a receipt or photo. Leave asked on empty.",
+      "model_tier": "standard",
+      "plain": "Listing the proof and how to get what is missing"
+    },
+    {
+      "id": "claim",
+      "skill": "copywriting",
+      "goal": "Write the claim.",
+      "takes": [
+        "claim-facts.md",
+        "policy-check.md",
+        "loss-list.csv",
+        "proof-list.csv",
+        "contact"
+      ],
+      "produces": "claim-letter.md",
+      "checkpoint": true,
+      "how": "Under 350 words, calm: what happened, when, what was done to limit damage, what is claimed (point to loss-list.csv), proof attached, what is asked next, reply wanted in writing. Cause unknown stays 'not yet known'. Prices from memory are called estimates. If already reported, write a follow-up. Quote the policy only from policy-check.md; cite no law. Names, policy and claim numbers stay [brackets]. Pause; every line must be true. Apply corrections to earlier files too.",
+      "model_tier": "deep",
+      "plain": "Writing the claim"
+    },
+    {
+      "id": "offer",
+      "skill": "doc-coauthoring",
+      "goal": "Check the offer, or get ready for it.",
+      "takes": [
+        "policy-check.md",
+        "loss-list.csv",
+        "contact"
+      ],
+      "produces": "offer-check.md",
+      "checkpoint": false,
+      "how": "Offer or refusal: table of item, claimed, offered, difference, insurer's reason, what to ask; unknown figures stay 'ask for the breakdown'. Lump sum: one total row; no difference unless every item is priced; ask if the amount paid first is deducted. Draft a short request for written reasons or review. Never call it unfair or promise a win. None: 'No offer yet', then check: amount paid first, age deductions, missing items, whether accepting is final.",
+      "model_tier": "deep",
+      "plain": "Checking the offer, or getting ready for it"
+    },
+    {
+      "id": "log",
+      "skill": "xlsx",
+      "goal": "Make a log of every contact and cost.",
+      "takes": [
+        "claim-facts.md",
+        "contact"
+      ],
+      "produces": "claim-log.csv",
+      "checkpoint": false,
+      "how": "Plain CSV header: date, who, channel, what was said, reference, promised by, cost, receipt kept. Fill only contacts and costs they told you about; mask numbers. If none, header plus one blank row. No example rows or legend, even if the skill asks.",
+      "model_tier": "fast",
+      "plain": "Making a log of every contact and cost"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now.",
+      "takes": [
+        "claim-facts.md",
+        "policy-check.md",
+        "loss-list.csv",
+        "proof-list.csv",
+        "claim-letter.md",
+        "offer-check.md",
+        "claim-log.csv"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "Headings: How this works, Today, This week, When the offer comes, If they say no. Given deadlines first. Today, one only: not reported, report by the policy's route or [check: number on your policy]; reported, send claim-letter.md; offer or refusal, send the offer-check.md draft instead. Name files to open; list open [brackets]. If no: written reasons, insurer's complaint route, [check: free complaints service]. Large loss: independent advice before accepting. Not legal advice; promise no payment.",
+      "model_tier": "standard",
+      "plain": "Writing down what to do now"
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All eight output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "values-traced",
+      "check": "Every price in loss-list.csv, claim-letter.md and offer-check.md was given by the person or is a sum or difference of such prices; all others are [ADD], [get quote] or 'ask for the breakdown'.",
+      "how_to_check": "List the amounts and trace each to the input; recompute sums.",
+      "kind": "match"
+    },
+    {
+      "id": "policy-quoted",
+      "check": "Every quote in policy-check.md is word for word in the pasted policy; with no policy the file has questions only, and no file says the loss is or is not covered as a fact.",
+      "how_to_check": "Search the pasted text for each quote; grep -ni 'covered' on all files and read each hit.",
+      "kind": "match"
+    },
+    {
+      "id": "proof-real",
+      "check": "Every item in loss-list.csv has a row in proof-list.csv, and no row describes proof the person did not mention as something they have.",
+      "how_to_check": "Match the ids and compare 'proof you have' with the input.",
+      "kind": "match"
+    },
+    {
+      "id": "letter-length",
+      "check": "claim-letter.md is under 350 words and names no law or regulator.",
+      "how_to_check": "Run wc -w claim-letter.md and read it.",
+      "kind": "length"
+    },
+    {
+      "id": "numbers-masked",
+      "check": "No output file shows a full policy, card or account number.",
+      "how_to_check": "grep -nE '([0-9][ -]?){8,19}' on all output files and read each hit; dates and claim references given by the insurer are fine.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, This week, When the offer comes and If they say no.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the home-insurance-claim autopilot. I will tell you what happened and paste what I have.",
+  "category": "everyday-life",
+  "related": [
+    "dispute-a-bill",
+    "receipts-to-expense-sheet",
+    "household-budget"
+  ],
+  "next": [
+    {
+      "autopilot": "dispute-a-bill",
+      "why": "If the insurer refuses or pays too little, write a complaint and keep a log.",
+      "feeds": {}
+    }
+  ],
+  "outputs": [
+    "claim-facts.md",
+    "policy-check.md",
+    "loss-list.csv",
+    "proof-list.csv",
+    "claim-letter.md",
+    "offer-check.md",
+    "claim-log.csv",
+    "next-steps.md"
+  ],
+  "fallbacks": {
+    "facts": [
+      "copywriting"
+    ],
+    "policy": [
+      "copywriting"
+    ],
+    "items": [
+      "doc-coauthoring"
+    ],
+    "proof": [
+      "doc-coauthoring"
+    ],
+    "claim": [
+      "doc-coauthoring"
+    ],
+    "offer": [
+      "copywriting"
+    ],
+    "log": [
+      "doc-coauthoring"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "version": "1.0.0",
+  "difficulty": "starter",
+  "added": "2026-12-30",
+  "connections": []
+}

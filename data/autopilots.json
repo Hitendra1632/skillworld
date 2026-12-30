@@ -10599,6 +10599,266 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/hire-someone.zip"
  },
  {
+  "slug": "home-insurance-claim",
+  "title": "Make a home insurance claim and check the offer",
+  "one_liner": "After a leak, fire, storm or theft, get your facts in order: what your policy says, a list of what was lost, the proof, a clear claim and a way to check the offer.",
+  "audience": "everyday",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing: tell what happened in your own words; your policy text and photos make it stronger, and you send everything yourself"
+  ],
+  "inputs": [
+   {
+    "name": "event",
+    "ask": "If anyone is in danger (fire, gas, water near electrics), stop and call the emergency number now. If water is still running, turn it off if that is safe. Then tell me: what happened, when, and what was damaged or taken?",
+    "required": true
+   },
+   {
+    "name": "country",
+    "ask": "Which country or state is the home in? Do you own or rent it?",
+    "required": true
+   },
+   {
+    "name": "items",
+    "ask": "List what was damaged, lost or taken: what, how old, what you paid if you know. Rough is fine.",
+    "required": true
+   },
+   {
+    "name": "policy",
+    "ask": "Paste the parts of your policy about what is covered, what is not, the amount you pay first, and how to claim. Cover policy and account numbers. Say skip if you do not have it.",
+    "required": false
+   },
+   {
+    "name": "proof",
+    "ask": "What do you have: photos, receipts, repair quotes, a police or fire report? Say skip if none.",
+    "required": false
+   },
+   {
+    "name": "contact",
+    "ask": "What have you and the insurer said so far? Paste any letter, deadline or offer. Say skip if nothing.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "claim-facts.md",
+   "policy-check.md",
+   "loss-list.csv",
+   "proof-list.csv",
+   "claim-letter.md",
+   "offer-check.md",
+   "claim-log.csv",
+   "next-steps.md"
+  ],
+  "first_prompt": "Run the home-insurance-claim autopilot. I will tell you what happened and paste what I have.",
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "related": [
+   "dispute-a-bill",
+   "receipts-to-expense-sheet",
+   "household-budget"
+  ],
+  "next": [
+   {
+    "autopilot": "dispute-a-bill",
+    "why": "If the insurer refuses or pays too little, write a complaint and keep a log.",
+    "feeds": {}
+   }
+  ],
+  "added": "2026-12-30",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All eight output files exist and are not empty.",
+    "how_to_check": "Run test -s on each file.",
+    "kind": "file"
+   },
+   {
+    "id": "values-traced",
+    "check": "Every price in loss-list.csv, claim-letter.md and offer-check.md was given by the person or is a sum or difference of such prices; all others are [ADD], [get quote] or 'ask for the breakdown'.",
+    "how_to_check": "List the amounts and trace each to the input; recompute sums.",
+    "kind": "match"
+   },
+   {
+    "id": "policy-quoted",
+    "check": "Every quote in policy-check.md is word for word in the pasted policy; with no policy the file has questions only, and no file says the loss is or is not covered as a fact.",
+    "how_to_check": "Search the pasted text for each quote; grep -ni 'covered' on all files and read each hit.",
+    "kind": "match"
+   },
+   {
+    "id": "proof-real",
+    "check": "Every item in loss-list.csv has a row in proof-list.csv, and no row describes proof the person did not mention as something they have.",
+    "how_to_check": "Match the ids and compare 'proof you have' with the input.",
+    "kind": "match"
+   },
+   {
+    "id": "letter-length",
+    "check": "claim-letter.md is under 350 words and names no law or regulator.",
+    "how_to_check": "Run wc -w claim-letter.md and read it.",
+    "kind": "length"
+   },
+   {
+    "id": "numbers-masked",
+    "check": "No output file shows a full policy, card or account number.",
+    "how_to_check": "grep -nE '([0-9][ -]?){8,19}' on all output files and read each hit; dates and claim references given by the insurer are fine.",
+    "kind": "content"
+   },
+   {
+    "id": "next-clear",
+    "check": "next-steps.md has headings How this works, Today, This week, When the offer comes and If they say no.",
+    "how_to_check": "Run grep '^#' next-steps.md.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "facts",
+    "skill": "doc-coauthoring",
+    "goal": "Get the facts and anything urgent straight.",
+    "takes": [
+     "event",
+     "country",
+     "contact",
+     "proof"
+    ],
+    "produces": "claim-facts.md",
+    "checkpoint": true,
+    "how": "Danger now (fire, gas, live electrics, someone hurt): say call the emergency number, before any file. Then: tell the insurer soon, stop further damage if safe, photograph before cleaning, keep damaged things, report theft to police. Deadlines given go first. Dated facts, each 'from a document' or 'you said'; cause only as known, else [to confirm]. Mask policy numbers. If they ask to change or inflate facts, refuse plainly: it can void the claim. Pause.",
+    "model_tier": "standard",
+    "plain": "Getting the facts and anything urgent straight"
+   },
+   {
+    "id": "policy",
+    "skill": "doc-coauthoring",
+    "goal": "Find what the policy says about this.",
+    "takes": [
+     "claim-facts.md",
+     "policy",
+     "country"
+    ],
+    "produces": "policy-check.md",
+    "checkpoint": true,
+    "how": "One pass. Table: question, exact words quoted from the pasted policy, what it seems to mean, still to ask. Questions: is this event covered, what is excluded, amount paid first, limits, new or used value, temporary housing, duties, deadlines. Not in the text: 'not in what you pasted, ask the insurer'. No policy: questions only. Include words against the claim. Never say it is or is not covered; the insurer decides. Pause.",
+    "model_tier": "deep",
+    "plain": "Finding what the policy says about this"
+   },
+   {
+    "id": "items",
+    "skill": "xlsx",
+    "goal": "List what was damaged or lost.",
+    "takes": [
+     "items",
+     "claim-facts.md",
+     "proof",
+     "country"
+    ],
+    "produces": "loss-list.csv",
+    "checkpoint": true,
+    "how": "Columns: id, item, room, damaged, lost or taken, age, price paid, price source, repair or replace, replacement price, proof. Price paid: theirs, marked 'receipt' or 'from memory'; unknown is [ADD]. Replacement price: only from their quote or link, else [get quote]. Never raise or guess. Ask room by room what is missing, without suggesting items. Renting: only what they own, not landlord's parts. Total only if every price is known; else 'known so far'. Pause.",
+    "model_tier": "standard",
+    "plain": "Listing what was damaged or lost"
+   },
+   {
+    "id": "proof",
+    "skill": "xlsx",
+    "goal": "List the proof and how to get what is missing.",
+    "takes": [
+     "claim-facts.md",
+     "loss-list.csv",
+     "proof",
+     "policy-check.md"
+    ],
+    "produces": "proof-list.csv",
+    "checkpoint": false,
+    "how": "Columns: supports (item id or fact), proof you have, missing, honest way to get it, asked on. One row per loss-list item, plus the event, its cause and any report. Ways: bank statements, order emails, old photos, shop records, repairer's written report. Describe only proof they said they have. Never suggest making, editing or backdating a receipt or photo. Leave asked on empty.",
+    "model_tier": "standard",
+    "plain": "Listing the proof and how to get what is missing"
+   },
+   {
+    "id": "claim",
+    "skill": "copywriting",
+    "goal": "Write the claim.",
+    "takes": [
+     "claim-facts.md",
+     "policy-check.md",
+     "loss-list.csv",
+     "proof-list.csv",
+     "contact"
+    ],
+    "produces": "claim-letter.md",
+    "checkpoint": true,
+    "how": "Under 350 words, calm: what happened, when, what was done to limit damage, what is claimed (point to loss-list.csv), proof attached, what is asked next, reply wanted in writing. Cause unknown stays 'not yet known'. Prices from memory are called estimates. If already reported, write a follow-up. Quote the policy only from policy-check.md; cite no law. Names, policy and claim numbers stay [brackets]. Pause; every line must be true. Apply corrections to earlier files too.",
+    "model_tier": "deep",
+    "plain": "Writing the claim"
+   },
+   {
+    "id": "offer",
+    "skill": "doc-coauthoring",
+    "goal": "Check the offer, or get ready for it.",
+    "takes": [
+     "policy-check.md",
+     "loss-list.csv",
+     "contact"
+    ],
+    "produces": "offer-check.md",
+    "checkpoint": false,
+    "how": "Offer or refusal: table of item, claimed, offered, difference, insurer's reason, what to ask; unknown figures stay 'ask for the breakdown'. Lump sum: one total row; no difference unless every item is priced; ask if the amount paid first is deducted. Draft a short request for written reasons or review. Never call it unfair or promise a win. None: 'No offer yet', then check: amount paid first, age deductions, missing items, whether accepting is final.",
+    "model_tier": "deep",
+    "plain": "Checking the offer, or getting ready for it"
+   },
+   {
+    "id": "log",
+    "skill": "xlsx",
+    "goal": "Make a log of every contact and cost.",
+    "takes": [
+     "claim-facts.md",
+     "contact"
+    ],
+    "produces": "claim-log.csv",
+    "checkpoint": false,
+    "how": "Plain CSV header: date, who, channel, what was said, reference, promised by, cost, receipt kept. Fill only contacts and costs they told you about; mask numbers. If none, header plus one blank row. No example rows or legend, even if the skill asks.",
+    "model_tier": "fast",
+    "plain": "Making a log of every contact and cost"
+   },
+   {
+    "id": "next",
+    "skill": "doc-coauthoring",
+    "goal": "Tell you what to do now.",
+    "takes": [
+     "claim-facts.md",
+     "policy-check.md",
+     "loss-list.csv",
+     "proof-list.csv",
+     "claim-letter.md",
+     "offer-check.md",
+     "claim-log.csv"
+    ],
+    "produces": "next-steps.md",
+    "checkpoint": true,
+    "how": "Headings: How this works, Today, This week, When the offer comes, If they say no. Given deadlines first. Today, one only: not reported, report by the policy's route or [check: number on your policy]; reported, send claim-letter.md; offer or refusal, send the offer-check.md draft instead. Name files to open; list open [brackets]. If no: written reasons, insurer's complaint route, [check: free complaints service]. Large loss: independent advice before accepting. Not legal advice; promise no payment.",
+    "model_tier": "standard",
+    "plain": "Writing down what to do now"
+   }
+  ],
+  "skills": [
+   "doc-coauthoring",
+   "xlsx",
+   "copywriting"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/home-insurance-claim.zip",
+  "bytes": 302117,
+  "sha256": "6074a87c92e821ebbef46c77ffc94245ae680730e28be38d37889a1777bf5de9",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-home-insurance-claim.zip",
+  "conductor_sha256": "c17880a022714759fc94b8bc44f288824e18c65b279f4399fc27daa40d25422b",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/home-insurance-claim.zip"
+ },
+ {
   "slug": "household-budget",
   "title": "Make a household budget you can keep",
   "one_liner": "Sort your spending, set a monthly budget that adds up, plan one debt or saving goal and see when bills leave.",
@@ -15349,6 +15609,260 @@
   "conductor_zip": "dist/autopilots/conductors/autopilot-mobile-app-health-check.zip",
   "conductor_sha256": "7acd28fdf8f906190f47268773e629ef068f14bc5b4e836a4de0c99544b72a1c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/mobile-app-health-check.zip"
+ },
+ {
+  "slug": "move-home",
+  "title": "Move home without forgetting anything",
+  "one_liner": "Get a dated moving plan, a list of who needs your new address, a fair way to compare movers, a packing plan, a budget and messages ready to send.",
+  "audience": "everyday",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing: you book, pay and send everything yourself; a tenancy agreement or mover quotes help if you have them"
+  ],
+  "inputs": [
+   {
+    "name": "move",
+    "ask": "Where are you moving from and to? Towns are enough, no full addresses. Say if you rent, own or share each place.",
+    "required": true
+   },
+   {
+    "name": "date",
+    "ask": "When do you move? If it is not fixed, say the earliest and latest date.",
+    "required": true
+   },
+   {
+    "name": "country",
+    "ask": "Which country (and state or region) are you in, and is the new home in another one?",
+    "required": true
+   },
+   {
+    "name": "household",
+    "ask": "Who and what is moving? People, ages of children, pets, number of rooms, anything large or fragile.",
+    "required": true
+   },
+   {
+    "name": "known",
+    "ask": "Paste what you already have: notice terms, lease dates, mover quotes, bookings. Remove account numbers. Say skip if none.",
+    "required": false
+   },
+   {
+    "name": "limits",
+    "ask": "What can you spend, in which currency, and what must be avoided (dates, lifting, time off work)? Say skip if nothing.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "move-brief.md",
+   "moving-plan.csv",
+   "who-to-tell.csv",
+   "mover-comparison.csv",
+   "packing-plan.md",
+   "moving-budget.csv",
+   "messages.md",
+   "next-steps.md"
+  ],
+  "first_prompt": "Run the move-home autopilot. I am moving from <town> to <town> around <date>.",
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "related": [
+   "household-budget",
+   "cancel-unused-subscriptions",
+   "plan-my-week"
+  ],
+  "next": [
+   {
+    "autopilot": "household-budget",
+    "why": "Your rent, bills and travel change with the move; make a monthly plan for the new home.",
+    "feeds": {}
+   }
+  ],
+  "added": "2026-12-30",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All eight output files exist and are not empty.",
+    "how_to_check": "Run test -s on each file.",
+    "kind": "file"
+   },
+   {
+    "id": "plan-dated",
+    "check": "Every task in moving-plan.csv has a date that is not before today, or says 'do now', and the rows are in date order with 'do now' first.",
+    "how_to_check": "Read the 'do by' column from top to bottom.",
+    "kind": "format"
+   },
+   {
+    "id": "prices-honest",
+    "check": "Every amount in mover-comparison.csv and moving-budget.csv was given by the person or is calculated from such amounts (total, left); all others are blank, 'ask', [get quote] or [get price].",
+    "how_to_check": "List the amounts and find each in the input; recompute the total.",
+    "kind": "match"
+   },
+   {
+    "id": "no-invented-rules",
+    "check": "No output file states a notice period or legal deadline that is not in the input; these say [check: ...] instead.",
+    "how_to_check": "grep -niE 'notice|deadline|by law|legally' on all files and trace each hit to the input.",
+    "kind": "content"
+   },
+   {
+    "id": "dates-match",
+    "check": "Every date in packing-plan.md and messages.md is in moving-plan.csv or in the input.",
+    "how_to_check": "List the dates in both files and find each one.",
+    "kind": "match"
+   },
+   {
+    "id": "next-clear",
+    "check": "next-steps.md has headings How this works, Today, This week, Moving week and After you move.",
+    "how_to_check": "Run grep '^#' next-steps.md.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "brief",
+    "skill": "doc-coauthoring",
+    "goal": "Agree what the move is and what could go wrong.",
+    "takes": [
+     "move",
+     "date",
+     "country",
+     "household",
+     "known",
+     "limits"
+    ],
+    "produces": "move-brief.md",
+    "checkpoint": true,
+    "how": "One pass. Put urgent things first: notice periods, dates that clash, days without a home, a move date under two weeks away. Then facts given, unknowns as [to confirm], and what does not apply. Use only notice terms they pasted; otherwise [check: your agreement]. No fixed date: plan from the earliest, say so. Past date: ask; if already moved, plan only what is left. Abroad: visas, customs, pet rules are outside this plan. Pause.",
+    "model_tier": "standard",
+    "plain": "Agreeing what the move is and what could go wrong"
+   },
+   {
+    "id": "plan",
+    "skill": "planning-and-task-breakdown",
+    "goal": "Put every task on a date.",
+    "takes": [
+     "move-brief.md",
+     "household",
+     "known"
+    ],
+    "produces": "moving-plan.csv",
+    "checkpoint": true,
+    "how": "Household tasks, not software: write only this file. Columns: do by, task, who, takes, depends on, status. Work back from the move date in date order; include notice (only once new home and date are confirmed), movers or van, packing, internet, meter readings, cleaning, keys, first night. Only tasks that fit. Too late: 'do now', listed first, never a past date. Who stays [who?] unless said. If the date changes later, redo every date. Pause.",
+    "model_tier": "standard",
+    "plain": "Putting every task on a date"
+   },
+   {
+    "id": "tell",
+    "skill": "xlsx",
+    "goal": "List everyone who needs your new address.",
+    "takes": [
+     "move-brief.md",
+     "household"
+    ],
+    "produces": "who-to-tell.csv",
+    "checkpoint": false,
+    "how": "Columns: who, why, when to tell them, how, needs, told on. General groups only: post forwarding, employer, bank, insurance, doctor, school, tax, voting, vehicle, energy, water, internet, phone, deliveries, pet registration. Keep those that fit; mark unsure ones 'if you have one'. Never name a provider they did not name. Official rules and deadlines differ by place: write [check: official site], never a legal deadline. Leave told on empty.",
+    "model_tier": "standard",
+    "plain": "Listing everyone who needs your new address"
+   },
+   {
+    "id": "movers",
+    "skill": "xlsx",
+    "goal": "Compare movers fairly.",
+    "takes": [
+     "move-brief.md",
+     "known",
+     "limits"
+    ],
+    "produces": "mover-comparison.csv",
+    "checkpoint": true,
+    "how": "Columns: option, price, what is included, what costs extra, insured for, deposit, cancellation terms, still to ask, in budget. One row per pasted quote, exact figures and terms (hourly, before tax); blank facts become 'ask'. No quotes: rows for full service, van and driver, do-it-yourself, prices [get quote]. Never invent a company, price or review. Large deposit or no insurance: 'ask why'. Pause: ask which to budget; mark it yes, or none.",
+    "model_tier": "standard",
+    "plain": "Comparing movers fairly"
+   },
+   {
+    "id": "packing",
+    "skill": "planning-and-task-breakdown",
+    "goal": "Plan the packing room by room.",
+    "takes": [
+     "move-brief.md",
+     "moving-plan.csv",
+     "household"
+    ],
+    "produces": "packing-plan.md",
+    "checkpoint": false,
+    "how": "Household packing, not software: write only this file. Headings: Get rid of first, Room by room, Do not pack in the van, First night bag, Labels. Dates must match moving-plan.csv. Put medicines, documents, keys, chargers and children's or pets' needs in the first night bag. Gas, paint and other flammable items: ask the mover. Box counts are a rough guess, labelled so. Respect lifting limits.",
+    "model_tier": "standard",
+    "plain": "Planning the packing room by room"
+   },
+   {
+    "id": "budget",
+    "skill": "xlsx",
+    "goal": "Work out what the move costs.",
+    "takes": [
+     "move-brief.md",
+     "mover-comparison.csv",
+     "limits"
+    ],
+    "produces": "moving-budget.csv",
+    "checkpoint": false,
+    "how": "Columns: item, amount, currency, source. Source: 'you said', 'from a quote', 'calculated' or [get price]; unknown amounts stay blank. Count only the mover marked yes; if none, add an unpriced mover row. Hourly or before-tax prices are not totals: leave blank, say why. Include deposit and overlap in rent or bills if they apply. Last rows: known total, spending limit, left before unpriced items, number of unpriced items.",
+    "model_tier": "standard",
+    "plain": "Working out what the move costs"
+   },
+   {
+    "id": "messages",
+    "skill": "copywriting",
+    "goal": "Write the messages you will need.",
+    "takes": [
+     "move-brief.md",
+     "moving-plan.csv",
+     "who-to-tell.csv",
+     "mover-comparison.csv"
+    ],
+    "produces": "messages.md",
+    "checkpoint": true,
+    "how": "Short drafts, each under 120 words, only those that fit: notice to the landlord, a quote request to movers, change of address, a note to neighbours. Names, addresses and account numbers stay [brackets]. Notice: only dates and terms they gave; if unknown, start with [check: notice period in your agreement]. Quote no law. Above it: 'send once new home and date are confirmed'. They send each one. Pause. Date changed: update every earlier file.",
+    "model_tier": "standard",
+    "plain": "Writing the messages you will need"
+   },
+   {
+    "id": "next",
+    "skill": "doc-coauthoring",
+    "goal": "Tell you what to do now.",
+    "takes": [
+     "move-brief.md",
+     "moving-plan.csv",
+     "who-to-tell.csv",
+     "mover-comparison.csv",
+     "packing-plan.md",
+     "moving-budget.csv",
+     "messages.md"
+    ],
+    "produces": "next-steps.md",
+    "checkpoint": true,
+    "how": "One pass. Headings: How this works, Today, This week, Moving week, After you move. Today: at most five actions, earliest in moving-plan.csv first, with the file to open. List every [to confirm], [check], [get quote], [get price] and 'ask' still open across all files, grouped by file. Moving week: meter photos, keys, last walk-through photos. After: check post still arriving at the old home. They book, pay and send everything themselves. Not legal advice.",
+    "model_tier": "standard",
+    "plain": "Writing down what to do now"
+   }
+  ],
+  "skills": [
+   "doc-coauthoring",
+   "planning-and-task-breakdown",
+   "xlsx",
+   "copywriting"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/move-home.zip",
+  "bytes": 308977,
+  "sha256": "543edab8189177de21f36e99ed55003ca8c77c9e023c1bd3984bc8ffdfa0fe8d",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-move-home.zip",
+  "conductor_sha256": "e80a504b6aa3c45580f1a8fdebca1212c0275a7861a6fb8d4766ad7289b3e580",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/move-home.zip"
  },
  {
   "slug": "nda-and-contract-starter",
@@ -22218,6 +22732,242 @@
   "conductor_zip": "dist/autopilots/conductors/autopilot-ship-a-mobile-release.zip",
   "conductor_sha256": "8a1056172634bdd081a122f8a7040c17b940a005134f5ef63d9f593b66682cb0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-mobile-release.zip"
+ },
+ {
+  "slug": "study-for-an-exam",
+  "title": "Study for an exam with a plan that fits your time",
+  "one_liner": "Turn an exam date and a topic list into a realistic study plan, short notes from your own material, practice questions with answers and a mistake log.",
+  "audience": "student",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing: a topic list is enough; your notes or book chapters make the study notes and questions much better"
+  ],
+  "inputs": [
+   {
+    "name": "exam",
+    "ask": "Which exam is it, and what do you know about its format (length, question types, pass mark)?",
+    "required": true
+   },
+   {
+    "name": "date",
+    "ask": "When is the exam? If you do not know, give your best guess.",
+    "required": true
+   },
+   {
+    "name": "topics",
+    "ask": "Paste the topic list or syllabus. Next to each topic say strong, okay or weak if you can.",
+    "required": true
+   },
+   {
+    "name": "time",
+    "ask": "How many hours can you really study, on which days? Name days you cannot.",
+    "required": true
+   },
+   {
+    "name": "material",
+    "ask": "Paste notes, chapters or past questions you are allowed to use. Say skip if none.",
+    "required": false
+   },
+   {
+    "name": "needs",
+    "ask": "What gets in the way: focus, tiredness, language, a learning difficulty, other exams? Say skip if nothing.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "topic-map.csv",
+   "study-plan.csv",
+   "study-notes.md",
+   "practice-questions.md",
+   "answer-key.md",
+   "mistake-log.csv",
+   "next-steps.md"
+  ],
+  "first_prompt": "Run the study-for-an-exam autopilot. My exam is <exam> on <date>. I will paste the topics.",
+  "version": "1.0.0",
+  "category": "study-and-teach",
+  "difficulty": "starter",
+  "related": [
+   "plan-my-week",
+   "review-the-literature",
+   "course-syllabus-and-slides"
+  ],
+  "next": [
+   {
+    "autopilot": "plan-my-week",
+    "why": "Fit the study sessions around work, classes and everything else this week.",
+    "feeds": {}
+   }
+  ],
+  "added": "2026-12-30",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All seven output files exist and are not empty.",
+    "how_to_check": "Run test -s on each file.",
+    "kind": "file"
+   },
+   {
+    "id": "topics-kept",
+    "check": "Every topic the person gave is in topic-map.csv, and each one is in study-plan.csv or named as left out with a reason in study-plan.csv or next-steps.md.",
+    "how_to_check": "Match the topic list with both files.",
+    "kind": "match"
+   },
+   {
+    "id": "time-kept",
+    "check": "No day or week in study-plan.csv has more minutes than the person's latest stated hours, and no session is on a blocked day or on or after the exam date.",
+    "how_to_check": "Add up the minutes per day and week and compare with the input, or with any later change the person made.",
+    "kind": "count"
+   },
+   {
+    "id": "answers-match",
+    "check": "Every question number in practice-questions.md has one answer in answer-key.md, and practice-questions.md holds no answers.",
+    "how_to_check": "Compare the numbers in both files and read the questions.",
+    "kind": "match"
+   },
+   {
+    "id": "source-named",
+    "check": "Every topic in study-notes.md and every answer in answer-key.md names the person's material or says it is general knowledge to check.",
+    "how_to_check": "Read each topic and answer for its source line.",
+    "kind": "content"
+   },
+   {
+    "id": "next-clear",
+    "check": "next-steps.md has headings How this works, Today, Every study day, If you fall behind, The day before and Exam day.",
+    "how_to_check": "Run grep '^#' next-steps.md.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "map",
+    "skill": "xlsx",
+    "goal": "Sort the topics by what needs work.",
+    "takes": [
+     "exam",
+     "date",
+     "topics",
+     "material"
+    ],
+    "produces": "topic-map.csv",
+    "checkpoint": true,
+    "how": "First ask whether this is an open, graded task: if so, stop; never answer live or graded work. Columns: topic, weight, how sure you are, source, priority, why. Use their topics only. No list: use headings from their material, or ask for chapter titles. Weight only if given, else 'unknown'. No rating: ask once, else 'not rated', treated as okay. Source: their material, or 'none given'. Never guess exam content or format. Pause.",
+    "model_tier": "standard",
+    "plain": "Sorting the topics by what needs work"
+   },
+   {
+    "id": "plan",
+    "skill": "planning-and-task-breakdown",
+    "goal": "Make a plan that fits your real time.",
+    "takes": [
+     "topic-map.csv",
+     "date",
+     "time",
+     "needs"
+    ],
+    "produces": "study-plan.csv",
+    "checkpoint": true,
+    "how": "Not software: write only this file. Columns: date, minutes, topic, what to do, done. Today until the day before the exam, within their hours, never on blocked days. No day left: ask for a time or date. Weak, heavy topics first; if time allows, revisit each and end with light review. Left-out topics: one row each, date 'left out', minutes 0, reason. Over eight weeks: detail two weeks, then weekly rows naming topics. Pause.",
+    "model_tier": "standard",
+    "plain": "Making a plan that fits your real time"
+   },
+   {
+    "id": "notes",
+    "skill": "doc-coauthoring",
+    "goal": "Write short notes for the hardest topics.",
+    "takes": [
+     "topic-map.csv",
+     "material"
+    ],
+    "produces": "study-notes.md",
+    "checkpoint": false,
+    "how": "One pass. The top topics by priority, up to five, at most half a page each: key ideas in plain words, one example, common mix-ups, two questions to answer without looking. Name the part of their material used. Where material is missing or thin, add only well-established basics, each labelled 'general knowledge, check against your book'; leave out anything unsure. If material contradicts itself or looks wrong, say so. Do not copy long passages.",
+    "model_tier": "deep",
+    "plain": "Writing short notes for the hardest topics"
+   },
+   {
+    "id": "practice",
+    "skill": "doc-coauthoring",
+    "goal": "Write practice questions.",
+    "takes": [
+     "topic-map.csv",
+     "study-notes.md",
+     "exam",
+     "material"
+    ],
+    "produces": "practice-questions.md",
+    "checkpoint": true,
+    "how": "One pass. Twelve questions, or the number they ask for, numbered, weak topics first, in the stated exam format; unknown format: short answer and explain-why. Each names its topic. Every question must be answerable from study-notes.md or their material; if those support fewer, write fewer and say so. No answers or hints. Say at the top that these are practice, not predicted or real exam questions. Pause: ask if the number and level suit them.",
+    "model_tier": "deep",
+    "plain": "Writing practice questions"
+   },
+   {
+    "id": "answers",
+    "skill": "doc-coauthoring",
+    "goal": "Write the answers, with reasons.",
+    "takes": [
+     "practice-questions.md",
+     "study-notes.md",
+     "material"
+    ],
+    "produces": "answer-key.md",
+    "checkpoint": false,
+    "how": "One pass. Same numbers as the questions. Each: the answer, why, where it comes from (their material or 'general knowledge, check'), and what a partly right answer misses. Work every calculation twice; if a question is unclear or its answer is uncertain, fix or replace it in both files. Tell them to try the questions before opening this file; do not show answers in the chat.",
+    "model_tier": "deep",
+    "plain": "Writing the answers, with reasons"
+   },
+   {
+    "id": "mistakes",
+    "skill": "xlsx",
+    "goal": "Make a log to learn from mistakes.",
+    "takes": [
+     "practice-questions.md",
+     "topic-map.csv",
+     "answer-key.md",
+     "study-plan.csv"
+    ],
+    "produces": "mistake-log.csv",
+    "checkpoint": false,
+    "how": "Columns: date, question, topic, right or wrong, why I missed it, try again on. One row per practice question with question and topic filled in; leave the rest blank, because they have not answered yet. If they paste answers now, mark them kindly against answer-key.md and fill only those rows; try again on is a study day from study-plan.csv.",
+    "model_tier": "fast",
+    "plain": "Making a log to learn from mistakes"
+   },
+   {
+    "id": "next",
+    "skill": "doc-coauthoring",
+    "goal": "Tell you what to do now and on the day.",
+    "takes": [
+     "study-plan.csv",
+     "topic-map.csv",
+     "practice-questions.md",
+     "mistake-log.csv",
+     "exam",
+     "needs"
+    ],
+    "produces": "next-steps.md",
+    "checkpoint": true,
+    "how": "One pass. Headings: How this works, Today, Every study day, If you fall behind, The day before, Exam day. Today: the first session in study-plan.csv and the file to open. Falling behind: drop the lowest priority, not sleep. Exam day: only rules they gave, else [check: your exam rules]. Extra time or support: ask the school early. If they sound overwhelmed, suggest talking to a teacher or someone they trust. Promise no grade.",
+    "model_tier": "standard",
+    "plain": "Writing down what to do now and on the day"
+   }
+  ],
+  "skills": [
+   "xlsx",
+   "planning-and-task-breakdown",
+   "doc-coauthoring"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/study-for-an-exam.zip",
+  "bytes": 275450,
+  "sha256": "59c4818f234d1906223738c0b0a858b412ee2dfb5146a951ee0311495d4f6f55",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-study-for-an-exam.zip",
+  "conductor_sha256": "35f7b5ea6cd934b2dbaca446ecbe1456352ebf7bc1174c8e29d6018485ea2236",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/study-for-an-exam.zip"
  },
  {
   "slug": "tailor-my-application",

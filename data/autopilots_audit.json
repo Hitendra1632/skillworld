@@ -1,7 +1,7 @@
 {
- "autopilots": 107,
+ "autopilots": 110,
  "errors": 0,
- "warnings": 257,
+ "warnings": 260,
  "findings": [
   {
    "level": "WARN",
@@ -587,6 +587,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "home-insurance-claim",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "household-budget",
    "code": "long-how",
    "message": "step budget: how-note is 109 words (over 80)"
@@ -956,6 +962,12 @@
    "autopilot": "mobile-app-health-check",
    "code": "long-how",
    "message": "step fix: how-note is 107 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "move-home",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -1376,6 +1388,12 @@
    "autopilot": "ship-a-mobile-release",
    "code": "long-how",
    "message": "step release: how-note is 124 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "study-for-an-exam",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",

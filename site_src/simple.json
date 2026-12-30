@@ -9159,6 +9159,279 @@
     "Learn from reviews",
     "So the problem that keeps coming back gets fixed."
    ]
+  },
+  "move-home": {
+   "card": "Move home",
+   "pic": "ticks",
+   "ask": "Help me move home",
+   "questions": [
+    [
+     "move",
+     "Where are you moving from and to?"
+    ],
+    [
+     "date",
+     "When do you move?"
+    ],
+    [
+     "country",
+     "Which country are you in?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "plan"
+     ],
+     "Puts every task on a date"
+    ],
+    [
+     [
+      "tell"
+     ],
+     "Lists who needs your new address"
+    ],
+    [
+     [
+      "movers",
+      "packing"
+     ],
+     "Compares movers and plans the packing"
+    ],
+    [
+     [
+      "budget"
+     ],
+     "Works out what it costs"
+    ],
+    [
+     [
+      "messages"
+     ],
+     "Writes the messages you will need"
+    ]
+   ],
+   "checks": [
+    [
+     "plan-dated",
+     "Does every task have a date?"
+    ],
+    [
+     "prices-honest",
+     "Is every price one you gave?"
+    ],
+    [
+     "no-invented-rules",
+     "Does it avoid made-up notice rules?"
+    ]
+   ],
+   "gets": [
+    [
+     "moving-plan.csv",
+     "cal",
+     "A dated moving plan"
+    ],
+    [
+     "who-to-tell.csv",
+     "list",
+     "Who needs your new address"
+    ],
+    [
+     "packing-plan.md",
+     "check",
+     "A packing plan"
+    ],
+    [
+     "messages.md",
+     "letter",
+     "Messages to send"
+    ]
+   ],
+   "next": [
+    "household-budget",
+    "Sort out my money",
+    "Because your bills change with the move."
+   ]
+  },
+  "study-for-an-exam": {
+   "card": "Study for an exam",
+   "pic": "cap",
+   "ask": "Help me study for an exam",
+   "questions": [
+    [
+     "exam",
+     "Which exam is it?"
+    ],
+    [
+     "date",
+     "When is it?"
+    ],
+    [
+     "topics",
+     "Which topics are in it?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "map"
+     ],
+     "Sorts the topics by what needs work"
+    ],
+    [
+     [
+      "plan"
+     ],
+     "Makes a plan that fits your time"
+    ],
+    [
+     [
+      "notes"
+     ],
+     "Writes short notes for the hardest topics"
+    ],
+    [
+     [
+      "practice",
+      "answers"
+     ],
+     "Writes practice questions and answers"
+    ]
+   ],
+   "checks": [
+    [
+     "topics-kept",
+     "Is every topic in the plan, or named as left out?"
+    ],
+    [
+     "time-kept",
+     "Does it fit the hours you have?"
+    ],
+    [
+     "answers-match",
+     "Does every question have an answer?"
+    ]
+   ],
+   "gets": [
+    [
+     "study-plan.csv",
+     "cal",
+     "A study plan"
+    ],
+    [
+     "study-notes.md",
+     "doc",
+     "Short notes"
+    ],
+    [
+     "practice-questions.md",
+     "list",
+     "Practice questions"
+    ],
+    [
+     "answer-key.md",
+     "check",
+     "Answers with reasons"
+    ]
+   ],
+   "next": [
+    "plan-my-week",
+    "Plan my busy week",
+    "So studying fits around everything else."
+   ]
+  },
+  "home-insurance-claim": {
+   "card": "Claim on my home insurance",
+   "pic": "shield",
+   "ask": "Help me make a home insurance claim",
+   "questions": [
+    [
+     "event",
+     "What happened, and is everyone safe?"
+    ],
+    [
+     "country",
+     "Which country is the home in?"
+    ],
+    [
+     "items",
+     "What was damaged, lost or taken?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "facts"
+     ],
+     "Puts the facts in order"
+    ],
+    [
+     [
+      "policy"
+     ],
+     "Finds what your policy says"
+    ],
+    [
+     [
+      "items",
+      "proof"
+     ],
+     "Lists what was lost and the proof"
+    ],
+    [
+     [
+      "claim"
+     ],
+     "Writes the claim"
+    ],
+    [
+     [
+      "offer"
+     ],
+     "Helps you check the offer"
+    ]
+   ],
+   "checks": [
+    [
+     "values-traced",
+     "Is every price one you gave?"
+    ],
+    [
+     "policy-quoted",
+     "Are the policy words exact?"
+    ],
+    [
+     "proof-real",
+     "Does it list only proof you have?"
+    ]
+   ],
+   "gets": [
+    [
+     "claim-letter.md",
+     "letter",
+     "A claim to send"
+    ],
+    [
+     "loss-list.csv",
+     "sheet",
+     "What was damaged or lost"
+    ],
+    [
+     "proof-list.csv",
+     "list",
+     "Your proof, and what is missing"
+    ],
+    [
+     "offer-check.md",
+     "check",
+     "How to check the offer"
+    ]
+   ],
+   "next": [
+    "dispute-a-bill",
+    "Dispute a bill",
+    "If they refuse or pay too little."
+   ]
   }
  },
  "goals": {
@@ -10367,6 +10640,26 @@
    ],
    "bug-to-fix-with-tests": [
     "fix a bug"
+   ],
+   "move-home": [
+    "moving house",
+    "change my address",
+    "new flat",
+    "packing",
+    "movers"
+   ],
+   "study-for-an-exam": [
+    "revision",
+    "revise for a test",
+    "study plan",
+    "exam prep"
+   ],
+   "home-insurance-claim": [
+    "insurance claim",
+    "water damage",
+    "burst pipe",
+    "burglary",
+    "storm damage"
    ]
   }
  }
