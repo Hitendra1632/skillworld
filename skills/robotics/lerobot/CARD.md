@@ -6,7 +6,7 @@
 - **You get:** Step-by-step setup, recording, training and deployment help.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 74.8/100
+- **Score:** 74.9/100
 
 **Try this in Claude:**
 

@@ -28,7 +28,7 @@ text = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).
 
 class Wording(unittest.TestCase):
     def test_every_line_names_a_real_part_of_its_job(self):
-        self.assertEqual([p for s, w in ALL.items() for p in HP.problems(s, w, JOBS[s])], [])
+        self.assertEqual([p for s, w in ALL.items() for p in HP.problems(s, w, JOBS[s], JOBS)], [])
         cards = [w["card"] for w in ALL.values()]
         self.assertEqual(len(cards), len(set(cards)), "two jobs share a card name")
         for s, w in ALL.items(): self.assertTrue(2 <= len(w["work"]) <= 5, s)
@@ -40,11 +40,20 @@ class Wording(unittest.TestCase):
             r = copy.deepcopy(JOBS[s]); change(r)
             self.assertTrue(HP.problems(s, ALL[s], r))
 
+    def test_a_next_job_that_was_not_built_today_is_left_out(self):
+        """On 2026-12-29 four jobs were dropped for a day and the whole site stopped, because other jobs pointed at them."""
+        s, r = next((s, r) for s, r in JOBS.items() if r.get("next") and HP.next_job(r, JOBS)); lost = r["next"][0]["autopilot"]
+        self.assertIsNone(HP.next_job(r, set(JOBS) - {lost}))
+        self.assertEqual(HP.problems(s, dict(ALL[s], next=None), r, set(JOBS) - {lost}), [])
+        gone = copy.deepcopy(r); gone["next"][0]["autopilot"] = "left-today"; w = HP.all_words([gone])[s]
+        self.assertIsNone(w["next"])
+        for page in (HP.job_box(gone, w, "Work", ALL, "../../"), HP.start_to_end(gone, w, "../../")): self.assertNotIn("left-today", page)
+
     def test_a_new_job_still_gets_a_true_and_plain_page(self):
         """The daily routine adds jobs by itself: wording nobody wrote yet must not stop the site."""
         self.assertEqual(HP.all_words([dict(JOBS["find-a-job"], slug="brand-new")])["brand-new"]["unworded"], True)
         for s, r in JOBS.items():
-            w = HP.fallback(r); self.assertEqual(HP.problems(s, w, r), [], s)
+            w = HP.fallback(r); self.assertEqual(HP.problems(s, w, r, JOBS), [], s)
             said = " ".join([w["card"]] + [x[1] for k in ("questions", "work", "checks") for x in w[k]] + [g[2] for g in w["gets"]] + (w["next"] or ["", ""])[1:])
             self.assertEqual(SP.plain_words(html.escape(said), new=True), [], s)
 
@@ -80,7 +89,7 @@ class Built(unittest.TestCase):
             self.assertIn(r["category"], next(g for g in J("site_src", "world.json")["groups"] if g["id"] == group)["categories"], s)
             self.assertEqual(takes.replace("about ", ""), re.sub(r"\bmin\b", "minutes", r["time_estimate"]), s)
             self.assertEqual(ask, HP.first_question(r), s)
-            self.assertEqual(nxt, r["next"][0]["autopilot"] if r.get("next") else "", s)
+            self.assertEqual(nxt, (HP.next_job(r, JOBS) or {}).get("autopilot", ""), s)
         box = text(self.h.split('id="job"')[1].split("</section>")[0]); w = ALL[HP.FIRST_JOB]
         for line in [w["card"], *[n for _, _, n in w["gets"]], text(HP.first_question(JOBS[HP.FIRST_JOB])), "Copy the words", "They hold every step", "Open ChatGPT", "Open Claude", "Open Gemini", "More about this job"]: self.assertIn(line, box)
 
@@ -207,7 +216,7 @@ class OtherPages(unittest.TestCase):
             box = h.split('id="job"')[1].split("</section>")[0]; b = text(box)
             self.assertEqual(text(re.search(r"<h1>(.*?)</h1>", h).group(1)), w["card"], s); self.assertEqual(len(re.findall(r"<h1[ >]", h)), 1, s)
             for line in (HP.takes(r), text(HP.first_question(r)), "Start it now", "Copy the words", "Open ChatGPT", "Open Claude", "Open Gemini"): self.assertIn(line, b, s)
-            if r.get("next"): self.assertIn(f'A good next job: <a href="../../autopilots/{r["next"][0]["autopilot"]}/"', box, s)
+            if HP.next_job(r, JOBS): self.assertIn(f'A good next job: <a href="../../autopilots/{r["next"][0]["autopilot"]}/"', box, s)
             g = next(g for g in J("site_src", "world.json")["groups"] if r["category"] in g["categories"])
             self.assertIn(f'href="../../jobs/#g-{g["id"]}"', h, s); self.assertIn(f'id="g-{g["id"]}"', rd("site", "jobs", "index.html"))
             order = [h.index(x) for x in ('id="job"', 'id="example"', 'See every step', 'Which AI it works on', 'Keep it for next time</summary>')] if "Keep it for next time</summary>" in h else [0]

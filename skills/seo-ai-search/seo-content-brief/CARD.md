@@ -6,7 +6,7 @@
 - **You get:** A brief with sections, word counts and keyword placement.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 89.1/100
+- **Score:** 89.2/100
 
 **Try this in Claude:**
 

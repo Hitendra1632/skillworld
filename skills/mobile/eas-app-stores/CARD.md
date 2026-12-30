@@ -6,7 +6,7 @@
 - **You get:** A release setup, a build and a submission to the track you chose.
 - **Needs:** a terminal, an Expo account, store developer accounts
 - **Level:** engineer
-- **Score:** 79.6/100
+- **Score:** 79.7/100
 
 **Try this in Claude:**
 

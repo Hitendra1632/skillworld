@@ -6,7 +6,7 @@
 - **You get:** A sitemap review or a new sitemap file.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 87.9/100
+- **Score:** 88.0/100
 
 **Try this in Claude:**
 

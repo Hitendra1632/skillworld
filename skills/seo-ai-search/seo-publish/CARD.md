@@ -6,7 +6,7 @@
 - **You get:** Checked post file placed where your site expects it.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 86.9/100
+- **Score:** 87.0/100
 
 **Try this in Claude:**
 

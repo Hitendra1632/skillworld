@@ -6,7 +6,7 @@
 - **You get:** Root causes and a list of changes with owners.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 72.8/100
+- **Score:** 72.7/100
 
 **Try this in Claude:**
 

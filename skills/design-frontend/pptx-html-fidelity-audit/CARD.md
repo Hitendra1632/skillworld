@@ -6,7 +6,7 @@
 - **You get:** A corrected PowerPoint matching the original slides.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 87.8/100
+- **Score:** 87.9/100
 
 **Try this in Claude:**
 

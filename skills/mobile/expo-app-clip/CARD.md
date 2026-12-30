@@ -6,7 +6,7 @@
 - **You get:** App Clip setup in your project.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 82.0/100
+- **Score:** 82.1/100
 
 **Try this in Claude:**
 

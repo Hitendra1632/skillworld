@@ -6,7 +6,7 @@
 - **You get:** An audit with fixes for clarity and citability.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 92.9/100
+- **Score:** 93.0/100
 
 **Try this in Claude:**
 

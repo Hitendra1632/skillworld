@@ -95,12 +95,12 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - canary: Watches a site after launch and flags problems. By garrytan (MIT). `skills/devops-cloud/canary`
 - ci-cd-and-automation: Sets up automated build, test and deploy pipelines. By addyosmani (MIT). `skills/devops-cloud/ci-cd-and-automation`
 - cli-developer: Helps you design and build command-line tools people find easy to use. By Jeffallan (MIT). `skills/devops-cloud/cli-developer`
+- cloud-architect: Designs cloud architectures, creates migration plans, generates cost optimization recommendations, and… By Jeffallan (MIT). `skills/devops-cloud/cloud-architect`
 - cost-optimization: Finds ways to cut cloud bills on AWS, Azure, Google Cloud and Oracle Cloud. By wshobson (MIT). `skills/devops-cloud/cost-optimization`
 - deployment-pipeline-design: Designs multi-stage deployment pipelines with approvals and safe rollouts. By wshobson (MIT). `skills/devops-cloud/deployment-pipeline-design`
 - hybrid-cloud-networking: Plans secure links between company data centers and cloud platforms. By wshobson (MIT). `skills/devops-cloud/hybrid-cloud-networking`
 - incident-runbook-templates: Writes step-by-step runbooks for handling outages and incidents. By wshobson (MIT). `skills/devops-cloud/incident-runbook-templates`
 - kubernetes-patterns: Helps write and debug Kubernetes setups for production apps. By affaan-m (MIT). `skills/devops-cloud/kubernetes-patterns`
-- land-and-deploy: Merges and deploys your code changes to production. By garrytan (MIT). `skills/devops-cloud/land-and-deploy`
 - observability-and-instrumentation: Adds logging, metrics and alerts so you can see how your app behaves. By addyosmani (MIT). `skills/devops-cloud/observability-and-instrumentation`
 - postmortem-writing: Writes blameless postmortems after incidents with causes and action items. By wshobson (MIT). `skills/devops-cloud/postmortem-writing`
 - python-observability: Adds logging, metrics and tracing to Python apps. By wshobson (MIT). `skills/devops-cloud/python-observability`

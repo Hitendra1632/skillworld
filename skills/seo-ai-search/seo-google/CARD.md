@@ -6,7 +6,7 @@
 - **You get:** Google search and speed data with analysis.
 - **Needs:** a connected app: Google Search Console
 - **Level:** intermediate
-- **Score:** 86.5/100
+- **Score:** 86.6/100
 
 **Try this in Claude:**
 

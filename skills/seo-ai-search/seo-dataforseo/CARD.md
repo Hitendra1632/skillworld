@@ -6,7 +6,7 @@
 - **You get:** Live SEO data summarized for you.
 - **Needs:** a connected app: DataForSEO
 - **Level:** intermediate
-- **Score:** 91.3/100
+- **Score:** 91.4/100
 
 **Try this in Claude:**
 

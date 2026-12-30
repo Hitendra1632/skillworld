@@ -22,7 +22,13 @@ AIS = [("claude", "Claude", "claude"), ("chatgpt", "ChatGPT", ""), ("gemini", "G
 minutes = lambda t: re.sub(r"\bmin\b", "minutes", t).replace("then a weekly loop", "then a little each week")
 
 
-def problems(slug, w, r):
+def next_job(r, have=None):
+    """The job's first "next", or None. have = the jobs that were built today: a next job can be missing on a day one of its parts left."""
+    n = (r.get("next") or [None])[0]
+    return n if n and (have is None or n["autopilot"] in have) else None
+
+
+def problems(slug, w, r, have=None):
     """Where the plain wording no longer matches the job's own file."""
     out = []
     if [q[0] for q in w["questions"]] != [i["name"] for i in r["inputs"][:3]]: out.append("questions are not the job's first three")
@@ -32,7 +38,7 @@ def problems(slug, w, r):
     if firsts != sorted(firsts): out.append("work is not in the job's order")
     if [c for c, _ in w["checks"] if c not in {d["id"] for d in r["done_when"]}] or len(w["checks"]) != 3: out.append("checks do not match")
     if [f for f, _, _ in w["gets"] if f not in r["outputs"]]: out.append("gets names a file the job does not make")
-    nxt = (r.get("next") or [None])[0]
+    nxt = next_job(r, have)
     if bool(nxt) != bool(w["next"]) or (nxt and nxt["autopilot"] != w["next"][0]): out.append("the next job does not match")
     return [f"{slug}: {p}" for p in out]
 
@@ -51,13 +57,12 @@ def tame(t):
     return t
 
 
-def fallback(r):
+def fallback(r, have=None):
     """Wording taken from the job's own file, for a new job nobody has worded yet or one that changed. True, only less polished."""
     one = lambda t: tame(re.split(r"(?<=[.?!]) ", BP.neutral(t).strip())[0])
     steps = r["steps"]; pick = steps if len(steps) <= 5 else [steps[round(i * (len(steps) - 1) / 4)] for i in range(5)]
     name = lambda f: tame(f.strip("/").rsplit(".", 1)[0].replace("-", " ").replace("_", " ").capitalize())
-    nxt = (r.get("next") or [None])[0]
-    titles = {x["slug"]: x["title"] for x in J("data/autopilots.json")}; done = J("site_src/simple.json")["words"]
+    titles = {x["slug"]: x["title"] for x in J("data/autopilots.json")}; nxt = next_job(r, titles if have is None else have); done = J("site_src/simple.json")["words"]
     return dict(card=tame(r["title"]), pic="ticks", ask="Help me with this", questions=[[i["name"], one(i["ask"])] for i in r["inputs"][:3]], work=[[[s["id"]], tame(s["plain"])] for s in pick],
                 checks=[[c["id"], one(c["check"])] for c in r["done_when"][:3]], gets=[[f, "sheet" if f.endswith((".csv", ".xlsx")) else "doc", name(f)] for f in r["outputs"][:4]],
                 next=[nxt["autopilot"], done.get(nxt["autopilot"], {}).get("card") or tame(titles[nxt["autopilot"]]), one(nxt["why"])] if nxt else None, asks_first=True, unworded=True)
@@ -67,11 +72,13 @@ _WORDS = {}
 
 
 def all_words(jobs=None):
-    """{slug: wording}. Hand-written wording is used only while it still matches the job's file."""
+    """{slug: wording}. Hand-written wording is used only while it still matches the job's file. A next job that was not built today is left out."""
     if jobs is None and _WORDS: return _WORDS
-    mine = J("site_src/simple.json")["words"]; out = {}
-    for r in jobs if jobs is not None else J("data/autopilots.json"):
-        s = r["slug"]; out[s] = mine[s] if s in mine and not problems(s, mine[s], r) else fallback(r)
+    built = J("data/autopilots.json"); mine = J("site_src/simple.json")["words"]; out = {}
+    have = {r["slug"] for r in (built if jobs is None else built + list(jobs))}
+    for r in built if jobs is None else jobs:
+        s = r["slug"]; w = mine[s] if s in mine and not problems(s, mine[s], r) else fallback(r, have)
+        out[s] = dict(w, next=None) if w["next"] and w["next"][0] not in have else w
     if jobs is None: _WORDS.update(out)
     return out
 

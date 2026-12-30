@@ -6,7 +6,7 @@
 - **You get:** A clear approval request with the motion's numbers before anything moves.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 72.8/100
+- **Score:** 72.9/100
 
 **Try this in Claude:**
 

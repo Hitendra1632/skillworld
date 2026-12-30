@@ -10,4 +10,4 @@ Rank 29 in Design & Frontend. Beat 1 similar skill(s).
 
 Also considered:
 
-- design-consultation (nexu-io/open-design) — 58.9
+- design-consultation (nexu-io/open-design) — 59.0

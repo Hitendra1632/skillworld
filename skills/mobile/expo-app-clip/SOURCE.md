@@ -4,6 +4,6 @@ Vendored by skillworld from **[expo/skills](https://github.com/expo/skills/tree/
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **82.0** | 11.6/25 | 10.0/10 | 15/15 | 28.4/30 | 15/15 | 2/5 |
+| **82.1** | 11.7/25 | 10.0/10 | 15/15 | 28.4/30 | 15/15 | 2/5 |
 
 Rank 13 in Mobile Development. Beat 0 similar skill(s).

@@ -6,7 +6,7 @@
 - **You get:** A packaged animated pet spritesheet with previews.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 87.8/100
+- **Score:** 87.9/100
 
 **Try this in Claude:**
 

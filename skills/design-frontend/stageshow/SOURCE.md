@@ -4,6 +4,6 @@ Vendored by skillworld from **[benjitaylor/skills](https://github.com/benjitaylo
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **82.8** | 11.9/25 | 8.9/10 | 15/15 | 30/30 | 15/15 | 2/5 |
+| **82.7** | 11.9/25 | 8.8/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
-Rank 90 in Design & Frontend. Beat 0 similar skill(s).
+Rank 92 in Design & Frontend. Beat 0 similar skill(s).

@@ -4,6 +4,6 @@ Vendored by skillworld from **[JuliusBrussee/caveman](https://github.com/JuliusB
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **88.3** | 21.9/25 | 10.0/10 | 15/15 | 22.4/30 | 15/15 | 4/5 |
+| **88.4** | 22.0/25 | 10.0/10 | 15/15 | 22.4/30 | 15/15 | 4/5 |
 
 Rank 9 in Productivity & Knowledge. Beat 0 similar skill(s).

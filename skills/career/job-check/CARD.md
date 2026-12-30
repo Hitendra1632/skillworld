@@ -6,7 +6,7 @@
 - **You get:** Keep, look closer or drop, with reasons.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 45.8/100
+- **Score:** 45.7/100
 
 **Try this in Claude:**
 

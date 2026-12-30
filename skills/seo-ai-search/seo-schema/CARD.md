@@ -6,7 +6,7 @@
 - **You get:** Structured data markup for the page.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 88.9/100
+- **Score:** 89.0/100
 
 **Try this in Claude:**
 

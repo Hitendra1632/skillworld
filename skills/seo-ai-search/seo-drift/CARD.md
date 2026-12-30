@@ -6,7 +6,7 @@
 - **You get:** A saved baseline and a report of what changed.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 88.9/100
+- **Score:** 89.0/100
 
 **Try this in Claude:**
 

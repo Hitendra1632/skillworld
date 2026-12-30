@@ -6,7 +6,7 @@
 - **You get:** A still picture or a looping demo built in React and CSS.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 82.8/100
+- **Score:** 82.7/100
 
 **Try this in Claude:**
 

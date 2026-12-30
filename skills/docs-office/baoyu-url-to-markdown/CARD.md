@@ -6,7 +6,7 @@
 - **You get:** A clean markdown copy of the page.
 - **Needs:** terminal
 - **Level:** engineer
-- **Score:** 83.7/100
+- **Score:** 83.6/100
 
 **Try this in Claude:**
 

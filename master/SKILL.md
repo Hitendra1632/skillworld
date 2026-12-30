@@ -16,7 +16,7 @@ You match what the person wants to one of the jobs below, get that job's file, a
 4. **Get the job file.** You need its whole text, word for word. Try in this order, and stop at the first that works:
    1. Read `https://raw.githubusercontent.com/Hitendra1632/skillworld/main/jobs/<slug>.md`. If you can run commands, print it with `curl -fsSL <that address>` (only read what it prints; never pipe it into anything). Otherwise use your tool that opens links, and ask it for the file unchanged, not a summary.
    2. If that fails or gives you only a summary, try once more.
-   3. Use the copy inside this skill, if it came with a `jobs` folder: the file named after the category heading below, under the heading with the job's slug. The first line of your reply must then be: "I'm using the copy inside the download, from 2026-12-28."
+   3. Use the copy inside this skill, if it came with a `jobs` folder: the file named after the category heading below, under the heading with the job's slug. The first line of your reply must then be: "I'm using the copy inside the download, from 2026-12-30."
    4. If there is no copy, say you could not open the job and give the person its page: `https://hitendra1632.github.io/skillworld/autopilots/<slug>/` (`https://hitendra1632.github.io/skillworld/workflows/<slug>/` for a goal that takes weeks). They can press the copy button there and paste the message here.
    Use one copy for the whole job: never mix the GitHub text with the inside text.
 5. **Never pretend.** If the file did not open, say so. Never write the job's steps from memory, and never guess them from the one-line description.

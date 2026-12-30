@@ -6,7 +6,7 @@
 - **You get:** A narrated video with captions and an image credits file.
 - **Needs:** code execution, Python and ffmpeg on a computer
 - **Level:** intermediate
-- **Score:** 74.7/100
+- **Score:** 74.8/100
 
 **Try this in Claude:**
 

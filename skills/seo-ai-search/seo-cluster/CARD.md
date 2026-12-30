@@ -6,7 +6,7 @@
 - **You get:** Keyword clusters and a content structure with internal links.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 88.9/100
+- **Score:** 89.0/100
 
 **Try this in Claude:**
 

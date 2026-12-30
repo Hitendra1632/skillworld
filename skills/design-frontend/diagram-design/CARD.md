@@ -6,7 +6,7 @@
 - **You get:** A styled diagram in the type you choose.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 89.6/100
+- **Score:** 89.7/100
 
 **Try this in Claude:**
 

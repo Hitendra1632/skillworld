@@ -10,6 +10,6 @@ Rank 2 in SEO & AI Search. Beat 3 similar skill(s).
 
 Also considered:
 
-- seo-programmatic (AgriciDaniel/claude-seo) — 83.9
+- seo-programmatic (AgriciDaniel/claude-seo) — 84.0
 - programmatic-seo (davila7/claude-code-templates) — 76.0
-- programmatic-seo (alirezarezvani/claude-skills) — 82.6
+- programmatic-seo (alirezarezvani/claude-skills) — 82.5

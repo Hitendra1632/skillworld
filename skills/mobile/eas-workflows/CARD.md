@@ -6,7 +6,7 @@
 - **You get:** An EAS workflow file.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 80.6/100
+- **Score:** 80.7/100
 
 **Try this in Claude:**
 

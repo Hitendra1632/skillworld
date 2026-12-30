@@ -6,7 +6,7 @@
 - **You get:** Findings, what is still unknown and a short list of fixes
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 89.4/100
+- **Score:** 89.5/100
 
 **Try this in Claude:**
 

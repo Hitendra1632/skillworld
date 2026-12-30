@@ -681,7 +681,8 @@
    "code execution"
   ],
   "level": "engineer",
-  "source_hash": "10ba3c1d75c9decbdfa08279ba9fee6e0262750475411b0b8130e84e6f7d4736"
+  "source_hash": "10ba3c1d75c9decbdfa08279ba9fee6e0262750475411b0b8130e84e6f7d4736",
+  "stale": true
  },
  {
   "name": "algorithmic-art",
@@ -802,7 +803,8 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "d4cd6d7da6a888deb4718b69ae5223dbce2721b6b69c6f2810f523890235864b"
+  "source_hash": "d4cd6d7da6a888deb4718b69ae5223dbce2721b6b69c6f2810f523890235864b",
+  "stale": true
  },
  {
   "name": "theme-factory",
@@ -994,7 +996,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "e4d19b7f5f95fd156530b9e6f6a3d5b9328f47d8a476ab04ce8fe425e4a923f5"
+  "source_hash": "e4d19b7f5f95fd156530b9e6f6a3d5b9328f47d8a476ab04ce8fe425e4a923f5",
+  "stale": true
  },
  {
   "name": "interaction-design",
@@ -1102,7 +1105,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "4258e51435b3c3db19450a83930ae38dc5e868bcc145f8ed1fff6baa52980a6a"
+  "source_hash": "4258e51435b3c3db19450a83930ae38dc5e868bcc145f8ed1fff6baa52980a6a",
+  "stale": true
  },
  {
   "name": "cost-optimization",
@@ -1162,19 +1166,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "cadc3b536dd95a64891b654e1b1b86adfd261d316bd0f60c599f495aaaf6ad88"
- },
- {
-  "name": "land-and-deploy",
-  "one_liner": "Merges and deploys your code changes to production.",
-  "who_its_for": "Developers shipping code",
-  "try_this": "Land my PR and deploy it.",
-  "you_get": "A merged and deployed change with verification.",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "f2a5891be050001d7579f4ca677e546771474deb28c354c8072b9b284fddced1"
+  "source_hash": "cadc3b536dd95a64891b654e1b1b86adfd261d316bd0f60c599f495aaaf6ad88",
+  "stale": true
  },
  {
   "name": "setup-deploy",
@@ -1186,7 +1179,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "63d6e0cb61dfa73e61ca9a3ddcae7cd6351089c5b288c3efa5193cc2959d40ce"
+  "source_hash": "63d6e0cb61dfa73e61ca9a3ddcae7cd6351089c5b288c3efa5193cc2959d40ce",
+  "stale": true
  },
  {
   "name": "kubernetes-patterns",
@@ -1247,6 +1241,19 @@
   ],
   "level": "engineer",
   "source_hash": "af8e4b67197d6ee0955cfa1ab26f33c3497c966c02b9ec01777b6dce44ad2421"
+ },
+ {
+  "name": "cloud-architect",
+  "one_liner": "Designs cloud architectures, creates migration plans, generates cost optimization recommendations, and produces disaster recovery strategies…",
+  "who_its_for": "See the description",
+  "try_this": "Use the cloud-architect skill to help me with: <your task>",
+  "you_get": "See the skill's description for what it produces.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "25180d324dcb07b96755049662bca4e544e932078b021f738e7c5ed0e8ba7c64",
+  "auto": true
  },
  {
   "name": "terraform-engineer",
@@ -1475,7 +1482,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "1d3cf0730acb9d03f924689c9cde5f4f1afdc3d05cc6153a5e318299f8aa8db4"
+  "source_hash": "1d3cf0730acb9d03f924689c9cde5f4f1afdc3d05cc6153a5e318299f8aa8db4",
+  "stale": true
  },
  {
   "name": "doubt-driven-development",
@@ -1583,7 +1591,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "d0828c321be248912c0475b596b2270b6cdbb5d6c06988e54f8639e3033f34cf"
+  "source_hash": "d0828c321be248912c0475b596b2270b6cdbb5d6c06988e54f8639e3033f34cf",
+  "stale": true
  },
  {
   "name": "idea-refine",
@@ -1776,7 +1785,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "e13b433345e6bf425c3625442ac1b3507b371c18d7ea3e3db822da7a7f742a29"
+  "source_hash": "e13b433345e6bf425c3625442ac1b3507b371c18d7ea3e3db822da7a7f742a29",
+  "stale": true
  },
  {
   "name": "deprecation-and-migration",
@@ -1912,18 +1922,6 @@
   "source_hash": "7ca7b5324a096ad1d9cbeaf72e644466c0b3550a1a9bad770b304f2f6755e830"
  },
  {
-  "name": "stock-analysis",
-  "one_liner": "Research and value a listed company with ratios and scores.",
-  "who_its_for": "Individual investors researching stocks",
-  "try_this": "Analyze <company or ticker>: is it fairly valued?",
-  "you_get": "A report with verified data, ratios, scores and valuation.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "e4a9e61dabb36ea50225b34a1d841f72a0e959df5b17b87ae46f56d701112fab"
- },
- {
   "name": "draft-nda",
   "one_liner": "Draft a non-disclosure agreement between two parties.",
   "who_its_for": "Founders and teams needing an NDA",
@@ -1934,6 +1932,18 @@
   ],
   "level": "beginner",
   "source_hash": "e37a613bae8038220aac1e45f73596a419920015abe28d4a012d339a0e018247"
+ },
+ {
+  "name": "stock-analysis",
+  "one_liner": "Research and value a listed company with ratios and scores.",
+  "who_its_for": "Individual investors researching stocks",
+  "try_this": "Analyze <company or ticker>: is it fairly valued?",
+  "you_get": "A report with verified data, ratios, scores and valuation.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "e4a9e61dabb36ea50225b34a1d841f72a0e959df5b17b87ae46f56d701112fab"
  },
  {
   "name": "privacy-policy",
@@ -2221,7 +2231,8 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "e25f568aaa0c0b15479326a43f36c6e0de4ddd8780abcd2daef9b676c3117c02"
+  "source_hash": "e25f568aaa0c0b15479326a43f36c6e0de4ddd8780abcd2daef9b676c3117c02",
+  "stale": true
  },
  {
   "name": "paywalls",
@@ -2269,7 +2280,8 @@
    "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "4b22b0ff4faa00f61181f4fee37fe864c796187a4b9b41af4c757ec2a9e46d24"
+  "source_hash": "4b22b0ff4faa00f61181f4fee37fe864c796187a4b9b41af4c757ec2a9e46d24",
+  "stale": true
  },
  {
   "name": "attribution",
@@ -2281,7 +2293,8 @@
    "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "b5614362ac19f5ab3594da1ab85c2ded9601fa932f465b84bb423c1d4a3597a0"
+  "source_hash": "b5614362ac19f5ab3594da1ab85c2ded9601fa932f465b84bb423c1d4a3597a0",
+  "stale": true
  },
  {
   "name": "offers",
@@ -2317,7 +2330,8 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "aa251d29834c736cc61490910e36faca9d9b8f9f2b42801ea1651e124ba487a4"
+  "source_hash": "aa251d29834c736cc61490910e36faca9d9b8f9f2b42801ea1651e124ba487a4",
+  "stale": true
  },
  {
   "name": "sales-enablement",
@@ -2627,6 +2641,19 @@
   "source_hash": "507be652654aa4e1ccb4aa508fab73ca9f2a718a9779b940a5081b62aeb5ad12"
  },
  {
+  "name": "ffmpeg-skill",
+  "one_liner": "Edits video and audio on your own computer with FFmpeg.",
+  "who_its_for": "Creators editing recordings, reels and shorts",
+  "try_this": "Cut <video file> into a 9:16 clip with captions and loudness fixed for YouTube.",
+  "you_get": "Edited video and audio files with checks on the result",
+  "needs": [
+   "a terminal"
+  ],
+  "level": "engineer",
+  "source_hash": "55d931c558317a31023aacc0d059d39cd3753e7a68b527cb08baa39c9554ad0b",
+  "stale": true
+ },
+ {
   "name": "autoclip",
   "one_liner": "Turns a long video or link into short clips, covers and post text.",
   "who_its_for": "Creators repurposing talks, podcasts and lectures",
@@ -2638,18 +2665,6 @@
   ],
   "level": "engineer",
   "source_hash": "7f01ad2efdd8d69c6304dc0e396cfbeb4e928b257259277f7402b0ec6222cd6a"
- },
- {
-  "name": "ffmpeg-skill",
-  "one_liner": "Edits video and audio on your own computer with FFmpeg.",
-  "who_its_for": "Creators editing recordings, reels and shorts",
-  "try_this": "Cut <video file> into a 9:16 clip with captions and loudness fixed for YouTube.",
-  "you_get": "Edited video and audio files with checks on the result",
-  "needs": [
-   "a terminal"
-  ],
-  "level": "engineer",
-  "source_hash": "55d931c558317a31023aacc0d059d39cd3753e7a68b527cb08baa39c9554ad0b"
  },
  {
   "name": "jetpack-compose-performance",
@@ -3040,6 +3055,18 @@
   "source_hash": "166aa5f9f7bfeb95dc07e403a593108194184a9ae03a48da402fb02f50136457"
  },
  {
+  "name": "seo-competitor-pages",
+  "one_liner": "Writes search-friendly 'X vs Y' and 'alternatives to X' comparison pages.",
+  "who_its_for": "SEO writers and marketers",
+  "try_this": "Write an 'alternatives to <competitor>' comparison page for <my product>.",
+  "you_get": "A comparison page draft with a feature table.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "10a489d782e96df234b89fb8bed618964beb35a87235770a3710900ffaade022"
+ },
+ {
   "name": "ceo-advisor",
   "one_liner": "Gives executive guidance on strategy, organization and stakeholders.",
   "who_its_for": "CEOs and senior leaders",
@@ -3074,18 +3101,6 @@
   ],
   "level": "intermediate",
   "source_hash": "51cae5e4162bdeae1c66b9b7e55f6e4a04334d7001fc706c86d88d92ddad7705"
- },
- {
-  "name": "seo-competitor-pages",
-  "one_liner": "Writes search-friendly 'X vs Y' and 'alternatives to X' comparison pages.",
-  "who_its_for": "SEO writers and marketers",
-  "try_this": "Write an 'alternatives to <competitor>' comparison page for <my product>.",
-  "you_get": "A comparison page draft with a feature table.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "10a489d782e96df234b89fb8bed618964beb35a87235770a3710900ffaade022"
  },
  {
   "name": "before-you-build",
@@ -3651,7 +3666,8 @@
    "nothing"
   ],
   "level": "engineer",
-  "source_hash": "61eb8050566ffab5ab0f891c247cacae615f685b83f0d9e02283561761ea692b"
+  "source_hash": "61eb8050566ffab5ab0f891c247cacae615f685b83f0d9e02283561761ea692b",
+  "stale": true
  },
  {
   "name": "security-audit",
@@ -3786,6 +3802,18 @@
   "source_hash": "1fc61d6074ace3d3db9d527ef92a7188118ff305b6ea98e0f9356545c6e15996"
  },
  {
+  "name": "security-reviewer",
+  "one_liner": "Find security flaws and write a rated audit report.",
+  "who_its_for": "Security reviewers and developers",
+  "try_this": "Review this code for vulnerabilities and give a severity-rated report: <paste code>",
+  "you_get": "A report of flaws with severity ratings and fixes.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "engineer",
+  "source_hash": "2fdefe00c34ef28671f72562cfe9f1707aff62443e549b0ebba645336f5969dc"
+ },
+ {
   "name": "ai-security",
   "one_liner": "Check an AI system for prompt injection, jailbreaks and other attacks.",
   "who_its_for": "Teams testing the safety of AI products",
@@ -3808,18 +3836,6 @@
   ],
   "level": "intermediate",
   "source_hash": "bb2e895984487ca5a427c4a1541b60b4839a479445f14a970f4f99e1e190860a"
- },
- {
-  "name": "security-reviewer",
-  "one_liner": "Find security flaws and write a rated audit report.",
-  "who_its_for": "Security reviewers and developers",
-  "try_this": "Review this code for vulnerabilities and give a severity-rated report: <paste code>",
-  "you_get": "A report of flaws with severity ratings and fixes.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "engineer",
-  "source_hash": "2fdefe00c34ef28671f72562cfe9f1707aff62443e549b0ebba645336f5969dc"
  },
  {
   "name": "ai-seo",
@@ -3892,7 +3908,8 @@
    "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "673fa46bad2f2d4649955c473b11778bd2d258317662df670b31414e28725a84"
+  "source_hash": "673fa46bad2f2d4649955c473b11778bd2d258317662df670b31414e28725a84",
+  "stale": true
  },
  {
   "name": "seo-dataforseo",
@@ -4171,7 +4188,8 @@
    "code execution"
   ],
   "level": "beginner",
-  "source_hash": "9ab030cb8958e21f143e845a03bcd59350e36ed246b638a0dccf855055b4e78d"
+  "source_hash": "9ab030cb8958e21f143e845a03bcd59350e36ed246b638a0dccf855055b4e78d",
+  "stale": true
  },
  {
   "name": "content-humanizer",

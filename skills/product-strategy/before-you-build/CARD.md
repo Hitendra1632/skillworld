@@ -6,7 +6,7 @@
 - **You get:** A risk review of your idea with the main concerns to resolve first.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 83.3/100
+- **Score:** 83.4/100
 
 **Try this in Claude:**
 

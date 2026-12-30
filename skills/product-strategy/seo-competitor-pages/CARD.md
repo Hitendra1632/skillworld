@@ -6,7 +6,7 @@
 - **You get:** A comparison page draft with a feature table.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 83.9/100
+- **Score:** 84.0/100
 
 **Try this in Claude:**
 

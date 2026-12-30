@@ -6,7 +6,7 @@
 - **You get:** A diagnosis of intent mismatch with persona-based scoring.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 88.9/100
+- **Score:** 89.0/100
 
 **Try this in Claude:**
 

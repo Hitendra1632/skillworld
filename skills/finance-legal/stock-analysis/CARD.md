@@ -6,7 +6,7 @@
 - **You get:** A report with verified data, ratios, scores and valuation.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 81.8/100
+- **Score:** 81.7/100
 
 **Try this in Claude:**
 

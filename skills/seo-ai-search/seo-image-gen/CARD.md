@@ -6,7 +6,7 @@
 - **You get:** Images in the right shape for each use on your site.
 - **Needs:** a Gemini key, the nanobanana add-on
 - **Level:** engineer
-- **Score:** 92.9/100
+- **Score:** 93.0/100
 
 **Try this in Claude:**
 

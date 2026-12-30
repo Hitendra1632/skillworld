@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30
+
+- 1 new skills found upstream
+- ➕ entered final set: `Jeffallan/claude-skills::cloud-architect`
+- ➖ left final set: `garrytan/gstack::land-and-deploy`
+
 ## 2026-12-29 Two repos from Instagram
 
 - New: Stageshow draws product pictures and short cursor demos for a web page. The product demo job now offers one at the end, marked as a drawing and kept out of the video.

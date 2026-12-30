@@ -6,7 +6,7 @@
 - **You get:** Scroll animation code using GSAP ScrollTrigger.
 - **Needs:** code execution
 - **Level:** engineer
-- **Score:** 87.8/100
+- **Score:** 87.9/100
 
 **Try this in Claude:**
 

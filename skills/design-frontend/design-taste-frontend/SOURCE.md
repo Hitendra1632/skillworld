@@ -10,4 +10,4 @@ Rank 18 in Design & Frontend. Beat 1 similar skill(s).
 
 Also considered:
 
-- design-taste-frontend (nexu-io/open-design) — 65.8
+- design-taste-frontend (nexu-io/open-design) — 65.9

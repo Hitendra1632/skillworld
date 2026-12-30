@@ -6,7 +6,7 @@
 - **You get:** A scored listing review with keyword advice.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 82.6/100
+- **Score:** 82.5/100
 
 **Try this in Claude:**
 

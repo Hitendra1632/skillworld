@@ -6,7 +6,7 @@
 - **You get:** An audit with fixes for AI-readiness.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 85.9/100
+- **Score:** 86.0/100
 
 **Try this in Claude:**
 

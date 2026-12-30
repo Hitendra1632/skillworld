@@ -6,7 +6,7 @@
 - **You get:** An SEO analysis with prioritized fixes.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 83.9/100
+- **Score:** 84.0/100
 
 **Try this in Claude:**
 

@@ -4,7 +4,7 @@ Vendored by skillworld from **[AgriciDaniel/claude-seo](https://github.com/Agric
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **88.1** | 17.9/25 | 10.0/10 | 15/15 | 25.2/30 | 15/15 | 5/5 |
+| **88.2** | 18.0/25 | 10.0/10 | 15/15 | 25.2/30 | 15/15 | 5/5 |
 
 Rank 14 in SEO & AI Search. Beat 1 similar skill(s).
 

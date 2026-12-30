@@ -4,6 +4,6 @@ Vendored by skillworld from **[nexu-io/open-design](https://github.com/nexu-io/o
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **87.8** | 15.8/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
+| **87.9** | 15.9/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
 Rank 20 in Design & Frontend. Beat 0 similar skill(s).

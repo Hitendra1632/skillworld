@@ -10,4 +10,4 @@ Rank 9 in Design & Frontend. Beat 1 similar skill(s).
 
 Also considered:
 
-- emil-design-eng (nexu-io/open-design) — 75.8
+- emil-design-eng (nexu-io/open-design) — 75.9

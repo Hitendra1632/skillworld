@@ -6,7 +6,7 @@
 - **You get:** A site map and list of crawl findings.
 - **Needs:** a connected app: Firecrawl
 - **Level:** intermediate
-- **Score:** 87.9/100
+- **Score:** 88.0/100
 
 **Try this in Claude:**
 

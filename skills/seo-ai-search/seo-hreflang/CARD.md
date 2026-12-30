@@ -6,7 +6,7 @@
 - **You get:** A validation report and corrected tags.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 92.9/100
+- **Score:** 93.0/100
 
 **Try this in Claude:**
 

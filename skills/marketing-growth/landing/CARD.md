@@ -6,7 +6,7 @@
 - **You get:** One web page file with design and scroll effects.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 78.6/100
+- **Score:** 78.5/100
 
 **Try this in Claude:**
 
