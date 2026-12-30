@@ -1,23 +1,17 @@
 # cloud-architect
 
-**Designs cloud architectures, creates migration plans, generates cost optimization recommendations, and produces disaster recovery strategies…**
+**Plans cloud setups, moves to the cloud, costs and disaster recovery.**
 
-- **Who it's for:** See the description
-- **You get:** See the skill's description for what it produces.
-- **Needs:** code execution
-- **Level:** intermediate
+- **Who it's for:** Teams running apps on AWS, Azure or Google Cloud
+- **You get:** An architecture plan with security, cost and recovery advice
+- **Needs:** nothing
+- **Level:** engineer
 - **Score:** 85.5/100
 
 **Try this in Claude:**
 
-> Use the cloud-architect skill to help me with: <your task>
+> Design a cloud setup for <my app> on AWS and list the main costs and risks.
 
-### [⬇ Download for Claude](https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cloud-architect.zip)
-
-1. In Claude, turn on **Settings → Capabilities → Code execution and file creation**.
-2. Download the ZIP above and don't unzip it.
-3. Click **Plugins** in the sidebar → **Add** → **Upload plugin** → choose the ZIP.
-
-Full guide: [INSTALL.md](https://github.com/Hitendra1632/skillworld/blob/main/INSTALL.md)
+For engineers: copy this folder into your agent's skills folder (see the [install guide](https://github.com/Hitendra1632/skillworld#install)).
 
 Source and credit: see [SOURCE.md](SOURCE.md). Website: https://hitendra1632.github.io/skillworld/
