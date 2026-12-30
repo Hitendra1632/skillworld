@@ -1,13 +1,13 @@
 # Leaderboard
 
-Updated 2026-12-30 05:26 UTC · 8450 unique skills scored from 109 repos · 349 made the final set.
+Updated 2026-12-30 05:29 UTC · 8487 unique skills scored from 111 repos · 352 made the final set.
 
 Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final set (`skills/`).
 
 
 ## Verticals
 
-[Mobile Development](#mobile-development) (20) · [Education & Teaching](#education--teaching) (1) · [Finance & Legal](#finance--legal) (5) · [Career & Hiring](#career--hiring) (13) · [Security (defensive)](#security-defensive) (15) · [SEO & AI Search](#seo--ai-search) (20) · [Marketing & Growth](#marketing--growth) (26) · [Writing & Content](#writing--content) (12) · [Design & Frontend](#design--frontend) (35) · [Documents & Office](#documents--office) (12) · [Product & Business](#product--business) (20) · [Science & Research](#science--research) (20) · [Data, AI & ML](#data-ai--ml) (26) · [DevOps & Cloud](#devops--cloud) (15) · [Agents, MCP & Skill Building](#agents-mcp--skill-building) (16) · [Engineering Workflow](#engineering-workflow) (40) · [Media, Video & Audio](#media-video--audio) (21) · [Game Development](#game-development) (10) · [Robotics & Hardware](#robotics--hardware) (10) · [Productivity & Knowledge](#productivity--knowledge) (12)
+[Mobile Development](#mobile-development) (20) · [Education & Teaching](#education--teaching) (2) · [Finance & Legal](#finance--legal) (7) · [Career & Hiring](#career--hiring) (13) · [Security (defensive)](#security-defensive) (15) · [SEO & AI Search](#seo--ai-search) (20) · [Marketing & Growth](#marketing--growth) (26) · [Writing & Content](#writing--content) (12) · [Design & Frontend](#design--frontend) (35) · [Documents & Office](#documents--office) (12) · [Product & Business](#product--business) (20) · [Science & Research](#science--research) (20) · [Data, AI & ML](#data-ai--ml) (26) · [DevOps & Cloud](#devops--cloud) (15) · [Agents, MCP & Skill Building](#agents-mcp--skill-building) (16) · [Engineering Workflow](#engineering-workflow) (40) · [Media, Video & Audio](#media-video--audio) (21) · [Game Development](#game-development) (10) · [Robotics & Hardware](#robotics--hardware) (10) · [Productivity & Knowledge](#productivity--knowledge) (12)
 
 
 ## Mobile Development
@@ -59,7 +59,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Education & Teaching
 
-176 skills, 1 in final set. Top 40:
+177 skills, 2 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -74,39 +74,39 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 9 |  | [developmental-progression-synthesis](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/developmental-progression-synthesis) | GarethManning/education-agent-skills | **74.9** | 30.0 | 12 | Synthesise completed KUD charts into a developmental progression matrix and per-competency narrative sections. |
 | 10 |  | [single-point-rubric-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/single-point-rubric-designer) | GarethManning/education-agent-skills | **74.9** | 30 | 12 | Design a single-point rubric with one criterion and open columns for evidence. Use for student self-assessment |
 | 11 |  | [learning-target-authoring-guide](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/learning-target-authoring-guide) | GarethManning/education-agent-skills | **74.4** | 29.5 | 12 | Author learning targets for a competency across developmental bands with precise, observable progression langu |
-| 12 |  | [cognitive-tutoring-architecture-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/cognitive-tutoring-architecture-designer) | GarethManning/education-agent-skills | **73.3** | 28.4 | 12 | Map knowledge components and skill hierarchies for a cognitive tutoring system or adaptive learning platform.  |
-| 13 |  | [self-determined-project-design-protocol](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/self-determined-project-design-protocol) | GarethManning/education-agent-skills | **73.3** | 28.4 | 12 | Structure a student's self-determined project with mentoring checkpoints, competency alignment, and reflection |
-| 14 |  | [individual-spacing-algorithm-explainer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/individual-spacing-algorithm-explainer) | GarethManning/education-agent-skills | **72.9** | 28.0 | 12 | Explain and configure individual spacing algorithms using student performance data and forgetting curves. Use  |
-| 15 |  | [seeds-regenerative-inquiry-cycle](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/seeds-regenerative-inquiry-cycle) | GarethManning/education-agent-skills | **72.6** | 27.7 | 12 | Design a SEEDS regenerative inquiry cycle connecting place-based learning to ecological awareness for young le |
-| 16 |  | [technological-pedagogical-content-knowledge-developer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/professional-learning/technological-pedagogical-content-knowledge-developer) | GarethManning/education-agent-skills | **70.9** | 26.0 | 12 | Develop TPACK for integrating a specific technology or AI tool into subject teaching with pedagogical alignmen |
-| 17 |  | [ai-literacy-learning-design](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/ai-literacy-learning-design) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Classroom AI assignment boundaries, hallucination and source audits, AI literacy lessons, adaptive hint sequen |
-| 18 |  | [classroom-teaching-assessment](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/classroom-teaching-assessment) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Classroom teaching, lesson/unit design, backwards planning, rubrics, validity, explicit instruction, cognitive |
-| 19 |  | [global-nature-montessori](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/global-nature-montessori) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Variation theory, CPA mathematics, culturally responsive and phenomenon-based units, outdoor ecological and pl |
-| 20 |  | [historical-thinking-sources](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/historical-thinking-sources) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Historical thinking inquiry, central historical questions, primary-source curation and readability adaptation, |
-| 21 |  | [inclusion-wellbeing-srl](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/inclusion-wellbeing-srl) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Universal Design for Learning (UDL) barrier audits/options, belonging, motivation, restorative & trauma-inform |
-| 22 |  | [leadership-pd-curriculum](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/leadership-pd-curriculum) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Active staff PD workshops, non-judgemental lesson observation, instructional coaching, Lesson Study, statutory |
-| 23 |  | [literacy-eal-discourse](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/literacy-eal-discourse) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Disciplinary reading and writing, critical thinking, media literacy, EAL/D vocabulary tiers and sentence frame |
-| 24 |  | [systems-orchestrators-frameworks](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/systems-orchestrators-frameworks) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Systems-thinking icebergs and mental models, H3Uni Three Horizons, SEEDS regenerative inquiry, Manning compete |
-| 25 |  | [ai-expertise-interrogation-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-literacy/ai-expertise-interrogation-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design a Funhouse Mirror activity where students use their own domain expertise to detect AI distortions, omis |
-| 26 |  | [ai-facilitated-collaborative-learning-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/ai-facilitated-collaborative-learning-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design AI-supported collaborative tasks that structure group interaction and address participation problems. U |
-| 27 |  | [ai-feedback-design-principles](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/ai-feedback-design-principles) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Audit and redesign AI-generated feedback for pedagogical quality, timing, and learning impact. Use when buildi |
-| 28 |  | [ai-output-critical-audit-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-literacy/ai-output-critical-audit-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design a structured protocol for auditing AI-generated text against Ennis's six CT standards. Use when student |
-| 29 |  | [erroneous-example-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/erroneous-example-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design deliberately flawed examples that develop error-detection skills and deepen understanding. Use when stu |
-| 30 |  | [formative-assessment-loop-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/formative-assessment-loop-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design an adaptive assessment loop where each student response triggers the next instructional move. Use when  |
-| 31 |  | [intelligent-tutoring-dialogue-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/intelligent-tutoring-dialogue-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Script a multi-turn tutoring dialogue with branching responses for anticipated student difficulties. Use when  |
-| 32 |  | [metacognitive-monitoring-ai-contexts](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/metacognitive-monitoring-ai-contexts) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design metacognitive checkpoints that prevent AI-assisted learning from bypassing genuine understanding. Use w |
-| 33 |  | [prompt-literacy-sequence-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-literacy/prompt-literacy-sequence-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design a learning sequence teaching prompt quality — comparing vague vs. refined prompts to show why specifici |
-| 34 |  | [worked-example-to-problem-solving-transition-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/worked-example-to-problem-solving-transition-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design the transition from worked examples to independent problem-solving using expertise-reversal principles. |
-| 35 |  | [assessment-validity-checker](https://github.com/GarethManning/education-agent-skills/tree/main/skills/curriculum-assessment/assessment-validity-checker) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Audit a proposed assessment for construct validity, reliability, and alignment to learning objectives. Use whe |
-| 36 |  | [backwards-design-unit-planner](https://github.com/GarethManning/education-agent-skills/tree/main/skills/curriculum-assessment/backwards-design-unit-planner) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Plan a unit using backwards design from desired outcomes through assessment evidence to learning activities. U |
-| 37 |  | [checking-for-understanding-protocol-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/explicit-instruction/checking-for-understanding-protocol-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design a checking-for-understanding protocol with specific techniques for each lesson stage. Use when planning |
-| 38 |  | [cognitive-load-analyser](https://github.com/GarethManning/education-agent-skills/tree/main/skills/memory-learning-science/cognitive-load-analyser) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Analyse a learning task for cognitive load problems and recommend specific design improvements. Use when tasks |
-| 39 |  | [competency-unpacker](https://github.com/GarethManning/education-agent-skills/tree/main/skills/curriculum-assessment/competency-unpacker) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Unpack a broad standard or competency descriptor into specific, assessable success criteria and sub-skills. Us |
-| 40 |  | [criterion-referenced-rubric-generator](https://github.com/GarethManning/education-agent-skills/tree/main/skills/curriculum-assessment/criterion-referenced-rubric-generator) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for ma |
+| 12 | ✅ | [socratic-tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) | janestreet/agent_skills | **73.5** | 15.4 | 15 | Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a t |
+| 13 |  | [cognitive-tutoring-architecture-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/cognitive-tutoring-architecture-designer) | GarethManning/education-agent-skills | **73.3** | 28.4 | 12 | Map knowledge components and skill hierarchies for a cognitive tutoring system or adaptive learning platform.  |
+| 14 |  | [self-determined-project-design-protocol](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/self-determined-project-design-protocol) | GarethManning/education-agent-skills | **73.3** | 28.4 | 12 | Structure a student's self-determined project with mentoring checkpoints, competency alignment, and reflection |
+| 15 |  | [individual-spacing-algorithm-explainer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/individual-spacing-algorithm-explainer) | GarethManning/education-agent-skills | **72.9** | 28.0 | 12 | Explain and configure individual spacing algorithms using student performance data and forgetting curves. Use  |
+| 16 |  | [seeds-regenerative-inquiry-cycle](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/seeds-regenerative-inquiry-cycle) | GarethManning/education-agent-skills | **72.6** | 27.7 | 12 | Design a SEEDS regenerative inquiry cycle connecting place-based learning to ecological awareness for young le |
+| 17 |  | [technological-pedagogical-content-knowledge-developer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/professional-learning/technological-pedagogical-content-knowledge-developer) | GarethManning/education-agent-skills | **70.9** | 26.0 | 12 | Develop TPACK for integrating a specific technology or AI tool into subject teaching with pedagogical alignmen |
+| 18 |  | [ai-literacy-learning-design](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/ai-literacy-learning-design) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Classroom AI assignment boundaries, hallucination and source audits, AI literacy lessons, adaptive hint sequen |
+| 19 |  | [classroom-teaching-assessment](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/classroom-teaching-assessment) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Classroom teaching, lesson/unit design, backwards planning, rubrics, validity, explicit instruction, cognitive |
+| 20 |  | [global-nature-montessori](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/global-nature-montessori) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Variation theory, CPA mathematics, culturally responsive and phenomenon-based units, outdoor ecological and pl |
+| 21 |  | [historical-thinking-sources](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/historical-thinking-sources) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Historical thinking inquiry, central historical questions, primary-source curation and readability adaptation, |
+| 22 |  | [inclusion-wellbeing-srl](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/inclusion-wellbeing-srl) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Universal Design for Learning (UDL) barrier audits/options, belonging, motivation, restorative & trauma-inform |
+| 23 |  | [leadership-pd-curriculum](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/leadership-pd-curriculum) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Active staff PD workshops, non-judgemental lesson observation, instructional coaching, Lesson Study, statutory |
+| 24 |  | [literacy-eal-discourse](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/literacy-eal-discourse) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Disciplinary reading and writing, critical thinking, media literacy, EAL/D vocabulary tiers and sentence frame |
+| 25 |  | [systems-orchestrators-frameworks](https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit/skills/systems-orchestrators-frameworks) | GarethManning/education-agent-skills | **70.1** | 29.2 | 12 | Systems-thinking icebergs and mental models, H3Uni Three Horizons, SEEDS regenerative inquiry, Manning compete |
+| 26 |  | [ai-expertise-interrogation-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-literacy/ai-expertise-interrogation-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design a Funhouse Mirror activity where students use their own domain expertise to detect AI distortions, omis |
+| 27 |  | [ai-facilitated-collaborative-learning-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/ai-facilitated-collaborative-learning-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design AI-supported collaborative tasks that structure group interaction and address participation problems. U |
+| 28 |  | [ai-feedback-design-principles](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/ai-feedback-design-principles) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Audit and redesign AI-generated feedback for pedagogical quality, timing, and learning impact. Use when buildi |
+| 29 |  | [ai-output-critical-audit-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-literacy/ai-output-critical-audit-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design a structured protocol for auditing AI-generated text against Ennis's six CT standards. Use when student |
+| 30 |  | [erroneous-example-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/erroneous-example-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design deliberately flawed examples that develop error-detection skills and deepen understanding. Use when stu |
+| 31 |  | [formative-assessment-loop-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/formative-assessment-loop-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design an adaptive assessment loop where each student response triggers the next instructional move. Use when  |
+| 32 |  | [intelligent-tutoring-dialogue-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/intelligent-tutoring-dialogue-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Script a multi-turn tutoring dialogue with branching responses for anticipated student difficulties. Use when  |
+| 33 |  | [metacognitive-monitoring-ai-contexts](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/metacognitive-monitoring-ai-contexts) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design metacognitive checkpoints that prevent AI-assisted learning from bypassing genuine understanding. Use w |
+| 34 |  | [prompt-literacy-sequence-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-literacy/prompt-literacy-sequence-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design a learning sequence teaching prompt quality — comparing vague vs. refined prompts to show why specifici |
+| 35 |  | [worked-example-to-problem-solving-transition-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/worked-example-to-problem-solving-transition-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design the transition from worked examples to independent problem-solving using expertise-reversal principles. |
+| 36 |  | [assessment-validity-checker](https://github.com/GarethManning/education-agent-skills/tree/main/skills/curriculum-assessment/assessment-validity-checker) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Audit a proposed assessment for construct validity, reliability, and alignment to learning objectives. Use whe |
+| 37 |  | [backwards-design-unit-planner](https://github.com/GarethManning/education-agent-skills/tree/main/skills/curriculum-assessment/backwards-design-unit-planner) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Plan a unit using backwards design from desired outcomes through assessment evidence to learning activities. U |
+| 38 |  | [checking-for-understanding-protocol-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/explicit-instruction/checking-for-understanding-protocol-designer) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Design a checking-for-understanding protocol with specific techniques for each lesson stage. Use when planning |
+| 39 |  | [cognitive-load-analyser](https://github.com/GarethManning/education-agent-skills/tree/main/skills/memory-learning-science/cognitive-load-analyser) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Analyse a learning task for cognitive load problems and recommend specific design improvements. Use when tasks |
+| 40 |  | [competency-unpacker](https://github.com/GarethManning/education-agent-skills/tree/main/skills/curriculum-assessment/competency-unpacker) | GarethManning/education-agent-skills | **69.9** | 25.0 | 12 | Unpack a broad standard or competency descriptor into specific, assessable success criteria and sub-skills. Us |
 
 ## Finance & Legal
 
-45 skills, 5 in final set. Top 40:
+47 skills, 7 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -114,42 +114,42 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 2 | ✅ | [draft-nda](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/draft-nda) | phuryn/pm-skills | **81.7** | 25.0 | 15 | Draft a detailed Non-Disclosure Agreement between two parties covering information types, jurisdiction, and cl |
 | 3 | ✅ | [stock-analysis](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis) | alirezarezvani/claude-skills | **81.7** | 29.2 | 15 | Analyze, research or value a listed stock or company (US, global, NSE or BSE) with verified data, ratios, scor |
 | 4 | ✅ | [privacy-policy](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/privacy-policy) | phuryn/pm-skills | **79.7** | 23.0 | 15 | Draft a detailed privacy policy covering data types, jurisdiction, GDPR and compliance considerations, and cla |
-| 5 |  | [osint-investigation](https://github.com/affaan-m/ECC/tree/main/skills/osint-investigation) | affaan-m/ECC | **77.6** | 21.2 | 15 | Sparse-clue OSINT investigation methodology for extracting overlooked leads, connecting fragmented evidence, a |
-| 6 | ✅ | [context-budget](https://github.com/affaan-m/ECC/tree/main/skills/context-budget) | affaan-m/ECC | **76.6** | 20.2 | 15 | Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bou |
-| 7 |  | [gbm-event-attribution](https://github.com/AlphaGBM/skills/tree/main/plugins/alphagbm-research-review/skills/gbm-event-attribution) | AlphaGBM/skills | **74.0** | 25.0 | 15 | AlphaGBM 财报与事件归因。用户输入 /gbm-event-attribution，或问财报为何引发涨跌、公告后的异常波动、电话会预期差时使用；核对公告时间、事前共识与同窗行情，用证据、反事实和替代解释归因。不把行 |
-| 8 |  | [investment-masters](https://github.com/AlphaGBM/skills/tree/main/plugins/alphagbm-investing-methods/skills/investment-masters) | AlphaGBM/skills | **72.4** | 19.4 | 15 | Compare 15 investing-method lenses, explain one approach, or review a company thesis using public evidence. Us |
-| 9 |  | [investigate-first](https://github.com/JuliusBrussee/caveman/tree/main/skills/investigate-first) | JuliusBrussee/caveman | **71.0** | 5.0 | 15 | Diagnose ambiguous failures before editing. Use for unknown causes, intermittent behavior, performance regress |
-| 10 |  | [alphagbm-data-commodities](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-commodities) | AlphaGBM/skills | **71.0** | 22.0 | 15 | Retrieve a supported commodity’s published daily continuous-contract reference. |
-| 11 |  | [alphagbm-option-strategies](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-strategies) | AlphaGBM/skills | **71.0** | 22.0 | 15 | Evaluate cash-secured puts, covered calls, put credit spreads and collars with explicit holdings and expiry pa |
-| 12 |  | [alphagbm-stock-research](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-stock-research) | AlphaGBM/skills | **71.0** | 22.0 | 15 | Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research. |
-| 13 |  | [alphagbm-opportunities](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-opportunities) | AlphaGBM/skills | **70.7** | 21.7 | 15 | Read dated stock or option opportunities from the same published feeds as the website. |
-| 14 |  | [alphagbm-data-hynix](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-hynix) | AlphaGBM/skills | **70.6** | 21.6 | 15 | Read published cross-listing, premium and buyback context. |
-| 15 |  | [aims-audit](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/aims-audit) | alirezarezvani/claude-skills | **69.5** | 17.0 | 15 | ISO 42001 AI readiness check. Use before a stage 1 or internal audit, or /compliance-os:aims-audit. |
-| 16 |  | [fda-qsr-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/fda-qsr-audit-prep) | alirezarezvani/claude-skills | **69.5** | 17.0 | 15 | Use for /compliance-os:fda-qsr-audit-prep, or before an FDA inspection, QMSR internal audit or Form 483 respon |
-| 17 |  | [iso13485-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/iso13485-audit-prep) | alirezarezvani/claude-skills | **69.5** | 17.0 | 15 | Use for /compliance-os:iso13485-audit-prep, or before an ISO 13485 internal audit or DHF closure. |
-| 18 | ↳ | [iso27001-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/iso27001-audit-prep) | alirezarezvani/claude-skills | **69.5** | 17.0 | 15 | Use for /compliance-os:iso27001-audit-prep, or before an ISO 27001 internal, surveillance or stage 1 audit. |
-| 19 | ↳ | [soc2-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/soc2-audit-prep) | alirezarezvani/claude-skills | **69.5** | 17.0 | 15 | Use for /compliance-os:soc2-audit-prep, or before or during a SOC 2 Type II observation period. |
-| 20 |  | [alphagbm-options-course](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-options-course) | AlphaGBM/skills | **68.0** | 19.0 | 15 | Learn options using the actual 14-chapter AlphaGBM curriculum, public reading and access-labelled exercises. |
-| 21 |  | [alphagbm-stocks-course](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-stocks-course) | AlphaGBM/skills | **68.0** | 19.0 | 15 | Learn stock research using the actual 21-chapter AlphaGBM curriculum, public reading and access-labelled exerc |
-| 22 |  | [alphagbm-data-news](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-news) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve published financial news by topic or company; not research reports. |
-| 23 |  | [alphagbm-data-ashare-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ashare-filings) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve A-share announcement metadata and original document links by company. |
-| 24 |  | [alphagbm-data-earnings-calendar](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-earnings-calendar) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve provider-reported US earnings dates within a bounded date window. |
-| 25 |  | [alphagbm-data-hk-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-hk-filings) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve Hong Kong issuer announcement metadata and original links from official HKEX search. |
-| 26 |  | [alphagbm-data-ndx-history](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ndx-history) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Query the published NDX snapshot: status, constituents, membership, changes and observations. |
-| 27 |  | [alphagbm-data-options-activity](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-activity) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve volume and open interest for one underlying and expiry. |
-| 28 |  | [alphagbm-data-options-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-chain) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve a single expiry option chain with available quotes, IV and Greeks. |
-| 29 |  | [alphagbm-data-predictions](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-predictions) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve one prediction contract, its outcome prices and settlement rules. |
-| 30 |  | [alphagbm-data-reports](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-reports) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve AlphaGBM research records using shared account allowance. |
-| 31 |  | [alphagbm-data-sentiment](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-sentiment) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve dated VIX, VHSI and China technology-growth indicators using shared account allowance. |
-| 32 |  | [alphagbm-data-stocks](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-stocks) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve current provider stock quotes and fundamentals without generating analysis. |
-| 33 |  | [alphagbm-data-supply-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-supply-chain) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Query company relationships from the published customer supply-chain snapshot. |
-| 34 |  | [alphagbm-prediction-research](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-prediction-research) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Explain one prediction contract using its actual outcome prices and settlement rules. |
-| 35 |  | [alphagbm-data-macro](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-macro) | AlphaGBM/skills | **66.9** | 17.9 | 15 | Read macro, energy and policy event records; not a complete economic time-series database. |
-| 36 |  | [alphagbm-option-analysis](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-analysis) | AlphaGBM/skills | **66.9** | 17.9 | 15 | Analyze one exact option contract using AlphaGBM website scores. |
-| 37 |  | [alphagbm-data-compute](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-compute) | AlphaGBM/skills | **66.8** | 17.8 | 15 | Read H100/B200 perpetual contract data, not physical GPU rental prices. |
-| 38 |  | [contract-review](https://github.com/evolsb/claude-legal-skill/tree/main/.) | evolsb/claude-legal-skill | **66.5** | 25.4 | 15 | Review legal contracts, NDAs, employment agreements, SaaS terms, and M&A documents. Identifies unfavorable ter |
-| 39 |  | [alphagbm-guide](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-guide) | AlphaGBM/skills | **66.4** | 17.4 | 15 | Choose an AlphaGBM task or dataset, set up your AI host and understand account access; not an instruction to i |
-| 40 |  | [alphagbm-data-social](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-social) | AlphaGBM/skills | **65.9** | 16.9 | 15 | Availability guide (external service not released): Find technology and investing social discussion data; no c |
+| 5 | ✅ | [hipaa-compliance](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/hipaa-compliance/skills/hipaa-compliance) | Sushegaad/Claude-Skills-Governance-Risk-and-Compliance | **79.6** | 30 | 15 | Expert HIPAA compliance assistant for healthcare and software contexts. Use this skill whenever the user menti |
+| 6 | ✅ | [gdpr-compliance](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/gdpr-compliance/skills/gdpr-compliance) | Sushegaad/Claude-Skills-Governance-Risk-and-Compliance | **78.6** | 29.0 | 15 | Expert GDPR compliance assistant covering all four core workflows: (1) auditing code and systems for GDPR viol |
+| 7 |  | [osint-investigation](https://github.com/affaan-m/ECC/tree/main/skills/osint-investigation) | affaan-m/ECC | **77.6** | 21.2 | 15 | Sparse-clue OSINT investigation methodology for extracting overlooked leads, connecting fragmented evidence, a |
+| 8 | ✅ | [eu-ai-act](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/eu-ai-act/skills/eu-ai-act) | Sushegaad/Claude-Skills-Governance-Risk-and-Compliance | **77.3** | 27.8 | 15 | EU AI Act (Regulation (EU) 2024/1689) compliance advisor - risk classification across all four tiers, all proh |
+| 9 |  | [gbm-event-attribution](https://github.com/AlphaGBM/skills/tree/main/plugins/alphagbm-research-review/skills/gbm-event-attribution) | AlphaGBM/skills | **74.0** | 25.0 | 15 | AlphaGBM 财报与事件归因。用户输入 /gbm-event-attribution，或问财报为何引发涨跌、公告后的异常波动、电话会预期差时使用；核对公告时间、事前共识与同窗行情，用证据、反事实和替代解释归因。不把行 |
+| 10 |  | [investment-masters](https://github.com/AlphaGBM/skills/tree/main/plugins/alphagbm-investing-methods/skills/investment-masters) | AlphaGBM/skills | **72.4** | 19.4 | 15 | Compare 15 investing-method lenses, explain one approach, or review a company thesis using public evidence. Us |
+| 11 |  | [investigate-first](https://github.com/JuliusBrussee/caveman/tree/main/skills/investigate-first) | JuliusBrussee/caveman | **71.0** | 5.0 | 15 | Diagnose ambiguous failures before editing. Use for unknown causes, intermittent behavior, performance regress |
+| 12 |  | [alphagbm-data-commodities](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-commodities) | AlphaGBM/skills | **71.0** | 22.0 | 15 | Retrieve a supported commodity’s published daily continuous-contract reference. |
+| 13 |  | [alphagbm-option-strategies](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-strategies) | AlphaGBM/skills | **71.0** | 22.0 | 15 | Evaluate cash-secured puts, covered calls, put credit spreads and collars with explicit holdings and expiry pa |
+| 14 |  | [alphagbm-stock-research](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-stock-research) | AlphaGBM/skills | **71.0** | 22.0 | 15 | Analyze one stock using the existing AlphaGBM stock workflow; distinguish raw data requests from research. |
+| 15 |  | [alphagbm-opportunities](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-opportunities) | AlphaGBM/skills | **70.7** | 21.7 | 15 | Read dated stock or option opportunities from the same published feeds as the website. |
+| 16 |  | [alphagbm-data-hynix](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-hynix) | AlphaGBM/skills | **70.6** | 21.6 | 15 | Read published cross-listing, premium and buyback context. |
+| 17 |  | [aims-audit](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/aims-audit) | alirezarezvani/claude-skills | **69.5** | 17.0 | 15 | ISO 42001 AI readiness check. Use before a stage 1 or internal audit, or /compliance-os:aims-audit. |
+| 18 |  | [fda-qsr-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/fda-qsr-audit-prep) | alirezarezvani/claude-skills | **69.5** | 17.0 | 15 | Use for /compliance-os:fda-qsr-audit-prep, or before an FDA inspection, QMSR internal audit or Form 483 respon |
+| 19 |  | [iso13485-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/iso13485-audit-prep) | alirezarezvani/claude-skills | **69.5** | 17.0 | 15 | Use for /compliance-os:iso13485-audit-prep, or before an ISO 13485 internal audit or DHF closure. |
+| 20 | ↳ | [iso27001-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/iso27001-audit-prep) | alirezarezvani/claude-skills | **69.5** | 17.0 | 15 | Use for /compliance-os:iso27001-audit-prep, or before an ISO 27001 internal, surveillance or stage 1 audit. |
+| 21 | ↳ | [soc2-audit-prep](https://github.com/alirezarezvani/claude-skills/tree/main/compliance-os/skills/soc2-audit-prep) | alirezarezvani/claude-skills | **69.5** | 17.0 | 15 | Use for /compliance-os:soc2-audit-prep, or before or during a SOC 2 Type II observation period. |
+| 22 |  | [alphagbm-options-course](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-options-course) | AlphaGBM/skills | **68.0** | 19.0 | 15 | Learn options using the actual 14-chapter AlphaGBM curriculum, public reading and access-labelled exercises. |
+| 23 |  | [alphagbm-stocks-course](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-stocks-course) | AlphaGBM/skills | **68.0** | 19.0 | 15 | Learn stock research using the actual 21-chapter AlphaGBM curriculum, public reading and access-labelled exerc |
+| 24 |  | [alphagbm-data-news](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-news) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve published financial news by topic or company; not research reports. |
+| 25 |  | [alphagbm-data-ashare-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ashare-filings) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve A-share announcement metadata and original document links by company. |
+| 26 |  | [alphagbm-data-earnings-calendar](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-earnings-calendar) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve provider-reported US earnings dates within a bounded date window. |
+| 27 |  | [alphagbm-data-hk-filings](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-hk-filings) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve Hong Kong issuer announcement metadata and original links from official HKEX search. |
+| 28 |  | [alphagbm-data-ndx-history](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-ndx-history) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Query the published NDX snapshot: status, constituents, membership, changes and observations. |
+| 29 |  | [alphagbm-data-options-activity](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-activity) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve volume and open interest for one underlying and expiry. |
+| 30 |  | [alphagbm-data-options-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-options-chain) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve a single expiry option chain with available quotes, IV and Greeks. |
+| 31 |  | [alphagbm-data-predictions](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-predictions) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve one prediction contract, its outcome prices and settlement rules. |
+| 32 |  | [alphagbm-data-reports](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-reports) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve AlphaGBM research records using shared account allowance. |
+| 33 |  | [alphagbm-data-sentiment](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-sentiment) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve dated VIX, VHSI and China technology-growth indicators using shared account allowance. |
+| 34 |  | [alphagbm-data-stocks](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-stocks) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Retrieve current provider stock quotes and fundamentals without generating analysis. |
+| 35 |  | [alphagbm-data-supply-chain](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-supply-chain) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Query company relationships from the published customer supply-chain snapshot. |
+| 36 |  | [alphagbm-prediction-research](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-prediction-research) | AlphaGBM/skills | **67.0** | 18.0 | 15 | Explain one prediction contract using its actual outcome prices and settlement rules. |
+| 37 |  | [alphagbm-data-macro](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-macro) | AlphaGBM/skills | **66.9** | 17.9 | 15 | Read macro, energy and policy event records; not a complete economic time-series database. |
+| 38 |  | [alphagbm-option-analysis](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-option-analysis) | AlphaGBM/skills | **66.9** | 17.9 | 15 | Analyze one exact option contract using AlphaGBM website scores. |
+| 39 |  | [alphagbm-data-compute](https://github.com/AlphaGBM/skills/tree/main/skills/alphagbm-data-compute) | AlphaGBM/skills | **66.8** | 17.8 | 15 | Read H100/B200 perpetual contract data, not physical GPU rental prices. |
+| 40 |  | [contract-review](https://github.com/evolsb/claude-legal-skill/tree/main/.) | evolsb/claude-legal-skill | **66.5** | 25.4 | 15 | Review legal contracts, NDAs, employment agreements, SaaS terms, and M&A documents. Identifies unfavorable ter |
 
 ## Career & Hiring
 
@@ -190,7 +190,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Security (defensive)
 
-118 skills, 15 in final set. Top 40:
+135 skills, 15 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -221,19 +221,19 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 25 |  | [senior-secops](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/senior-secops) | davila7/claude-code-templates | **80.0** | 26.0 | 15 | Comprehensive SecOps skill for application security, vulnerability management, compliance, and secure developm |
 | 26 |  | [senior-security](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/senior-security) | davila7/claude-code-templates | **80.0** | 26.0 | 15 | Comprehensive security engineering skill for application security, penetration testing, security architecture, |
 | 27 | ↳ | [information-security-manager-iso27001](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/enterprise-communication/information-security-manager-iso27001) | davila7/claude-code-templates | **80.0** | 26.0 | 15 | Senior Information Security Manager specializing in ISO 27001 and ISO 27002 implementation for HealthTech and  |
-| 28 |  | [security-requirement-extraction](https://github.com/wshobson/agents/tree/main/plugins/security-scanning/skills/security-requirement-extraction) | wshobson/agents | **79.0** | 18.9 | 15 | Derive security requirements from threat models and business context. Use when translating threats into action |
-| 29 |  | [broken-authentication](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/security/broken-authentication) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | This skill should be used when the user asks to "test for broken authentication vulnerabilities", "assess sess |
-| 30 |  | [red-team-tools](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/security/red-team-tools) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | This skill should be used when the user asks to "follow red team methodology", "perform bug bounty hunting", " |
-| 31 |  | [wireshark-analysis](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/security/wireshark-analysis) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | This skill should be used when the user asks to "analyze network traffic with Wireshark", "capture packets for |
-| 32 | ↳ | [senior-secops](https://github.com/alirezarezvani/claude-skills/tree/main/engineering-team/skills/senior-secops) | alirezarezvani/claude-skills | **78.5** | 26.0 | 15 | Find and fix application security problems: security reviews, CVE remediation, hardening, secrets and auth, SO |
-| 33 |  | [cra-readiness](https://github.com/alirezarezvani/claude-skills/tree/main/ra-qm-team/skills/cra-readiness) | alirezarezvani/claude-skills | **78.5** | 26.0 | 15 | Use when a company that sells software, connected devices or firmware in the EU asks whether the Cyber Resilie |
-| 34 |  | [vulnerability-scanner](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/security/vulnerability-scanner) | davila7/claude-code-templates | **78.4** | 24.4 | 15 | Find exploitable security vulnerabilities in a codebase, including apps built on LLMs, agents, RAG, MCP server |
-| 35 |  | [regulatory-threat-model](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/security/regulatory-threat-model) | davila7/claude-code-templates | **78.0** | 24.0 | 15 | Use when an application or system — including one built quickly with AI coding agents — needs a security revie |
-| 36 | ↳ | [android-intent-security](https://github.com/android/skills/tree/main/security/android-intent-security) | android/skills | **77.8** | 22.0 | 15 | Audits, detects, and remediates Android Intent and component security vulnerabilities. Use this skill when aud |
-| 37 |  | [attack-tree-construction](https://github.com/wshobson/agents/tree/main/plugins/security-scanning/skills/attack-tree-construction) | wshobson/agents | **77.5** | 17.4 | 15 | Build comprehensive attack trees to visualize threat paths. Use when mapping attack scenarios, identifying def |
-| 38 |  | [atlassian-admin](https://github.com/alirezarezvani/claude-skills/tree/main/project-management/skills/atlassian-admin) | alirezarezvani/claude-skills | **77.5** | 25.0 | 15 | Use for Atlassian org administration: Jira or Confluence users and groups, permissions, SSO, marketplace apps  |
-| 39 |  | [quarkus-security](https://github.com/affaan-m/ECC/tree/main/skills/quarkus-security) | affaan-m/ECC | **77.4** | 21.0 | 15 | Quarkus security implementation patterns: JWT and OIDC authentication, @RolesAllowed RBAC and SecurityIdentity |
-| 40 |  | [defi-amm-security](https://github.com/affaan-m/ECC/tree/main/skills/defi-amm-security) | affaan-m/ECC | **77.4** | 21.0 | 15 | Security checklist for Solidity AMM contracts, liquidity pools, and swap flows. Covers reentrancy, CEI orderin |
+| 28 |  | [cmmc](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/cmmc/skills/cmmc) | Sushegaad/Claude-Skills-Governance-Risk-and-Compliance | **79.6** | 30 | 15 | Expert CMMC 2.0 (Cybersecurity Maturity Model Certification) advisor for US defense contractors and subcontrac |
+| 29 |  | [nzism](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/nzism/skills/nzism) | Sushegaad/Claude-Skills-Governance-Risk-and-Compliance | **79.6** | 30 | 15 | Expert New Zealand Information Security Manual (NZISM) advisor for NZ government agencies and their supply cha |
+| 30 |  | [soc2](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/soc2/skills/soc2) | Sushegaad/Claude-Skills-Governance-Risk-and-Compliance | **79.6** | 30 | 15 | Expert SOC 2 compliance assistant covering all five Trust Services Criteria (Security/CC, Availability/A, Conf |
+| 31 |  | [nist-ai-rmf](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/nist-ai-rmf/skills/nist-ai-rmf) | Sushegaad/Claude-Skills-Governance-Risk-and-Compliance | **79.4** | 29.8 | 15 | Expert NIST AI Risk Management Framework (AI RMF 1.0) advisor covering all four functions: GOVERN, MAP, MEASUR |
+| 32 |  | [security-requirement-extraction](https://github.com/wshobson/agents/tree/main/plugins/security-scanning/skills/security-requirement-extraction) | wshobson/agents | **79.0** | 18.9 | 15 | Derive security requirements from threat models and business context. Use when translating threats into action |
+| 33 |  | [broken-authentication](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/security/broken-authentication) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | This skill should be used when the user asks to "test for broken authentication vulnerabilities", "assess sess |
+| 34 |  | [red-team-tools](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/security/red-team-tools) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | This skill should be used when the user asks to "follow red team methodology", "perform bug bounty hunting", " |
+| 35 |  | [wireshark-analysis](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/security/wireshark-analysis) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | This skill should be used when the user asks to "analyze network traffic with Wireshark", "capture packets for |
+| 36 |  | [nist-800-53](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/nist-800-53/skills/nist-800-53) | Sushegaad/Claude-Skills-Governance-Risk-and-Compliance | **78.8** | 29.2 | 15 | NIST SP 800-53 Rev 5 compliance advisor - all 20 control families (AC, AT, AU, CA, CM, CP, IA, IR, MA, MP, PE, |
+| 37 |  | [nis2](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/nis2/skills/nis2) | Sushegaad/Claude-Skills-Governance-Risk-and-Compliance | **78.6** | 29.0 | 15 | EU NIS2 Directive (Directive (EU) 2022/2555) compliance advisor for essential and important entities: entity c |
+| 38 | ↳ | [senior-secops](https://github.com/alirezarezvani/claude-skills/tree/main/engineering-team/skills/senior-secops) | alirezarezvani/claude-skills | **78.5** | 26.0 | 15 | Find and fix application security problems: security reviews, CVE remediation, hardening, secrets and auth, SO |
+| 39 |  | [cra-readiness](https://github.com/alirezarezvani/claude-skills/tree/main/ra-qm-team/skills/cra-readiness) | alirezarezvani/claude-skills | **78.5** | 26.0 | 15 | Use when a company that sells software, connected devices or firmware in the EU asks whether the Cyber Resilie |
+| 40 |  | [vulnerability-scanner](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/security/vulnerability-scanner) | davila7/claude-code-templates | **78.4** | 24.4 | 15 | Find exploitable security vulnerabilities in a codebase, including apps built on LLMs, agents, RAG, MCP server |
 
 ## SEO & AI Search
 
@@ -371,7 +371,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Design & Frontend
 
-778 skills, 35 in final set. Top 40:
+780 skills, 35 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -465,7 +465,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Product & Business
 
-261 skills, 20 in final set. Top 40:
+264 skills, 20 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -559,7 +559,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Data, AI & ML
 
-315 skills, 26 in final set. Top 40:
+319 skills, 26 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -606,7 +606,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## DevOps & Cloud
 
-260 skills, 15 in final set. Top 40:
+261 skills, 15 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -653,7 +653,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Agents, MCP & Skill Building
 
-49 skills, 16 in final set. Top 40:
+50 skills, 16 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -700,7 +700,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Engineering Workflow
 
-776 skills, 40 in final set. Top 40:
+782 skills, 40 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -929,39 +929,39 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 | Repo | Found via | Skills | In final | Avg top-10 | Stars | License |
 |---|---|--:|--:|--:|--:|---|
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.9 | 127467 | MIT |
-| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.8 | 345671 | MIT |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.9 | 127468 | MIT |
+| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.8 | 345670 | MIT |
 | [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.2 | 213576 | Apache-2.0 |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 32 | 94.1 | 69478 | MIT |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 361172 | MIT |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 32 | 94.1 | 69477 | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 361158 | MIT |
 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 15 | 91.1 | 50937 | Apache-2.0 |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.9 | 175968 | MIT |
-| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.4 | 37276 | MIT |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.9 | 175962 | MIT |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.4 | 37275 | MIT |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.1 | 91200 | MIT |
-| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 172 | 37 | 90.1 | 44269 | MIT |
-| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 62176 | MIT |
-| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.8 | 68172 | MIT |
+| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 172 | 37 | 90.1 | 44268 | MIT |
+| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 62175 | MIT |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.8 | 68171 | MIT |
 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 1 | 1 | 89.7 | 84746 | MIT |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.5 | 35318 | CC-BY-4.0 |
-| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 21 | 0 | 88.3 | 124585 | Apache-2.0 |
-| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.1 | 85801 | MIT |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.6 | 133213 | Apache-2.0 |
-| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 68 | 9 | 87.3 | 146442 | MIT |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.5 | 35311 | CC-BY-4.0 |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 21 | 0 | 88.3 | 124584 | Apache-2.0 |
+| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.1 | 85799 | MIT |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.6 | 133206 | Apache-2.0 |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 68 | 9 | 87.3 | 146443 | MIT |
 | [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | editorial-list | 1 | 1 | 86.9 | 44900 | MIT |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 11 | 86.4 | 331839 | MIT |
-| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.3 | 73693 | MIT |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 10 | 86.4 | 331835 | MIT |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.3 | 73691 | MIT |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 86.3 | 19336 | Apache-2.0 |
-| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 2 | 86.2 | 67139 | MIT |
+| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 2 | 86.2 | 67140 | MIT |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 86.0 | 114043 | Apache-2.0 |
 | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 14 | 85.5 | 12845 | MIT |
 | [android/skills](https://github.com/android/skills) | github-search | 46 | 9 | 85.2 | 11227 | Apache-2.0 |
 | [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | github-search | 23 | 8 | 85.2 | 28830 | MIT |
 | [huggingface/skills](https://github.com/huggingface/skills) | github-search | 18 | 3 | 84.5 | 11591 | Apache-2.0 |
 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 800 | 14 | 84.0 | 35324 | MIT |
-| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | github-search | 1 | 1 | 83.6 | 22884 | Apache-2.0 |
-| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.5 | 129487 | Apache-2.0 |
+| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | github-search | 1 | 1 | 83.6 | 22883 | Apache-2.0 |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.5 | 129486 | Apache-2.0 |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 17 | 3 | 83.5 | 69247 | MIT |
-| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 83.5 | 115527 | Apache-2.0 |
+| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 83.5 | 115525 | Apache-2.0 |
 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 28680 | Apache-2.0 |
 | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | editorial-list | 7 | 1 | 82.9 | 28869 | MIT |
 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 82.9 | 15534 | MIT |
@@ -973,16 +973,17 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [expo/skills](https://github.com/expo/skills) | github-search | 25 | 4 | 81.7 | 4488 | MIT |
 | [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | github-search | 1 | 1 | 81.6 | 8440 | MIT |
 | [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.3 | 2083 | MIT |
-| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.1 | 17574 | MIT |
+| [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.1 | 17573 | MIT |
 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 60256 | MIT |
 | [browser-use/video-use](https://github.com/browser-use/video-use) | github-search | 2 | 2 | 80.8 | 32896 | MIT |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.3 | 222053 | MIT |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 19 | 0 | 80.1 | 116488 | Apache-2.0 |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.3 | 222050 | MIT |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 19 | 0 | 80.1 | 116485 | Apache-2.0 |
 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 79.8 | 29117 | MIT |
+| [Sushegaad/Claude-Skills-Governance-Risk-and-Compliance](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance) | github-search | 36 | 3 | 79.1 | 1237 | MIT |
 | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 79.0 | 19167 | Apache-2.0 |
 | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 78.9 | 35286 | MIT |
 | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | github-search | 6 | 0 | 78.5 | 3380 | MIT |
-| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 1 | 78.5 | 29875 | Apache-2.0 |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 1 | 78.5 | 29874 | Apache-2.0 |
 | [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 78.0 | 3821 | Apache-2.0 |
 | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | github-search | 16 | 0 | 78.0 | 12597 | MIT |
 | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | github-search | 1 | 1 | 77.9 | 9309 | MIT |
@@ -991,22 +992,23 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 98285 | MIT |
 | [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 76.5 | 11536 | NOASSERTION |
 | [morganlinton/BeautifulRust](https://github.com/morganlinton/BeautifulRust) | github-search | 3 | 0 | 76.0 | 2395 | MIT |
-| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.9 | 3915 | MIT |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.8 | 135105 | MIT |
+| [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.9 | 3914 | MIT |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.8 | 135103 | MIT |
 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 1 | 75.7 | 7109 | MIT |
-| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 75.7 | 7787 | MIT |
+| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 75.7 | 7785 | MIT |
 | [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.3 | 10393 | MIT |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3313 | MIT |
 | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 75.2 | 5403 | MIT |
 | [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4202 | 0 | 75.0 | 1668 | MIT |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | instagram-reel | 1 | 0 | 74.9 | 243982 | MIT |
 | [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) | github-search | 173 | 0 | 74.8 | 1200 | NOASSERTION |
-| [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill) | reel | 1 | 1 | 74.8 | 2442 | MIT |
+| [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill) | reel | 1 | 1 | 74.8 | 2441 | MIT |
 | [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | github-search | 2 | 0 | 74.7 | 1769 | MIT |
-| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | github-search | 1 | 1 | 74.5 | 19181 | MIT |
+| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | github-search | 1 | 1 | 74.5 | 19180 | MIT |
 | [Aaryan1524/Visualize](https://github.com/Aaryan1524/Visualize) | github-search | 1 | 0 | 74.4 | 3362 | MIT |
 | [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 7 | 74.4 | 490 | Apache-2.0 |
-| [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 1 | 73.0 | 25216 | MIT |
+| [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | github-search | 1 | 1 | 73.5 | 22239 | MIT |
+| [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 1 | 73.0 | 25215 | MIT |
 | [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide) | github-search | 11 | 0 | 72.5 | 1902 | Apache-2.0 |
 | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline) | editorial-list | 2 | 1 | 72.1 | 5524 | MIT |
 | [evanca/flutter-ai-rules](https://github.com/evanca/flutter-ai-rules) | github-search | 36 | 1 | 71.8 | 686 | MIT |

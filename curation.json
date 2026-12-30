@@ -59,7 +59,15 @@
     "HKUDS/Vibe-Trading::dividend-analysis": "finance-legal",
     "android/skills::projected-hardware": "mobile",
     "alirezarezvani/claude-skills::agent-designer": "agents-skills",
-    "Moh4696/cinematic-skill::cinematic-film": "media"
+    "Moh4696/cinematic-skill::cinematic-film": "media",
+    "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::gdpr-compliance": "finance-legal",
+    "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::hipaa-compliance": "finance-legal",
+    "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::eu-ai-act": "finance-legal",
+    "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::swift-csp": "security",
+    "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::nis2": "security",
+    "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::fedramp": "security",
+    "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::nist-ai-rmf": "security",
+    "affaan-m/ECC::context-budget": "agents-skills"
   },
   "exclude": {
     "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",

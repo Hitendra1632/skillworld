@@ -53,7 +53,7 @@
       ],
       "produces": "facts.md",
       "checkpoint": true,
-      "how": "First refuse a film about a private person and stop. Every fact gets a source link you opened; two for any claim that could hurt someone's name. If sources disagree, say so or leave it out. If this computer cannot make video (no code execution, Python 3.9 or ffmpeg), say so now: the result will be the script, timing table, photo list and credits, not a film.",
+      "how": "First refuse a film about a private person and stop. If they ask for a length outside 60 to 90 seconds, say this job makes 60 to 90 seconds, offer the nearest end and wait for a yes. Every fact gets a source link you opened; two for any claim that could hurt someone's name. If sources disagree, say so or leave it out. If this computer cannot make video (no code execution, Python 3.9 or ffmpeg), say so now: the result will be the script, timing table, photo list and credits, not a film. Then make the first line of facts.md 'FILM: not made' and the reason, skip the draft and film steps, and write captions.srt from the estimated times in beats.md.",
       "model_tier": "deep",
       "plain": "Finding the angle and checking the facts"
     },
@@ -109,7 +109,7 @@
       ],
       "produces": "credits.md",
       "checkpoint": false,
-      "how": "Run the skill's credits command. Every picture has a source, author and licence, or is marked as the person's own.",
+      "how": "Run the skill's credits command. Every picture has a source, author and licence, or is marked as the person's own: for those, write 'Own photo' as the licence and set license_ok to true in photos.json before running the command.",
       "model_tier": "fast",
       "plain": "Writing the picture credits"
     },
@@ -178,7 +178,7 @@
   ],
   "fallbacks": {},
   "first_prompt": "Run the make-a-documentary autopilot about: <a true story>",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "category": "write-and-publish",
   "difficulty": "standard",
   "added": "2026-12-28",
@@ -198,7 +198,7 @@
   "done_when": [
     {
       "id": "film-plays",
-      "check": "documentary.mp4 plays, has sound and lasts 60 to 90 seconds.",
+      "check": "documentary.mp4 plays, has sound and lasts 60 to 90 seconds. If facts.md starts with 'FILM: not made' and a reason, it passes when there is no .mp4 in the folder.",
       "how_to_check": "ffprobe the duration and streams",
       "kind": "test"
     },
@@ -216,25 +216,25 @@
     },
     {
       "id": "licences-free",
-      "check": "No picture has a missing or non-free licence.",
+      "check": "No picture has a missing or non-free licence, except those marked as the person's own.",
       "how_to_check": "read the licence column of credits.md",
       "kind": "content"
     },
     {
       "id": "recreations-labelled",
-      "check": "Every recreated document shows its Recreation label on screen.",
+      "check": "Every recreated document shows its Recreation label on screen. Passes if facts.md starts with 'FILM: not made'.",
       "how_to_check": "look at the stills of each one",
       "kind": "content"
     },
     {
       "id": "captions-match",
-      "check": "captions.srt matches the narration word for word and ends before the film does.",
+      "check": "captions.srt matches the narration word for word and ends before the film does (if facts.md starts with 'FILM: not made', only the words are checked).",
       "how_to_check": "compare with script.json and the duration",
       "kind": "match"
     },
     {
       "id": "no-black",
-      "check": "No black stretch is longer than 1 second.",
+      "check": "No black stretch is longer than 1 second. Passes if facts.md starts with 'FILM: not made'.",
       "how_to_check": "ffmpeg blackdetect with d=1",
       "kind": "test"
     },

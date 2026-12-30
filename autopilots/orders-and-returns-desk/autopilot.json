@@ -80,6 +80,7 @@
       "skill": "xlsx",
       "goal": "Suggest an outcome with the rule it rests on.",
       "takes": [
+        "messages",
         "orders-matched.csv",
         "return-rules.md"
       ],
@@ -94,6 +95,7 @@
       "skill": "copywriting",
       "goal": "Draft a reply for each message.",
       "takes": [
+        "messages",
         "returns-queue.csv",
         "orders-matched.csv",
         "return-rules.md",
@@ -159,7 +161,7 @@
     }
   ],
   "first_prompt": "Run the orders-and-returns-desk autopilot. I will paste my policy, the messages and the orders.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "featured": false,

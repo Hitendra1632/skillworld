@@ -449,9 +449,9 @@ scripts/                      fetch.py (pull) and evaluate.py (score, rank, buil
 Every skill here belongs to its upstream author and keeps its upstream license. Each vendored folder has a `SOURCE.md` linking back and a copy of the upstream license (`LICENSE.txt` or `UPSTREAM-LICENSE`). Only repos with permissive licenses (MIT, Apache-2.0, CC-BY) are vendored. If you're an author and want a skill removed or re-pointed, open an issue. The skillworld scripts and docs are MIT.
 
 
-## The final set (349 skills)
+## The final set (352 skills)
 
-_Last updated 2026-12-30 · 8450 skills scored from 109 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
+_Last updated 2026-12-30 · 8487 skills scored from 111 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
 
 
 <details><summary><b>Mobile Development</b> — 20 skills</summary>
@@ -481,15 +481,16 @@ _Last updated 2026-12-30 · 8450 skills scored from 109 repos. Full ranking: [LE
 
 </details>
 
-<details><summary><b>Education & Teaching</b> — 1 skills</summary>
+<details><summary><b>Education & Teaching</b> — 2 skills</summary>
 
 | Skill | Score | From | What it does |
 |---|--:|---|---|
 | [`syllabus`](skills/education/syllabus) | 82.5 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills/tree/main/research/syllabus/skills/syllabus) | Use when the user shares a course syllabus or outline and wants supplementary readings. Groups topics with topic_grouper |
+| [`socratic-tutor`](skills/education/socratic-tutor) | 73.5 | [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) | Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diag |
 
 </details>
 
-<details><summary><b>Finance & Legal</b> — 5 skills</summary>
+<details><summary><b>Finance & Legal</b> — 7 skills</summary>
 
 | Skill | Score | From | What it does |
 |---|--:|---|---|
@@ -497,7 +498,9 @@ _Last updated 2026-12-30 · 8450 skills scored from 109 repos. Full ranking: [LE
 | [`draft-nda`](skills/finance-legal/draft-nda) | 81.7 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/draft-nda) | Draft a detailed Non-Disclosure Agreement between two parties covering information types, jurisdiction, and clauses need |
 | [`stock-analysis`](skills/finance-legal/stock-analysis) | 81.7 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills/tree/main/finance/skills/stock-analysis) | Analyze, research or value a listed stock or company (US, global, NSE or BSE) with verified data, ratios, scores and val |
 | [`privacy-policy`](skills/finance-legal/privacy-policy) | 79.7 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills/tree/main/pm-toolkit/skills/privacy-policy) | Draft a detailed privacy policy covering data types, jurisdiction, GDPR and compliance considerations, and clauses needi |
-| [`context-budget`](skills/finance-legal/context-budget) | 76.6 | [affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/skills/context-budget) | Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bounded stati |
+| [`hipaa-compliance`](skills/finance-legal/hipaa-compliance) | 79.6 | [Sushegaad/Claude-Skills-Governance-Risk-and-Compliance](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/hipaa-compliance/skills/hipaa-compliance) | Expert HIPAA compliance assistant for healthcare and software contexts. Use this skill whenever the user mentions HIPAA, |
+| [`gdpr-compliance`](skills/finance-legal/gdpr-compliance) | 78.6 | [Sushegaad/Claude-Skills-Governance-Risk-and-Compliance](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/gdpr-compliance/skills/gdpr-compliance) | Expert GDPR compliance assistant covering all four core workflows: (1) auditing code and systems for GDPR violations, (2 |
+| [`eu-ai-act`](skills/finance-legal/eu-ai-act) | 77.3 | [Sushegaad/Claude-Skills-Governance-Risk-and-Compliance](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance/tree/main/plugins/eu-ai-act/skills/eu-ai-act) | EU AI Act (Regulation (EU) 2024/1689) compliance advisor - risk classification across all four tiers, all prohibited pra |
 
 </details>
 

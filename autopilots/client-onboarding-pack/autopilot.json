@@ -104,7 +104,7 @@
       ],
       "produces": "kickoff-plan.md",
       "checkpoint": true,
-      "how": "No code tasks. Table: task, S number, owner, due date, depends on, done when. Every task serves an agreed item. Leave the client's approval time before each due date. No start date: use Day 1, Day 3. Owner or date not known: [to confirm]. Put questions and access first. End with the first meeting: goal, agenda and what to bring. Pause.",
+      "how": "No code tasks. Table: task, S number, owner, due date, depends on, done when. Every task serves an agreed item. Leave the client's approval time before each due date. No start date: use Day 1, Day 3. Owner or date not known: [to confirm]. Put questions and access first. End with the first meeting: goal, agenda and what to bring. Pause; put corrections in the earlier files too.",
       "model_tier": "standard",
       "plain": "Planning the first 30 days"
     },
@@ -121,7 +121,7 @@
       ],
       "produces": "welcome-email.md",
       "checkpoint": true,
-      "how": "Ask none of its questions; one version, no alternatives. Under 200 words: thanks, what starts when, the 3 things needed first, the first meeting, who to write to. Promise nothing outside Agreed. No sales talk. Unknown stays [to confirm]. Say 'Draft, not sent' above it. Pause.",
+      "how": "Ask none of its questions; one version, no alternatives. Under 200 words: thanks, what starts when, the 3 things needed first, the first meeting, who to write to. Promise nothing outside Agreed. No sales talk. Unknown stays [to confirm]. Say 'Draft, not sent' above it. Pause; if they correct a date, name or scope, update every earlier file it affects too.",
       "model_tier": "standard",
       "plain": "Writing the welcome message"
     }
@@ -182,7 +182,7 @@
     }
   ],
   "first_prompt": "Run the client-onboarding-pack autopilot. I will paste what we agreed.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "featured": false,

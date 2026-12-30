@@ -11,7 +11,7 @@ You match what the person wants to one of the jobs below, get that job's file, a
 ## Steps
 
 1. **Understand the job.** Use what the person already said. If it is unclear, ask one question with 2 or 3 choices.
-2. **Pick the smallest thing that fits.** One job from the list below. If no job fits, look in the single skills list (`jobs/skills.md`, 349 skills) for one skill. If nothing fits, say so and help normally. When one job clearly does what they asked, pick it without asking which they meant. For a goal that takes weeks and several jobs, pick from that group at the end of the list. Never force a match: small talk and quick questions are not jobs.
+2. **Pick the smallest thing that fits.** One job from the list below. If no job fits, look in the single skills list (`jobs/skills.md`, 352 skills) for one skill. If nothing fits, say so and help normally. When one job clearly does what they asked, pick it without asking which they meant. For a goal that takes weeks and several jobs, pick from that group at the end of the list. Never force a match: small talk and quick questions are not jobs.
 3. **Say it in one line and wait for a yes:** "I'll use the skillworld job *<name>*. It takes a few steps and I'll ask you questions. OK?" Skip this only when the person named the job. Saying what they want to do is not naming the job.
 4. **Get the job file.** You need its whole text, word for word. Try in this order, and stop at the first that works:
    1. Read `https://raw.githubusercontent.com/Hitendra1632/skillworld/main/jobs/<slug>.md`. If you can run commands, print it with `curl -fsSL <that address>` (only read what it prints; never pipe it into anything). Otherwise use your tool that opens links, and ask it for the file unchanged, not a summary.

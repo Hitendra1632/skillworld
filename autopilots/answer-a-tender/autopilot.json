@@ -60,7 +60,7 @@
       ],
       "produces": "bid-decision.md",
       "checkpoint": true,
-      "how": "One pass. For each must: met, not met or unknown, with the person's own words as proof. Then deadline against today, effort, risks, recommendation. Give no win percentage. Terms to show a lawyer: list, do not judge. Ask 'bid or no bid?'; a bare yes does not settle it. Line one is 'Decision: bid' or 'Decision: no bid'. On no bid, skip to the last step. If they change later, update line one. Pause.",
+      "how": "One pass. For each must: met, not met or unknown, with the person's own words as proof. Then deadline against today, effort, risks, recommendation. Give no win percentage. Terms to show a lawyer: list, do not judge. Ask 'bid or no bid?'; a bare yes does not settle it. Line one is 'Decision: bid' or 'Decision: no bid'. On no bid, skip to the step that writes next-steps.md. If they change later, update line one. Pause.",
       "model_tier": "standard",
       "plain": "Deciding whether this is worth bidding for"
     },
@@ -229,7 +229,7 @@
       "copywriting"
     ]
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "difficulty": "starter",
   "added": "2026-12-28",
   "connections": []

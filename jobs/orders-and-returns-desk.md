@@ -1,6 +1,6 @@
 # skillworld job: Handle orders and returns
 
-Job `orders-and-returns-desk`, version 1.0.0.
+Job `orders-and-returns-desk`, version 1.0.1.
 
 Help me with this job: handle orders and returns.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.

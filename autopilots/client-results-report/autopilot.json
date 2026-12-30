@@ -130,7 +130,7 @@
     },
     {
       "id": "numbers-traced",
-      "check": "Every number in the slides is in numbers.csv or is worked out in changes.md from rows there, and each numbers.csv row names its source file and row or range.",
+      "check": "Every number in the slides is in numbers.csv, is worked out in changes.md from rows there, or is a target, date or count the person gave, and each numbers.csv row names its source file and row or range.",
       "how_to_check": "Extract slide text with python-pptx, or with zipfile if it is missing, match each number, then open 5 source ranges.",
       "kind": "match"
     },
@@ -160,7 +160,7 @@
     }
   ],
   "first_prompt": "Run the client-results-report autopilot. I will attach this month's exports.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "work-with-data",
   "difficulty": "starter",
   "featured": false,

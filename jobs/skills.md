@@ -95,7 +95,7 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - canary: Watches a site after launch and flags problems. By garrytan (MIT). `skills/devops-cloud/canary`
 - ci-cd-and-automation: Sets up automated build, test and deploy pipelines. By addyosmani (MIT). `skills/devops-cloud/ci-cd-and-automation`
 - cli-developer: Helps you design and build command-line tools people find easy to use. By Jeffallan (MIT). `skills/devops-cloud/cli-developer`
-- cloud-architect: Designs cloud architectures, creates migration plans, generates cost optimization recommendations, and… By Jeffallan (MIT). `skills/devops-cloud/cloud-architect`
+- cloud-architect: Plans cloud setups, moves to the cloud, costs and disaster recovery. By Jeffallan (MIT). `skills/devops-cloud/cloud-architect`
 - cost-optimization: Finds ways to cut cloud bills on AWS, Azure, Google Cloud and Oracle Cloud. By wshobson (MIT). `skills/devops-cloud/cost-optimization`
 - deployment-pipeline-design: Designs multi-stage deployment pipelines with approvals and safe rollouts. By wshobson (MIT). `skills/devops-cloud/deployment-pipeline-design`
 - hybrid-cloud-networking: Plans secure links between company data centers and cloud platforms. By wshobson (MIT). `skills/devops-cloud/hybrid-cloud-networking`
@@ -119,6 +119,7 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - pptx: Creates and edits PowerPoint slide decks. By anthropics (Apache-2.0). `skills/docs-office/pptx`
 - presenting-conference-talks: Makes conference talk slides and speaker notes from a research paper. By Orchestra-Research (MIT). `skills/docs-office/presenting-conference-talks`
 - xlsx: Reads, edits and creates spreadsheets and CSV files. By anthropics (Apache-2.0). `skills/docs-office/xlsx`
+- socratic-tutor: Teaches you a topic by asking questions until you really know it. By janestreet (MIT). `skills/education/socratic-tutor`
 - syllabus: Find recent research papers to add to a course syllabus. By alirezarezvani (MIT). `skills/education/syllabus`
 - api-and-interface-design: Design clear, stable interfaces between parts of software. By addyosmani (MIT). `skills/engineering/api-and-interface-design`
 - brainstorming: Explore what you really want before building or planning something new. By obra (MIT). `skills/engineering/brainstorming`
@@ -160,9 +161,11 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - webapp-testing: Test a local web app with a real browser and screenshots. By anthropics (Apache-2.0). `skills/engineering/webapp-testing`
 - wizard: Create a guided script that walks a person through manual setup steps. By mattpocock (MIT). `skills/engineering/wizard`
 - writing-plans: Turn requirements into a clear multi-step plan before coding. By obra (MIT). `skills/engineering/writing-plans`
-- context-budget: Check how much of Claude's context is left. By affaan-m (MIT). `skills/finance-legal/context-budget`
 - dividend-analysis: Checks whether a company's dividend looks sustainable. Not trading advice. By HKUDS (MIT). `skills/finance-legal/dividend-analysis`
 - draft-nda: Draft a non-disclosure agreement between two parties. By phuryn (MIT). `skills/finance-legal/draft-nda`
+- eu-ai-act: Works out which EU AI Act rules apply to your AI product and by when. By Sushegaad (MIT). `skills/finance-legal/eu-ai-act`
+- gdpr-compliance: Checks how you handle personal data against European privacy law and drafts the documents. By Sushegaad (MIT). `skills/finance-legal/gdpr-compliance`
+- hipaa-compliance: Checks health data handling against US HIPAA rules and drafts policies. By Sushegaad (MIT). `skills/finance-legal/hipaa-compliance`
 - privacy-policy: Draft a privacy policy with compliance points flagged. By phuryn (MIT). `skills/finance-legal/privacy-policy`
 - stock-analysis: Research and value a listed company with ratios and scores. By alirezarezvani (MIT). `skills/finance-legal/stock-analysis`
 - ai-behavior-trees-utility-ai: Write game character decision logic using behavior trees and scoring. By gamedev-skills (Apache-2.0). `skills/gamedev/ai-behavior-trees-utility-ai`

@@ -1,6 +1,6 @@
 # skillworld job: Tell the client what happened
 
-Job `client-results-report`, version 1.0.0.
+Job `client-results-report`, version 1.0.1.
 
 Help me with this job: tell the client what happened.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.
@@ -34,7 +34,7 @@ RULES
 FINAL CHECK
 Before you say the job is done, check each of these against what you made, say pass or fail for each, and fix any fail:
 - numbers.csv, changes.md and report-draft.md exist and are not empty, and so does monthly-report.pptx, or monthly-report.md when slides could not be made.
-- Every number in the slides is in numbers.csv or is worked out in changes.md from rows there, and each numbers.csv row names its source file and row or range.
+- Every number in the slides is in numbers.csv, is worked out in changes.md from rows there, or is a target, date or count the person gave, and each numbers.csv row names its source file and row or range.
 - Every change and percent in changes.md equals a fresh calculation from numbers.csv, within rounding.
 - report-draft.md names at least one thing that did not go well, or says why there is none.
 - A cause is stated as fact only where the data itself shows it; every other reason says 'may' or 'might'.

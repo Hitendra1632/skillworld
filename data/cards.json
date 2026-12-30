@@ -681,7 +681,7 @@
    "code execution"
   ],
   "level": "engineer",
-  "source_hash": "10ba3c1d75c9decbdfa08279ba9fee6e0262750475411b0b8130e84e6f7d4736",
+  "source_hash": "61c733769a0af845fdb496bced5ee3e308d7e0491eec8d829b4a90e59b4b853c",
   "stale": true
  },
  {
@@ -803,7 +803,7 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "d4cd6d7da6a888deb4718b69ae5223dbce2721b6b69c6f2810f523890235864b",
+  "source_hash": "f87d6125bdcb77ec2fc0a30b0c7fbf4d28e33f4a9c49afcd0b12b7689eb10639",
   "stale": true
  },
  {
@@ -996,7 +996,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "e4d19b7f5f95fd156530b9e6f6a3d5b9328f47d8a476ab04ce8fe425e4a923f5",
+  "source_hash": "fedc4a59fe21b2bb27da74c831a7ab0e3cbb677ca5ecc8c9e3521ca76fb53e59",
   "stale": true
  },
  {
@@ -1105,7 +1105,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "4258e51435b3c3db19450a83930ae38dc5e868bcc145f8ed1fff6baa52980a6a",
+  "source_hash": "2b50235b7747849954d844de7730f6dea2e7905cc745bd6cbd4d8770aa45d5d1",
   "stale": true
  },
  {
@@ -1166,7 +1166,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "cadc3b536dd95a64891b654e1b1b86adfd261d316bd0f60c599f495aaaf6ad88",
+  "source_hash": "dd843e3e6ef129f2a9a4a2272a782e3386705b88707bf8b6fcc30648fa69662f",
   "stale": true
  },
  {
@@ -1179,7 +1179,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "63d6e0cb61dfa73e61ca9a3ddcae7cd6351089c5b288c3efa5193cc2959d40ce",
+  "source_hash": "eea5a5229edc87846835f3c2658d107c268521e3c259d291e264c26af28666bc",
   "stale": true
  },
  {
@@ -1244,16 +1244,15 @@
  },
  {
   "name": "cloud-architect",
-  "one_liner": "Designs cloud architectures, creates migration plans, generates cost optimization recommendations, and produces disaster recovery strategies…",
-  "who_its_for": "See the description",
-  "try_this": "Use the cloud-architect skill to help me with: <your task>",
-  "you_get": "See the skill's description for what it produces.",
+  "one_liner": "Plans cloud setups, moves to the cloud, costs and disaster recovery.",
+  "who_its_for": "Teams running apps on AWS, Azure or Google Cloud",
+  "try_this": "Design a cloud setup for <my app> on AWS and list the main costs and risks.",
+  "you_get": "An architecture plan with security, cost and recovery advice",
   "needs": [
-   "code execution"
+   "nothing"
   ],
-  "level": "intermediate",
-  "source_hash": "25180d324dcb07b96755049662bca4e544e932078b021f738e7c5ed0e8ba7c64",
-  "auto": true
+  "level": "engineer",
+  "source_hash": "25180d324dcb07b96755049662bca4e544e932078b021f738e7c5ed0e8ba7c64"
  },
  {
   "name": "terraform-engineer",
@@ -1425,6 +1424,18 @@
   "source_hash": "674faf77e7d025a75e35e0b924f58473bf3203ffb9e31c05359daef63be6dca6"
  },
  {
+  "name": "socratic-tutor",
+  "one_liner": "Teaches you a topic by asking questions until you really know it.",
+  "who_its_for": "Anyone learning a subject or preparing for a test",
+  "try_this": "Teach me <topic>. Find out what I already know first, then quiz me until I master it.",
+  "you_get": "A skill map of your progress, practice questions and a final test",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37"
+ },
+ {
   "name": "systematic-debugging",
   "one_liner": "Find the cause of a bug before proposing any fix.",
   "who_its_for": "Developers facing bugs",
@@ -1482,7 +1493,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "1d3cf0730acb9d03f924689c9cde5f4f1afdc3d05cc6153a5e318299f8aa8db4",
+  "source_hash": "146313fe5b5091d583f63a39d0ca8fc69f65ad87e88c58c950a06639c190292f",
   "stale": true
  },
  {
@@ -1591,7 +1602,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "d0828c321be248912c0475b596b2270b6cdbb5d6c06988e54f8639e3033f34cf",
+  "source_hash": "c4d6a5de1ed4a82073d2ffa60301766e250ffd628ca5cfd98856cafd2a35a9ca",
   "stale": true
  },
  {
@@ -1785,7 +1796,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "e13b433345e6bf425c3625442ac1b3507b371c18d7ea3e3db822da7a7f742a29",
+  "source_hash": "da3d7cca5453e830f7822f31cb17d8ba7e41fd50cca1cb21e6395783cb36dcf3",
   "stale": true
  },
  {
@@ -1834,7 +1845,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "df4bd0e0910d471549fa0b1155bd2762a4287f9a6f8f676d80f52bf0999907d0",
+  "source_hash": "bf2e8e66ae21ae95d836fb11af8bdc87078bcd307cf55eb189db8a4629f1c4bb",
   "stale": true
  },
  {
@@ -1958,16 +1969,40 @@
   "source_hash": "4388e746dbde28b3eb04bbd88f8a8fe526545fce68a6e5a058d2f70ecadf364f"
  },
  {
-  "name": "context-budget",
-  "one_liner": "Check how much of Claude's context is left.",
-  "who_its_for": "People hitting context limits in Claude Code or Codex",
-  "try_this": "How much context do I have left?",
-  "you_get": "A reading from the built-in meter, plus an optional audit.",
+  "name": "hipaa-compliance",
+  "one_liner": "Checks health data handling against US HIPAA rules and drafts policies.",
+  "who_its_for": "Clinics and people building health software in the US",
+  "try_this": "Review how <my health app> stores patient records against HIPAA and list what to fix.",
+  "you_get": "A review with rule numbers and next steps, or a draft policy to show a lawyer",
   "needs": [
-   "Claude Code or Codex"
+   "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "793d51ac6639a466213800c228189a48b102c88d7cfb5b0651baa3480a577206"
+  "source_hash": "cc80fa44e5eaaba34e540d2443e593e53d0eda1485d91e669bd3212d51b28fc2"
+ },
+ {
+  "name": "gdpr-compliance",
+  "one_liner": "Checks how you handle personal data against European privacy law and drafts the documents.",
+  "who_its_for": "Businesses and developers with customers in Europe or the UK",
+  "try_this": "Check how <my app> collects and stores customer data against GDPR and list what to fix.",
+  "you_get": "A list of gaps with the law's article numbers, or a draft document to show a lawyer",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "a633e416ef70f5dc4fcb701d3457321856a92c5a967076c0fef2e9d3723e7b25"
+ },
+ {
+  "name": "eu-ai-act",
+  "one_liner": "Works out which EU AI Act rules apply to your AI product and by when.",
+  "who_its_for": "Companies that build or use AI in the EU",
+  "try_this": "We use AI to <what it does> in the EU. Which AI Act rules apply to us, and by when?",
+  "you_get": "Your risk level, a list of duties and the dates that matter",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "5a92731e3f506518c74964b2777349e616faf5fc07f2f50afd0d554e8d206b0c"
  },
  {
   "name": "ai-behavior-trees-utility-ai",
@@ -2231,7 +2266,7 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "e25f568aaa0c0b15479326a43f36c6e0de4ddd8780abcd2daef9b676c3117c02",
+  "source_hash": "fccc064c829b09fdc35f423c0306b6ddd4068226e4841df1747c60910707e30e",
   "stale": true
  },
  {
@@ -2280,7 +2315,7 @@
    "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "4b22b0ff4faa00f61181f4fee37fe864c796187a4b9b41af4c757ec2a9e46d24",
+  "source_hash": "dc6dd07a1499ea823a6a2f8c1c3bfd8a03429b7972063958c21c670230c6c0aa",
   "stale": true
  },
  {
@@ -2293,7 +2328,7 @@
    "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "b5614362ac19f5ab3594da1ab85c2ded9601fa932f465b84bb423c1d4a3597a0",
+  "source_hash": "7c0107d32509a9c6a05bd22504eb8906d75fbbce2088e3a6318eeaec5991e4ee",
   "stale": true
  },
  {
@@ -2330,7 +2365,7 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "aa251d29834c736cc61490910e36faca9d9b8f9f2b42801ea1651e124ba487a4",
+  "source_hash": "4345dd91d8014e6f0054b0a2672268aa1903a33304511b7c5c3cc81c7aec078f",
   "stale": true
  },
  {
@@ -2650,7 +2685,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "55d931c558317a31023aacc0d059d39cd3753e7a68b527cb08baa39c9554ad0b",
+  "source_hash": "470b405a2dbfa31a4c102a4ef29c593f92ce48408e600aa3e974eea7f2059405",
   "stale": true
  },
  {
@@ -3666,7 +3701,7 @@
    "nothing"
   ],
   "level": "engineer",
-  "source_hash": "61eb8050566ffab5ab0f891c247cacae615f685b83f0d9e02283561761ea692b",
+  "source_hash": "a2b4fa196f1122f1102a03ef35729eb2c0fe54e9b161c657c6bba0ba138cab59",
   "stale": true
  },
  {
@@ -3908,7 +3943,7 @@
    "nothing"
   ],
   "level": "intermediate",
-  "source_hash": "673fa46bad2f2d4649955c473b11778bd2d258317662df670b31414e28725a84",
+  "source_hash": "c776671124cffa8788ac62cac4dda87ab56c6985abf483d3e907b217ed22de67",
   "stale": true
  },
  {
@@ -4188,7 +4223,7 @@
    "code execution"
   ],
   "level": "beginner",
-  "source_hash": "9ab030cb8958e21f143e845a03bcd59350e36ed246b638a0dccf855055b4e78d",
+  "source_hash": "def9fa12f973a13c12ce2da71ae62eec4c00a0a15f11324fd07f8ce2130be461",
   "stale": true
  },
  {

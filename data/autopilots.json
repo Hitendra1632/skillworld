@@ -754,7 +754,7 @@
    "next-steps.md"
   ],
   "first_prompt": "Run the answer-a-tender autopilot. I will attach a tender and tell you about my business.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [
@@ -837,7 +837,7 @@
     ],
     "produces": "bid-decision.md",
     "checkpoint": true,
-    "how": "One pass. For each must: met, not met or unknown, with the person's own words as proof. Then deadline against today, effort, risks, recommendation. Give no win percentage. Terms to show a lawyer: list, do not judge. Ask 'bid or no bid?'; a bare yes does not settle it. Line one is 'Decision: bid' or 'Decision: no bid'. On no bid, skip to the last step. If they change later, update line one. Pause.",
+    "how": "One pass. For each must: met, not met or unknown, with the person's own words as proof. Then deadline against today, effort, risks, recommendation. Give no win percentage. Terms to show a lawyer: list, do not judge. Ask 'bid or no bid?'; a bare yes does not settle it. Line one is 'Decision: bid' or 'Decision: no bid'. On no bid, skip to the step that writes next-steps.md. If they change later, update line one. Pause.",
     "model_tier": "standard",
     "plain": "Deciding whether this is worth bidding for"
    },
@@ -931,10 +931,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/answer-a-tender.zip",
-  "bytes": 290118,
-  "sha256": "9a0505bd2d79521bd2aff8a5eccb9aaa81cef10bb384cb1dac3acf3cf59a66ea",
+  "bytes": 290139,
+  "sha256": "4369e11299d4976bb82816181008b1ffbb23104c5f5c7c8bdd6e462d2e3496c4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-answer-a-tender.zip",
-  "conductor_sha256": "de0d517afb066ef219f683d83401269182d50d64bd1ae9a5823f444de22efd21",
+  "conductor_sha256": "ba471e5516c81151067399592dc164c26ebc2db8f2f4828a19ae999a90643c2f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/answer-a-tender.zip"
  },
  {
@@ -5058,7 +5058,7 @@
    "welcome-email.md"
   ],
   "first_prompt": "Run the client-onboarding-pack autopilot. I will paste what we agreed.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [
@@ -5176,7 +5176,7 @@
     ],
     "produces": "kickoff-plan.md",
     "checkpoint": true,
-    "how": "No code tasks. Table: task, S number, owner, due date, depends on, done when. Every task serves an agreed item. Leave the client's approval time before each due date. No start date: use Day 1, Day 3. Owner or date not known: [to confirm]. Put questions and access first. End with the first meeting: goal, agenda and what to bring. Pause.",
+    "how": "No code tasks. Table: task, S number, owner, due date, depends on, done when. Every task serves an agreed item. Leave the client's approval time before each due date. No start date: use Day 1, Day 3. Owner or date not known: [to confirm]. Put questions and access first. End with the first meeting: goal, agenda and what to bring. Pause; put corrections in the earlier files too.",
     "model_tier": "standard",
     "plain": "Planning the first 30 days"
    },
@@ -5193,7 +5193,7 @@
     ],
     "produces": "welcome-email.md",
     "checkpoint": true,
-    "how": "Ask none of its questions; one version, no alternatives. Under 200 words: thanks, what starts when, the 3 things needed first, the first meeting, who to write to. Promise nothing outside Agreed. No sales talk. Unknown stays [to confirm]. Say 'Draft, not sent' above it. Pause.",
+    "how": "Ask none of its questions; one version, no alternatives. Under 200 words: thanks, what starts when, the 3 things needed first, the first meeting, who to write to. Promise nothing outside Agreed. No sales talk. Unknown stays [to confirm]. Say 'Draft, not sent' above it. Pause; if they correct a date, name or scope, update every earlier file it affects too.",
     "model_tier": "standard",
     "plain": "Writing the welcome message"
    }
@@ -5208,10 +5208,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/client-onboarding-pack.zip",
-  "bytes": 135973,
-  "sha256": "48f2e2750d9d5b4628075ecebd74c1ce999ca42cc2e074495aec8a408127ef96",
+  "bytes": 136096,
+  "sha256": "473d6fdc51bc8e5bf1c9ff064bc431f0071eee7e22174b1c1c85cb3f43cd46f6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-client-onboarding-pack.zip",
-  "conductor_sha256": "4729467a57c09d5458403e617b4b3c73783c8f9da14d953e052c4579140de081",
+  "conductor_sha256": "f19843ded96f83f7b6055344f1732ee145b57e2604ffad78e245243493f64af9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/client-onboarding-pack.zip"
  },
  {
@@ -5262,7 +5262,7 @@
    "monthly-report.pptx"
   ],
   "first_prompt": "Run the client-results-report autopilot. I will attach this month's exports.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "work-with-data",
   "difficulty": "starter",
   "related": [
@@ -5288,7 +5288,7 @@
    },
    {
     "id": "numbers-traced",
-    "check": "Every number in the slides is in numbers.csv or is worked out in changes.md from rows there, and each numbers.csv row names its source file and row or range.",
+    "check": "Every number in the slides is in numbers.csv, is worked out in changes.md from rows there, or is a target, date or count the person gave, and each numbers.csv row names its source file and row or range.",
     "how_to_check": "Extract slide text with python-pptx, or with zipfile if it is missing, match each number, then open 5 source ranges.",
     "kind": "match"
    },
@@ -5392,10 +5392,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/client-results-report.zip",
-  "bytes": 326823,
-  "sha256": "3eff924467e5602b03863f00a702b4d1adce75942e22f43d724dbc0afdd81bc3",
+  "bytes": 326913,
+  "sha256": "08567ad5e32c8438f37ba25ce797b42ebfaa7c9686221b3e83f4e4f95f34cce7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-client-results-report.zip",
-  "conductor_sha256": "805449665a357a1b461f6648fb362261382c9d09d98dd98949f4679c425f9fe3",
+  "conductor_sha256": "5840ef54e66ec4f1415f2f2c3efb7d45c22aba0052ab2b9fd87b13ff6f459284",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/client-results-report.zip"
  },
  {
@@ -13786,7 +13786,7 @@
    "post.md"
   ],
   "first_prompt": "Run the make-a-documentary autopilot about: <a true story>",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
@@ -13810,7 +13810,7 @@
   "done_when": [
    {
     "id": "film-plays",
-    "check": "documentary.mp4 plays, has sound and lasts 60 to 90 seconds.",
+    "check": "documentary.mp4 plays, has sound and lasts 60 to 90 seconds. If facts.md starts with 'FILM: not made' and a reason, it passes when there is no .mp4 in the folder.",
     "how_to_check": "ffprobe the duration and streams",
     "kind": "test"
    },
@@ -13828,25 +13828,25 @@
    },
    {
     "id": "licences-free",
-    "check": "No picture has a missing or non-free licence.",
+    "check": "No picture has a missing or non-free licence, except those marked as the person's own.",
     "how_to_check": "read the licence column of credits.md",
     "kind": "content"
    },
    {
     "id": "recreations-labelled",
-    "check": "Every recreated document shows its Recreation label on screen.",
+    "check": "Every recreated document shows its Recreation label on screen. Passes if facts.md starts with 'FILM: not made'.",
     "how_to_check": "look at the stills of each one",
     "kind": "content"
    },
    {
     "id": "captions-match",
-    "check": "captions.srt matches the narration word for word and ends before the film does.",
+    "check": "captions.srt matches the narration word for word and ends before the film does (if facts.md starts with 'FILM: not made', only the words are checked).",
     "how_to_check": "compare with script.json and the duration",
     "kind": "match"
    },
    {
     "id": "no-black",
-    "check": "No black stretch is longer than 1 second.",
+    "check": "No black stretch is longer than 1 second. Passes if facts.md starts with 'FILM: not made'.",
     "how_to_check": "ffmpeg blackdetect with d=1",
     "kind": "test"
    },
@@ -13900,7 +13900,7 @@
     ],
     "produces": "facts.md",
     "checkpoint": true,
-    "how": "First refuse a film about a private person and stop. Every fact gets a source link you opened; two for any claim that could hurt someone's name. If sources disagree, say so or leave it out. If this computer cannot make video (no code execution, Python 3.9 or ffmpeg), say so now: the result will be the script, timing table, photo list and credits, not a film.",
+    "how": "First refuse a film about a private person and stop. If they ask for a length outside 60 to 90 seconds, say this job makes 60 to 90 seconds, offer the nearest end and wait for a yes. Every fact gets a source link you opened; two for any claim that could hurt someone's name. If sources disagree, say so or leave it out. If this computer cannot make video (no code execution, Python 3.9 or ffmpeg), say so now: the result will be the script, timing table, photo list and credits, not a film. Then make the first line of facts.md 'FILM: not made' and the reason, skip the draft and film steps, and write captions.srt from the estimated times in beats.md.",
     "model_tier": "deep",
     "plain": "Finding the angle and checking the facts"
    },
@@ -13956,7 +13956,7 @@
     ],
     "produces": "credits.md",
     "checkpoint": false,
-    "how": "Run the skill's credits command. Every picture has a source, author and licence, or is marked as the person's own.",
+    "how": "Run the skill's credits command. Every picture has a source, author and licence, or is marked as the person's own: for those, write 'Own photo' as the licence and set license_ok to true in photos.json before running the command.",
     "model_tier": "fast",
     "plain": "Writing the picture credits"
    },
@@ -14032,10 +14032,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/make-a-documentary.zip",
-  "bytes": 260330,
-  "sha256": "e64ec299b5397d780162ae478fa968d8b66a14bc7d6a78fb72cbbbb971054a83",
+  "bytes": 261360,
+  "sha256": "6ef60f1a2781beb9db1b9b01230c6ef13df71d7e8bedbf938d99bd07e7c7908c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-a-documentary.zip",
-  "conductor_sha256": "d70fd856fea9339697f57303ffe8e6b6cf772d65f58b789f1f3d160ea0b07345",
+  "conductor_sha256": "328c4202d12684d64da97a715925486ba9eab93abd0ae8d85cd00605c7088743",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-a-documentary.zip"
  },
  {
@@ -15854,7 +15854,7 @@
    "reply-drafts.md"
   ],
   "first_prompt": "Run the orders-and-returns-desk autopilot. I will paste my policy, the messages and the orders.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "related": [
@@ -15947,6 +15947,7 @@
     "skill": "xlsx",
     "goal": "Suggest an outcome with the rule it rests on.",
     "takes": [
+     "messages",
      "orders-matched.csv",
      "return-rules.md"
     ],
@@ -15961,6 +15962,7 @@
     "skill": "copywriting",
     "goal": "Draft a reply for each message.",
     "takes": [
+     "messages",
      "returns-queue.csv",
      "orders-matched.csv",
      "return-rules.md",
@@ -15983,10 +15985,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/orders-and-returns-desk.zip",
-  "bytes": 323932,
-  "sha256": "ba74a52a4b106681d26ec1bdfb3d6b1a559944b8b821a7c986fef6d4233f5734",
+  "bytes": 323952,
+  "sha256": "86cab2aa80bfc84754be6980e3ccc5cfc4007da4aed241abc0f8f469beab5fca",
   "conductor_zip": "dist/autopilots/conductors/autopilot-orders-and-returns-desk.zip",
-  "conductor_sha256": "018f53698f3566f0c2909aff1ff514bdf821bea11ae3ef3885d1a63eccd4005d",
+  "conductor_sha256": "2fb32e8d636d56a172cc1914377c199d902c37adbf6d86ca479f4b47ea71818c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/orders-and-returns-desk.zip"
  },
  {

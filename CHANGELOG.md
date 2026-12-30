@@ -2,6 +2,15 @@
 
 ## 2026-12-30
 
+- 37 new skills found upstream
+- ➕ entered final set: `Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::eu-ai-act`
+- ➕ entered final set: `Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::gdpr-compliance`
+- ➕ entered final set: `Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::hipaa-compliance`
+- ➕ entered final set: `janestreet/agent_skills::socratic-tutor`
+- ➖ left final set: `affaan-m/ECC::context-budget`
+
+## 2026-12-30
+
 - 1 new skills found upstream
 - ➕ entered final set: `Jeffallan/claude-skills::cloud-architect`
 - ➖ left final set: `garrytan/gstack::land-and-deploy`
