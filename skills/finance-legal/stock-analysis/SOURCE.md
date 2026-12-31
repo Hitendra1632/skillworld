@@ -4,6 +4,6 @@ Vendored by skillworld from **[alirezarezvani/claude-skills](https://github.com/
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **81.7** | 8.8/25 | 9.7/10 | 15/15 | 29.2/30 | 15/15 | 4/5 |
+| **82.0** | 8.8/25 | 10.0/10 | 15/15 | 29.2/30 | 15/15 | 4/5 |
 
 Rank 3 in Finance & Legal. Beat 0 similar skill(s).

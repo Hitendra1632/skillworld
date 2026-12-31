@@ -7,8 +7,7 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| move-home.zip | 1 | 1 | 1 |
-| study-for-an-exam.zip | 0 | 0 | 1 |
+| autopilot-move-home.zip | 1 | 1 | 1 |
 | ab-test-readout.zip | 0 | 0 | 0 |
 | ad-creative-set.zip | 0 | 0 | 0 |
 | ai-video-shot-plan.zip | 0 | 0 | 0 |
@@ -17,21 +16,22 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | api-docs-from-code.zip | 0 | 0 | 0 |
 | app-store-launch-kit.zip | 0 | 0 | 0 |
 | architecture-diagram-pack.zip | 0 | 0 | 0 |
+| audit-my-ads.zip | 0 | 0 | 0 |
 
 ## Top workflows
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
+| content-engine.zip | 1 | 1 | 1 |
+| ml-pipeline-workflow.zip | 1 | 1 | 1 |
 | build-an-ai-app-workflow.zip | 0 | 0 | 0 |
 | build-software-end-to-end-workflow.zip | 0 | 0 | 0 |
 | codebase-health-workflow.zip | 0 | 0 | 0 |
 | content-engine-workflow.zip | 0 | 0 | 0 |
-| content-engine.zip | 0 | 0 | 0 |
 | first-ten-customers-workflow.zip | 0 | 0 | 0 |
 | flow-build-an-ai-app.zip | 0 | 0 | 0 |
 | flow-build-software-end-to-end.zip | 0 | 0 | 0 |
 | flow-codebase-health.zip | 0 | 0 | 0 |
-| flow-content-engine.zip | 0 | 0 | 0 |
 
 ## Top packs
 
@@ -52,16 +52,16 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| springboot-security.zip | 0 | 1 | 1 |
-| vpe-advisor.zip | 0 | 1 | 1 |
-| socratic-tutor.zip | 0 | 0 | 1 |
-| 13c-metabolic-flux.zip | 0 | 0 | 0 |
-| 3d-web-experience.zip | 0 | 0 | 0 |
-| ab-testing.zip | 0 | 0 | 0 |
-| accessibility-engineering.zip | 0 | 0 | 0 |
-| ad-creative.zip | 0 | 0 | 0 |
-| ads.zip | 0 | 0 | 0 |
-| aeon.zip | 0 | 0 | 0 |
+| asd-ste100.zip | 2 | 2 | 2 |
+| audit-xls.zip | 2 | 2 | 2 |
+| humanizer.zip | 2 | 2 | 2 |
+| k12-lesson-plan-creation.zip | 2 | 2 | 2 |
+| ab-testing.zip | 1 | 1 | 1 |
+| accessibility-engineering.zip | 1 | 1 | 1 |
+| ad-creative.zip | 1 | 1 | 1 |
+| ads.zip | 1 | 1 | 1 |
+| aeon.zip | 1 | 1 | 1 |
+| agent-designer.zip | 1 | 1 | 1 |
 
 ## Connecting your tools (optional)
 

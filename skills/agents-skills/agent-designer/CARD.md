@@ -6,7 +6,7 @@
 - **You get:** An architecture plan, validated tool schemas and a report on run logs
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 77.1/100
+- **Score:** 77.4/100
 
 **Try this in Claude:**
 

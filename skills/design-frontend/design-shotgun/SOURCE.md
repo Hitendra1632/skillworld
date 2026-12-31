@@ -4,6 +4,6 @@ Vendored by skillworld from **[garrytan/gstack](https://github.com/garrytan/gsta
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **86.7** | 20.3/25 | 10.0/10 | 15/15 | 22.4/30 | 15/15 | 4/5 |
+| **86.7** | 20.4/25 | 10.0/10 | 15/15 | 22.4/30 | 15/15 | 4/5 |
 
 Rank 27 in Design & Frontend. Beat 0 similar skill(s).

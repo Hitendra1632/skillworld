@@ -10,4 +10,4 @@ Rank 20 in Marketing & Growth. Beat 1 similar skill(s).
 
 Also considered:
 
-- ad-creative (alirezarezvani/claude-skills) — 80.5
+- ad-creative (alirezarezvani/claude-skills) — 80.8

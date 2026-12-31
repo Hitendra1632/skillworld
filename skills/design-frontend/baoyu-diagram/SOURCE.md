@@ -4,6 +4,6 @@ Vendored by skillworld from **[JimLiu/baoyu-skills](https://github.com/JimLiu/ba
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **88.6** | 17.4/25 | 9.3/10 | 15/15 | 30/30 | 15/15 | 2/5 |
+| **88.6** | 17.4/25 | 9.2/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
 Rank 16 in Design & Frontend. Beat 0 similar skill(s).

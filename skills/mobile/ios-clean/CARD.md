@@ -6,7 +6,7 @@
 - **You get:** The debug bridge and related code removed.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 82.3/100
+- **Score:** 82.4/100
 
 **Try this in Claude:**
 

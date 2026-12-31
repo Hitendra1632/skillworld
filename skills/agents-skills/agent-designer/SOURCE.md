@@ -4,6 +4,6 @@ Vendored by skillworld from **[alirezarezvani/claude-skills](https://github.com/
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **77.1** | 8.8/25 | 9.7/10 | 15/15 | 24.6/30 | 15/15 | 4/5 |
+| **77.4** | 8.8/25 | 10.0/10 | 15/15 | 24.6/30 | 15/15 | 4/5 |
 
 Rank 43 in Agents, MCP & Skill Building. Beat 0 similar skill(s).

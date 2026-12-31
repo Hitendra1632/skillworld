@@ -4,7 +4,7 @@ Vendored by skillworld from **[JimLiu/baoyu-skills](https://github.com/JimLiu/ba
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **84.6** | 17.4/25 | 9.3/10 | 15/15 | 26.0/30 | 15/15 | 2/5 |
+| **84.6** | 17.4/25 | 9.2/10 | 15/15 | 26.0/30 | 15/15 | 2/5 |
 
 Rank 6 in Writing & Content. Beat 1 similar skill(s).
 

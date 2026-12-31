@@ -6,7 +6,7 @@
 - **You get:** A list of risks mapped to known attack frameworks.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 82.5/100
+- **Score:** 82.8/100
 
 **Try this in Claude:**
 

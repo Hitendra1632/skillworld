@@ -11,4 +11,4 @@ Rank 13 in Marketing & Growth. Beat 2 similar skill(s).
 Also considered:
 
 - onboarding (anthropics/claude-plugins-official) — 80.5
-- onboard (alirezarezvani/claude-skills) — 69.5
+- onboard (alirezarezvani/claude-skills) — 69.8

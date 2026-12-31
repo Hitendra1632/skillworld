@@ -10,4 +10,4 @@ Rank 44 in Productivity & Knowledge. Beat 1 similar skill(s).
 
 Also considered:
 
-- caveman (alirezarezvani/claude-skills) — 70.7
+- caveman (alirezarezvani/claude-skills) — 71.1

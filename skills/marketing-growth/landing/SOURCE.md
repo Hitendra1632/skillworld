@@ -4,6 +4,6 @@ Vendored by skillworld from **[alirezarezvani/claude-skills](https://github.com/
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **78.5** | 8.8/25 | 9.7/10 | 15/15 | 26.0/30 | 15/15 | 4/5 |
+| **78.8** | 8.8/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 4/5 |
 
 Rank 97 in Marketing & Growth. Beat 0 similar skill(s).

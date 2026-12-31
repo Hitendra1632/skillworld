@@ -4,6 +4,6 @@ Vendored by skillworld from **[anthropics/financial-services](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **72.6** | 17.5/25 | 9.5/10 | 15/15 | 13.6/30 | 15/15 | 2/5 |
+| **72.7** | 17.5/25 | 9.5/10 | 15/15 | 13.6/30 | 15/15 | 2/5 |
 
-Rank 16 in Finance & Legal. Beat 0 similar skill(s).
+Rank 15 in Finance & Legal. Beat 0 similar skill(s).

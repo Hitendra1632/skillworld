@@ -10,4 +10,4 @@ Rank 17 in Product & Business. Beat 1 similar skill(s).
 
 Also considered:
 
-- cto-advisor (alirezarezvani/claude-skills) — 82.5
+- cto-advisor (alirezarezvani/claude-skills) — 82.8
