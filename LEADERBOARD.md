@@ -1,6 +1,6 @@
 # Leaderboard
 
-Updated 2026-12-31 05:06 UTC · 8545 unique skills scored from 115 repos · 362 made the final set.
+Updated 2026-12-31 05:16 UTC · 8545 unique skills scored from 115 repos · 362 made the final set.
 
 Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final set (`skills/`).
 
@@ -75,7 +75,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 10 |  | [single-point-rubric-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/single-point-rubric-designer) | GarethManning/education-agent-skills | **74.9** | 30 | 12 | Design a single-point rubric with one criterion and open columns for evidence. Use for student self-assessment |
 | 11 |  | [learning-target-authoring-guide](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/learning-target-authoring-guide) | GarethManning/education-agent-skills | **74.4** | 29.5 | 12 | Author learning targets for a competency across developmental bands with precise, observable progression langu |
 | 12 | ✅ | [k12-lesson-plan-creation](https://github.com/anthropics/k12-teacher-skills/tree/main/plugin/skills/k12-lesson-plan-creation) | anthropics/k12-teacher-skills | **74.1** | 26.0 | 15 | Creates a lesson plan, student-facing materials, and observation template. Load this skill BEFORE asking the t |
-| 13 | ✅ | [socratic-tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) | janestreet/agent_skills | **73.5** | 15.4 | 15 | Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a t |
+| 13 | ✅ | [socratic-tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) | janestreet/agent_skills | **73.6** | 15.4 | 15 | Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a t |
 | 14 |  | [cognitive-tutoring-architecture-designer](https://github.com/GarethManning/education-agent-skills/tree/main/skills/ai-learning-science/cognitive-tutoring-architecture-designer) | GarethManning/education-agent-skills | **73.3** | 28.4 | 12 | Map knowledge components and skill hierarchies for a cognitive tutoring system or adaptive learning platform.  |
 | 15 |  | [self-determined-project-design-protocol](https://github.com/GarethManning/education-agent-skills/tree/main/skills/original-frameworks/self-determined-project-design-protocol) | GarethManning/education-agent-skills | **73.3** | 28.4 | 12 | Structure a student's self-determined project with mentoring checkpoints, competency alignment, and reflection |
 | 16 | ✅ | [k12-check-for-understanding](https://github.com/anthropics/k12-teacher-skills/tree/main/plugin/skills/k12-check-for-understanding) | anthropics/k12-teacher-skills | **73.1** | 25.0 | 15 | Creates a Check for Understanding (CFU) for a math topic or standard: 1–3 targeted formative items whose distr |
@@ -932,45 +932,45 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | Repo | Found via | Skills | In final | Avg top-10 | Stars | License |
 |---|---|--:|--:|--:|--:|---|
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.9 | 127617 | MIT |
-| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.8 | 346246 | MIT |
-| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.2 | 213835 | Apache-2.0 |
+| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.8 | 346250 | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.2 | 213836 | Apache-2.0 |
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 32 | 94.1 | 70082 | MIT |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 362654 | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 362664 | MIT |
 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 14 | 91.1 | 51001 | Apache-2.0 |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.9 | 176791 | MIT |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.9 | 176796 | MIT |
 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.4 | 37365 | MIT |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.1 | 91430 | MIT |
-| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 172 | 37 | 90.1 | 44291 | MIT |
+| [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 172 | 37 | 90.1 | 44292 | MIT |
 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 62256 | MIT |
 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.8 | 68267 | MIT |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.6 | 35686 | CC-BY-4.0 |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.6 | 35693 | CC-BY-4.0 |
 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 21 | 0 | 88.3 | 124697 | Apache-2.0 |
-| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.1 | 86121 | MIT |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.7 | 134190 | Apache-2.0 |
+| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.1 | 86124 | MIT |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.7 | 134199 | Apache-2.0 |
 | [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 68 | 9 | 87.2 | 146609 | MIT |
-| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 86.4 | 19592 | Apache-2.0 |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 86.4 | 19595 | Apache-2.0 |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 9 | 86.4 | 332336 | MIT |
-| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.2 | 73886 | MIT |
-| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 2 | 86.2 | 67185 | MIT |
-| [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 86.0 | 114170 | Apache-2.0 |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.2 | 73887 | MIT |
+| [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 2 | 86.2 | 67186 | MIT |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 86.0 | 114171 | Apache-2.0 |
 | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 14 | 85.5 | 12849 | MIT |
 | [android/skills](https://github.com/android/skills) | github-search | 46 | 9 | 85.2 | 11238 | Apache-2.0 |
-| [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | github-search | 23 | 8 | 85.2 | 28859 | MIT |
+| [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | github-search | 23 | 8 | 85.2 | 28860 | MIT |
 | [huggingface/skills](https://github.com/huggingface/skills) | github-search | 18 | 3 | 84.5 | 11596 | Apache-2.0 |
 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 800 | 14 | 84.0 | 35350 | MIT |
-| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | github-search | 1 | 1 | 83.7 | 23133 | Apache-2.0 |
-| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.5 | 129650 | Apache-2.0 |
+| [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | github-search | 1 | 1 | 83.7 | 23134 | Apache-2.0 |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.5 | 129651 | Apache-2.0 |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 17 | 3 | 83.5 | 69499 | MIT |
-| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 83.5 | 116003 | Apache-2.0 |
+| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 83.5 | 116008 | Apache-2.0 |
 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 28753 | Apache-2.0 |
 | [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) | github-search | 1 | 1 | 83.3 | 7776 | MIT |
-| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | editorial-list | 1 | 1 | 82.9 | 45026 | MIT |
+| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | editorial-list | 1 | 1 | 82.9 | 45027 | MIT |
 | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | editorial-list | 7 | 1 | 82.9 | 28894 | MIT |
 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 82.9 | 15549 | MIT |
-| [anthropics/financial-services](https://github.com/anthropics/financial-services) | github-search | 51 | 9 | 82.8 | 42601 | Apache-2.0 |
+| [anthropics/financial-services](https://github.com/anthropics/financial-services) | github-search | 51 | 9 | 82.8 | 42605 | Apache-2.0 |
 | [benjitaylor/skills](https://github.com/benjitaylor/skills) | instagram-reel | 1 | 1 | 82.7 | 4870 | MIT |
 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 407 | 11 | 82.5 | 31803 | MIT |
-| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.4 | 89061 | MIT |
+| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.4 | 89063 | MIT |
 | [brianlee0113/hire-your-mck](https://github.com/brianlee0113/hire-your-mck) | github-search | 1 | 0 | 82.0 | 2621 | MIT |
 | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 10431 | MIT |
 | [expo/skills](https://github.com/expo/skills) | github-search | 25 | 4 | 81.7 | 4501 | MIT |
@@ -979,12 +979,12 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.1 | 17612 | MIT |
 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.9 | 60316 | MIT |
 | [browser-use/video-use](https://github.com/browser-use/video-use) | github-search | 2 | 2 | 80.8 | 32927 | MIT |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.3 | 222789 | MIT |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 19 | 0 | 80.1 | 117191 | Apache-2.0 |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.3 | 222791 | MIT |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 19 | 0 | 80.1 | 117192 | Apache-2.0 |
 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 79.7 | 29141 | MIT |
 | [Sushegaad/Claude-Skills-Governance-Risk-and-Compliance](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance) | github-search | 36 | 3 | 79.1 | 1243 | MIT |
-| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 79.0 | 19207 | Apache-2.0 |
-| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 78.8 | 35334 | MIT |
+| [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 79.0 | 19208 | Apache-2.0 |
+| [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 78.8 | 35335 | MIT |
 | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 1 | 78.5 | 30039 | Apache-2.0 |
 | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | github-search | 6 | 0 | 78.4 | 3385 | MIT |
 | [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 78.0 | 3826 | Apache-2.0 |
@@ -993,26 +993,26 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills) | github-search | 184 | 1 | 77.6 | 978 | MIT |
 | [Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) | github-search | 1 | 0 | 77.5 | 2846 | MIT |
 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 2 | 1 | 77.0 | 84909 | MIT |
-| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | github-search | 1 | 0 | 76.8 | 33074 | MIT |
-| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 98460 | MIT |
+| [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | github-search | 1 | 0 | 76.8 | 33075 | MIT |
+| [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 98461 | MIT |
 | [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 76.5 | 11542 | NOASSERTION |
 | [morganlinton/BeautifulRust](https://github.com/morganlinton/BeautifulRust) | github-search | 3 | 0 | 76.0 | 2398 | MIT |
 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.9 | 3958 | MIT |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.8 | 135577 | MIT |
-| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 75.8 | 8058 | MIT |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.8 | 135581 | MIT |
+| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 75.8 | 8061 | MIT |
 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 1 | 75.7 | 7124 | MIT |
 | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | github-search | 1 | 1 | 75.5 | 19389 | MIT |
 | [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.3 | 10462 | MIT |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3319 | MIT |
 | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 75.2 | 5431 | MIT |
 | [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4202 | 0 | 75.0 | 1670 | MIT |
-| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | instagram-reel | 1 | 0 | 74.9 | 244169 | MIT |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | instagram-reel | 1 | 0 | 74.9 | 244171 | MIT |
 | [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) | github-search | 173 | 0 | 74.8 | 1206 | NOASSERTION |
 | [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill) | reel | 1 | 1 | 74.8 | 2481 | MIT |
 | [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | github-search | 2 | 0 | 74.7 | 1772 | MIT |
 | [Aaryan1524/Visualize](https://github.com/Aaryan1524/Visualize) | github-search | 1 | 0 | 74.4 | 3414 | MIT |
 | [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 7 | 74.4 | 490 | Apache-2.0 |
-| [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | github-search | 1 | 1 | 73.5 | 22595 | MIT |
+| [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | github-search | 1 | 1 | 73.6 | 22604 | MIT |
 | [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 1 | 73.1 | 25317 | MIT |
 | [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide) | github-search | 11 | 0 | 72.5 | 1901 | Apache-2.0 |
 | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline) | editorial-list | 2 | 1 | 72.0 | 5557 | MIT |
@@ -1033,7 +1033,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [anthropics/k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills) | github-search | 4 | 3 | 68.0 | 727 | Apache-2.0 |
 | [DeadInternetStudios/unslop-godot](https://github.com/DeadInternetStudios/unslop-godot) | github-search | 1 | 0 | 68.0 | 1355 | MIT |
 | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | github-search | 31 | 0 | 67.8 | 358 | Apache-2.0 |
-| [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | github-search | 2 | 1 | 67.7 | 25760 | MIT |
+| [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | github-search | 2 | 1 | 67.7 | 25762 | MIT |
 | [Jaksenc/icon-design](https://github.com/Jaksenc/icon-design) | github-search | 1 | 0 | 67.0 | 1206 | MIT |
 | [evolsb/claude-legal-skill](https://github.com/evolsb/claude-legal-skill) | github-search | 1 | 0 | 66.5 | 551 | MIT |
 | [skydoves/compose-performance-skills](https://github.com/skydoves/compose-performance-skills) | github-search | 26 | 0 | 66.5 | 545 | Apache-2.0 |
@@ -1043,10 +1043,10 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [meta/astryx](https://github.com/meta/astryx) | editorial-list | 1 | 0 | 63.4 | 38361 | MIT |
 | [shawnpang/startup-founder-skills](https://github.com/shawnpang/startup-founder-skills) | github-search | 50 | 0 | 62.7 | 419 | MIT |
 | [devcelio/resume-template](https://github.com/devcelio/resume-template) | github-search | 3 | 0 | 56.3 | 1832 | Apache-2.0 |
-| [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.1 | 4263 | MIT |
+| [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.1 | 4264 | MIT |
 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills) | github-search | 6 | 3 | 54.5 | 117 | MIT |
 | [pedrambuilds/job-search-skill](https://github.com/pedrambuilds/job-search-skill) | github-search | 12 | 1 | 51.0 | 28 | MIT |
 | [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 41357 | MIT |
 | [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28684 | NOASSERTION |
-| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 61130 | NOASSERTION |
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 61131 | NOASSERTION |
 | [new-silvermoon/awesome-android-agent-skills](https://github.com/new-silvermoon/awesome-android-agent-skills) | github-search | 0 | 0 | — | 1037 | Apache-2.0 |
