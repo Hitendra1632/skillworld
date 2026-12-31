@@ -6,7 +6,7 @@
 - **You get:** Your risk level, a list of duties and the dates that matter
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 77.3/100
+- **Score:** 77.4/100
 
 **Try this in Claude:**
 

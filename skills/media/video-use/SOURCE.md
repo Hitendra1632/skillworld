@@ -4,6 +4,6 @@ Vendored by skillworld from **[browser-use/video-use](https://github.com/browser
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **77.8** | 17.8/25 | 8.1/10 | 9/15 | 26.0/30 | 15/15 | 2/5 |
+| **77.8** | 17.8/25 | 8.0/10 | 9/15 | 26.0/30 | 15/15 | 2/5 |
 
 Rank 34 in Media, Video & Audio. Beat 0 similar skill(s).

@@ -4,6 +4,6 @@ Vendored by skillworld from **[Sushegaad/Claude-Skills-Governance-Risk-and-Compl
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **77.3** | 7.6/25 | 10.0/10 | 15/15 | 27.8/30 | 15/15 | 2/5 |
+| **77.4** | 7.6/25 | 10.0/10 | 15/15 | 27.8/30 | 15/15 | 2/5 |
 
-Rank 8 in Finance & Legal. Beat 0 similar skill(s).
+Rank 9 in Finance & Legal. Beat 0 similar skill(s).

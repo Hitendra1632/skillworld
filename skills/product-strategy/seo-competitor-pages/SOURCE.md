@@ -6,4 +6,4 @@ Vendored by skillworld from **[AgriciDaniel/claude-seo](https://github.com/Agric
 |---|---|---|---|---|---|---|
 | **84.0** | 18.0/25 | 10.0/10 | 15/15 | 21.0/30 | 15/15 | 5/5 |
 
-Rank 14 in Product & Business. Beat 0 similar skill(s).
+Rank 15 in Product & Business. Beat 0 similar skill(s).

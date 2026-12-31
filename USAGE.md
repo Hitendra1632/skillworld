@@ -1,15 +1,15 @@
 # Usage
 
-Download counts for the `skills-latest` release assets, recorded daily (last update 2026-12-30).
+Download counts for the `skills-latest` release assets, recorded daily (last update 2026-12-31).
 Counts are totals reported by GitHub for each file. No individual is tracked, and there are no cookies or analytics on the site.
 
 ## Top autopilots
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| home-insurance-claim.zip | 1 | 1 | 1 |
-| move-home.zip | 1 | 1 | 1 |
-| study-for-an-exam.zip | 1 | 1 | 1 |
+| home-insurance-claim.zip | 0 | 0 | 1 |
+| move-home.zip | 0 | 0 | 1 |
+| study-for-an-exam.zip | 0 | 0 | 1 |
 | ab-test-readout.zip | 0 | 0 | 0 |
 | ad-creative-set.zip | 0 | 0 | 0 |
 | ai-video-shot-plan.zip | 0 | 0 | 0 |
@@ -52,10 +52,10 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
-| gdpr-compliance.zip | 1 | 1 | 1 |
-| socratic-tutor.zip | 1 | 1 | 1 |
 | springboot-security.zip | 0 | 1 | 1 |
 | vpe-advisor.zip | 0 | 1 | 1 |
+| gdpr-compliance.zip | 0 | 0 | 1 |
+| socratic-tutor.zip | 0 | 0 | 1 |
 | 13c-metabolic-flux.zip | 0 | 0 | 0 |
 | 3d-web-experience.zip | 0 | 0 | 0 |
 | ab-testing.zip | 0 | 0 | 0 |

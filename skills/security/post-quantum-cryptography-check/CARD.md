@@ -6,7 +6,7 @@
 - **You get:** A read-only readiness report with a score level.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 83.2/100
+- **Score:** 84.0/100
 
 **Try this in Claude:**
 

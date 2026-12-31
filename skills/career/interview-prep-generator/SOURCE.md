@@ -4,6 +4,6 @@ Vendored by skillworld from **[Paramchoudhary/ResumeSkills](https://github.com/P
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **69.0** | 11.1/25 | 4.9/10 | 11/15 | 25.0/30 | 15/15 | 2/5 |
+| **69.0** | 11.2/25 | 4.9/10 | 11/15 | 25.0/30 | 15/15 | 2/5 |
 
 Rank 8 in Career & Hiring. Beat 0 similar skill(s).

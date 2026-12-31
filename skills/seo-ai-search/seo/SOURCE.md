@@ -10,7 +10,7 @@ Rank 21 in SEO & AI Search. Beat 4 similar skill(s).
 
 Also considered:
 
-- seo (addyosmani/web-quality-skills) — 79.6
+- seo (addyosmani/web-quality-skills) — 79.5
 - seo-optimizer (davila7/claude-code-templates) — 79.0
 - seo (davila7/claude-code-templates) — 76.0
 - seo (affaan-m/ECC) — 81.4

@@ -6,4 +6,4 @@ Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tre
 |---|---|---|---|---|---|---|
 | **86.4** | 12.4/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 4/5 |
 
-Rank 6 in Documents & Office. Beat 0 similar skill(s).
+Rank 7 in Documents & Office. Beat 0 similar skill(s).

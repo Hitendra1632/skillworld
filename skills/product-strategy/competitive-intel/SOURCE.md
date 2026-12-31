@@ -6,4 +6,4 @@ Vendored by skillworld from **[alirezarezvani/claude-skills](https://github.com/
 |---|---|---|---|---|---|---|
 | **82.5** | 8.8/25 | 9.7/10 | 15/15 | 30/30 | 15/15 | 4/5 |
 
-Rank 25 in Product & Business. Beat 0 similar skill(s).
+Rank 26 in Product & Business. Beat 0 similar skill(s).

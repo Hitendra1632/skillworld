@@ -4,6 +4,6 @@ Vendored by skillworld from **[davila7/claude-code-templates](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **83.2** | 9.0/25 | 10.0/10 | 15/15 | 29.2/30 | 15/15 | 5/5 |
+| **84.0** | 9.0/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 5/5 |
 
 Rank 11 in Security (defensive). Beat 0 similar skill(s).

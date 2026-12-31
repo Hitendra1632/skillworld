@@ -6,7 +6,7 @@
 - **You get:** A rendered launch video and the share text to post with it
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 83.1/100
+- **Score:** 83.2/100
 
 **Try this in Claude:**
 

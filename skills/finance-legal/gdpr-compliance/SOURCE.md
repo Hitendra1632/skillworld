@@ -6,4 +6,4 @@ Vendored by skillworld from **[Sushegaad/Claude-Skills-Governance-Risk-and-Compl
 |---|---|---|---|---|---|---|
 | **78.6** | 7.6/25 | 10.0/10 | 15/15 | 29.0/30 | 15/15 | 2/5 |
 
-Rank 6 in Finance & Legal. Beat 0 similar skill(s).
+Rank 7 in Finance & Legal. Beat 0 similar skill(s).

@@ -1,0 +1,9 @@
+# k12-lesson-plan-creation
+
+Vendored by skillworld from **[anthropics/k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills/tree/main/plugin/skills/k12-lesson-plan-creation)** (license: Apache-2.0). Upstream owns this skill; changes belong there.
+
+| Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
+|---|---|---|---|---|---|---|
+| **74.1** | 6.1/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 2/5 |
+
+Rank 12 in Education & Teaching. Beat 0 similar skill(s).

@@ -10,4 +10,4 @@ Rank 29 in Marketing & Growth. Beat 1 similar skill(s).
 
 Also considered:
 
-- ads (AgriciDaniel/claude-ads) — 74.5
+- ads (AgriciDaniel/claude-ads) — 74.4

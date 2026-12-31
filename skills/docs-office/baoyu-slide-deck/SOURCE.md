@@ -6,4 +6,4 @@ Vendored by skillworld from **[JimLiu/baoyu-skills](https://github.com/JimLiu/ba
 |---|---|---|---|---|---|---|
 | **84.6** | 17.4/25 | 9.3/10 | 15/15 | 26.0/30 | 15/15 | 2/5 |
 
-Rank 7 in Documents & Office. Beat 0 similar skill(s).
+Rank 8 in Documents & Office. Beat 0 similar skill(s).

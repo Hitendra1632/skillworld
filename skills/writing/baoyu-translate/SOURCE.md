@@ -6,4 +6,4 @@ Vendored by skillworld from **[JimLiu/baoyu-skills](https://github.com/JimLiu/ba
 |---|---|---|---|---|---|---|
 | **80.6** | 17.4/25 | 9.3/10 | 15/15 | 22.0/30 | 15/15 | 2/5 |
 
-Rank 8 in Writing & Content. Beat 0 similar skill(s).
+Rank 9 in Writing & Content. Beat 0 similar skill(s).
