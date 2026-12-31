@@ -464,7 +464,7 @@ Every skill here belongs to its upstream author and keeps its upstream license. 
 
 ## The final set (362 skills)
 
-_Last updated 2026-12-31 · 8545 skills scored from 115 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
+_Last updated 2026-12-31 · 8549 skills scored from 115 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
 
 
 <details><summary><b>Mobile Development</b> — 20 skills</summary>
@@ -910,7 +910,7 @@ _Last updated 2026-12-31 · 8545 skills scored from 115 repos. Full ranking: [LE
 | [`repo-launch-video`](skills/media/repo-launch-video) | 80.0 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills/tree/master/skills/repo-launch-video) | Make a short launch or release video for a software project from its own repository. Reads the README, package manifest, |
 | [`video-shotcraft`](skills/media/video-shotcraft) | 78.5 | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft/tree/main/.) | Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the In |
 | [`video-use`](skills/media/video-use) | 77.8 | [browser-use/video-use](https://github.com/browser-use/video-use/tree/main/.) | Edit any video by conversation. Transcribe, cut, color grade, generate overlay animations, burn subtitles — for talking  |
-| [`ffmpeg-skill`](skills/media/ffmpeg-skill) | 75.5 | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/main/skills/ffmpeg-skill) | Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that fol |
+| [`ffmpeg-skill`](skills/media/ffmpeg-skill) | 75.6 | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/main/skills/ffmpeg-skill) | Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that fol |
 | [`cinematic-film`](skills/media/cinematic-film) | 74.8 | [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill/tree/main/skills/cinematic-film) | Makes narrated cinematic films entirely from code, on any subject. One continuous camera glides over one designed world  |
 | [`autoclip`](skills/media/autoclip) | 74.0 | [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip/tree/main/skills/autoclip) | 用 AutoClip 把一条 YouTube / B 站链接，或本地长视频（讲座、访谈、播客、课程），做成各平台成片、封面、发布文案和 ZIP 发布包。 当用户要「出片」「做封面」「写发布文案」「打包发布」「从这个链接做短视频」时使用。 只 |
 

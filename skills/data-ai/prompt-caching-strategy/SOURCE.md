@@ -6,4 +6,4 @@ Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tre
 |---|---|---|---|---|---|---|
 | **80.6** | 12.4/25 | 10.0/10 | 15/15 | 24.2/30 | 15/15 | 4/5 |
 
-Rank 100 in Data, AI & ML. Beat 0 similar skill(s).
+Rank 101 in Data, AI & ML. Beat 0 similar skill(s).

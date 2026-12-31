@@ -2,6 +2,10 @@
 
 ## 2026-12-31
 
+- 4 new skills found upstream
+
+## 2026-12-31
+
 - 58 new skills found upstream
 - ➕ entered final set: `anthropics/financial-services::ai-readiness`
 - ➕ entered final set: `anthropics/financial-services::audit-xls`
