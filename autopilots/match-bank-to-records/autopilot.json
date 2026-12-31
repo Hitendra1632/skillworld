@@ -1,0 +1,251 @@
+{
+  "slug": "match-bank-to-records",
+  "title": "Match your bank to your records each month",
+  "one_liner": "Paste a month of bank lines and your own list of sales and costs. See what matches, what is missing on either side, and whether the balance adds up.",
+  "audience": "freelancer",
+  "time_estimate": "30 min",
+  "needs": [
+    "your bank lines and your own list of invoices and costs for the same month, as pasted text, CSV or a spreadsheet"
+  ],
+  "inputs": [
+    {
+      "name": "bank",
+      "ask": "Paste the bank lines for the month, or attach the download from your bank: date, description, amount. Cover account and card numbers.",
+      "required": true
+    },
+    {
+      "name": "records",
+      "ask": "Paste your own records for the same month: invoices sent and paid, and costs. A rough list with date, name and amount works.",
+      "required": true
+    },
+    {
+      "name": "period",
+      "ask": "Which month or dates, and which account is this?",
+      "required": true
+    },
+    {
+      "name": "balances",
+      "ask": "What was the balance at the start and at the end, from the statement? Say skip if you do not have them.",
+      "required": false
+    },
+    {
+      "name": "known",
+      "ask": "Anything I should know: moves between your own accounts, personal spending, card-reader or marketplace fees, cash sales? Say skip if nothing.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "bank-lines.csv",
+    "record-lines.csv",
+    "matches.csv",
+    "open-items.md",
+    "balance-check.csv",
+    "month-summary.md",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "bank",
+      "skill": "xlsx",
+      "goal": "Put the bank lines in one clean sheet.",
+      "takes": [
+        "bank",
+        "period",
+        "balances"
+      ],
+      "produces": "bank-lines.csv",
+      "checkpoint": true,
+      "how": "Columns: id (B01...), date, description, amount, currency, in period, note. One row per line, same order, copied exactly; money in plus, out minus. Credit card: purchases and fees minus, payments and refunds plus. If direction, or day and month order, is unclear, ask once; else [to confirm]. Pending or outside the period: keep, in period 'no', say why. Identical lines stay. Mask account numbers. Start and end balances are not rows. State the count; pause.",
+      "model_tier": "standard",
+      "plain": "Putting the bank lines in one clean sheet"
+    },
+    {
+      "id": "records",
+      "skill": "xlsx",
+      "goal": "Put your own records in one clean sheet.",
+      "takes": [
+        "records",
+        "period",
+        "known"
+      ],
+      "produces": "record-lines.csv",
+      "checkpoint": true,
+      "how": "Columns: id (R01...), date, name, number, amount, currency, kind (sale, cost, refund, other), paid (yes, no, unknown), note. One row per record, only theirs; never build records from bank lines. Sales plus, costs minus; refunds to customers minus, from suppliers plus. Total only: ask for the list; else keep the one total, noted. No records: header only, and say nothing can be matched. Cash items: note 'cash'. State the count; pause.",
+      "model_tier": "standard",
+      "plain": "Putting your own records in one clean sheet"
+    },
+    {
+      "id": "match",
+      "skill": "pandas-pro",
+      "goal": "Match the two sheets.",
+      "takes": [
+        "bank-lines.csv",
+        "record-lines.csv",
+        "known"
+      ],
+      "produces": "matches.csv",
+      "checkpoint": true,
+      "how": "Columns: match id, bank ids, record ids, bank amount, record amount, difference, status, why. Each in-period bank id and every record id in exactly one row. Status: matched (amounts equal, name or number fits), possible (ambiguous, split, combined, fee-like, part-paid), explained (transfer, personal, bank fee, or difference they confirm is settled), bank only, record only. Never force. Same currency only. Out-of-period bank line fits: say so. They decide 'possible'; new facts: update sheets first. Pause.",
+      "model_tier": "deep",
+      "plain": "Matching the two sheets"
+    },
+    {
+      "id": "open",
+      "skill": "doc-coauthoring",
+      "goal": "List what is still open and what to do.",
+      "takes": [
+        "matches.csv",
+        "bank-lines.csv",
+        "record-lines.csv"
+      ],
+      "produces": "open-items.md",
+      "checkpoint": false,
+      "how": "One pass. Headings: Money in with no record, Money out with no record, Records with no bank line, Possible matches, To confirm. Each line: ids, date, name, amount, honest possible reasons, what to look for. Unpaid, cash, or paid outside the period: say so, not an error. Part-paid: state what remains. Unknown payment out: check with the bank by its official number. Accuse nobody. Every row not matched or explained appears. Empty heading: 'None'.",
+      "model_tier": "standard",
+      "plain": "Listing what is still open and what to do"
+    },
+    {
+      "id": "balance",
+      "skill": "xlsx",
+      "goal": "Check that the balance adds up.",
+      "takes": [
+        "bank-lines.csv",
+        "matches.csv",
+        "balances",
+        "period"
+      ],
+      "produces": "balance-check.csv",
+      "checkpoint": false,
+      "how": "Columns: line, amount, currency, note. Rows: start balance, money in, money out, worked-out end balance, statement end balance, difference; then totals for matched, explained, possible, bank only, record only. Use in-period rows; compute with code. Credit card: balances owed are minus; say so. Balance not given: [ADD], difference 'cannot check'. Difference not zero: note likely causes, never add a line to force zero. One block per currency; leave out [to confirm] amounts and say so.",
+      "model_tier": "standard",
+      "plain": "Checking that the balance adds up"
+    },
+    {
+      "id": "summary",
+      "skill": "doc-coauthoring",
+      "goal": "Write a one-page summary of the month.",
+      "takes": [
+        "period",
+        "matches.csv",
+        "open-items.md",
+        "balance-check.csv"
+      ],
+      "produces": "month-summary.md",
+      "checkpoint": true,
+      "how": "One pass, under 250 words. First line: does the balance agree (yes, no by how much, or cannot check). Then counts per status, totals copied from balance-check.csv, the biggest open items by id, questions for the bookkeeper. Bank money in is not called income or profit. No tax advice. Pause: if they explain an item or bring a missing line, update every earlier file and recompute before writing next steps.",
+      "model_tier": "standard",
+      "plain": "Writing a one-page summary of the month"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now and each month.",
+      "takes": [
+        "open-items.md",
+        "balance-check.csv",
+        "month-summary.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: How this works, Today, This week, Every month. Today: any payment they do not recognise first, then a balance difference, then the largest open items by id. This week: find missing papers, fix your own records yourself, send month-summary.md to your bookkeeper if you have one. Every month: same day, carry open items over, start from this end balance. Nothing was changed in the bank or accounting program. Invent no dates.",
+      "model_tier": "standard",
+      "plain": "Writing down what to do now and each month"
+    }
+  ],
+  "fallbacks": {
+    "bank": [
+      "pandas-pro"
+    ],
+    "records": [
+      "pandas-pro"
+    ],
+    "match": [
+      "xlsx"
+    ],
+    "open": [
+      "copywriting"
+    ],
+    "balance": [
+      "pandas-pro"
+    ],
+    "summary": [
+      "copywriting"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "every-line-kept",
+      "check": "Every bank line given has one row in bank-lines.csv and every record given has one row in record-lines.csv, with the same amount apart from the plus or minus sign, or [to confirm].",
+      "how_to_check": "Count the lines in the input and compare counts and amounts with both files.",
+      "kind": "count"
+    },
+    {
+      "id": "ids-used-once",
+      "check": "Every bank id with in period 'yes' and every record id appears in exactly one row of matches.csv.",
+      "how_to_check": "Collect the ids with a short script and look for missing or repeated ones.",
+      "kind": "match"
+    },
+    {
+      "id": "matched-equal",
+      "check": "Every row with status matched has a difference of zero, and each difference equals bank amount minus record amount where both exist.",
+      "how_to_check": "Recompute with a short script.",
+      "kind": "match"
+    },
+    {
+      "id": "open-listed",
+      "check": "Every row with status possible, bank only or record only in matches.csv has its ids in open-items.md.",
+      "how_to_check": "Compare the ids in both files.",
+      "kind": "match"
+    },
+    {
+      "id": "balance-honest",
+      "check": "In balance-check.csv, start balance plus money in plus money out equals the worked-out end balance, and the difference is shown; with a balance not given it says 'cannot check'.",
+      "how_to_check": "Recompute from bank-lines.csv.",
+      "kind": "match"
+    },
+    {
+      "id": "no-account-numbers",
+      "check": "No output file shows a full bank account or card number.",
+      "how_to_check": "grep -nE '([0-9][ -]?){8,19}' on all output files and read each hit; dates, amounts and invoice numbers are fine.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, This week and Every month.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the match-bank-to-records autopilot. I will paste my bank lines and my own records for one month.",
+  "version": "1.0.0",
+  "category": "law-and-money",
+  "difficulty": "starter",
+  "added": "2026-12-31",
+  "related": [
+    "receipts-to-expense-sheet",
+    "chase-unpaid-invoices",
+    "get-papers-ready-for-tax"
+  ],
+  "next": [
+    {
+      "autopilot": "chase-unpaid-invoices",
+      "why": "Write polite reminders for invoices with no bank line.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "receipts-to-expense-sheet",
+      "why": "Collect receipts for the costs that have none.",
+      "feeds": {}
+    }
+  ],
+  "connections": []
+}

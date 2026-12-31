@@ -1,6 +1,6 @@
 ---
 name: skillworld
-description: "Runs a ready-made skillworld job from start to finish: launch a product, find a job, win a client, fix a website and 133 jobs in all. Use when someone wants one of these jobs done, or says skillworld. Not for small talk or quick questions."
+description: "Runs a ready-made skillworld job from start to finish: launch a product, find a job, win a client, fix a website and 136 jobs in all. Use when someone wants one of these jobs done, or says skillworld. Not for small talk or quick questions."
 license: MIT
 ---
 
@@ -80,6 +80,7 @@ For a single skill: open `https://raw.githubusercontent.com/Hitendra1632/skillwo
 - turn-meetings-into-actions: From a recording or transcript, get who does what by when, each tied to the words that were said.
 
 ### Get hired (inside copy: `jobs/get-hired.md`)
+- ask-for-a-raise: Turn what you have done into proof, compare your pay with real sources, choose a number, and get a one-page case, messages and…
 - choose-between-job-offers: Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision.
 - find-a-job: You give it your resume and the job you want. You get a list of openings to check, messages to send and a weekly plan.
 - portfolio-case-study: Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page.
@@ -106,6 +107,8 @@ For a single skill: open `https://raw.githubusercontent.com/Hitendra1632/skillwo
 - win-a-client: You paste what the client asked for. You get a price, an offer, a proposal and a draft confidentiality agreement.
 
 ### Law and money (inside copy: `jobs/law-and-money.md`)
+- get-papers-ready-for-tax: Find out which papers you need, which are missing and who has them, put your figures in one sheet, and leave with a clean note…
+- match-bank-to-records: Paste a month of bank lines and your own list of sales and costs. See what matches, what is missing on either side, and whether…
 - nda-and-contract-starter: Answer a few plain questions and get a Word draft of a confidentiality agreement to take to a lawyer. Not legal advice.
 - receipts-to-expense-sheet: Paste your receipts and invoices and get a sorted expense sheet, a list of problems to fix, monthly totals and a note for your…
 

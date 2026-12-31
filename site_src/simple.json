@@ -9432,6 +9432,285 @@
     "Dispute a bill",
     "If they refuse or pay too little."
    ]
+  },
+  "ask-for-a-raise": {
+   "card": "Ask for a raise",
+   "pic": "speech",
+   "ask": "Help me ask for a raise",
+   "questions": [
+    [
+     "role",
+     "What is your job, and where?"
+    ],
+    [
+     "wins",
+     "What have you done since your pay last changed?"
+    ],
+    [
+     "pay",
+     "What are you paid now?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "proof"
+     ],
+     "Collects what you did and what came of it"
+    ],
+    [
+     [
+      "market"
+     ],
+     "Compares your pay with real sources"
+    ],
+    [
+     [
+      "number"
+     ],
+     "Helps you choose what to ask for"
+    ],
+    [
+     [
+      "case",
+      "messages"
+     ],
+     "Writes your case and the messages"
+    ],
+    [
+     [
+      "talk"
+     ],
+     "Prepares you for the talk"
+    ]
+   ],
+   "checks": [
+    [
+     "claims-proven",
+     "Is every result backed by your notes?"
+    ],
+    [
+     "pay-sourced",
+     "Does every pay figure have a source?"
+    ],
+    [
+     "lowest-private",
+     "Is your lowest figure kept private?"
+    ]
+   ],
+   "gets": [
+    [
+     "raise-case.md",
+     "doc",
+     "A one-page case for your manager"
+    ],
+    [
+     "my-ask.md",
+     "check",
+     "What to ask for"
+    ],
+    [
+     "messages.md",
+     "letter",
+     "Messages to send"
+    ],
+    [
+     "talk-notes.md",
+     "talk",
+     "What to say in the talk"
+    ]
+   ],
+   "next": [
+    "write-my-self-review",
+    "Write my self-review",
+    "Because the same proof works for your review."
+   ]
+  },
+  "get-papers-ready-for-tax": {
+   "card": "Get my tax papers ready",
+   "pic": "doc",
+   "ask": "Help me get my papers ready for tax",
+   "questions": [
+    [
+     "country",
+     "Which country, and which tax year?"
+    ],
+    [
+     "income",
+     "How did you earn money that year?"
+    ],
+    [
+     "changes",
+     "What changed in your life that year?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "profile"
+     ],
+     "Gets your tax year straight"
+    ],
+    [
+     [
+      "list"
+     ],
+     "Lists the papers you need"
+    ],
+    [
+     [
+      "figures"
+     ],
+     "Copies your figures into one sheet"
+    ],
+    [
+     [
+      "problems",
+      "requests"
+     ],
+     "Finds gaps and writes messages to fill them"
+    ],
+    [
+     [
+      "handover"
+     ],
+     "Writes a note for whoever files"
+    ]
+   ],
+   "checks": [
+    [
+     "income-covered",
+     "Is every kind of income covered?"
+    ],
+    [
+     "figures-match",
+     "Does every figure match your papers?"
+    ],
+    [
+     "no-tax-verdict",
+     "Does it avoid guessing your tax?"
+    ]
+   ],
+   "gets": [
+    [
+     "paper-checklist.csv",
+     "list",
+     "Papers you have and still need"
+    ],
+    [
+     "figures.csv",
+     "sheet",
+     "Your figures in one sheet"
+    ],
+    [
+     "requests.md",
+     "letter",
+     "Messages to get missing papers"
+    ],
+    [
+     "handover-note.md",
+     "doc",
+     "A note for whoever files"
+    ]
+   ],
+   "next": [
+    "receipts-to-expense-sheet",
+    "Sort my receipts",
+    "So your work costs are in one sheet too."
+   ]
+  },
+  "match-bank-to-records": {
+   "card": "Match my bank to my records",
+   "pic": "scales",
+   "ask": "Help me match my bank to my records",
+   "questions": [
+    [
+     "bank",
+     "Can you paste your bank lines for the month?"
+    ],
+    [
+     "records",
+     "Can you paste your own list of sales and costs?"
+    ],
+    [
+     "period",
+     "Which month and account is this?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "bank",
+      "records"
+     ],
+     "Puts both lists in clean sheets"
+    ],
+    [
+     [
+      "match"
+     ],
+     "Matches the two sheets"
+    ],
+    [
+     [
+      "open"
+     ],
+     "Lists what is still open"
+    ],
+    [
+     [
+      "balance"
+     ],
+     "Checks that the balance adds up"
+    ],
+    [
+     [
+      "summary"
+     ],
+     "Sums up the month on one page"
+    ]
+   ],
+   "checks": [
+    [
+     "every-line-kept",
+     "Is every line still there?"
+    ],
+    [
+     "matched-equal",
+     "Are matched amounts really equal?"
+    ],
+    [
+     "balance-honest",
+     "Is any difference shown plainly?"
+    ]
+   ],
+   "gets": [
+    [
+     "matches.csv",
+     "sheet",
+     "What matches and what does not"
+    ],
+    [
+     "open-items.md",
+     "check",
+     "What still needs an answer"
+    ],
+    [
+     "balance-check.csv",
+     "list",
+     "The balance check"
+    ],
+    [
+     "month-summary.md",
+     "doc",
+     "A one-page summary"
+    ]
+   ],
+   "next": [
+    "chase-unpaid-invoices",
+    "Get paid on time",
+    "Because some invoices may have no payment yet."
+   ]
   }
  },
  "goals": {
@@ -10660,6 +10939,27 @@
     "burst pipe",
     "burglary",
     "storm damage"
+   ],
+   "ask-for-a-raise": [
+    "get a raise",
+    "pay rise",
+    "salary increase",
+    "ask for more money",
+    "negotiate my salary"
+   ],
+   "get-papers-ready-for-tax": [
+    "taxes",
+    "tax return",
+    "do my taxes",
+    "tax documents",
+    "tax season"
+   ],
+   "match-bank-to-records": [
+    "bank reconciliation",
+    "reconcile my bank",
+    "bookkeeping",
+    "close the month",
+    "match payments"
    ]
   }
  }

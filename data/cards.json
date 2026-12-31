@@ -2100,18 +2100,6 @@
   "source_hash": "e2d1493ca6d312723eb60132ec0ab155d8c763761fd47a5af79ca93a701d6ac3"
  },
  {
-  "name": "thesis-tracker",
-  "one_liner": "Keeps track of why you hold an investment and whether that still stands.",
-  "who_its_for": "Investors following their own positions",
-  "try_this": "Update my thesis for <company>. New information: <paste>",
-  "you_get": "A scorecard with recent updates, coming events and how sure you are",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "6b4ce2967c5e01c6b42f5c140fa1e94dee2713b5d2de3eb71957ff5a5c11469b"
- },
- {
   "name": "deal-tracker",
   "one_liner": "Tracks several live deals with their dates, tasks and risks.",
   "who_its_for": "Advisers and teams running more than one deal",
@@ -2122,6 +2110,18 @@
   ],
   "level": "beginner",
   "source_hash": "04538ceb21129667add105a5ae052f284cc3e2428d70d09c8c4634e69bb9cfa6"
+ },
+ {
+  "name": "thesis-tracker",
+  "one_liner": "Keeps track of why you hold an investment and whether that still stands.",
+  "who_its_for": "Investors following their own positions",
+  "try_this": "Update my thesis for <company>. New information: <paste>",
+  "you_get": "A scorecard with recent updates, coming events and how sure you are",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "6b4ce2967c5e01c6b42f5c140fa1e94dee2713b5d2de3eb71957ff5a5c11469b"
  },
  {
   "name": "ai-behavior-trees-utility-ai",
@@ -3943,30 +3943,6 @@
   "source_hash": "8a7e42ed9636b7aaa1e7dd0467026bc04908a9e68a4048f950b025b13890d013"
  },
  {
-  "name": "auth-implementation-patterns",
-  "one_liner": "Learn patterns for secure login and access control.",
-  "who_its_for": "Developers building sign-in systems",
-  "try_this": "Show me a secure JWT login and role-based access design for <app>.",
-  "you_get": "Guidance and example patterns for authentication and permissions.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "engineer",
-  "source_hash": "1fc61d6074ace3d3db9d527ef92a7188118ff305b6ea98e0f9356545c6e15996"
- },
- {
-  "name": "security-reviewer",
-  "one_liner": "Find security flaws and write a rated audit report.",
-  "who_its_for": "Security reviewers and developers",
-  "try_this": "Review this code for vulnerabilities and give a severity-rated report: <paste code>",
-  "you_get": "A report of flaws with severity ratings and fixes.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "engineer",
-  "source_hash": "2fdefe00c34ef28671f72562cfe9f1707aff62443e549b0ebba645336f5969dc"
- },
- {
   "name": "ai-security",
   "one_liner": "Check an AI system for prompt injection, jailbreaks and other attacks.",
   "who_its_for": "Teams testing the safety of AI products",
@@ -3989,6 +3965,30 @@
   ],
   "level": "intermediate",
   "source_hash": "bb2e895984487ca5a427c4a1541b60b4839a479445f14a970f4f99e1e190860a"
+ },
+ {
+  "name": "auth-implementation-patterns",
+  "one_liner": "Learn patterns for secure login and access control.",
+  "who_its_for": "Developers building sign-in systems",
+  "try_this": "Show me a secure JWT login and role-based access design for <app>.",
+  "you_get": "Guidance and example patterns for authentication and permissions.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "engineer",
+  "source_hash": "1fc61d6074ace3d3db9d527ef92a7188118ff305b6ea98e0f9356545c6e15996"
+ },
+ {
+  "name": "security-reviewer",
+  "one_liner": "Find security flaws and write a rated audit report.",
+  "who_its_for": "Security reviewers and developers",
+  "try_this": "Review this code for vulnerabilities and give a severity-rated report: <paste code>",
+  "you_get": "A report of flaws with severity ratings and fixes.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "engineer",
+  "source_hash": "2fdefe00c34ef28671f72562cfe9f1707aff62443e549b0ebba645336f5969dc"
  },
  {
   "name": "ai-seo",

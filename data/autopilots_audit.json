@@ -1,7 +1,7 @@
 {
- "autopilots": 110,
+ "autopilots": 113,
  "errors": 0,
- "warnings": 262,
+ "warnings": 265,
  "findings": [
   {
    "level": "WARN",
@@ -116,6 +116,12 @@
    "autopilot": "architecture-diagram-pack",
    "code": "long-how",
    "message": "step system: how-note is 83 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ask-for-a-raise",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -575,6 +581,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "get-papers-ready-for-tax",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "guard-my-ai-agent",
    "code": "long-how",
    "message": "step probe: how-note is 127 words (over 80)"
@@ -950,6 +962,12 @@
    "autopilot": "match-a-design",
    "code": "range",
    "message": "done_when 'rounds-recorded' requires 1 to 3; no input ask or how-note says what happens outside it"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "match-bank-to-records",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",

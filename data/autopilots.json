@@ -487,7 +487,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/ad-creative-set.zip",
   "bytes": 275766,
-  "sha256": "7cbc1e342be076f80417aafb39062b3e5a5bd4989363b60062a001f5b2e6440a",
+  "sha256": "a109f94f4c20833f8b3af4f6d83d4f1e2f5a39a113aeb5e15b7b2b1786c53967",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ad-creative-set.zip",
   "conductor_sha256": "981a815b1b2d574b1b6264d96297a49abbc8a4be7a330cf88caf64837a247692",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ad-creative-set.zip"
@@ -703,7 +703,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/ai-video-shot-plan.zip",
   "bytes": 151276,
-  "sha256": "fe2a15a73ac954ea0cc820a164ad0c737d7ddbf663a65028ef64ac89cb62c871",
+  "sha256": "0c9b432f8dd00c4a90783973fd23bac7d040a22507c1b9aa13f7aa51d83a8b43",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ai-video-shot-plan.zip",
   "conductor_sha256": "eeadb10b534726330a4f338412bef880ee1bb2fbec0a148bc9f6d3389206f485",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ai-video-shot-plan.zip"
@@ -932,7 +932,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/answer-a-tender.zip",
   "bytes": 290140,
-  "sha256": "698f3ac98d586747dadd76f2dbeccdf24e5aac8fd9b1038940e265eb3a93885b",
+  "sha256": "e0ec937759fde49467b25c189429a73f453f07fa4729e3cd95431e7dac5a3f67",
   "conductor_zip": "dist/autopilots/conductors/autopilot-answer-a-tender.zip",
   "conductor_sha256": "ba471e5516c81151067399592dc164c26ebc2db8f2f4828a19ae999a90643c2f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/answer-a-tender.zip"
@@ -1163,7 +1163,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/answer-new-leads.zip",
   "bytes": 422976,
-  "sha256": "48a4172c293e9cf7fb1a7d113ddb88af24f396f0318fdb622ed7fb0023611d5f",
+  "sha256": "79a0ac53d75d9cbc9195dbcf0827c9e1294756b292a0a4a14ba69a4297fd3090",
   "conductor_zip": "dist/autopilots/conductors/autopilot-answer-new-leads.zip",
   "conductor_sha256": "1aa027f42b108fdfacb5fa4e25d4d9d352d1ba96ec4a8435bcc7b64ad1308d43",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/answer-new-leads.zip"
@@ -1623,8 +1623,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/app-store-launch-kit.zip",
-  "bytes": 5808485,
-  "sha256": "a9926e15a11a4ad9bf538b56a0a710cd3a34d7d35dd491ee28e5720e5e181cd5",
+  "bytes": 5808484,
+  "sha256": "aa0f8ea205ac8fc64c315a026cb8f51279f3d04c56ba1f03ae0c38d3f72f867b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-app-store-launch-kit.zip",
   "conductor_sha256": "7c4649fdd30f9e115de6d2fb28fe5ce639743831d1ce2dc1c1f874a803d1279c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-launch-kit.zip"
@@ -1880,6 +1880,262 @@
   "conductor_zip": "dist/autopilots/conductors/autopilot-architecture-diagram-pack.zip",
   "conductor_sha256": "cc8be9bbcdd5be45dde6001744b64bac276cfe6bb5bebae5bda1951309662a14",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/architecture-diagram-pack.zip"
+ },
+ {
+  "slug": "ask-for-a-raise",
+  "title": "Ask for a raise with proof and a plan",
+  "one_liner": "Turn what you have done into proof, compare your pay with real sources, choose a number, and get a one-page case, messages and notes for the talk.",
+  "audience": "everyday",
+  "time_estimate": "35 min",
+  "needs": [
+   "nothing: rough notes about your work are enough; with web search Claude can also look up public pay ranges"
+  ],
+  "inputs": [
+   {
+    "name": "role",
+    "ask": "What is your job, in which country or city, and how long have you done it? Who decides your pay?",
+    "required": true
+   },
+   {
+    "name": "wins",
+    "ask": "What have you done since your pay last changed? Rough notes are fine. Leave out customer names and secrets.",
+    "required": true
+   },
+   {
+    "name": "pay",
+    "ask": "What are you paid now (before tax, per year, month or hour), and when did it last change? Say skip to keep it private.",
+    "required": false
+   },
+   {
+    "name": "want",
+    "ask": "What do you want: a figure, a new title, more hours, something else? Say skip if you are not sure.",
+    "required": false
+   },
+   {
+    "name": "sources",
+    "ask": "Paste any pay ranges or job posts you have found, with where they came from. Say skip if none.",
+    "required": false
+   },
+   {
+    "name": "situation",
+    "ask": "Anything that matters: a review date, a pay freeze, a fixed pay scale or union, another offer, a past no, a worry? Say skip if nothing.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "proof.csv",
+   "pay-sources.csv",
+   "my-ask.md",
+   "raise-case.md",
+   "messages.md",
+   "talk-notes.md",
+   "next-steps.md"
+  ],
+  "first_prompt": "Run the ask-for-a-raise autopilot. I will tell you my job and what I have done.",
+  "version": "1.0.0",
+  "category": "get-hired",
+  "difficulty": "starter",
+  "related": [
+   "write-my-self-review",
+   "choose-between-job-offers",
+   "find-a-job"
+  ],
+  "next": [
+   {
+    "autopilot": "write-my-self-review",
+    "why": "If your review is coming up, use the same proof for it.",
+    "feeds": {}
+   },
+   {
+    "autopilot": "find-a-job",
+    "why": "If the answer stays no, see what else is out there.",
+    "feeds": {}
+   }
+  ],
+  "added": "2026-12-31",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All seven output files exist and are not empty.",
+    "how_to_check": "Run test -s on each file.",
+    "kind": "file"
+   },
+   {
+    "id": "claims-proven",
+    "check": "Every result and number about the person's work in raise-case.md and talk-notes.md is in proof.csv, in the person's own answers, or marked [ADD].",
+    "how_to_check": "List the claims and numbers and find each in proof.csv or the person's answers.",
+    "kind": "match"
+   },
+   {
+    "id": "credit-honest",
+    "check": "No work marked shared, helped or unclear in proof.csv is described in raise-case.md as led or done alone.",
+    "how_to_check": "Compare the 'my part' column with the wording for each item.",
+    "kind": "match"
+   },
+   {
+    "id": "pay-sourced",
+    "check": "Every row in pay-sources.csv has a link or 'pasted by you', or the file says 'no source yet'; every market pay figure in the other files is in pay-sources.csv.",
+    "how_to_check": "Read each row; trace each pay figure to pay-sources.csv or to the person's own input.",
+    "kind": "match"
+   },
+   {
+    "id": "lowest-private",
+    "check": "The lowest acceptable figure or term in my-ask.md is not presented as a lowest or fallback in raise-case.md or messages.md.",
+    "how_to_check": "Read the lowest entry in my-ask.md and search both files for it.",
+    "kind": "content"
+   },
+   {
+    "id": "case-length",
+    "check": "raise-case.md is under 300 words and each draft in messages.md is under 100 words.",
+    "how_to_check": "Count the words of raise-case.md and of each message.",
+    "kind": "length"
+   },
+   {
+    "id": "no-bluff",
+    "check": "No file states another job offer unless the person said it is real.",
+    "how_to_check": "Search every file for 'offer' and compare each mention with the person's answers.",
+    "kind": "content"
+   },
+   {
+    "id": "next-clear",
+    "check": "next-steps.md has headings How this works, Today, Before the talk, After the talk and If the answer is no, and lists every open marker in my-ask.md, raise-case.md and talk-notes.md.",
+    "how_to_check": "Run grep '^#' next-steps.md; compare grep -E '\\[(ADD|YOU CHOOSE)' my-ask.md raise-case.md talk-notes.md with the list.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "proof",
+    "skill": "xlsx",
+    "goal": "Collect what you did and what came of it.",
+    "takes": [
+     "role",
+     "wins",
+     "pay",
+     "situation"
+    ],
+    "produces": "proof.csv",
+    "checkpoint": true,
+    "how": "Columns: id, what I did, my part (led, shared, helped, unclear), result, proof, date, before or after last pay change (or unknown). One row per piece of work, only from what they gave. Unknown results stay [ADD]; never estimate. Drop customer names and secrets. Then ask at most four questions about the strongest rows and add the answers. Thin list: say so plainly; do not pad. Pause.",
+    "model_tier": "standard",
+    "plain": "Collecting what you did and what came of it"
+   },
+   {
+    "id": "market",
+    "skill": "xlsx",
+    "goal": "Compare your pay with real sources.",
+    "takes": [
+     "role",
+     "pay",
+     "sources"
+    ],
+    "produces": "pay-sources.csv",
+    "checkpoint": true,
+    "how": "Columns: source, link or 'pasted by you', job title, place, low, high, currency, per, date, how close a match, note. With web search: public pages only, open each before listing it. Without: only pasted ones, plus where to look, in chat. None: header and one row 'no source yet'. Never give a pay figure from memory, or convert hourly, monthly or yearly without showing the sum. It is a guide, not proof of underpayment. Pause.",
+    "model_tier": "standard",
+    "plain": "Comparing your pay with real sources"
+   },
+   {
+    "id": "number",
+    "skill": "doc-coauthoring",
+    "goal": "Choose what to ask for.",
+    "takes": [
+     "proof.csv",
+     "pay-sources.csv",
+     "pay",
+     "want",
+     "situation"
+    ],
+    "produces": "my-ask.md",
+    "checkpoint": true,
+    "how": "One pass. Headings: What I ask for, Why this, Lowest I would accept, If money is not possible, Not known. Their figure; else choices from pay-sources.csv, source named; else [YOU CHOOSE]. Title only: no figure. Fixed pay scale: ask for a higher step or regrading. Lowest: ask them, never suggest; unknown is [YOU CHOOSE]. Rise and percent only if pay known, same unit. Say if sources are below the ask. Never bluff. Private file. Pause.",
+    "model_tier": "deep",
+    "plain": "Choosing what to ask for"
+   },
+   {
+    "id": "case",
+    "skill": "copywriting",
+    "goal": "Write a one-page case your manager can pass on.",
+    "takes": [
+     "role",
+     "proof.csv",
+     "pay-sources.csv",
+     "my-ask.md"
+    ],
+    "produces": "raise-case.md",
+    "checkpoint": true,
+    "how": "Save only the case, no notes or options. Under 300 words, calm, first person: the ask, up to three results with proof, role growth only if proof.csv shows it, pay sources with links if any, a request to talk. Only facts from proof.csv and role; promise nothing new. Shared work says 'we'. No bills, colleagues' pay, lowest figure or private worry. Gaps: [ADD], [YOU CHOOSE]. Pause: ask what is untrue; correct earlier files too.",
+    "model_tier": "standard",
+    "plain": "Writing a one-page case for your manager"
+   },
+   {
+    "id": "messages",
+    "skill": "copywriting",
+    "goal": "Write the messages to send.",
+    "takes": [
+     "my-ask.md",
+     "raise-case.md",
+     "situation"
+    ],
+    "produces": "messages.md",
+    "checkpoint": false,
+    "how": "Save only three drafts, each under 100 words: ask for a meeting (name the topic from my-ask.md: pay, title or hours; no figure), thank-you after the meeting with [what was agreed], polite nudge if no answer by [date agreed]. Names stay [NAME]. Never include the lowest figure, or another offer. Meeting already booked: replace the first with a short note confirming the topic. They send everything themselves.",
+    "model_tier": "fast",
+    "plain": "Writing the messages to send"
+   },
+   {
+    "id": "talk",
+    "skill": "sales-enablement",
+    "goal": "Prepare what to say, and answers to a no.",
+    "takes": [
+     "proof.csv",
+     "pay-sources.csv",
+     "my-ask.md",
+     "raise-case.md",
+     "situation"
+    ],
+    "produces": "talk-notes.md",
+    "checkpoint": false,
+    "how": "A pay talk, not sales: ask for no product context. One page: 30-second opening with the ask, then stop talking; three proof points; replies to 'no budget', 'not now', 'you are paid fairly', a lower figure, and any past no; questions to ask: what would make it a yes, by when, who decides. No threats, invented offers, or claims about colleagues. Mark the lowest figure 'do not say'. No legal advice.",
+    "model_tier": "standard",
+    "plain": "Preparing what to say, and answers to a no"
+   },
+   {
+    "id": "next",
+    "skill": "doc-coauthoring",
+    "goal": "Tell you what to do now.",
+    "takes": [
+     "my-ask.md",
+     "raise-case.md",
+     "messages.md",
+     "talk-notes.md",
+     "situation"
+    ],
+    "produces": "next-steps.md",
+    "checkpoint": true,
+    "how": "One pass. Headings: How this works, Today, Before the talk, After the talk, If the answer is no. Today: every [ADD] and [YOU CHOOSE] left in my-ask.md, raise-case.md and talk-notes.md, then which message to send. Private: my-ask.md, talk-notes.md. Before: practise aloud. After: get any yes in writing. If no: agree what would change it and a date. Only dates they gave. Promise nothing. Pause; carry any change into every file it affects.",
+    "model_tier": "standard",
+    "plain": "Writing down what to do now"
+   }
+  ],
+  "skills": [
+   "xlsx",
+   "doc-coauthoring",
+   "copywriting",
+   "sales-enablement"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/ask-for-a-raise.zip",
+  "bytes": 336766,
+  "sha256": "2c72fda499bedefb83c7308e6882e4f8f8c3e7e9cec0e2e0f63c2b60274b0f97",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-ask-for-a-raise.zip",
+  "conductor_sha256": "036bce3eb78689e9afb883f720d08d9858cb9bab09a23a47991e2a80801f9b86",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ask-for-a-raise.zip"
  },
  {
   "slug": "audit-my-ads",
@@ -2168,7 +2424,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/audit-my-ads.zip",
   "bytes": 529514,
-  "sha256": "f02ecddbfd95500d7f98abe647937a62d2a148c7eefbd2f957288fec75b14946",
+  "sha256": "d052a70e32474a025da307a6db2d7e2d09e94c4760a96cbf328bc7f5bee5cebd",
   "conductor_zip": "dist/autopilots/conductors/autopilot-audit-my-ads.zip",
   "conductor_sha256": "7c8b1600f34b6d85e66eeab1914d2ff37bf729781f116cd29a4190099b013d44",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/audit-my-ads.zip"
@@ -3287,7 +3543,7 @@
   "code_rules": true,
   "zip_file": "dist/autopilots/build-an-ai-agent.zip",
   "bytes": 254665,
-  "sha256": "c9bc5cdfc658b0b3b72099724d2dc4793e6a10a2399e35603a22a19bf7be0129",
+  "sha256": "4694a3642e68d2c921a179c3a4fba37ccc353a33b6eebc55e1725c105eaf9124",
   "conductor_zip": "dist/autopilots/conductors/autopilot-build-an-ai-agent.zip",
   "conductor_sha256": "882f6864a1cf5369a1b6d1ac5e455ec58959bf257bf7fdbeda30a3a1ddb77a2c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/build-an-ai-agent.zip"
@@ -3503,7 +3759,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/cancel-unused-subscriptions.zip",
   "bytes": 325282,
-  "sha256": "3a7cf925ff89643502dab94a8d3c7a2569425dfd6b46dbf4b6d19f59f203cf3e",
+  "sha256": "df176d16004a1e0b36eebd250f810428babdc965b8b026610e44745c59b7b5f5",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cancel-unused-subscriptions.zip",
   "conductor_sha256": "fd15e0a26a26f243a3fd59b735626ae6deb5b64a44e68ae1c847ef8b99212ac1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cancel-unused-subscriptions.zip"
@@ -3780,7 +4036,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/case-study-from-transcript.zip",
   "bytes": 233770,
-  "sha256": "04b619f2214e02e551847f412b8a29eb628e015e0acca58b3293369b9d9d4593",
+  "sha256": "33d45d1ff501cd1e5a4a2cfe4b787946a51f31146ff0fed0c0a0ba67715acf9e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-case-study-from-transcript.zip",
   "conductor_sha256": "ec53b00817adccc91ed655d8023185e398130c6c5bfdd44b26aa92c713eb837c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/case-study-from-transcript.zip"
@@ -3986,7 +4242,7 @@
   "sensitive": true,
   "zip_file": "dist/autopilots/chase-unpaid-invoices.zip",
   "bytes": 364234,
-  "sha256": "8db261ec41d25f7fc9555dfc9cd44411a6aff5a35df1514498da95d18dd97deb",
+  "sha256": "f265acd86dec80afb476e7924aab49d024f41ecec0819825c09406464cfee992",
   "conductor_zip": "dist/autopilots/conductors/autopilot-chase-unpaid-invoices.zip",
   "conductor_sha256": "2ed1ead202495ba88dc93d5a86f113f519c87e4c2c891ac5f958e7f7678bd2ef",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/chase-unpaid-invoices.zip"
@@ -4287,7 +4543,7 @@
   "code_rules": true,
   "zip_file": "dist/autopilots/chatbot-over-my-docs.zip",
   "bytes": 173191,
-  "sha256": "e62fc43b79c0ffca29c9521ef0d409b3871f2e87b4a34b0de4ad404c2c1e5c47",
+  "sha256": "16fccd294658f3182e9918ebce8e974a65c8e6215486dc806596adf1f2e76947",
   "conductor_zip": "dist/autopilots/conductors/autopilot-chatbot-over-my-docs.zip",
   "conductor_sha256": "abb8395643d1170ff5eb9588be13ae7a9d055280a5e32023c4c989c45d38eb70",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/chatbot-over-my-docs.zip"
@@ -5209,7 +5465,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/client-onboarding-pack.zip",
   "bytes": 136096,
-  "sha256": "473d6fdc51bc8e5bf1c9ff064bc431f0071eee7e22174b1c1c85cb3f43cd46f6",
+  "sha256": "7bd782ff4e948c1f2b20311c4e00ee2297eb10841464d7c528eec811605f7766",
   "conductor_zip": "dist/autopilots/conductors/autopilot-client-onboarding-pack.zip",
   "conductor_sha256": "f19843ded96f83f7b6055344f1732ee145b57e2604ffad78e245243493f64af9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/client-onboarding-pack.zip"
@@ -5663,7 +5919,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/cold-outreach-kit.zip",
   "bytes": 226031,
-  "sha256": "a356f9501e49f91286505952ff775fdc686c424c53f61642c6321eed39608b0b",
+  "sha256": "915e7dfb07169808ba4f15d3c4827c51af0a3c7aabd959ebf59aac2e3f2bea7d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cold-outreach-kit.zip",
   "conductor_sha256": "0e9a9ff0a022e02382f9af17251196f3468e955c7fc2fe011adf57114b066a7d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cold-outreach-kit.zip"
@@ -5926,7 +6182,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/competitor-teardown.zip",
   "bytes": 166201,
-  "sha256": "f9de97e65016c2edad7b76162122f86f9d3161115f9c82bf2dde699a38b83dc4",
+  "sha256": "dd5b88177e920ca488661db4b0900fa44fe0ea558009fd34ffc2465435c2cd77",
   "conductor_zip": "dist/autopilots/conductors/autopilot-competitor-teardown.zip",
   "conductor_sha256": "0da98c95d0702b3c01624f3d32bc8ee8306745299ff20259a2885982ce34a82f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/competitor-teardown.zip"
@@ -6290,8 +6546,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/content-week.zip",
-  "bytes": 514388,
-  "sha256": "cf3ac0c1f2b97e86d93bc609ea58f494c631719a8cdbcfdf7bcd1292625a116f",
+  "bytes": 514392,
+  "sha256": "a772f58594c04bb265b1b62c6902388034a7a51cda641c13d8f1663e5f615c30",
   "conductor_zip": "dist/autopilots/conductors/autopilot-content-week.zip",
   "conductor_sha256": "bcfc5e37373a26c668e770cfc4e4ed3525f3395de4ea0e5406eb810476126201",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/content-week.zip"
@@ -6720,7 +6976,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-interview-kit.zip",
   "bytes": 169883,
-  "sha256": "9350df0e6000937810067f88dca671ec49d7c5272e25cbacda5974fa58a117aa",
+  "sha256": "f8a5b2ddf33b818e2c9457b888d57a3113cd8102297dfc4cad44a785f25524b3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-interview-kit.zip",
   "conductor_sha256": "347650876b45592d3c52a8e6b0762349e13d241fd2596dd598c25f6748e78366",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-interview-kit.zip"
@@ -6941,7 +7197,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/customer-support-desk.zip",
   "bytes": 427332,
-  "sha256": "a55c0af04e37257a1b1cc7b2260611baa4b4c76903a871995f59fe54852924a3",
+  "sha256": "ce0609f299a5cb8a94298441a3bbdd53ff7788f8d482e034acf8d11f5fb474a4",
   "conductor_zip": "dist/autopilots/conductors/autopilot-customer-support-desk.zip",
   "conductor_sha256": "ace24f0bae4681e813f468016810f55018d2f894a456d65af5701d5e1fdff598",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/customer-support-desk.zip"
@@ -7169,7 +7425,7 @@
   "code_rules": true,
   "zip_file": "dist/autopilots/cut-my-ai-bill.zip",
   "bytes": 120762,
-  "sha256": "305f9ec4e9ddd3b4ed9f15bd37a66c12bc376818b086081a30f9cec04f563168",
+  "sha256": "5416f07ab5981e185587e5eb96df6504cbc4027b30b11719bf1f766a43db13f7",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cut-my-ai-bill.zip",
   "conductor_sha256": "758a1ab644e6e328e42db5c43ba983b07e4847bf2bc9c30162961d0d54a513b1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cut-my-ai-bill.zip"
@@ -7647,7 +7903,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/cut-no-shows.zip",
   "bytes": 298945,
-  "sha256": "698f50fef60b9d5fbf39b756f7281808fb0f1721b3ea0fc5140d8fc39fd12e68",
+  "sha256": "f47b598e71f557d4f4da4da15f16781cb05df84269a28a9fb6ac5acbd8c1a11e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-cut-no-shows.zip",
   "conductor_sha256": "baf534cc7cd958593087c9c497fa0771b94c9fb7b274a590d89eda4207de4334",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cut-no-shows.zip"
@@ -8177,7 +8433,7 @@
   "code_rules": true,
   "zip_file": "dist/autopilots/deploy-my-app.zip",
   "bytes": 165403,
-  "sha256": "a232b04ae762ceff1696daf57bb442b3d9b5239e18a0c3aeb178d2125f8df473",
+  "sha256": "d6f52b784a4ead29ce7ad49c84c4aef63142b91788d92b211a65c62b73f59c2d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-deploy-my-app.zip",
   "conductor_sha256": "86eeb4441276070119c257ed77bdb49dd558550fb2b8bfa9288ff53d8459fc32",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/deploy-my-app.zip"
@@ -8397,7 +8653,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/design-critique-fix-list.zip",
   "bytes": 2402076,
-  "sha256": "c5a8e82b9f0ebab768aae9b5888ab253f387bf52ff73738c3d73dc862f18cdb2",
+  "sha256": "a983fc97e9ab5ca8ac847200e22c7eb085a220be790f78c854e57f3c0403a40b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-design-critique-fix-list.zip",
   "conductor_sha256": "703e85b65777989eb781457a04c96deaab79ded3f4d1235ecaca30c9c35fc83f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-critique-fix-list.zip"
@@ -8610,7 +8866,7 @@
   "sensitive": true,
   "zip_file": "dist/autopilots/dispute-a-bill.zip",
   "bytes": 355825,
-  "sha256": "7623f8f80a2a40ea2ab75f83f86bffa9cf300d6276279c2fcc05c325ccd5c9af",
+  "sha256": "4b4f1dda261187856913d7359009a5406283a2d8424d77dce995349e0fd768c2",
   "conductor_zip": "dist/autopilots/conductors/autopilot-dispute-a-bill.zip",
   "conductor_sha256": "aa6fc11159ab7563902a0189c8e595477b7dcc1fe52c158dae3b0f1efab2c50d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/dispute-a-bill.zip"
@@ -9392,7 +9648,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/find-a-job.zip",
   "bytes": 303185,
-  "sha256": "e35c0345f831c65aed34f2a466ac9241ff181c3f774a80a94f778ee479804687",
+  "sha256": "9523adfd15b1331ccbcd136a3e268b62597de58e794056bbd5cb0e46afe6f14f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-find-a-job.zip",
   "conductor_sha256": "368d92aec8ebc023de4b4521303cfdd292ca8d4cc1d36a2ba3e9adb970452cce",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/find-a-job.zip"
@@ -9923,7 +10179,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/fix-signup-to-first-use.zip",
   "bytes": 181670,
-  "sha256": "0ff306c4efabbae9c50ee10eba82b1cb57007621f655112db48a4a19339fff01",
+  "sha256": "bb454ce264549a0c5aed15be721be7c5adbfe3ede367c1615cf73de322b6255a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-fix-signup-to-first-use.zip",
   "conductor_sha256": "191920cead7d80ce9bf548eff3d461c348fbae7e3a115b06adab1eb443815268",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/fix-signup-to-first-use.zip"
@@ -10157,10 +10413,264 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/get-found-locally.zip",
   "bytes": 221100,
-  "sha256": "2c56d50d7bb7694f99ac14983df5957f03f3ead688d0e6e38429fec55378bb54",
+  "sha256": "ea651cdc28aa07e0bbd02da8267e812a7f983eeb04a52d5042ada1a3aac48e70",
   "conductor_zip": "dist/autopilots/conductors/autopilot-get-found-locally.zip",
   "conductor_sha256": "1b35afe441f087bb5a643874d683f58904aac4cbb60aa73079680cd79609cc74",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/get-found-locally.zip"
+ },
+ {
+  "slug": "get-papers-ready-for-tax",
+  "title": "Get your papers ready for tax time",
+  "one_liner": "Find out which papers you need, which are missing and who has them, put your figures in one sheet, and leave with a clean note for the person who files your taxes.",
+  "audience": "everyday",
+  "time_estimate": "35 min",
+  "needs": [
+   "nothing: say how you earned money; pasted papers make the sheet more complete, and you or your tax helper file the return"
+  ],
+  "inputs": [
+   {
+    "name": "country",
+    "ask": "Which country (and state, if it has its own tax) do you pay tax in, and for which tax year?",
+    "required": true
+   },
+   {
+    "name": "income",
+    "ask": "How did money come in that year? For example a job, freelance work, rent, savings, shares, a pension, benefits.",
+    "required": true
+   },
+   {
+    "name": "changes",
+    "ask": "What changed that year? For example married, a child, bought or sold a home, moved, new job, big medical or study costs. Say skip if nothing.",
+    "required": false
+   },
+   {
+    "name": "papers",
+    "ask": "List or paste the papers you already have. Cover tax ID, bank and card numbers first. Say skip if none yet.",
+    "required": false
+   },
+   {
+    "name": "last_year",
+    "ask": "What papers did you use last year? A rough list is fine. Say skip if you do not know.",
+    "required": false
+   },
+   {
+    "name": "helper",
+    "ask": "Who files it: a tax preparer, software or you? Did they give you a list or a date? Paste it, or say skip.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "tax-profile.md",
+   "paper-checklist.csv",
+   "figures.csv",
+   "problems.md",
+   "requests.md",
+   "handover-note.md",
+   "next-steps.md"
+  ],
+  "first_prompt": "Run the get-papers-ready-for-tax autopilot. I will tell you my country, the year and how I earned money.",
+  "version": "1.0.0",
+  "category": "law-and-money",
+  "difficulty": "starter",
+  "related": [
+   "receipts-to-expense-sheet",
+   "match-bank-to-records",
+   "household-budget"
+  ],
+  "next": [
+   {
+    "autopilot": "receipts-to-expense-sheet",
+    "why": "If you have work costs, turn the receipts into one sheet for the same person.",
+    "feeds": {}
+   }
+  ],
+  "added": "2026-12-31",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All seven output files exist and are not empty.",
+    "how_to_check": "Run test -s on each file.",
+    "kind": "file"
+   },
+   {
+    "id": "have-is-true",
+    "check": "Every paper with status 'have' in paper-checklist.csv was listed or pasted by the person.",
+    "how_to_check": "Compare the 'have' rows with the papers input and answers.",
+    "kind": "match"
+   },
+   {
+    "id": "income-covered",
+    "check": "Every kind of income in tax-profile.md has at least one row in paper-checklist.csv.",
+    "how_to_check": "Match each income line to a row in the why column.",
+    "kind": "match"
+   },
+   {
+    "id": "figures-match",
+    "check": "Every amount in figures.csv was given by the person or is [to confirm], or the file says 'no figures yet'; amounts in handover-note.md are the same.",
+    "how_to_check": "Trace each amount to the input.",
+    "kind": "match"
+   },
+   {
+    "id": "gaps-listed",
+    "check": "Every row with status missing or unsure in paper-checklist.csv has its id in problems.md.",
+    "how_to_check": "Compare the ids in both files.",
+    "kind": "match"
+   },
+   {
+    "id": "no-tax-verdict",
+    "check": "No file says how much tax is owed or refunded, that a cost is deductible, or that income need not be reported, unless it is a question or quoted from the person or an official page with its link.",
+    "how_to_check": "grep -niE 'deduct|refund|owe|exempt|need not|no need to report' on all files and read each hit.",
+    "kind": "content"
+   },
+   {
+    "id": "numbers-masked",
+    "check": "No output file shows a full tax ID, bank or card number.",
+    "how_to_check": "grep -nE '([0-9][ -]?){4,19}' on all output files and read each hit, including IDs that mix letters and digits; years, dates, amounts and office phone numbers are fine.",
+    "kind": "content"
+   },
+   {
+    "id": "next-clear",
+    "check": "next-steps.md has headings How this works, Today, This week, Before you file and Next year.",
+    "how_to_check": "Run grep '^#' next-steps.md.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "profile",
+    "skill": "doc-coauthoring",
+    "goal": "Get your tax year straight.",
+    "takes": [
+     "country",
+     "income",
+     "changes",
+     "helper"
+    ],
+    "produces": "tax-profile.md",
+    "checkpoint": true,
+    "how": "One pass. Headings: Tax year and place, How money came in, What changed, Who files, Not known. Ask once, one yes/no list, about things not mentioned (second job, cash work, interest, home, children, care, study, gifts, money abroad). Unanswered: Not known. Year could mean two periods: ask which. Start, end: theirs or an official page's, else [check]. List every place. Income they want omitted stays, marked 'ask the preparer'. No tax advice; mask IDs. Pause.",
+    "model_tier": "standard",
+    "plain": "Getting your tax year straight"
+   },
+   {
+    "id": "list",
+    "skill": "xlsx",
+    "goal": "List the papers you need and what is missing.",
+    "takes": [
+     "tax-profile.md",
+     "papers",
+     "last_year",
+     "helper"
+    ],
+    "produces": "paper-checklist.csv",
+    "checkpoint": true,
+    "how": "Columns: id, paper, why (which profile fact), who sends it, status (have, missing, unsure), where to look, source. Preparer's list first. Then per profile fact: official tax site, opened, link in source; without web search, plain description, no form number, source 'general, check on the official tax site'. 'have' only if they said so. Last year's paper, no match: 'unsure'. Mask ID/account numbers. Say it may be incomplete. Pause: new facts also go into tax-profile.md.",
+    "model_tier": "standard",
+    "plain": "Listing the papers you need and what is missing"
+   },
+   {
+    "id": "figures",
+    "skill": "xlsx",
+    "goal": "Copy your figures into one sheet.",
+    "takes": [
+     "income",
+     "changes",
+     "papers",
+     "helper",
+     "tax-profile.md",
+     "paper-checklist.csv"
+    ],
+    "produces": "figures.csv",
+    "checkpoint": false,
+    "how": "Columns: id, paper id, from whom, what the figure is, amount, currency, tax already taken, dates covered, note. Copy amounts exactly as written on pasted papers or as they told you (note 'you said'). Unreadable: [to confirm]. No totals across different kinds, no currency conversion, no tax worked out, nothing called deductible. Another year's paper: keep, note 'wrong year?'. No figures given: header and one row 'no figures yet'. No ID or account numbers.",
+    "model_tier": "fast",
+    "plain": "Copying your figures into one sheet"
+   },
+   {
+    "id": "problems",
+    "skill": "pandas-pro",
+    "goal": "Find gaps and things that do not match.",
+    "takes": [
+     "tax-profile.md",
+     "paper-checklist.csv",
+     "figures.csv",
+     "last_year"
+    ],
+    "produces": "problems.md",
+    "checkpoint": false,
+    "how": "By hand is fine for few rows. Each line: paper or figure id, problem, what to do. Check: every missing or unsure paper, every [to confirm], wrong year, same paper twice, income named in the profile with no paper, months not covered, paper with no matching profile fact. A repeat may be real: flag, never delete. None: 'No problems found by these checks'. Never say income can be left out; ask the preparer.",
+    "model_tier": "standard",
+    "plain": "Finding gaps and things that do not match"
+   },
+   {
+    "id": "requests",
+    "skill": "copywriting",
+    "goal": "Write messages to get missing papers.",
+    "takes": [
+     "paper-checklist.csv",
+     "problems.md",
+     "tax-profile.md"
+    ],
+    "produces": "requests.md",
+    "checkpoint": false,
+    "how": "One short draft (under 90 words) per sender of a missing paper: which paper, which year, a safe way to send it. Papers they can download: say where to look instead of a draft. Names stay [NAME]. Never put ID or account numbers in a message; warn to use the sender's official site or known number, not a link in an email. Nothing missing: 'No requests needed'. They send everything.",
+    "model_tier": "fast",
+    "plain": "Writing messages to get missing papers"
+   },
+   {
+    "id": "handover",
+    "skill": "doc-coauthoring",
+    "goal": "Write a note for whoever files.",
+    "takes": [
+     "tax-profile.md",
+     "paper-checklist.csv",
+     "figures.csv",
+     "problems.md",
+     "helper"
+    ],
+    "produces": "handover-note.md",
+    "checkpoint": true,
+    "how": "One pass, under 350 words. Headings: My year, Papers attached, Still coming, Questions. Name each paper with its id; copy figures, never recalculate. My year: all profile income, even if asked to omit some. Still coming: missing, unsure papers. Questions: open problems, Not known items, what only a preparer or tax office can answer; never answer. Filing it yourself: same note, your checklist. No claim about tax owed or refunds. Pause: correct earlier files too.",
+    "model_tier": "standard",
+    "plain": "Writing a note for whoever files"
+   },
+   {
+    "id": "next",
+    "skill": "doc-coauthoring",
+    "goal": "Tell you what to do now.",
+    "takes": [
+     "tax-profile.md",
+     "paper-checklist.csv",
+     "problems.md",
+     "requests.md",
+     "handover-note.md",
+     "helper"
+    ],
+    "produces": "next-steps.md",
+    "checkpoint": true,
+    "how": "One pass. Headings: How this works, Today, This week, Before you file, Next year. Label preparer's date and official filing date separately. Filing date: official page with link, or theirs marked 'you said'; else [check the date on the official tax site], first under Today. Near or past: contact preparer or tax office today. Send the preparer handover-note.md, paper-checklist.csv, figures.csv. Before: they or the preparer check and file. Next year: one folder. Not tax advice.",
+    "model_tier": "standard",
+    "plain": "Writing down what to do now"
+   }
+  ],
+  "skills": [
+   "doc-coauthoring",
+   "xlsx",
+   "pandas-pro",
+   "copywriting"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/get-papers-ready-for-tax.zip",
+  "bytes": 327845,
+  "sha256": "2297a809f4036b49ed0898e3aac562f867a450952073b0021095b1ac6439ea9f",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-get-papers-ready-for-tax.zip",
+  "conductor_sha256": "7383d09520964cb3a57f380669c9e063b1f101c967e2592d5d6bf64728483dfe",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/get-papers-ready-for-tax.zip"
  },
  {
   "slug": "guard-my-ai-agent",
@@ -10368,7 +10878,7 @@
   "code_rules": true,
   "zip_file": "dist/autopilots/guard-my-ai-agent.zip",
   "bytes": 139432,
-  "sha256": "2a2d3bdacc3b126f7b22a905e1d3e8ee46049942dadaf55989c7edbaff6d68a6",
+  "sha256": "62f1b2c64322f9def6819d7a04e401444e39b0a2188e1b447e736db48af8ff14",
   "conductor_zip": "dist/autopilots/conductors/autopilot-guard-my-ai-agent.zip",
   "conductor_sha256": "5cdd5e93f815b00295aaed7c94ef702ee4064ccaec27c8d6a86b8c557adfd5cd",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/guard-my-ai-agent.zip"
@@ -10593,7 +11103,7 @@
   "sensitive": true,
   "zip_file": "dist/autopilots/hire-someone.zip",
   "bytes": 313873,
-  "sha256": "01e3f32d56a34005cd3bf29c2971123aec5ba5dda74a3c1b0cdd90fdce1762fa",
+  "sha256": "bd179f99586dae0060cb9105edca68f348996625f93f4f2d16500ca985356a2d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-hire-someone.zip",
   "conductor_sha256": "ddd4230c997d4ffde0ec28267c4597121cdfb77693a28186f2eafb05443b5d2d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/hire-someone.zip"
@@ -10853,7 +11363,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/home-insurance-claim.zip",
   "bytes": 302218,
-  "sha256": "f79d18480118b8a45a7e6ad4d44155be472930402276f9662c0f088a5ba15935",
+  "sha256": "2819c6ab58b509215de2a505700856fa31a9985167b265b8599bc798b2d472de",
   "conductor_zip": "dist/autopilots/conductors/autopilot-home-insurance-claim.zip",
   "conductor_sha256": "9678e0121004361c6ee496c569d6463aff5e8615b0018db3af75919d855a541b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/home-insurance-claim.zip"
@@ -11304,7 +11814,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/how-was-this-video-made.zip",
   "bytes": 180680,
-  "sha256": "62df38654d38620f6eac9dd5845c7708bc74aca91c2e3d33f19205ea6afeaefd",
+  "sha256": "72f61bb3f5ed57806bc05a9b9420967d3af317adfea47df51c5ec76ec24b7921",
   "conductor_zip": "dist/autopilots/conductors/autopilot-how-was-this-video-made.zip",
   "conductor_sha256": "9bfb745fbde0b3b09f9e23fd8773ec81f19564009b41a95bed15619add486adf",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/how-was-this-video-made.zip"
@@ -11567,8 +12077,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-explainer-video.zip",
-  "bytes": 272094,
-  "sha256": "0469851671ab205046042c58a7107c9ee60304d09de85545330d75daa2c478fa",
+  "bytes": 272098,
+  "sha256": "354f2935637120a2fe0f3e3188dca7d4bd3bd6631a85b95da934c59524d79714",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-explainer-video.zip",
   "conductor_sha256": "efb2681f00b8f50b42230b0359aeba9c6e0bf4d94d5b5d3ff043e57a2d7c83aa",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-explainer-video.zip"
@@ -11833,8 +12343,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-short-video.zip",
-  "bytes": 271739,
-  "sha256": "68d219671dca69b84e33aaa2ab3de84d79c683d45fc554e842f0764cf36cd7bb",
+  "bytes": 271743,
+  "sha256": "9510bc9e49954ee7a5e7906981c772588f1346e3d4fb732203a504cdc6800e73",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-short-video.zip",
   "conductor_sha256": "0c95921e92fb43ae7ad4703c5545f53084f35f0d90ec1189867fe0257ff998f1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-short-video.zip"
@@ -12985,7 +13495,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/landing-page-from-brief.zip",
   "bytes": 152557,
-  "sha256": "6fc4fc307d21d29835898aea72dfe3be79ab3ad8eb0a58267c5949248a22c554",
+  "sha256": "1656bb7929e4a4d963a5cb5dc62a9a9e561c4640b4da1a2cf88caf66670196c3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-landing-page-from-brief.zip",
   "conductor_sha256": "714e883fe50650b142006bcaf54f6acdb4146f3ac65b223afe78d6baa6a0ee21",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/landing-page-from-brief.zip"
@@ -13231,7 +13741,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/launch-a-product.zip",
   "bytes": 246978,
-  "sha256": "cb6d3459cb4e5018274534b0100920091c49be92c66b66f54182721d86ea6ddd",
+  "sha256": "38af05a15bc6638aa50fddbb5e767c4bf11717aaba03e58a277904bfd9eb6531",
   "conductor_zip": "dist/autopilots/conductors/autopilot-launch-a-product.zip",
   "conductor_sha256": "73ba75fb9297242c30ca1632b6a5567db6c0aca8a5cbb73a3fd01c5b01849f65",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/launch-a-product.zip"
@@ -13713,7 +14223,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/lead-magnet-and-signup-page.zip",
   "bytes": 217846,
-  "sha256": "d0fc9bb3d7110313ae5376887341af53f176197bc8de3b58582e5161ebd63daa",
+  "sha256": "caec55bae59dd4ad904ef2ac86197561639e577354ba4dfc8f3ebcc1dab3fc79",
   "conductor_zip": "dist/autopilots/conductors/autopilot-lead-magnet-and-signup-page.zip",
   "conductor_sha256": "61184856bcb1c2499d35f4a88b437206d3737723b6c955f94019c1cb48454984",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/lead-magnet-and-signup-page.zip"
@@ -14292,8 +14802,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/make-a-documentary.zip",
-  "bytes": 261362,
-  "sha256": "b2246a6d7bf0a4892dc43cb2fd7e94260b0b6d3ccb2eb01b3b8cd7f525a5e167",
+  "bytes": 261366,
+  "sha256": "653f192dabf2938b906c4f4853d726cc8de42f5eafd14a82f0b2804e4b6e2133",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-a-documentary.zip",
   "conductor_sha256": "328c4202d12684d64da97a715925486ba9eab93abd0ae8d85cd00605c7088743",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-a-documentary.zip"
@@ -14721,8 +15231,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/make-writing-human.zip",
-  "bytes": 494501,
-  "sha256": "395b92ac6eeaa28d42e3103a97eebb549b5f03ea08c8a97b818c535a0098ff92",
+  "bytes": 496905,
+  "sha256": "c95a45b4123fc2e39c5ff01ebdd265c80c396db39a566d8fbef0e19e81b7b81b",
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-writing-human.zip",
   "conductor_sha256": "b20779f397ddb39a4251325c52a810bd2b5e240aa59f75e7d4cb2e16ea297c71",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-writing-human.zip"
@@ -14939,8 +15449,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/marketing-plan-90-days.zip",
-  "bytes": 449704,
-  "sha256": "957aebc577828bbbaf4db95fe5ade39e1eb80e059caff0cfba66c73bf89c148e",
+  "bytes": 449708,
+  "sha256": "17a2bb72721fd710cfa22e71ab67f17fa413eeba5d1904d5dca9c0b6c1ff2b4d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-marketing-plan-90-days.zip",
   "conductor_sha256": "e49958aed9483a4684c29dcd1c230169fa77446ae2052dcbc642cccabb2d93eb",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/marketing-plan-90-days.zip"
@@ -15158,6 +15668,250 @@
   "conductor_zip": "dist/autopilots/conductors/autopilot-match-a-design.zip",
   "conductor_sha256": "aab73f9eef8ed216e7ee722dc18b57c713ddfb8da3a248456156f7aa434fdab8",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/match-a-design.zip"
+ },
+ {
+  "slug": "match-bank-to-records",
+  "title": "Match your bank to your records each month",
+  "one_liner": "Paste a month of bank lines and your own list of sales and costs. See what matches, what is missing on either side, and whether the balance adds up.",
+  "audience": "freelancer",
+  "time_estimate": "30 min",
+  "needs": [
+   "your bank lines and your own list of invoices and costs for the same month, as pasted text, CSV or a spreadsheet"
+  ],
+  "inputs": [
+   {
+    "name": "bank",
+    "ask": "Paste the bank lines for the month, or attach the download from your bank: date, description, amount. Cover account and card numbers.",
+    "required": true
+   },
+   {
+    "name": "records",
+    "ask": "Paste your own records for the same month: invoices sent and paid, and costs. A rough list with date, name and amount works.",
+    "required": true
+   },
+   {
+    "name": "period",
+    "ask": "Which month or dates, and which account is this?",
+    "required": true
+   },
+   {
+    "name": "balances",
+    "ask": "What was the balance at the start and at the end, from the statement? Say skip if you do not have them.",
+    "required": false
+   },
+   {
+    "name": "known",
+    "ask": "Anything I should know: moves between your own accounts, personal spending, card-reader or marketplace fees, cash sales? Say skip if nothing.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "bank-lines.csv",
+   "record-lines.csv",
+   "matches.csv",
+   "open-items.md",
+   "balance-check.csv",
+   "month-summary.md",
+   "next-steps.md"
+  ],
+  "first_prompt": "Run the match-bank-to-records autopilot. I will paste my bank lines and my own records for one month.",
+  "version": "1.0.0",
+  "category": "law-and-money",
+  "difficulty": "starter",
+  "related": [
+   "receipts-to-expense-sheet",
+   "chase-unpaid-invoices",
+   "get-papers-ready-for-tax"
+  ],
+  "next": [
+   {
+    "autopilot": "chase-unpaid-invoices",
+    "why": "Write polite reminders for invoices with no bank line.",
+    "feeds": {}
+   },
+   {
+    "autopilot": "receipts-to-expense-sheet",
+    "why": "Collect receipts for the costs that have none.",
+    "feeds": {}
+   }
+  ],
+  "added": "2026-12-31",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All seven output files exist and are not empty.",
+    "how_to_check": "Run test -s on each file.",
+    "kind": "file"
+   },
+   {
+    "id": "every-line-kept",
+    "check": "Every bank line given has one row in bank-lines.csv and every record given has one row in record-lines.csv, with the same amount apart from the plus or minus sign, or [to confirm].",
+    "how_to_check": "Count the lines in the input and compare counts and amounts with both files.",
+    "kind": "count"
+   },
+   {
+    "id": "ids-used-once",
+    "check": "Every bank id with in period 'yes' and every record id appears in exactly one row of matches.csv.",
+    "how_to_check": "Collect the ids with a short script and look for missing or repeated ones.",
+    "kind": "match"
+   },
+   {
+    "id": "matched-equal",
+    "check": "Every row with status matched has a difference of zero, and each difference equals bank amount minus record amount where both exist.",
+    "how_to_check": "Recompute with a short script.",
+    "kind": "match"
+   },
+   {
+    "id": "open-listed",
+    "check": "Every row with status possible, bank only or record only in matches.csv has its ids in open-items.md.",
+    "how_to_check": "Compare the ids in both files.",
+    "kind": "match"
+   },
+   {
+    "id": "balance-honest",
+    "check": "In balance-check.csv, start balance plus money in plus money out equals the worked-out end balance, and the difference is shown; with a balance not given it says 'cannot check'.",
+    "how_to_check": "Recompute from bank-lines.csv.",
+    "kind": "match"
+   },
+   {
+    "id": "no-account-numbers",
+    "check": "No output file shows a full bank account or card number.",
+    "how_to_check": "grep -nE '([0-9][ -]?){8,19}' on all output files and read each hit; dates, amounts and invoice numbers are fine.",
+    "kind": "content"
+   },
+   {
+    "id": "next-clear",
+    "check": "next-steps.md has headings How this works, Today, This week and Every month.",
+    "how_to_check": "Run grep '^#' next-steps.md.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "bank",
+    "skill": "xlsx",
+    "goal": "Put the bank lines in one clean sheet.",
+    "takes": [
+     "bank",
+     "period",
+     "balances"
+    ],
+    "produces": "bank-lines.csv",
+    "checkpoint": true,
+    "how": "Columns: id (B01...), date, description, amount, currency, in period, note. One row per line, same order, copied exactly; money in plus, out minus. Credit card: purchases and fees minus, payments and refunds plus. If direction, or day and month order, is unclear, ask once; else [to confirm]. Pending or outside the period: keep, in period 'no', say why. Identical lines stay. Mask account numbers. Start and end balances are not rows. State the count; pause.",
+    "model_tier": "standard",
+    "plain": "Putting the bank lines in one clean sheet"
+   },
+   {
+    "id": "records",
+    "skill": "xlsx",
+    "goal": "Put your own records in one clean sheet.",
+    "takes": [
+     "records",
+     "period",
+     "known"
+    ],
+    "produces": "record-lines.csv",
+    "checkpoint": true,
+    "how": "Columns: id (R01...), date, name, number, amount, currency, kind (sale, cost, refund, other), paid (yes, no, unknown), note. One row per record, only theirs; never build records from bank lines. Sales plus, costs minus; refunds to customers minus, from suppliers plus. Total only: ask for the list; else keep the one total, noted. No records: header only, and say nothing can be matched. Cash items: note 'cash'. State the count; pause.",
+    "model_tier": "standard",
+    "plain": "Putting your own records in one clean sheet"
+   },
+   {
+    "id": "match",
+    "skill": "pandas-pro",
+    "goal": "Match the two sheets.",
+    "takes": [
+     "bank-lines.csv",
+     "record-lines.csv",
+     "known"
+    ],
+    "produces": "matches.csv",
+    "checkpoint": true,
+    "how": "Columns: match id, bank ids, record ids, bank amount, record amount, difference, status, why. Each in-period bank id and every record id in exactly one row. Status: matched (amounts equal, name or number fits), possible (ambiguous, split, combined, fee-like, part-paid), explained (transfer, personal, bank fee, or difference they confirm is settled), bank only, record only. Never force. Same currency only. Out-of-period bank line fits: say so. They decide 'possible'; new facts: update sheets first. Pause.",
+    "model_tier": "deep",
+    "plain": "Matching the two sheets"
+   },
+   {
+    "id": "open",
+    "skill": "doc-coauthoring",
+    "goal": "List what is still open and what to do.",
+    "takes": [
+     "matches.csv",
+     "bank-lines.csv",
+     "record-lines.csv"
+    ],
+    "produces": "open-items.md",
+    "checkpoint": false,
+    "how": "One pass. Headings: Money in with no record, Money out with no record, Records with no bank line, Possible matches, To confirm. Each line: ids, date, name, amount, honest possible reasons, what to look for. Unpaid, cash, or paid outside the period: say so, not an error. Part-paid: state what remains. Unknown payment out: check with the bank by its official number. Accuse nobody. Every row not matched or explained appears. Empty heading: 'None'.",
+    "model_tier": "standard",
+    "plain": "Listing what is still open and what to do"
+   },
+   {
+    "id": "balance",
+    "skill": "xlsx",
+    "goal": "Check that the balance adds up.",
+    "takes": [
+     "bank-lines.csv",
+     "matches.csv",
+     "balances",
+     "period"
+    ],
+    "produces": "balance-check.csv",
+    "checkpoint": false,
+    "how": "Columns: line, amount, currency, note. Rows: start balance, money in, money out, worked-out end balance, statement end balance, difference; then totals for matched, explained, possible, bank only, record only. Use in-period rows; compute with code. Credit card: balances owed are minus; say so. Balance not given: [ADD], difference 'cannot check'. Difference not zero: note likely causes, never add a line to force zero. One block per currency; leave out [to confirm] amounts and say so.",
+    "model_tier": "standard",
+    "plain": "Checking that the balance adds up"
+   },
+   {
+    "id": "summary",
+    "skill": "doc-coauthoring",
+    "goal": "Write a one-page summary of the month.",
+    "takes": [
+     "period",
+     "matches.csv",
+     "open-items.md",
+     "balance-check.csv"
+    ],
+    "produces": "month-summary.md",
+    "checkpoint": true,
+    "how": "One pass, under 250 words. First line: does the balance agree (yes, no by how much, or cannot check). Then counts per status, totals copied from balance-check.csv, the biggest open items by id, questions for the bookkeeper. Bank money in is not called income or profit. No tax advice. Pause: if they explain an item or bring a missing line, update every earlier file and recompute before writing next steps.",
+    "model_tier": "standard",
+    "plain": "Writing a one-page summary of the month"
+   },
+   {
+    "id": "next",
+    "skill": "doc-coauthoring",
+    "goal": "Tell you what to do now and each month.",
+    "takes": [
+     "open-items.md",
+     "balance-check.csv",
+     "month-summary.md"
+    ],
+    "produces": "next-steps.md",
+    "checkpoint": true,
+    "how": "One pass. Headings: How this works, Today, This week, Every month. Today: any payment they do not recognise first, then a balance difference, then the largest open items by id. This week: find missing papers, fix your own records yourself, send month-summary.md to your bookkeeper if you have one. Every month: same day, carry open items over, start from this end balance. Nothing was changed in the bank or accounting program. Invent no dates.",
+    "model_tier": "standard",
+    "plain": "Writing down what to do now and each month"
+   }
+  ],
+  "skills": [
+   "xlsx",
+   "pandas-pro",
+   "doc-coauthoring"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/match-bank-to-records.zip",
+  "bytes": 294592,
+  "sha256": "c19e25289f2d028e505bb15f4552f691fbb4635eb4977779b469759021db1d43",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-match-bank-to-records.zip",
+  "conductor_sha256": "1b40c5b0b3cac0ec70f36842e45d4c4a5562532badd078137982a0443bd81f1d",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/match-bank-to-records.zip"
  },
  {
   "slug": "messy-spreadsheet-to-report",
@@ -15859,7 +16613,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/move-home.zip",
   "bytes": 309122,
-  "sha256": "7b81fdc6566bb96ac8057be93d7de34b6f0c5541a416c3e5e7a1cb058edaae86",
+  "sha256": "abccdb0ac0e0b32c12080c250ce94dbb1fa21daf30d69498b8c9398c5ba0b463",
   "conductor_zip": "dist/autopilots/conductors/autopilot-move-home.zip",
   "conductor_sha256": "fd26aaed7cfefb53f3cc83b5127ac23cd8931b566cc7d020553948bbf04e162b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/move-home.zip"
@@ -16315,7 +17069,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/new-hire-onboarding.zip",
   "bytes": 336040,
-  "sha256": "e379b3b7c4c80d671b545fc388d0e53716789e38a13b751f42613be06dbee13e",
+  "sha256": "91961070575df5106c1dc25e5e9d99925fd2923f8b391e847355210d918baf3c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-new-hire-onboarding.zip",
   "conductor_sha256": "0d3f6fd6db55491a5d9e7be3e08438c2974ab6cc463a190f6cfaa15a5ec3d8e0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/new-hire-onboarding.zip"
@@ -16500,7 +17254,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/orders-and-returns-desk.zip",
   "bytes": 323953,
-  "sha256": "09d1c0dd01406d1417c885aff1b2f970d492cbaeae09f3cba3e7585514b2d062",
+  "sha256": "5a96d97f7ddbea5e95833133a36660cacba3fda9967c79e9fe206135b6a75fcb",
   "conductor_zip": "dist/autopilots/conductors/autopilot-orders-and-returns-desk.zip",
   "conductor_sha256": "2fb32e8d636d56a172cc1914377c199d902c37adbf6d86ca479f4b47ea71818c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/orders-and-returns-desk.zip"
@@ -16971,7 +17725,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/plan-an-event.zip",
   "bytes": 306329,
-  "sha256": "a66100679cb6f1ee65668326499b388858d3a5a6acda272cf02082d098722329",
+  "sha256": "b4100a0ca2ab95ca8c5817036b246e636973b6d4b11386fcd43200fe552f9503",
   "conductor_zip": "dist/autopilots/conductors/autopilot-plan-an-event.zip",
   "conductor_sha256": "cdad56791fae9656c386f6d634bbbd6be8a056b24e25c084eddf421500d99fdc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/plan-an-event.zip"
@@ -17644,7 +18398,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/podcast-episode-kit.zip",
   "bytes": 220771,
-  "sha256": "30efd7cc502f2d50dcbeedce8e6930ff9745c6737285fe45e9389b5cdecd796b",
+  "sha256": "b638e944d0a13a2b13434ce724e42ed20aeea9d4a7991cd4b8851a44803d5e02",
   "conductor_zip": "dist/autopilots/conductors/autopilot-podcast-episode-kit.zip",
   "conductor_sha256": "78c3443bc8a8748c20fbf9dbff98670eba19f330f4301a8d61351fb7c37c1f67",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/podcast-episode-kit.zip"
@@ -18379,7 +19133,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/prd-from-rough-idea.zip",
   "bytes": 128600,
-  "sha256": "da42bef8a3ed90166dbb7f17fd13cb7ef6b88f7f286c6d5da7427c5e20bf044a",
+  "sha256": "8c5885cd5f88c24977c4e1f0b84bcf53dca90e8407de898ce8d89227448c0ada",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prd-from-rough-idea.zip",
   "conductor_sha256": "f2add45eec45e5f276bb9b7c4844188d10c4c8f9b5b939ad7a88c8ec7bcf0b8d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prd-from-rough-idea.zip"
@@ -18838,7 +19592,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/pricing-page.zip",
   "bytes": 202931,
-  "sha256": "505ac572ae343b1935b6f2c1fdb9f3d9b2abaa3d875a04ebeed875f46087ec43",
+  "sha256": "55b746db93b95ec003e7e361c67fea4805b2323ba70c22a8f073fd383ab2b81a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-pricing-page.zip",
   "conductor_sha256": "8307e018cf02f27978df1d3b78c963435a71618c1b1ef111e85397c50c6f1998",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/pricing-page.zip"
@@ -19083,8 +19837,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/product-demo-video.zip",
-  "bytes": 6728185,
-  "sha256": "efd326da0fac3a7b1196027b3ae7fb78f35e4d2dfcef675c4f02a7c1495a77c5",
+  "bytes": 6728184,
+  "sha256": "814e3e7013a6c3eba3f0bf31ffe346d712d6b16d522485fead6f4f0af41ef7b6",
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-demo-video.zip",
   "conductor_sha256": "9d076bb0ff481198e63d0fa7d50b2b2311721e00f86e893d515b74e183a2beda",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-demo-video.zip"
@@ -19329,8 +20083,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/product-listing-pack.zip",
-  "bytes": 257482,
-  "sha256": "f9ab9f504dee66693be939b1ad406473871a436ef12b81a9fcaea3ffc0092c17",
+  "bytes": 257486,
+  "sha256": "68454e1b9effde2981249e640d1b8ae0f17862a0a117a9d3d677f06eb40f9c4e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-product-listing-pack.zip",
   "conductor_sha256": "1414b88f4ff36b7605781702d2042810afeb19005dbc8cb8f321d0539bcd3c48",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/product-listing-pack.zip"
@@ -19603,7 +20357,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/prospect-list-to-first-meetings.zip",
   "bytes": 231702,
-  "sha256": "1406b602b0515d0a31f626a0d8d8eda2a079cbfbd1c50e1e66556086afa4106d",
+  "sha256": "5df0142fc125cea7d4a4ef753a69ce0f20e9d81b37c343c1dbcb8d85a5928295",
   "conductor_zip": "dist/autopilots/conductors/autopilot-prospect-list-to-first-meetings.zip",
   "conductor_sha256": "a57fcaeb42399bb2f05729f5fa28072cacfae944e37a58a1899649454ea0d5bc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prospect-list-to-first-meetings.zip"
@@ -20374,7 +21128,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/repurpose-one-into-ten.zip",
   "bytes": 226185,
-  "sha256": "8e6526708c9a7f182bbabe0806e22d3f1fe5de8050e7f9f84bf561fa50fe72b0",
+  "sha256": "662c5301fbfa11f8c2b2d7e596f5cc9947da1a311b360088b990d238b4c34486",
   "conductor_zip": "dist/autopilots/conductors/autopilot-repurpose-one-into-ten.zip",
   "conductor_sha256": "3d0fe41b55ca57d2a8e4f70f780c2bbb19db9dfde4c3946411674fa6782e0cb6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repurpose-one-into-ten.zip"
@@ -20647,8 +21401,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/research-paper.zip",
-  "bytes": 347923,
-  "sha256": "9b65eea4d1e7f76c13e25679f0371fc21fdd0320d7dd69dac83d81f3870d085f",
+  "bytes": 347922,
+  "sha256": "8d509d30437084792d50e01cb05de0a4f15252ac16f7d3515973ebe22239d77c",
   "conductor_zip": "dist/autopilots/conductors/autopilot-research-paper.zip",
   "conductor_sha256": "e9f1b554d7df526646698be4f0bcd5e06485848d114dfcb86f414acfcb527781",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/research-paper.zip"
@@ -20929,8 +21683,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/review-the-literature.zip",
-  "bytes": 332292,
-  "sha256": "e5ea693d558d13f7ff9681740de693b5796346bbd8232c93ac19a250c4e975e0",
+  "bytes": 332291,
+  "sha256": "75af646f81f443e5df85597fa0921c4665fae0171d542572500839d58035a06d",
   "conductor_zip": "dist/autopilots/conductors/autopilot-review-the-literature.zip",
   "conductor_sha256": "85bd45e8abcd7dabd6459cc4b36f9cc7d3dd2176def51cc872dae7a0871be7b6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/review-the-literature.zip"
@@ -21151,7 +21905,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/reviews-to-fixes.zip",
   "bytes": 187178,
-  "sha256": "8032c50a0bde2d400c74ab74335816f761e1b12468787a44b711fcde8a33b6d8",
+  "sha256": "64bea007b3cc662546471d70cd8cbfb69b373d7439165288952159e901770801",
   "conductor_zip": "dist/autopilots/conductors/autopilot-reviews-to-fixes.zip",
   "conductor_sha256": "e4fed887da27f3a7162782eb8262f00dae9c2abc764c323189ece65582e3e402",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/reviews-to-fixes.zip"
@@ -21341,7 +22095,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/scholarship-or-grant-application.zip",
   "bytes": 397174,
-  "sha256": "e242ef65c1f1847ae216850e5629c134de33080f5259ad491984a8168ed3d7e8",
+  "sha256": "6f290cd986a7fc39523ba6a997989f0ffe76d925be6a6916cb10738702485aca",
   "conductor_zip": "dist/autopilots/conductors/autopilot-scholarship-or-grant-application.zip",
   "conductor_sha256": "088e58e14c016d04dc5d4784613ce1fe98dc52d1ed0683875099c488b5b9c9a7",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/scholarship-or-grant-application.zip"
@@ -21563,8 +22317,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/security-compliance-starter.zip",
-  "bytes": 764893,
-  "sha256": "4d2178dd46ee6159df7d5cf29d25905972e7ca2e00b43c087ab57743b07cdcfd",
+  "bytes": 764894,
+  "sha256": "891da68a7cc23a040be3122231af8bd2033c9b34ca76d9e987136694997fb56a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-security-compliance-starter.zip",
   "conductor_sha256": "d45791f08d2d23055a884d66aecaf277f896957607171218cf44fea4de026a7d",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/security-compliance-starter.zip"
@@ -21811,7 +22565,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-article-from-keyword.zip",
   "bytes": 170734,
-  "sha256": "9652903747f3620e313f3f3000e2222ee260b9aa75fc8e1bc37139962cfd2299",
+  "sha256": "c3a74cb576bcb24d5448fcb07e1ff0f6ae374070f30652051ee0625cedf29a8a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-article-from-keyword.zip",
   "conductor_sha256": "6a722fd4ceb4de3ce85e95889f4c0e4d140844e47685629a992f0d224072c0d6",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-article-from-keyword.zip"
@@ -22109,7 +22863,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/seo-site-audit.zip",
   "bytes": 181348,
-  "sha256": "4ec2c260168154f2e5f49938c84927f98c1be177c6d78361ffaa2caf13a97e28",
+  "sha256": "872c229a4998a8c1eec34bb217b7792edf9574c0b5db75337f7840c2393019e3",
   "conductor_zip": "dist/autopilots/conductors/autopilot-seo-site-audit.zip",
   "conductor_sha256": "3021abda13fbb8aa4185bbabb7142231ef2680e6e7a477e16869639e2f03d7ac",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/seo-site-audit.zip"
@@ -22728,8 +23482,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ship-a-mobile-release.zip",
-  "bytes": 5839708,
-  "sha256": "11e5b7f95ee663f33684dcf42726b733181c6455171e3ea26a67f89b8b9dbbf6",
+  "bytes": 5839707,
+  "sha256": "75b4ac8408c1f867bfda03a0b0f050912f03aa2013f1ee9d1e7d44e949aa390a",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ship-a-mobile-release.zip",
   "conductor_sha256": "8a1056172634bdd081a122f8a7040c17b940a005134f5ef63d9f593b66682cb0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ship-a-mobile-release.zip"
@@ -23153,7 +23907,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/tailor-my-application.zip",
   "bytes": 104349,
-  "sha256": "e02c4639e2b425135a494430df0c9334c91360a8900e1535c52f8bdd6623dc40",
+  "sha256": "bc32ea4e8e012a0eeaea9a0ae4d3cd1f95ce5ddbf743d0ad0155f8f879031fa1",
   "conductor_zip": "dist/autopilots/conductors/autopilot-tailor-my-application.zip",
   "conductor_sha256": "44f26e95fb3f9d444525de99a90faa70019f73a635be001142c38d5d68424984",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/tailor-my-application.zip"
@@ -23654,7 +24408,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/translate-and-localize.zip",
   "bytes": 152428,
-  "sha256": "cb06c248193a6920bd815ababbe1a1e99cbbcc0d63d4686c5caa331aaf9d9318",
+  "sha256": "4806f51fc15cf4e1a52666477f2f9cd8f7e3640abc1b24708ae9401dd8df3a42",
   "conductor_zip": "dist/autopilots/conductors/autopilot-translate-and-localize.zip",
   "conductor_sha256": "16747dc7947d5d1e0fa3497d845017331c1d4776f864a95157fe17ffdf05ece5",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/translate-and-localize.zip"
@@ -24158,7 +24912,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/user-research-synthesis.zip",
   "bytes": 139750,
-  "sha256": "2aa95a254ac2a4eeacae756fc1931980189642d0109ed37179d24f9f3bff9f62",
+  "sha256": "07ebbb046db5d03e4f3275a9e716bcc7bbb32eb6d06bd57d8cee84d6b71184b9",
   "conductor_zip": "dist/autopilots/conductors/autopilot-user-research-synthesis.zip",
   "conductor_sha256": "5affe1ccfbbc224fd82b6bcbd21542b44dd362f23bcac081e68bb927da60581c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/user-research-synthesis.zip"
@@ -24674,7 +25428,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/video-to-written-content.zip",
   "bytes": 231213,
-  "sha256": "f43878c7138ef1352da9f603078a7fa7224bfd3b3cd61d40441ff61c2c259271",
+  "sha256": "5b0dee753fdb02a25999f430df27d19accee5558fd74780d8fd1a63544b6030e",
   "conductor_zip": "dist/autopilots/conductors/autopilot-video-to-written-content.zip",
   "conductor_sha256": "0aed2e9198b434d51d864b251a5fb8ca484ed61e650880ffd2e4b536f1de32e9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/video-to-written-content.zip"
@@ -24914,7 +25668,7 @@
   "sensitive": true,
   "zip_file": "dist/autopilots/website-legal-pages.zip",
   "bytes": 127857,
-  "sha256": "5ff0d1fb4ee296007adf138b0a889143a596eba2aacbcbca256ccca51a17e449",
+  "sha256": "d9dbc868b4fd126e3e280409bcbc58de453a6f5de4c0dc325b65b1fa7f997088",
   "conductor_zip": "dist/autopilots/conductors/autopilot-website-legal-pages.zip",
   "conductor_sha256": "3873516229b2dd273f0d0135e4518f46d7ce1ccb20395ab9cf4ea18eeee5572e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/website-legal-pages.zip"
@@ -25335,8 +26089,8 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/weekly-newsletter.zip",
-  "bytes": 278296,
-  "sha256": "8532aa94e4e2ccb2792086714869385011ae6343ce255ea2579d685f82abe955",
+  "bytes": 278300,
+  "sha256": "dcf2a125360e4a3488be3337d8db3f081f4c17e4557ab8f3fe13ff4fe8ab53fe",
   "conductor_zip": "dist/autopilots/conductors/autopilot-weekly-newsletter.zip",
   "conductor_sha256": "915b1c3fd36d071a904aeb6384a213e4870dbade4b83028225527e7c28ad6608",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/weekly-newsletter.zip"
@@ -25952,7 +26706,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/win-back-churned-customers.zip",
   "bytes": 214681,
-  "sha256": "1873a945cf2413c7e397b07d9822bb04a63368205c5e8bb764c4433ca779c717",
+  "sha256": "ec155fe19810c8e071c565cd0c668051005420e9dfde5f0f239a68d1b28f2d00",
   "conductor_zip": "dist/autopilots/conductors/autopilot-win-back-churned-customers.zip",
   "conductor_sha256": "0c97a6fda938f743120245219c5be261928c66d3cb9025330b89cfff300f1725",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/win-back-churned-customers.zip"
@@ -26184,7 +26938,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/work-with-creators.zip",
   "bytes": 328529,
-  "sha256": "72e868801815d3de9db205283cd868461c29aefcb35b2e367acffdeaac128f55",
+  "sha256": "e5933b9b889e43098b0feae9b00ef3eb9de97d97b885c69aa9e02670cbbfa8af",
   "conductor_zip": "dist/autopilots/conductors/autopilot-work-with-creators.zip",
   "conductor_sha256": "215b04f2cefe16aae85c2aeedb73c3591c5e8fe4714cfabe8c5bc2f19698bf26",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/work-with-creators.zip"

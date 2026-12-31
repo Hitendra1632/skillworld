@@ -101,6 +101,7 @@ CVs, interviews and the offer.
 
 | Autopilot | For | What you get | Skills used | Start line | Reports |
 |---|---|---|---|---|---|
+| [Ask for a raise with proof and a plan](https://hitendra1632.github.io/skillworld/autopilots/ask-for-a-raise/) | everyday | Turn what you have done into proof, compare your pay with real sources, choose a number, and get a one-page case, messages and notes for the talk. | xlsx, doc-coauthoring, copywriting, sales-enablement | `/autopilot ask-for-a-raise` | No reports yet |
 | [Choose between two job offers](https://hitendra1632.github.io/skillworld/autopilots/choose-between-job-offers/) | jobseeker | Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision. | interview-me, offer-comparison-analyzer, idea-refine, docx | `/autopilot choose-between-job-offers` | No reports yet |
 | [Find a job and apply without getting lost](https://hitendra1632.github.io/skillworld/autopilots/find-a-job/) | jobseeker | Decide what to look for, search the right job sites, weed out bad posts, reach people, and get a weekly plan that tells you what to do next. | job-search-brief, linkedin-search-plan, job-research, job-check, linkedin-profile-optimizer, cold-email-writer, xlsx, interview-prep-generator, doc-coauthoring | `/autopilot find-a-job` | No reports yet |
 | [Turn a resume bullet into a portfolio case study](https://hitendra1632.github.io/skillworld/autopilots/portfolio-case-study/) | jobseeker | Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page. | portfolio-case-study-writer, humanizer, interactive-portfolio | `/autopilot portfolio-case-study` | No reports yet |
@@ -211,23 +212,32 @@ Deploy, speed up, secure and cut costs.
 | [Make slow queries fast](https://hitendra1632.github.io/skillworld/autopilots/make-slow-queries-fast/) | developer | See why each query is slow, get a faster version that returns the same results, and an index migration you apply yourself. | sql-optimization-patterns, sql-pro | `/autopilot make-slow-queries-fast` | No reports yet |
 | [Security compliance starter](https://hitendra1632.github.io/skillworld/autopilots/security-compliance-starter/) | developer | See where your app and setup fall short of ISO 27001 or SOC 2, with evidence for each gap and a 30-day plan. | security-audit, information-security-manager-iso27001, security-and-hardening | `/autopilot security-compliance-starter` | No reports yet |
 
-### Specialist fields
+### Data and ML
 
-Data and ML, law and money, science and research and build games and robots.
+Clean data, search your documents and train small models.
 
 | Autopilot | For | What you get | Skills used | Start line | Reports |
 |---|---|---|---|---|---|
-| [Browser game prototype](https://hitendra1632.github.io/skillworld/autopilots/browser-game-prototype/) | developer | Turn a game idea into a small playable browser game with a way to win, a way to lose and a speed check. | phaser-core, phaser-arcade-physics, webapp-testing, performance-optimization | `/autopilot browser-game-prototype` | No reports yet |
 | [Build an AI agent](https://hitendra1632.github.io/skillworld/autopilots/build-an-ai-agent/) | developer | Build a small AI agent that does one real task with tools, knows when to stop, and asks before it changes anything. | agent-designer, eval-harness-first, mcp-builder, prompt-engineering-patterns | `/autopilot build-an-ai-agent` | No reports yet |
 | [Chatbot over my docs](https://hitendra1632.github.io/skillworld/autopilots/chatbot-over-my-docs/) | developer | Build a chatbot that runs on your computer, answers from your documents with sources, and comes with a test that says how often it is right. | rag-architect, eval-harness-first, prompt-engineering-patterns | `/autopilot chatbot-over-my-docs` | No reports yet |
 | [Clean a messy dataset](https://hitendra1632.github.io/skillworld/autopilots/clean-a-messy-dataset/) | developer | Agree the quality rules, clean a copy of your data, and get a log of every change plus a pass or fail report. | data-quality-frameworks, pandas-pro, dataset-curation | `/autopilot clean-a-messy-dataset` | No reports yet |
 | [Cut my AI bill](https://hitendra1632.github.io/skillworld/autopilots/cut-my-ai-bill/) | developer | See where your AI spending goes and get changes that cut it without making answers worse. | cost-optimization, eval-harness-first, prompt-caching-strategy, context-engineering | `/autopilot cut-my-ai-bill` | No reports yet |
 | [Fine-tune a small model](https://hitendra1632.github.io/skillworld/autopilots/fine-tune-a-small-model/) | developer | Check that training is the right fix, prepare clean data and a fair test, then compare the model before and after. | finetuning-method-selection, eval-harness-first, dataset-curation, lora-qlora-recipes | `/autopilot fine-tune-a-small-model` | No reports yet |
 | [Guard my AI agent](https://hitendra1632.github.io/skillworld/autopilots/guard-my-ai-agent/) | developer | Test your own AI agent for the common ways it can be tricked, then add guards and test again. | ai-security, security-and-hardening, secure-code-guardian | `/autopilot guard-my-ai-agent` | No reports yet |
+| [Test my AI app](https://hitendra1632.github.io/skillworld/autopilots/test-my-ai-app/) | developer | Find out how often your AI app is right, and get a test you can repeat after every change. | evaluation-methodology, eval-harness-first | `/autopilot test-my-ai-app` | No reports yet |
+
+### Specialist fields
+
+Law and money, science and research and build games and robots.
+
+| Autopilot | For | What you get | Skills used | Start line | Reports |
+|---|---|---|---|---|---|
+| [Browser game prototype](https://hitendra1632.github.io/skillworld/autopilots/browser-game-prototype/) | developer | Turn a game idea into a small playable browser game with a way to win, a way to lose and a speed check. | phaser-core, phaser-arcade-physics, webapp-testing, performance-optimization | `/autopilot browser-game-prototype` | No reports yet |
+| [Get your papers ready for tax time](https://hitendra1632.github.io/skillworld/autopilots/get-papers-ready-for-tax/) | everyday | Find out which papers you need, which are missing and who has them, put your figures in one sheet, and leave with a clean note for the person who files your taxes. | doc-coauthoring, xlsx, pandas-pro, copywriting | `/autopilot get-papers-ready-for-tax` | No reports yet |
+| [Match your bank to your records each month](https://hitendra1632.github.io/skillworld/autopilots/match-bank-to-records/) | freelancer | Paste a month of bank lines and your own list of sales and costs. See what matches, what is missing on either side, and whether the balance adds up. | xlsx, pandas-pro, doc-coauthoring | `/autopilot match-bank-to-records` | No reports yet |
 | [NDA starter](https://hitendra1632.github.io/skillworld/autopilots/nda-and-contract-starter/) | legal-finance | Answer a few plain questions and get a Word draft of a confidentiality agreement to take to a lawyer. Not legal advice. | doc-coauthoring, draft-nda, docx | `/autopilot nda-and-contract-starter` | No reports yet |
 | [Turn receipts into an expense sheet for your accountant](https://hitendra1632.github.io/skillworld/autopilots/receipts-to-expense-sheet/) | everyday | Paste your receipts and invoices and get a sorted expense sheet, a list of problems to fix, monthly totals and a note for your accountant. | pdf, xlsx, pandas-pro, doc-coauthoring | `/autopilot receipts-to-expense-sheet` | No reports yet |
 | [Literature review](https://hitendra1632.github.io/skillworld/autopilots/review-the-literature/) | researcher | Find real papers on your question, compare them in one table and get a review where every claim points to a source. | paper-lookup, literature-review, scholar-evaluation, research-paper-writing | `/autopilot review-the-literature` | No reports yet |
-| [Test my AI app](https://hitendra1632.github.io/skillworld/autopilots/test-my-ai-app/) | developer | Find out how often your AI app is right, and get a test you can repeat after every change. | evaluation-methodology, eval-harness-first | `/autopilot test-my-ai-app` | No reports yet |
 <!-- END autopilots -->
 
 Install one in Claude Code with `curl -fsSL https://hitendra1632.github.io/skillworld/install.sh | bash -s -- --autopilot <name>` (e.g. `--autopilot launch-a-product`), then start it with `/autopilot <name>`. In the Claude app, download it from its page on the website. The live list is on the [website](https://hitendra1632.github.io/skillworld/jobs/).

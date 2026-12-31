@@ -1,0 +1,262 @@
+{
+  "slug": "ask-for-a-raise",
+  "title": "Ask for a raise with proof and a plan",
+  "one_liner": "Turn what you have done into proof, compare your pay with real sources, choose a number, and get a one-page case, messages and notes for the talk.",
+  "audience": "everyday",
+  "time_estimate": "35 min",
+  "needs": [
+    "nothing: rough notes about your work are enough; with web search Claude can also look up public pay ranges"
+  ],
+  "inputs": [
+    {
+      "name": "role",
+      "ask": "What is your job, in which country or city, and how long have you done it? Who decides your pay?",
+      "required": true
+    },
+    {
+      "name": "wins",
+      "ask": "What have you done since your pay last changed? Rough notes are fine. Leave out customer names and secrets.",
+      "required": true
+    },
+    {
+      "name": "pay",
+      "ask": "What are you paid now (before tax, per year, month or hour), and when did it last change? Say skip to keep it private.",
+      "required": false
+    },
+    {
+      "name": "want",
+      "ask": "What do you want: a figure, a new title, more hours, something else? Say skip if you are not sure.",
+      "required": false
+    },
+    {
+      "name": "sources",
+      "ask": "Paste any pay ranges or job posts you have found, with where they came from. Say skip if none.",
+      "required": false
+    },
+    {
+      "name": "situation",
+      "ask": "Anything that matters: a review date, a pay freeze, a fixed pay scale or union, another offer, a past no, a worry? Say skip if nothing.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "proof.csv",
+    "pay-sources.csv",
+    "my-ask.md",
+    "raise-case.md",
+    "messages.md",
+    "talk-notes.md",
+    "next-steps.md"
+  ],
+  "steps": [
+    {
+      "id": "proof",
+      "skill": "xlsx",
+      "goal": "Collect what you did and what came of it.",
+      "takes": [
+        "role",
+        "wins",
+        "pay",
+        "situation"
+      ],
+      "produces": "proof.csv",
+      "checkpoint": true,
+      "how": "Columns: id, what I did, my part (led, shared, helped, unclear), result, proof, date, before or after last pay change (or unknown). One row per piece of work, only from what they gave. Unknown results stay [ADD]; never estimate. Drop customer names and secrets. Then ask at most four questions about the strongest rows and add the answers. Thin list: say so plainly; do not pad. Pause.",
+      "model_tier": "standard",
+      "plain": "Collecting what you did and what came of it"
+    },
+    {
+      "id": "market",
+      "skill": "xlsx",
+      "goal": "Compare your pay with real sources.",
+      "takes": [
+        "role",
+        "pay",
+        "sources"
+      ],
+      "produces": "pay-sources.csv",
+      "checkpoint": true,
+      "how": "Columns: source, link or 'pasted by you', job title, place, low, high, currency, per, date, how close a match, note. With web search: public pages only, open each before listing it. Without: only pasted ones, plus where to look, in chat. None: header and one row 'no source yet'. Never give a pay figure from memory, or convert hourly, monthly or yearly without showing the sum. It is a guide, not proof of underpayment. Pause.",
+      "model_tier": "standard",
+      "plain": "Comparing your pay with real sources"
+    },
+    {
+      "id": "number",
+      "skill": "doc-coauthoring",
+      "goal": "Choose what to ask for.",
+      "takes": [
+        "proof.csv",
+        "pay-sources.csv",
+        "pay",
+        "want",
+        "situation"
+      ],
+      "produces": "my-ask.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: What I ask for, Why this, Lowest I would accept, If money is not possible, Not known. Their figure; else choices from pay-sources.csv, source named; else [YOU CHOOSE]. Title only: no figure. Fixed pay scale: ask for a higher step or regrading. Lowest: ask them, never suggest; unknown is [YOU CHOOSE]. Rise and percent only if pay known, same unit. Say if sources are below the ask. Never bluff. Private file. Pause.",
+      "model_tier": "deep",
+      "plain": "Choosing what to ask for"
+    },
+    {
+      "id": "case",
+      "skill": "copywriting",
+      "goal": "Write a one-page case your manager can pass on.",
+      "takes": [
+        "role",
+        "proof.csv",
+        "pay-sources.csv",
+        "my-ask.md"
+      ],
+      "produces": "raise-case.md",
+      "checkpoint": true,
+      "how": "Save only the case, no notes or options. Under 300 words, calm, first person: the ask, up to three results with proof, role growth only if proof.csv shows it, pay sources with links if any, a request to talk. Only facts from proof.csv and role; promise nothing new. Shared work says 'we'. No bills, colleagues' pay, lowest figure or private worry. Gaps: [ADD], [YOU CHOOSE]. Pause: ask what is untrue; correct earlier files too.",
+      "model_tier": "standard",
+      "plain": "Writing a one-page case for your manager"
+    },
+    {
+      "id": "messages",
+      "skill": "copywriting",
+      "goal": "Write the messages to send.",
+      "takes": [
+        "my-ask.md",
+        "raise-case.md",
+        "situation"
+      ],
+      "produces": "messages.md",
+      "checkpoint": false,
+      "how": "Save only three drafts, each under 100 words: ask for a meeting (name the topic from my-ask.md: pay, title or hours; no figure), thank-you after the meeting with [what was agreed], polite nudge if no answer by [date agreed]. Names stay [NAME]. Never include the lowest figure, or another offer. Meeting already booked: replace the first with a short note confirming the topic. They send everything themselves.",
+      "model_tier": "fast",
+      "plain": "Writing the messages to send"
+    },
+    {
+      "id": "talk",
+      "skill": "sales-enablement",
+      "goal": "Prepare what to say, and answers to a no.",
+      "takes": [
+        "proof.csv",
+        "pay-sources.csv",
+        "my-ask.md",
+        "raise-case.md",
+        "situation"
+      ],
+      "produces": "talk-notes.md",
+      "checkpoint": false,
+      "how": "A pay talk, not sales: ask for no product context. One page: 30-second opening with the ask, then stop talking; three proof points; replies to 'no budget', 'not now', 'you are paid fairly', a lower figure, and any past no; questions to ask: what would make it a yes, by when, who decides. No threats, invented offers, or claims about colleagues. Mark the lowest figure 'do not say'. No legal advice.",
+      "model_tier": "standard",
+      "plain": "Preparing what to say, and answers to a no"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now.",
+      "takes": [
+        "my-ask.md",
+        "raise-case.md",
+        "messages.md",
+        "talk-notes.md",
+        "situation"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "One pass. Headings: How this works, Today, Before the talk, After the talk, If the answer is no. Today: every [ADD] and [YOU CHOOSE] left in my-ask.md, raise-case.md and talk-notes.md, then which message to send. Private: my-ask.md, talk-notes.md. Before: practise aloud. After: get any yes in writing. If no: agree what would change it and a date. Only dates they gave. Promise nothing. Pause; carry any change into every file it affects.",
+      "model_tier": "standard",
+      "plain": "Writing down what to do now"
+    }
+  ],
+  "fallbacks": {
+    "proof": [
+      "pandas-pro"
+    ],
+    "market": [
+      "pandas-pro"
+    ],
+    "number": [
+      "copywriting"
+    ],
+    "case": [
+      "doc-coauthoring"
+    ],
+    "messages": [
+      "doc-coauthoring"
+    ],
+    "talk": [
+      "doc-coauthoring"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "claims-proven",
+      "check": "Every result and number about the person's work in raise-case.md and talk-notes.md is in proof.csv, in the person's own answers, or marked [ADD].",
+      "how_to_check": "List the claims and numbers and find each in proof.csv or the person's answers.",
+      "kind": "match"
+    },
+    {
+      "id": "credit-honest",
+      "check": "No work marked shared, helped or unclear in proof.csv is described in raise-case.md as led or done alone.",
+      "how_to_check": "Compare the 'my part' column with the wording for each item.",
+      "kind": "match"
+    },
+    {
+      "id": "pay-sourced",
+      "check": "Every row in pay-sources.csv has a link or 'pasted by you', or the file says 'no source yet'; every market pay figure in the other files is in pay-sources.csv.",
+      "how_to_check": "Read each row; trace each pay figure to pay-sources.csv or to the person's own input.",
+      "kind": "match"
+    },
+    {
+      "id": "lowest-private",
+      "check": "The lowest acceptable figure or term in my-ask.md is not presented as a lowest or fallback in raise-case.md or messages.md.",
+      "how_to_check": "Read the lowest entry in my-ask.md and search both files for it.",
+      "kind": "content"
+    },
+    {
+      "id": "case-length",
+      "check": "raise-case.md is under 300 words and each draft in messages.md is under 100 words.",
+      "how_to_check": "Count the words of raise-case.md and of each message.",
+      "kind": "length"
+    },
+    {
+      "id": "no-bluff",
+      "check": "No file states another job offer unless the person said it is real.",
+      "how_to_check": "Search every file for 'offer' and compare each mention with the person's answers.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, Before the talk, After the talk and If the answer is no, and lists every open marker in my-ask.md, raise-case.md and talk-notes.md.",
+      "how_to_check": "Run grep '^#' next-steps.md; compare grep -E '\\[(ADD|YOU CHOOSE)' my-ask.md raise-case.md talk-notes.md with the list.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the ask-for-a-raise autopilot. I will tell you my job and what I have done.",
+  "version": "1.0.0",
+  "category": "get-hired",
+  "difficulty": "starter",
+  "added": "2026-12-31",
+  "related": [
+    "write-my-self-review",
+    "choose-between-job-offers",
+    "find-a-job"
+  ],
+  "next": [
+    {
+      "autopilot": "write-my-self-review",
+      "why": "If your review is coming up, use the same proof for it.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "find-a-job",
+      "why": "If the answer stays no, see what else is out there.",
+      "feeds": {}
+    }
+  ],
+  "connections": []
+}
