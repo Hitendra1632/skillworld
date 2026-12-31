@@ -803,20 +803,7 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "f87d6125bdcb77ec2fc0a30b0c7fbf4d28e33f4a9c49afcd0b12b7689eb10639",
-  "stale": true
- },
- {
-  "name": "theme-factory",
-  "one_liner": "Applies one of ten ready-made color and font themes to slides, docs and pages.",
-  "who_its_for": "People who want polished-looking documents",
-  "try_this": "Apply a theme to my slide deck and show me the options.",
-  "you_get": "Your slides or page restyled with a chosen theme.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "beginner",
-  "source_hash": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552"
+  "source_hash": "b42a932bf69e629e763dfa15a62b5f44d006aed96ec6fff994c21f5e14827c55"
  },
  {
   "name": "unslop",
@@ -829,6 +816,18 @@
   ],
   "level": "intermediate",
   "source_hash": "fba6d17aefcc4035d883821f02766e01063b46d40ac7e5a492c1d5e97c4e3daf"
+ },
+ {
+  "name": "theme-factory",
+  "one_liner": "Applies one of ten ready-made color and font themes to slides, docs and pages.",
+  "who_its_for": "People who want polished-looking documents",
+  "try_this": "Apply a theme to my slide deck and show me the options.",
+  "you_get": "Your slides or page restyled with a chosen theme.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "beginner",
+  "source_hash": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552"
  },
  {
   "name": "brand",
@@ -975,18 +974,6 @@
   "source_hash": "69f3f5374548d889f1fe7d2ac13cf990757b9567a6f36fd88f6080b65bee17eb"
  },
  {
-  "name": "hallmark",
-  "one_liner": "Designs new websites and pages that look crafted rather than machine-made.",
-  "who_its_for": "People creating a new website or page",
-  "try_this": "Design a new homepage for <my brand> using Hallmark.",
-  "you_get": "A new page design with a deliberate look.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3"
- },
- {
   "name": "design-consultation",
   "one_liner": "Researches your space and proposes a full design system with fonts and colors.",
   "who_its_for": "Founders and designers",
@@ -998,6 +985,18 @@
   "level": "engineer",
   "source_hash": "fedc4a59fe21b2bb27da74c831a7ab0e3cbb677ca5ecc8c9e3521ca76fb53e59",
   "stale": true
+ },
+ {
+  "name": "hallmark",
+  "one_liner": "Designs new websites and pages that look crafted rather than machine-made.",
+  "who_its_for": "People creating a new website or page",
+  "try_this": "Design a new homepage for <my brand> using Hallmark.",
+  "you_get": "A new page design with a deliberate look.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3"
  },
  {
   "name": "interaction-design",
@@ -1315,6 +1314,18 @@
   "source_hash": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee"
  },
  {
+  "name": "pitch-deck",
+  "one_liner": "Fills a banking pitch deck template with numbers from your files.",
+  "who_its_for": "Bankers and advisers with a slide template to fill",
+  "try_this": "Fill this pitch deck template with the numbers in this spreadsheet: <attach both files>",
+  "you_get": "A filled PowerPoint file, checked for mismatched numbers and layout faults",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "118318d96bb794a42604c5899f3bb7db2692c23112f434d28b94a6c77a0313a6"
+ },
+ {
   "name": "xlsx",
   "one_liner": "Reads, edits and creates spreadsheets and CSV files.",
   "who_its_for": "Anyone working with spreadsheets",
@@ -1400,18 +1411,6 @@
   "source_hash": "140919faf0f10a4076839f529ed2b0ecec6ab7df15062c129eacf4d1d65f963d"
  },
  {
-  "name": "markdown-html-orchestrator",
-  "one_liner": "Turns a markdown file into a single interactive web page.",
-  "who_its_for": "People sharing long documents or reviews",
-  "try_this": "Convert report.md into an interactive HTML page.",
-  "you_get": "A single-file interactive HTML page.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "a063be36f3e00ae28233901917b23fb5ae8eb2863fa754b444ccec93d9833c14"
- },
- {
   "name": "syllabus",
   "one_liner": "Find recent research papers to add to a course syllabus.",
   "who_its_for": "Professors and course designers",
@@ -1424,6 +1423,18 @@
   "source_hash": "674faf77e7d025a75e35e0b924f58473bf3203ffb9e31c05359daef63be6dca6"
  },
  {
+  "name": "k12-lesson-plan-creation",
+  "one_liner": "Builds a school lesson plan with student pages, ready to print.",
+  "who_its_for": "School teachers of maths, English, science or social studies",
+  "try_this": "Make a grade 5 maths lesson on adding fractions, 45 minutes.",
+  "you_get": "A lesson plan, student materials and an observation sheet you can edit",
+  "needs": [
+   "code execution"
+  ],
+  "level": "beginner",
+  "source_hash": "c4ed0b8cf2bad05c60a887634b95a3e392a342aad9e9ad6d12b407445aecdfb5"
+ },
+ {
   "name": "socratic-tutor",
   "one_liner": "Teaches you a topic by asking questions until you really know it.",
   "who_its_for": "Anyone learning a subject or preparing for a test",
@@ -1434,6 +1445,30 @@
   ],
   "level": "beginner",
   "source_hash": "9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37"
+ },
+ {
+  "name": "k12-check-for-understanding",
+  "one_liner": "Makes a short maths check that shows how students are thinking.",
+  "who_its_for": "Maths teachers who want a quick read of the class",
+  "try_this": "Make a quick check on comparing fractions for grade 4.",
+  "you_get": "One to three questions and a guide to what each answer means",
+  "needs": [
+   "code execution"
+  ],
+  "level": "beginner",
+  "source_hash": "152e3272fbd108fedf2b7ee43fba71422c807b379500dabc04688b3185809e7f"
+ },
+ {
+  "name": "k12-lesson-differentiation",
+  "one_liner": "Adapts a lesson for students below, at and above grade level.",
+  "who_its_for": "School teachers with mixed-level classes",
+  "try_this": "Adapt this lesson for three levels in my class: <paste or attach lesson>",
+  "you_get": "A teacher plan and three versions of the student work",
+  "needs": [
+   "code execution"
+  ],
+  "level": "beginner",
+  "source_hash": "01fa34f4a5a657b3e9af471abccf382a3d0e992b763ce0638e5f8500d132a716"
  },
  {
   "name": "systematic-debugging",
@@ -1921,6 +1956,18 @@
   "source_hash": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
  },
  {
+  "name": "earnings-analysis",
+  "one_liner": "Writes a report on a company's latest quarterly results. Not trading advice.",
+  "who_its_for": "Analysts who already follow the company",
+  "try_this": "Write an earnings update for <company>, latest quarter. Here is the results release: <attach>",
+  "you_get": "An 8-12 page Word report with charts, estimates and linked sources",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "4db857c27a53141b6ebc38ec9ee7f0020dec59cab084ae6753e53366d118c8ee"
+ },
+ {
   "name": "dividend-analysis",
   "one_liner": "Checks whether a company's dividend looks sustainable. Not trading advice.",
   "who_its_for": "Investors looking at dividend stocks",
@@ -1930,19 +1977,7 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "7ca7b5324a096ad1d9cbeaf72e644466c0b3550a1a9bad770b304f2f6755e830"
- },
- {
-  "name": "draft-nda",
-  "one_liner": "Draft a non-disclosure agreement between two parties.",
-  "who_its_for": "Founders and teams needing an NDA",
-  "try_this": "Draft an NDA between <Company A> and <Company B> in <jurisdiction>.",
-  "you_get": "A detailed NDA draft with clauses flagged for legal review.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "e37a613bae8038220aac1e45f73596a419920015abe28d4a012d339a0e018247"
+  "source_hash": "67f6b8249e02fdebc90f795e50c35ff38c5d3e01244eb728ea32a55dc39c57fe"
  },
  {
   "name": "stock-analysis",
@@ -1955,6 +1990,18 @@
   ],
   "level": "intermediate",
   "source_hash": "e4a9e61dabb36ea50225b34a1d841f72a0e959df5b17b87ae46f56d701112fab"
+ },
+ {
+  "name": "draft-nda",
+  "one_liner": "Draft a non-disclosure agreement between two parties.",
+  "who_its_for": "Founders and teams needing an NDA",
+  "try_this": "Draft an NDA between <Company A> and <Company B> in <jurisdiction>.",
+  "you_get": "A detailed NDA draft with clauses flagged for legal review.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "e37a613bae8038220aac1e45f73596a419920015abe28d4a012d339a0e018247"
  },
  {
   "name": "privacy-policy",
@@ -2003,6 +2050,78 @@
   ],
   "level": "intermediate",
   "source_hash": "5a92731e3f506518c74964b2777349e616faf5fc07f2f50afd0d554e8d206b0c"
+ },
+ {
+  "name": "audit-xls",
+  "one_liner": "Checks a spreadsheet for broken formulas and common mistakes.",
+  "who_its_for": "Anyone about to send or rely on a spreadsheet",
+  "try_this": "Check the formulas in this workbook and list what is wrong: <attach file>",
+  "you_get": "A list of problems with cell, severity and suggested fix; nothing changed without asking",
+  "needs": [
+   "code execution"
+  ],
+  "level": "beginner",
+  "source_hash": "df771f6b90fc3b3d4996d5e8682ab00d4fa6f55beef308ea764b0f7a2a1c38e2"
+ },
+ {
+  "name": "process-letter",
+  "one_liner": "Drafts the letters that tell buyers how to bid for a company.",
+  "who_its_for": "Advisers selling a business",
+  "try_this": "Draft a first-round bid letter for <deal name>, offers due <date>. Details: <paste>",
+  "you_get": "A Word letter with timeline, bid requirements and contact details",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "348771f577d943f8b46b64ee8cce6465d7419b51390f74a81d19f459e1582120"
+ },
+ {
+  "name": "ai-readiness",
+  "one_liner": "Ranks where AI would pay off first across the companies you own.",
+  "who_its_for": "Investors and operating partners with several companies",
+  "try_this": "Rank the best AI opportunities across these companies: <attach quarterly updates>",
+  "you_get": "A one-page ranked list with go or wait for each company",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "b1bed0ae1234d16b5b7d3107edfcd064ea0bf0a53f01613b36a8f22f4372048b"
+ },
+ {
+  "name": "unit-economics",
+  "one_liner": "Works out what each customer costs, earns and stays worth.",
+  "who_its_for": "Investors and founders of subscription businesses",
+  "try_this": "Analyse the unit economics of this business: <attach customer revenue data>",
+  "you_get": "A workbook and summary slide with retention, payback and warning signs",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "e2d1493ca6d312723eb60132ec0ab155d8c763761fd47a5af79ca93a701d6ac3"
+ },
+ {
+  "name": "thesis-tracker",
+  "one_liner": "Keeps track of why you hold an investment and whether that still stands.",
+  "who_its_for": "Investors following their own positions",
+  "try_this": "Update my thesis for <company>. New information: <paste>",
+  "you_get": "A scorecard with recent updates, coming events and how sure you are",
+  "needs": [
+   "nothing"
+  ],
+  "level": "intermediate",
+  "source_hash": "6b4ce2967c5e01c6b42f5c140fa1e94dee2713b5d2de3eb71957ff5a5c11469b"
+ },
+ {
+  "name": "deal-tracker",
+  "one_liner": "Tracks several live deals with their dates, tasks and risks.",
+  "who_its_for": "Advisers and teams running more than one deal",
+  "try_this": "Set up a tracker for these deals and show what is due in two weeks: <paste list>",
+  "you_get": "A workbook with every deal, its milestones and a weekly summary",
+  "needs": [
+   "code execution"
+  ],
+  "level": "beginner",
+  "source_hash": "04538ceb21129667add105a5ae052f284cc3e2428d70d09c8c4634e69bb9cfa6"
  },
  {
   "name": "ai-behavior-trees-utility-ai",
@@ -2185,18 +2304,6 @@
   "source_hash": "b1a4e503bac54c02e1d5d07b2ad7f5cfc4c4566f5ac46deb6e1e02e97c0df0a3"
  },
  {
-  "name": "social",
-  "one_liner": "Create posts for LinkedIn, X, Instagram, TikTok and Facebook.",
-  "who_its_for": "Marketers and creators",
-  "try_this": "Write a week of LinkedIn posts for <my business>.",
-  "you_get": "Ready-to-post social content.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "beginner",
-  "source_hash": "3186ee1abb1f62016555ee04166d04065730826752418621868a7b2a44d88460"
- },
- {
   "name": "marketing-plan",
   "one_liner": "Build a full marketing or go-to-market plan with priorities.",
   "who_its_for": "Founders and marketing leads",
@@ -2207,6 +2314,18 @@
   ],
   "level": "intermediate",
   "source_hash": "36a9ecf77c664c3bcf55be48c83d453c69a99478b1c55925418606ded71cec7a"
+ },
+ {
+  "name": "social",
+  "one_liner": "Create posts for LinkedIn, X, Instagram, TikTok and Facebook.",
+  "who_its_for": "Marketers and creators",
+  "try_this": "Write a week of LinkedIn posts for <my business>.",
+  "you_get": "Ready-to-post social content.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "3186ee1abb1f62016555ee04166d04065730826752418621868a7b2a44d88460"
  },
  {
   "name": "image",
@@ -2672,8 +2791,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "470b405a2dbfa31a4c102a4ef29c593f92ce48408e600aa3e974eea7f2059405",
-  "stale": true
+  "source_hash": "36689a95c83af741498154cdccdfeb8075412560759515980bb4f9c4db3c67c4"
  },
  {
   "name": "cinematic-film",
@@ -3065,6 +3183,18 @@
   "source_hash": "52c2d1d65ee4749ebd4aee3c1944a385eb36db17846882db701b2840fdb40f52"
  },
  {
+  "name": "competitive-analysis",
+  "one_liner": "Builds a slide deck that maps your competitors and where you stand.",
+  "who_its_for": "Strategy teams, founders and investors",
+  "try_this": "Build a competitor deck for <my company> against <names>. Show me the outline first.",
+  "you_get": "A PowerPoint deck with sourced comparisons, after you approve the outline",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "65c6e2a68ba67660076e1f5b7d3602f71b3e97d3cdc1f2a6b03c12c05c24f1f9"
+ },
+ {
   "name": "play-billing-library-version-upgrade",
   "one_liner": "Upgrades an Android app to the latest Google Play Billing Library.",
   "who_its_for": "Android developers selling purchases or subscriptions",
@@ -3148,18 +3278,6 @@
   ],
   "level": "beginner",
   "source_hash": "e5ce9fc6e4efcb3cf5499333db288f678d563ab265ed03c89c1c5708693b595a"
- },
- {
-  "name": "daily-production-report",
-  "one_liner": "Writes the morning factory report: output, OEE, downtime and scrap.",
-  "who_its_for": "Plant and operations managers",
-  "try_this": "Produce today's production report from these numbers.",
-  "you_get": "A report with ranked downtime, costs and drafted fixes.",
-  "needs": [
-   "nothing"
-  ],
-  "level": "intermediate",
-  "source_hash": "85e3a0eae4c8d73f18a8d5088c4c6eac507c496fdb9987cd68ba7298ab689b50"
  },
  {
   "name": "competitive-intel",
@@ -3689,7 +3807,7 @@
    "some sources may need keys"
   ],
   "level": "intermediate",
-  "source_hash": "2cdffddbae27fc4db63b7bcdcea79f109ac1b4d5a97e6e2aa969c0bccf12ed5c"
+  "source_hash": "5c75195827b81d779d5d99e85ca19bbd6bb666999983a7fa6003c6319f2eec1a"
  },
  {
   "name": "security-and-hardening",
@@ -3822,7 +3940,7 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "3940953f7fde3324ce6c5e32ca2aadb42f901ef6a5a07cf0ff5a9a0ab044bd46"
+  "source_hash": "8a7e42ed9636b7aaa1e7dd0467026bc04908a9e68a4048f950b025b13890d013"
  },
  {
   "name": "auth-implementation-patterns",
@@ -4148,7 +4266,7 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "c9eeeb780531b412312b4649be974920306daa8676568e1be7ba7fddf33cb5d5"
+  "source_hash": "9810c9786a8f326ea6808ff0340b5df9136aa4e22743483ee15291aed8cafbe6"
  },
  {
   "name": "baoyu-article-illustrator",
@@ -4190,6 +4308,18 @@
   "source_hash": "2b6e86e52c87910c92b3088d25ac3b5891b06a9382d4f5d68cd85a52698f4e27"
  },
  {
+  "name": "asd-ste100",
+  "one_liner": "Rewrites instructions in short, plain English that is hard to misread.",
+  "who_its_for": "People writing instructions, error messages or manuals",
+  "try_this": "Rewrite this procedure in simplified technical English: <paste text>",
+  "you_get": "The rewritten text with the same meaning; a list of changes if you ask",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "07611cf6960f5a3af927cf05bd15d67badd290b7cef3487d13bc6527b2633703"
+ },
+ {
   "name": "baoyu-translate",
   "one_liner": "Translates articles and files in quick, normal or refined modes.",
   "who_its_for": "Writers and translators",
@@ -4223,8 +4353,7 @@
    "code execution"
   ],
   "level": "beginner",
-  "source_hash": "def9fa12f973a13c12ce2da71ae62eec4c00a0a15f11324fd07f8ce2130be461",
-  "stale": true
+  "source_hash": "4c4c57f77bde0c4e5cb8f1dc59823e4f8338241ed09ce497238eaa3988134488"
  },
  {
   "name": "content-humanizer",
@@ -4249,18 +4378,5 @@
   ],
   "level": "intermediate",
   "source_hash": "62ef11c06f2796c74e55ab24908ed31bafebfa0f1b736499d1615ac374cf7f6d"
- },
- {
-  "name": "visa-doc-translate",
-  "one_liner": "Translate visa supporting documents into English with a bilingual PDF.",
-  "who_its_for": "People preparing a visa application",
-  "try_this": "Translate this bank certificate for my visa.",
-  "you_get": "A bilingual PDF with the original image and translation.",
-  "needs": [
-   "images of the documents",
-   "OCR tools"
-  ],
-  "level": "intermediate",
-  "source_hash": "528a180f10389f3228980a487f004e0eaccccf00be0d88073a554001c36bcd89"
  }
 ]

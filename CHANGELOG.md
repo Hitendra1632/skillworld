@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-31
+
+- 58 new skills found upstream
+- ➕ entered final set: `anthropics/financial-services::ai-readiness`
+- ➕ entered final set: `anthropics/financial-services::audit-xls`
+- ➕ entered final set: `anthropics/financial-services::competitive-analysis`
+- ➕ entered final set: `anthropics/financial-services::deal-tracker`
+- ➕ entered final set: `anthropics/financial-services::earnings-analysis`
+- ➕ entered final set: `anthropics/financial-services::pitch-deck`
+- ➕ entered final set: `anthropics/financial-services::process-letter`
+- ➕ entered final set: `anthropics/financial-services::thesis-tracker`
+- ➕ entered final set: `anthropics/financial-services::unit-economics`
+- ➕ entered final set: `anthropics/k12-teacher-skills::k12-check-for-understanding`
+- ➕ entered final set: `anthropics/k12-teacher-skills::k12-lesson-differentiation`
+- ➕ entered final set: `anthropics/k12-teacher-skills::k12-lesson-plan-creation`
+- ➕ entered final set: `danyuchn/asd-ste100-skill::asd-ste100`
+- ➖ left final set: `affaan-m/ECC::visa-doc-translate`
+- ➖ left final set: `alirezarezvani/claude-skills::markdown-html-orchestrator`
+- ➖ left final set: `anthropics/claude-plugins-official::daily-production-report`
+
 ## 2026-12-30
 
 - 37 new skills found upstream

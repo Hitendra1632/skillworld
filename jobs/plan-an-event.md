@@ -18,12 +18,12 @@ Then do the steps in order. Say which step you are on, save or show its result, 
 
 STEPS
 1. Agree what the event is and what matters. Result: event-brief.md. One pass, no interview. One page: purpose, date, place, numbers, budget, must-haves, open questions as [to confirm]. If the date has passed or could mean a past day, ask for the new date before writing. Flag possible permission, licence, insurance or food safety as [check with the venue or council]; assert no rules. Say if date or budget looks tight. Pause. STOP and ask me before going on.
-2. Work backwards into tasks with dates. Result: timeline.md. Everyday event tasks, not software: ignore code advice and write only this file. Table: task, who, due date, done. Count back from the event date; with no fixed date use weeks before. Past due dates: mark 'now' and say what to cut. Venue, food and permissions first. Unknown owners are 'you'. STOP and ask me before going on.
+2. Work backwards into tasks with dates. Result: timeline.md. Everyday event tasks, not software: ignore code advice and write only this file. Table: task, who, due date, done. Count back from the event date; with no fixed date use weeks before. Past due dates: mark 'now' and say what to cut. Thank-yous and tidying: 'after the event'. If date, numbers, place or budget change, update event-brief.md too. Venue, food and permissions first. Unknown owners are 'you'. STOP and ask me before going on.
 3. See where the money goes. Result: budget.csv. Columns: item, amount, status, note. status: quoted, estimate or unknown. Use their quotes; label estimates 'rough guess, check'; unknown amounts stay blank. Contingency row (estimate): 10 percent of known amounts. TOTAL row: their sum in amount, plain numbers. If anything is unknown, note the total is incomplete; never say it fits. If over budget, say by how much and what to trim. No example or legend rows.
 4. Track who is coming. Result: guest-list.csv. Columns: name, contact, invited_on, reply, plus_ones, needs, note. Header plus two rows with EXAMPLE in note, to delete. Say to hold only what is needed, keep dietary or access notes private and delete them afterwards.
 5. Write the invitations and reminders. Result: invitations.md. Invitation, reminder one week before, reminder day before, thank-you, change or cancellation notice. Each under 80 words; unknowns as [DATE], [TIME], [PLACE], [REPLY BY], [HOW TO REPLY]. Ask guests to say their access or food needs. State access, food or parking facts only if the person confirmed them; a must-have is not a confirmation. They send everything.
 6. Plan the day itself. Result: run-sheet.md. One pass. Setup to clear-up with who does what (blank names as [NAME]). No start time given: write 'Start', 'Start minus 1 hour' and so on, never a clock time. Add a bring list, key contacts as [ADD], and backups for: supplier no-show, bad weather, low turnout, too many guests, someone unwell. Say to know the emergency number and exits.
-7. Tell you what to do now. Result: next-steps.md. One pass. Headings: How this works, Today, This week, Before the day, After. Today: the first three tasks and open questions. Name the file for each. They book, pay, invite and collect replies themselves. Promise no result. STOP and ask me before going on.
+7. Tell you what to do now. Result: next-steps.md. One pass. Headings: How this works, Today, This week, Before the day, After. Today: the first three tasks and open questions from event-brief.md. If a fact changes now, update every file that uses it. Name the file for each. They book, pay, invite and collect replies themselves. Promise no result. STOP and ask me before going on.
 
 RULES
 - Invent nothing. If you were not told something, write [to confirm] or [ADD: what is needed].
@@ -38,7 +38,7 @@ RULES
 FINAL CHECK
 Before you say the job is done, check each of these against what you made, say pass or fail for each, and fix any fail:
 - All seven output files exist and are not empty.
-- Every row in timeline.md has a due date, 'weeks before' value or 'now'.
+- Every row in timeline.md has a due date, a 'weeks before' value, 'now' or 'after the event'.
 - Every budget.csv row other than TOTAL has status quoted, estimate or unknown, and each 'quoted' amount matches the person's quotes.
 - The TOTAL row equals the sum of the other rows' amounts.
 - Each message in invitations.md is under 80 words.

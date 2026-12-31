@@ -67,7 +67,15 @@
     "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::nis2": "security",
     "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::fedramp": "security",
     "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance::nist-ai-rmf": "security",
-    "affaan-m/ECC::context-budget": "agents-skills"
+    "affaan-m/ECC::context-budget": "agents-skills",
+    "anthropics/financial-services::earnings-analysis": "finance-legal",
+    "anthropics/financial-services::audit-xls": "finance-legal",
+    "danyuchn/asd-ste100-skill::asd-ste100": "writing",
+    "Kiterlin/anti-defensive-writing::anti-defensive-writing": "writing",
+    "anthropics/k12-teacher-skills::k12-lesson-plan-creation": "education",
+    "anthropics/k12-teacher-skills::k12-lesson-differentiation": "education",
+    "anthropics/k12-teacher-skills::k12-lesson-prep": "education",
+    "anthropics/k12-teacher-skills::k12-check-for-understanding": "education"
   },
   "exclude": {
     "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -112,7 +120,11 @@
     "phuryn/product-engineering::flight-deck": "Publishes a status page and schedules its own headless runs without asking.",
     "phuryn/product-engineering::propose": "Publishes and republishes proposal pages without asking.",
     "arpitg1304/robotics-agent-skills::code-as-policy": "Router that needs its repo's own rah harness and eight sibling skills that are not in the set; on its own it cannot do the job.",
-    "nexu-io/open-design::social-media-matrix-tracker-template": "Tied to Open Design: needs its DESIGN.md system and its parser's <artifact> wrapper."
+    "nexu-io/open-design::social-media-matrix-tracker-template": "Tied to Open Design: needs its DESIGN.md system and its parser's <artifact> wrapper.",
+    "anthropics/financial-services::dcf-model": "Tells you to run recalc.py before delivery, but that script is not in its folder.",
+    "anthropics/financial-services::3-statement-model": "Tells you to run recalc.py before delivery, but that script is not in its folder.",
+    "anthropics/financial-services::lbo-model": "Needs examples/LBO_Model.xlsx and recalc.py, and neither is in its folder.",
+    "anthropics/financial-services::comps-analysis": "Points to examples/comps_example.xlsx, which is not in its folder, and expects paid data connections."
   },
   "boost": {
     "obra/superpowers::brainstorming": 3,

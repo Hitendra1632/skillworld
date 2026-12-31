@@ -1,7 +1,7 @@
 {
  "autopilots": 110,
  "errors": 0,
- "warnings": 260,
+ "warnings": 262,
  "findings": [
   {
    "level": "WARN",
@@ -588,6 +588,12 @@
   {
    "level": "WARN",
    "autopilot": "home-insurance-claim",
+   "code": "long-how",
+   "message": "step next: how-note is 84 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "home-insurance-claim",
    "code": "no-path",
    "message": "in no path in paths.json"
   },
@@ -962,6 +968,12 @@
    "autopilot": "mobile-app-health-check",
    "code": "long-how",
    "message": "step fix: how-note is 107 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "move-home",
+   "code": "long-how",
+   "message": "step next: how-note is 82 words (over 80)"
   },
   {
    "level": "WARN",

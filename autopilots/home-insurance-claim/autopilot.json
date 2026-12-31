@@ -83,7 +83,7 @@
       ],
       "produces": "loss-list.csv",
       "checkpoint": true,
-      "how": "Columns: id, item, room, damaged, lost or taken, age, price paid, price source, repair or replace, replacement price, proof. Price paid: theirs, marked 'receipt' or 'from memory'; unknown is [ADD]. Replacement price: only from their quote or link, else [get quote]. Never raise or guess. Ask room by room what is missing, without suggesting items. Renting: only what they own, not landlord's parts. Total only if every price is known; else 'known so far'. Pause.",
+      "how": "Columns: id, item, room, damaged, lost or taken, age, price paid, price source, repair or replace, replacement price, proof. Price paid: theirs, marked 'receipt' or 'from memory'; unknown is [ADD]. Replacement price: only from their quote or link, else [get quote]. Never raise or guess. Ask room by room what is missing, without suggesting items. Renting: only what they own, not landlord's parts. Total only if every price is known; else 'known so far'. No example rows. Pause.",
       "model_tier": "standard",
       "plain": "Listing what was damaged or lost"
     },
@@ -99,7 +99,7 @@
       ],
       "produces": "proof-list.csv",
       "checkpoint": false,
-      "how": "Columns: supports (item id or fact), proof you have, missing, honest way to get it, asked on. One row per loss-list item, plus the event, its cause and any report. Ways: bank statements, order emails, old photos, shop records, repairer's written report. Describe only proof they said they have. Never suggest making, editing or backdating a receipt or photo. Leave asked on empty.",
+      "how": "Columns: supports (item id or fact), proof you have, missing, honest way to get it, asked on. One row per loss-list item, plus the event, its cause and any report. Ways: bank statements, order emails, old photos, shop records, repairer's written report. Describe only proof they said they have. Never suggest making, editing or backdating a receipt or photo. Leave asked on empty. No example rows, even if the skill asks.",
       "model_tier": "standard",
       "plain": "Listing the proof and how to get what is missing"
     },
@@ -164,7 +164,7 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "Headings: How this works, Today, This week, When the offer comes, If they say no. Given deadlines first. Today, one only: not reported, report by the policy's route or [check: number on your policy]; reported, send claim-letter.md; offer or refusal, send the offer-check.md draft instead. Name files to open; list open [brackets]. If no: written reasons, insurer's complaint route, [check: free complaints service]. Large loss: independent advice before accepting. Not legal advice; promise no payment.",
+      "how": "Headings: How this works, Today, This week, When the offer comes, If they say no. Given deadlines first. Today, one only: not reported, report by the policy's route or [check: number on your policy]; reported, send claim-letter.md; offer or refusal, send the offer-check.md draft instead. Name files to open; list open [brackets]. If no: written reasons, insurer's complaint route, [check: free complaints service]. Large loss: independent advice first. Not legal advice; promise no payment. New fact or offer now: update every file it affects.",
       "model_tier": "standard",
       "plain": "Writing down what to do now"
     }

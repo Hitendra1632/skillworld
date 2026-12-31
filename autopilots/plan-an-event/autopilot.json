@@ -81,7 +81,7 @@
       ],
       "produces": "timeline.md",
       "checkpoint": true,
-      "how": "Everyday event tasks, not software: ignore code advice and write only this file. Table: task, who, due date, done. Count back from the event date; with no fixed date use weeks before. Past due dates: mark 'now' and say what to cut. Venue, food and permissions first. Unknown owners are 'you'.",
+      "how": "Everyday event tasks, not software: ignore code advice and write only this file. Table: task, who, due date, done. Count back from the event date; with no fixed date use weeks before. Past due dates: mark 'now' and say what to cut. Thank-yous and tidying: 'after the event'. If date, numbers, place or budget change, update event-brief.md too. Venue, food and permissions first. Unknown owners are 'you'.",
       "model_tier": "standard",
       "plain": "Turning the plan into tasks with dates"
     },
@@ -146,11 +146,12 @@
       "takes": [
         "timeline.md",
         "budget.csv",
-        "invitations.md"
+        "invitations.md",
+        "event-brief.md"
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "One pass. Headings: How this works, Today, This week, Before the day, After. Today: the first three tasks and open questions. Name the file for each. They book, pay, invite and collect replies themselves. Promise no result.",
+      "how": "One pass. Headings: How this works, Today, This week, Before the day, After. Today: the first three tasks and open questions from event-brief.md. If a fact changes now, update every file that uses it. Name the file for each. They book, pay, invite and collect replies themselves. Promise no result.",
       "model_tier": "standard",
       "plain": "Writing down what to do now"
     }
@@ -205,7 +206,7 @@
     },
     {
       "id": "tasks-dated",
-      "check": "Every row in timeline.md has a due date, 'weeks before' value or 'now'.",
+      "check": "Every row in timeline.md has a due date, a 'weeks before' value, 'now' or 'after the event'.",
       "how_to_check": "Read the table.",
       "kind": "content"
     },

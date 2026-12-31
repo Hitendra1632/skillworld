@@ -19,7 +19,7 @@ Get a plan with deadlines, a budget sheet, a guest list, invitation messages, a 
 Every check must hold before the job counts as done:
 
 - `files-exist`: All seven output files exist and are not empty. Check it by: Run test -s on each file.
-- `tasks-dated`: Every row in timeline.md has a due date, 'weeks before' value or 'now'. Check it by: Read the table.
+- `tasks-dated`: Every row in timeline.md has a due date, a 'weeks before' value, 'now' or 'after the event'. Check it by: Read the table.
 - `costs-labelled`: Every budget.csv row other than TOTAL has status quoted, estimate or unknown, and each 'quoted' amount matches the person's quotes. Check it by: Compare rows with the inputs.
 - `total-adds-up`: The TOTAL row equals the sum of the other rows' amounts. Check it by: Sum the amount column without TOTAL.
 - `messages-short`: Each message in invitations.md is under 80 words. Check it by: Count the words of each message.

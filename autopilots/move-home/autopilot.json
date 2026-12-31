@@ -69,7 +69,7 @@
       ],
       "produces": "moving-plan.csv",
       "checkpoint": true,
-      "how": "Household tasks, not software: write only this file. Columns: do by, task, who, takes, depends on, status. Work back from the move date in date order; include notice (only once new home and date are confirmed), movers or van, packing, internet, meter readings, cleaning, keys, first night. Only tasks that fit. Too late: 'do now', listed first, never a past date. Who stays [who?] unless said. If the date changes later, redo every date. Pause.",
+      "how": "Household tasks, not software: write only this file. Columns: do by, task, who, takes, depends on, status. Work back from the move date in date order; if they rent, always include notice (depends on: new home and date confirmed), movers or van, packing, internet, meter readings, cleaning, keys, first night. Only tasks that fit. Too late: 'do now', listed first, never a past date. Who stays [who?] unless said. If the date changes later, redo every date. Pause.",
       "model_tier": "standard",
       "plain": "Putting every task on a date"
     },
@@ -163,7 +163,7 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "One pass. Headings: How this works, Today, This week, Moving week, After you move. Today: at most five actions, earliest in moving-plan.csv first, with the file to open. List every [to confirm], [check], [get quote], [get price] and 'ask' still open across all files, grouped by file. Moving week: meter photos, keys, last walk-through photos. After: check post still arriving at the old home. They book, pay and send everything themselves. Not legal advice.",
+      "how": "One pass. Headings: How this works, Today, This week, Moving week, After you move. Today: at most five actions, earliest in moving-plan.csv first, with the file to open. List every [to confirm], [check], [get quote], [get price] and 'ask' still open across all files, grouped by file. Moving week: meter photos, keys, last walk-through photos. After: check post still arriving at the old home. They book, pay and send everything. Not legal advice. Date changed now: redo every file that uses it.",
       "model_tier": "standard",
       "plain": "Writing down what to do now"
     }
@@ -195,7 +195,7 @@
     },
     {
       "id": "dates-match",
-      "check": "Every date in packing-plan.md and messages.md is in moving-plan.csv or in the input.",
+      "check": "Every date in packing-plan.md and messages.md is in moving-plan.csv or in the input, using the latest move date the person gave.",
       "how_to_check": "List the dates in both files and find each one.",
       "kind": "match"
     },

@@ -113,12 +113,15 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - docx: Creates, reads and edits Word documents. By anthropics (Apache-2.0). `skills/docs-office/docx`
 - esign-field-placement: Places signature and date fields in an e-signature tool the same way each time. By affaan-m (MIT). `skills/docs-office/esign-field-placement`
 - make-pdf: Turns a markdown file into a polished PDF with one command. By garrytan (MIT). `skills/docs-office/make-pdf`
-- markdown-html-orchestrator: Turns a markdown file into a single interactive web page. By alirezarezvani (MIT). `skills/docs-office/markdown-html-orchestrator`
 - pdf: Reads, merges, splits, fills and creates PDF files. By anthropics (Apache-2.0). `skills/docs-office/pdf`
 - pdf-processing-pro: Handles large or tricky PDF jobs like forms, tables and scanned pages. By davila7 (MIT). `skills/docs-office/pdf-processing-pro`
+- pitch-deck: Fills a banking pitch deck template with numbers from your files. By anthropics (Apache-2.0). `skills/docs-office/pitch-deck`
 - pptx: Creates and edits PowerPoint slide decks. By anthropics (Apache-2.0). `skills/docs-office/pptx`
 - presenting-conference-talks: Makes conference talk slides and speaker notes from a research paper. By Orchestra-Research (MIT). `skills/docs-office/presenting-conference-talks`
 - xlsx: Reads, edits and creates spreadsheets and CSV files. By anthropics (Apache-2.0). `skills/docs-office/xlsx`
+- k12-check-for-understanding: Makes a short maths check that shows how students are thinking. By anthropics (Apache-2.0). `skills/education/k12-check-for-understanding`
+- k12-lesson-differentiation: Adapts a lesson for students below, at and above grade level. By anthropics (Apache-2.0). `skills/education/k12-lesson-differentiation`
+- k12-lesson-plan-creation: Builds a school lesson plan with student pages, ready to print. By anthropics (Apache-2.0). `skills/education/k12-lesson-plan-creation`
 - socratic-tutor: Teaches you a topic by asking questions until you really know it. By janestreet (MIT). `skills/education/socratic-tutor`
 - syllabus: Find recent research papers to add to a course syllabus. By alirezarezvani (MIT). `skills/education/syllabus`
 - api-and-interface-design: Design clear, stable interfaces between parts of software. By addyosmani (MIT). `skills/engineering/api-and-interface-design`
@@ -161,13 +164,20 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - webapp-testing: Test a local web app with a real browser and screenshots. By anthropics (Apache-2.0). `skills/engineering/webapp-testing`
 - wizard: Create a guided script that walks a person through manual setup steps. By mattpocock (MIT). `skills/engineering/wizard`
 - writing-plans: Turn requirements into a clear multi-step plan before coding. By obra (MIT). `skills/engineering/writing-plans`
+- ai-readiness: Ranks where AI would pay off first across the companies you own. By anthropics (Apache-2.0). `skills/finance-legal/ai-readiness`
+- audit-xls: Checks a spreadsheet for broken formulas and common mistakes. By anthropics (Apache-2.0). `skills/finance-legal/audit-xls`
+- deal-tracker: Tracks several live deals with their dates, tasks and risks. By anthropics (Apache-2.0). `skills/finance-legal/deal-tracker`
 - dividend-analysis: Checks whether a company's dividend looks sustainable. Not trading advice. By HKUDS (MIT). `skills/finance-legal/dividend-analysis`
 - draft-nda: Draft a non-disclosure agreement between two parties. By phuryn (MIT). `skills/finance-legal/draft-nda`
+- earnings-analysis: Writes a report on a company's latest quarterly results. Not trading advice. By anthropics (Apache-2.0). `skills/finance-legal/earnings-analysis`
 - eu-ai-act: Works out which EU AI Act rules apply to your AI product and by when. By Sushegaad (MIT). `skills/finance-legal/eu-ai-act`
 - gdpr-compliance: Checks how you handle personal data against European privacy law and drafts the documents. By Sushegaad (MIT). `skills/finance-legal/gdpr-compliance`
 - hipaa-compliance: Checks health data handling against US HIPAA rules and drafts policies. By Sushegaad (MIT). `skills/finance-legal/hipaa-compliance`
 - privacy-policy: Draft a privacy policy with compliance points flagged. By phuryn (MIT). `skills/finance-legal/privacy-policy`
+- process-letter: Drafts the letters that tell buyers how to bid for a company. By anthropics (Apache-2.0). `skills/finance-legal/process-letter`
 - stock-analysis: Research and value a listed company with ratios and scores. By alirezarezvani (MIT). `skills/finance-legal/stock-analysis`
+- thesis-tracker: Keeps track of why you hold an investment and whether that still stands. By anthropics (Apache-2.0). `skills/finance-legal/thesis-tracker`
+- unit-economics: Works out what each customer costs, earns and stays worth. By anthropics (Apache-2.0). `skills/finance-legal/unit-economics`
 - ai-behavior-trees-utility-ai: Write game character decision logic using behavior trees and scoring. By gamedev-skills (Apache-2.0). `skills/gamedev/ai-behavior-trees-utility-ai`
 - godot-multiplayer: Set up online or LAN multiplayer in Godot 4. By gamedev-skills (Apache-2.0). `skills/gamedev/godot-multiplayer`
 - godot-nodes-scenes: Organizes Godot game scenes and fixes missing or broken node errors. By gamedev-skills (Apache-2.0). `skills/gamedev/godot-nodes-scenes`
@@ -248,12 +258,12 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - before-you-build: Checks demand, pricing and risks before you build a product or feature. By wshobson (MIT). `skills/product-strategy/before-you-build`
 - breakdown-diagnosis: Finds why a machine failed using sensor data and maintenance notes. By anthropics (Apache-2.0). `skills/product-strategy/breakdown-diagnosis`
 - ceo-advisor: Gives executive guidance on strategy, organization and stakeholders. By davila7 (MIT). `skills/product-strategy/ceo-advisor`
+- competitive-analysis: Builds a slide deck that maps your competitors and where you stand. By anthropics (Apache-2.0). `skills/product-strategy/competitive-analysis`
 - competitive-intel: Tracks your competitors and builds battlecards that feed sales and roadmap. By alirezarezvani (MIT). `skills/product-strategy/competitive-intel`
 - competitive-landscape: Analyzes competitors and finds ways to stand out in the market. By wshobson (MIT). `skills/product-strategy/competitive-landscape`
 - competitor-profiling: Researches competitors into dated profiles of pricing, claims and moves. By coreyhaines31 (MIT). `skills/product-strategy/competitor-profiling`
 - cto-advisor: Gives technical leadership guidance on architecture, tech debt and team scaling. By davila7 (MIT). `skills/product-strategy/cto-advisor`
 - customer-research: Turns customer quotes and reviews into conclusions you can trust. By coreyhaines31 (MIT). `skills/product-strategy/customer-research`
-- daily-production-report: Writes the morning factory report: output, OEE, downtime and scrap. By anthropics (Apache-2.0). `skills/product-strategy/daily-production-report`
 - interview-me: Interviews you one question at a time to find out what you really want. By addyosmani (MIT). `skills/product-strategy/interview-me`
 - paypal-integration: Adds PayPal checkout, subscriptions and refunds to a website or app. By wshobson (MIT). `skills/product-strategy/paypal-integration`
 - play-billing-library-version-upgrade: Upgrades an Android app to the latest Google Play Billing Library. By android (Apache-2.0). `skills/product-strategy/play-billing-library-version-upgrade`
@@ -343,6 +353,7 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - seo-sxo: Find why a page misses what searchers actually want. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-sxo`
 - seo-technical: Audit technical SEO issues like crawling, speed and indexing. By AgriciDaniel (MIT). `skills/seo-ai-search/seo-technical`
 - ai-writing-detector: Scan text for AI-writing patterns without changing it. By conorbronsdon (MIT). `skills/writing/ai-writing-detector`
+- asd-ste100: Rewrites instructions in short, plain English that is hard to misread. By danyuchn (MIT). `skills/writing/asd-ste100`
 - avoid-ai-writing: Find and rewrite text that sounds like a machine wrote it. By wshobson (MIT). `skills/writing/avoid-ai-writing`
 - baoyu-article-illustrator: Adds fitting illustrations at the right spots in your article. By JimLiu (MIT). `skills/writing/baoyu-article-illustrator`
 - baoyu-cover-image: Generates article cover images in many styles and sizes. By JimLiu (MIT). `skills/writing/baoyu-cover-image`
@@ -352,5 +363,4 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - copy-editing: Tighten, proofread and refresh existing copy. By coreyhaines31 (MIT). `skills/writing/copy-editing`
 - humanizer: Rewrite AI-sounding text so it reads like you. By blader (MIT). `skills/writing/humanizer`
 - research-paper-writing: Improve the writing of academic machine-learning papers. By Master-cai (MIT). `skills/writing/research-paper-writing`
-- visa-doc-translate: Translate visa supporting documents into English with a bilingual PDF. By affaan-m (MIT). `skills/writing/visa-doc-translate`
 - writing-for-agents: Write clear documents and instructions for AI assistants. By mattpocock (MIT). `skills/writing/writing-for-agents`

@@ -73,7 +73,7 @@
       ],
       "produces": "options.md",
       "checkpoint": true,
-      "how": "Up to three ways to travel and areas to stay, fewer if little fits; skip what is booked. Give trade-offs. With web search, link each fact and date read; otherwise mark prices and times 'rough, check'. Never claim availability or exact fares. Recommend one each. Pause. Before continuing, write 'Chosen: travel, area' at the top of options.md; a plain yes means the recommendations.",
+      "how": "Up to three ways to travel and areas to stay, fewer if little fits; skip what is booked. Give trade-offs. With web search, link each fact and date read; otherwise mark prices, times, routes and facilities 'rough, check'. Never claim availability or exact fares. Recommend one each. Pause. Before continuing, write 'Chosen: travel, area' at the top of options.md; a plain yes means the recommendations.",
       "model_tier": "standard",
       "plain": "Comparing ways to get there and where to stay"
     },
@@ -87,7 +87,7 @@
       ],
       "produces": "itinerary.md",
       "checkpoint": true,
-      "how": "Holiday days, not software: write only this file. Use chosen options. One heading per day, including travel: morning, afternoon, evening, one rain-or-tired backup. At most two main things daily; respect access, children, health and diet needs. Never call food or places allergy-safe; say confirm directly. Prices, times, opening days and booking needs: [check] unless a linked page shows them. Pause.",
+      "how": "Holiday days, not software: write only this file. Use chosen options. One heading per day, including travel: morning, afternoon, evening, one rain-or-tired backup. At most two main things daily; respect access, children, health and diet needs. Never call food or places allergy-safe; say confirm directly. Prices, times, opening days and booking needs: [check] unless a linked page shows them. Pause. If they change travel, area or dates, update options.md and trip-brief.md too.",
       "model_tier": "standard",
       "plain": "Planning each day at a comfortable pace"
     },
@@ -103,7 +103,7 @@
       ],
       "produces": "budget.csv",
       "checkpoint": false,
-      "how": "Columns: item, amount, currency, status (paid, quoted, estimate, unknown), note. All travellers, all nights, in their budget currency; convert with a stated 'rough, check' rate, keeping the original in note. Unknown stays blank. Include travel, stay, food, local transport, activities, insurance, 10 percent spare. Code-computed TOTAL. TOTAL note: over by how much, or cannot tell if anything unknown. Never copy codes or card numbers.",
+      "how": "Columns: item, amount, currency, status (paid, quoted, estimate, unknown), note. All travellers, all nights, in their budget currency; convert with a stated 'rough, check' rate, keeping the original in note. Unknown stays blank. Include travel, stay, food, local transport, activities, insurance, 10 percent spare. Code-computed TOTAL. TOTAL note: if known amounts pass the budget, 'over by at least' how much; else 'cannot tell' if anything is unknown. Never copy codes or card numbers.",
       "model_tier": "standard",
       "plain": "Working out what the trip costs"
     },
