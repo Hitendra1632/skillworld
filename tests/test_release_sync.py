@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests for scripts/release_sync.py with a made-up release: nothing touches GitHub. Run: python3 tests/test_release_sync.py"""
-import contextlib, io, json, os, sys, tempfile, unittest
+import contextlib, io, json, os, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -45,6 +45,34 @@ class Sync(unittest.TestCase):
     def test_a_half_built_set_does_not_empty_the_release(self):
         self.remote = [{"id": i, "name": f"{i}.zip", "digest": "sha256:x"} for i in range(10)]
         with self.assertRaises(SystemExit): self.go()
+
+
+    def flaky(self, fails):
+        """A GitHub that takes one file, then fails, this many times."""
+        def run(args):
+            if args[0] == "release" and self.broken < fails:
+                self.broken += 1; first = args[3]
+                self.remote = [r for r in self.remote if r["name"] != os.path.basename(first)] + [{"id": 50 + self.broken, "name": os.path.basename(first), "digest": R.digest(first)}]
+                self.calls.append(args); raise subprocess.CalledProcessError(1, "gh", stderr="HTTP 502")
+            return self.fake(args)
+        self.broken, self.slept = 0, []
+        with contextlib.redirect_stdout(io.StringIO()): return R.main(self.paths, run=run, sleep=self.slept.append)
+
+    def test_a_hiccup_is_tried_again_for_the_missing_files_only(self):
+        self.assertEqual(self.flaky(1), 0)
+        up = [[os.path.basename(x) for x in c if x.endswith(".zip")] for c in self.calls if c[0] == "release"]
+        self.assertEqual(up, [["added.zip", "changed.zip"], ["changed.zip"]])
+        self.assertEqual(self.slept, [R.WAITS[0]])
+        self.assertEqual(len([c for c in self.calls if "DELETE" in c]), 1)
+
+    def test_it_gives_up_loudly_in_the_end(self):
+        self.remote = []; self.paths = self.paths[:1]
+        def run(args):
+            if args[0] == "release": raise subprocess.CalledProcessError(1, "gh", stderr="HTTP 502")
+            return self.fake(args)
+        slept = []
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(subprocess.CalledProcessError): R.main(self.paths, run=run, sleep=slept.append)
+        self.assertEqual(slept, list(R.WAITS))
 
 
 if __name__ == "__main__":

@@ -6,9 +6,10 @@
 Re-uploading every file on every run used up GitHub's hourly API limit. Each release asset carries a sha256 `digest`, and our ZIPs are
 built with fixed timestamps, so a file whose digest matches is left alone (and keeps its download count). Assets with no local file are deleted.
 """
-import argparse, hashlib, json, os, subprocess, sys
+import argparse, hashlib, json, os, subprocess, sys, time
 
 BATCH = 50
+WAITS = (15, 60, 120)   # seconds before each new try: one GitHub hiccup used to leave the site pointing at files that were never uploaded
 
 
 def gh(args):
@@ -45,11 +46,21 @@ def plan(files, remote):
     return upload, delete
 
 
-def main(argv=None, run=gh):
+def main(argv=None, run=gh, sleep=time.sleep):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="+"); ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "Hitendra1632/skillworld"))
     ap.add_argument("--tag", default="skills-latest"); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
+    for wait in (*WAITS, None):
+        try: return sync(a, run)
+        except subprocess.CalledProcessError as e:
+            if wait is None: raise
+            print(f"GitHub said: {(e.stderr or str(e)).strip()[:300]}\ntrying again in {wait} seconds, only what is still missing", flush=True)
+            sleep(wait)
+
+
+def sync(a, run):
+    """One try. It looks at the release again first, so a new try uploads only what the last one did not."""
     remote = assets(a.repo, a.tag, run)
     upload, delete = plan(a.files, remote)
     print(f"release: {len(a.files)} built, {len(remote)} published; {len(upload)} to upload, {len(delete)} to delete")
