@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01
+
+- 5 new skills found upstream
+
 ## 2027-01-01 SEO and AI search
 
 - New job: show up in AI answers. It asks what your customers ask, notes who gets named, checks if your pages can be read and quoted, and writes three better pages. It never claims what ChatGPT or Google said unless you paste it.

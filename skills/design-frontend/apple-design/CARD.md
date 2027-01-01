@@ -6,7 +6,7 @@
 - **You get:** Gesture and motion code for the web.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 87.0/100
+- **Score:** 87.1/100
 
 **Try this in Claude:**
 

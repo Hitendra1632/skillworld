@@ -803,7 +803,8 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "b42a932bf69e629e763dfa15a62b5f44d006aed96ec6fff994c21f5e14827c55"
+  "source_hash": "b42a932bf69e629e763dfa15a62b5f44d006aed96ec6fff994c21f5e14827c55",
+  "stale": true
  },
  {
   "name": "unslop",
@@ -2101,18 +2102,6 @@
   "source_hash": "e2d1493ca6d312723eb60132ec0ab155d8c763761fd47a5af79ca93a701d6ac3"
  },
  {
-  "name": "deal-tracker",
-  "one_liner": "Tracks several live deals with their dates, tasks and risks.",
-  "who_its_for": "Advisers and teams running more than one deal",
-  "try_this": "Set up a tracker for these deals and show what is due in two weeks: <paste list>",
-  "you_get": "A workbook with every deal, its milestones and a weekly summary",
-  "needs": [
-   "code execution"
-  ],
-  "level": "beginner",
-  "source_hash": "04538ceb21129667add105a5ae052f284cc3e2428d70d09c8c4634e69bb9cfa6"
- },
- {
   "name": "thesis-tracker",
   "one_liner": "Keeps track of why you hold an investment and whether that still stands.",
   "who_its_for": "Investors following their own positions",
@@ -2123,6 +2112,18 @@
   ],
   "level": "intermediate",
   "source_hash": "6b4ce2967c5e01c6b42f5c140fa1e94dee2713b5d2de3eb71957ff5a5c11469b"
+ },
+ {
+  "name": "deal-tracker",
+  "one_liner": "Tracks several live deals with their dates, tasks and risks.",
+  "who_its_for": "Advisers and teams running more than one deal",
+  "try_this": "Set up a tracker for these deals and show what is due in two weeks: <paste list>",
+  "you_get": "A workbook with every deal, its milestones and a weekly summary",
+  "needs": [
+   "code execution"
+  ],
+  "level": "beginner",
+  "source_hash": "04538ceb21129667add105a5ae052f284cc3e2428d70d09c8c4634e69bb9cfa6"
  },
  {
   "name": "ai-behavior-trees-utility-ai",
@@ -2697,18 +2698,6 @@
   "source_hash": "17e390da290b587da5081ff36897462b169ab6036cdda815a11a6cc08c183953"
  },
  {
-  "name": "tasteforge-video",
-  "one_liner": "Explore image, video and 3D references and build style guides and edit files.",
-  "who_its_for": "Video and design creators",
-  "try_this": "Interview me about my visual taste and build a style pack for <project>.",
-  "you_get": "A style pack and editable edit list.",
-  "needs": [
-   "code execution"
-  ],
-  "level": "intermediate",
-  "source_hash": "8c7e696fa6e34fa1722d9b8e7b8d8ca819aff68a660d85a35d7eca3f4541272a"
- },
- {
   "name": "remotion-motion-graphics",
   "one_liner": "Make motion graphics and videos with Remotion.",
   "who_its_for": "Video makers who can code",
@@ -2719,6 +2708,18 @@
   ],
   "level": "engineer",
   "source_hash": "7bc57dcc03c9812feb94b32785bb2fb26ab9740f523f7def580a1b372b3b6336"
+ },
+ {
+  "name": "tasteforge-video",
+  "one_liner": "Explore image, video and 3D references and build style guides and edit files.",
+  "who_its_for": "Video and design creators",
+  "try_this": "Interview me about my visual taste and build a style pack for <project>.",
+  "you_get": "A style pack and editable edit list.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "intermediate",
+  "source_hash": "8c7e696fa6e34fa1722d9b8e7b8d8ca819aff68a660d85a35d7eca3f4541272a"
  },
  {
   "name": "javascript-animation",
@@ -2792,7 +2793,8 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "36689a95c83af741498154cdccdfeb8075412560759515980bb4f9c4db3c67c4"
+  "source_hash": "36689a95c83af741498154cdccdfeb8075412560759515980bb4f9c4db3c67c4",
+  "stale": true
  },
  {
   "name": "cinematic-film",

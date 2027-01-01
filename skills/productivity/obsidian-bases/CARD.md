@@ -6,7 +6,7 @@
 - **You get:** A .base file with views and filters.
 - **Needs:** Obsidian
 - **Level:** intermediate
-- **Score:** 87.6/100
+- **Score:** 87.5/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** A .canvas file you can open in a canvas app.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 91.6/100
+- **Score:** 91.5/100
 
 **Try this in Claude:**
 

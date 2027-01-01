@@ -4,6 +4,6 @@ Vendored by skillworld from **[emilkowalski/skills](https://github.com/emilkowal
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **87.0** | 20.0/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 2/5 |
+| **87.1** | 20.1/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 2/5 |
 
 Rank 26 in Design & Frontend. Beat 0 similar skill(s).

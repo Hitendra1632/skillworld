@@ -4,6 +4,6 @@ Vendored by skillworld from **[DietrichGebert/ponytail](https://github.com/Dietr
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **83.6** | 23.6/25 | 9.9/10 | 15/15 | 15.0/30 | 15/15 | 5/5 |
+| **83.5** | 23.6/25 | 9.9/10 | 15/15 | 15.0/30 | 15/15 | 5/5 |
 
 Rank 169 in Engineering Workflow. Beat 0 similar skill(s).

@@ -6,7 +6,7 @@
 - **You get:** A workbook with every deal, its milestones and a weekly summary
 - **Needs:** code execution
 - **Level:** beginner
-- **Score:** 72.7/100
+- **Score:** 72.6/100
 
 **Try this in Claude:**
 

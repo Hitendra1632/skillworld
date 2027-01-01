@@ -6,7 +6,7 @@
 - **You get:** Animation code with a one-line reason for each choice.
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 91.0/100
+- **Score:** 91.1/100
 
 **Try this in Claude:**
 

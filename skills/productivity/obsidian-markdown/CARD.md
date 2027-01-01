@@ -6,7 +6,7 @@
 - **You get:** A note in Obsidian-flavored markdown.
 - **Needs:** code execution
 - **Level:** beginner
-- **Score:** 87.6/100
+- **Score:** 87.5/100
 
 **Try this in Claude:**
 

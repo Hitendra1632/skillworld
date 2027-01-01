@@ -6,4 +6,4 @@ Vendored by skillworld from **[affaan-m/ECC](https://github.com/affaan-m/ECC/tre
 |---|---|---|---|---|---|---|
 | **72.4** | 12.4/25 | 10.0/10 | 15/15 | 16.0/30 | 15/15 | 4/5 |
 
-Rank 170 in Marketing & Growth. Beat 0 similar skill(s).
+Rank 169 in Marketing & Growth. Beat 0 similar skill(s).
