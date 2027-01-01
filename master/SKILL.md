@@ -1,6 +1,6 @@
 ---
 name: skillworld
-description: "Runs a ready-made skillworld job from start to finish: launch a product, find a job, win a client, fix a website and 136 jobs in all. Use when someone wants one of these jobs done, or says skillworld. Not for small talk or quick questions."
+description: "Runs a ready-made skillworld job from start to finish: launch a product, find a job, win a client, fix a website and 137 jobs in all. Use when someone wants one of these jobs done, or says skillworld. Not for small talk or quick questions."
 license: MIT
 ---
 
@@ -125,6 +125,7 @@ For a single skill: open `https://raw.githubusercontent.com/Hitendra1632/skillwo
 - reviews-to-fixes: Paste your reviews and get the main themes, reply drafts, an ordered fix list and marketing lines your customers' words support.
 - seo-article-from-keyword: Turn one search phrase and your own real experience into a brief, a finished article and the hidden page data that search engines…
 - seo-site-audit: Find why a site is not ranking and get a prioritised fix list.
+- show-up-in-ai-answers: See who AI assistants name when customers ask about what you sell, find what holds your pages back, and get three rewritten pages…
 - win-back-churned-customers: Find who cancelled, group them by why, and write one win-back email draft for each group.
 - work-with-creators: Choose the kind of creator deal, check a shortlist, write personal messages, a brief with disclosure rules and a tracker to see…
 

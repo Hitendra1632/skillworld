@@ -15,16 +15,17 @@ Find why a site is not ranking and get a prioritised fix list.
 
 ## Works better connected (optional)
 
-- **Google Search Console**: Uses real queries, clicks and indexing problems. Without it: Audits from the public pages alone.
+- **Google Search Console**: Uses real searches, clicks and indexing problems. Without it: Audits from the public pages alone, or from a Performance export if you attach one.
 - **Google Analytics**: Ranks fixes by the traffic each page gets. Without it: Ranks fixes by the key pages you name.
 - **Microsoft Clarity**: Shows where visitors get stuck. Without it: Skips behaviour data and says so.
+- **Firecrawl**: Opens more of your pages, including ones built by scripts. Without it: Reads the sitemap and the key pages directly.
 
 ## Done when
 
 Every check must hold before the job counts as done:
 
 - `outputs-exist`: All six files fix-list.md, audit.md, technical.md, content-briefs.md, schema-fixes.md and sitemap-notes.md exist in seo-site-audit-output/ and none is empty. Check it by: Run ls -l seo-site-audit-output/ and confirm all six names are listed with size above 0.
-- `fix-list-complete`: fix-list.md lists every problem recorded in audit.md, technical.md, schema-fixes.md and sitemap-notes.md (merged by cause), ranked, each with what is wrong (or what to check), why it matters, how to fix, who can do it and effort; it has no problem that those files do not support (the Check Search Console step is allowed: it is a check, not a problem). There is no minimum number. Check it by: List the problems in the four files and tick each against a numbered item in fix-list.md; then trace each item back to a file; check all five labelled lines on every item.
+- `fix-list-complete`: fix-list.md lists every problem recorded in audit.md, technical.md, schema-fixes.md and sitemap-notes.md (merged by cause), ranked, each with what is wrong (or what to check), why it matters, how to fix, who can do it and effort; it has no problem that those files do not support (the Check Search Console step is allowed: it is a check, not a problem). There is no minimum number. If audit.md has a 'Search Console data' section, every address with an indexing error there is in fix-list.md and each group puts first the pages that lost most impressions (one period only: most impressions), with items that have no page figures last; if there is no such section, pages the person named come first in their group. Check it by: List the problems in the four files and tick each against a numbered item in fix-list.md; then trace each item back to a file; check all five labelled lines on every item. Compare the order and the error addresses with 'Search Console data' in audit.md, or with the named pages.
 - `do-this-first-single`: fix-list.md has a 'Do this first' section containing exactly one action, with no choice between two different actions and no second action. Sub-steps of that action (signing in, finding old addresses, what to do if none are found) count as part of it. Check it by: Open fix-list.md and read the whole 'Do this first' section: count the actions (must be 1) and fail it if it offers a choice between two different actions. Judge by reading; the word 'or' on its own is not a failure.
 - `audit-restates-inputs`: audit.md has a 'What you told me' section that restates the website address the user gave, and writes 'not answered' for every skipped input. Check it by: Open audit.md and compare the section line by line with the user's inputs; grep -c 'not answered'.
 - `no-admin-addresses`: No output file contains /admin, /wp-admin or /login addresses, and no password or credential appears. Check it by: grep -n -i -E '/admin|/wp-admin|/login|password' fix-list.md audit.md technical.md content-briefs.md schema-fixes.md sitemap-notes.md must return nothing that echoes a user address.

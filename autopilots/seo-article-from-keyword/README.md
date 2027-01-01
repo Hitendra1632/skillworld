@@ -13,8 +13,9 @@ Turn one search phrase and your own real experience into a brief, a finished art
 
 ## Works better connected (optional)
 
-- **Google Search Console**: Uses the searches that already bring people to you. Without it: Works from the keyword you give.
+- **Google Search Console**: Shows the searches where you are already close to page one. Without it: Works from the keyword you give, or from a Performance export if you attach one.
 - **Google Analytics**: Shows which of your pages already do well. Without it: Uses your description of the business.
+- **DataForSEO**: Shows the ten results that come up today for your phrase. Without it: Uses the links or notes you paste, or a web search if there is one.
 
 ## Done when
 

@@ -9711,6 +9711,93 @@
     "Get paid on time",
     "Because some invoices may have no payment yet."
    ]
+  },
+  "show-up-in-ai-answers": {
+   "card": "Get named by AI assistants",
+   "pic": "speech",
+   "ask": "Help me show up in AI answers",
+   "questions": [
+    [
+     "website_url",
+     "What is your website address?"
+    ],
+    [
+     "business",
+     "What do you sell, to whom and where?"
+    ],
+    [
+     "questions",
+     "What do customers ask before they buy?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "ask"
+     ],
+     "Asks your customers' questions and notes who gets named"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Checks if your pages can be read and quoted"
+    ],
+    [
+     [
+      "fixes"
+     ],
+     "Writes the fixes and three better pages"
+    ],
+    [
+     [
+      "details"
+     ],
+     "Writes the page details search engines read"
+    ],
+    [
+     [
+      "recheck"
+     ],
+     "Plans the next check"
+    ]
+   ],
+   "checks": [
+    [
+     "no-untested-app",
+     "Is every AI answer real, not guessed?"
+    ],
+    [
+     "fixes-tied",
+     "Is every fix tied to a page?"
+    ],
+    [
+     "no-promise",
+     "Does it promise nothing it can't keep?"
+    ]
+   ],
+   "gets": [
+    [
+     "ai-answers.csv",
+     "sheet",
+     "Who gets named today"
+    ],
+    [
+     "page-fixes.md",
+     "page",
+     "Fixes and three rewritten pages"
+    ],
+    [
+     "recheck-plan.md",
+     "calendar",
+     "When to check again"
+    ]
+   ],
+   "next": [
+    "repurpose-one-into-ten",
+    "Turn one into ten",
+    "So a better page also becomes posts."
+   ]
   }
  },
  "goals": {

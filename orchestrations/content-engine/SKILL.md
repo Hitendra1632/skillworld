@@ -9,7 +9,7 @@ Set up a content machine: strategy and pillars, a search foundation, weekly prod
 
 ## Step 0: connect once (optional)
 
-Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: Google Search Console (`search-console`), Google Analytics (`google-analytics`), Microsoft Clarity (`clarity`), Google Drive (`google-drive`), Notion (`notion`), Social scheduler (`social-scheduler`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
+Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: Google Search Console (`search-console`), Google Analytics (`google-analytics`), Microsoft Clarity (`clarity`), Firecrawl (`crawler`), Google Drive (`google-drive`), Notion (`notion`), Social scheduler (`social-scheduler`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
 
 **Step 0.5, your way of working:** follow each autopilot's step 0.5; `known_inputs` and `output_dir` carry across stages.
 

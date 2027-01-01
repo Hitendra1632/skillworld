@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-01 SEO and AI search
+
+- New job: show up in AI answers. It asks what your customers ask, notes who gets named, checks if your pages can be read and quoted, and writes three better pages. It never claims what ChatGPT or Google said unless you paste it.
+- The site audit can read Google Search Console live, open more pages with Firecrawl or Crawl4AI, and score the speed of many pages at once. All of it is optional, and the speed check runs only after a yes.
+- The article job can find searches where you are already close to page one, and look at today's top ten results through DataForSEO, which charges for each lookup.
+- Google no longer shows question-and-answer markup in results and says it does not use llms.txt, so neither is sold as a fix.
+- Not added: the SE Ranking skills (each needs a paid API), the SEO-GEO-AEO skill (no licence), Cinetic (it would push out a video skill a job here uses) and MengTo Skills (310 mostly one-effect design skills; design is full).
+
 ## 2026-12-31
 
 - 4 new skills found upstream

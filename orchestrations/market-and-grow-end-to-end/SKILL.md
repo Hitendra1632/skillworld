@@ -9,7 +9,7 @@ Fix your site's search problems, write an article, reuse it, plan a week of cont
 
 ## Step 0: connect once (optional)
 
-Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: Google Search Console (`search-console`), Google Analytics (`google-analytics`), Microsoft Clarity (`clarity`), Google Drive (`google-drive`), Social scheduler (`social-scheduler`), Email tool export (`email-tool`), Notion (`notion`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
+Before collecting inputs, run the `autopilot-connect` skill **once** for every connection this workflow can use: Google Search Console (`search-console`), Google Analytics (`google-analytics`), Microsoft Clarity (`clarity`), Firecrawl (`crawler`), DataForSEO (`serp-data`), Google Drive (`google-drive`), Social scheduler (`social-scheduler`), Email tool export (`email-tool`), Notion (`notion`). Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. Writes still need a yes each time.
 
 **Step 0.5, your way of working:** follow each autopilot's step 0.5; `known_inputs` and `output_dir` carry across stages.
 

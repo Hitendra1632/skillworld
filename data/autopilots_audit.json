@@ -1,7 +1,7 @@
 {
- "autopilots": 113,
+ "autopilots": 114,
  "errors": 0,
- "warnings": 265,
+ "warnings": 270,
  "findings": [
   {
    "level": "WARN",
@@ -1315,7 +1315,7 @@
    "level": "WARN",
    "autopilot": "seo-article-from-keyword",
    "code": "long-how",
-   "message": "step brief: how-note is 242 words (over 80)"
+   "message": "step brief: how-note is 343 words (over 80)"
   },
   {
    "level": "WARN",
@@ -1339,7 +1339,7 @@
    "level": "WARN",
    "autopilot": "seo-site-audit",
    "code": "long-how",
-   "message": "step audit: how-note is 236 words (over 80)"
+   "message": "step audit: how-note is 349 words (over 80)"
   },
   {
    "level": "WARN",
@@ -1351,7 +1351,7 @@
    "level": "WARN",
    "autopilot": "seo-site-audit",
    "code": "long-how",
-   "message": "step fix-list: how-note is 306 words (over 80)"
+   "message": "step fix-list: how-note is 401 words (over 80)"
   },
   {
    "level": "WARN",
@@ -1363,7 +1363,7 @@
    "level": "WARN",
    "autopilot": "seo-site-audit",
    "code": "long-how",
-   "message": "step technical: how-note is 120 words (over 80)"
+   "message": "step technical: how-note is 180 words (over 80)"
   },
   {
    "level": "WARN",
@@ -1418,6 +1418,36 @@
    "autopilot": "ship-a-mobile-release",
    "code": "long-how",
    "message": "step release: how-note is 124 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "show-up-in-ai-answers",
+   "code": "long-how",
+   "message": "step ask: how-note is 209 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "show-up-in-ai-answers",
+   "code": "long-how",
+   "message": "step check: how-note is 172 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "show-up-in-ai-answers",
+   "code": "long-how",
+   "message": "step details: how-note is 149 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "show-up-in-ai-answers",
+   "code": "long-how",
+   "message": "step fixes: how-note is 173 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "show-up-in-ai-answers",
+   "code": "long-how",
+   "message": "step recheck: how-note is 124 words (over 80)"
   },
   {
    "level": "WARN",
