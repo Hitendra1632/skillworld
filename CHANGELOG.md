@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-02 Test a camera move
+
+- New job: test a camera move in free 3D before you pay for AI video. Describe a shot, get a simple 3D version, change it in plain words, then get a grey guide video and one prompt for your video app.
+- It spends nothing and uploads nothing. It says no when a 3D test will not help, such as close-ups of acting or talking, and it says so when the guide would cost more than it saves.
+- Tested on a real example, a tram climbing a hill at night, in wide and tall shape. No AI video has been made from a guide yet, so it does not promise the final clip will follow it.
+- Plan AI video clips and Make an animated series now suggest it for risky camera moves.
+
 ## 2027-01-01 Animated series
 
 - New job: make an animated series. One line becomes a story, a list of how everyone looks, timed moments and prompts for a film of about a minute that leads to the next episode.

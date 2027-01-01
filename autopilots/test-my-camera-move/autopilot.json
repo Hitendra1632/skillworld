@@ -1,0 +1,238 @@
+{
+  "slug": "test-my-camera-move",
+  "title": "Test a camera move in free 3D before you pay for AI video",
+  "one_liner": "Describe a shot and get a simple 3D version you can change for free, then a grey guide video and a prompt to use once in your AI video app.",
+  "audience": "developer",
+  "time_estimate": "30 min",
+  "needs": [
+    "a terminal with Node.js 18 or newer",
+    "Chrome, Edge or Chromium",
+    "the free three package and FFmpeg; Claude checks both and asks before downloading anything",
+    "to make the final clip: your own account in an AI video app that accepts a reference video; this autopilot spends nothing"
+  ],
+  "inputs": [
+    {
+      "name": "idea",
+      "ask": "What happens in the shot, and what should the camera do? Example: \"a tram climbs a wet hill at night; the camera starts at the wheels and rises until we see the whole city\".",
+      "required": true
+    },
+    {
+      "name": "length",
+      "ask": "How many seconds? Say skip for 8.",
+      "required": false
+    },
+    {
+      "name": "shape",
+      "ask": "Tall for Reels and Shorts, or wide for YouTube? Say skip for wide.",
+      "required": false
+    },
+    {
+      "name": "tool",
+      "ask": "Which AI video app will make the final clip? Say skip if you have not picked one.",
+      "required": false
+    },
+    {
+      "name": "look",
+      "ask": "Any pictures of your character, product or place? Give file names, or say skip.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "shot-plan.md",
+    "scene.html",
+    "sheet.png",
+    "move-check.md",
+    "guide.mp4",
+    "final-prompt.md",
+    "cost-check.md"
+  ],
+  "steps": [
+    {
+      "id": "plan",
+      "skill": "video",
+      "goal": "Turn the idea into 3 or 4 timed camera moments.",
+      "takes": [
+        "idea",
+        "length",
+        "shape"
+      ],
+      "produces": "shot-plan.md",
+      "checkpoint": true,
+      "how": "First decide if a 3D test helps. It helps for big camera moves, vehicles, creatures, objects and places. It does not help for close-ups of acting, faces or talking; say so and suggest ai-video-shot-plan instead. Then a table: start, end, what we see, camera move, how close. One camera move per moment, 3 to 5 events at most in 8 seconds, and the camera almost still at the end. Times have no gaps and add up to the length. List every object with its exact count, size against the others and which way it faces.",
+      "model_tier": "standard",
+      "plain": "Planning the shot"
+    },
+    {
+      "id": "scene",
+      "skill": "threejs-materials-lighting",
+      "goal": "Build the shot with simple 3D shapes.",
+      "takes": [
+        "shot-plan.md"
+      ],
+      "produces": "scene.html",
+      "checkpoint": false,
+      "how": "One page with a local copy of three, at the asked shape, 24 frames a second. Plain blocks only: no textures, no fine detail. Front and back of each subject look different. The camera follows a smooth path with no shake. The picture depends only on the time given, so the same second always looks the same; expose window.renderAt(seconds) for the next step. People are small, seated or covered.",
+      "model_tier": "deep",
+      "plain": "Building a simple 3D version"
+    },
+    {
+      "id": "sheet",
+      "skill": "webapp-testing",
+      "goal": "Put 16 moments of the shot on one picture.",
+      "takes": [
+        "scene.html",
+        "shot-plan.md"
+      ],
+      "produces": "sheet.png",
+      "checkpoint": false,
+      "how": "Open scene.html in a hidden browser, take 16 pictures spread evenly over the shot and put them on one sheet with the second under each. Look at it.",
+      "model_tier": "standard",
+      "plain": "Taking 16 pictures of the move",
+      "needs": [
+        "vision"
+      ]
+    },
+    {
+      "id": "check",
+      "skill": "webapp-testing",
+      "goal": "Check each moment, fix what is wrong and show the person.",
+      "takes": [
+        "sheet.png",
+        "scene.html",
+        "shot-plan.md"
+      ],
+      "produces": "move-check.md",
+      "checkpoint": true,
+      "how": "move-check.md: one line per picture with the second, main subject visible yes or no, and anything wrong (cut off, hidden, jump, camera inside an object). Fix scene.html, make sheet.png again and repeat, up to 3 rounds. Then show the sheet and ask what to change. Each change touches only the moments the person names; keep the older version.",
+      "model_tier": "standard",
+      "plain": "Checking the camera move",
+      "needs": [
+        "vision"
+      ]
+    },
+    {
+      "id": "guide",
+      "skill": "webapp-testing",
+      "goal": "Make the plain grey guide video.",
+      "takes": [
+        "scene.html",
+        "move-check.md"
+      ],
+      "produces": "guide.mp4",
+      "checkpoint": false,
+      "how": "Only after the person likes the move. Take one picture per frame, turn them grey and slightly soft, and join them with FFmpeg into guide.mp4: silent, exactly the planned length. Grey keeps the toy colours out of the final clip. Leave out rain, dust and other tiny loose things. If a picture fails, say which one; never fill a gap with a copied frame.",
+      "model_tier": "standard",
+      "plain": "Making the guide video"
+    },
+    {
+      "id": "prompt",
+      "skill": "video",
+      "goal": "Write the one prompt for the final clip.",
+      "takes": [
+        "shot-plan.md",
+        "move-check.md",
+        "tool",
+        "look"
+      ],
+      "produces": "final-prompt.md",
+      "checkpoint": false,
+      "how": "Sections: Look pictures (one prompt for the subject from several sides and one for the empty place, unless the person gave pictures), Video prompt, Steps in the app. The video prompt says the guide video gives only the camera path, framing and timing and that its grey shapes are placeholders; then what each look picture fixes; then the same timed moments as shot-plan.md, each with what moves, touches or weighs something; then style, sound and a 'Do not show' line. Do not promise the clip will match exactly. If the app cannot take a reference video, say so and write a version without it.",
+      "model_tier": "standard",
+      "plain": "Writing the prompt for your video app"
+    },
+    {
+      "id": "cost",
+      "skill": "video",
+      "goal": "Say honestly whether the guide saves money.",
+      "takes": [
+        "shot-plan.md",
+        "tool"
+      ],
+      "produces": "cost-check.md",
+      "checkpoint": true,
+      "how": "Many apps charge extra for a reference video, so one try costs more and the saving comes only from fewer tries. Ask the person to copy the price per second with and without a reference, or read it from the app's own price page and give the link and date. Table: price of one try without, price of one try with, and how many tries without the guide cost the same as one with it. If prices are unknown write [to confirm] and no number. End with a yes or no suggestion. Never press generate or spend.",
+      "model_tier": "fast",
+      "plain": "Checking the cost"
+    }
+  ],
+  "fallbacks": {
+    "plan": [
+      "social"
+    ],
+    "sheet": [
+      "browser-testing-with-devtools"
+    ],
+    "check": [
+      "browser-testing-with-devtools"
+    ],
+    "prompt": [
+      "copywriting"
+    ],
+    "cost": [
+      "copywriting"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "shot-plan.md, scene.html, sheet.png, move-check.md, guide.mp4, final-prompt.md and cost-check.md exist and are not empty.",
+      "how_to_check": "run test -s on each file",
+      "kind": "file"
+    },
+    {
+      "id": "times-add-up",
+      "check": "The moments in shot-plan.md have no gaps or overlaps and add up to the asked length.",
+      "how_to_check": "compare each end with the next start and add the seconds",
+      "kind": "count"
+    },
+    {
+      "id": "sheet-checked",
+      "check": "move-check.md has 16 lines and every line says the main subject is visible or names the planned moment when it is not.",
+      "how_to_check": "count the lines and compare with sheet.png",
+      "kind": "count"
+    },
+    {
+      "id": "guide-right-length",
+      "check": "guide.mp4 is within 0.1 seconds of the asked length, has the asked shape and has no sound track.",
+      "how_to_check": "ffprobe duration, width, height and streams",
+      "kind": "media"
+    },
+    {
+      "id": "guide-is-grey",
+      "check": "guide.mp4 has no colour.",
+      "how_to_check": "ffmpeg signalstats on sampled frames; SATMAX is near 0",
+      "kind": "test"
+    },
+    {
+      "id": "prompt-matches",
+      "check": "final-prompt.md uses the same moments and times as shot-plan.md and has a Do not show line.",
+      "how_to_check": "compare the times and grep the line",
+      "kind": "match"
+    },
+    {
+      "id": "cost-is-honest",
+      "check": "cost-check.md shows both prices with their source, or marks them [to confirm] and gives no number.",
+      "how_to_check": "read the table and open the source",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the test-my-camera-move autopilot. My shot is: <what happens and what the camera does>.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "standard",
+  "added": "2027-01-01",
+  "featured": false,
+  "next": [],
+  "related": [
+    "ai-video-shot-plan",
+    "idea-to-short-video",
+    "make-an-animated-series"
+  ],
+  "connections": [],
+  "extra_notes": [
+    {
+      "title": "Safety rules",
+      "text": "Ask before downloading anything. The page runs only on this computer. No real people, brands or known characters. Nothing is uploaded, and no credits are spent."
+    }
+  ]
+}

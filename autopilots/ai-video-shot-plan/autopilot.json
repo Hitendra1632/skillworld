@@ -105,7 +105,7 @@
       ],
       "produces": "test-log.md",
       "checkpoint": true,
-      "how": "Name the riskiest shot and why. Ask the person to generate only that one in their tool and report back or attach it. test-log.md line 1 is 'TEST: run' or 'TEST: not run'. If run: what they reported, credits spent, pass or change. Change the prompt at most twice before suggesting a simpler shot. Never press generate, call a paid tool or spend for them, even if one is connected. Never describe a clip you have not seen.",
+      "how": "Name the riskiest shot and why. If the risky part is the camera move (not acting, faces or talking), first offer test-my-camera-move, which tries the move in simple 3D without spending credits; carry on here if they say no. Ask the person to generate only that one in their tool and report back or attach it. test-log.md line 1 is 'TEST: run' or 'TEST: not run'. If run: what they reported, credits spent, pass or change. Change the prompt at most twice before suggesting a simpler shot. Never press generate, call a paid tool or spend for them, even if one is connected. Never describe a clip you have not seen.",
       "model_tier": "standard", "needs": ["vision"],
       "plain": "Testing the hardest shot first"
     },
@@ -160,10 +160,11 @@
     ]
   },
   "first_prompt": "Run the ai-video-shot-plan autopilot. My video idea is: <idea>. I will tell you my tool, price per clip and budget.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
+    "test-my-camera-move",
     "make-an-animated-series",
     "idea-to-short-video",
     "idea-to-explainer-video",

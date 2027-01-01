@@ -80,7 +80,7 @@
       ],
       "produces": "beats.md",
       "checkpoint": true,
-      "how": "One '## Part N' per clip. Under it a table: beat (B1, B2...), start, end, shot size and angle, what happens, what the viewer feels. Beats last 1 to 3 seconds and have no gaps or overlaps. Each part is no longer than the clip limit of the service in use (read it from the service or ask the person; if unknown use 8 seconds and mark it [to confirm]); write it on line 1 as 'Clip limit: N seconds'. Parts add up to 50 to 65 seconds. End each part on a clear picture and start the next from the same positions. Track every prop and where each character is from beat to beat: nobody jumps to a new place, and every light has a source.",
+      "how": "One '## Part N' per clip. Under it a table: beat (B1, B2...), start, end, shot size and angle, what happens, what the viewer feels. Beats last 1 to 3 seconds and have no gaps or overlaps. Each part is no longer than the clip limit of the service in use (read it from the service or ask the person; if unknown use 8 seconds and mark it [to confirm]); write it on line 1 as 'Clip limit: N seconds'. Parts add up to 50 to 65 seconds. End each part on a clear picture and start the next from the same positions. Track every prop and where each character is from beat to beat: nobody jumps to a new place, and every light has a source. Under the tables, mark at most three big camera moments as 'test in 3D first' (the test-my-camera-move autopilot does this without spending credits); never mark close-ups or acting, and write none if no camera move is risky.",
       "model_tier": "deep",
       "plain": "Timing every moment"
     },
@@ -262,13 +262,14 @@
     }
   ],
   "first_prompt": "Run the make-an-animated-series autopilot. My idea is: <one line>.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "standard",
   "added": "2027-01-01",
   "featured": false,
   "next": [],
   "related": [
+    "test-my-camera-move",
     "ai-video-shot-plan",
     "idea-to-short-video",
     "make-a-documentary"

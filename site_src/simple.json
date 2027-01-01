@@ -11241,6 +11241,96 @@
    ],
    "next": null,
    "asks_first": true
+  },
+  "test-my-camera-move": {
+   "card": "Test a camera move for free",
+   "pic": "video",
+   "questions": [
+    [
+     "idea",
+     "What happens in the shot, and what should the camera do?"
+    ],
+    [
+     "length",
+     "How many seconds?"
+    ],
+    [
+     "shape",
+     "Tall for a phone, or wide for YouTube?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "plan"
+     ],
+     "Plans the shot and waits for your yes"
+    ],
+    [
+     [
+      "scene"
+     ],
+     "Builds a simple 3D version"
+    ],
+    [
+     [
+      "sheet",
+      "check"
+     ],
+     "Checks 16 moments and asks what to change"
+    ],
+    [
+     [
+      "guide"
+     ],
+     "Makes a plain grey guide video"
+    ],
+    [
+     [
+      "prompt",
+      "cost"
+     ],
+     "Writes the words for your video app and checks the cost"
+    ]
+   ],
+   "checks": [
+    [
+     "times-add-up",
+     "Does every second have its moment?"
+    ],
+    [
+     "sheet-checked",
+     "Can you see the main thing all the way?"
+    ],
+    [
+     "cost-is-honest",
+     "Is it honest about the cost?"
+    ]
+   ],
+   "gets": [
+    [
+     "sheet.png",
+     "page",
+     "16 moments of your shot"
+    ],
+    [
+     "guide.mp4",
+     "page",
+     "A grey guide video"
+    ],
+    [
+     "final-prompt.md",
+     "talk",
+     "Words for your video app"
+    ],
+    [
+     "cost-check.md",
+     "list",
+     "Whether the guide saves money"
+    ]
+   ],
+   "next": null,
+   "asks_first": true
   }
  },
  "goals": {

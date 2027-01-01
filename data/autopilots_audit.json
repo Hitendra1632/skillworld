@@ -1,7 +1,7 @@
 {
- "autopilots": 131,
+ "autopilots": 132,
  "errors": 0,
- "warnings": 340,
+ "warnings": 344,
  "findings": [
   {
    "level": "WARN",
@@ -74,6 +74,12 @@
    "autopilot": "ai-video-shot-plan",
    "code": "long-how",
    "message": "step shots: how-note is 109 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ai-video-shot-plan",
+   "code": "long-how",
+   "message": "step test: how-note is 111 words (over 80)"
   },
   {
    "level": "WARN",
@@ -1081,7 +1087,7 @@
    "level": "WARN",
    "autopilot": "make-an-animated-series",
    "code": "long-how",
-   "message": "step beats: how-note is 127 words (over 80)"
+   "message": "step beats: how-note is 164 words (over 80)"
   },
   {
    "level": "WARN",
@@ -1874,6 +1880,24 @@
    "autopilot": "study-for-an-exam",
    "code": "no-path",
    "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "test-my-camera-move",
+   "code": "long-how",
+   "message": "step cost: how-note is 97 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "test-my-camera-move",
+   "code": "long-how",
+   "message": "step plan: how-note is 95 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "test-my-camera-move",
+   "code": "long-how",
+   "message": "step prompt: how-note is 104 words (over 80)"
   },
   {
    "level": "WARN",
