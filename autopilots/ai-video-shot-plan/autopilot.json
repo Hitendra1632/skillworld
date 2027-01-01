@@ -61,7 +61,7 @@
       ],
       "produces": "shot-list.md",
       "checkpoint": true,
-      "how": "shot-list.md: table of shot, seconds, what happens, camera, what must stay the same, and 'source' (generate, your own footage, still picture, or text card). Seconds add up to the length. No shot is longer than the clip limit given (8 seconds if unknown, marked [to confirm]). Put readable words, logos and exact product details in text cards or real photos, not in generated clips. Never ask for a real person's likeness without their consent. Show it and pause.",
+      "how": "shot-list.md: table of shot, seconds, what happens, camera, what must stay the same, props (exact count of each and where it is in this shot), and 'source' (generate, your own footage, still picture, or text card). Seconds add up to the length. No shot is longer than the clip limit given (if they named their tool but not its limit, ask them to read it from the tool; 8 seconds only if still unknown, marked [to confirm]). Put readable words, logos and exact product details in text cards or real photos, not in generated clips. Never ask for a real person's likeness without their consent. Show it and pause.",
       "model_tier": "standard",
       "plain": "Breaking your idea into short shots"
     },
@@ -76,7 +76,7 @@
       ],
       "produces": "prompts.md",
       "checkpoint": false,
-      "how": "One '## Shot N' block per 'generate' row: subject, action, camera, style and light, in one paragraph, plus which reference picture to attach. Repeat the fixed description of each character or product word for word in every block. Do not claim a prompt will give the same face or object each time.",
+      "how": "One '## Shot N' block per 'generate' row: subject, action, camera, style and light, in one paragraph; the feeling at the start and at the end; a 'Where things are:' line (left, right, near, far, and the count of each prop from shot-list.md); which reference picture to attach and what it fixes (a character sheet fixes looks, not poses; a place picture fixes the layout and is not the first frame); and a 'Do not show:' line (extra people, second copies of props, readable text, logos). Repeat the fixed description of each character or product word for word in every block. Do not claim a prompt will give the same face or object each time.",
       "model_tier": "standard",
       "plain": "Writing instructions for each shot to be made"
     },
@@ -160,10 +160,11 @@
     ]
   },
   "first_prompt": "Run the ai-video-shot-plan autopilot. My video idea is: <idea>. I will tell you my tool, price per clip and budget.",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
+    "make-an-animated-series",
     "idea-to-short-video",
     "idea-to-explainer-video",
     "launch-video"
@@ -212,6 +213,12 @@
       "check": "captions.srt cues are numbered in order, do not overlap, and the last ends no later than the requested length.",
       "how_to_check": "Read the cue numbers and times.",
       "kind": "format"
+    },
+    {
+      "id": "do-not-show",
+      "check": "Every '## Shot' block in prompts.md has a 'Do not show:' line.",
+      "how_to_check": "Count grep -c '^## Shot' and grep -c 'Do not show:' in prompts.md; the numbers match.",
+      "kind": "count"
     }
   ],
   "connections": []

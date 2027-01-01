@@ -24,6 +24,7 @@ Every check must hold before the job counts as done:
 - `prices-come-from-you`: Every price or credit figure per clip in budget.md equals the cost_per_clip the person gave. Check it by: Compare the cost-per-try column with the cost_per_clip input.
 - `test-status-honest`: test-log.md starts with 'TEST: run' (with what the person reported) or 'TEST: not run' (with no result described). Check it by: Run head -n 1 test-log.md and read the rest against the person's messages.
 - `captions-valid`: captions.srt cues are numbered in order, do not overlap, and the last ends no later than the requested length. Check it by: Read the cue numbers and times.
+- `do-not-show`: Every '## Shot' block in prompts.md has a 'Do not show:' line. Check it by: Count grep -c '^## Shot' and grep -c 'Do not show:' in prompts.md; the numbers match.
 
 ## Try it
 

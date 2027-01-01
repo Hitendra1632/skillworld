@@ -11149,6 +11149,98 @@
     "Cancel what I don't use",
     "So you stop paying before it renews."
    ]
+  },
+  "make-an-animated-series": {
+   "card": "Make an animated series",
+   "pic": "video",
+   "questions": [
+    [
+     "idea",
+     "What is the story, in one line?"
+    ],
+    [
+     "series_bible",
+     "Is this a later episode of a series you already started?"
+    ],
+    [
+     "shape",
+     "Tall for a phone, or wide for YouTube?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "story"
+     ],
+     "Writes a short story and waits for your yes"
+    ],
+    [
+     [
+      "bible",
+      "beats"
+     ],
+     "Fixes how everyone looks and times every moment"
+    ],
+    [
+     [
+      "prompts",
+      "budget"
+     ],
+     "Writes the words for your video app and shows the price"
+    ],
+    [
+     [
+      "pictures",
+      "clips"
+     ],
+     "Makes the pictures and clips, if you connect a video app and say yes"
+    ],
+    [
+     [
+      "join",
+      "share"
+     ],
+     "Joins and checks the film, and writes the post"
+    ]
+   ],
+   "checks": [
+    [
+     "story-ends-open",
+     "Does the story end on a question?"
+    ],
+    [
+     "beats-add-up",
+     "Does every second have its moment?"
+    ],
+    [
+     "spend-approved",
+     "Did it spend only what you agreed to?"
+    ]
+   ],
+   "gets": [
+    [
+     "story.md",
+     "page",
+     "The story of episode 1"
+    ],
+    [
+     "series-bible.md",
+     "list",
+     "How everyone and everything looks"
+    ],
+    [
+     "prompts.md",
+     "talk",
+     "Words for your video app"
+    ],
+    [
+     "post.md",
+     "post",
+     "Text to post with it"
+    ]
+   ],
+   "next": null,
+   "asks_first": true
   }
  },
  "goals": {

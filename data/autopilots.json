@@ -543,10 +543,11 @@
    "edit-plan.md"
   ],
   "first_prompt": "Run the ai-video-shot-plan autopilot. My video idea is: <idea>. I will tell you my tool, price per clip and budget.",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "category": "write-and-publish",
   "difficulty": "starter",
   "related": [
+   "make-an-animated-series",
    "idea-to-short-video",
    "idea-to-explainer-video",
    "launch-video"
@@ -595,6 +596,12 @@
     "check": "captions.srt cues are numbered in order, do not overlap, and the last ends no later than the requested length.",
     "how_to_check": "Read the cue numbers and times.",
     "kind": "format"
+   },
+   {
+    "id": "do-not-show",
+    "check": "Every '## Shot' block in prompts.md has a 'Do not show:' line.",
+    "how_to_check": "Count grep -c '^## Shot' and grep -c 'Do not show:' in prompts.md; the numbers match.",
+    "kind": "count"
    }
   ],
   "judge": "autopilot-judge",
@@ -613,7 +620,7 @@
     ],
     "produces": "shot-list.md",
     "checkpoint": true,
-    "how": "shot-list.md: table of shot, seconds, what happens, camera, what must stay the same, and 'source' (generate, your own footage, still picture, or text card). Seconds add up to the length. No shot is longer than the clip limit given (8 seconds if unknown, marked [to confirm]). Put readable words, logos and exact product details in text cards or real photos, not in generated clips. Never ask for a real person's likeness without their consent. Show it and pause.",
+    "how": "shot-list.md: table of shot, seconds, what happens, camera, what must stay the same, props (exact count of each and where it is in this shot), and 'source' (generate, your own footage, still picture, or text card). Seconds add up to the length. No shot is longer than the clip limit given (if they named their tool but not its limit, ask them to read it from the tool; 8 seconds only if still unknown, marked [to confirm]). Put readable words, logos and exact product details in text cards or real photos, not in generated clips. Never ask for a real person's likeness without their consent. Show it and pause.",
     "model_tier": "standard",
     "plain": "Breaking your idea into short shots"
    },
@@ -628,7 +635,7 @@
     ],
     "produces": "prompts.md",
     "checkpoint": false,
-    "how": "One '## Shot N' block per 'generate' row: subject, action, camera, style and light, in one paragraph, plus which reference picture to attach. Repeat the fixed description of each character or product word for word in every block. Do not claim a prompt will give the same face or object each time.",
+    "how": "One '## Shot N' block per 'generate' row: subject, action, camera, style and light, in one paragraph; the feeling at the start and at the end; a 'Where things are:' line (left, right, near, far, and the count of each prop from shot-list.md); which reference picture to attach and what it fixes (a character sheet fixes looks, not poses; a place picture fixes the layout and is not the first frame); and a 'Do not show:' line (extra people, second copies of props, readable text, logos). Repeat the fixed description of each character or product word for word in every block. Do not claim a prompt will give the same face or object each time.",
     "model_tier": "standard",
     "plain": "Writing instructions for each shot to be made"
    },
@@ -702,10 +709,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/autopilots/ai-video-shot-plan.zip",
-  "bytes": 151276,
-  "sha256": "0c9b432f8dd00c4a90783973fd23bac7d040a22507c1b9aa13f7aa51d83a8b43",
+  "bytes": 152127,
+  "sha256": "80f51be273999196362a454b060f99d40b221f675be9a840cb7e95748ce2f900",
   "conductor_zip": "dist/autopilots/conductors/autopilot-ai-video-shot-plan.zip",
-  "conductor_sha256": "eeadb10b534726330a4f338412bef880ee1bb2fbec0a148bc9f6d3389206f485",
+  "conductor_sha256": "a96c5ccb38a136ff6a5d3792610134e89819a23ee9d0791c9d42a8e51289509e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ai-video-shot-plan.zip"
  },
  {
@@ -13720,6 +13727,7 @@
   "category": "write-and-publish",
   "difficulty": "standard",
   "related": [
+   "make-an-animated-series",
    "idea-to-explainer-video",
    "ai-video-shot-plan",
    "long-video-to-shorts",
@@ -16587,6 +16595,297 @@
   "conductor_zip": "dist/autopilots/conductors/autopilot-make-a-documentary.zip",
   "conductor_sha256": "328c4202d12684d64da97a715925486ba9eab93abd0ae8d85cd00605c7088743",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-a-documentary.zip"
+ },
+ {
+  "slug": "make-an-animated-series",
+  "title": "Make an animated series from one idea",
+  "one_liner": "Start with one line and get episode 1 of an animated story about a minute long, with a plan that helps keep characters the same and an ending that leads to episode 2.",
+  "audience": "creator",
+  "time_estimate": "45 min, plus waiting for the clips",
+  "needs": [
+   "nothing to get the story, the shot plan and the prompts",
+   "to make the film: a paid plan with an AI video service that can connect to this app, for example Runway; the clips use your own credits"
+  ],
+  "inputs": [
+   {
+    "name": "idea",
+    "ask": "What is the story, in one line? Example: \"a shy lighthouse robot hides a lost whale from a storm\". For a later episode, tell me what should happen next.",
+    "required": true
+   },
+   {
+    "name": "series_bible",
+    "ask": "Is this a later episode of a series you already started here? If so, attach its series-bible.md and character pictures. Say skip for a new series.",
+    "required": false
+   },
+   {
+    "name": "shape",
+    "ask": "Tall for Reels and Shorts, or wide for YouTube? Say skip and I will make it tall.",
+    "required": false
+   },
+   {
+    "name": "budget",
+    "ask": "What is the most credits you want to spend on this episode? Say skip and I will show you the price before anything is made.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "story.md",
+   "series-bible.md",
+   "beats.md",
+   "prompts.md",
+   "budget.md",
+   "pictures.md",
+   "clips.md",
+   "episode-check.md",
+   "post.md"
+  ],
+  "first_prompt": "Run the make-an-animated-series autopilot. My idea is: <one line>.",
+  "version": "1.0.0",
+  "category": "write-and-publish",
+  "difficulty": "standard",
+  "related": [
+   "ai-video-shot-plan",
+   "idea-to-short-video",
+   "make-a-documentary"
+  ],
+  "featured": false,
+  "next": [],
+  "added": "2027-01-01",
+  "done_when": [
+   {
+    "id": "story-ends-open",
+    "check": "story.md has 4 to 6 numbered lines and the last one leaves a question open for the next episode.",
+    "how_to_check": "count the numbered lines and read the last one",
+    "kind": "count"
+   },
+   {
+    "id": "bible-complete",
+    "check": "series-bible.md has Characters, Place, Props and Look sections, and every prop has an exact count.",
+    "how_to_check": "grep the four headings and read the Props section",
+    "kind": "content"
+   },
+   {
+    "id": "beats-add-up",
+    "check": "In each part of beats.md the beats have no gaps or overlaps, and no part is longer than the clip limit written in the file.",
+    "how_to_check": "compare each end time with the next start time and each part total with the limit",
+    "kind": "count"
+   },
+   {
+    "id": "prompts-match-beats",
+    "check": "prompts.md has one Video prompt per part, each holds every beat id of that part, and each has a Do not show section.",
+    "how_to_check": "count the '## Video prompt' blocks and grep the beat ids against beats.md",
+    "kind": "match"
+   },
+   {
+    "id": "spend-approved",
+    "check": "budget.md starts with MODE and shows a total (or [to confirm] when the price is unknown and MODE is plan only), and the credits listed in clips.md and pictures.md are not above what the person agreed to.",
+    "how_to_check": "add the credits used and compare with the approved total; with 'plan only' check that no credits were used",
+    "kind": "match"
+   },
+   {
+    "id": "film-plays",
+    "check": "episode.mp4 plays, has a sound track and is within 2 seconds of the parts added together, or episode-check.md starts with 'FILM: not joined' or 'FILM: not made'.",
+    "how_to_check": "ffprobe for length and audio stream; otherwise head -n 1 episode-check.md",
+    "kind": "media"
+   },
+   {
+    "id": "every-beat-checked",
+    "check": "episode-check.md has one row for every beat with pass or what is off, or it starts with 'FILM: not made'.",
+    "how_to_check": "count the rows and compare with the beats in beats.md",
+    "kind": "count"
+   },
+   {
+    "id": "post-ready",
+    "check": "post.md has a caption, a Next episode line and an AI label line, and makes no claim about views or income.",
+    "how_to_check": "read post.md",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [
+   {
+    "id": "runway",
+    "name": "Runway",
+    "kind": "connector",
+    "unlocks": "Makes the character pictures and the clips here, with your own Runway credits.",
+    "required": false,
+    "without_it": "You still get the story, the shot plan and prompts to paste into any AI video app.",
+    "access": "read-write",
+    "writes": [
+     "Makes pictures and clips with your credits, only after you say yes to the price."
+    ],
+    "detect": {
+     "tool_patterns": [
+      "runway"
+     ],
+     "commands": [],
+     "env": []
+    },
+    "how_to_connect": {
+     "claude_ai": "Customize \u2192 Connectors \u2192 Add custom connector. Name it Runway, use the address https://mcp.runwayml.com/mcp, then Connect and sign in. Not the one called Runway Dev.",
+     "claude_code": "Run `claude mcp add --transport http runway https://mcp.runwayml.com/mcp`, then `/mcp` to sign in.",
+     "codex": "Run `codex mcp add runway --url https://mcp.runwayml.com/mcp`.",
+     "gemini_cli": "Run `gemini mcp add --transport http runway https://mcp.runwayml.com/mcp`.",
+     "chatgpt": "If Runway is listed in your ChatGPT apps or connectors, connect it there and sign in. If not, paste the prompts into Runway yourself."
+    },
+    "privacy": "Runway gets the prompts and the pictures you approve. Every paid clip needs your yes first."
+   }
+  ],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "story",
+    "skill": "video",
+    "goal": "Turn the line into a short episode that ends on a question.",
+    "takes": [
+     "idea",
+     "series_bible"
+    ],
+    "produces": "story.md",
+    "checkpoint": true,
+    "how": "A title, then 4 to 6 numbered lines. Two to four characters, each with one thing people remember. The danger or problem is visible in the first shot. Each line causes the next. Somebody is misjudged, in danger or has to choose, so viewers worry about them. The last line is an open question for the next episode. No spoken words unless asked. Original characters only: nothing that copies a known film, studio, show or character. Then check it against these rules and fix it before showing it. Nothing is generated until the person approves the story.",
+    "model_tier": "deep",
+    "plain": "Writing the story"
+   },
+   {
+    "id": "bible",
+    "skill": "video",
+    "goal": "Write down everything that must stay the same in every shot and every episode.",
+    "takes": [
+     "story.md",
+     "series_bible"
+    ],
+    "produces": "series-bible.md",
+    "checkpoint": false,
+    "how": "Sections: Characters (name, size against the others, body, colours, one mark that gives them away, how they move, feeling at the start and end of the episode), Place (what is left, right, behind; how wide; where the light comes from and what it can reach; what is left and right when seen from the other side), Props (exact count of each, where each one is, and the beat where it moves or disappears), Look (one paragraph, no artist or studio names), Story so far. For a later episode, copy Characters, Place and Look word for word and add only what is new.",
+    "model_tier": "standard",
+    "plain": "Fixing how everyone and everything looks"
+   },
+   {
+    "id": "beats",
+    "skill": "video",
+    "goal": "Break the episode into timed beats, in parts no longer than one clip can be.",
+    "takes": [
+     "story.md",
+     "series-bible.md"
+    ],
+    "produces": "beats.md",
+    "checkpoint": true,
+    "how": "One '## Part N' per clip. Under it a table: beat (B1, B2...), start, end, shot size and angle, what happens, what the viewer feels. Beats last 1 to 3 seconds and have no gaps or overlaps. Each part is no longer than the clip limit of the service in use (read it from the service or ask the person; if unknown use 8 seconds and mark it [to confirm]); write it on line 1 as 'Clip limit: N seconds'. Parts add up to 50 to 65 seconds. End each part on a clear picture and start the next from the same positions. Track every prop and where each character is from beat to beat: nobody jumps to a new place, and every light has a source.",
+    "model_tier": "deep",
+    "plain": "Timing every moment"
+   },
+   {
+    "id": "prompts",
+    "skill": "video",
+    "goal": "Write the picture prompts and one video prompt per part.",
+    "takes": [
+     "series-bible.md",
+     "beats.md",
+     "shape"
+    ],
+    "produces": "prompts.md",
+    "checkpoint": false,
+    "how": "Picture prompts first: one character sheet each (front, side, back, three faces, close details, plain background) and one picture of the empty place. Then one '## Video prompt N' per part with these headings in this order: References (what each picture fixes; sheets fix looks only, never show a sheet; the place picture is not a first frame), Story in one line, Identity lock (feelings in order, per character), Style, World and space (numbered facts on left and right, sizes, distances; name each beat seen from another side and what is left and right in it), Beats (copied from beats.md), Sound, End frame, Do not show (extra characters, second copies of props, text, logos). Use the same words for a character every time. Stay under the prompt limit of the service, or write it as [to confirm]. Do not promise a perfect match.",
+    "model_tier": "standard",
+    "plain": "Writing the instructions for the pictures and clips"
+   },
+   {
+    "id": "budget",
+    "skill": "video",
+    "goal": "Show the full price and get a yes before anything is made.",
+    "takes": [
+     "prompts.md",
+     "beats.md",
+     "budget"
+    ],
+    "produces": "budget.md",
+    "checkpoint": true,
+    "how": "Line 1 is 'MODE: make' or 'MODE: plan only'. Use 'plan only' when no video service is connected, the plan does not allow it, or the person says no; then the pictures and clips steps only write how to do it by hand. Read live prices from the connected service, or ask the person to copy them; never quote a price from memory. If a price is unknown write [to confirm] in its place, count the tries, and stay on 'plan only'. Table: item, count, price each, subtotal, then 'Total for one try:', 'Total with one redo of each part:' and 'Credits you have:'. Start with the lowest size the person would accept. If the total is above the budget or the credits they have, offer a shorter episode or a cheaper model. Ask for a yes to the total for one try. A redo always needs a new yes.",
+    "model_tier": "standard",
+    "plain": "Working out the cost"
+   },
+   {
+    "id": "pictures",
+    "skill": "video",
+    "goal": "Make the character sheets and the empty place, and check each one.",
+    "takes": [
+     "budget.md",
+     "prompts.md"
+    ],
+    "produces": "pictures.md",
+    "checkpoint": true,
+    "how": "Only if MODE is make and the person said yes. Make one picture per character and one of the place, then look at each: right number of legs, eyes and tails, the mark that gives them away is there, no text except panel labels, same look across all of them. Redo a bad one once, within the approved total. pictures.md lists each picture, its file or task id, pass or what is off. Show them all and wait. Do not make clips with a character the person has not approved. If MODE is plan only, line 1 is 'PICTURES: not made'.",
+    "model_tier": "standard",
+    "plain": "Making the character pictures",
+    "needs": [
+     "vision"
+    ]
+   },
+   {
+    "id": "clips",
+    "skill": "video",
+    "goal": "Make each part once, in order.",
+    "takes": [
+     "budget.md",
+     "pictures.md",
+     "prompts.md"
+    ],
+    "produces": "clips.md",
+    "checkpoint": true,
+    "how": "Only if MODE is make. Make part 1, save it and show it before paying for part 2. Attach the character sheets and the place picture as references. A slow job is still running: never send it again. clips.md lists part, file, length, credits used, status. If a part comes back wrong, say what is wrong and offer a trim first, then a redo with its price, and wait for a yes. If the service refuses a clip, say so and do not try to get round its rules. If MODE is plan only, line 1 is 'CLIPS: not made'.",
+    "model_tier": "standard",
+    "plain": "Making the clips",
+    "needs": [
+     "vision"
+    ]
+   },
+   {
+    "id": "join",
+    "skill": "video",
+    "goal": "Join the parts into one film and check it.",
+    "takes": [
+     "clips.md",
+     "beats.md",
+     "series-bible.md"
+    ],
+    "produces": "episode-check.md",
+    "checkpoint": false,
+    "how": "If this app can run ffmpeg, join the parts in order into episode.mp4 with sound, and keep the originals. If it cannot, line 1 is 'FILM: not joined', give the steps for a free editor and check the parts one by one. Take one frame per beat and compare it with the series bible: right character, right count of props, right side of the screen, no extra limbs, no text. episode-check.md: length, size, sound yes or no, a table of beat and pass or what is off, and the three fixes that matter most. Say that sound was not listened to. If there are no clips, line 1 is 'FILM: not made' and the file explains how to join them later.",
+    "model_tier": "standard",
+    "plain": "Joining and checking the film",
+    "needs": [
+     "vision"
+    ]
+   },
+   {
+    "id": "share",
+    "skill": "social",
+    "goal": "Write the post and set up the next episode.",
+    "takes": [
+     "story.md",
+     "episode-check.md"
+    ],
+    "produces": "post.md",
+    "checkpoint": false,
+    "how": "A cover line, a caption of 2 to 4 sentences that asks the viewer what should happen next, up to 5 hashtags, a 'Next episode' line in one sentence, and an 'AI label' line telling the person to turn on the AI label where the platform asks for it. Do not claim views or income. Nothing is posted.",
+    "model_tier": "fast",
+    "plain": "Writing the post and the next episode idea"
+   }
+  ],
+  "skills": [
+   "video",
+   "social"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/make-an-animated-series.zip",
+  "bytes": 183588,
+  "sha256": "999f91163b1e64cf4e2507a233bde25c0cd549549da51350f958bd06f0bab2d8",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-make-an-animated-series.zip",
+  "conductor_sha256": "fbb399f3bbcb8e6f4a7e36c151b4f1397d63a000898b409a22d268796318b630",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/make-an-animated-series.zip"
  },
  {
   "slug": "make-slow-queries-fast",

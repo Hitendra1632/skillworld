@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01 Animated series
+
+- New job: make an animated series. One line becomes a story, a list of how everyone looks, timed moments and prompts for a film of about a minute that leads to the next episode.
+- It can make the pictures and clips if you connect an AI video service, such as Runway. You see the price first, one yes pays for one try, and part 1 is shown before part 2 is paid for. Without a video service you still get the whole plan.
+- Tested as a plan only. No clip has been made with it yet, so it helps keep characters the same but does not promise it.
+- Plan AI video clips now counts every prop, says where things are, and lists what must not appear in each shot.
+
 ## 2027-01-01 Your whole company
 
 - New: look after my whole company. Twenty jobs in six departments, each with its own rhythm. You set up three first, the ones that hurt most.

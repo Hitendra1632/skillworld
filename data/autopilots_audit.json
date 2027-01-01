@@ -1,7 +1,7 @@
 {
- "autopilots": 130,
+ "autopilots": 131,
  "errors": 0,
- "warnings": 329,
+ "warnings": 340,
  "findings": [
   {
    "level": "WARN",
@@ -62,6 +62,18 @@
    "autopilot": "ai-video-shot-plan",
    "code": "long-how",
    "message": "step budget: how-note is 136 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ai-video-shot-plan",
+   "code": "long-how",
+   "message": "step prompts: how-note is 115 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "ai-video-shot-plan",
+   "code": "long-how",
+   "message": "step shots: how-note is 109 words (over 80)"
   },
   {
    "level": "WARN",
@@ -1064,6 +1076,60 @@
    "autopilot": "make-a-documentary",
    "code": "long-how",
    "message": "step research: how-note is 123 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-an-animated-series",
+   "code": "long-how",
+   "message": "step beats: how-note is 127 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-an-animated-series",
+   "code": "long-how",
+   "message": "step bible: how-note is 102 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-an-animated-series",
+   "code": "long-how",
+   "message": "step budget: how-note is 150 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-an-animated-series",
+   "code": "long-how",
+   "message": "step clips: how-note is 100 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-an-animated-series",
+   "code": "long-how",
+   "message": "step join: how-note is 121 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-an-animated-series",
+   "code": "long-how",
+   "message": "step pictures: how-note is 101 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-an-animated-series",
+   "code": "long-how",
+   "message": "step prompts: how-note is 143 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-an-animated-series",
+   "code": "long-how",
+   "message": "step story: how-note is 97 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "make-an-animated-series",
+   "code": "range",
+   "message": "done_when 'story-ends-open' requires 4 to 6; no input ask or how-note says what happens outside it"
   },
   {
    "level": "WARN",
