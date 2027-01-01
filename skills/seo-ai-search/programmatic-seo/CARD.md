@@ -6,7 +6,7 @@
 - **You get:** A page-template plan and checks for quality.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 93.8/100
+- **Score:** 93.9/100
 
 **Try this in Claude:**
 

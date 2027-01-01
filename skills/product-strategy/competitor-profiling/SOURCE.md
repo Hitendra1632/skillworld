@@ -4,10 +4,10 @@ Vendored by skillworld from **[coreyhaines31/marketingskills](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **89.8** | 18.8/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 5/5 |
+| **89.9** | 18.9/25 | 10.0/10 | 15/15 | 26.0/30 | 15/15 | 5/5 |
 
 Rank 8 in Product & Business. Beat 1 similar skill(s).
 
 Also considered:
 
-- competitors (coreyhaines31/marketingskills) — 88.8
+- competitors (coreyhaines31/marketingskills) — 88.9

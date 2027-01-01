@@ -6,7 +6,7 @@
 - **You get:** Clear guidance on sample size, duration or whether a result is real.
 - **Needs:** nothing
 - **Level:** intermediate
-- **Score:** 93.8/100
+- **Score:** 93.9/100
 
 **Try this in Claude:**
 

@@ -6,7 +6,7 @@
 - **You get:** Sales collateral ready to use.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 89.8/100
+- **Score:** 89.9/100
 
 **Try this in Claude:**
 

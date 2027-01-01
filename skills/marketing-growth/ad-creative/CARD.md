@@ -6,7 +6,7 @@
 - **You get:** A set of ad headlines and text variations with test ideas.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 89.8/100
+- **Score:** 89.9/100
 
 **Try this in Claude:**
 

@@ -4,7 +4,7 @@ Vendored by skillworld from **[coreyhaines31/marketingskills](https://github.com
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **88.8** | 18.8/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 5/5 |
+| **88.9** | 18.9/25 | 10.0/10 | 15/15 | 25.0/30 | 15/15 | 5/5 |
 
 Rank 13 in SEO & AI Search. Beat 3 similar skill(s).
 

@@ -6,7 +6,7 @@
 - **You get:** An email sequence with timing, subject lines and copy.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 87.8/100
+- **Score:** 87.9/100
 
 **Try this in Claude:**
 
