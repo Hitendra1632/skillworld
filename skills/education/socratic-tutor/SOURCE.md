@@ -4,6 +4,6 @@ Vendored by skillworld from **[janestreet/agent_skills](https://github.com/janes
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **73.7** | 16.7/25 | 9.5/10 | 15/15 | 15.4/30 | 15/15 | 2/5 |
+| **73.6** | 16.8/25 | 9.5/10 | 15/15 | 15.4/30 | 15/15 | 2/5 |
 
 Rank 13 in Education & Teaching. Beat 0 similar skill(s).
