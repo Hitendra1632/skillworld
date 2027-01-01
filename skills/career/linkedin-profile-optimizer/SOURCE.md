@@ -6,4 +6,4 @@ Vendored by skillworld from **[Paramchoudhary/ResumeSkills](https://github.com/P
 |---|---|---|---|---|---|---|
 | **69.0** | 11.2/25 | 4.8/10 | 11/15 | 25.0/30 | 15/15 | 2/5 |
 
-Rank 10 in Career & Hiring. Beat 0 similar skill(s).
+Rank 11 in Career & Hiring. Beat 0 similar skill(s).

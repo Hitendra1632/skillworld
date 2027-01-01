@@ -6,4 +6,4 @@ Vendored by skillworld from **[ArsenOria/tau-job-research-skills](https://github
 |---|---|---|---|---|---|---|
 | **64.7** | 0.5/25 | 9.0/10 | 15/15 | 23.2/30 | 15/15 | 2/5 |
 
-Rank 27 in Career & Hiring. Beat 0 similar skill(s).
+Rank 28 in Career & Hiring. Beat 0 similar skill(s).

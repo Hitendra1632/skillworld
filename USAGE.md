@@ -53,7 +53,6 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | Asset | Last 7 days | Last 30 days | All time |
 |---|---:|---:|---:|
 | humanizer.zip | 2 | 2 | 2 |
-| asd-ste100.zip | 0 | 0 | 2 |
 | audit-xls.zip | 0 | 0 | 2 |
 | k12-lesson-plan-creation.zip | 0 | 0 | 2 |
 | ab-testing.zip | 1 | 1 | 1 |
@@ -62,6 +61,7 @@ Counts are totals reported by GitHub for each file. No individual is tracked, an
 | aeon.zip | 1 | 1 | 1 |
 | agent-development.zip | 1 | 1 | 1 |
 | ai-behavior-trees-utility-ai.zip | 1 | 1 | 1 |
+| ai-seo.zip | 1 | 1 | 1 |
 
 ## Connecting your tools (optional)
 
