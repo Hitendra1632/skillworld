@@ -155,7 +155,9 @@ def goal_row(f, g, root="", rest=False, attr="", level="h3", title=""):
     stages = {x["id"]: x for x in f["stages"]}
     assert [x["id"] for x in g["steps"]] == list(stages), f"{f['slug']}: the wording does not follow the goal's own steps"
     lis = "".join(f'<li><span>{"<i class=d></i>" if stages[x["id"]].get("gate") else ""}{E(x["name"])}{"<span class=vh>, then you decide</span>" if stages[x["id"]].get("gate") else ""}</span></li>' for x in g["steps"]).replace("<i class=d>", '<i class="d">').replace("<span class=vh>", '<span class="vh">')
-    return (f'<div class="goalrow{" rest" if rest else ""}"{attr}><div><{level}><a href="{root}workflows/{f["slug"]}/">{E(title or g["title"])}</a> <span>{E(minutes(f["duration"]))}</span></{level}><p class="quiet">{E(g["line"])}</p><ol class="steps">{lis}</ol></div>'
+    deps = f.get("departments")   # a company map: its departments, side by side, not 22 steps in a row
+    if deps: lis = "".join(f'<li><span>{E(d["name"])} ({len(d["jobs"])})</span></li>' for d in deps)
+    return (f'<div class="goalrow{" rest" if rest else ""}"{attr}><div><{level}><a href="{root}workflows/{f["slug"]}/">{E(title or g["title"])}</a> <span>{E(minutes(f["duration"]))}</span></{level}><p class="quiet">{E(g["line"])}</p><ol class="steps{" dept" if deps else ""}">{lis}</ol></div>'
             f'<button type="button" class="b line js-only" data-goal="{f["slug"]}">Copy the words to start</button></div>')
 
 

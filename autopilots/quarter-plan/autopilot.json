@@ -1,0 +1,200 @@
+{
+  "slug": "quarter-plan",
+  "title": "Plan the next three months",
+  "one_liner": "Turn a pile of goals into at most three priorities, each with a number, an owner and a date, and a list of what to stop.",
+  "audience": "founder",
+  "time_estimate": "45 min",
+  "needs": [
+    "nothing"
+  ],
+  "inputs": [
+    {
+      "name": "goals",
+      "ask": "What do you want to get done in the next three months? Everything on your mind, rough is fine.",
+      "required": true
+    },
+    {
+      "name": "now",
+      "ask": "Where are you now? A few real numbers and what went well or badly in the last three months.",
+      "required": true
+    },
+    {
+      "name": "team",
+      "ask": "Who is there to do the work, and roughly how many hours a week can each give? Say if it is just you.",
+      "required": true
+    },
+    {
+      "name": "dates",
+      "ask": "When does the three months start, and which dates are fixed already? Say skip to start next Monday.",
+      "required": false
+    },
+    {
+      "name": "busy_with",
+      "ask": "What takes your time now that you could stop or do less of? Say skip if unsure.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "where-we-are.md",
+    "priorities.md",
+    "stop-doing.md",
+    "quarter-plan.csv",
+    "team-note.md"
+  ],
+  "steps": [
+    {
+      "id": "now",
+      "skill": "ceo-advisor",
+      "goal": "Set out where the company is and what it has to work with.",
+      "takes": [
+        "goals",
+        "now",
+        "team",
+        "dates",
+        "busy_with"
+      ],
+      "produces": "where-we-are.md",
+      "checkpoint": true,
+      "how": "One pass, no interview. Headings: Goals you named, Where you are, Hours you have, Fixed dates, Clashes, Still to ask. Number every goal G1, G2 in the person's words; drop none. Only their numbers, each with its date; missing: [ADD]. Hours: add up what the team can give in 13 weeks, less fixed work they named. Clashes: goals that need the same person or pull against each other. Give no opinion on which goal is best yet. Pause; if they correct a fact, change every earlier file it affects too.",
+      "model_tier": "standard",
+      "plain": "Setting out where you are"
+    },
+    {
+      "id": "priorities",
+      "skill": "ceo-advisor",
+      "goal": "Choose at most three priorities.",
+      "takes": [
+        "where-we-are.md"
+      ],
+      "produces": "priorities.md",
+      "checkpoint": true,
+      "how": "Suggest one to three priorities, never more; asked for five: say why three, and ask which two wait. For each: the goal numbers it serves, one number to move (from [now] to [target], and how it is measured), one owner who is a person on the team, an end date inside the three months, the hours it needs, and the first sign it is going wrong. A target the person did not give is a suggestion: mark [your call] and ask. No starting number: the first task is to measure it. Hours over what they have: say so and cut. Every other goal goes under 'Not now', with its number. The person decides; write their choice. Pause; if they correct a fact, change every earlier file it affects too.",
+      "model_tier": "standard",
+      "plain": "Choosing at most three priorities"
+    },
+    {
+      "id": "stop",
+      "skill": "doc-coauthoring",
+      "goal": "Agree what to stop.",
+      "takes": [
+        "where-we-are.md",
+        "priorities.md"
+      ],
+      "produces": "stop-doing.md",
+      "checkpoint": true,
+      "how": "One pass. Table: what, who does it now, hours a week it frees, what could go wrong, stop or do less, from when. Only things the person named, or goals under 'Not now' that somebody already works on. At least one line must be agreed; they say nothing can stop: show the hours needed next to the hours there are. Hours missing: ask which priority should wait, and write that as the line. None missing: ask for one goal under 'Not now' that nobody will touch before the end date, and write that; nothing there either: ask for one thing they will say no to until the end date. Work the law, safety or a signed contract needs is never on the list: [check]. Stopping a person's job or a contract is their own decision: name it as a question only. Pause.",
+      "model_tier": "standard",
+      "plain": "Agreeing what to stop"
+    },
+    {
+      "id": "plan",
+      "skill": "planning-and-task-breakdown",
+      "goal": "Spread the work over 13 weeks.",
+      "takes": [
+        "priorities.md",
+        "stop-doing.md",
+        "where-we-are.md"
+      ],
+      "produces": "quarter-plan.csv",
+      "checkpoint": false,
+      "how": "No code tasks. Columns: week (1 to 13), week_starting, priority (P1), task, owner, hours, done_when, needs_first. Two to six tasks for each priority, the first in week 1 or 2, and a check-in row for week 5 and week 9. Add up hours per owner per week with code; over what they gave: move work later and say so, never drop it silently. Nothing in a fixed busy week they named. Owners only from the team.",
+      "model_tier": "standard",
+      "plain": "Spreading the work over 13 weeks"
+    },
+    {
+      "id": "note",
+      "skill": "copywriting",
+      "goal": "Write one page for the team.",
+      "takes": [
+        "priorities.md",
+        "stop-doing.md",
+        "quarter-plan.csv"
+      ],
+      "produces": "team-note.md",
+      "checkpoint": false,
+      "how": "Under 250 words, plain. What we do and why, in one line for each priority with its number, owner and date; what we stop; what waits; when we look at it again (week 5 and week 9). 'Draft, not sent' at the top. No slogans, no promise about pay, jobs or results. Just one person: write it as a page to keep.",
+      "model_tier": "fast",
+      "plain": "Writing one page for the team"
+    }
+  ],
+  "fallbacks": {
+    "now": [
+      "doc-coauthoring"
+    ],
+    "priorities": [
+      "doc-coauthoring"
+    ],
+    "stop": [
+      "copywriting"
+    ],
+    "plan": [
+      "xlsx"
+    ],
+    "note": [
+      "doc-coauthoring"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All five output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "three-at-most",
+      "check": "priorities.md has one to three priorities, and no more in any other file.",
+      "how_to_check": "Count the priorities in each file.",
+      "kind": "count"
+    },
+    {
+      "id": "each-has-four",
+      "check": "Each priority has a number with a start and a target (or [ADD] and a task to measure it), one named owner from the team, and an end date inside the three months.",
+      "how_to_check": "Read each priority; compare the owner with the team answer and the date with the quarter.",
+      "kind": "content"
+    },
+    {
+      "id": "no-goal-lost",
+      "check": "Every goal G1, G2 in where-we-are.md is in a priority or under 'Not now'.",
+      "how_to_check": "Compare the numbers.",
+      "kind": "match"
+    },
+    {
+      "id": "one-thing-stopped",
+      "check": "stop-doing.md has at least one line the person agreed to, and every line is something they named.",
+      "how_to_check": "Compare each line with their answers.",
+      "kind": "match"
+    },
+    {
+      "id": "hours-fit",
+      "check": "For every owner and week, the hours in quarter-plan.csv are no more than the person said they can give, or the file says where it is over.",
+      "how_to_check": "Add up with code.",
+      "kind": "count"
+    },
+    {
+      "id": "numbers-theirs",
+      "check": "Every number about the company is from the person, worked out from theirs, or marked [your call] or [ADD].",
+      "how_to_check": "Trace each number.",
+      "kind": "match"
+    }
+  ],
+  "first_prompt": "Run the quarter-plan autopilot. My goals for the next three months are: <everything on my mind>.",
+  "version": "1.0.0",
+  "category": "start-and-validate",
+  "difficulty": "standard",
+  "featured": false,
+  "added": "2027-01-01",
+  "related": [
+    "weekly-business-report",
+    "plan-my-week",
+    "investor-update"
+  ],
+  "next": [
+    {
+      "autopilot": "plan-my-week",
+      "why": "Turn week one of the plan into your own week.",
+      "feeds": {}
+    }
+  ],
+  "connections": []
+}

@@ -14,8 +14,8 @@ Saved by the workflow after every stage. On a new session, read this file first 
 ## Stages
 - [ ] get-found-locally: Be found nearby
 - [ ] answer-new-leads: Answer new calls (repeats daily)
-- [ ] quote-a-job: Price the job (repeats per-slice)
-- [ ] job-day-pack: Get ready for the job (repeats per-slice)
+- [ ] quote-a-job: Price the job (repeats for each new one)
+- [ ] job-day-pack: Get ready for the job (repeats for each new one)
 - [ ] chase-unpaid-invoices: Get paid (repeats weekly)
 - [ ] reviews-to-fixes: Learn from reviews (repeats monthly)
 

@@ -10738,6 +10738,417 @@
     "Sort receipts",
     "So this month's costs are in one sheet."
    ]
+  },
+  "quarter-plan": {
+   "card": "Plan the next three months",
+   "pic": "compass",
+   "ask": "Help me plan the next three months",
+   "questions": [
+    [
+     "goals",
+     "What do you want to get done?"
+    ],
+    [
+     "now",
+     "Where are you now?"
+    ],
+    [
+     "team",
+     "Who can do the work, and for how many hours?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "now"
+     ],
+     "Sets out where you are"
+    ],
+    [
+     [
+      "priorities"
+     ],
+     "Chooses at most three priorities"
+    ],
+    [
+     [
+      "stop"
+     ],
+     "Agrees what to stop"
+    ],
+    [
+     [
+      "plan",
+      "note"
+     ],
+     "Spreads the work over 13 weeks, and writes a page for the team"
+    ]
+   ],
+   "checks": [
+    [
+     "three-at-most",
+     "Are there three priorities at most?"
+    ],
+    [
+     "one-thing-stopped",
+     "Is there something you stop doing?"
+    ],
+    [
+     "hours-fit",
+     "Does the work fit the hours you have?"
+    ]
+   ],
+   "gets": [
+    [
+     "priorities.md",
+     "check",
+     "Your priorities, each with a number and a date"
+    ],
+    [
+     "stop-doing.md",
+     "list",
+     "What you stop"
+    ],
+    [
+     "quarter-plan.csv",
+     "cal",
+     "Who does what, week by week"
+    ],
+    [
+     "team-note.md",
+     "letter",
+     "A page for your team"
+    ]
+   ],
+   "next": [
+    "plan-my-week",
+    "Plan my week",
+    "So week one really starts."
+   ]
+  },
+  "project-status-desk": {
+   "card": "Check every project",
+   "pic": "ticks",
+   "ask": "Help me see where my projects stand",
+   "questions": [
+    [
+     "projects",
+     "Which projects do you have, and when are they due?"
+    ],
+    [
+     "updates",
+     "What is the latest news?"
+    ],
+    [
+     "today",
+     "What is today's date?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "list"
+     ],
+     "Lists every project"
+    ],
+    [
+     [
+      "status"
+     ],
+     "Works out what is late"
+    ],
+    [
+     [
+      "team"
+     ],
+     "Says who has to do what"
+    ],
+    [
+     [
+      "clients"
+     ],
+     "Writes an honest update for each client"
+    ]
+   ],
+   "checks": [
+    [
+     "every-project",
+     "Is every project on the list?"
+    ],
+    [
+     "late-from-dates",
+     "Is “late” worked out from the dates?"
+    ],
+    [
+     "bad-news-first",
+     "Is bad news said first?"
+    ]
+   ],
+   "gets": [
+    [
+     "status.csv",
+     "sheet",
+     "What is late, and who is waiting"
+    ],
+    [
+     "team-list.md",
+     "list",
+     "What to do today"
+    ],
+    [
+     "client-updates.md",
+     "letter",
+     "An update for each client"
+    ]
+   ],
+   "next": [
+    "client-results-report",
+    "Report results to a client",
+    "So the client sees what was done."
+   ]
+  },
+  "bills-to-approve": {
+   "card": "Check bills before I pay",
+   "pic": "shield",
+   "ask": "Help me check bills before I pay them",
+   "questions": [
+    [
+     "bills",
+     "Can you attach the bills?"
+    ],
+    [
+     "known",
+     "What do you usually pay these suppliers?"
+    ],
+    [
+     "today",
+     "What is today's date?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "read"
+     ],
+     "Writes down every bill"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Looks for doubles and new bank details"
+    ],
+    [
+     [
+      "queue"
+     ],
+     "Makes one list for your yes or no"
+    ],
+    [
+     [
+      "note"
+     ],
+     "Notes what you decided"
+    ]
+   ],
+   "checks": [
+    [
+     "each-bill-once",
+     "Is every bill there once?"
+    ],
+    [
+     "bank-flagged",
+     "Are new bank details flagged?"
+    ],
+    [
+     "nothing-paid",
+     "Is nothing paid without you?"
+    ]
+   ],
+   "gets": [
+    [
+     "approval-queue.csv",
+     "sheet",
+     "Every bill, ready for your yes or no"
+    ],
+    [
+     "bill-checks.csv",
+     "check",
+     "What looked wrong"
+    ],
+    [
+     "payment-note.md",
+     "doc",
+     "What to pay, and what to ask"
+    ]
+   ],
+   "next": [
+    "cash-forecast",
+    "See my cash ahead",
+    "So you know the money is there."
+   ]
+  },
+  "cash-forecast": {
+   "card": "See my cash ahead",
+   "pic": "coins",
+   "ask": "Help me see my cash for the next 13 weeks",
+   "questions": [
+    [
+     "cash",
+     "How much is in the bank today?"
+    ],
+    [
+     "coming_in",
+     "What money do you expect?"
+    ],
+    [
+     "going_out",
+     "What do you have to pay?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "lines"
+     ],
+     "Lists what comes in and goes out"
+    ],
+    [
+     [
+      "model"
+     ],
+     "Builds a sheet for 13 weeks"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Checks the sums another way"
+    ],
+    [
+     [
+      "read"
+     ],
+     "Says what it means"
+    ]
+   ],
+   "checks": [
+    [
+     "opening-matches",
+     "Does it start from your real balance?"
+    ],
+    [
+     "guesses-labelled",
+     "Is every guess marked as a guess?"
+    ],
+    [
+     "closings-match",
+     "Do the sums come out the same twice?"
+    ]
+   ],
+   "gets": [
+    [
+     "cash-note.md",
+     "doc",
+     "The tightest week, in plain words"
+    ],
+    [
+     "cash-forecast.xlsx",
+     "sheet",
+     "The 13 weeks, with live sums"
+    ],
+    [
+     "cash-lines.csv",
+     "list",
+     "What comes in and goes out"
+    ]
+   ],
+   "next": [
+    "chase-unpaid-invoices",
+    "Get paid",
+    "So the money you count on comes in."
+   ]
+  },
+  "deadline-watch": {
+   "card": "Never miss a deadline",
+   "pic": "calendar",
+   "ask": "Help me find every deadline in my papers",
+   "questions": [
+    [
+     "documents",
+     "Can you attach your contracts and papers?"
+    ],
+    [
+     "today",
+     "What is today's date?"
+    ],
+    [
+     "known",
+     "Do you know dates that are in no paper?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "find"
+     ],
+     "Finds every date, with its page"
+    ],
+    [
+     [
+      "work-out"
+     ],
+     "Works out the day to act"
+    ],
+    [
+     [
+      "list"
+     ],
+     "Writes the list for 90 days"
+    ],
+    [
+     [
+      "reminders"
+     ],
+     "Makes reminders for your calendar"
+    ]
+   ],
+   "checks": [
+    [
+     "quotes-real",
+     "Is every date really in the paper?"
+    ],
+    [
+     "unclear-marked",
+     "Are unclear dates marked?"
+    ],
+    [
+     "passed-shown",
+     "Are missed dates at the top?"
+    ]
+   ],
+   "gets": [
+    [
+     "next-90-days.md",
+     "list",
+     "What to do in the next 90 days"
+    ],
+    [
+     "deadlines.csv",
+     "sheet",
+     "Every deadline, with its page"
+    ],
+    [
+     "reminders.csv",
+     "cal",
+     "Reminders for your calendar"
+    ]
+   ],
+   "next": [
+    "cancel-unused-subscriptions",
+    "Cancel what I don't use",
+    "So you stop paying before it renews."
+   ]
   }
  },
  "goals": {
@@ -12128,6 +12539,167 @@
      "Rent in: 12,350 pounds. Costs: 1,904. Two repairs are still open."
     ]
    }
+  },
+  "run-my-company": {
+   "title": "Look after my whole company",
+   "heading": "Your whole company on one page each morning",
+   "line": "Twenty jobs in six departments. You start with the three that hurt most.",
+   "steps": [
+    {
+     "id": "set-up",
+     "name": "Choose three jobs",
+     "pic": "ticks",
+     "what": "Writes down the facts about your company once, and sets up the three jobs that hurt most.",
+     "hands": "the facts every job needs"
+    },
+    {
+     "id": "morning-brief",
+     "name": "Read the morning page",
+     "pic": "calendar",
+     "what": "One page with everything that waits for your yes, most urgent first. It changes nothing.",
+     "hands": "what to do next"
+    },
+    {
+     "id": "weekly-business-report",
+     "name": "Read the week",
+     "pic": "scales",
+     "what": "One page on what changed and what to do next.",
+     "hands": "the week's numbers"
+    },
+    {
+     "id": "quarter-plan",
+     "name": "Plan the quarter",
+     "pic": "compass",
+     "what": "At most three priorities, and a list of what to stop.",
+     "hands": "the priorities"
+    },
+    {
+     "id": "investor-update",
+     "name": "Update investors",
+     "pic": "growth",
+     "what": "An honest update with your real numbers.",
+     "hands": ""
+    },
+    {
+     "id": "content-week",
+     "name": "Write the week",
+     "pic": "post",
+     "what": "An article, posts and a newsletter.",
+     "hands": ""
+    },
+    {
+     "id": "audit-my-ads",
+     "name": "Check the ads",
+     "pic": "coins",
+     "what": "Shows where the money goes and what is wasted.",
+     "hands": ""
+    },
+    {
+     "id": "prospect-list-to-first-meetings",
+     "name": "Find new customers",
+     "pic": "people",
+     "what": "A short list, and emails to send.",
+     "hands": "people who answered"
+    },
+    {
+     "id": "answer-new-leads",
+     "name": "Answer new questions",
+     "pic": "speech",
+     "what": "Writes a reply to everyone who asks.",
+     "hands": "who wants an offer"
+    },
+    {
+     "id": "win-a-client",
+     "name": "Make an offer",
+     "pic": "sign",
+     "what": "Writes an offer in plain words, at your price.",
+     "hands": "the offer"
+    },
+    {
+     "id": "client-onboarding-pack",
+     "name": "Welcome a client",
+     "pic": "mail",
+     "what": "Lists what was agreed, and plans the first 30 days.",
+     "hands": "what was promised"
+    },
+    {
+     "id": "project-status-desk",
+     "name": "Check every project",
+     "pic": "ticks",
+     "what": "Shows what is late and who is waiting for whom.",
+     "hands": "what is late"
+    },
+    {
+     "id": "customer-support-desk",
+     "name": "Answer customers",
+     "pic": "phone",
+     "what": "Urgent ones first, with a reply ready.",
+     "hands": "what people complain about"
+    },
+    {
+     "id": "reviews-to-fixes",
+     "name": "Learn from reviews",
+     "pic": "star",
+     "what": "Finds what people complain about, and what to fix first.",
+     "hands": ""
+    },
+    {
+     "id": "win-back-churned-customers",
+     "name": "Win customers back",
+     "pic": "loop",
+     "what": "Why people left, and honest messages to them.",
+     "hands": ""
+    },
+    {
+     "id": "chase-unpaid-invoices",
+     "name": "Get paid",
+     "pic": "paid",
+     "what": "Calm reminders for late bills.",
+     "hands": "who still owes you"
+    },
+    {
+     "id": "bills-to-approve",
+     "name": "Check the bills",
+     "pic": "shield",
+     "what": "Finds doubles and new bank details before you pay.",
+     "hands": "what has to be paid"
+    },
+    {
+     "id": "cash-forecast",
+     "name": "Look at the cash ahead",
+     "pic": "coins",
+     "what": "Week by week, and which week is tightest.",
+     "hands": "the tightest week"
+    },
+    {
+     "id": "month-end-close-pack",
+     "name": "Close the month",
+     "pic": "sheet",
+     "what": "Packs the month for your accountant.",
+     "hands": ""
+    },
+    {
+     "id": "hire-someone",
+     "name": "Hire someone",
+     "pic": "case",
+     "what": "A clear job ad and fair questions. You decide.",
+     "hands": "the job"
+    },
+    {
+     "id": "new-hire-onboarding",
+     "name": "Welcome a colleague",
+     "pic": "cap",
+     "what": "A plan for the first 30 days.",
+     "hands": ""
+    },
+    {
+     "id": "deadline-watch",
+     "name": "Watch the deadlines",
+     "pic": "calendar",
+     "what": "Every end date and notice date, with its page.",
+     "hands": ""
+    }
+   ]
   }
  },
  "_search": "Words people type that the jobs do not use themselves. 'means' is only used by the search box when the strict match finds nothing; 'also' are extra phrases for one job.",
@@ -12227,7 +12799,8 @@
    ],
    "plan-my-week": [
     "get organised",
-    "too much to do"
+    "too much to do",
+    "plan my week"
    ],
    "dispute-a-bill": [
     "wrong bill",
@@ -12309,6 +12882,42 @@
     "mum",
     "grandparent",
     "dementia"
+   ],
+   "cash-forecast": [
+    "run out of money",
+    "cash flow"
+   ],
+   "bills-to-approve": [
+    "supplier bills",
+    "is this bill fake"
+   ],
+   "quarter-plan": [
+    "plan the quarter",
+    "plan next quarter"
+   ],
+   "project-status-desk": [
+    "projects are late"
+   ],
+   "deadline-watch": [
+    "contract ends",
+    "notice period"
+   ],
+   "repair-request-to-fix": [
+    "broken boiler",
+    "tenant repair"
+   ],
+   "rent-and-renewals": [
+    "who paid rent",
+    "late rent"
+   ],
+   "front-desk-day": [
+    "booking messages"
+   ],
+   "shortlist-candidates": [
+    "compare cvs"
+   ],
+   "month-end-close-pack": [
+    "month end"
    ]
   }
  }

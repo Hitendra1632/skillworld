@@ -139,7 +139,9 @@
               "daily",
               "weekly",
               "monthly",
-              "per-slice"
+              "quarterly",
+              "per-slice",
+              "when-needed"
             ]
           },
           "saves": {
@@ -200,6 +202,36 @@
         "minLength": 20
       },
       "description": "Optional. Extra rules for this workflow, added after the standard ones."
+    },
+    "departments": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Optional. A company map: the jobs are not one line but departments, each job with its own rhythm. Stages that are in no department (set-up, morning-brief) come first. The conductor then lists the jobs, and JOBS.md beside it holds each job's full instructions.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "jobs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 3
+          },
+          "jobs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
     }
   }
 }

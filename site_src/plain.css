@@ -123,3 +123,5 @@ pre.try{overflow-wrap:anywhere}
 .vid h2{font-size:22px;margin:12px 0 2px}.vid p{margin:0 0 6px}.vid .kind{color:var(--mut);font-size:16px}
 .vid summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.vid li{overflow-wrap:anywhere}
 @media(max-width:640px){.samples{padding-left:20px;padding-right:20px}}
+.goalrow .steps.dept{gap:8px}.goalrow .steps.dept li+li:before{content:none}.dep{margin-top:44px}.dep h2{margin:0 0 6px}
+.depmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px 40px;margin-top:22px}.depmap h3{margin:0 0 4px}.depmap ul{list-style:none;margin:0;padding:0}.depmap li{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;border-top:1px solid var(--line)}.depmap li a{display:inline-flex;align-items:center;min-height:44px}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-01 Your whole company
+
+- New: look after my whole company. Twenty jobs in six departments, each with its own rhythm. You set up three first, the ones that hurt most.
+- Each day starts with one page that says what needs your yes, most urgent first. It changes nothing, and nothing starts by itself.
+- Five new jobs: plan the next three months, check every project, check bills before you pay, see your cash for 13 weeks, and never miss a deadline.
+- The facts about your company are written down once. Every job reads them, and they change only after your yes.
+- It also works in a chat that cannot save files: you get your progress to keep and paste into the next chat.
+
 ## 2027-01-01
 
 - 2 new skills found upstream

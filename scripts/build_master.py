@@ -14,6 +14,7 @@ import glob, os, sys, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import build_portable as BP  # noqa: E402
+from orchestrations import REPEATS  # noqa: E402
 
 RAW = "https://raw.githubusercontent.com/Hitendra1632/skillworld/main/"
 SITE = "https://hitendra1632.github.io/skillworld/"
@@ -43,14 +44,18 @@ def catalogue(jobs, width):
 
 def flow_file(f):
     """A workflow is several jobs in a row: the file names them in order and says where to stop."""
+    dep = {d["jobs"][0]: d["name"] for d in f.get("departments", [])}   # a company map: jobs in departments, not in a row
+    order = ("Do the first two stages, then only the jobs the person chose, each in its own rhythm. Every job comes back to the morning brief. This is a map, not a list to work through: never start all of them. For the job you are about to do, get its file"
+             if dep else "Do the stages in order. For each job named in a stage, get its file")
     lines = [f"# skillworld job: {f['title']}", "", f"Workflow `{f['slug']}`, version {f['version']}.", "",
-             f"{f['one_liner']} This is several jobs in a row ({f['duration']}).", "",
-             "Do the stages in order. For each job named in a stage, get its file the same way you got this one (`jobs/<name>.md`) and follow it.",
+             f"{f['one_liner']} {'This is a company map' if dep else 'This is several jobs in a row'} ({f['duration']}).", "",
+             order + " the same way you got this one (`jobs/<name>.md`) and follow it.",
              "Reuse earlier answers and results, never ask twice, and never invent what is missing. Where a stage says STOP, ask and wait; after the other stages, show the result and carry on only when the person says so.",
-             "A plan or a draft is not proof that something was done. If the chat ends, the person says which stage they reached.", "",
+             "A plan or a draft is not proof that something was done. " + ("Ask for today's date. After every stage update STATE.md: which jobs are set up, last done, next due, what waits for a yes, and every open item (injury, danger or a legal threat first) until the person says it is handled. If you cannot save files, show company.md, setup.md and STATE.md in the chat after set-up and at the end of each visit, and say: keep these and paste them into a new chat. In a new chat without them, ask for them; never guess what is due; if they are lost, start with set-up again. 'Newest folder' then means the latest result in this chat or what the person pasted." if dep else "If the chat ends, the person says which stage they reached."), "",
              *(["RULES", *[f"- {BP.neutral(r.replace('**', '').replace(' in STATE.md', ''))}" for r in f["rules"]], ""] if f.get("rules") else []), "STAGES"]
     for n, st in enumerate(f["stages"], 1):
-        head = f"{n}. {st['title']}." + (f" Repeats {'for each new one' if st['repeat'] == 'per-slice' else st['repeat']}." if st.get("repeat") else "")
+        if st["id"] in dep: lines += ["", f"DEPARTMENT: {dep[st['id']]}"]
+        head = f"{n}. {st['title']}." + (f" Repeats {REPEATS[st['repeat']]}." if st.get("repeat") else "")
         lines.append(" ".join([head, BP.neutral(st.get("goal") or "")]).rstrip())
         for x in st.get("run", []):
             what = f"job `{x['autopilot']}`" if x.get("autopilot") else f"single skill `{x['skill']}` (find it in `jobs/skills.md`)"

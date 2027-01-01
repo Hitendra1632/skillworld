@@ -1,0 +1,5 @@
+id,supplier,amount,due,days_left,flags,who_may_approve,decision,decided_by,called
+B02,Oakway Rent,1150.00,2027-01-05,-1,bank details changed; due date passed,the owner,hold,the owner,"""I called Oakway on the old number. They never changed banks."" [to confirm: whom and when]"
+B03,Cleanco,145.00,2027-01-14,8,"amount differs from usual by 10.00; wrong sum: lines 135.00, bill 145.00",Sam or the owner,,,
+B01,Brightline Print,255.00,2027-01-16,10,,Sam or the owner,"yes: ""Yes to all of them, just pay them."" (covers only this bill: no flag)",the owner,
+B04,Northwind Energy,412.60,2027-01-20,14,amount differs from usual by 202.60,the owner,,,

@@ -1,7 +1,7 @@
 {
- "autopilots": 125,
+ "autopilots": 130,
  "errors": 0,
- "warnings": 306,
+ "warnings": 329,
  "findings": [
   {
    "level": "WARN",
@@ -155,6 +155,36 @@
   },
   {
    "level": "WARN",
+   "autopilot": "bills-to-approve",
+   "code": "long-how",
+   "message": "step check: how-note is 119 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "bills-to-approve",
+   "code": "long-how",
+   "message": "step note: how-note is 86 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "bills-to-approve",
+   "code": "long-how",
+   "message": "step queue: how-note is 153 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "bills-to-approve",
+   "code": "long-how",
+   "message": "step read: how-note is 123 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "bills-to-approve",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "brand-kit",
    "code": "long-how",
    "message": "step banner: how-note is 144 words (over 80)"
@@ -260,6 +290,36 @@
    "autopilot": "case-study-from-transcript",
    "code": "long-how",
    "message": "step posts: how-note is 108 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cash-forecast",
+   "code": "long-how",
+   "message": "step check: how-note is 98 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cash-forecast",
+   "code": "long-how",
+   "message": "step lines: how-note is 129 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cash-forecast",
+   "code": "long-how",
+   "message": "step model: how-note is 103 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cash-forecast",
+   "code": "long-how",
+   "message": "step read: how-note is 118 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "cash-forecast",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -482,6 +542,36 @@
    "autopilot": "data-to-board-deck",
    "code": "long-how",
    "message": "step deck: how-note is 98 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "deadline-watch",
+   "code": "long-how",
+   "message": "step find: how-note is 164 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "deadline-watch",
+   "code": "long-how",
+   "message": "step list: how-note is 95 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "deadline-watch",
+   "code": "long-how",
+   "message": "step reminders: how-note is 86 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "deadline-watch",
+   "code": "long-how",
+   "message": "step work-out: how-note is 108 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "deadline-watch",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -1313,6 +1403,30 @@
   },
   {
    "level": "WARN",
+   "autopilot": "project-status-desk",
+   "code": "long-how",
+   "message": "step clients: how-note is 118 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "project-status-desk",
+   "code": "long-how",
+   "message": "step list: how-note is 96 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "project-status-desk",
+   "code": "long-how",
+   "message": "step status: how-note is 119 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "project-status-desk",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "prospect-list-to-first-meetings",
    "code": "long-how",
    "message": "step emails: how-note is 92 words (over 80)"
@@ -1328,6 +1442,30 @@
    "autopilot": "prospect-list-to-first-meetings",
    "code": "long-how",
    "message": "step meetings: how-note is 96 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "quarter-plan",
+   "code": "long-how",
+   "message": "step now: how-note is 90 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "quarter-plan",
+   "code": "long-how",
+   "message": "step priorities: how-note is 129 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "quarter-plan",
+   "code": "long-how",
+   "message": "step stop: how-note is 142 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "quarter-plan",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",

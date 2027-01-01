@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/"
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 FIXED = (2020, 1, 1, 0, 0, 0)
-SENSITIVE_AUTOPILOTS = {"win-a-client", "investor-update", "nda-and-contract-starter", "month-end-close-pack", "rent-and-renewals"}
+SENSITIVE_AUTOPILOTS = {"win-a-client", "investor-update", "nda-and-contract-starter", "month-end-close-pack", "rent-and-renewals", "cash-forecast", "deadline-watch"}
 
 STATE_TMPL = """# STATE: {title}
 
@@ -127,7 +127,7 @@ def judge_line(o, s):
 def mermaid(o):
     L = ["```mermaid", "flowchart TD"]
     for s in o["stages"]:
-        tag = " (repeats " + s["repeat"] + ")" if s.get("repeat") else ""
+        tag = " (repeats " + REPEATS[s["repeat"]] + ")" if s.get("repeat") else ""
         L.append(f'  {s["id"].replace("-", "_")}["{s["title"]}{tag}"]')
     nxt, _ = reach(o["stages"])
     for s in o["stages"]:
@@ -136,7 +136,7 @@ def mermaid(o):
             for lab, t in s["gate"]["options"].items(): L.append(f'  {a} -->|{lab}| {"END_" if t=="END" else t.replace("-", "_")}')
         else:
             for t in nxt[s["id"]]: L.append(f'  {a} --> {"END_" if t=="END" else t.replace("-", "_")}')
-        if s.get("repeat"): L.append(f"  {a} -.->|{s['repeat']}| {a}")
+        if s.get("repeat"): L.append(f"  {a} -.->|{REPEATS[s['repeat']]}| {a}")
     L.append('  END_(["Done"])'); L.append("```")
     return "\n".join(L)
 
@@ -145,14 +145,17 @@ def item_line(it, rmap):
     if "autopilot" in it:
         r = rmap[it["autopilot"]]
         return f"run the **{r['title']}** autopilot (skill `autopilot-{r['slug']}`)" + (f". {it['how']}" if it.get("how") else "")
-    return f"use the `{it['skill']}` skill" + (f". {it['goal'] if it.get('goal') else ''}" if it.get("goal") else "") + (f" {it['how']}" if it.get("how") else "")
+    return f"use the `{it['skill']}` skill" + (f". {it['goal'] if it.get('goal') else ''}" if it.get("goal") else "") + ((" " if it.get("goal") else ". ") + it["how"] if it.get("how") else "")
+
+
+REPEATS = {"daily": "daily", "weekly": "weekly", "monthly": "monthly", "quarterly": "quarterly", "per-slice": "for each new one", "when-needed": "when needed"}   # a stage's rhythm, in words
 
 
 LONG = 6   # more stages than this: what is the same for every stage is said once, in the rules, so the conductor stays under its size cap
 
 
 def conductor(o, rmap, names):
-    stg = []; long_ = len(o["stages"]) > LONG or bool(o.get("company"))
+    stg = []; long_ = len(o["stages"]) > LONG or bool(o.get("company")); deps = o.get("departments") or []
     for n, s in enumerate(o["stages"], 1):
         par = " These items are independent: run them side by side with subagents if this tool has them, otherwise one after another." if s.get("parallel") and len(s["run"]) > 1 else ""
         rep = f" **Repeating stage ({s['repeat']}).** After the first run, say how to repeat it (see Repeating stages), then continue to the next stage." if s.get("repeat") else ""
@@ -163,13 +166,17 @@ def conductor(o, rmap, names):
         if long_:
             opts = (s.get("gate") or {}).get("options") or {}; ids = [x["id"] for x in o["stages"]] + ["END", "END"]
             usual = opts == ({"continue": ids[n], "revise": s["id"], "skip the next one": ids[n + 1]} if n < len(o["stages"]) else {"done": "END", "revise": s["id"]})
-            if rep: rep = f" Repeats {'for each new one' if s['repeat'] == 'per-slice' else s['repeat']}."
-            if gate and usual: gate = f' **Gate (after the judge has checked the stage):** ask "{s["gate"]["ask"]}"'
+            if rep: rep = f" Repeats {REPEATS[s['repeat']]}."
+            if gate and (usual or deps): gate = f' **Gate (after the judge has checked the stage):** ask "{s["gate"]["ask"]}"'
             checks = "standard" if not s.get("done_when") else judge_line(o, s).split(": ", 1)[1]
             stg.append(f"{n}. **{s['id']}: {s['title']}.**{rep} {s.get('goal', '')}{par}\n   " + "\n   ".join(f"- {item_line(it, rmap)}" if "skill" in it or it.get("how") else f"- autopilot `autopilot-{it['autopilot']}`" for it in s["run"])
                        + f". Save: {', '.join(s.get('saves', [])) or 'the results'}. **Judge checks**: {checks}.\n  {gate}{nx}")
             continue
         stg.append(f"{n}. **{s['id']}: {s['title']}.** {s.get('goal', '')}{par}\n   " + "\n   ".join(f"- {item_line(it, rmap)}" for it in s["run"]) + f"\n   Save: {', '.join(s.get('saves', [])) or 'the results'} into `./{o['slug']}/{s['id']}/` (for a repeating or looping stage, `{s['id']}-<run number>/`)." + f"\n   {judge_line(o, s)}" + (f"\n  {rep}{gate}" if rep or gate else "") + nx)
+    if deps:   # a company map: the conductor lists the jobs, JOBS.md holds each job's full block
+        blocks = dict(zip([s["id"] for s in o["stages"]], stg)); by = {s["id"]: s for s in o["stages"]}; held = {j for d in deps for j in d["jobs"]}
+        stg = [blocks[s["id"]] for s in o["stages"] if s["id"] not in held] + [""] + [
+            f"**{d['name']}:** " + "; ".join(f"`{j}` {by[j]['title'][0].lower() + by[j]['title'][1:]} ({REPEATS[by[j]['repeat']]})" for j in d["jobs"]) + ".\n" for d in deps]
     asks = "\n".join(f"- `{i['name']}`: \"{i['ask']}\"" + ("" if i["required"] else " (optional)") for i in o["inputs"])
     desc = (f"{o['one_liner']} Use when someone describes this whole goal ({o['title'].lower()}) or says 'run the {o['slug']} workflow'. "
             f"Runs {len(o['stages'])} stages over {o['duration']}, saves progress in STATE.md and stops at every decision.")[:900]
@@ -180,14 +187,19 @@ def conductor(o, rmap, names):
     more = list(o.get("rules", []))
     if long_:
         more.append("**The same at every stage.** Repeating or looping stages save into `<stage-id>-<run number>/`. Where a goal names a stage's folder, use the run for the same job or client, and say which. Judge checks 'standard' means: `files-saved`, every saved file exists and is not empty (wc -c); `<autopilot>-passed`, its autopilot-run.json, copied into the stage folder, says PASS. At a gate, wait for the answer: continue is the next stage, revise is this one again, skip the next one jumps over it, done ends.")
+    if deps: more[-1] = ("**The same for every job.** Before a job, open `JOBS.md` beside this file and read that job's part: what feeds it, what it saves, its checks and its gate. Each time a job is done it saves into `<stage-id>-<run number>/`. "
+                         "Judge checks 'standard' means: `files-saved`, every saved file exists and is not empty (wc -c); `<autopilot>-passed`, its autopilot-run.json, copied into that folder, says PASS. At a gate, wait for the answer: done goes back to the morning brief, change it is this job again. "
+                         "Then write in STATE.md: last done, next due (last done plus the rhythm; 'when needed' is never due), and what waits for a yes. Keep open items from earlier times, with their folder, until the person says they are handled.")
     sens = sens.rstrip("\n") + "".join(f"\n{n_rule + k}. {r}" for k, r in enumerate(more, 1)) + ("\n" if sens.endswith("\n") and not more else "")
-    the_map = mermaid(o) if not long_ else " → ".join(s["title"] for s in o["stages"]) + ". `MAP.md` has the drawing."
+    the_map = mermaid(o) if not long_ else f"{len(deps)} departments around one morning brief. Every job comes back to it. `MAP.md` has the drawing." if deps else " → ".join(s["title"] for s in o["stages"]) + ". `MAP.md` has the drawing."
     union = {c["id"]: c for s in o["stages"] for it in s["run"] if "autopilot" in it for c in rmap[it["autopilot"]].get("connections", [])}
     connect = ("## Step 0: connect once (optional)\n\n"
                f"Before collecting inputs, run the `{CONNECT}` skill **once** for every connection this workflow can use: "
-               + (", ".join(f"{c['name']} (`{i}`)" for i, c in union.items()) or "none")
+               + ("those listed by the jobs the person chose, and again when a job is added" if deps else ", ".join(f"{c['name']} (`{i}`)" for i, c in union.items()) or "none")
                + ". Each autopilot's own `SKILL.md` lists what each one unlocks and how to connect it. Write the answer (ids only) in `STATE.md`, pass it to every autopilot, and tell it not to ask again. "
                "Writes still need a yes each time.\n\n")
+    needs = ", ".join("`%s`" % n for n in names if not deps or n in (JUDGE, CONNECT) or not n.startswith("autopilot-")) + (", and `autopilot-<job>` for each job the person chose" if deps else "")
+    resume = "say what waits for a yes and what is due today, and offer the morning brief" if deps else f"offer to resume (\"You're at stage N of {len(o['stages'])}. Continue?\")"
     native = "**Step 0.5, your way of working:** follow each autopilot's step 0.5; `known_inputs` and `output_dir` carry across stages.\n\n"   # short on purpose: conductors have a size cap
     return f"""---
 name: flow-{o['slug']}
@@ -200,7 +212,7 @@ description: {desc}
 
 {connect}{native}## Rules
 
-1. **Start:** if `./{o['slug']}/STATE.md` exists, read it first and offer to resume ("You're at stage N of {len(o['stages'])}. Continue?"). Never rely on chat memory.
+1. **Start:** if `./{o['slug']}/STATE.md` exists, read it first and {resume}. Never rely on chat memory.
 2. Otherwise collect these in plain language, show the map below (stages, rough time, what they get) and wait for a yes:
 {asks}
 3. **Write the plan first:** after the yes, save `./{o['slug']}/STATE.md` (see `templates/STATE.md`): answers, and what each stage will make. After every stage add: done, decisions, files, what's next.
@@ -226,14 +238,38 @@ Explain the options and do nothing until they pick one: a scheduled task or recu
 
 ## Needs
 
-Skills and autopilots: {', '.join('`%s`' % n for n in names)}.
+Skills and autopilots: {needs}.
 
 Credits and licences: https://hitendra1632.github.io/skillworld/workflows/{o['slug']}/
 """
 
 
+def jobs_md(o, rmap):
+    """JOBS.md of a company map: one full block for each job, in the same words as a stage of any other workflow."""
+    by = {s["id"]: s for s in o["stages"]}; out = [f"# The jobs: {o['title']}", "", "Read only the part of the job you are about to do. The rules in `SKILL.md` hold for every one.", ""]
+    for d in o["departments"]:
+        out += [f"## {d['name']}", ""]
+        for j in d["jobs"]:
+            s = by[j]; g = s["gate"]
+            out += [f"**{j}: {s['title']}.** Repeats {REPEATS[s['repeat']]}. {s.get('goal', '')}", "   - " + "\n   - ".join(item_line(it, rmap) for it in s["run"]),
+                    f"   - Save: {', '.join(s['saves'])} into `./{o['slug']}/{j}-<run number>/`. **Judge checks**: " + ("standard." if not s.get("done_when") else judge_line(o, s).split(": ", 1)[1]),
+                    f"   - **Gate (after the judge has checked the stage):** ask \"{g['ask']}\"", ""]
+    return "\n".join(out)
+
+
+def departments_errors(o):
+    deps = o.get("departments")
+    if not deps: return []
+    ids = [s["id"] for s in o["stages"]]; held = [j for d in deps for j in d["jobs"]]; errs = []
+    if len(set(held)) != len(held): errs.append("a job is in two departments")
+    if [i for i in ids if i in held] != held: errs.append("the departments' jobs do not follow the order of the stages")
+    for s in o["stages"]:
+        if s["id"] in held and not (s.get("repeat") and s.get("gate") and s.get("saves")): errs.append(f"job {s['id']} needs a rhythm, a gate and saves")
+    return errs
+
+
 def readme(o, rmap):
-    rows = "\n".join(f"{n}. **{s['title']}**" + (f" (repeats {s['repeat']})" if s.get("repeat") else "") + ": " +
+    rows = "\n".join(f"{n}. **{s['title']}**" + (f" (repeats {REPEATS[s['repeat']]})" if s.get("repeat") else "") + ": " +
                      ", ".join((rmap[it['autopilot']]['title'] + " autopilot") if 'autopilot' in it else it['skill'] for it in s["run"]) for n, s in enumerate(o["stages"], 1))
     return f"# {o['title']}\n\n{o['one_liner']}\n\n**For:** {o['audience']} · **Time:** {o['duration']}\n\n## Stages\n\n{rows}\n\n## Try it\n\n> {o['first_prompt']}\n"
 
@@ -269,7 +305,7 @@ def main():
     for slug in sorted(d for d in os.listdir(base) if os.path.isfile(os.path.join(base, d, "orchestration.json"))):
         o = normalize(J(f"orchestrations/{slug}/orchestration.json"))
         errs = validate(o, schema, "workflow")
-        if not errs: errs = ([] if o["slug"] == slug else ["slug does not match folder"])
+        if not errs: errs = ([] if o["slug"] == slug else ["slug does not match folder"]) + departments_errors(o)
         if not errs:
             for st in o["stages"]:
                 if st.get("done_when"): errs += done_when_errors({"done_when": st["done_when"]}, f"stage {st['id']}", lo=1)
@@ -289,17 +325,22 @@ def main():
         cond_md, readme_md = conductor(o, rmap, names), readme(o, rmap)
         tm = STATE_TMPL.format(title=o["title"], slug=slug, version=o["version"], n=len(o["stages"]),
                                inputs="\n".join(f"- {i['name']}: " for i in o["inputs"]),
-                               stages="\n".join(f"- [ ] {s['id']}: {s['title']}" + (f" (repeats {s['repeat']})" if s.get("repeat") else "") for s in o["stages"]))
+                               stages="\n".join(f"- [ ] {s['id']}: {s['title']}" + (f" (repeats {REPEATS[s['repeat']]})" if s.get("repeat") else "") for s in o["stages"]))
         open(os.path.join(base, slug, "SKILL.md"), "w").write(cond_md)
         open(os.path.join(base, slug, "README.md"), "w").write(readme_md)
         open(os.path.join(base, slug, "MAP.md"), "w").write(f"# Map: {o['title']}\n\n{mermaid(o)}\n")
         os.makedirs(os.path.join(base, slug, "templates"), exist_ok=True)
+        if o.get("departments"):
+            by = {s["id"]: s for s in o["stages"]}
+            tm = tm.replace("## Decisions made at gates", "## Jobs\n| job | department | rhythm | set up | last done | next due | waits for |\n|---|---|---|---|---|---|---|\n"
+                            + "\n".join(f"| {j} | {d['name']} | {REPEATS[by[j]['repeat']]} | no | | | |" for d in o["departments"] for j in d["jobs"]) + "\n\n## Decisions made at gates", 1)
+            open(os.path.join(base, slug, "JOBS.md"), "w").write(jobs_md(o, rmap))
         open(os.path.join(base, slug, "templates", "STATE.md"), "w").write(tm)
         credits = "\n".join(f"- {n}: {skills[n]['repo']} ({skills[n]['license']})" for n in allskills)
         cpath = os.path.join(ROOT, "dist", "flows", "conductors", f"flow-{slug}.zip")
         with zipfile.ZipFile(cpath, "w", zipfile.ZIP_DEFLATED) as z:
             for nm, body in ((f"flow-{slug}/SKILL.md", cond_md), (f"flow-{slug}/README.md", readme_md), (f"flow-{slug}/MAP.md", f"# Map\n\n{mermaid(o)}\n"),
-                             (f"flow-{slug}/templates/STATE.md", tm),
+                             (f"flow-{slug}/templates/STATE.md", tm), *([(f"flow-{slug}/JOBS.md", jobs_md(o, rmap))] if o.get("departments") else []),
                              (f"flow-{slug}/SOURCE.md", f"# Workflow: {o['title']}\n\nA skillworld workflow (MIT). It runs these autopilots and skills, each by its own author and licence:\n\n{credits}\n")):
                 z.writestr(zipfile.ZipInfo(nm, FIXED), body)
         cb = open(cpath, "rb").read()
@@ -320,7 +361,7 @@ def main():
                 z.writestr(zipfile.ZipInfo(f"{slug}-workflow/{n}.zip", FIXED), open(os.path.join(ROOT, dl[n]["zip_file"]), "rb").read())
             z.writestr(zipfile.ZipInfo(f"{slug}-workflow/START-HERE.md", FIXED), "\n".join(md))
         ex = os.path.join(base, slug, "examples")
-        out.append({**{k: o[k] for k in ("slug", "title", "one_liner", "audience", "duration", "needs", "inputs", "first_prompt", "version")}, **{k: o[k] for k in ("company", "rules") if o.get(k)},
+        out.append({**{k: o[k] for k in ("slug", "title", "one_liner", "audience", "duration", "needs", "inputs", "first_prompt", "version")}, **{k: o[k] for k in ("company", "rules", "departments") if o.get(k)},
                     "stages": o["stages"], "autopilots": rs, "skills": allskills, "install_items": [f"autopilots/autopilot-{r}" for r in rs] + [f"autopilots/{JUDGE}", f"autopilots/{CONNECT}"] + allskills, "judge": JUDGE,
                     "has_example": os.path.isdir(ex) and bool(os.listdir(ex)),
                     "sensitive": any(r in SENSITIVE_AUTOPILOTS for r in rs) or "draft-nda" in allskills,

@@ -1,0 +1,659 @@
+{
+ "slug": "run-my-company",
+ "title": "Run my whole company",
+ "audience": "founder",
+ "duration": "An hour to set up, then a few minutes a day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Twenty jobs in six departments, from winning customers to getting paid. Start with the three that hurt most, and begin each day with one page that says what needs your yes.",
+ "inputs": [
+  {
+   "name": "company",
+   "ask": "What kind of company is it, what do you sell, and how many people work there?",
+   "required": true
+  },
+  {
+   "name": "hurts",
+   "ask": "What costs you the most time or worry right now? Name up to three things.",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the run-my-company workflow for: <what my company does, and what hurts most>",
+ "rules": [
+  "**Three first.** Never set up or start all 20. Set up the three the person chose; offer another only when they ask or say these work. A job that is not set up is not due.",
+  "**Company facts once.** Every job reads `set-up/company.md` and does not ask again for what is in it. A job finds something new or different: show the old and new line and change company.md only after a yes, with the date. Then name every unsent draft that still has the old fact and offer to correct it.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**Nothing runs by itself.** You work only when the person starts you, or on a schedule they set in their own AI app. Never say you will check, remind or send later.",
+  "**People.** Customer, candidate and staff details stay in this folder: never in issues, run logs or shared pages. Never score, rank or turn down a person. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+  "**Professionals decide.** An accountant checks and signs off the books. No tax, legal or financial advice."
+ ],
+ "departments": [
+  {
+   "id": "steer",
+   "name": "Steer",
+   "jobs": [
+    "weekly-business-report",
+    "quarter-plan",
+    "investor-update"
+   ]
+  },
+  {
+   "id": "win-customers",
+   "name": "Win customers",
+   "jobs": [
+    "content-week",
+    "audit-my-ads",
+    "prospect-list-to-first-meetings",
+    "answer-new-leads",
+    "win-a-client"
+   ]
+  },
+  {
+   "id": "look-after-customers",
+   "name": "Look after customers",
+   "jobs": [
+    "client-onboarding-pack",
+    "project-status-desk",
+    "customer-support-desk",
+    "reviews-to-fixes",
+    "win-back-churned-customers"
+   ]
+  },
+  {
+   "id": "money",
+   "name": "Money",
+   "jobs": [
+    "chase-unpaid-invoices",
+    "bills-to-approve",
+    "cash-forecast",
+    "month-end-close-pack"
+   ]
+  },
+  {
+   "id": "people",
+   "name": "People",
+   "jobs": [
+    "hire-someone",
+    "new-hire-onboarding"
+   ]
+  },
+  {
+   "id": "stay-out-of-trouble",
+   "name": "Stay out of trouble",
+   "jobs": [
+    "deadline-watch"
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "id": "set-up",
+   "title": "Set up the first three jobs",
+   "goal": "Find out what kind of company it is, write its facts once, and choose the three jobs that hurt most.",
+   "run": [
+    {
+     "skill": "doc-coauthoring",
+     "how": "One question at a time. Write company.md: Name, What we sell and for how much, Who buys, How we sound and sign, Team and who may decide what, Rules we never break, Still to ask. Only what the person says; no passwords, bank numbers or private facts about people. Then read out the 20 jobs by department, one line each, and ask which three hurt most. 'All of them': say three first, the rest when these work. Not sure: ask what kept them busy last week. Write setup.md: the three, each with its rhythm, first date and what to have ready; in STATE.md set each to 'yes' with next due = first date. A job added later: the same, one new line. A startup, agency, online shop, accounting firm, home services, clinic or salon, recruitment agency or property business also has its own line: say so once. Nothing runs by itself: the person comes back, or sets a schedule in their own AI app."
+    }
+   ],
+   "saves": [
+    "company.md",
+    "setup.md"
+   ],
+   "done_when": [
+    {
+     "id": "facts-approved",
+     "check": "company.md ends with 'Approved by' a name and a date the person gave, and every fact in it is from the person or under Still to ask.",
+     "how_to_check": "Read the last line; trace each fact.",
+     "kind": "content"
+    },
+    {
+     "id": "three-first",
+     "check": "setup.md names one to three jobs from the map at the first set-up, each with a rhythm, a first date and what to have ready; a job added later has the date the person asked for it.",
+     "how_to_check": "Count them and compare the names with the map.",
+     "kind": "count"
+    },
+    {
+     "id": "no-secrets",
+     "check": "company.md, setup.md and STATE.md have no password, full bank number or private fact about a person.",
+     "how_to_check": "Read the three; grep -nE '[0-9]{8,}'.",
+     "kind": "content"
+    }
+   ],
+   "gate": {
+    "ask": "Are these facts right, and are these the three to start with?",
+    "options": {
+     "continue": "morning-brief",
+     "revise": "set-up"
+    }
+   }
+  },
+  {
+   "id": "morning-brief",
+   "title": "Read the morning brief",
+   "goal": "List what waits for a yes, most urgent first, from what is already saved. It changes nothing.",
+   "run": [
+    {
+     "skill": "doc-coauthoring",
+     "how": "Read STATE.md, the newest folder of each job that is set up, and every older folder STATE.md still lists as waiting. Write brief.md, one page. Needs you now: danger, a legal threat, money about to leave, something promised for today. Waits for your yes: drafts not approved, empty decisions, [ADD], [CONFIRM] and [to confirm]. Due today: jobs whose next due date is today or past, from STATE.md. Coming up: the next seven days. Each line: what, since when, and the file it comes from. At most ten lines in the first two; then 'and N more' with the file. Nothing waits: say so. No names of customers, tenants or candidates: use their number in the file. Change no other file, do no job, send nothing. Jobs not set up: one last line, no pushing."
+    }
+   ],
+   "saves": [
+    "brief.md"
+   ],
+   "repeat": "daily",
+   "done_when": [
+    {
+     "id": "lines-sourced",
+     "check": "Every line in brief.md names a file that exists and says what the line says, or STATE.md.",
+     "how_to_check": "Open each file.",
+     "kind": "content"
+    },
+    {
+     "id": "nothing-changed",
+     "check": "No file but brief.md in this run's folder is newer than the start of the brief, and nothing is marked as approved, sent or paid by the brief.",
+     "how_to_check": "ls -lt on the workflow folder; compare STATE.md.",
+     "kind": "content"
+    },
+    {
+     "id": "urgent-first",
+     "check": "Everything about danger, legal threats, money about to leave or a promise for today is under Needs you now, above the rest.",
+     "how_to_check": "Read the newest files and compare.",
+     "kind": "content"
+    },
+    {
+     "id": "due-right",
+     "check": "Every job under Due today has a next due date of today or earlier in STATE.md, and none is missing.",
+     "how_to_check": "Compare the dates with code.",
+     "kind": "match"
+    }
+   ],
+   "gate": {
+    "ask": "Which one do you want to do now? You can also stop here.",
+    "options": {
+     "weekly-business-report": "weekly-business-report",
+     "quarter-plan": "quarter-plan",
+     "investor-update": "investor-update",
+     "content-week": "content-week",
+     "audit-my-ads": "audit-my-ads",
+     "prospect-list-to-first-meetings": "prospect-list-to-first-meetings",
+     "answer-new-leads": "answer-new-leads",
+     "win-a-client": "win-a-client",
+     "client-onboarding-pack": "client-onboarding-pack",
+     "project-status-desk": "project-status-desk",
+     "customer-support-desk": "customer-support-desk",
+     "reviews-to-fixes": "reviews-to-fixes",
+     "win-back-churned-customers": "win-back-churned-customers",
+     "chase-unpaid-invoices": "chase-unpaid-invoices",
+     "bills-to-approve": "bills-to-approve",
+     "cash-forecast": "cash-forecast",
+     "month-end-close-pack": "month-end-close-pack",
+     "hire-someone": "hire-someone",
+     "new-hire-onboarding": "new-hire-onboarding",
+     "deadline-watch": "deadline-watch",
+     "add another job": "set-up",
+     "stop": "END"
+    }
+   }
+  },
+  {
+   "id": "weekly-business-report",
+   "title": "Read the week",
+   "goal": "Read company.md first. Ask for this week's real numbers. Reader and targets come from company.md. Counts from other jobs are allowed, each with its file and dates; a draft or a plan is not a result.",
+   "run": [
+    {
+     "autopilot": "weekly-business-report"
+    }
+   ],
+   "saves": [
+    "numbers.csv",
+    "digest.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "weekly-business-report"
+    }
+   }
+  },
+  {
+   "id": "quarter-plan",
+   "title": "Plan the quarter",
+   "goal": "Read company.md first. Team comes from company.md, `now` from the newest digest.md files, each with its date. Ask for goals, dates and busy_with. After a yes, offer to add the priorities to company.md.",
+   "run": [
+    {
+     "autopilot": "quarter-plan"
+    }
+   ],
+   "saves": [
+    "priorities.md",
+    "stop-doing.md",
+    "quarter-plan.csv"
+   ],
+   "repeat": "quarterly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "quarter-plan"
+    }
+   }
+  },
+  {
+   "id": "investor-update",
+   "title": "Update investors",
+   "goal": "Read company.md first. Only if there are investors; else say it is not needed. Figures: the same month in numbers.csv, each checked by the person. Cash is the bank's figure, never the one from cash-forecast.",
+   "run": [
+    {
+     "autopilot": "investor-update"
+    }
+   ],
+   "saves": [
+    "metrics.md",
+    "investor-update.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "investor-update"
+    }
+   }
+  },
+  {
+   "id": "content-week",
+   "title": "Write the week's content",
+   "goal": "Read company.md first. Product, readers and tone come from company.md. Ask for the topic and your_facts. Nothing is posted.",
+   "run": [
+    {
+     "autopilot": "content-week"
+    }
+   ],
+   "saves": [
+    "article.md",
+    "social-posts.md",
+    "newsletter.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "content-week"
+    }
+   }
+  },
+  {
+   "id": "audit-my-ads",
+   "title": "Check the ads",
+   "goal": "Read company.md first. Needs a real export from the ad account; none: wait. Goal and margin come from company.md if they are there, else ask.",
+   "run": [
+    {
+     "autopilot": "audit-my-ads"
+    }
+   ],
+   "saves": [
+    "data-check.md",
+    "ads-audit.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "audit-my-ads"
+    }
+   }
+  },
+  {
+   "id": "prospect-list-to-first-meetings",
+   "title": "Find new customers",
+   "goal": "Read company.md first. what_you_sell and proof come from company.md. do_not_contact: everyone in earlier prospects.csv files, and customers the person names.",
+   "run": [
+    {
+     "autopilot": "prospect-list-to-first-meetings"
+    }
+   ],
+   "saves": [
+    "prospects.csv",
+    "email-drafts.md",
+    "meeting-plan.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "prospect-list-to-first-meetings"
+    }
+   }
+  },
+  {
+   "id": "answer-new-leads",
+   "title": "Answer new questions",
+   "goal": "Read company.md first. business and prices come from company.md. Ask for the new enquiries only. Somebody who wants an offer is named for win-a-client.",
+   "run": [
+    {
+     "autopilot": "answer-new-leads"
+    }
+   ],
+   "saves": [
+    "enquiries.csv",
+    "replies.md",
+    "lead-tracker.csv"
+   ],
+   "repeat": "daily",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "answer-new-leads"
+    }
+   }
+  },
+  {
+   "id": "win-a-client",
+   "title": "Make an offer",
+   "goal": "Read company.md first. One customer at a time, from enquiries.csv or prospects.csv. Services, prices and terms come from company.md; a price that is not there is asked, never guessed.",
+   "run": [
+    {
+     "autopilot": "win-a-client"
+    }
+   ],
+   "saves": [
+    "proposal.md",
+    "nda-draft.md"
+   ],
+   "repeat": "when-needed",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "win-a-client"
+    }
+   }
+  },
+  {
+   "id": "client-onboarding-pack",
+   "title": "Welcome a new client",
+   "goal": "Read company.md first. agreement is what the client really signed, not proposal.md: ask for it. Team comes from company.md.",
+   "run": [
+    {
+     "autopilot": "client-onboarding-pack"
+    }
+   ],
+   "saves": [
+    "scope-summary.md",
+    "kickoff-plan.md",
+    "welcome-email.md"
+   ],
+   "repeat": "when-needed",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "client-onboarding-pack"
+    }
+   }
+  },
+  {
+   "id": "project-status-desk",
+   "title": "Check every project",
+   "goal": "Read company.md first. Promises and dates come from each scope-summary.md and kickoff-plan.md; who does what from company.md. Ask for the latest news and today. From the second time, start from the last projects.csv and status.csv.",
+   "run": [
+    {
+     "autopilot": "project-status-desk"
+    }
+   ],
+   "saves": [
+    "projects.csv",
+    "status.csv",
+    "client-updates.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "project-status-desk"
+    }
+   }
+  },
+  {
+   "id": "customer-support-desk",
+   "title": "Answer customers",
+   "goal": "Read company.md first. business, facts and tone come from company.md. Ask for messages. Danger, injury or a legal threat goes to the person before anything else.",
+   "run": [
+    {
+     "autopilot": "customer-support-desk"
+    }
+   ],
+   "saves": [
+    "triage.md",
+    "escalation-list.md",
+    "reply-drafts.md"
+   ],
+   "repeat": "daily",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "customer-support-desk"
+    }
+   }
+  },
+  {
+   "id": "reviews-to-fixes",
+   "title": "Learn from reviews",
+   "goal": "Read company.md first. Ask for reviews. Count reasons from triage.md files into facts, without names. can_offer comes from company.md.",
+   "run": [
+    {
+     "autopilot": "reviews-to-fixes"
+    }
+   ],
+   "saves": [
+    "themes.md",
+    "fix-list.md",
+    "replies-final.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "reviews-to-fixes"
+    }
+   }
+  },
+  {
+   "id": "win-back-churned-customers",
+   "title": "Win customers back",
+   "goal": "Read company.md first. Needs a real list of who left. what_changed: only fixes the person says are live, not the plans in fix-list.md. Leave out anyone with an open complaint.",
+   "run": [
+    {
+     "autopilot": "win-back-churned-customers"
+    }
+   ],
+   "saves": [
+    "churn-segments.md",
+    "win-back-offers.md",
+    "win-back-emails.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "win-back-churned-customers"
+    }
+   }
+  },
+  {
+   "id": "chase-unpaid-invoices",
+   "title": "Get paid",
+   "goal": "Read company.md first. Ask for unpaid invoices and what was said. terms and sign_off come from company.md. A late project in the newest status.csv, or a complaint, means: talk first, no reminder.",
+   "run": [
+    {
+     "autopilot": "chase-unpaid-invoices"
+    }
+   ],
+   "saves": [
+    "overdue.csv",
+    "reminders.md",
+    "payment-tracker.csv"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "chase-unpaid-invoices"
+    }
+   }
+  },
+  {
+   "id": "bills-to-approve",
+   "title": "Check the bills",
+   "goal": "Read company.md first. Ask for the bills. known: earlier bills.csv files for usual amounts, and the last four bank digits only where the person confirmed them. Who may say yes comes from company.md. 'Yes to all' is not used here: ask bill by bill. Nothing is paid.",
+   "run": [
+    {
+     "autopilot": "bills-to-approve"
+    }
+   ],
+   "saves": [
+    "bills.csv",
+    "bill-checks.csv",
+    "approval-queue.csv",
+    "payment-note.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "bills-to-approve"
+    }
+   }
+  },
+  {
+   "id": "cash-forecast",
+   "title": "Look at the cash ahead",
+   "goal": "Read company.md first. Ask for the real bank balance and its date. coming_in: overdue.csv, and promised dates from payment-tracker.csv, marked 'likely'. going_out: bills in approval-queue.csv, except any the person or STATE.md says are paid (ask about each 'yes'), those on hold or undecided as 'guess' on their due date, plus wages, rent and tax from the person.",
+   "run": [
+    {
+     "autopilot": "cash-forecast"
+    }
+   ],
+   "saves": [
+    "cash-lines.csv",
+    "forecast-check.md",
+    "cash-note.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "cash-forecast"
+    }
+   }
+  },
+  {
+   "id": "month-end-close-pack",
+   "title": "Close the month",
+   "goal": "Read company.md first. Ask for bank and books for the month. known: last month's open-items.csv. extras: overdue.csv and approval-queue.csv of that month. An accountant checks and signs off.",
+   "run": [
+    {
+     "autopilot": "month-end-close-pack"
+    }
+   ],
+   "saves": [
+    "open-items.csv",
+    "close-pack.md",
+    "questions.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "month-end-close-pack"
+    }
+   }
+  },
+  {
+   "id": "hire-someone",
+   "title": "Hire someone",
+   "goal": "Read company.md first. company and pay rules come from company.md; the need may come from priorities.md. Nobody is scored, ranked or turned down by the AI: the person decides, whatever the job's sheet offers.",
+   "run": [
+    {
+     "autopilot": "hire-someone"
+    }
+   ],
+   "saves": [
+    "role-scorecard.md",
+    "job-post.md",
+    "interview-kit.md"
+   ],
+   "repeat": "when-needed",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "hire-someone"
+    }
+   }
+  },
+  {
+   "id": "new-hire-onboarding",
+   "title": "Welcome a new colleague",
+   "goal": "Read company.md first. Only after the person says who starts and when. role is hire-someone's job-post.md for the same job, team comes from company.md. No pay or private details in the files.",
+   "run": [
+    {
+     "autopilot": "new-hire-onboarding"
+    }
+   ],
+   "saves": [
+    "30-day-plan.md",
+    "checklist.csv",
+    "welcome-message.md"
+   ],
+   "repeat": "when-needed",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "new-hire-onboarding"
+    }
+   }
+  },
+  {
+   "id": "deadline-watch",
+   "title": "Watch the deadlines",
+   "goal": "Read company.md first. Ask for new papers; from the second time, feed the last dates-found.csv to known, and say which papers were not read again. Not legal advice.",
+   "run": [
+    {
+     "autopilot": "deadline-watch"
+    }
+   ],
+   "saves": [
+    "dates-found.csv",
+    "deadlines.csv",
+    "next-90-days.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Are you done, or should something change?",
+    "options": {
+     "done": "morning-brief",
+     "change it": "deadline-watch"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

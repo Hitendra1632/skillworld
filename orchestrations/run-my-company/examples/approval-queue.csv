@@ -1,0 +1,8 @@
+# MADE UP example
+id,supplier,amount,due,days_left,flags,who_may_approve,decision,decided_by,called
+B03,Kessler Kitchen Rent,1900.00,2027-01-06,1,bank details changed,Marta,hold: do not use the bank details on this bill,Marta,"""I called the landlord on the old number, 6 January. They never changed banks."""
+B01,Greenrow Veg,486.20,2027-01-12,7,may be the same as B02,Marta,"yes: ""B01 yes.""",Marta,
+B02,Greenrow Veg,486.20,2027-01-12,7,may be the same as B01,Marta,"no: ""B02 no, it is the same bill.""",Marta,
+B04,Bluevan Hire,245.00,2027-01-14,9,"amount differs from usual by 20.00; wrong sum: lines 225.00, bill 245.00",Ivo or Marta,"hold: ""Ask them first.""",Marta,
+B05,Salt & Linen Laundry,140.00,2027-01-18,13,,Ivo or Marta,"yes: ""B05 yes.""",Marta,
+B06,Ovenfix Repairs,390.00,2027-01-19,14,bank details new,Marta,hold,Marta,

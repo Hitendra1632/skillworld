@@ -14,6 +14,7 @@ E, J = HP.E, HP.J
 RAW = "https://raw.githubusercontent.com/Hitendra1632/skillworld/main/jobs/"
 WHO = {"founder": "Starting a business", "developer": "Building software", "marketer": "Marketing", "freelancer": "Freelancing", "student": "Studying", "analyst": "Working with numbers",
        "jobseeker": "Looking for work", "creator": "Making content", "everyday": "Everyday life"}
+RHYTHM = {"weekly": "every week", "monthly": "every month", "daily": "every day", "quarterly": "every three months"}
 NUMBER = "zero one two three four five six seven eight nine ten".split()
 
 
@@ -97,21 +98,38 @@ def goal_words(slug):
             "What I want: [say it here]\n")
 
 
-def stops(f, g, root, sample=None):
+def stops(f, g, root, sample=None, only=None):
     """The steps of a goal or a company's line, in order. "You decide" stands only where it really stops and asks."""
     st = {s["id"]: s for s in f["stages"]}; w = words(); lis = ""
     assert [s["id"] for s in g["steps"]] == list(st), f"{f['slug']}: the wording does not follow the goal's own steps"
     for i, s in enumerate(g["steps"]):
+        if only is not None and s["id"] not in only: continue
         stage = st[s["id"]]; gate = stage.get("gate"); jobs = [r["autopilot"] for r in stage["run"] if r.get("autopilot") in w]
         ask = f'<p class="decide">{DIA}<span><b>You decide:</b> {E(HP.gate_ask(s, stage))}</span></p>' if gate else ""
         hands = f'<p class="quiet"><b>It hands on:</b> {E(s["hands"])}</p>' if s.get("hands") else ""
         gets = f'<p class="quiet"><b>You get:</b> {E(", ".join(t for _, _, t in w[jobs[0]]["gets"][:3]))}</p>' if sample and jobs else ""
-        rep = {"weekly": "every week", "monthly": "every month", "daily": "every day"}.get(stage.get("repeat"))
-        again = f'<p class="quiet">This one repeats {rep}, for as long as you want.</p>' if rep else '<p class="quiet">Do this one again for each new one.</p>' if stage.get("repeat") == "per-slice" and f.get("company") else ""
+        rep = RHYTHM.get(stage.get("repeat"))
+        again = f'<p class="quiet">This one repeats {rep}, for as long as you want.</p>' if rep else '<p class="quiet">Do this one again for each new one.</p>' if stage.get("repeat") == "per-slice" and f.get("company") else '<p class="quiet">Do this one when you need it.</p>' if stage.get("repeat") == "when-needed" else ""
         ex = f'<p class="example"><b>Example, made up:</b> {E(sample["stops"][i])}</p>' if sample else ""
         link = f'<p class="quiet">Only need this part? <a href="{root}autopilots/{jobs[0]}/">{E(w[jobs[0]]["card"])}</a></p>' if jobs else ""
         lis += f'<li class="stop"><div><h3>{E(s["name"])}</h3><p>{E(s["what"])}</p>{ex}{gets}{hands}{again}{ask}{link}</div></li>'
     return f'<ol class="parts">{lis}</ol>'
+
+
+def departments(f, g, root):
+    """A company map: the first steps, then each department with its jobs."""
+    held = {j for d in f["departments"] for j in d["jobs"]}
+    parts = [("Start here", [s["id"] for s in f["stages"] if s["id"] not in held])] + [(d["name"], d["jobs"]) for d in f["departments"]]
+    return "".join(f'<div class="dep"><h2>{E(name)}</h2>{stops(f, g, root, only=set(ids))}</div>' for name, ids in parts)
+
+
+def whole_company(flows, root="../"):
+    """The map of the whole company on the By company page: six departments, each job with its rhythm."""
+    f = next((x for x in flows if x.get("departments")), None)
+    if not f: return ""
+    g = J("site_src/simple.json")["goals"][f["slug"]]; name = {s["id"]: s["name"] for s in g["steps"]}; st = {s["id"]: s for s in f["stages"]}
+    cols = "".join(f'<div><h3>{E(d["name"])}</h3><ul>' + "".join(f'<li><a href="{root}autopilots/{st[j]["run"][0]["autopilot"]}/">{E(name[j])}</a> <span class="quiet">{RHYTHM.get(st[j]["repeat"], "when you need it")}</span></li>' for j in d["jobs"]) + "</ul></div>" for d in f["departments"])
+    return f'<div class="co" id="whole">{HP.goal_row(f, g, root, level="h2")}<p>You don’t start all of them. You choose three, and add more when those work.</p><div class="depmap">{cols}</div></div>'
 
 
 def goal_top(f, root):
@@ -119,11 +137,14 @@ def goal_top(f, root):
     count = NUMBER[n].capitalize() if n < len(NUMBER) else str(n)
     warn = '<p class="quiet">Some parts are legal or money drafts. Have a professional check them.</p>' if f.get("sensitive") else ""
     legend = HP.LEGEND if any(s.get("gate") for s in f["stages"]) else ""
+    held = sum(len(d["jobs"]) for d in f.get("departments", []))
+    sub = (f'{held} jobs in {NUMBER[len(f["departments"])]} departments. You set up three first, the ones that hurt most. Each day starts with one page that says what needs your yes. {E(HP.minutes(f["duration"]))}. Nothing starts by itself: you start it, or you set a time for it in your own AI app if it has that.'
+           if held else f'{count} steps, joined in the right order. Each one hands its result to the next. It takes {E(HP.minutes(f["duration"]))}.')
     return (f'<section><div class="in goaltop"><p class="backto"><a href="{root}goals/">← All bigger goals</a></p><h1 class="plainh1">{E(g["heading"])}</h1>'
-            f'<p class="sub">{count} steps, joined in the right order. Each one hands its result to the next. It takes {E(HP.minutes(f["duration"]))}.</p>{warn}'
+            f'<p class="sub">{sub}</p>{warn}'
             '<p class="ctaline"><button type="button" class="b js-only" data-paste="w-goal">Copy the words to start</button></p><p class="quiet">Then paste them in your AI. It has to be able to open links.</p>'
             f'<details class="words"><summary>See the words</summary><textarea id="w-goal" readonly rows="4" aria-label="The words to paste">{E(say)}</textarea></details></div></section>'
-            f'<section id="steps" class="white"><div class="in"><h2>The steps</h2>{legend}{stops(f, g, root)}</div></section>'
+            f'<section id="steps" class="white"><div class="in">{"" if held else "<h2>The steps</h2>"}{legend}{departments(f, g, root) if held else stops(f, g, root)}</div></section>'
             '<section><div class="in"><h2>Stop today, carry on tomorrow</h2><p class="sub">Open the same chat again and say “carry on”. If the chat is gone, tell a new one which step you reached and paste what you have so far.</p>'
             f'<p class="sub">If your AI can’t open links, start with one job instead: copying those words is all it needs.</p><p><a class="b line" href="{root}jobs/">Choose one job instead</a></p></div></section>')
 
@@ -144,5 +165,6 @@ def companies_body(flows, root="../"):
         out += (f'<div class="co" data-company="{f["slug"]}" id="c-{f["slug"]}">{HP.goal_row(f, g, root, level="h2", title=g["company"])}'
                 f'<p>{n} stops. You can start at any stop.</p><details class="every"><summary>See each stop{", with an example" if sample else ""}</summary>{who}{stops(f, g, root, sample)}</details></div>')
     jump = "".join(f'<a class="pill" href="#c-{f["slug"]}">{E(g["company"])}</a>' for f, g in ls)
+    whole = whole_company(flows, root); jump += '<a class="pill" href="#whole">The whole company</a>' if whole else ""
     return (GOALWORDS() + '<section><div class="in"><h1 class="plainh1">Find your kind of company</h1><p class="sub">Each one is a line of jobs in the right order. Copy the words and paste them in your AI, which has to be able to open links.</p>'
-            f'<nav class="picks" aria-label="Kinds of company">{jump}</nav>{HP.LEGEND}{out}</div></section>')
+            f'<nav class="picks" aria-label="Kinds of company">{jump}</nav>{HP.LEGEND}{out}{whole}</div></section>')

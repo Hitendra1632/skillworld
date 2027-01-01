@@ -8,8 +8,8 @@ Run a plumbing, electrical, cleaning or repair business from being found nearby 
 
 1. **Be found nearby**: Get your local business found on the map autopilot
 2. **Answer new calls** (repeats daily): Answer new enquiries before they go cold autopilot
-3. **Price the job** (repeats per-slice): Quote a job and follow it up autopilot
-4. **Get ready for the job** (repeats per-slice): Get ready for the job autopilot
+3. **Price the job** (repeats for each new one): Quote a job and follow it up autopilot
+4. **Get ready for the job** (repeats for each new one): Get ready for the job autopilot
 5. **Get paid** (repeats weekly): Get paid for overdue invoices autopilot
 6. **Learn from reviews** (repeats monthly): Turn customer reviews into replies and fixes autopilot
 

@@ -14,9 +14,9 @@ Saved by the workflow after every stage. On a new session, read this file first 
 ## Stages
 - [ ] prospect-list-to-first-meetings: Find client companies (repeats weekly)
 - [ ] win-a-client: Win the client
-- [ ] hire-someone: Write the job (repeats per-slice)
-- [ ] shortlist-candidates: Lay out the facts (repeats per-slice)
-- [ ] candidate-pack: Introduce the candidate (repeats per-slice)
+- [ ] hire-someone: Write the job (repeats for each new one)
+- [ ] shortlist-candidates: Lay out the facts (repeats for each new one)
+- [ ] candidate-pack: Introduce the candidate (repeats for each new one)
 - [ ] chase-unpaid-invoices: Get your fee paid (repeats weekly)
 
 ## Decisions made at gates

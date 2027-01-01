@@ -1,0 +1,49 @@
+Week,1,2,3,4,5,6,7,8,9,10,11,12,13
+Week start,"=DATE(2027,1,4)",=B2+7,=C2+7,=D2+7,=E2+7,=F2+7,=G2+7,=H2+7,=I2+7,=J2+7,=K2+7,=L2+7,=M2+7
+Opening,6420.00,=B6,=C6,=D6,=E6,=F6,=G6,=H6,=I6,=J6,=K6,=L6,=M6
+Money in,"=SUMIFS($D$11:$D$49,$F$11:$F$49,B$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,C$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,D$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,E$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,F$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,G$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,H$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,I$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,J$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,K$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,L$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,M$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,N$1,$B$11:$B$49,""in"",$G$11:$G$49,""<>maybe"")"
+Money out,"=SUMIFS($D$11:$D$49,$F$11:$F$49,B$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,C$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,D$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,E$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,F$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,G$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,H$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,I$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,J$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,K$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,L$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,M$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")","=SUMIFS($D$11:$D$49,$F$11:$F$49,N$1,$B$11:$B$49,""out"",$G$11:$G$49,""<>maybe"")"
+Closing,=B3+B4+B5,=C3+C4+C5,=D3+D4+D5,=E3+E4+E5,=F3+F4+F5,=G3+G4+G5,=H3+H4+H5,=I3+I4+I5,=J3+J4+J5,=K3+K4+K5,=L3+L4+L5,=M3+M4+M5,=N3+N4+N5
+Under 1000?,"=IF(B6<1000,""UNDER"",""ok"")","=IF(C6<1000,""UNDER"",""ok"")","=IF(D6<1000,""UNDER"",""ok"")","=IF(E6<1000,""UNDER"",""ok"")","=IF(F6<1000,""UNDER"",""ok"")","=IF(G6<1000,""UNDER"",""ok"")","=IF(H6<1000,""UNDER"",""ok"")","=IF(I6<1000,""UNDER"",""ok"")","=IF(J6<1000,""UNDER"",""ok"")","=IF(K6<1000,""UNDER"",""ok"")","=IF(L6<1000,""UNDER"",""ok"")","=IF(M6<1000,""UNDER"",""ok"")","=IF(N6<1000,""UNDER"",""ok"")"
+Made-up example. Formulas as text; the lines they add up are below.
+
+id,in_or_out,name,amount,date,week,sure,from
+C01,out,Flour and eggs,-380.00,2027-01-04,1,known,you: 380 a week
+C02,in,Shop sales,900.00,2027-01-09,1,likely,"you: ""about 900 a week"""
+C03,out,Flour and eggs,-380.00,2027-01-11,2,known,you: 380 a week
+C04,out,Oven loan,-240.00,2027-01-15,2,known,you: on the 15th
+C05,in,Shop sales,900.00,2027-01-16,2,likely,"you: ""about 900 a week"""
+C06,in,"Hotel Lindner, late bill",3200.00,2027-01-18,3,guess,"you: due 20 December, ""they say soon""; no date given, so two weeks from now"
+C07,out,Flour and eggs,-380.00,2027-01-18,3,known,you: 380 a week
+C08,in,Shop sales,900.00,2027-01-23,3,likely,"you: ""about 900 a week"""
+C09,out,Flour and eggs,-380.00,2027-01-25,4,known,you: 380 a week
+C10,out,Two part-time wages,-1850.00,2027-01-28,4,known,"you: on the 28th, both together"
+C11,in,Shop sales,900.00,2027-01-30,4,likely,"you: ""about 900 a week"""
+C12,out,Oven door,-700.00,2027-01-31,4,maybe,"you: ""may need"", about 700; date [to confirm]"
+C13,in,"Workshop 13 February, paid before",1400.00,2027-02-01,5,likely,you: paid in advance on 1 February
+C14,out,Flour and eggs,-380.00,2027-02-01,5,known,you: 380 a week
+C15,out,Rent,-1300.00,2027-02-01,5,known,you: on the 1st
+C16,in,Shop sales,900.00,2027-02-06,5,likely,"you: ""about 900 a week"""
+C17,out,Flour and eggs,-380.00,2027-02-08,6,known,you: 380 a week
+C18,out,Sales tax,-2100.00,2027-02-10,6,known,you: 10 February
+C19,in,Shop sales,900.00,2027-02-13,6,likely,"you: ""about 900 a week"""
+C20,out,Flour and eggs,-380.00,2027-02-15,7,known,you: 380 a week
+C21,out,Oven loan,-240.00,2027-02-15,7,known,you: on the 15th
+C22,in,Shop sales,900.00,2027-02-20,7,likely,"you: ""about 900 a week"""
+C23,out,Flour and eggs,-380.00,2027-02-22,8,known,you: 380 a week
+C24,in,Shop sales,900.00,2027-02-27,8,likely,"you: ""about 900 a week"""
+C25,out,Two part-time wages,-1850.00,2027-02-28,8,known,"you: on the 28th, both together"
+C26,out,Flour and eggs,-380.00,2027-03-01,9,known,you: 380 a week
+C27,out,Rent,-1300.00,2027-03-01,9,known,you: on the 1st
+C28,in,Shop sales,900.00,2027-03-06,9,likely,"you: ""about 900 a week"""
+C29,out,Flour and eggs,-380.00,2027-03-08,10,known,you: 380 a week
+C30,in,Shop sales,900.00,2027-03-13,10,likely,"you: ""about 900 a week"""
+C31,out,Flour and eggs,-380.00,2027-03-15,11,known,you: 380 a week
+C32,out,Oven loan,-240.00,2027-03-15,11,known,you: on the 15th
+C33,in,Shop sales,900.00,2027-03-20,11,likely,"you: ""about 900 a week"""
+C34,out,Flour and eggs,-380.00,2027-03-22,12,known,you: 380 a week
+C35,in,Shop sales,900.00,2027-03-27,12,likely,"you: ""about 900 a week"""
+C36,out,Two part-time wages,-1850.00,2027-03-28,12,known,"you: on the 28th, both together"
+C37,out,Flour and eggs,-380.00,2027-03-29,13,known,you: 380 a week
+C38,out,Rent,-1300.00,2027-04-01,13,known,you: on the 1st
+C39,in,Shop sales,900.00,2027-04-03,13,likely,"you: ""about 900 a week"""

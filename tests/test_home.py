@@ -116,6 +116,8 @@ class Built(unittest.TestCase):
         self.assertEqual(len(rows), len(FLOWS)); seen = []
         for g in rows:
             slug = re.search(r"workflows/([a-z0-9-]+)/", g).group(1); seen.append(slug); lis = re.findall(r"<li>.*?</li>", g, re.S)
+            if FLOWS[slug].get("departments"):   # a company map shows its departments, not every stop
+                self.assertEqual([re.sub(r"<[^>]+>", "", li).strip() for li in lis], [f'{html.escape(d["name"])} ({len(d["jobs"])})' for d in FLOWS[slug]["departments"]], slug); continue
             self.assertEqual(['class="d"' in li for li in lis], [bool(s.get("gate")) for s in FLOWS[slug]["stages"]], slug)
             self.assertEqual([s["id"] for s in GOALS[slug]["steps"]], [s["id"] for s in FLOWS[slug]["stages"]])
             self.assertIn(f'data-goal="{slug}"', g)
@@ -147,7 +149,7 @@ class Built(unittest.TestCase):
         want = {"chase my invoices": "chase-unpaid-invoices", "chase an unpaid invoice": "chase-unpaid-invoices", "invoi": "chase-unpaid-invoices", "I need a new job": "find-a-job", "fix a bug": "bug-to-fix-with-tests",
                 "plan a holiday": "plan-a-trip", "write my cv": "tailor-my-application", "get more customers": "prospect-list-to-first-meetings", "cook dinner this week": "plan-weekly-meals", "make a video": "idea-to-short-video",
                 "organise a party": "plan-an-event", "translate my website": "translate-and-localize", "reply to emails": "clear-my-inbox", "hire a waiter": "hire-someone", "save money": "household-budget", "sort out receipts": "receipts-to-expense-sheet",
-                "make a website": "landing-page-from-brief", "my website is not on google": "seo-site-audit", "show up in ai answers": "show-up-in-ai-answers", "chatgpt does not mention my business": "show-up-in-ai-answers", "write a newsletter": "weekly-newsletter", "I got a wrong bill": "dispute-a-bill", "launch my product": "launch-a-product",
+                "make a website": "landing-page-from-brief", "my website is not on google": "seo-site-audit", "show up in ai answers": "show-up-in-ai-answers", "will I run out of money": "cash-forecast", "check supplier bills": "bills-to-approve", "a tenant has a broken boiler": "repair-request-to-fix", "chatgpt does not mention my business": "show-up-in-ai-answers", "write a newsletter": "weekly-newsletter", "I got a wrong bill": "dispute-a-bill", "launch my product": "launch-a-product",
                 "clean my spreadsheet": "messy-spreadsheet-to-report", "plan my week": "plan-my-week", "fly to the moon": None, "qqqq": None, "climb everest": None}
         js = "const f=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const i=JSON.parse(s);console.log(JSON.stringify(i.a.map(a=>f(a,i.d,true).jobs.map(j=>j.slug))))})"
         out = json.loads(subprocess.run(["node", "-e", js, os.path.join(ROOT, "site_src", "find.js")], input=json.dumps({"a": list(want), "d": self.data()["search"]}), capture_output=True, text=True, check=True).stdout)
@@ -259,6 +261,18 @@ class OtherPages(unittest.TestCase):
             self.assertEqual(part.count("Example, made up:"), len(stops)); self.assertIn("are made up", part)
         self.assertNotRegex(h.lower(), "coming soon|hours saved|save hours|money saved")
         self.assertEqual(rd("site", "goals", "index.html").count('href="../companies/"'), 1)
+
+    def test_the_whole_company_is_a_map_not_a_line(self):
+        f = FLOWS["run-my-company"]; h = rd("site", "companies", "index.html"); box = h.split('id="whole"')[1]; name = {s["id"]: s["name"] for s in GOALS["run-my-company"]["steps"]}
+        self.assertEqual(h.count('href="#whole"'), 1)
+        for d in f["departments"]:
+            self.assertIn(f"<h3>{html.escape(d['name'])}</h3>", box)
+            for j in d["jobs"]: self.assertIn(f'autopilots/{j}/">{html.escape(name[j])}</a>', box, j)
+        self.assertEqual(box.count("when you need it</span>"), sum(s.get("repeat") == "when-needed" for s in f["stages"]))
+        top = rd("site", "workflows", "run-my-company", "index.html").split("<!--top-->")[1].split("<!--/top-->")[0]
+        self.assertEqual(re.findall(r'<div class="dep"><h2>(.*?)</h2>', top), ["Start here"] + [html.escape(d["name"]) for d in f["departments"]])
+        for must in ("You set up three first", "Nothing starts by itself"): self.assertIn(must, top)
+        self.assertNotIn("joined in the right order", top)
 
     def test_the_lists_avoid_engineer_words(self):
         for p in ("jobs", "goals", "companies", "get"):
