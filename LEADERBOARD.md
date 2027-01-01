@@ -1,13 +1,13 @@
 # Leaderboard
 
-Updated 2027-01-01 06:22 UTC · 8554 unique skills scored from 115 repos · 362 made the final set.
+Updated 2027-01-01 06:31 UTC · 8622 unique skills scored from 117 repos · 363 made the final set.
 
 Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final set (`skills/`).
 
 
 ## Verticals
 
-[Mobile Development](#mobile-development) (20) · [Education & Teaching](#education--teaching) (5) · [Finance & Legal](#finance--legal) (14) · [Career & Hiring](#career--hiring) (13) · [Security (defensive)](#security-defensive) (15) · [SEO & AI Search](#seo--ai-search) (20) · [Marketing & Growth](#marketing--growth) (26) · [Writing & Content](#writing--content) (12) · [Design & Frontend](#design--frontend) (35) · [Documents & Office](#documents--office) (12) · [Product & Business](#product--business) (20) · [Science & Research](#science--research) (20) · [Data, AI & ML](#data-ai--ml) (26) · [DevOps & Cloud](#devops--cloud) (15) · [Agents, MCP & Skill Building](#agents-mcp--skill-building) (16) · [Engineering Workflow](#engineering-workflow) (40) · [Media, Video & Audio](#media-video--audio) (21) · [Game Development](#game-development) (10) · [Robotics & Hardware](#robotics--hardware) (10) · [Productivity & Knowledge](#productivity--knowledge) (12)
+[Mobile Development](#mobile-development) (20) · [Education & Teaching](#education--teaching) (5) · [Finance & Legal](#finance--legal) (14) · [Career & Hiring](#career--hiring) (14) · [Security (defensive)](#security-defensive) (15) · [SEO & AI Search](#seo--ai-search) (20) · [Marketing & Growth](#marketing--growth) (26) · [Writing & Content](#writing--content) (12) · [Design & Frontend](#design--frontend) (35) · [Documents & Office](#documents--office) (12) · [Product & Business](#product--business) (20) · [Science & Research](#science--research) (20) · [Data, AI & ML](#data-ai--ml) (26) · [DevOps & Cloud](#devops--cloud) (15) · [Agents, MCP & Skill Building](#agents-mcp--skill-building) (16) · [Engineering Workflow](#engineering-workflow) (40) · [Media, Video & Audio](#media-video--audio) (21) · [Game Development](#game-development) (10) · [Robotics & Hardware](#robotics--hardware) (10) · [Productivity & Knowledge](#productivity--knowledge) (12)
 
 
 ## Mobile Development
@@ -153,40 +153,41 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Career & Hiring
 
-30 skills, 13 in final set. Top 40:
+31 skills, 14 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
-| 1 | ✅ | [portfolio-case-study-writer](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/career/portfolio-case-study-writer) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | Transform resume bullets into detailed portfolio case studies with context, action, and outcome. Use when the  |
-| 2 | ✅ | [interactive-portfolio](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/interactive-portfolio) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | Expert in building portfolios that actually land jobs and clients - not just showing work, but creating memora |
-| 3 | ✅ | [offer-comparison-analyzer](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/career/offer-comparison-analyzer) | davila7/claude-code-templates | **78.2** | 24.2 | 15 | Compare multiple job offers side-by-side with total compensation analysis. Use when the user has multiple offe |
-| 4 |  | [academic-cv-builder](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/academic-cv-builder) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Format CVs for academic positions with publications, grants, and teaching |
-| 5 | ✅ | [cover-letter-generator](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/cover-letter-generator) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Create personalized, compelling cover letters from resume and job description |
-| 6 |  | [creative-portfolio-resume](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/creative-portfolio-resume) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Balance visual design with ATS compatibility for creative roles |
-| 7 |  | [executive-resume-writer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/executive-resume-writer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Create C-suite and VP level resumes emphasizing strategic leadership |
-| 8 | ✅ | [interview-prep-generator](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/interview-prep-generator) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Generate STAR stories, practice questions, and talking points from resume |
-| 9 | ✅ | [job-description-analyzer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/job-description-analyzer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Analyze job postings, calculate match scores, identify gaps, and create application strategy |
-| 10 | ✅ | [linkedin-profile-optimizer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/linkedin-profile-optimizer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Optimize LinkedIn profile for searchability, recruiter visibility, and engagement |
-| 11 | ↳ | [portfolio-case-study-writer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/portfolio-case-study-writer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Transform resume bullets into detailed portfolio case studies |
-| 12 |  | [reference-list-builder](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/reference-list-builder) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Format professional references properly and prepare reference materials |
-| 13 |  | [resume-ats-optimizer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-ats-optimizer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Optimize resumes for Applicant Tracking Systems, check ATS compatibility, and analyze keyword match |
-| 14 |  | [resume-bullet-writer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-bullet-writer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Transform weak resume bullets into achievement-focused statements with metrics and impact |
-| 15 |  | [resume-formatter](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-formatter) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Ensure ATS-friendly formatting and create clean scannable layouts |
-| 16 |  | [resume-section-builder](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-section-builder) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Create targeted resume sections optimized for different experience levels and roles |
-| 17 | ✅ | [resume-tailor](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-tailor) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Customize resume for specific job postings while maintaining truthfulness |
-| 18 |  | [resume-version-manager](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-version-manager) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Track different resume versions, maintain master resume, manage tailored versions |
-| 19 |  | [salary-negotiation-prep](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/salary-negotiation-prep) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Research market rates, build negotiation strategy, and create counter-offer scripts |
-| 20 | ↳ | [offer-comparison-analyzer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/offer-comparison-analyzer) | Paramchoudhary/ResumeSkills | **68.2** | 24.2 | 15 | Compare multiple job offers side-by-side with total compensation analysis |
-| 21 |  | [healthcare-job-search](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/career/healthcare-job-search) | davila7/claude-code-templates | **67.9** | 13.9 | 15 | Find open US healthcare jobs (nursing, CNA, allied health, therapy, imaging, pharmacy, physicians and more) an |
-| 22 | ✅ | [cold-email-writer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/cold-email-writer) | Paramchoudhary/ResumeSkills | **67.4** | 23.4 | 15 | Write personalized cold outreach emails to hiring managers and founders — specific, human, not a pitch deck |
-| 23 |  | [application-form-filler](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/application-form-filler) | Paramchoudhary/ResumeSkills | **66.6** | 22.6 | 15 | Fill out job application form fields with context-aware, tailored answers drawn from the candidate's CV and th |
-| 24 |  | [career-changer-translator](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/career-changer-translator) | Paramchoudhary/ResumeSkills | **65.0** | 21.0 | 15 | Translate skills from one industry to another, identify transferable skills |
-| 25 |  | [resume-quantifier](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-quantifier) | Paramchoudhary/ResumeSkills | **65.0** | 21.0 | 15 | Find opportunities to add metrics and estimate numbers when exact data unavailable |
-| 26 |  | [tech-resume-optimizer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/tech-resume-optimizer) | Paramchoudhary/ResumeSkills | **65.0** | 21.0 | 15 | Optimize resumes for software engineering, PM, and technical roles |
-| 27 | ✅ | [job-research](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/job-research) | ArsenOria/tau-job-research-skills | **64.7** | 23.2 | 15 | Research current job opportunities from a user's search brief using connected Scout tools, available public-we |
-| 28 | ✅ | [linkedin-search-plan](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/linkedin-search-plan) | ArsenOria/tau-job-research-skills | **52.2** | 10.7 | 15 | Translate a job-search brief into focused role and location queries, ordinary LinkedIn search links and a boun |
-| 29 | ✅ | [job-search-brief](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/job-search-brief) | ArsenOria/tau-job-research-skills | **49.5** | 8.0 | 15 | Turn a CV, experience summary and stated preferences into an evidence-based job-search brief. Use when the use |
-| 30 | ✅ | [job-check](https://github.com/pedrambuilds/job-search-skill/tree/main/skills/job-check) | pedrambuilds/job-search-skill | **45.7** | 3.8 | 15 | Keeps fake and risky job postings off the list: asks for money or bank details, interviews only by chat app, a |
+| 1 | ✅ | [negotiation](https://github.com/wondelai/skills/tree/main/negotiation) | wondelai/skills | **82.9** | 30 | 15 | Load before you ask for a raise, answer a job offer, negotiate a vendor or contract price, settle a pricing di |
+| 2 | ✅ | [portfolio-case-study-writer](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/career/portfolio-case-study-writer) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | Transform resume bullets into detailed portfolio case studies with context, action, and outcome. Use when the  |
+| 3 | ✅ | [interactive-portfolio](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/interactive-portfolio) | davila7/claude-code-templates | **79.0** | 25.0 | 15 | Expert in building portfolios that actually land jobs and clients - not just showing work, but creating memora |
+| 4 | ✅ | [offer-comparison-analyzer](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/career/offer-comparison-analyzer) | davila7/claude-code-templates | **78.2** | 24.2 | 15 | Compare multiple job offers side-by-side with total compensation analysis. Use when the user has multiple offe |
+| 5 |  | [academic-cv-builder](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/academic-cv-builder) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Format CVs for academic positions with publications, grants, and teaching |
+| 6 | ✅ | [cover-letter-generator](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/cover-letter-generator) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Create personalized, compelling cover letters from resume and job description |
+| 7 |  | [creative-portfolio-resume](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/creative-portfolio-resume) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Balance visual design with ATS compatibility for creative roles |
+| 8 |  | [executive-resume-writer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/executive-resume-writer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Create C-suite and VP level resumes emphasizing strategic leadership |
+| 9 | ✅ | [interview-prep-generator](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/interview-prep-generator) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Generate STAR stories, practice questions, and talking points from resume |
+| 10 | ✅ | [job-description-analyzer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/job-description-analyzer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Analyze job postings, calculate match scores, identify gaps, and create application strategy |
+| 11 | ✅ | [linkedin-profile-optimizer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/linkedin-profile-optimizer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Optimize LinkedIn profile for searchability, recruiter visibility, and engagement |
+| 12 | ↳ | [portfolio-case-study-writer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/portfolio-case-study-writer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Transform resume bullets into detailed portfolio case studies |
+| 13 |  | [reference-list-builder](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/reference-list-builder) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Format professional references properly and prepare reference materials |
+| 14 |  | [resume-ats-optimizer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-ats-optimizer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Optimize resumes for Applicant Tracking Systems, check ATS compatibility, and analyze keyword match |
+| 15 |  | [resume-bullet-writer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-bullet-writer) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Transform weak resume bullets into achievement-focused statements with metrics and impact |
+| 16 |  | [resume-formatter](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-formatter) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Ensure ATS-friendly formatting and create clean scannable layouts |
+| 17 |  | [resume-section-builder](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-section-builder) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Create targeted resume sections optimized for different experience levels and roles |
+| 18 | ✅ | [resume-tailor](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-tailor) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Customize resume for specific job postings while maintaining truthfulness |
+| 19 |  | [resume-version-manager](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-version-manager) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Track different resume versions, maintain master resume, manage tailored versions |
+| 20 |  | [salary-negotiation-prep](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/salary-negotiation-prep) | Paramchoudhary/ResumeSkills | **69.0** | 25.0 | 15 | Research market rates, build negotiation strategy, and create counter-offer scripts |
+| 21 | ↳ | [offer-comparison-analyzer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/offer-comparison-analyzer) | Paramchoudhary/ResumeSkills | **68.2** | 24.2 | 15 | Compare multiple job offers side-by-side with total compensation analysis |
+| 22 |  | [healthcare-job-search](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/career/healthcare-job-search) | davila7/claude-code-templates | **67.9** | 13.9 | 15 | Find open US healthcare jobs (nursing, CNA, allied health, therapy, imaging, pharmacy, physicians and more) an |
+| 23 | ✅ | [cold-email-writer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/cold-email-writer) | Paramchoudhary/ResumeSkills | **67.4** | 23.4 | 15 | Write personalized cold outreach emails to hiring managers and founders — specific, human, not a pitch deck |
+| 24 |  | [application-form-filler](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/application-form-filler) | Paramchoudhary/ResumeSkills | **66.6** | 22.6 | 15 | Fill out job application form fields with context-aware, tailored answers drawn from the candidate's CV and th |
+| 25 |  | [career-changer-translator](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/career-changer-translator) | Paramchoudhary/ResumeSkills | **65.0** | 21.0 | 15 | Translate skills from one industry to another, identify transferable skills |
+| 26 |  | [resume-quantifier](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/resume-quantifier) | Paramchoudhary/ResumeSkills | **65.0** | 21.0 | 15 | Find opportunities to add metrics and estimate numbers when exact data unavailable |
+| 27 |  | [tech-resume-optimizer](https://github.com/Paramchoudhary/ResumeSkills/tree/main/skills/tech-resume-optimizer) | Paramchoudhary/ResumeSkills | **65.0** | 21.0 | 15 | Optimize resumes for software engineering, PM, and technical roles |
+| 28 | ✅ | [job-research](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/job-research) | ArsenOria/tau-job-research-skills | **64.7** | 23.2 | 15 | Research current job opportunities from a user's search brief using connected Scout tools, available public-we |
+| 29 | ✅ | [linkedin-search-plan](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/linkedin-search-plan) | ArsenOria/tau-job-research-skills | **52.2** | 10.7 | 15 | Translate a job-search brief into focused role and location queries, ordinary LinkedIn search links and a boun |
+| 30 | ✅ | [job-search-brief](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/job-search-brief) | ArsenOria/tau-job-research-skills | **49.5** | 8.0 | 15 | Turn a CV, experience summary and stated preferences into an evidence-based job-search brief. Use when the use |
+| 31 | ✅ | [job-check](https://github.com/pedrambuilds/job-search-skill/tree/main/skills/job-check) | pedrambuilds/job-search-skill | **45.7** | 3.8 | 15 | Keeps fake and risky job postings off the list: asks for money or bank details, interviews only by chat app, a |
 
 ## Security (defensive)
 
@@ -284,7 +285,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Marketing & Growth
 
-272 skills, 26 in final set. Top 40:
+286 skills, 26 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -373,7 +374,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Design & Frontend
 
-783 skills, 35 in final set. Top 40:
+794 skills, 35 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -420,7 +421,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Documents & Office
 
-65 skills, 12 in final set. Top 40:
+67 skills, 12 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -437,37 +438,37 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 11 | ✅ | [baoyu-url-to-markdown](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-url-to-markdown) | JimLiu/baoyu-skills | **83.6** | 25.0 | 15 | Fetch any URL and convert to markdown using baoyu-fetch CLI (Chrome CDP with site-specific adapters). Built-in |
 | 12 | ✅ | [presenting-conference-talks](https://github.com/Orchestra-Research/AI-Research-SKILLs/tree/main/20-ml-paper-writing/presenting-conference-talks) | Orchestra-Research/AI-Research-SKILLs | **83.5** | 30 | 15 | Generates conference presentation slides (Beamer LaTeX PDF and editable PPTX) from a compiled paper with speak |
 | 13 | ✅ | [make-pdf](https://github.com/garrytan/gstack/tree/main/make-pdf) | garrytan/gstack | **83.3** | 19.0 | 15 | Read first before any PDF (skip ReportLab, WeasyPrint or fpdf): one command turns markdown into a PDF. Use for |
-| 14 |  | [markdown-html-orchestrator](https://github.com/alirezarezvani/claude-skills/tree/main/markdown-html/skills/markdown-html-orchestrator) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when the user wants a markdown file turned into a single-file interactive HTML page (document, code review |
-| 15 |  | [customer-inquiry-intake](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/customer-inquiry-intake) | anthropics/claude-plugins-official | **82.7** | 21.0 | 15 | Reads a customer RFQ in whatever shape it arrived — a PDF drawing package, a 40-line spreadsheet, a portal exp |
-| 16 |  | [pptx-reference-deck-analysis](https://github.com/wshobson/agents/tree/main/plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis) | wshobson/agents | **82.5** | 22.3 | 15 | Use when analyzing a reference PPTX for read-only structure, theme, typography, layout rhythm, diagnostics, de |
-| 17 | ↳ | [docx](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/document-processing/docx) | davila7/claude-code-templates | **82.4** | 28.4 | 15 | Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Trig |
-| 18 |  | [scientific-slides](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/scientific/scientific-slides) | davila7/claude-code-templates | **82.3** | 28.3 | 15 | Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference pres |
-| 19 |  | [hire-your-mck](https://github.com/brianlee0113/hire-your-mck/tree/main/plugin/skills/hire-your-mck) | brianlee0113/hire-your-mck | **82.1** | 30 | 15 | Build consulting-style PowerPoint decks (McKinsey-style storyline, action titles, one message per slide) with  |
-| 20 |  | [frontend-slides](https://github.com/affaan-m/ECC/tree/main/skills/frontend-slides) | affaan-m/ECC | **81.4** | 25.0 | 15 | Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when th |
-| 21 |  | [ib-check-deck](https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent/skills/ib-check-deck) | anthropics/financial-services | **81.0** | 22.0 | 15 | Investment banking presentation quality checker. Reviews a pitch deck or client-ready presentation for (1) num |
-| 22 | ↳ | [xlsx](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/document-processing/xlsx) | davila7/claude-code-templates | **81.0** | 27.0 | 15 | Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user  |
-| 23 |  | [baoyu-danger-x-to-markdown](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-danger-x-to-markdown) | JimLiu/baoyu-skills | **80.6** | 22.0 | 15 | Converts X (Twitter) tweets and articles to markdown with YAML front matter. Uses reverse-engineered API requi |
-| 24 |  | [baoyu-format-markdown](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-format-markdown) | JimLiu/baoyu-skills | **80.6** | 22.0 | 15 | Formats plain text or markdown files with frontmatter, titles, summaries, headings, bold, lists, and code bloc |
-| 25 |  | [baoyu-markdown-to-html](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-markdown-to-html) | JimLiu/baoyu-skills | **80.6** | 22.0 | 15 | Converts Markdown to styled HTML with WeChat-compatible themes. Supports code highlighting, math, Mermaid (ren |
-| 26 |  | [ppt-template-creator](https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins/financial-analysis/skills/ppt-template-creator) | anthropics/financial-services | **80.0** | 25.0 | 15 | Creates self-contained PPT template SKILLS (not presentations) from user-provided PowerPoint templates. Use ON |
-| 27 |  | [marp-slide](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/marp-slide) | davila7/claude-code-templates | **80.0** | 26.0 | 15 | Create professional Marp presentation slides with 7 beautiful themes (default, minimal, colorful, dark, gradie |
-| 28 |  | [book-to-skill](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/book-to-skill/skills/book-to-skill) | alirezarezvani/claude-skills | **79.8** | 27.0 | 15 | Use when turning a book, docs folder or spec collection (PDF, EPUB, DOCX, HTML, Markdown) into an agent skill, |
-| 29 |  | [pptx-quality-gates](https://github.com/wshobson/agents/tree/main/plugins/pptx-deck-creation/skills/pptx-quality-gates) | wshobson/agents | **79.3** | 19.1 | 15 | Use when validating or repairing an editable PPTX deck for geometry, accessibility, native editability, source |
-| 30 | ↳ | [frontend-slides](https://github.com/zarazhangrui/frontend-slides/tree/main/.) | zarazhangrui/frontend-slides | **78.8** | 25.9 | 15 | Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when th |
-| 31 |  | [obsidian-clipper-template-creator](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/productivity/obsidian-clipper-template-creator) | davila7/claude-code-templates | **78.8** | 24.9 | 15 | Guide for creating templates for the Obsidian Web Clipper. Use when you want to create a new clipping template |
-| 32 |  | [board-deck-builder](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/board-deck-builder) | alirezarezvani/claude-skills | **78.8** | 26.0 | 15 | Use when building a board deck, investor update or QBR from all C-suite perspectives. Structures the narrative |
-| 33 |  | [spreadsheet](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/document-processing/spreadsheet) | davila7/claude-code-templates | **78.2** | 26.2 | 13 | Use when tasks involve creating, editing, analyzing, or formatting spreadsheets (`.xlsx`, `.csv`, `.tsv`) usin |
-| 34 |  | [slides](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/slides) | nextlevelbuilder/ui-ux-pro-max-skill | **77.2** | 13.3 | 15 | Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, an |
-| 35 |  | [deck-refresh](https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent/skills/deck-refresh) | anthropics/financial-services | **77.0** | 18.0 | 15 | Updates a presentation with new numbers — quarterly refreshes, earnings updates, comp rolls, rebased market da |
-| 36 |  | [md-document](https://github.com/alirezarezvani/claude-skills/tree/main/markdown-html/skills/md-document) | alirezarezvani/claude-skills | **76.8** | 24.0 | 15 | Use when converting long-form markdown (spec, RFC, report, plan) into a single-file HTML page with sticky TOC, |
-| 37 |  | [pptx-slide-specification](https://github.com/wshobson/agents/tree/main/plugins/pptx-deck-creation/skills/pptx-slide-specification) | wshobson/agents | **76.6** | 16.5 | 15 | Use when authoring or repairing a coordinate-explicit JSON specification for an editable PPTX deck. |
-| 38 |  | [swarmvault](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/swarmvault) | davila7/claude-code-templates | **76.0** | 22.0 | 15 | Use SwarmVault when the user needs a local-first knowledge vault that writes durable markdown, graph, search,  |
-| 39 |  | [md-slides](https://github.com/alirezarezvani/claude-skills/tree/main/markdown-html/skills/md-slides) | alirezarezvani/claude-skills | **74.8** | 22.0 | 15 | Turn a markdown file into a single-file HTML slide deck with keyboard navigation, presenter notes and print-to |
-| 40 |  | [notion-research-documentation](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/productivity/notion-research-documentation) | davila7/claude-code-templates | **74.6** | 20.6 | 15 | Research across Notion and synthesize into structured documentation; use when gathering info from multiple Not |
+| 14 |  | [technical-documentation](https://github.com/wondelai/skills/tree/main/technical-documentation) | wondelai/skills | **82.9** | 30.0 | 15 | Load before you write, fix or review developer docs: a README, how-to, tutorial, API reference, changelog or m |
+| 15 |  | [markdown-html-orchestrator](https://github.com/alirezarezvani/claude-skills/tree/main/markdown-html/skills/markdown-html-orchestrator) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when the user wants a markdown file turned into a single-file interactive HTML page (document, code review |
+| 16 |  | [customer-inquiry-intake](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/customer-inquiry-intake) | anthropics/claude-plugins-official | **82.7** | 21.0 | 15 | Reads a customer RFQ in whatever shape it arrived — a PDF drawing package, a 40-line spreadsheet, a portal exp |
+| 17 |  | [pptx-reference-deck-analysis](https://github.com/wshobson/agents/tree/main/plugins/pptx-deck-creation/skills/pptx-reference-deck-analysis) | wshobson/agents | **82.5** | 22.3 | 15 | Use when analyzing a reference PPTX for read-only structure, theme, typography, layout rhythm, diagnostics, de |
+| 18 | ↳ | [docx](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/document-processing/docx) | davila7/claude-code-templates | **82.4** | 28.4 | 15 | Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files). Trig |
+| 19 |  | [scientific-slides](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/scientific/scientific-slides) | davila7/claude-code-templates | **82.3** | 28.3 | 15 | Build slide decks and presentations for research talks. Use this for making PowerPoint slides, conference pres |
+| 20 |  | [hire-your-mck](https://github.com/brianlee0113/hire-your-mck/tree/main/plugin/skills/hire-your-mck) | brianlee0113/hire-your-mck | **82.1** | 30 | 15 | Build consulting-style PowerPoint decks (McKinsey-style storyline, action titles, one message per slide) with  |
+| 21 |  | [frontend-slides](https://github.com/affaan-m/ECC/tree/main/skills/frontend-slides) | affaan-m/ECC | **81.4** | 25.0 | 15 | Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when th |
+| 22 |  | [ib-check-deck](https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent/skills/ib-check-deck) | anthropics/financial-services | **81.0** | 22.0 | 15 | Investment banking presentation quality checker. Reviews a pitch deck or client-ready presentation for (1) num |
+| 23 | ↳ | [xlsx](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/document-processing/xlsx) | davila7/claude-code-templates | **81.0** | 27.0 | 15 | Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user  |
+| 24 |  | [baoyu-danger-x-to-markdown](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-danger-x-to-markdown) | JimLiu/baoyu-skills | **80.6** | 22.0 | 15 | Converts X (Twitter) tweets and articles to markdown with YAML front matter. Uses reverse-engineered API requi |
+| 25 |  | [baoyu-format-markdown](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-format-markdown) | JimLiu/baoyu-skills | **80.6** | 22.0 | 15 | Formats plain text or markdown files with frontmatter, titles, summaries, headings, bold, lists, and code bloc |
+| 26 |  | [baoyu-markdown-to-html](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-markdown-to-html) | JimLiu/baoyu-skills | **80.6** | 22.0 | 15 | Converts Markdown to styled HTML with WeChat-compatible themes. Supports code highlighting, math, Mermaid (ren |
+| 27 |  | [ppt-template-creator](https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins/financial-analysis/skills/ppt-template-creator) | anthropics/financial-services | **80.0** | 25.0 | 15 | Creates self-contained PPT template SKILLS (not presentations) from user-provided PowerPoint templates. Use ON |
+| 28 |  | [kami](https://github.com/tw93/Kami/tree/main/skills/kami) | tw93/Kami | **80.0** | 23.0 | 15 | Typesets resumes, one-pagers, white papers, letters, portfolios, slide decks, social cards, and landing pages  |
+| 29 |  | [marp-slide](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/marp-slide) | davila7/claude-code-templates | **80.0** | 26.0 | 15 | Create professional Marp presentation slides with 7 beautiful themes (default, minimal, colorful, dark, gradie |
+| 30 |  | [book-to-skill](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/book-to-skill/skills/book-to-skill) | alirezarezvani/claude-skills | **79.8** | 27.0 | 15 | Use when turning a book, docs folder or spec collection (PDF, EPUB, DOCX, HTML, Markdown) into an agent skill, |
+| 31 |  | [pptx-quality-gates](https://github.com/wshobson/agents/tree/main/plugins/pptx-deck-creation/skills/pptx-quality-gates) | wshobson/agents | **79.3** | 19.1 | 15 | Use when validating or repairing an editable PPTX deck for geometry, accessibility, native editability, source |
+| 32 | ↳ | [frontend-slides](https://github.com/zarazhangrui/frontend-slides/tree/main/.) | zarazhangrui/frontend-slides | **78.8** | 25.9 | 15 | Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when th |
+| 33 |  | [obsidian-clipper-template-creator](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/productivity/obsidian-clipper-template-creator) | davila7/claude-code-templates | **78.8** | 24.9 | 15 | Guide for creating templates for the Obsidian Web Clipper. Use when you want to create a new clipping template |
+| 34 |  | [board-deck-builder](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/board-deck-builder) | alirezarezvani/claude-skills | **78.8** | 26.0 | 15 | Use when building a board deck, investor update or QBR from all C-suite perspectives. Structures the narrative |
+| 35 |  | [spreadsheet](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/document-processing/spreadsheet) | davila7/claude-code-templates | **78.2** | 26.2 | 13 | Use when tasks involve creating, editing, analyzing, or formatting spreadsheets (`.xlsx`, `.csv`, `.tsv`) usin |
+| 36 |  | [slides](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/slides) | nextlevelbuilder/ui-ux-pro-max-skill | **77.2** | 13.3 | 15 | Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, an |
+| 37 |  | [deck-refresh](https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent/skills/deck-refresh) | anthropics/financial-services | **77.0** | 18.0 | 15 | Updates a presentation with new numbers — quarterly refreshes, earnings updates, comp rolls, rebased market da |
+| 38 |  | [md-document](https://github.com/alirezarezvani/claude-skills/tree/main/markdown-html/skills/md-document) | alirezarezvani/claude-skills | **76.8** | 24.0 | 15 | Use when converting long-form markdown (spec, RFC, report, plan) into a single-file HTML page with sticky TOC, |
+| 39 |  | [pptx-slide-specification](https://github.com/wshobson/agents/tree/main/plugins/pptx-deck-creation/skills/pptx-slide-specification) | wshobson/agents | **76.6** | 16.5 | 15 | Use when authoring or repairing a coordinate-explicit JSON specification for an editable PPTX deck. |
+| 40 |  | [swarmvault](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/swarmvault) | davila7/claude-code-templates | **76.0** | 22.0 | 15 | Use SwarmVault when the user needs a local-first knowledge vault that writes durable markdown, graph, search,  |
 
 ## Product & Business
 
-266 skills, 20 in final set. Top 40:
+282 skills, 20 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -492,25 +493,25 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 19 |  | [platform-oauth-linked-billing](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/platform-oauth-linked-billing) | davila7/claude-code-templates | **84.0** | 30 | 15 | Use when adding Claude Platform OAuth (linked billing) to an app, so that customers link their own Claude Cons |
 | 20 | ✅ | [before-you-build](https://github.com/wshobson/agents/tree/main/plugins/before-you-build/skills/before-you-build) | wshobson/agents | **83.4** | 23.2 | 15 | Pre-build product and feature risk review for founders, product managers, and AI-assisted builders. Use this s |
 | 21 |  | [daily-production-report](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing/skills/daily-production-report) | anthropics/claude-plugins-official | **83.3** | 21.5 | 15 | Produces the morning production report: output against plan by line, cell and product; OEE with availability,  |
-| 22 |  | [interview](https://github.com/alirezarezvani/claude-skills/tree/main/agent-launcher/skills/interview) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when someone has an agent idea to scope before launch ('help me scope an agent'). Interviews them about th |
-| 23 |  | [internal-comms](https://github.com/alirezarezvani/claude-skills/tree/main/business-operations/skills/internal-comms) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when announcing a reorg, tool rollout, policy change, leadership change, layoff or acquisition internally. |
-| 24 |  | [vendor-management](https://github.com/alirezarezvani/claude-skills/tree/main/business-operations/skills/vendor-management) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when scoring or auditing vendors: scorecards, SLA compliance and service credits, third-party risk tier or |
-| 25 |  | [chief-ai-officer-advisor](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/chief-ai-officer-advisor) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use for AI strategy decisions: API vs fine-tune vs build, EU AI Act or US state risk classification, when self |
-| 26 | ✅ | [competitive-intel](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/competitive-intel) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use for competitor analysis, battlecards, win/loss review or positioning against alternatives. Builds a tracki |
-| 27 | ↳ | [cto-advisor](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cto-advisor) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | CTO decisions: tech debt, architecture direction, scaling the engineering team, technology evaluation, DORA me |
-| 28 |  | [vpe-advisor](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/vpe-advisor) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when delivery is slowing, eng hiring is broken, team structure is unclear or you need to decide when to ad |
-| 29 |  | [business-name-fit](https://github.com/alirezarezvani/claude-skills/tree/main/marketing-skill/skills/business-name-fit) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when naming a company, brand or product, or checking whether a name works abroad, before committing to one |
-| 30 |  | [content-production](https://github.com/alirezarezvani/claude-skills/tree/main/marketing-skill/skills/content-production) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Write a blog post, article or guide end to end: research, outline, draft, SEO pass and quality gates. Use when |
-| 31 |  | [agile-product-owner](https://github.com/alirezarezvani/claude-skills/tree/main/product-team/agile-product-owner/skills/agile-product-owner) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use for backlog work: writing user stories and acceptance criteria, splitting epics, estimating or prioritizin |
-| 32 |  | [code-to-prd](https://github.com/alirezarezvani/claude-skills/tree/main/product-team/code-to-prd/skills/code-to-prd) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when asked to write a PRD or product spec from an existing codebase (reverse-engineer requirements, docume |
-| 33 |  | [competitive-teardown](https://github.com/alirezarezvani/claude-skills/tree/main/product-team/skills/competitive-teardown) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Deep competitor teardown: pricing, reviews, hiring, SEO, UX, scored across 12 dimensions with SWOT and positio |
-| 34 | ↳ | [product-manager-toolkit](https://github.com/alirezarezvani/claude-skills/tree/main/product-team/skills/product-manager-toolkit) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | PM toolkit: RICE prioritization, customer interview synthesis, PRDs and go-to-market. Use whenever the user as |
-| 35 |  | [product-skills](https://github.com/alirezarezvani/claude-skills/tree/main/product-team/skills/product-skills) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when a product request needs routing across the product-team skills (prioritization, OKRs, UX research, ex |
-| 36 |  | [saas-scaffolder](https://github.com/alirezarezvani/claude-skills/tree/main/product-team/skills/saas-scaffolder) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when starting a new SaaS app with auth, database, Stripe billing and a dashboard (Next.js App Router, Type |
-| 37 |  | [andreessen](https://github.com/alirezarezvani/claude-skills/tree/main/productivity/andreessen/skills/andreessen) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Blunt market-first verdict on an idea, venture or career bet, leading with the strongest counterargument, or a |
-| 38 |  | [pm-skills](https://github.com/alirezarezvani/claude-skills/tree/main/project-management/skills/pm-skills) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Router for project-management skills: sprints, portfolio health, Jira, Confluence, stakeholder comms, plus a d |
-| 39 |  | [senior-pm](https://github.com/alirezarezvani/claude-skills/tree/main/project-management/skills/senior-pm) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Project and portfolio management for multi-workstream programs: plans, status reports, risk registers, capacit |
-| 40 |  | [cmmc-readiness](https://github.com/alirezarezvani/claude-skills/tree/main/ra-qm-team/skills/cmmc-readiness) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when a defense contractor or subcontractor is preparing for a CMMC 2.0 Level 2 self-assessment or C3PAO as |
+| 22 |  | [blue-ocean-strategy](https://github.com/wondelai/skills/tree/main/blue-ocean-strategy) | wondelai/skills | **82.9** | 30 | 15 | Load before you escape a price war, find untapped buyers, cut or add parts of an offer, or judge a new-market  |
+| 23 |  | [continuous-discovery](https://github.com/wondelai/skills/tree/main/continuous-discovery) | wondelai/skills | **82.9** | 30 | 15 | Load before you set up regular customer research, choose which problem to tackle, test a risky assumption, or  |
+| 24 |  | [crossing-the-chasm](https://github.com/wondelai/skills/tree/main/crossing-the-chasm) | wondelai/skills | **82.9** | 30 | 15 | Load before you pick the first market for a tech product, plan its go-to-market, win mainstream buyers or line |
+| 25 |  | [good-strategy-bad-strategy](https://github.com/wondelai/skills/tree/main/good-strategy-bad-strategy) | wondelai/skills | **82.9** | 30 | 15 | Load before you write or review a strategy or annual plan, turn a list of goals into one, or decide what to st |
+| 26 |  | [hundred-million-offers](https://github.com/wondelai/skills/tree/main/hundred-million-offers) | wondelai/skills | **82.9** | 30 | 15 | Load before you build or review an offer, add bonuses or a guarantee, name a package, set a deadline, or work  |
+| 27 |  | [inspired-product](https://github.com/wondelai/skills/tree/main/inspired-product) | wondelai/skills | **82.9** | 30 | 15 | Load before you judge a product idea, plan a roadmap, staff product teams or write a product vision, even when |
+| 28 |  | [jobs-to-be-done](https://github.com/wondelai/skills/tree/main/jobs-to-be-done) | wondelai/skills | **82.9** | 30 | 15 | Load before you explain why customers buy, switch or leave, work out what they use instead, or decide which ne |
+| 29 |  | [lean-startup](https://github.com/wondelai/skills/tree/main/lean-startup) | wondelai/skills | **82.9** | 30 | 15 | Load before you scope a first version, test a business idea cheaply, judge if early growth is real, or decide  |
+| 30 |  | [made-to-stick](https://github.com/wondelai/skills/tree/main/made-to-stick) | wondelai/skills | **82.9** | 30 | 15 | Load before you write or review a pitch, talk, tagline or announcement, explain an idea to non-experts, or mak |
+| 31 |  | [mom-test](https://github.com/wondelai/skills/tree/main/mom-test) | wondelai/skills | **82.9** | 30 | 15 | Load before you write or review customer interview questions, tell real interest from politeness, or find peop |
+| 32 |  | [monetizing-innovation](https://github.com/wondelai/skills/tree/main/monetizing-innovation) | wondelai/skills | **82.8** | 29.9 | 15 | Load before you set or review a price, sort features into plans, choose freemium or a free trial, or test what |
+| 33 |  | [interview](https://github.com/alirezarezvani/claude-skills/tree/main/agent-launcher/skills/interview) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when someone has an agent idea to scope before launch ('help me scope an agent'). Interviews them about th |
+| 34 |  | [internal-comms](https://github.com/alirezarezvani/claude-skills/tree/main/business-operations/skills/internal-comms) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when announcing a reorg, tool rollout, policy change, leadership change, layoff or acquisition internally. |
+| 35 |  | [vendor-management](https://github.com/alirezarezvani/claude-skills/tree/main/business-operations/skills/vendor-management) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when scoring or auditing vendors: scorecards, SLA compliance and service credits, third-party risk tier or |
+| 36 |  | [chief-ai-officer-advisor](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/chief-ai-officer-advisor) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use for AI strategy decisions: API vs fine-tune vs build, EU AI Act or US state risk classification, when self |
+| 37 | ✅ | [competitive-intel](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/competitive-intel) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use for competitor analysis, battlecards, win/loss review or positioning against alternatives. Builds a tracki |
+| 38 | ↳ | [cto-advisor](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/cto-advisor) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | CTO decisions: tech debt, architecture direction, scaling the engineering team, technology evaluation, DORA me |
+| 39 |  | [vpe-advisor](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/vpe-advisor) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when delivery is slowing, eng hiring is broken, team structure is unclear or you need to decide when to ad |
+| 40 |  | [business-name-fit](https://github.com/alirezarezvani/claude-skills/tree/main/marketing-skill/skills/business-name-fit) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when naming a company, brand or product, or checking whether a name works abroad, before committing to one |
 
 ## Science & Research
 
@@ -561,7 +562,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Data, AI & ML
 
-327 skills, 26 in final set. Top 40:
+328 skills, 26 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -702,7 +703,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Engineering Workflow
 
-792 skills, 40 in final set. Top 40:
+810 skills, 40 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -882,7 +883,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 
 ## Productivity & Knowledge
 
-215 skills, 12 in final set. Top 40:
+220 skills, 12 in final set. Top 40:
 
 | # | | Skill | Repo | Score | Qual | Safe | What it does |
 |--:|---|---|---|--:|--:|--:|---|
@@ -914,43 +915,43 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | 26 |  | [understand-knowledge](https://github.com/KnowifyLab/Understand-Anything/tree/main/understand-anything-plugin/skills/understand-knowledge) | KnowifyLab/Understand-Anything | **84.1** | 25.0 | 15 | Analyze a Karpathy-pattern LLM wiki knowledge base and generate an interactive knowledge graph with entity ext |
 | 27 |  | [task-execution-engine](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/development/task-execution-engine) | davila7/claude-code-templates | **83.2** | 29.2 | 15 | Execute implementation tasks from design documents using markdown checkboxes. Use when (1) implementing featur |
 | 28 |  | [teach](https://github.com/mattpocock/skills/tree/main/skills/productivity/teach) | mattpocock/skills | **83.0** | 17.0 | 15 | Teach the user a new skill or concept, within this workspace. |
-| 29 |  | [agent-protocol](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/agent-protocol) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when C-suite advisor agents need to call each other or run a multi-role meeting. Defines invocation syntax |
-| 30 |  | [full-page-screenshot](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/skills/full-page-screenshot) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when asked for a full-page or long screenshot of a web page. Captures SPA scroll containers, lazy images a |
-| 31 |  | [tc-tracker](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/skills/tc-tracker) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when tracking technical changes as records, or handing work between AI sessions with a change record. Crea |
-| 32 |  | [write-a-skill](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/write-a-skill/skills/write-a-skill) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Create new agent skills with proper structure, progressive disclosure, and bundled resources. Use when user wa |
-| 33 |  | [google-workspace-cli](https://github.com/alirezarezvani/claude-skills/tree/main/engineering-team/google-workspace-cli/skills/google-workspace-cli) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use for Google Workspace admin or automation from the gws CLI (Gmail, Drive, Sheets, Calendar, Docs, Chat, Tas |
-| 34 |  | [capture](https://github.com/alirezarezvani/claude-skills/tree/main/productivity/capture/skills/capture) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use whenever the user unloads a messy brain dump of ideas, tasks and plans ('capture this', 'brain dump', a lo |
-| 35 |  | [atlassian-templates](https://github.com/alirezarezvani/claude-skills/tree/main/project-management/skills/atlassian-templates) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when creating or changing Jira or Confluence templates, blueprints or page layouts for reuse across the or |
-| 36 |  | [confluence-expert](https://github.com/alirezarezvani/claude-skills/tree/main/project-management/skills/confluence-expert) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when building or restructuring a Confluence space: page hierarchy, permissions, templates, Jira macros or  |
-| 37 |  | [jira-expert](https://github.com/alirezarezvani/claude-skills/tree/main/project-management/skills/jira-expert) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Jira setup and queries: JQL, workflows, custom fields, automation, dashboards. Use whenever the user needs a J |
-| 38 |  | [quality-documentation-manager](https://github.com/alirezarezvani/claude-skills/tree/main/ra-qm-team/skills/quality-documentation-manager) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use for QMS document control: numbering, versioning, change control or 21 CFR Part 11 e-signatures. Validates  |
-| 39 |  | [baoyu-wechat-summary](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-wechat-summary) | JimLiu/baoyu-skills | **82.6** | 26.0 | 13 | Summarizes WeChat group chat highlights into a structured digest using the local wx-cli binary (https://github |
-| 40 |  | [docs-governance](https://github.com/affaan-m/ECC/tree/main/skills/docs-governance) | affaan-m/ECC | **82.6** | 26.2 | 15 | Route broad documentation-governance requests to existing ECC skills and run an opt-in, read-only audit of map |
+| 29 |  | [drive-motivation](https://github.com/wondelai/skills/tree/main/drive-motivation) | wondelai/skills | **82.9** | 30 | 15 | Load before you design or judge a bonus, commission or reward plan, revive a disengaged team, or fix failing p |
+| 30 |  | [high-output-management](https://github.com/wondelai/skills/tree/main/high-output-management) | wondelai/skills | **82.9** | 29.9 | 15 | Load before you plan one-on-ones, write a performance review, delegate work or set team goals, OKRs and metric |
+| 31 |  | [traction-eos](https://github.com/wondelai/skills/tree/main/traction-eos) | wondelai/skills | **82.9** | 30 | 15 | Load before you set quarterly company goals, run a weekly leadership meeting, decide who owns what or build a  |
+| 32 |  | [agent-protocol](https://github.com/alirezarezvani/claude-skills/tree/main/c-level-advisor/skills/agent-protocol) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when C-suite advisor agents need to call each other or run a multi-role meeting. Defines invocation syntax |
+| 33 |  | [full-page-screenshot](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/skills/full-page-screenshot) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when asked for a full-page or long screenshot of a web page. Captures SPA scroll containers, lazy images a |
+| 34 |  | [tc-tracker](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/skills/tc-tracker) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when tracking technical changes as records, or handing work between AI sessions with a change record. Crea |
+| 35 |  | [write-a-skill](https://github.com/alirezarezvani/claude-skills/tree/main/engineering/write-a-skill/skills/write-a-skill) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Create new agent skills with proper structure, progressive disclosure, and bundled resources. Use when user wa |
+| 36 |  | [google-workspace-cli](https://github.com/alirezarezvani/claude-skills/tree/main/engineering-team/google-workspace-cli/skills/google-workspace-cli) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use for Google Workspace admin or automation from the gws CLI (Gmail, Drive, Sheets, Calendar, Docs, Chat, Tas |
+| 37 |  | [capture](https://github.com/alirezarezvani/claude-skills/tree/main/productivity/capture/skills/capture) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use whenever the user unloads a messy brain dump of ideas, tasks and plans ('capture this', 'brain dump', a lo |
+| 38 |  | [atlassian-templates](https://github.com/alirezarezvani/claude-skills/tree/main/project-management/skills/atlassian-templates) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when creating or changing Jira or Confluence templates, blueprints or page layouts for reuse across the or |
+| 39 |  | [confluence-expert](https://github.com/alirezarezvani/claude-skills/tree/main/project-management/skills/confluence-expert) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Use when building or restructuring a Confluence space: page hierarchy, permissions, templates, Jira macros or  |
+| 40 |  | [jira-expert](https://github.com/alirezarezvani/claude-skills/tree/main/project-management/skills/jira-expert) | alirezarezvani/claude-skills | **82.8** | 30 | 15 | Jira setup and queries: JQL, workflows, custom fields, automation, dashboards. Use whenever the user needs a J |
 
 ## Repos
 
 | Repo | Found via | Skills | In final | Avg top-10 | Stars | License |
 |---|---|--:|--:|--:|--:|---|
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | editorial-list | 26 | 24 | 95.9 | 127739 | MIT |
-| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.8 | 346643 | MIT |
-| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.2 | 214098 | Apache-2.0 |
+| [obra/superpowers](https://github.com/obra/superpowers) | reel-1 | 14 | 12 | 95.8 | 346644 | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | reel-2 | 17 | 15 | 95.2 | 214103 | Apache-2.0 |
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | reel-1 | 53 | 32 | 94.1 | 70429 | MIT |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 363801 | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | reel-2 | 26 | 13 | 92.6 | 363814 | MIT |
 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | editorial-list | 56 | 14 | 91.1 | 51049 | Apache-2.0 |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.9 | 177491 | MIT |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | reel-1 | 7 | 6 | 90.9 | 177496 | MIT |
 | [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | reel-1 | 33 | 17 | 90.4 | 37427 | MIT |
-| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.1 | 91557 | MIT |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | reel-2 | 1 | 1 | 90.1 | 91559 | MIT |
 | [wshobson/agents](https://github.com/wshobson/agents) | reel-1 | 172 | 37 | 90.1 | 44321 | MIT |
 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | editorial-list | 177 | 19 | 89.9 | 62322 | MIT |
-| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.8 | 68352 | MIT |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.6 | 36048 | CC-BY-4.0 |
+| [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | editorial-list | 1 | 1 | 89.8 | 68353 | MIT |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | reel-2 | 1 | 1 | 89.6 | 36050 | CC-BY-4.0 |
 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | reel-1 | 21 | 0 | 88.3 | 124809 | Apache-2.0 |
-| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.1 | 86350 | MIT |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.7 | 134764 | Apache-2.0 |
+| [blader/humanizer](https://github.com/blader/humanizer) | editorial-list | 1 | 1 | 88.1 | 86351 | MIT |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | reel-2 | 1 | 1 | 87.7 | 134766 | Apache-2.0 |
 | [garrytan/gstack](https://github.com/garrytan/gstack) | editorial-list | 69 | 9 | 87.2 | 146717 | MIT |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | github-search | 83 | 10 | 86.4 | 19821 | Apache-2.0 |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 9 | 86.4 | 332795 | MIT |
-| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.2 | 74061 | MIT |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | editorial-list | 329 | 9 | 86.4 | 332799 | MIT |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | reel-2 | 1 | 1 | 86.2 | 74064 | MIT |
 | [upstash/context7](https://github.com/upstash/context7) | reel-1 | 3 | 2 | 86.2 | 67223 | MIT |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | github-search | 344 | 4 | 86.0 | 114282 | Apache-2.0 |
 | [Jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills) | github-search | 71 | 14 | 85.5 | 12860 | MIT |
@@ -959,62 +960,64 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [huggingface/skills](https://github.com/huggingface/skills) | github-search | 18 | 3 | 84.5 | 11603 | Apache-2.0 |
 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates) | reel-1 | 800 | 14 | 84.0 | 35375 | MIT |
 | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video) | github-search | 1 | 1 | 83.7 | 23323 | Apache-2.0 |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 17 | 3 | 83.6 | 69752 | MIT |
-| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.5 | 129788 | Apache-2.0 |
-| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 83.5 | 116388 | Apache-2.0 |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | github-search | 17 | 3 | 83.6 | 69753 | MIT |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | editorial-list | 22 | 2 | 83.5 | 129787 | Apache-2.0 |
+| [tt-a1i/archify](https://github.com/tt-a1i/archify) | github-search | 6 | 0 | 83.5 | 116389 | Apache-2.0 |
 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | github-search | 10 | 0 | 83.4 | 28807 | Apache-2.0 |
 | [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) | github-search | 1 | 1 | 83.3 | 7786 | MIT |
 | [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | editorial-list | 1 | 1 | 82.9 | 45100 | MIT |
 | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | editorial-list | 7 | 1 | 82.9 | 28908 | MIT |
-| [anthropics/financial-services](https://github.com/anthropics/financial-services) | github-search | 51 | 9 | 82.8 | 42737 | Apache-2.0 |
+| [wondelai/skills](https://github.com/wondelai/skills) | github-search | 67 | 1 | 82.9 | 4983 | MIT |
+| [anthropics/financial-services](https://github.com/anthropics/financial-services) | github-search | 51 | 9 | 82.8 | 42738 | Apache-2.0 |
 | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | github-search | 98 | 1 | 82.8 | 15567 | MIT |
 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | editorial-list | 415 | 11 | 82.8 | 31820 | MIT |
-| [benjitaylor/skills](https://github.com/benjitaylor/skills) | instagram-reel | 1 | 1 | 82.7 | 4882 | MIT |
-| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.4 | 89212 | MIT |
-| [brianlee0113/hire-your-mck](https://github.com/brianlee0113/hire-your-mck) | github-search | 1 | 0 | 82.1 | 2679 | MIT |
-| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 10530 | MIT |
+| [benjitaylor/skills](https://github.com/benjitaylor/skills) | instagram-reel | 1 | 1 | 82.7 | 4883 | MIT |
+| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | github-search | 1 | 1 | 82.4 | 89215 | MIT |
+| [brianlee0113/hire-your-mck](https://github.com/brianlee0113/hire-your-mck) | github-search | 1 | 0 | 82.1 | 2680 | MIT |
+| [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) | github-search | 1 | 0 | 82.0 | 10531 | MIT |
 | [expo/skills](https://github.com/expo/skills) | github-search | 25 | 4 | 81.7 | 4506 | MIT |
 | [ParthJadhav/app-store-screenshots](https://github.com/ParthJadhav/app-store-screenshots) | github-search | 1 | 1 | 81.6 | 8463 | MIT |
-| [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.4 | 2117 | MIT |
+| [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | github-search | 1 | 1 | 81.4 | 2116 | MIT |
 | [nidhinjs/prompt-master](https://github.com/nidhinjs/prompt-master) | github-search | 1 | 0 | 81.1 | 17652 | MIT |
 | [browser-use/video-use](https://github.com/browser-use/video-use) | github-search | 2 | 2 | 80.8 | 32962 | MIT |
-| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.8 | 60381 | MIT |
-| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.2 | 223343 | MIT |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 19 | 0 | 80.2 | 117735 | Apache-2.0 |
+| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | github-search | 7 | 3 | 80.8 | 60382 | MIT |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | reel-2 | 7 | 2 | 80.2 | 223347 | MIT |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | github-search | 19 | 0 | 80.2 | 117736 | Apache-2.0 |
+| [tw93/Kami](https://github.com/tw93/Kami) | github-search | 1 | 0 | 80.0 | 13379 | MIT |
 | [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | github-search | 72 | 2 | 79.7 | 29154 | MIT |
 | [Sushegaad/Claude-Skills-Governance-Risk-and-Compliance](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance) | github-search | 36 | 3 | 79.1 | 1245 | MIT |
 | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | github-search | 16 | 0 | 79.0 | 19240 | Apache-2.0 |
 | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) | github-search | 1 | 0 | 78.8 | 35369 | MIT |
-| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 1 | 78.5 | 30184 | Apache-2.0 |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | github-search | 1 | 1 | 78.5 | 30185 | Apache-2.0 |
 | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | github-search | 6 | 0 | 78.4 | 3386 | MIT |
 | [cloudflare/skills](https://github.com/cloudflare/skills) | github-search | 25 | 0 | 78.0 | 3832 | Apache-2.0 |
 | [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | github-search | 16 | 0 | 78.0 | 12632 | MIT |
 | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | github-search | 1 | 1 | 77.8 | 9330 | MIT |
 | [rshankras/claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills) | github-search | 184 | 1 | 77.6 | 979 | MIT |
 | [Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) | github-search | 1 | 0 | 77.5 | 2849 | MIT |
-| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 2 | 1 | 77.0 | 85027 | MIT |
+| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | editorial-list | 2 | 1 | 77.0 | 85026 | MIT |
 | [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | github-search | 1 | 0 | 76.8 | 33109 | MIT |
 | [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) | github-search | 10 | 0 | 76.7 | 98586 | MIT |
 | [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) | github-search | 1 | 0 | 76.6 | 11555 | NOASSERTION |
-| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 76.0 | 8337 | MIT |
+| [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) | github-search | 1 | 0 | 76.0 | 8340 | MIT |
 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | github-search | 10 | 2 | 75.9 | 4003 | MIT |
 | [morganlinton/BeautifulRust](https://github.com/morganlinton/BeautifulRust) | github-search | 3 | 0 | 75.9 | 2403 | MIT |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.8 | 135992 | MIT |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | reel-2 | 16 | 1 | 75.8 | 135995 | MIT |
 | [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) | github-search | 7 | 1 | 75.7 | 7136 | MIT |
-| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | github-search | 1 | 1 | 75.6 | 19867 | MIT |
+| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | github-search | 1 | 1 | 75.6 | 19872 | MIT |
 | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | github-search | 1 | 0 | 75.3 | 5571 | MIT |
 | [ScrapeCreators/social-media-research-skills](https://github.com/ScrapeCreators/social-media-research-skills) | github-search | 13 | 0 | 75.3 | 10501 | MIT |
 | [supabase/agent-skills](https://github.com/supabase/agent-skills) | github-search | 2 | 0 | 75.3 | 3330 | MIT |
 | [brycewang-stanford/Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) | github-search | 4202 | 0 | 75.0 | 1676 | MIT |
 | [GarethManning/education-agent-skills](https://github.com/GarethManning/education-agent-skills) | github-search | 173 | 0 | 74.8 | 1208 | NOASSERTION |
 | [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill) | reel | 1 | 1 | 74.8 | 2516 | MIT |
-| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | instagram-reel | 1 | 0 | 74.8 | 244339 | MIT |
+| [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | instagram-reel | 1 | 0 | 74.8 | 244342 | MIT |
 | [Agents365-ai/video-podcast-maker](https://github.com/Agents365-ai/video-podcast-maker) | github-search | 2 | 0 | 74.7 | 1783 | MIT |
 | [Aaryan1524/Visualize](https://github.com/Aaryan1524/Visualize) | github-search | 1 | 0 | 74.5 | 3464 | MIT |
 | [arpitg1304/robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | github-search | 28 | 7 | 74.4 | 491 | Apache-2.0 |
-| [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | github-search | 1 | 1 | 73.6 | 23492 | MIT |
+| [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | github-search | 1 | 1 | 73.6 | 23493 | MIT |
 | [latent-spaces/brag](https://github.com/latent-spaces/brag) | github-search | 2 | 1 | 73.1 | 25380 | MIT |
-| [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide) | github-search | 11 | 0 | 72.5 | 1900 | Apache-2.0 |
+| [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide) | github-search | 11 | 0 | 72.5 | 1901 | Apache-2.0 |
 | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline) | editorial-list | 2 | 1 | 72.0 | 5590 | MIT |
 | [evanca/flutter-ai-rules](https://github.com/evanca/flutter-ai-rules) | github-search | 36 | 1 | 71.8 | 687 | MIT |
 | [phuryn/product-engineering](https://github.com/phuryn/product-engineering) | github-search | 39 | 0 | 71.7 | 1333 | MIT |
@@ -1028,15 +1031,15 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [adaptyteam/paywall-expert](https://github.com/adaptyteam/paywall-expert) | github-search | 1 | 0 | 68.8 | 1286 | MIT |
 | [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | github-search | 15 | 0 | 68.8 | 2094 | MIT |
 | [anthropics/launch-your-agent](https://github.com/anthropics/launch-your-agent) | github-search | 2 | 0 | 68.7 | 1797 | Apache-2.0 |
-| [googleworkspace/cli](https://github.com/googleworkspace/cli) | github-search | 95 | 0 | 68.4 | 32987 | Apache-2.0 |
+| [googleworkspace/cli](https://github.com/googleworkspace/cli) | github-search | 95 | 0 | 68.4 | 32986 | Apache-2.0 |
 | [LukasNiessen/terrashark](https://github.com/LukasNiessen/terrashark) | github-search | 1 | 0 | 68.1 | 532 | MIT |
 | [anthropics/k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills) | github-search | 4 | 3 | 68.0 | 728 | Apache-2.0 |
 | [DeadInternetStudios/unslop-godot](https://github.com/DeadInternetStudios/unslop-godot) | github-search | 1 | 0 | 68.0 | 1359 | MIT |
 | [akin-ozer/cc-devops-skills](https://github.com/akin-ozer/cc-devops-skills) | github-search | 31 | 0 | 67.8 | 358 | Apache-2.0 |
-| [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | github-search | 2 | 1 | 67.7 | 25814 | MIT |
+| [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | github-search | 2 | 1 | 67.7 | 25815 | MIT |
 | [Jaksenc/icon-design](https://github.com/Jaksenc/icon-design) | github-search | 1 | 0 | 67.0 | 1215 | MIT |
 | [skydoves/compose-performance-skills](https://github.com/skydoves/compose-performance-skills) | github-search | 26 | 0 | 66.5 | 545 | Apache-2.0 |
-| [evolsb/claude-legal-skill](https://github.com/evolsb/claude-legal-skill) | github-search | 1 | 0 | 66.4 | 551 | MIT |
+| [evolsb/claude-legal-skill](https://github.com/evolsb/claude-legal-skill) | github-search | 1 | 0 | 66.4 | 552 | MIT |
 | [sergiobanhos/generate-icons](https://github.com/sergiobanhos/generate-icons) | github-search | 1 | 0 | 65.8 | 416 | MIT |
 | [LukasNiessen/kubernetes-skill](https://github.com/LukasNiessen/kubernetes-skill) | github-search | 1 | 0 | 65.6 | 566 | MIT |
 | [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) | github-search | 15 | 0 | 64.7 | 393 | MIT |
@@ -1046,7 +1049,7 @@ Score out of 100 — see [METHODOLOGY.md](METHODOLOGY.md). ✅ = in the final se
 | [Nanako0129/sepia](https://github.com/Nanako0129/sepia) | github-search | 6 | 0 | 56.1 | 4277 | MIT |
 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills) | github-search | 6 | 3 | 54.5 | 117 | MIT |
 | [pedrambuilds/job-search-skill](https://github.com/pedrambuilds/job-search-skill) | github-search | 12 | 1 | 50.9 | 28 | MIT |
-| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 41420 | MIT |
+| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | excluded | 0 | 0 | — | 41422 | MIT |
 | [eyaltoledano/claude-task-master](https://github.com/eyaltoledano/claude-task-master) | no-skills | 0 | 0 | — | 28687 | NOASSERTION |
 | [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | no-skills | 0 | 0 | — | 61182 | NOASSERTION |
 | [new-silvermoon/awesome-android-agent-skills](https://github.com/new-silvermoon/awesome-android-agent-skills) | github-search | 0 | 0 | — | 1038 | Apache-2.0 |

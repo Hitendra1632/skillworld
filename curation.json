@@ -75,7 +75,21 @@
     "anthropics/k12-teacher-skills::k12-lesson-plan-creation": "education",
     "anthropics/k12-teacher-skills::k12-lesson-differentiation": "education",
     "anthropics/k12-teacher-skills::k12-lesson-prep": "education",
-    "anthropics/k12-teacher-skills::k12-check-for-understanding": "education"
+    "anthropics/k12-teacher-skills::k12-check-for-understanding": "education",
+    "wondelai/skills::technical-documentation": "docs-office",
+    "wondelai/skills::negotiation": "career",
+    "wondelai/skills::domain-driven-design": "engineering",
+    "wondelai/skills::software-design-philosophy": "engineering",
+    "wondelai/skills::system-design": "engineering",
+    "wondelai/skills::drive-motivation": "productivity",
+    "wondelai/skills::high-output-management": "productivity",
+    "wondelai/skills::traction-eos": "productivity",
+    "wondelai/skills::continuous-discovery": "product-strategy",
+    "wondelai/skills::mom-test": "product-strategy",
+    "wondelai/skills::monetizing-innovation": "product-strategy",
+    "wondelai/skills::obviously-awesome": "product-strategy",
+    "wondelai/skills::lean-analytics": "product-strategy",
+    "wondelai/skills::storybrand-messaging": "marketing-growth"
   },
   "exclude": {
     "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -236,7 +250,8 @@
     "coreyhaines31/marketingskills::social",
     "affaan-m/ECC::prompt-caching-strategy",
     "alirezarezvani/claude-skills::agent-designer",
-    "Moh4696/cinematic-skill::cinematic-film"
+    "Moh4696/cinematic-skill::cinematic-film",
+    "wondelai/skills::negotiation"
   ],
   "extra_triggers": {
     "make-a-documentary": [
@@ -508,6 +523,7 @@
     "coreyhaines31/marketingskills::social": "Used by an autopilot or workflow; pinned so the marketing cap cannot cut it.",
     "affaan-m/ECC::prompt-caching-strategy": "Added 2026-12-28 for the cut-my-ai-bill autopilot: over the bar, but its category was full. data-ai went from 25 to 26 so nothing is pushed out.",
     "alirezarezvani/claude-skills::agent-designer": "Added 2026-12-28 for the build-an-ai-agent autopilot: over the bar, but filed under design by mistake and cut. Moved to agents-skills, which went from 15 to 16. Its three scripts only read their input and write their output.",
-    "Moh4696/cinematic-skill::cinematic-film": "Added 2026-12-28 for the make-a-documentary autopilot, after its two test films rendered. media went from 20 to 21 so repo-launch-video, which launch-video falls back on, stays. Its scripts download only pictures, fonts and map outlines; its installer is not vendored."
+    "Moh4696/cinematic-skill::cinematic-film": "Added 2026-12-28 for the make-a-documentary autopilot, after its two test films rendered. media went from 20 to 21 so repo-launch-video, which launch-video falls back on, stays. Its scripts download only pictures, fonts and map outlines; its installer is not vendored.",
+    "wondelai/skills::negotiation": "Added 2027-01-01: no other skill in the set prepares a pay, offer or contract negotiation. Instructions only, no scripts. Career goes from 13 to 14, so nothing is pushed out."
   }
 }

@@ -1,6 +1,6 @@
 # skillworld job: List a product for sale online
 
-Job `product-listing-pack`, version 1.0.1.
+Job `product-listing-pack`, version 1.0.2.
 
 Help me with this job: list a product for sale online.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.
@@ -21,7 +21,7 @@ STEPS
 3. Write a listing for each shop. Result: listings.md. One section per shop: title, short bullets, description, tags. Use only facts.md; gaps stay [ADD: ...]. Use limits pasted by the person; otherwise write 'Limit: check in the shop' and keep titles short. No invented reviews, stock, discounts, delivery times or health claims.
 4. Plan the photos to take or make. Result: image-brief.md. Brief only; generate nothing and use no paid tool. 5 shots: main, scale, detail, in use, what is included. Each: framing, background, light, alt text. Phone-camera instructions. Never picture features or items not in facts.md. Unknown shop image sizes: 'check in the shop'.
 5. Draft your launch posts. Result: launch-posts.md. Three posts: announcement, behind it, reminder. Fit the places named in shops; if none is social, say so and write general ones. Use [LINK] for the listing and [ADD: ...] for unknowns. No fake urgency, customers or story. The person posts them.
-6. Catch claims you cannot back up. Result: listing-check.md. Compare every claim with facts.md. Fix unsupported ones in the files and list each change. List every remaining [ADD: ...] with the question that fills it. Flag health, safety, eco or 'handmade' claims to verify against the shop's rules. Say this is no legal check. Pause. STOP and ask me before going on.
+6. Catch claims you cannot back up. Result: listing-check.md. Compare every claim with facts.md. Fix unsupported ones in the files and list each change. List every remaining [ADD: ...] with the question that fills it. Flag health, safety, eco or 'handmade' claims to verify against the shop's rules. Say this is no legal check. Pause. If the person corrects or adds a fact, update facts.md first (marked 'you said'), then every file that uses it. STOP and ask me before going on.
 7. Tell you what to do next. Result: next-steps.md. Write in one pass, no interview. Headings: What happens now, Today, This week, Every week. Name the file for each task: fill gaps, take photos, paste listings, post. Weekly: note views, questions and sales the shop shows; change one thing. Promise no results. The person publishes everything.
 
 RULES

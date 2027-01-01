@@ -134,7 +134,7 @@
       ],
       "produces": "listing-check.md",
       "checkpoint": true,
-      "how": "Compare every claim with facts.md. Fix unsupported ones in the files and list each change. List every remaining [ADD: ...] with the question that fills it. Flag health, safety, eco or 'handmade' claims to verify against the shop's rules. Say this is no legal check. Pause.",
+      "how": "Compare every claim with facts.md. Fix unsupported ones in the files and list each change. List every remaining [ADD: ...] with the question that fills it. Flag health, safety, eco or 'handmade' claims to verify against the shop's rules. Say this is no legal check. Pause. If the person corrects or adds a fact, update facts.md first (marked 'you said'), then every file that uses it.",
       "model_tier": "standard",
       "plain": "Catching claims you cannot back up"
     },
@@ -179,7 +179,7 @@
     ]
   },
   "first_prompt": "Run the product-listing-pack autopilot. I am selling <product> on <shop>. I will paste what I know about it.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "category": "launch-and-sell",
   "difficulty": "starter",
   "featured": false,

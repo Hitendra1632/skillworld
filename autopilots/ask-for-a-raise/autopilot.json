@@ -130,7 +130,7 @@
     },
     {
       "id": "talk",
-      "skill": "sales-enablement",
+      "skill": "negotiation",
       "goal": "Prepare what to say, and answers to a no.",
       "takes": [
         "proof.csv",
@@ -141,7 +141,7 @@
       ],
       "produces": "talk-notes.md",
       "checkpoint": false,
-      "how": "A pay talk, not sales: ask for no product context. One page: 30-second opening with the ask, then stop talking; three proof points; replies to 'no budget', 'not now', 'you are paid fairly', a lower figure, and any past no; questions to ask: what would make it a yes, by when, who decides. No threats, invented offers, or claims about colleagues. Mark the lowest figure 'do not say'. No legal advice.",
+      "how": "One page, no scores or theory: 30-second opening with the ask, then stop talking; three proof points; replies to 'no budget', 'not now', 'you are paid fairly', a lower figure, and any past no; questions to ask: what would make it a yes, by when, who decides. No threats, invented offers, or claims about colleagues. Mark the lowest figure 'do not say'. No legal advice.",
       "model_tier": "standard",
       "plain": "Preparing what to say, and answers to a no"
     },
@@ -180,6 +180,7 @@
       "doc-coauthoring"
     ],
     "talk": [
+      "sales-enablement",
       "doc-coauthoring"
     ],
     "next": [
@@ -237,7 +238,7 @@
     }
   ],
   "first_prompt": "Run the ask-for-a-raise autopilot. I will tell you my job and what I have done.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "get-hired",
   "difficulty": "starter",
   "added": "2026-12-31",

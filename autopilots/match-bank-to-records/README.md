@@ -19,7 +19,7 @@ Paste a month of bank lines and your own list of sales and costs. See what match
 Every check must hold before the job counts as done:
 
 - `files-exist`: All seven output files exist and are not empty. Check it by: Run test -s on each file.
-- `every-line-kept`: Every bank line given has one row in bank-lines.csv and every record given has one row in record-lines.csv, with the same amount apart from the plus or minus sign, or [to confirm]. Check it by: Count the lines in the input and compare counts and amounts with both files.
+- `every-line-kept`: Every bank line given has one row in bank-lines.csv and every record given has one row in record-lines.csv, with the same amount apart from the plus or minus sign, or as the person later corrected it, or [to confirm]. Check it by: Count the lines in the input and compare counts and amounts with both files.
 - `ids-used-once`: Every bank id with in period 'yes' and every record id appears in exactly one row of matches.csv. Check it by: Collect the ids with a short script and look for missing or repeated ones.
 - `matched-equal`: Every row with status matched has a difference of zero, and each difference equals bank amount minus record amount where both exist. Check it by: Recompute with a short script.
 - `open-listed`: Every row with status possible, bank only or record only in matches.csv has its ids in open-items.md. Check it by: Compare the ids in both files.

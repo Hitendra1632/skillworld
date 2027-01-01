@@ -28,6 +28,7 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - job-search-brief: Turn your experience and wishes into a clear plan of which jobs to aim for. By ArsenOria (MIT). `skills/career/job-search-brief`
 - linkedin-profile-optimizer: Rewrite your LinkedIn profile so recruiters can find you. By Paramchoudhary (MIT). `skills/career/linkedin-profile-optimizer`
 - linkedin-search-plan: Get ready-to-click LinkedIn job searches for the roles you want. By ArsenOria (MIT). `skills/career/linkedin-search-plan`
+- negotiation: Prepares you to negotiate pay, prices, offers and contracts. By wondelai (MIT). `skills/career/negotiation`
 - offer-comparison-analyzer: Compares job offers side by side, including total pay and benefits. By davila7 (MIT). `skills/career/offer-comparison-analyzer`
 - portfolio-case-study-writer: Turns resume bullets into full portfolio case studies. By davila7 (MIT). `skills/career/portfolio-case-study-writer`
 - resume-tailor: Adjust your resume for one job posting while keeping it truthful. By Paramchoudhary (MIT). `skills/career/resume-tailor`

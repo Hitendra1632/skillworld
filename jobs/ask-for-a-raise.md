@@ -1,6 +1,6 @@
 # skillworld job: Ask for a raise with proof and a plan
 
-Job `ask-for-a-raise`, version 1.0.0.
+Job `ask-for-a-raise`, version 1.0.1.
 
 Help me with this job: ask for a raise with proof and a plan.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.
@@ -21,7 +21,7 @@ STEPS
 3. Choose what to ask for. Result: my-ask.md. One pass. Headings: What I ask for, Why this, Lowest I would accept, If money is not possible, Not known. Their figure; else choices from pay-sources.csv, source named; else [YOU CHOOSE]. Title only: no figure. Fixed pay scale: ask for a higher step or regrading. Lowest: ask them, never suggest; unknown is [YOU CHOOSE]. Rise and percent only if pay known, same unit. Say if sources are below the ask. Never bluff. Private file. Pause. STOP and ask me before going on.
 4. Write a one-page case your manager can pass on. Result: raise-case.md. Save only the case, no notes or options. Under 300 words, calm, first person: the ask, up to three results with proof, role growth only if proof.csv shows it, pay sources with links if any, a request to talk. Only facts from proof.csv and role; promise nothing new. Shared work says 'we'. No bills, colleagues' pay, lowest figure or private worry. Gaps: [ADD], [YOU CHOOSE]. Pause: ask what is untrue; correct earlier files too. STOP and ask me before going on.
 5. Write the messages to send. Result: messages.md. Save only three drafts, each under 100 words: ask for a meeting (name the topic from my-ask.md: pay, title or hours; no figure), thank-you after the meeting with [what was agreed], polite nudge if no answer by [date agreed]. Names stay [NAME]. Never include the lowest figure, or another offer. Meeting already booked: replace the first with a short note confirming the topic. They send everything themselves.
-6. Prepare what to say, and answers to a no. Result: talk-notes.md. A pay talk, not sales: ask for no product context. One page: 30-second opening with the ask, then stop talking; three proof points; replies to 'no budget', 'not now', 'you are paid fairly', a lower figure, and any past no; questions to ask: what would make it a yes, by when, who decides. No threats, invented offers, or claims about colleagues. Mark the lowest figure 'do not say'. No legal advice.
+6. Prepare what to say, and answers to a no. Result: talk-notes.md. One page, no scores or theory: 30-second opening with the ask, then stop talking; three proof points; replies to 'no budget', 'not now', 'you are paid fairly', a lower figure, and any past no; questions to ask: what would make it a yes, by when, who decides. No threats, invented offers, or claims about colleagues. Mark the lowest figure 'do not say'. No legal advice.
 7. Tell you what to do now. Result: next-steps.md. One pass. Headings: How this works, Today, Before the talk, After the talk, If the answer is no. Today: every [ADD] and [YOU CHOOSE] left in my-ask.md, raise-case.md and talk-notes.md, then which message to send. Private: my-ask.md, talk-notes.md. Before: practise aloud. After: get any yes in writing. If no: agree what would change it and a date. Only dates they gave. Promise nothing. Pause; carry any change into every file it affects. STOP and ask me before going on.
 
 RULES

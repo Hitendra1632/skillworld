@@ -1,6 +1,6 @@
 # skillworld job: Get your papers ready for tax time
 
-Job `get-papers-ready-for-tax`, version 1.0.0.
+Job `get-papers-ready-for-tax`, version 1.0.1.
 
 Help me with this job: get your papers ready for tax time.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.
@@ -22,7 +22,7 @@ STEPS
 4. Find gaps and things that do not match. Result: problems.md. By hand is fine for few rows. Each line: paper or figure id, problem, what to do. Check: every missing or unsure paper, every [to confirm], wrong year, same paper twice, income named in the profile with no paper, months not covered, paper with no matching profile fact. A repeat may be real: flag, never delete. None: 'No problems found by these checks'. Never say income can be left out; ask the preparer.
 5. Write messages to get missing papers. Result: requests.md. One short draft (under 90 words) per sender of a missing paper: which paper, which year, a safe way to send it. Papers they can download: say where to look instead of a draft. Names stay [NAME]. Never put ID or account numbers in a message; warn to use the sender's official site or known number, not a link in an email. Nothing missing: 'No requests needed'. They send everything.
 6. Write a note for whoever files. Result: handover-note.md. One pass, under 350 words. Headings: My year, Papers attached, Still coming, Questions. Name each paper with its id; copy figures, never recalculate. My year: all profile income, even if asked to omit some. Still coming: missing, unsure papers. Questions: open problems, Not known items, what only a preparer or tax office can answer; never answer. Filing it yourself: same note, your checklist. No claim about tax owed or refunds. Pause: correct earlier files too. STOP and ask me before going on.
-7. Tell you what to do now. Result: next-steps.md. One pass. Headings: How this works, Today, This week, Before you file, Next year. Label preparer's date and official filing date separately. Filing date: official page with link, or theirs marked 'you said'; else [check the date on the official tax site], first under Today. Near or past: contact preparer or tax office today. Send the preparer handover-note.md, paper-checklist.csv, figures.csv. Before: they or the preparer check and file. Next year: one folder. Not tax advice. STOP and ask me before going on.
+7. Tell you what to do now. Result: next-steps.md. One pass. Headings: How this works, Today, This week, Before you file, Next year. Label preparer's and official filing dates separately. Filing date: official page with link, or theirs marked 'you said'; else [check the date on the official tax site], first under Today. Near or past: contact them today. Send the preparer handover-note.md, paper-checklist.csv, figures.csv. Before: they or preparer check, then file. Next year: one folder. Not tax advice. Pause: correct earlier files too. STOP and ask me before going on.
 
 RULES
 - Invent nothing. If you were not told something, write [to confirm] or [ADD: what is needed].

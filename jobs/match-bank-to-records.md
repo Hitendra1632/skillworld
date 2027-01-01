@@ -1,6 +1,6 @@
 # skillworld job: Match your bank to your records each month
 
-Job `match-bank-to-records`, version 1.0.0.
+Job `match-bank-to-records`, version 1.0.1.
 
 Help me with this job: match your bank to your records each month.
 Ask me these questions one at a time, and wait for each answer before the next. Start now: your whole first reply is question 1 and nothing else. Do not explain or summarise this message.
@@ -36,7 +36,7 @@ RULES
 FINAL CHECK
 Before you say the job is done, check each of these against what you made, say pass or fail for each, and fix any fail:
 - All seven output files exist and are not empty.
-- Every bank line given has one row in bank-lines.csv and every record given has one row in record-lines.csv, with the same amount apart from the plus or minus sign, or [to confirm].
+- Every bank line given has one row in bank-lines.csv and every record given has one row in record-lines.csv, with the same amount apart from the plus or minus sign, or as the person later corrected it, or [to confirm].
 - Every bank id with in period 'yes' and every record id appears in exactly one row of matches.csv.
 - Every row with status matched has a difference of zero, and each difference equals bank amount minus record amount where both exist.
 - Every row with status possible, bank only or record only in matches.csv has its ids in open-items.md.

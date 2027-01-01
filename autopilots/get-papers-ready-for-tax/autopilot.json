@@ -161,7 +161,7 @@
       ],
       "produces": "next-steps.md",
       "checkpoint": true,
-      "how": "One pass. Headings: How this works, Today, This week, Before you file, Next year. Label preparer's date and official filing date separately. Filing date: official page with link, or theirs marked 'you said'; else [check the date on the official tax site], first under Today. Near or past: contact preparer or tax office today. Send the preparer handover-note.md, paper-checklist.csv, figures.csv. Before: they or the preparer check and file. Next year: one folder. Not tax advice.",
+      "how": "One pass. Headings: How this works, Today, This week, Before you file, Next year. Label preparer's and official filing dates separately. Filing date: official page with link, or theirs marked 'you said'; else [check the date on the official tax site], first under Today. Near or past: contact them today. Send the preparer handover-note.md, paper-checklist.csv, figures.csv. Before: they or preparer check, then file. Next year: one folder. Not tax advice. Pause: correct earlier files too.",
       "model_tier": "standard",
       "plain": "Writing down what to do now"
     }
@@ -240,7 +240,7 @@
     }
   ],
   "first_prompt": "Run the get-papers-ready-for-tax autopilot. I will tell you my country, the year and how I earned money.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "law-and-money",
   "difficulty": "starter",
   "added": "2026-12-31",

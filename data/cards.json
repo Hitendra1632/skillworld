@@ -192,6 +192,18 @@
   "source_hash": "0d958afe40fbf41c1073feb7703e52440d5439da2b9da3695fe8ced4c98dbda1"
  },
  {
+  "name": "negotiation",
+  "one_liner": "Prepares you to negotiate pay, prices, offers and contracts.",
+  "who_its_for": "Anyone facing a raise, job offer, vendor or contract talk",
+  "try_this": "Help me prepare to ask for a raise. Here are the facts: <your role, pay and results>.",
+  "you_get": "A plan with your opening, your limit, what to trade and what to say if they refuse.",
+  "needs": [
+   "nothing"
+  ],
+  "level": "beginner",
+  "source_hash": "b26e1132e948151c1268907b434480d48c19326780c1f717b1eda165a0ba9668"
+ },
+ {
   "name": "portfolio-case-study-writer",
   "one_liner": "Turns resume bullets into full portfolio case studies.",
   "who_its_for": "Job seekers and freelancers",
@@ -803,8 +815,7 @@
    "nothing"
   ],
   "level": "beginner",
-  "source_hash": "b42a932bf69e629e763dfa15a62b5f44d006aed96ec6fff994c21f5e14827c55",
-  "stale": true
+  "source_hash": "caa1ef06a03aa082fc91a0ec1ab76f28969d6d26bba5aaa53cef54fa7ce80f89"
  },
  {
   "name": "unslop",
@@ -972,8 +983,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "69f3f5374548d889f1fe7d2ac13cf990757b9567a6f36fd88f6080b65bee17eb",
-  "stale": true
+  "source_hash": "54fa6fef5162c31ad928e7486ea9baf3bacc3c9255259c7bc06f9d53700cd1a9"
  },
  {
   "name": "design-consultation",
@@ -1882,8 +1892,7 @@
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "bf2e8e66ae21ae95d836fb11af8bdc87078bcd307cf55eb189db8a4629f1c4bb",
-  "stale": true
+  "source_hash": "bf832bbe6e98c1951a66fa3790e10629492ead68e463175e20c34bfe1c916371"
  },
  {
   "name": "find-docs",
@@ -2788,13 +2797,12 @@
   "one_liner": "Edits video and audio on your own computer with FFmpeg.",
   "who_its_for": "Creators editing recordings, reels and shorts",
   "try_this": "Cut <video file> into a 9:16 clip with captions and loudness fixed for YouTube.",
-  "you_get": "Edited video and audio files with checks on the result",
+  "you_get": "Edited video and audio files with checks on the result, and captions timed to your script if you have one",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "36689a95c83af741498154cdccdfeb8075412560759515980bb4f9c4db3c67c4",
-  "stale": true
+  "source_hash": "2c06c5bfe26d26eefb648290bcf12b090ff7521dea57ba327e4c5c10e02d980e"
  },
  {
   "name": "cinematic-film",

@@ -102,7 +102,7 @@ CVs, interviews and the offer.
 
 | Autopilot | For | What you get | Skills used | Start line | Reports |
 |---|---|---|---|---|---|
-| [Ask for a raise with proof and a plan](https://hitendra1632.github.io/skillworld/autopilots/ask-for-a-raise/) | everyday | Turn what you have done into proof, compare your pay with real sources, choose a number, and get a one-page case, messages and notes for the talk. | xlsx, doc-coauthoring, copywriting, sales-enablement | `/autopilot ask-for-a-raise` | No reports yet |
+| [Ask for a raise with proof and a plan](https://hitendra1632.github.io/skillworld/autopilots/ask-for-a-raise/) | everyday | Turn what you have done into proof, compare your pay with real sources, choose a number, and get a one-page case, messages and notes for the talk. | xlsx, doc-coauthoring, copywriting, negotiation | `/autopilot ask-for-a-raise` | No reports yet |
 | [Choose between two job offers](https://hitendra1632.github.io/skillworld/autopilots/choose-between-job-offers/) | jobseeker | Work out what matters to you, compare the offers fairly, get a hard second opinion and leave with a one-page decision. | interview-me, offer-comparison-analyzer, idea-refine, docx | `/autopilot choose-between-job-offers` | No reports yet |
 | [Find a job and apply without getting lost](https://hitendra1632.github.io/skillworld/autopilots/find-a-job/) | jobseeker | Decide what to look for, search the right job sites, weed out bad posts, reach people, and get a weekly plan that tells you what to do next. | job-search-brief, linkedin-search-plan, job-research, job-check, linkedin-profile-optimizer, cold-email-writer, xlsx, interview-prep-generator, doc-coauthoring | `/autopilot find-a-job` | No reports yet |
 | [Turn a resume bullet into a portfolio case study](https://hitendra1632.github.io/skillworld/autopilots/portfolio-case-study/) | jobseeker | Expand one line from your resume into a full project story, make it sound like you, and plan where it sits on your portfolio page. | portfolio-case-study-writer, humanizer, interactive-portfolio | `/autopilot portfolio-case-study` | No reports yet |
@@ -463,9 +463,9 @@ scripts/                      fetch.py (pull) and evaluate.py (score, rank, buil
 Every skill here belongs to its upstream author and keeps its upstream license. Each vendored folder has a `SOURCE.md` linking back and a copy of the upstream license (`LICENSE.txt` or `UPSTREAM-LICENSE`). Only repos with permissive licenses (MIT, Apache-2.0, CC-BY) are vendored. If you're an author and want a skill removed or re-pointed, open an issue. The skillworld scripts and docs are MIT.
 
 
-## The final set (362 skills)
+## The final set (363 skills)
 
-_Last updated 2027-01-01 · 8554 skills scored from 115 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
+_Last updated 2027-01-01 · 8622 skills scored from 117 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
 
 
 <details><summary><b>Mobile Development</b> — 20 skills</summary>
@@ -528,10 +528,11 @@ _Last updated 2027-01-01 · 8554 skills scored from 115 repos. Full ranking: [LE
 
 </details>
 
-<details><summary><b>Career & Hiring</b> — 13 skills</summary>
+<details><summary><b>Career & Hiring</b> — 14 skills</summary>
 
 | Skill | Score | From | What it does |
 |---|--:|---|---|
+| [`negotiation`](skills/career/negotiation) | 82.9 | [wondelai/skills](https://github.com/wondelai/skills/tree/main/negotiation) | Load before you ask for a raise, answer a job offer, negotiate a vendor or contract price, settle a pricing dispute, or  |
 | [`portfolio-case-study-writer`](skills/career/portfolio-case-study-writer) | 79.0 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/career/portfolio-case-study-writer) | Transform resume bullets into detailed portfolio case studies with context, action, and outcome. Use when the user menti |
 | [`interactive-portfolio`](skills/career/interactive-portfolio) | 79.0 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/interactive-portfolio) | Expert in building portfolios that actually land jobs and clients - not just showing work, but creating memorable experi |
 | [`offer-comparison-analyzer`](skills/career/offer-comparison-analyzer) | 78.2 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/career/offer-comparison-analyzer) | Compare multiple job offers side-by-side with total compensation analysis. Use when the user has multiple offers and wan |

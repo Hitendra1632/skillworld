@@ -11,7 +11,7 @@ Turn what you have done into proof, compare your pay with real sources, choose a
 3. **doc-coauthoring** (anthropics): Choose what to ask for.
 4. **copywriting** (coreyhaines31): Write a one-page case your manager can pass on.
 5. **copywriting** (coreyhaines31): Write the messages to send.
-6. **sales-enablement** (coreyhaines31): Prepare what to say, and answers to a no.
+6. **negotiation** (wondelai): Prepare what to say, and answers to a no.
 7. **doc-coauthoring** (anthropics): Tell you what to do now.
 
 ## Done when

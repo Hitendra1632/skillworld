@@ -184,7 +184,7 @@
     },
     {
       "id": "every-line-kept",
-      "check": "Every bank line given has one row in bank-lines.csv and every record given has one row in record-lines.csv, with the same amount apart from the plus or minus sign, or [to confirm].",
+      "check": "Every bank line given has one row in bank-lines.csv and every record given has one row in record-lines.csv, with the same amount apart from the plus or minus sign, or as the person later corrected it, or [to confirm].",
       "how_to_check": "Count the lines in the input and compare counts and amounts with both files.",
       "kind": "count"
     },
@@ -226,7 +226,7 @@
     }
   ],
   "first_prompt": "Run the match-bank-to-records autopilot. I will paste my bank lines and my own records for one month.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "category": "law-and-money",
   "difficulty": "starter",
   "added": "2026-12-31",
