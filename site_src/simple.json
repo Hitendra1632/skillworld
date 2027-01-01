@@ -9798,6 +9798,284 @@
     "Turn one into ten",
     "So a better page also becomes posts."
    ]
+  },
+  "appeal-a-health-insurance-denial": {
+   "card": "Appeal a health insurance no",
+   "pic": "shield",
+   "ask": "Help me appeal a health insurance refusal",
+   "questions": [
+    [
+     "denial",
+     "What does the refusal letter say?"
+    ],
+    [
+     "country",
+     "Where are you, and where is the insurance from?"
+    ],
+    [
+     "care",
+     "What was refused, and have you had it yet?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "facts"
+     ],
+     "Puts the facts and the deadline in order"
+    ],
+    [
+     [
+      "reason"
+     ],
+     "Finds why they said no"
+    ],
+    [
+     [
+      "proof"
+     ],
+     "Lists your proof and what is missing"
+    ],
+    [
+     [
+      "doctor"
+     ],
+     "Writes a note to your doctor"
+    ],
+    [
+     [
+      "letter"
+     ],
+     "Writes the appeal letter"
+    ]
+   ],
+   "checks": [
+    [
+     "quotes-real",
+     "Are the insurer's words exact?"
+    ],
+    [
+     "reasons-answered",
+     "Is every reason answered?"
+    ],
+    [
+     "proof-real",
+     "Does it list only proof you have?"
+    ]
+   ],
+   "gets": [
+    [
+     "appeal-letter.md",
+     "letter",
+     "An appeal to send"
+    ],
+    [
+     "doctor-note.md",
+     "letter",
+     "A note asking your doctor for help"
+    ],
+    [
+     "evidence-list.csv",
+     "list",
+     "Your proof, and what is missing"
+    ],
+    [
+     "denial-check.md",
+     "check",
+     "Why they said no, in plain words"
+    ]
+   ],
+   "next": [
+    "dispute-a-bill",
+    "Dispute a bill",
+    "If the bill itself is wrong."
+   ]
+  },
+  "quote-a-job": {
+   "card": "Write a quote for a job",
+   "pic": "tag",
+   "ask": "Help me write a quote for a customer",
+   "questions": [
+    [
+     "job",
+     "What does the customer want done?"
+    ],
+    [
+     "prices",
+     "What do you charge for it?"
+    ],
+    [
+     "business",
+     "What is your business name, country and currency?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "brief"
+     ],
+     "Writes down the job and what is unclear"
+    ],
+    [
+     [
+      "costs"
+     ],
+     "Adds up the price line by line"
+    ],
+    [
+     [
+      "quote",
+      "word"
+     ],
+     "Writes the quote and makes a Word file"
+    ],
+    [
+     [
+      "check"
+     ],
+     "Checks the sums and the promises"
+    ],
+    [
+     [
+      "follow"
+     ],
+     "Writes the follow-up messages"
+    ]
+   ],
+   "checks": [
+    [
+     "prices-traced",
+     "Is every price one you gave?"
+    ],
+    [
+     "totals-match",
+     "Do the totals match?"
+    ],
+    [
+     "no-private-costs",
+     "Are your own costs kept private?"
+    ]
+   ],
+   "gets": [
+    [
+     "quote.docx",
+     "doc",
+     "A quote to send"
+    ],
+    [
+     "price-sheet.csv",
+     "sheet",
+     "Your price, line by line"
+    ],
+    [
+     "messages.md",
+     "talk",
+     "Messages to send with it"
+    ],
+    [
+     "quote-check.md",
+     "check",
+     "What to fix before you send it"
+    ]
+   ],
+   "next": [
+    "client-onboarding-pack",
+    "Welcome a client",
+    "When they say yes."
+   ]
+  },
+  "care-for-a-parent": {
+   "card": "Care for an older parent",
+   "pic": "people",
+   "ask": "Help me organise care for my parent",
+   "questions": [
+    [
+     "person",
+     "Who needs help, and what has become hard?"
+    ],
+    [
+     "country",
+     "Which country do they live in?"
+    ],
+    [
+     "people",
+     "Who can help, and when?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "needs"
+     ],
+     "Writes down what they need and want"
+    ],
+    [
+     [
+      "sheet"
+     ],
+     "Makes one page for the doctor"
+    ],
+    [
+     [
+      "week"
+     ],
+     "Shares out the week"
+    ],
+    [
+     [
+      "papers",
+      "ask"
+     ],
+     "Lists the papers and the questions to ask"
+    ],
+    [
+     [
+      "talk"
+     ],
+     "Helps you talk about it"
+    ]
+   ],
+   "checks": [
+    [
+     "medicines-copied",
+     "Are the medicines copied exactly?"
+    ],
+    [
+     "week-honest",
+     "Is every helper someone you named?"
+    ],
+    [
+     "no-medical-advice",
+     "Does it stay out of medical advice?"
+    ]
+   ],
+   "gets": [
+    [
+     "care-week.csv",
+     "calendar",
+     "Who does what each day"
+    ],
+    [
+     "health-page.md",
+     "page",
+     "One page for appointments"
+    ],
+    [
+     "papers-list.csv",
+     "list",
+     "The papers to find"
+    ],
+    [
+     "talk-notes.md",
+     "talk",
+     "What to say to your parent and family"
+    ]
+   ],
+   "next": [
+    "household-budget",
+    "Sort out my money",
+    "To see what paid help would cost."
+   ]
   }
  },
  "goals": {
@@ -11047,6 +11325,34 @@
     "bookkeeping",
     "close the month",
     "match payments"
+   ],
+   "appeal-a-health-insurance-denial": [
+    "insurance denied",
+    "claim denied",
+    "denied claim",
+    "prior authorization",
+    "insurance refused",
+    "insurance appeal"
+   ],
+   "quote-a-job": [
+    "estimate",
+    "quotation",
+    "price a job",
+    "builder",
+    "plumber",
+    "painter",
+    "cleaner",
+    "tradesperson"
+   ],
+   "care-for-a-parent": [
+    "elderly parent",
+    "ageing parent",
+    "aging parent",
+    "caregiver",
+    "carer",
+    "mum",
+    "grandparent",
+    "dementia"
    ]
   }
  }

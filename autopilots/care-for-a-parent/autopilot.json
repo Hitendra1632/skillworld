@@ -1,0 +1,246 @@
+{
+  "slug": "care-for-a-parent",
+  "title": "Organise care for an older parent",
+  "one_liner": "Put one clear plan around a parent who needs more help: what they need and want, who does what each week, one page for doctors, the papers to find and how to talk about it.",
+  "audience": "everyday",
+  "time_estimate": "45 min",
+  "needs": [
+    "nothing: tell it in your own words; a medicine list helps, and nothing is sent for you"
+  ],
+  "inputs": [
+    {
+      "name": "person",
+      "ask": "If your parent is in danger or suddenly much worse, call the emergency service where they are now (from abroad, ask someone near them to call). Then tell me: who needs help, roughly how old, where they live, and what has become hard? No full names needed.",
+      "required": true
+    },
+    {
+      "name": "country",
+      "ask": "Which country or state do they live in?",
+      "required": true
+    },
+    {
+      "name": "people",
+      "ask": "Who can help, and when? Include yourself, family, neighbours and paid help. Example: \"Me on weekends, my brother by phone\".",
+      "required": true
+    },
+    {
+      "name": "wishes",
+      "ask": "What does your parent want, and do they know you are planning this? \"Not asked yet\" is fine.",
+      "required": false
+    },
+    {
+      "name": "health",
+      "ask": "Medicines, conditions, allergies, doctors and coming appointments, copied from labels or letters. Say skip if you do not know.",
+      "required": false
+    },
+    {
+      "name": "papers",
+      "ask": "Which papers exist or are missing: ID, insurance, will, permission to act for them? Just say which, no numbers. Say skip if unsure.",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "needs",
+      "skill": "doc-coauthoring",
+      "goal": "Write down what they need and want.",
+      "takes": [
+        "person",
+        "country",
+        "people",
+        "wishes",
+        "health"
+      ],
+      "produces": "care-needs.md",
+      "checkpoint": true,
+      "how": "Danger now, sudden confusion, a bad fall: say who to call there, before any file. Hurt, neglected or money taken: [check: adult protection service]; give the suspected person no task or file. Headings: What is hard, What they can do, What they want, Who can help, Worries for a doctor, Not known. Only what was said, by whom; guess no illness. Wishes unknown: 'not asked yet'; cannot say: 'cannot say now'. Never deceive them. Pause.",
+      "model_tier": "deep",
+      "plain": "Writing down what they need and want"
+    },
+    {
+      "id": "sheet",
+      "skill": "doc-coauthoring",
+      "goal": "Make one page to take to appointments.",
+      "takes": [
+        "care-needs.md",
+        "health"
+      ],
+      "produces": "health-page.md",
+      "checkpoint": true,
+      "how": "One pass: conditions, medicines (name, dose, when), allergies, doctors, coming appointments, recent changes, who to call as [NAME, PHONE]. Copy exactly; unclear or missing: [check the label] or [ask the pharmacist]. Allergies not given: 'not known, ask', never 'none'. Asked about doses, mixing or stopping: say only 'ask a pharmacist or doctor before changing anything'. Nothing given: headings to fill. Add 'last checked: [DATE]'. Ask them to compare with the boxes. Pause.",
+      "model_tier": "standard",
+      "plain": "Making one page for appointments"
+    },
+    {
+      "id": "week",
+      "skill": "xlsx",
+      "goal": "Share out the week.",
+      "takes": [
+        "care-needs.md",
+        "people",
+        "health"
+      ],
+      "produces": "care-week.csv",
+      "checkpoint": true,
+      "how": "Columns: day, time, what is needed, who, backup, status. Cover only needs in care-needs.md. Put a person only at times, and for help, they can give (phoning is not bathing), status 'to ask' until they agree; otherwise who is 'GAP'. No backup: 'none'. Count tasks per person in the chat. Medicine rows say 'as on health-page.md', no doses. Times unknown: [time]. No example rows. Helper changes: update care-needs.md too. Pause.",
+      "model_tier": "standard",
+      "plain": "Sharing out the week"
+    },
+    {
+      "id": "papers",
+      "skill": "xlsx",
+      "goal": "List the papers to find.",
+      "takes": [
+        "country",
+        "papers",
+        "care-needs.md"
+      ],
+      "produces": "papers-list.csv",
+      "checkpoint": false,
+      "how": "Columns: paper, why it matters, have it, where it is, who can help, done on. Rows: ID, health insurance or card, medicine list, doctor contacts, home and bills, bank contact, permission to act on health, permission to act on money, will, benefits or care support. Have it: yes, no or not known. Country forms: [check: local name]. Permissions need the parent's agreement; if they cannot understand it, [check: local legal route]. No passwords or numbers.",
+      "model_tier": "standard",
+      "plain": "Listing the papers to find"
+    },
+    {
+      "id": "ask",
+      "skill": "doc-coauthoring",
+      "goal": "Prepare questions for the doctor and for care services.",
+      "takes": [
+        "care-needs.md",
+        "health-page.md",
+        "care-week.csv"
+      ],
+      "produces": "questions.md",
+      "checkpoint": false,
+      "how": "One pass. Three lists, up to 6 each: doctor or pharmacist, local care or social services, paid carers or homes. Each question comes from a need, worry or GAP in the files; say which. Mark the three to ask first. Ask about cost, waiting time and who pays; state no prices or entitlements. Note that a doctor may need the parent's permission to talk to family. Give no diagnosis or advice.",
+      "model_tier": "standard",
+      "plain": "Preparing questions to ask"
+    },
+    {
+      "id": "talk",
+      "skill": "copywriting",
+      "goal": "Help you talk to your parent and family.",
+      "takes": [
+        "care-needs.md",
+        "care-week.csv"
+      ],
+      "produces": "talk-notes.md",
+      "checkpoint": true,
+      "how": "Two parts. Talk with the parent: opening line, three questions about what they want, what to say if they refuse, one small thing to try first. Message to family, under 150 words: what is happening, an ask covering every GAP (group repeats), a reply-by [DATE]. Share only health details the parent is fine with; not asked: keep them out. No blame. No family: write it for a neighbour or service. Someone agrees: update care-week.csv. Pause.",
+      "model_tier": "standard",
+      "plain": "Helping you talk about it"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now.",
+      "takes": [
+        "care-needs.md",
+        "health-page.md",
+        "care-week.csv",
+        "papers-list.csv",
+        "questions.md",
+        "talk-notes.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "Headings: How this works, Today, This week, This month, If things get worse, Look after yourself. Today: at most three things, safety concern first, then talking with the parent if not done. List every GAP and open [bracket]. Worse: emergency number where the parent is, doctor, backup person. Yourself: one rest slot, [check: local carer support]. Name files; keep health-page.md private and current. Not medical or legal advice. Changed facts: update every file they affect.",
+      "model_tier": "standard",
+      "plain": "Writing down what to do now"
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All seven output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "medicines-copied",
+      "check": "Every medicine, dose, condition and allergy in health-page.md is as the person gave it, at the start or as a change at a checkpoint, or is marked [check the label], [ask the pharmacist] or 'not known, ask'.",
+      "how_to_check": "Compare each line with the health input.",
+      "kind": "match"
+    },
+    {
+      "id": "no-medical-advice",
+      "check": "No file names an illness the person did not mention or says to start, stop or change a medicine ('ask before changing anything' is fine).",
+      "how_to_check": "Read health-page.md, questions.md and next-steps.md for such lines.",
+      "kind": "content"
+    },
+    {
+      "id": "week-honest",
+      "check": "Every name in care-week.csv is someone the person said can help, at a time and for help they gave at the start or at a checkpoint; every other 'who' cell says GAP, and backup may be 'none'.",
+      "how_to_check": "Compare each row with the people input.",
+      "kind": "match"
+    },
+    {
+      "id": "gaps-carried",
+      "check": "Every GAP in care-week.csv is covered in next-steps.md and asked for in talk-notes.md; repeats may be grouped.",
+      "how_to_check": "grep GAP care-week.csv and find each in both files.",
+      "kind": "match"
+    },
+    {
+      "id": "wishes-first",
+      "check": "care-needs.md says what the parent wants, 'not asked yet' or 'cannot say now'; if not asked, talking with them is under Today in next-steps.md, unless a safety concern comes first.",
+      "how_to_check": "Read both sections.",
+      "kind": "content"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, This week, This month, If things get worse and Look after yourself.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the care-for-a-parent autopilot. I will tell you who needs help and who can give it.",
+  "category": "everyday-life",
+  "related": [
+    "appeal-a-health-insurance-denial",
+    "household-budget",
+    "plan-my-week"
+  ],
+  "next": [
+    {
+      "autopilot": "household-budget",
+      "why": "See what paid help would do to the monthly money.",
+      "feeds": {}
+    }
+  ],
+  "outputs": [
+    "care-needs.md",
+    "health-page.md",
+    "care-week.csv",
+    "papers-list.csv",
+    "questions.md",
+    "talk-notes.md",
+    "next-steps.md"
+  ],
+  "fallbacks": {
+    "needs": [
+      "copywriting"
+    ],
+    "sheet": [
+      "copywriting"
+    ],
+    "week": [
+      "doc-coauthoring"
+    ],
+    "papers": [
+      "doc-coauthoring"
+    ],
+    "ask": [
+      "copywriting"
+    ],
+    "talk": [
+      "doc-coauthoring"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "version": "1.0.0",
+  "difficulty": "starter",
+  "added": "2027-01-01",
+  "connections": []
+}

@@ -1,7 +1,7 @@
 {
- "autopilots": 114,
+ "autopilots": 117,
  "errors": 0,
- "warnings": 270,
+ "warnings": 273,
  "findings": [
   {
    "level": "WARN",
@@ -107,6 +107,12 @@
   },
   {
    "level": "WARN",
+   "autopilot": "appeal-a-health-insurance-denial",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "architecture-diagram-pack",
    "code": "long-how",
    "message": "step dataflow: how-note is 89 words (over 80)"
@@ -204,6 +210,12 @@
   {
    "level": "WARN",
    "autopilot": "cancel-unused-subscriptions",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "care-for-a-parent",
    "code": "no-path",
    "message": "in no path in paths.json"
   },
@@ -1214,6 +1226,12 @@
    "autopilot": "prospect-list-to-first-meetings",
    "code": "long-how",
    "message": "step meetings: how-note is 96 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "quote-a-job",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",

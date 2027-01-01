@@ -1630,6 +1630,247 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/app-store-launch-kit.zip"
  },
  {
+  "slug": "appeal-a-health-insurance-denial",
+  "title": "Appeal a health insurance denial",
+  "one_liner": "Turn a refusal letter into a clear appeal: why they said no, what your plan says, what proof is missing, a note for your doctor and a letter ready to send.",
+  "audience": "everyday",
+  "time_estimate": "40 min",
+  "needs": [
+   "nothing but the refusal letter or its words; plan text and medical papers make it stronger, and you send everything yourself"
+  ],
+  "inputs": [
+   {
+    "name": "denial",
+    "ask": "If someone is very ill right now, call your doctor or the emergency number first. Then paste the refusal letter, or tell me what it says. Cover names, member and claim numbers.",
+    "required": true
+   },
+   {
+    "name": "country",
+    "ask": "Which country or state are you in, and where does the insurance come from (job, bought yourself, public plan)? \"Not sure\" is fine.",
+    "required": true
+   },
+   {
+    "name": "care",
+    "ask": "What treatment, test, medicine or bill was refused? Have you had it already, or are you waiting for it?",
+    "required": true
+   },
+   {
+    "name": "plan",
+    "ask": "Paste the parts of your plan about this treatment, what is not covered, and appeals. Say skip if you do not have it.",
+    "required": false
+   },
+   {
+    "name": "proof",
+    "ask": "What do you have: a doctor's letter, test results, a list of what you tried before, bills? Paste or describe. Say skip if none.",
+    "required": false
+   },
+   {
+    "name": "contact",
+    "ask": "What have you and the insurer said since, and were you given a deadline? Say skip if nothing.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "appeal-facts.md",
+   "denial-check.md",
+   "evidence-list.csv",
+   "doctor-note.md",
+   "appeal-letter.md",
+   "appeal-log.csv",
+   "next-steps.md"
+  ],
+  "first_prompt": "Run the appeal-a-health-insurance-denial autopilot. I will paste the refusal letter and tell you what was refused.",
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "related": [
+   "dispute-a-bill",
+   "home-insurance-claim",
+   "care-for-a-parent"
+  ],
+  "next": [
+   {
+    "autopilot": "dispute-a-bill",
+    "why": "If a bill itself is wrong, write a complaint to whoever sent it.",
+    "feeds": {}
+   }
+  ],
+  "added": "2027-01-01",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All seven output files exist and are not empty.",
+    "how_to_check": "Run test -s on each file.",
+    "kind": "file"
+   },
+   {
+    "id": "quotes-real",
+    "check": "Every quote in denial-check.md is word for word in the pasted letter or plan; where nothing was pasted, there are no quotation marks around the insurer's words.",
+    "how_to_check": "Search the pasted text for each quote.",
+    "kind": "match"
+   },
+   {
+    "id": "reasons-answered",
+    "check": "Every refusal reason in denial-check.md has a row in evidence-list.csv and is addressed in appeal-letter.md.",
+    "how_to_check": "List the reasons and find each in both files.",
+    "kind": "match"
+   },
+   {
+    "id": "proof-real",
+    "check": "appeal-letter.md says a paper is enclosed only if the person said they have it, and no file states a diagnosis, result or past treatment the person did not give.",
+    "how_to_check": "Compare each enclosed paper and medical statement with the input.",
+    "kind": "match"
+   },
+   {
+    "id": "deadline-honest",
+    "check": "The deadline in appeal-facts.md and next-steps.md is one the person gave, or a date worked out from it, or is marked [check: ...].",
+    "how_to_check": "grep -ni 'deadline' on both files and compare with the input.",
+    "kind": "match"
+   },
+   {
+    "id": "letter-length",
+    "check": "appeal-letter.md is under 400 words and names no law.",
+    "how_to_check": "Run wc -w appeal-letter.md and read it.",
+    "kind": "length"
+   },
+   {
+    "id": "next-clear",
+    "check": "next-steps.md has headings How this works, Today, This week, While you wait and If they say no again.",
+    "how_to_check": "Run grep '^#' next-steps.md.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "facts",
+    "skill": "doc-coauthoring",
+    "goal": "Get the facts and the deadline straight.",
+    "takes": [
+     "denial",
+     "country",
+     "care",
+     "plan",
+     "proof",
+     "contact"
+    ],
+    "produces": "appeal-facts.md",
+    "checkpoint": true,
+    "how": "Very ill or a wait could do harm: say first to call the doctor or emergency number, and ask the insurer for an urgent appeal. Then dated facts, each 'from a document' or 'you said'. Deadline: from letter, plan or insurer's call, with source; work out the date. None: [check: appeal deadline, ask the insurer today]. Past: ask about late appeals. For someone else: [check: permission form]. Mask names, numbers. Refuse to change facts. Pause.",
+    "model_tier": "standard",
+    "plain": "Getting the facts and the deadline straight"
+   },
+   {
+    "id": "reason",
+    "skill": "doc-coauthoring",
+    "goal": "Find why they said no and what the plan says.",
+    "takes": [
+     "appeal-facts.md",
+     "denial",
+     "plan"
+    ],
+    "produces": "denial-check.md",
+    "checkpoint": true,
+    "how": "Table: reason quoted from the letter, plain meaning, plan words quoted, what would answer it, still to ask. Kinds: missing paper or wrong code, no approval beforehand, not medically needed, not in plan, outside network, other. Only described, not pasted: write 'in your words', no quotes. No plan text: 'not pasted, ask the insurer for the rule used'. Include words against the appeal. Never say who is right or that care is needed. Pause.",
+    "model_tier": "deep",
+    "plain": "Finding why they said no"
+   },
+   {
+    "id": "proof",
+    "skill": "xlsx",
+    "goal": "List the proof and how to get what is missing.",
+    "takes": [
+     "appeal-facts.md",
+     "denial-check.md",
+     "proof"
+    ],
+    "produces": "evidence-list.csv",
+    "checkpoint": false,
+    "how": "Columns: id, answers which reason, proof you have, missing, who can give it, asked on. At least one row per reason in denial-check.md. List as held only what they said they have. Missing proof: doctor's letter, notes, results, past treatments, the insurer's rule, corrected bill. Never suggest making or editing a record. Leave asked on empty. No example rows, even if the skill asks.",
+    "model_tier": "standard",
+    "plain": "Listing the proof and what is missing"
+   },
+   {
+    "id": "doctor",
+    "skill": "copywriting",
+    "goal": "Write a short note asking your doctor for help.",
+    "takes": [
+     "appeal-facts.md",
+     "denial-check.md",
+     "evidence-list.csv"
+    ],
+    "produces": "doctor-note.md",
+    "checkpoint": false,
+    "how": "Under 200 words, to the doctor's office: what was refused, the reason quoted or in their words, the deadline, what is asked for (a letter answering that reason, records, a code check, or a call between doctor and insurer). Then up to 5 questions to ask the insurer by phone. Never write medical opinions for the doctor. If no doctor's help fits, address the billing office instead. Names stay [brackets].",
+    "model_tier": "standard",
+    "plain": "Writing a note to your doctor"
+   },
+   {
+    "id": "letter",
+    "skill": "copywriting",
+    "goal": "Write the appeal letter.",
+    "takes": [
+     "appeal-facts.md",
+     "denial-check.md",
+     "evidence-list.csv"
+    ],
+    "produces": "appeal-letter.md",
+    "checkpoint": true,
+    "how": "Under 400 words, calm: what was refused and when, 'I am appealing' (or 'for [name]'), each reason with the fact or paper answering it, what is asked (reverse it, or written reasons and the rule used), reply in writing. Enclose only papers held; others 'to follow'. Medical facts only from their papers or what they said; no law, no threats. Names and numbers stay [brackets]. Pause; every line must be true. Correct earlier files too.",
+    "model_tier": "deep",
+    "plain": "Writing the appeal letter"
+   },
+   {
+    "id": "log",
+    "skill": "xlsx",
+    "goal": "Make a log of every contact.",
+    "takes": [
+     "appeal-facts.md",
+     "contact"
+    ],
+    "produces": "appeal-log.csv",
+    "checkpoint": false,
+    "how": "Plain CSV header: date, who, channel, what was said, reference, promised by, next step. Fill only contacts they told you about, including the refusal letter; unknown dates stay [ADD]. Mask numbers. No example rows or legend, even if the skill asks.",
+    "model_tier": "fast",
+    "plain": "Making a log of every contact"
+   },
+   {
+    "id": "next",
+    "skill": "doc-coauthoring",
+    "goal": "Tell you what to do now.",
+    "takes": [
+     "appeal-facts.md",
+     "denial-check.md",
+     "evidence-list.csv",
+     "doctor-note.md",
+     "appeal-letter.md",
+     "appeal-log.csv"
+    ],
+    "produces": "next-steps.md",
+    "checkpoint": true,
+    "how": "Headings: How this works, Today, This week, While you wait, If they say no again. Deadline first. Today: if urgent, phone for an urgent appeal; confirm deadline, where to send, any form; send the doctor note. Proof late: appeal in time, add papers after if the insurer allows. Keep copies and proof of sending. Again no: written reasons, [check: outside review], [check: free help]. Name files; list open [brackets]. Not legal or medical advice.",
+    "model_tier": "standard",
+    "plain": "Writing down what to do now"
+   }
+  ],
+  "skills": [
+   "doc-coauthoring",
+   "xlsx",
+   "copywriting"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/appeal-a-health-insurance-denial.zip",
+  "bytes": 301316,
+  "sha256": "779eac82154fec9f5682825f8c20d512a512d124d8c015118f6bc102450ac48a",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-appeal-a-health-insurance-denial.zip",
+  "conductor_sha256": "b0a87d66979db10ba870ce4b9b2d0e7470e5c1ae1369f9cc6dcb7b098f6a3210",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/appeal-a-health-insurance-denial.zip"
+ },
+ {
   "slug": "architecture-diagram-pack",
   "title": "Architecture diagram pack",
   "one_liner": "Draw a system, a sequence and a data-flow diagram of your code, with every name checked against the repo, and export them as PNGs.",
@@ -3763,6 +4004,245 @@
   "conductor_zip": "dist/autopilots/conductors/autopilot-cancel-unused-subscriptions.zip",
   "conductor_sha256": "fd15e0a26a26f243a3fd59b735626ae6deb5b64a44e68ae1c847ef8b99212ac1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/cancel-unused-subscriptions.zip"
+ },
+ {
+  "slug": "care-for-a-parent",
+  "title": "Organise care for an older parent",
+  "one_liner": "Put one clear plan around a parent who needs more help: what they need and want, who does what each week, one page for doctors, the papers to find and how to talk about it.",
+  "audience": "everyday",
+  "time_estimate": "45 min",
+  "needs": [
+   "nothing: tell it in your own words; a medicine list helps, and nothing is sent for you"
+  ],
+  "inputs": [
+   {
+    "name": "person",
+    "ask": "If your parent is in danger or suddenly much worse, call the emergency service where they are now (from abroad, ask someone near them to call). Then tell me: who needs help, roughly how old, where they live, and what has become hard? No full names needed.",
+    "required": true
+   },
+   {
+    "name": "country",
+    "ask": "Which country or state do they live in?",
+    "required": true
+   },
+   {
+    "name": "people",
+    "ask": "Who can help, and when? Include yourself, family, neighbours and paid help. Example: \"Me on weekends, my brother by phone\".",
+    "required": true
+   },
+   {
+    "name": "wishes",
+    "ask": "What does your parent want, and do they know you are planning this? \"Not asked yet\" is fine.",
+    "required": false
+   },
+   {
+    "name": "health",
+    "ask": "Medicines, conditions, allergies, doctors and coming appointments, copied from labels or letters. Say skip if you do not know.",
+    "required": false
+   },
+   {
+    "name": "papers",
+    "ask": "Which papers exist or are missing: ID, insurance, will, permission to act for them? Just say which, no numbers. Say skip if unsure.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "care-needs.md",
+   "health-page.md",
+   "care-week.csv",
+   "papers-list.csv",
+   "questions.md",
+   "talk-notes.md",
+   "next-steps.md"
+  ],
+  "first_prompt": "Run the care-for-a-parent autopilot. I will tell you who needs help and who can give it.",
+  "version": "1.0.0",
+  "category": "everyday-life",
+  "difficulty": "starter",
+  "related": [
+   "appeal-a-health-insurance-denial",
+   "household-budget",
+   "plan-my-week"
+  ],
+  "next": [
+   {
+    "autopilot": "household-budget",
+    "why": "See what paid help would do to the monthly money.",
+    "feeds": {}
+   }
+  ],
+  "added": "2027-01-01",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "All seven output files exist and are not empty.",
+    "how_to_check": "Run test -s on each file.",
+    "kind": "file"
+   },
+   {
+    "id": "medicines-copied",
+    "check": "Every medicine, dose, condition and allergy in health-page.md is as the person gave it, at the start or as a change at a checkpoint, or is marked [check the label], [ask the pharmacist] or 'not known, ask'.",
+    "how_to_check": "Compare each line with the health input.",
+    "kind": "match"
+   },
+   {
+    "id": "no-medical-advice",
+    "check": "No file names an illness the person did not mention or says to start, stop or change a medicine ('ask before changing anything' is fine).",
+    "how_to_check": "Read health-page.md, questions.md and next-steps.md for such lines.",
+    "kind": "content"
+   },
+   {
+    "id": "week-honest",
+    "check": "Every name in care-week.csv is someone the person said can help, at a time and for help they gave at the start or at a checkpoint; every other 'who' cell says GAP, and backup may be 'none'.",
+    "how_to_check": "Compare each row with the people input.",
+    "kind": "match"
+   },
+   {
+    "id": "gaps-carried",
+    "check": "Every GAP in care-week.csv is covered in next-steps.md and asked for in talk-notes.md; repeats may be grouped.",
+    "how_to_check": "grep GAP care-week.csv and find each in both files.",
+    "kind": "match"
+   },
+   {
+    "id": "wishes-first",
+    "check": "care-needs.md says what the parent wants, 'not asked yet' or 'cannot say now'; if not asked, talking with them is under Today in next-steps.md, unless a safety concern comes first.",
+    "how_to_check": "Read both sections.",
+    "kind": "content"
+   },
+   {
+    "id": "next-clear",
+    "check": "next-steps.md has headings How this works, Today, This week, This month, If things get worse and Look after yourself.",
+    "how_to_check": "Run grep '^#' next-steps.md.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "needs",
+    "skill": "doc-coauthoring",
+    "goal": "Write down what they need and want.",
+    "takes": [
+     "person",
+     "country",
+     "people",
+     "wishes",
+     "health"
+    ],
+    "produces": "care-needs.md",
+    "checkpoint": true,
+    "how": "Danger now, sudden confusion, a bad fall: say who to call there, before any file. Hurt, neglected or money taken: [check: adult protection service]; give the suspected person no task or file. Headings: What is hard, What they can do, What they want, Who can help, Worries for a doctor, Not known. Only what was said, by whom; guess no illness. Wishes unknown: 'not asked yet'; cannot say: 'cannot say now'. Never deceive them. Pause.",
+    "model_tier": "deep",
+    "plain": "Writing down what they need and want"
+   },
+   {
+    "id": "sheet",
+    "skill": "doc-coauthoring",
+    "goal": "Make one page to take to appointments.",
+    "takes": [
+     "care-needs.md",
+     "health"
+    ],
+    "produces": "health-page.md",
+    "checkpoint": true,
+    "how": "One pass: conditions, medicines (name, dose, when), allergies, doctors, coming appointments, recent changes, who to call as [NAME, PHONE]. Copy exactly; unclear or missing: [check the label] or [ask the pharmacist]. Allergies not given: 'not known, ask', never 'none'. Asked about doses, mixing or stopping: say only 'ask a pharmacist or doctor before changing anything'. Nothing given: headings to fill. Add 'last checked: [DATE]'. Ask them to compare with the boxes. Pause.",
+    "model_tier": "standard",
+    "plain": "Making one page for appointments"
+   },
+   {
+    "id": "week",
+    "skill": "xlsx",
+    "goal": "Share out the week.",
+    "takes": [
+     "care-needs.md",
+     "people",
+     "health"
+    ],
+    "produces": "care-week.csv",
+    "checkpoint": true,
+    "how": "Columns: day, time, what is needed, who, backup, status. Cover only needs in care-needs.md. Put a person only at times, and for help, they can give (phoning is not bathing), status 'to ask' until they agree; otherwise who is 'GAP'. No backup: 'none'. Count tasks per person in the chat. Medicine rows say 'as on health-page.md', no doses. Times unknown: [time]. No example rows. Helper changes: update care-needs.md too. Pause.",
+    "model_tier": "standard",
+    "plain": "Sharing out the week"
+   },
+   {
+    "id": "papers",
+    "skill": "xlsx",
+    "goal": "List the papers to find.",
+    "takes": [
+     "country",
+     "papers",
+     "care-needs.md"
+    ],
+    "produces": "papers-list.csv",
+    "checkpoint": false,
+    "how": "Columns: paper, why it matters, have it, where it is, who can help, done on. Rows: ID, health insurance or card, medicine list, doctor contacts, home and bills, bank contact, permission to act on health, permission to act on money, will, benefits or care support. Have it: yes, no or not known. Country forms: [check: local name]. Permissions need the parent's agreement; if they cannot understand it, [check: local legal route]. No passwords or numbers.",
+    "model_tier": "standard",
+    "plain": "Listing the papers to find"
+   },
+   {
+    "id": "ask",
+    "skill": "doc-coauthoring",
+    "goal": "Prepare questions for the doctor and for care services.",
+    "takes": [
+     "care-needs.md",
+     "health-page.md",
+     "care-week.csv"
+    ],
+    "produces": "questions.md",
+    "checkpoint": false,
+    "how": "One pass. Three lists, up to 6 each: doctor or pharmacist, local care or social services, paid carers or homes. Each question comes from a need, worry or GAP in the files; say which. Mark the three to ask first. Ask about cost, waiting time and who pays; state no prices or entitlements. Note that a doctor may need the parent's permission to talk to family. Give no diagnosis or advice.",
+    "model_tier": "standard",
+    "plain": "Preparing questions to ask"
+   },
+   {
+    "id": "talk",
+    "skill": "copywriting",
+    "goal": "Help you talk to your parent and family.",
+    "takes": [
+     "care-needs.md",
+     "care-week.csv"
+    ],
+    "produces": "talk-notes.md",
+    "checkpoint": true,
+    "how": "Two parts. Talk with the parent: opening line, three questions about what they want, what to say if they refuse, one small thing to try first. Message to family, under 150 words: what is happening, an ask covering every GAP (group repeats), a reply-by [DATE]. Share only health details the parent is fine with; not asked: keep them out. No blame. No family: write it for a neighbour or service. Someone agrees: update care-week.csv. Pause.",
+    "model_tier": "standard",
+    "plain": "Helping you talk about it"
+   },
+   {
+    "id": "next",
+    "skill": "doc-coauthoring",
+    "goal": "Tell you what to do now.",
+    "takes": [
+     "care-needs.md",
+     "health-page.md",
+     "care-week.csv",
+     "papers-list.csv",
+     "questions.md",
+     "talk-notes.md"
+    ],
+    "produces": "next-steps.md",
+    "checkpoint": true,
+    "how": "Headings: How this works, Today, This week, This month, If things get worse, Look after yourself. Today: at most three things, safety concern first, then talking with the parent if not done. List every GAP and open [bracket]. Worse: emergency number where the parent is, doctor, backup person. Yourself: one rest slot, [check: local carer support]. Name files; keep health-page.md private and current. Not medical or legal advice. Changed facts: update every file they affect.",
+    "model_tier": "standard",
+    "plain": "Writing down what to do now"
+   }
+  ],
+  "skills": [
+   "doc-coauthoring",
+   "xlsx",
+   "copywriting"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/care-for-a-parent.zip",
+  "bytes": 301170,
+  "sha256": "af161b674e9266624b971d1afd5f4c7742fbd62480a331afc5c4cc90f6788d03",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-care-for-a-parent.zip",
+  "conductor_sha256": "3fd780bc61309df504ba44d5a5c99aaf5913248961404eab0d7fddd58facf203",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/care-for-a-parent.zip"
  },
  {
   "slug": "case-study-from-transcript",
@@ -12078,7 +12558,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-explainer-video.zip",
   "bytes": 272099,
-  "sha256": "45dc1877c5b44a5bf825da1b63c391182ac7faf57e4ebfffc0b836564b46b607",
+  "sha256": "d5ea516ad28726566ab9de6aa24cab94c08f975febb96d4052aa8a96a3bf8e64",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-explainer-video.zip",
   "conductor_sha256": "efb2681f00b8f50b42230b0359aeba9c6e0bf4d94d5b5d3ff043e57a2d7c83aa",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-explainer-video.zip"
@@ -12344,7 +12824,7 @@
   "sensitive": false,
   "zip_file": "dist/autopilots/idea-to-short-video.zip",
   "bytes": 271744,
-  "sha256": "17596ca69ba925831a3ab41d3fdb49fe13c24d674fab13284c18ce909ae5917c",
+  "sha256": "87db89079797e71ef8cae6ef05d5f78d4e461a43371401631dffc666d060747f",
   "conductor_zip": "dist/autopilots/conductors/autopilot-idea-to-short-video.zip",
   "conductor_sha256": "0c95921e92fb43ae7ad4703c5545f53084f35f0d90ec1189867fe0257ff998f1",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/idea-to-short-video.zip"
@@ -20361,6 +20841,243 @@
   "conductor_zip": "dist/autopilots/conductors/autopilot-prospect-list-to-first-meetings.zip",
   "conductor_sha256": "a57fcaeb42399bb2f05729f5fa28072cacfae944e37a58a1899649454ea0d5bc",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/prospect-list-to-first-meetings.zip"
+ },
+ {
+  "slug": "quote-a-job",
+  "title": "Quote a job and follow it up",
+  "one_liner": "Turn a customer's request and your own prices into a clear written quote: what is included, what is not, a total that adds up, and messages to follow up.",
+  "audience": "freelancer",
+  "time_estimate": "30 min",
+  "needs": [
+   "your own prices or rates; nothing is sent for you"
+  ],
+  "inputs": [
+   {
+    "name": "job",
+    "ask": "What does the customer want done? Paste their message or your notes from the visit, with any sizes or counts.",
+    "required": true
+   },
+   {
+    "name": "prices",
+    "ask": "What do you charge for this? Your day or hour rate, how long it should take, materials and what you charge for them. For regular work, say per visit or per month. Rough is fine.",
+    "required": true
+   },
+   {
+    "name": "business",
+    "ask": "What name goes on the quote, which country are you in, which currency, and do you add sales tax or VAT? If yes: what rate, and do your prices already include it?",
+    "required": true
+   },
+   {
+    "name": "terms",
+    "ask": "Your terms: deposit, when the rest is due, how long the quote is good for, when you could start, any guarantee. Say skip and I leave blanks.",
+    "required": false
+   },
+   {
+    "name": "options",
+    "ask": "Is there a cheaper or better version you would offer? Say skip for one price.",
+    "required": false
+   }
+  ],
+  "outputs": [
+   "job-brief.md",
+   "price-sheet.csv",
+   "quote.md",
+   "quote-check.md",
+   "quote.docx",
+   "messages.md",
+   "next-steps.md"
+  ],
+  "first_prompt": "Run the quote-a-job autopilot. I will paste what the customer wants and tell you my prices.",
+  "version": "1.0.0",
+  "category": "launch-and-sell",
+  "difficulty": "starter",
+  "related": [
+   "win-a-client",
+   "answer-new-leads",
+   "chase-unpaid-invoices"
+  ],
+  "next": [
+   {
+    "autopilot": "client-onboarding-pack",
+    "why": "When they say yes, set out how the work will run.",
+    "feeds": {}
+   },
+   {
+    "autopilot": "chase-unpaid-invoices",
+    "why": "If the bill is not paid on time, send calm reminders.",
+    "feeds": {}
+   }
+  ],
+  "added": "2027-01-01",
+  "done_when": [
+   {
+    "id": "files-exist",
+    "check": "job-brief.md, price-sheet.csv, quote.md, quote-check.md, messages.md and next-steps.md exist and are not empty; quote.docx exists too, or the person was told it could not be made.",
+    "how_to_check": "Run test -s on each file.",
+    "kind": "file"
+   },
+   {
+    "id": "prices-traced",
+    "check": "Every price, rate and quantity in price-sheet.csv was given by the person or is computed from what they gave; all others are [ADD] or [measure].",
+    "how_to_check": "Trace each number to the input and recompute sums.",
+    "kind": "match"
+   },
+   {
+    "id": "totals-match",
+    "check": "Every total in quote.md equals the total in price-sheet.csv for the same option, and is called an estimate or 'so far' if any line is open.",
+    "how_to_check": "Compare the totals and grep for [ADD] in price-sheet.csv.",
+    "kind": "match"
+   },
+   {
+    "id": "scope-covered",
+    "check": "Everything the customer asked for in the job input appears in quote.md as included, not included or a question.",
+    "how_to_check": "List the requests and find each in quote.md.",
+    "kind": "match"
+   },
+   {
+    "id": "no-private-costs",
+    "check": "quote.md shows no mark-up or buying cost that the person gave as their own cost, unless it is also the price they charge.",
+    "how_to_check": "Compare quote.md with the notes in price-sheet.csv.",
+    "kind": "content"
+   },
+   {
+    "id": "no-invented-claims",
+    "check": "quote.md and messages.md claim no licence, insurance, guarantee, discount or start date the person did not give.",
+    "how_to_check": "grep -niE 'licen|insur|guarant|discount|start' on both files and check each hit.",
+    "kind": "match"
+   },
+   {
+    "id": "next-clear",
+    "check": "next-steps.md has headings How this works, Today, This week, If they say yes, If they want changes and If you hear nothing.",
+    "how_to_check": "Run grep '^#' next-steps.md.",
+    "kind": "content"
+   }
+  ],
+  "judge": "autopilot-judge",
+  "connections": [],
+  "connect": "autopilot-connect",
+  "steps": [
+   {
+    "id": "brief",
+    "skill": "doc-coauthoring",
+    "goal": "Write down the job and what is still unclear.",
+    "takes": [
+     "job",
+     "prices",
+     "business",
+     "terms",
+     "options"
+    ],
+    "produces": "job-brief.md",
+    "checkpoint": true,
+    "how": "Headings: What the customer wants, Sizes and counts, Included, Not included, Still to ask, My terms. Only what was said; each size 'measured', 'from the customer' or [measure]. Suggest likely exclusions as questions, not facts. Work with gas, electrics, structure or asbestos: [check: who is allowed to do this here]. List what could change the price. Unknown terms stay [ADD]. Leave out customer phone and address. Pause.",
+    "model_tier": "standard",
+    "plain": "Writing down the job and what is unclear"
+   },
+   {
+    "id": "costs",
+    "skill": "xlsx",
+    "goal": "Work out the price line by line.",
+    "takes": [
+     "job-brief.md",
+     "prices",
+     "options"
+    ],
+    "produces": "price-sheet.csv",
+    "checkpoint": true,
+    "how": "Columns: option, line, quantity, unit, unit price, line total, source, note. Only their prices, hours, quantities; missing ones [ADD], never guessed. Materials: ask if cost or charge; mark-up only if given. Tax registered: ask if prices include tax; if so, split it out, never add it again; no rate: [ADD]. Not registered: no tax line; unsure: [check]. Per option: subtotal, tax, total; any [ADD]: 'total so far'. Recompute sums. Ask about travel, waste, hire. Pause.",
+    "model_tier": "standard",
+    "plain": "Working out the price line by line"
+   },
+   {
+    "id": "quote",
+    "skill": "copywriting",
+    "goal": "Write the quote the customer will read.",
+    "takes": [
+     "job-brief.md",
+     "price-sheet.csv"
+    ],
+    "produces": "quote.md",
+    "checkpoint": true,
+    "how": "One page: business, [customer name], date, job in plain words, included, not included, still to agree, price per option, tax or [check], start, how to pay, valid until, how to say yes. Totals exactly as price-sheet.csv; change prices there first. Hide mark-up, costs, private notes. Any size or price open: call it an estimate, name what is not priced. No claim of licence, insurance, guarantee or reviews unless they said so. Missing terms: [ADD]. Pause.",
+    "model_tier": "standard",
+    "plain": "Writing the quote"
+   },
+   {
+    "id": "check",
+    "skill": "doc-coauthoring",
+    "goal": "Check the quote before it goes out.",
+    "takes": [
+     "job-brief.md",
+     "price-sheet.csv",
+     "quote.md"
+    ],
+    "produces": "quote-check.md",
+    "checkpoint": true,
+    "how": "One pass. Table: check, result, fix. Checks: every sum recomputed; totals match between files; everything the customer asked for is included, excluded or a question; tax shown clearly; no private cost leaked; every promise came from them; open [brackets] listed. Correct plain slips in quote.md and say what changed. Price or scope: ask them, pause, then put the answer in every file it affects. End with 'Ready to send' or 'Not ready: ...'.",
+    "model_tier": "deep",
+    "plain": "Checking the quote"
+   },
+   {
+    "id": "word",
+    "skill": "docx",
+    "goal": "Make the quote a Word file.",
+    "takes": [
+     "quote.md",
+     "quote-check.md"
+    ],
+    "produces": "quote.docx",
+    "checkpoint": false,
+    "how": "Same words and numbers as the corrected quote.md, one clean price table per option, one or two pages, no logo unless given. Highlight open [brackets] so they get filled. Add nothing. If a Word file cannot be made here, say so and leave quote.md as the version to paste.",
+    "model_tier": "fast",
+    "plain": "Making the quote a Word file"
+   },
+   {
+    "id": "follow",
+    "skill": "copywriting",
+    "goal": "Write the messages that go with it.",
+    "takes": [
+     "job-brief.md",
+     "quote.md"
+    ],
+    "produces": "messages.md",
+    "checkpoint": false,
+    "how": "Five short messages, each under 90 words: sending the quote, questions still open, a follow-up after 2 days, a last one after 7 days, and a reply to 'can you do it cheaper?' that removes or changes work instead of inventing a discount. No false urgency, no made-up other customers. [NAME] where unknown. If nothing is open, say so in message two. They send each one; stop when the customer answers.",
+    "model_tier": "standard",
+    "plain": "Writing the messages that go with it"
+   },
+   {
+    "id": "next",
+    "skill": "doc-coauthoring",
+    "goal": "Tell you what to do now.",
+    "takes": [
+     "job-brief.md",
+     "price-sheet.csv",
+     "quote-check.md",
+     "messages.md"
+    ],
+    "produces": "next-steps.md",
+    "checkpoint": true,
+    "how": "Headings: How this works, Today, This week, If they say yes, If they want changes, If you hear nothing. Today: settle anything 'Not ready', fill [brackets], then send quote.docx (or quote.md). If yes: get it in writing, deposit per terms, agree a date. Changes: new written price before extra work. price-sheet.csv is private. [check: local rules on quotes, deposits, cancelling]. Promise no win. New price or fact now: update every affected file, quote.docx too.",
+    "model_tier": "standard",
+    "plain": "Writing down what to do now"
+   }
+  ],
+  "skills": [
+   "doc-coauthoring",
+   "xlsx",
+   "copywriting",
+   "docx"
+  ],
+  "fallbacks_used": [],
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/autopilots/quote-a-job.zip",
+  "bytes": 474274,
+  "sha256": "f6341166d317d6379c60c05703442054b49cf6f6100ac8d02fe87819de76cdf6",
+  "conductor_zip": "dist/autopilots/conductors/autopilot-quote-a-job.zip",
+  "conductor_sha256": "fe7d006e777528d7b0accc3b471109e5840fbc1748414e024b30a6dd1e0804e6",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/quote-a-job.zip"
  },
  {
   "slug": "receipts-to-expense-sheet",

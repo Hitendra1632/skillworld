@@ -1,0 +1,243 @@
+{
+  "slug": "quote-a-job",
+  "title": "Quote a job and follow it up",
+  "one_liner": "Turn a customer's request and your own prices into a clear written quote: what is included, what is not, a total that adds up, and messages to follow up.",
+  "audience": "freelancer",
+  "time_estimate": "30 min",
+  "needs": [
+    "your own prices or rates; nothing is sent for you"
+  ],
+  "inputs": [
+    {
+      "name": "job",
+      "ask": "What does the customer want done? Paste their message or your notes from the visit, with any sizes or counts.",
+      "required": true
+    },
+    {
+      "name": "prices",
+      "ask": "What do you charge for this? Your day or hour rate, how long it should take, materials and what you charge for them. For regular work, say per visit or per month. Rough is fine.",
+      "required": true
+    },
+    {
+      "name": "business",
+      "ask": "What name goes on the quote, which country are you in, which currency, and do you add sales tax or VAT? If yes: what rate, and do your prices already include it?",
+      "required": true
+    },
+    {
+      "name": "terms",
+      "ask": "Your terms: deposit, when the rest is due, how long the quote is good for, when you could start, any guarantee. Say skip and I leave blanks.",
+      "required": false
+    },
+    {
+      "name": "options",
+      "ask": "Is there a cheaper or better version you would offer? Say skip for one price.",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "id": "brief",
+      "skill": "doc-coauthoring",
+      "goal": "Write down the job and what is still unclear.",
+      "takes": [
+        "job",
+        "prices",
+        "business",
+        "terms",
+        "options"
+      ],
+      "produces": "job-brief.md",
+      "checkpoint": true,
+      "how": "Headings: What the customer wants, Sizes and counts, Included, Not included, Still to ask, My terms. Only what was said; each size 'measured', 'from the customer' or [measure]. Suggest likely exclusions as questions, not facts. Work with gas, electrics, structure or asbestos: [check: who is allowed to do this here]. List what could change the price. Unknown terms stay [ADD]. Leave out customer phone and address. Pause.",
+      "model_tier": "standard",
+      "plain": "Writing down the job and what is unclear"
+    },
+    {
+      "id": "costs",
+      "skill": "xlsx",
+      "goal": "Work out the price line by line.",
+      "takes": [
+        "job-brief.md",
+        "prices",
+        "options"
+      ],
+      "produces": "price-sheet.csv",
+      "checkpoint": true,
+      "how": "Columns: option, line, quantity, unit, unit price, line total, source, note. Only their prices, hours, quantities; missing ones [ADD], never guessed. Materials: ask if cost or charge; mark-up only if given. Tax registered: ask if prices include tax; if so, split it out, never add it again; no rate: [ADD]. Not registered: no tax line; unsure: [check]. Per option: subtotal, tax, total; any [ADD]: 'total so far'. Recompute sums. Ask about travel, waste, hire. Pause.",
+      "model_tier": "standard",
+      "plain": "Working out the price line by line"
+    },
+    {
+      "id": "quote",
+      "skill": "copywriting",
+      "goal": "Write the quote the customer will read.",
+      "takes": [
+        "job-brief.md",
+        "price-sheet.csv"
+      ],
+      "produces": "quote.md",
+      "checkpoint": true,
+      "how": "One page: business, [customer name], date, job in plain words, included, not included, still to agree, price per option, tax or [check], start, how to pay, valid until, how to say yes. Totals exactly as price-sheet.csv; change prices there first. Hide mark-up, costs, private notes. Any size or price open: call it an estimate, name what is not priced. No claim of licence, insurance, guarantee or reviews unless they said so. Missing terms: [ADD]. Pause.",
+      "model_tier": "standard",
+      "plain": "Writing the quote"
+    },
+    {
+      "id": "check",
+      "skill": "doc-coauthoring",
+      "goal": "Check the quote before it goes out.",
+      "takes": [
+        "job-brief.md",
+        "price-sheet.csv",
+        "quote.md"
+      ],
+      "produces": "quote-check.md",
+      "checkpoint": true,
+      "how": "One pass. Table: check, result, fix. Checks: every sum recomputed; totals match between files; everything the customer asked for is included, excluded or a question; tax shown clearly; no private cost leaked; every promise came from them; open [brackets] listed. Correct plain slips in quote.md and say what changed. Price or scope: ask them, pause, then put the answer in every file it affects. End with 'Ready to send' or 'Not ready: ...'.",
+      "model_tier": "deep",
+      "plain": "Checking the quote"
+    },
+    {
+      "id": "word",
+      "skill": "docx",
+      "goal": "Make the quote a Word file.",
+      "takes": [
+        "quote.md",
+        "quote-check.md"
+      ],
+      "produces": "quote.docx",
+      "checkpoint": false,
+      "how": "Same words and numbers as the corrected quote.md, one clean price table per option, one or two pages, no logo unless given. Highlight open [brackets] so they get filled. Add nothing. If a Word file cannot be made here, say so and leave quote.md as the version to paste.",
+      "model_tier": "fast",
+      "plain": "Making the quote a Word file"
+    },
+    {
+      "id": "follow",
+      "skill": "copywriting",
+      "goal": "Write the messages that go with it.",
+      "takes": [
+        "job-brief.md",
+        "quote.md"
+      ],
+      "produces": "messages.md",
+      "checkpoint": false,
+      "how": "Five short messages, each under 90 words: sending the quote, questions still open, a follow-up after 2 days, a last one after 7 days, and a reply to 'can you do it cheaper?' that removes or changes work instead of inventing a discount. No false urgency, no made-up other customers. [NAME] where unknown. If nothing is open, say so in message two. They send each one; stop when the customer answers.",
+      "model_tier": "standard",
+      "plain": "Writing the messages that go with it"
+    },
+    {
+      "id": "next",
+      "skill": "doc-coauthoring",
+      "goal": "Tell you what to do now.",
+      "takes": [
+        "job-brief.md",
+        "price-sheet.csv",
+        "quote-check.md",
+        "messages.md"
+      ],
+      "produces": "next-steps.md",
+      "checkpoint": true,
+      "how": "Headings: How this works, Today, This week, If they say yes, If they want changes, If you hear nothing. Today: settle anything 'Not ready', fill [brackets], then send quote.docx (or quote.md). If yes: get it in writing, deposit per terms, agree a date. Changes: new written price before extra work. price-sheet.csv is private. [check: local rules on quotes, deposits, cancelling]. Promise no win. New price or fact now: update every affected file, quote.docx too.",
+      "model_tier": "standard",
+      "plain": "Writing down what to do now"
+    }
+  ],
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "job-brief.md, price-sheet.csv, quote.md, quote-check.md, messages.md and next-steps.md exist and are not empty; quote.docx exists too, or the person was told it could not be made.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "prices-traced",
+      "check": "Every price, rate and quantity in price-sheet.csv was given by the person or is computed from what they gave; all others are [ADD] or [measure].",
+      "how_to_check": "Trace each number to the input and recompute sums.",
+      "kind": "match"
+    },
+    {
+      "id": "totals-match",
+      "check": "Every total in quote.md equals the total in price-sheet.csv for the same option, and is called an estimate or 'so far' if any line is open.",
+      "how_to_check": "Compare the totals and grep for [ADD] in price-sheet.csv.",
+      "kind": "match"
+    },
+    {
+      "id": "scope-covered",
+      "check": "Everything the customer asked for in the job input appears in quote.md as included, not included or a question.",
+      "how_to_check": "List the requests and find each in quote.md.",
+      "kind": "match"
+    },
+    {
+      "id": "no-private-costs",
+      "check": "quote.md shows no mark-up or buying cost that the person gave as their own cost, unless it is also the price they charge.",
+      "how_to_check": "Compare quote.md with the notes in price-sheet.csv.",
+      "kind": "content"
+    },
+    {
+      "id": "no-invented-claims",
+      "check": "quote.md and messages.md claim no licence, insurance, guarantee, discount or start date the person did not give.",
+      "how_to_check": "grep -niE 'licen|insur|guarant|discount|start' on both files and check each hit.",
+      "kind": "match"
+    },
+    {
+      "id": "next-clear",
+      "check": "next-steps.md has headings How this works, Today, This week, If they say yes, If they want changes and If you hear nothing.",
+      "how_to_check": "Run grep '^#' next-steps.md.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the quote-a-job autopilot. I will paste what the customer wants and tell you my prices.",
+  "category": "launch-and-sell",
+  "related": [
+    "win-a-client",
+    "answer-new-leads",
+    "chase-unpaid-invoices"
+  ],
+  "next": [
+    {
+      "autopilot": "client-onboarding-pack",
+      "why": "When they say yes, set out how the work will run.",
+      "feeds": {}
+    },
+    {
+      "autopilot": "chase-unpaid-invoices",
+      "why": "If the bill is not paid on time, send calm reminders.",
+      "feeds": {}
+    }
+  ],
+  "outputs": [
+    "job-brief.md",
+    "price-sheet.csv",
+    "quote.md",
+    "quote-check.md",
+    "quote.docx",
+    "messages.md",
+    "next-steps.md"
+  ],
+  "fallbacks": {
+    "brief": [
+      "copywriting"
+    ],
+    "costs": [
+      "doc-coauthoring"
+    ],
+    "quote": [
+      "doc-coauthoring"
+    ],
+    "check": [
+      "copywriting"
+    ],
+    "word": [
+      "doc-coauthoring"
+    ],
+    "follow": [
+      "doc-coauthoring"
+    ],
+    "next": [
+      "copywriting"
+    ]
+  },
+  "version": "1.0.0",
+  "difficulty": "starter",
+  "added": "2027-01-01",
+  "connections": []
+}

@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+- 19 new skills found upstream
+
+## 2027-01-01
+
 - 68 new skills found upstream
 - ➕ entered final set: `wondelai/skills::negotiation`
 
