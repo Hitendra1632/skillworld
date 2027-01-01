@@ -481,7 +481,7 @@ Every skill here belongs to its upstream author and keeps its upstream license. 
 
 ## The final set (363 skills)
 
-_Last updated 2027-01-01 · 8622 skills scored from 117 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
+_Last updated 2027-01-01 · 8624 skills scored from 117 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
 
 
 <details><summary><b>Mobile Development</b> — 20 skills</summary>
@@ -517,7 +517,7 @@ _Last updated 2027-01-01 · 8622 skills scored from 117 repos. Full ranking: [LE
 |---|--:|---|---|
 | [`syllabus`](skills/education/syllabus) | 82.8 | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills/tree/main/research/syllabus/skills/syllabus) | Use when the user shares a course syllabus or outline and wants supplementary readings. Groups topics with topic_grouper |
 | [`k12-lesson-plan-creation`](skills/education/k12-lesson-plan-creation) | 74.1 | [anthropics/k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills/tree/main/plugin/skills/k12-lesson-plan-creation) | Creates a lesson plan, student-facing materials, and observation template. Load this skill BEFORE asking the teacher any |
-| [`socratic-tutor`](skills/education/socratic-tutor) | 73.6 | [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) | Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diag |
+| [`socratic-tutor`](skills/education/socratic-tutor) | 73.7 | [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) | Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diag |
 | [`k12-check-for-understanding`](skills/education/k12-check-for-understanding) | 73.1 | [anthropics/k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills/tree/main/plugin/skills/k12-check-for-understanding) | Creates a Check for Understanding (CFU) for a math topic or standard: 1–3 targeted formative items whose distractors com |
 | [`k12-lesson-differentiation`](skills/education/k12-lesson-differentiation) | 73.1 | [anthropics/k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills/tree/main/plugin/skills/k12-lesson-differentiation) | Adapts an existing K-12 lesson (math, ELA, science, or social studies) for students at different proficiency levels (bel |
 
@@ -548,7 +548,7 @@ _Last updated 2027-01-01 · 8622 skills scored from 117 repos. Full ranking: [LE
 
 | Skill | Score | From | What it does |
 |---|--:|---|---|
-| [`negotiation`](skills/career/negotiation) | 82.9 | [wondelai/skills](https://github.com/wondelai/skills/tree/main/negotiation) | Load before you ask for a raise, answer a job offer, negotiate a vendor or contract price, settle a pricing dispute, or  |
+| [`negotiation`](skills/career/negotiation) | 83.0 | [wondelai/skills](https://github.com/wondelai/skills/tree/main/negotiation) | Load before you ask for a raise, answer a job offer, negotiate a vendor or contract price, settle a pricing dispute, or  |
 | [`portfolio-case-study-writer`](skills/career/portfolio-case-study-writer) | 79.0 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/career/portfolio-case-study-writer) | Transform resume bullets into detailed portfolio case studies with context, action, and outcome. Use when the user menti |
 | [`interactive-portfolio`](skills/career/interactive-portfolio) | 79.0 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/interactive-portfolio) | Expert in building portfolios that actually land jobs and clients - not just showing work, but creating memorable experi |
 | [`offer-comparison-analyzer`](skills/career/offer-comparison-analyzer) | 78.2 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/career/offer-comparison-analyzer) | Compare multiple job offers side-by-side with total compensation analysis. Use when the user has multiple offers and wan |
@@ -928,9 +928,9 @@ _Last updated 2027-01-01 · 8622 skills scored from 117 repos. Full ranking: [LE
 | [`repo-launch-video`](skills/media/repo-launch-video) | 80.1 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills/tree/master/skills/repo-launch-video) | Make a short launch or release video for a software project from its own repository. Reads the README, package manifest, |
 | [`video-shotcraft`](skills/media/video-shotcraft) | 78.5 | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft/tree/main/.) | Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the In |
 | [`video-use`](skills/media/video-use) | 77.8 | [browser-use/video-use](https://github.com/browser-use/video-use/tree/main/.) | Edit any video by conversation. Transcribe, cut, color grade, generate overlay animations, burn subtitles — for talking  |
-| [`ffmpeg-skill`](skills/media/ffmpeg-skill) | 75.6 | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/main/skills/ffmpeg-skill) | Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that fol |
 | [`cinematic-film`](skills/media/cinematic-film) | 74.8 | [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill/tree/main/skills/cinematic-film) | Makes narrated cinematic films entirely from code, on any subject. One continuous camera glides over one designed world  |
 | [`autoclip`](skills/media/autoclip) | 74.0 | [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip/tree/main/skills/autoclip) | 用 AutoClip 把一条 YouTube / B 站链接，或本地长视频（讲座、访谈、播客、课程），做成各平台成片、封面、发布文案和 ZIP 发布包。 当用户要「出片」「做封面」「写发布文案」「打包发布」「从这个链接做短视频」时使用。 只 |
+| [`ffmpeg-skill`](skills/media/ffmpeg-skill) | 72.8 | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/main/skills/ffmpeg-skill) | Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that fol |
 
 </details>
 
@@ -978,7 +978,7 @@ _Last updated 2027-01-01 · 8622 skills scored from 117 repos. Full ranking: [LE
 | [`using-agent-skills`](skills/productivity/using-agent-skills) | 94.9 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/main/skills/using-agent-skills) | Discovers and invokes agent skills. Use when starting a session, or when you need to decide which skill or workflow appl |
 | [`json-canvas`](skills/productivity/json-canvas) | 91.5 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/json-canvas) | Create and edit JSON Canvas files (.canvas) with nodes, edges, groups, and connections. Use when working with .canvas fi |
 | [`using-superpowers`](skills/productivity/using-superpowers) | 91.0 | [obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/using-superpowers) | Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY respo |
-| [`i-have-adhd`](skills/productivity/i-have-adhd) | 89.8 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd) | Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, supp |
+| [`i-have-adhd`](skills/productivity/i-have-adhd) | 90.0 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd/tree/main/skills/i-have-adhd) | Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, supp |
 | [`task-coordination-strategies`](skills/productivity/task-coordination-strategies) | 89.1 | [wshobson/agents](https://github.com/wshobson/agents/tree/main/plugins/agent-teams/skills/task-coordination-strategies) | Decompose complex tasks, design dependency graphs, and coordinate multi-agent work with proper task descriptions and wor |
 | [`caveman-compress`](skills/productivity/caveman-compress) | 88.4 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-compress) | Compress a memory file such as CLAUDE.md or a todo list into caveman format to save input tokens, keeping a readable bac |
 | [`obsidian-bases`](skills/productivity/obsidian-bases) | 87.5 | [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-bases) | Create and edit Obsidian Bases (.base files) with views, filters, formulas, and summaries. Use when working with .base f |

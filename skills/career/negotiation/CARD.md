@@ -6,7 +6,7 @@
 - **You get:** A plan with your opening, your limit, what to trade and what to say if they refuse.
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 82.9/100
+- **Score:** 83.0/100
 
 **Try this in Claude:**
 

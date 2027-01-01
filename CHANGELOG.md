@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01
+
+- 2 new skills found upstream
+
 ## 2027-01-01 Five more companies
 
 - By company now has eight lines. New: an accounting firm, a home services business, a clinic or salon, a recruitment agency and a property manager. Links at the top take you straight to yours.

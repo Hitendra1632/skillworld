@@ -6,7 +6,7 @@
 - **You get:** Edited video and audio files with checks on the result, and captions timed to your script if you have one
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 75.6/100
+- **Score:** 72.8/100
 
 **Try this in Claude:**
 

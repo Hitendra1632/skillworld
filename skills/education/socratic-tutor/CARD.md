@@ -6,7 +6,7 @@
 - **You get:** A skill map of your progress, practice questions and a final test
 - **Needs:** nothing
 - **Level:** beginner
-- **Score:** 73.6/100
+- **Score:** 73.7/100
 
 **Try this in Claude:**
 

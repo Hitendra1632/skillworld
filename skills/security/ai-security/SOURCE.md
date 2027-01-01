@@ -10,4 +10,4 @@ Rank 12 in Security (defensive). Beat 1 similar skill(s).
 
 Also considered:
 
-- ai-agent-security (BagelHole/DevOps-Security-Agent-Skills) — 54.0
+- ai-agent-security (BagelHole/DevOps-Security-Agent-Skills) — 53.9

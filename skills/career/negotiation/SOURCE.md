@@ -4,6 +4,6 @@ Vendored by skillworld from **[wondelai/skills](https://github.com/wondelai/skil
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **82.9** | 10.9/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
+| **83.0** | 11.0/25 | 10.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
 Rank 1 in Career & Hiring. Beat 0 similar skill(s).
