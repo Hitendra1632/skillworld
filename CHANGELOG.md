@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 A clearer home page
+
+- The home page now shows how it works: skills click together into an autopilot, and autopilots click together into a whole plan. Choose a job and see its real skills join up, with the name of who made each one.
+- About half as many words and far fewer links. The long lists have their own pages.
+- The same three words everywhere: skill, autopilot and plan.
+
 ## 2027-01-02 Test a camera move
 
 - New job: test a camera move in free 3D before you pay for AI video. Describe a shot, get a simple 3D version, change it in plain words, then get a grey guide video and one prompt for your video app.

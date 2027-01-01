@@ -59,7 +59,7 @@ class PlainWords(unittest.TestCase):
         self.assertEqual(SP.plain_words('<kbd>Upload plugin</kbd> <span class="ui">Example run</span> autopilot'), [])
 
     def test_the_new_pages_also_avoid_these(self):
-        self.assertEqual(SP.plain_words("<p>An autopilot, a workflow and an LLM agent</p>", new=True), ["agent", "autopilot", "llm", "workflow"])
+        self.assertEqual(SP.plain_words("<p>An autopilot, a workflow and an LLM agent</p>", new=True), ["agent", "llm", "workflow"])   # "skill" and "autopilot" are explained on the home page and used everywhere since 2027-01-02
 
 
 class Support(unittest.TestCase):
@@ -73,7 +73,7 @@ class Support(unittest.TestCase):
 class Built(unittest.TestCase):
     def test_home_is_the_start_flow(self):
         h = rd("site", "index.html")
-        for text in ("Say what you need done. Your AI gets the best way to do it.", "What do you need done?", "Start it now", "Copy the words", "More about this job", "For developers"):
+        for text in ("An autopilot finishes the job.", "What do you need done?", "Start it now", "Copy the words", "More about this autopilot", "For developers"):
             self.assertIn(text, h)
         self.assertNotIn('class="cmd', h)
         self.assertNotIn('id="side"', h)

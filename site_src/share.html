@@ -1,13 +1,13 @@
 <!doctype html>
-<!-- The picture shown when someone shares a link: share.jpg is this page at 1200 x 630. Change the numbers and the date together, then take the picture again. -->
+<!-- The picture shown when someone shares a link: share.jpg is this page at 1200 x 630. It has no numbers, so it does not go out of date. -->
 <meta charset="utf-8"><title>share picture</title>
 <style>
 @font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2);font-weight:100 900}@font-face{font-family:Inter;src:url(fonts/inter.woff2);font-weight:100 900}
-*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;padding:58px 72px 50px;background:#fbf9f6;color:#1d1719;font:400 24px/1.4 Inter;display:flex;flex-direction:column;justify-content:space-between}
-b{font:600 34px/1 Fraunces}h1{margin:0;font:500 76px/1.06 Fraunces;letter-spacing:-.02em;max-width:17ch}
-ol{list-style:none;margin:0;padding:26px 0 0;border-top:2px solid #e6dcd6;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}strong{display:block;font:500 54px/1.1 Fraunces;color:#8a1a2c}small{font-size:18px;color:#5d5154}
-div{display:flex;justify-content:space-between;align-items:baseline}
+*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;padding:56px 64px 60px;background:#8c1531;color:#fff;font:400 24px/1.3 Inter;display:flex;flex-direction:column;justify-content:space-between}
+b{font:600 34px/1 Fraunces}h1{margin:0;font:600 80px/1.06 Fraunces;letter-spacing:-.02em}
+ol{list-style:none;margin:0;padding:0;display:flex}li{position:relative;flex:1;padding:30px 20px 30px 34px;color:#22101a;font-weight:600;background:var(--c)}li:first-child{border-radius:18px 0 0 18px;padding-left:26px}li:last-child{border-radius:0 18px 18px 0}
+li:not(:last-child):after{content:"";position:absolute;z-index:1;right:-15px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--c)}
 </style>
-<div><b>skillworld</b><small>Free. Updated every day. Numbers from 28 December 2026.</small></div>
-<h1>Say what you need done. Your AI gets the best way to do it.</h1>
-<ol><li><strong>8,451</strong>found and scored</li><li><strong>349</strong>kept</li><li><strong>107</strong>ready jobs</li><li><strong>23</strong>bigger goals</li></ol>
+<b>skillworld</b>
+<h1>One skill does one task.<br>An autopilot finishes the job.</h1>
+<ol><li style="--c:#ffd3c4">Works out who it is for</li><li style="--c:#ffe29a">Builds your web page</li><li style="--c:#c8ecd2">Writes your posts</li><li style="--c:#cbe2fb">Writes your pitch</li></ol>

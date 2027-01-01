@@ -126,3 +126,13 @@ Claude Code has no separate plugin for workflows: the conductor is a skill, so `
 - Autopilot sections come from each autopilot's `category` in `autopilot.json`. A section with fewer than 3 autopilots merges into a neighbour (see `plan_sections` in `scripts/build_site.py`). Section pages are `autopilots/<section>/`.
 - `paths.json` (repo root) lists paths: slug, title, for, goal, autopilots (3+ that exist), optional `workflow`. `autopilots.py` validates it and writes `data/paths.json`; the site shows them on the home page and on each autopilot page. Progress ticks are stored only in the visitor's own browser.
 - `next`, `before`, `feeds`, `also_in` in `autopilot.json` build the "Do this next" links and the "Next, you could run" lines in each conductor. They are checked for missing slugs and loops.
+
+## The look since 2027-01-02
+
+The home page shows one idea: **skills are pieces that click together into an autopilot, and autopilots click together into a whole plan.** Three words, always the same: skill, autopilot, plan.
+
+- The ruby stage (`.stage`) is for the pieces: the home page's first part, and the top of every autopilot and plan page. Everything else is white and quiet.
+- The five tints (`--c0` to `--c4`) only ever mean "a skill". One skill keeps one colour inside an autopilot. Plans are solid.
+- `home_page.pieces()` takes the skills from the autopilot's own file. Tests fail if one is missing, invented or credited to the wrong person.
+- One movement: the pieces click together when an autopilot is chosen, and not for people who ask for less motion.
+- The home page stays short: `test_the_parts_in_order` fails above 620 words or 32 links. The long lists live on `/jobs/`, `/goals/` and `/companies/`.

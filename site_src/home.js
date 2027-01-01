@@ -71,13 +71,27 @@ var btn=$('#copy'),cur='';
 function asked(){return (/[?&]job=([a-z0-9-]+)/.exec(location.search)||[])[1]||''}
 function show(s,say){
   var j=J[s];if(!j)return;cur=s;
-  $('.area',box).textContent=G[j[0]];$('h2',box).textContent=j[1];$('#takes').textContent=j[2];
+  $('.area',box).textContent=G[j[0]];$('h2',box).textContent=j[1];$('#takes').textContent=j[2];join(j[6]);
+  $$('.try [data-job]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-job')===s)});
   var ul=$('ul',box);ul.textContent='';j[3].forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
   $('.asks',box).textContent=j[4];
   var n=$('.nextjob',box),a=$('a',n);n.hidden=!j[5];if(j[5]){a.textContent=J[j[5]][1];a.href='autopilots/'+j[5]+'/';a.setAttribute('data-job',j[5])}
   $('.more a',box).href='autopilots/'+s+'/';
   btn.disabled=false;btn.textContent='Copy the words';var t=$('#hand-job');if(t)t.remove();
   if(say)$('#now').textContent='Showing: '+j[1]+'. You get: '+j[3].join(', ')+'.';
+}
+/* the skills of this job, as pieces. They start loose and click together once; the stylesheet leaves them still for people who want less movement */
+function join(ps){
+  var ol=$('.pieces',box),all={},col={},used=0;ol.textContent='';ol.classList.add('apart');
+  ps.forEach(function(p,i){
+    var li=document.createElement('li'),t=document.createElement('p'),m=document.createElement('small');
+    var k0=p[1].length?p[1][0][0]:'';if(!has(col,k0))col[k0]=used++;li.className='c'+col[k0]%5;li.style.setProperty('--i',i);li.style.setProperty('--up',i%2?1:-1);t.textContent=p[0];
+    m.appendChild(document.createTextNode(p[1].length>1?'Skills: ':'Skill: '));
+    p[1].forEach(function(s,k){var b=document.createElement('b');b.textContent=s[0].replace(/-/g,' ');all[s[0]]=1;var n=p[1].length;if(k)m.appendChild(document.createTextNode(k===n-1?' and ':', '));m.appendChild(b);if(s[1]&&n<3)m.appendChild(document.createTextNode(' by '+s[1]))});
+    li.appendChild(t);li.appendChild(m);ol.appendChild(li);
+  });
+  var n=Object.keys(all).length;$('.made',box).textContent='One autopilot, made of '+n+(n===1?' skill':' skills');
+  ol.getBoundingClientRect();setTimeout(function(){ol.classList.remove('apart')},220);
 }
 function pick(s,far){
   show(s,true);history.replaceState(null,'','?job='+s);
@@ -104,8 +118,8 @@ function look(){
     b.type='button';n.textContent=J[x.slug][1];m.textContent=J[x.slug][2];b.appendChild(n);b.appendChild(m);li.appendChild(b);hits.appendChild(li);
     b.addEventListener('click',function(){clear();pick(x.slug,true)});
   });
-  said.textContent=q.trim().length>2&&!r.length?'Nothing fits yet. Try other words, or look through all the jobs below.':'';
-  $('#count').textContent=r.length?r.length+(r.length===1?' job fits.':' jobs fit.')+' Use the arrow keys.':'';
+  said.textContent=q.trim().length>2&&!r.length?'Nothing fits yet. Try other words, or look through all the autopilots below.':'';
+  $('#count').textContent=r.length?r.length+(r.length===1?' autopilot fits.':' autopilots fit.')+' Use the arrow keys.':'';
   return r;
 }
 function clear(){need.value='';look()}

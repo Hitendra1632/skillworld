@@ -12,8 +12,8 @@ E = html.escape
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 
 # Never said to visitors on the plain pages.
-BANNED_NEW = re.compile(r"\b(autopilots?|workflows?|orchestrations?|agents?|llms?|models?|prompts?|verifier)\b", re.I)
-BANNED = re.compile(r"\b(skills?|judge|plug-?ins?|zip|powershell|start line|slash command|run|runs|repo|repository|catalogue|terminal)\b", re.I)
+BANNED_NEW = re.compile(r"\b(workflows?|orchestrations?|agents?|llms?|models?|prompts?|verifier)\b", re.I)
+BANNED = re.compile(r"\b(judge|plug-?ins?|zip|powershell|start line|slash command|run|runs|repo|repository|catalogue|terminal)\b", re.I)
 # Not checked: button names (<kbd>), the message to paste (<textarea>), names of other autopilots in the search results (class="found"),
 # and anything marked class="ui" (a set label).
 SKIP_IN_CHECK = re.compile(r"<(script|style|kbd|textarea)\b.*?</\1>|<ul class=\"found\".*?</ul>|<[^>]*class=\"ui\"[^>]*>.*?</[a-z0-9]+>", re.S | re.I)

@@ -149,7 +149,7 @@ class BuiltSite(unittest.TestCase):
             if not line.startswith((":root{", "@media(prefers-color-scheme:dark){:root{")): self.assertEqual(colour.findall(line), [], line[:90])
         v = dict(re.findall(r"--([a-z-]+):(#[0-9a-f]{6})", next(l for l in rd("site_src", "style.css").split("\n") if l.startswith(":root{--bg:"))))
         builder = rd("scripts", "build_site.py")
-        self.assertEqual(set(re.findall(r'(?<![&\w])#[0-9a-fA-F]{6}\b', builder)), {v["bg"]})          # the browser's theme colour
+        self.assertEqual(set(re.findall(r'(?<![&\w])#[0-9a-fA-F]{6}\b', builder)), {v["stage"]})          # the browser's theme colour
         self.assertEqual(set(re.findall(r"%23([0-9a-f]{6}|fff)", builder)), {v["acc"][1:], "fff"})   # the tab icon
         for name in ("home_page.py", "plain_pages.py"): self.assertEqual(colour.findall(rd("scripts", name).replace("url(#", "url(")), [], name)
 
