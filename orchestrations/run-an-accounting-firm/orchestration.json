@@ -1,0 +1,173 @@
+{
+ "slug": "run-an-accounting-firm",
+ "title": "From first talk to a closed month",
+ "company": "Accounting firm",
+ "audience": "founder",
+ "duration": "2 weeks for a new client, then monthly",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Run an accounting or bookkeeping firm from a new client to collected papers, a month ready for review and fees that get paid.",
+ "inputs": [
+  {
+   "name": "firm",
+   "ask": "What is your firm called, what do you do for clients, and in which country?",
+   "required": true
+  },
+  {
+   "name": "where",
+   "ask": "Where are you: looking for clients, starting with a new one, or in the middle of month-end?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the run-an-accounting-firm workflow for: <what my business does and where I am>",
+ "rules": [
+  "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**People.** Client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+  "**An accountant signs off.** Every pack is for an accountant to review. Never give tax or legal advice, choose a tax treatment, post to the books or file anything."
+ ],
+ "stages": [
+  {
+   "id": "win-a-client",
+   "title": "Win the client",
+   "goal": "Feed `firm` to my_services and my_name. Ask for client_info, their price and terms. Never suggest a fee or a saving.",
+   "run": [
+    {
+     "autopilot": "win-a-client"
+    }
+   ],
+   "saves": [
+    "proposal.md",
+    "nda-draft.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (welcome the client)?",
+    "options": {
+     "continue": "client-onboarding-pack",
+     "revise": "win-a-client",
+     "skip the next one": "collect-client-documents"
+    }
+   }
+  },
+  {
+   "id": "client-onboarding-pack",
+   "title": "Welcome the client",
+   "goal": "agreement is what the client really signed, not win-a-client/proposal.md: ask for it, and where the two differ the signed one counts. List the monthly papers the work needs in scope-summary.md.",
+   "run": [
+    {
+     "autopilot": "client-onboarding-pack"
+    }
+   ],
+   "saves": [
+    "scope-summary.md",
+    "access-list.md",
+    "kickoff-plan.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (collect the papers)?",
+    "options": {
+     "continue": "collect-client-documents",
+     "revise": "client-onboarding-pack",
+     "skip the next one": "receipts-to-expense-sheet"
+    }
+   }
+  },
+  {
+   "id": "collect-client-documents",
+   "title": "Collect the papers",
+   "goal": "Offer the papers named in client-onboarding-pack/scope-summary.md as needed; the person confirms the list. Ask for received, period and asked_before. From the second run, use the last document-tracker.csv for asked_before, and ask which messages were really sent and when.",
+   "run": [
+    {
+     "autopilot": "collect-client-documents"
+    }
+   ],
+   "saves": [
+    "document-tracker.csv",
+    "request-messages.md",
+    "follow-up-plan.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (sort the receipts)?",
+    "options": {
+     "continue": "receipts-to-expense-sheet",
+     "revise": "collect-client-documents",
+     "skip the next one": "month-end-close-pack"
+    }
+   }
+  },
+  {
+   "id": "receipts-to-expense-sheet",
+   "title": "Sort the receipts",
+   "goal": "Only files marked received in collect-client-documents/document-tracker.csv; ask the person to attach them. One client at a time: write the client and month beside each run number in STATE.md. Papers still missing go in problems.md.",
+   "run": [
+    {
+     "autopilot": "receipts-to-expense-sheet"
+    }
+   ],
+   "saves": [
+    "expenses.csv",
+    "problems.md",
+    "accountant-note.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (close the month)?",
+    "options": {
+     "continue": "month-end-close-pack",
+     "revise": "receipts-to-expense-sheet",
+     "skip the next one": "chase-unpaid-invoices"
+    }
+   }
+  },
+  {
+   "id": "month-end-close-pack",
+   "title": "Close the month",
+   "goal": "Ask for bank, books and period for the same client and month. Feed receipts-to-expense-sheet/expenses.csv and problems.md to extras. Write the client and month beside each run number in STATE.md. From the second month, feed the same client's last open-items.csv to known.",
+   "run": [
+    {
+     "autopilot": "month-end-close-pack"
+    }
+   ],
+   "saves": [
+    "matched-lines.csv",
+    "open-items.csv",
+    "close-pack.md",
+    "questions.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (get your fees paid)?",
+    "options": {
+     "continue": "chase-unpaid-invoices",
+     "revise": "month-end-close-pack",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "chase-unpaid-invoices",
+   "title": "Get your fees paid",
+   "goal": "These are the firm's own invoices to its clients, never a client's. Ask for invoices, due dates and what was said. A bill in dispute stays in the list as disputed and gets no reminder.",
+   "run": [
+    {
+     "autopilot": "chase-unpaid-invoices"
+    }
+   ],
+   "saves": [
+    "overdue.csv",
+    "reminders.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "chase-unpaid-invoices"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

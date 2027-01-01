@@ -1,0 +1,154 @@
+{
+ "slug": "run-a-property-business",
+ "title": "From a new tenant to a calm month",
+ "company": "Property manager",
+ "audience": "founder",
+ "duration": "First week, then weekly and monthly",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Run a property business: answer people who want a place, get repairs sorted, keep track of rent and leases, and read the month on one page.",
+ "inputs": [
+  {
+   "name": "places",
+   "ask": "How many places do you look after, where, and for whom?",
+   "required": true
+  },
+  {
+   "name": "where",
+   "ask": "Where are you: empty places, repairs piling up, or rent to check?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the run-a-property-business workflow for: <what my business does and where I am>",
+ "rules": [
+  "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**People.** Tenant details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+  "**Safety and law.** Gas, fire, flooding or anyone in danger: tell the person to call the emergency services before anything else. No legal threats, eviction advice or choice of tenant."
+ ],
+ "stages": [
+  {
+   "id": "answer-new-leads",
+   "title": "Answer people who want a place",
+   "goal": "Feed `places` to business, with real rents and dates. Ask for enquiries. Group by what they ask for, budget and date only, and say that in lead-scores.csv; never by family, origin, religion, health or income type. Give everyone the same facts and the same questions. The person chooses.",
+   "run": [
+    {
+     "autopilot": "answer-new-leads"
+    }
+   ],
+   "saves": [
+    "enquiries.csv",
+    "lead-scores.csv",
+    "replies.md",
+    "lead-tracker.csv"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (get repairs sorted)?",
+    "options": {
+     "continue": "repair-request-to-fix",
+     "revise": "answer-new-leads",
+     "skip the next one": "rent-and-renewals"
+    }
+   }
+  },
+  {
+   "id": "repair-request-to-fix",
+   "title": "Get repairs sorted",
+   "goal": "Feed `places` to properties. Ask for requests, today and contractors. From the second time, feed the last repair-log.csv to open_repairs.",
+   "run": [
+    {
+     "autopilot": "repair-request-to-fix"
+    }
+   ],
+   "saves": [
+    "urgency.csv",
+    "repair-log.csv",
+    "contractor-messages.md",
+    "tenant-updates.md"
+   ],
+   "repeat": "daily",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (check rent and leases)?",
+    "options": {
+     "continue": "rent-and-renewals",
+     "revise": "repair-request-to-fix",
+     "skip the next one": "receipts-to-expense-sheet"
+    }
+   }
+  },
+  {
+   "id": "rent-and-renewals",
+   "title": "Check rent and leases",
+   "goal": "Ask for tenancies, payments and today. Repairs open more than 14 days in repair-request-to-fix/repair-log.csv go to agreed as 'repair open', so the person talks to that tenant first.",
+   "run": [
+    {
+     "autopilot": "rent-and-renewals"
+    }
+   ],
+   "saves": [
+    "rent-check.csv",
+    "lease-dates.csv",
+    "rent-notes.md",
+    "renewal-messages.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (sort the costs)?",
+    "options": {
+     "continue": "receipts-to-expense-sheet",
+     "revise": "rent-and-renewals",
+     "skip the next one": "weekly-business-report"
+    }
+   }
+  },
+  {
+   "id": "receipts-to-expense-sheet",
+   "title": "Sort the costs",
+   "goal": "Ask for the real bills; a repair in repair-log.csv or an agreed price is not a cost yet. Use the place as the category the person gives.",
+   "run": [
+    {
+     "autopilot": "receipts-to-expense-sheet"
+    }
+   ],
+   "saves": [
+    "expenses.csv",
+    "problems.md",
+    "accountant-note.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (read the month)?",
+    "options": {
+     "continue": "weekly-business-report",
+     "revise": "receipts-to-expense-sheet",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "weekly-business-report",
+   "title": "Read the month",
+   "goal": "Feed totals from rent-check.csv and expenses.csv, and counts of open repairs from repair-log.csv, each with its file and dates. 'Not seen' rent is not called lost. No tenant names or initials.",
+   "run": [
+    {
+     "autopilot": "weekly-business-report"
+    }
+   ],
+   "saves": [
+    "numbers.csv",
+    "digest.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "weekly-business-report"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

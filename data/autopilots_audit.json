@@ -1,7 +1,7 @@
 {
- "autopilots": 117,
+ "autopilots": 125,
  "errors": 0,
- "warnings": 273,
+ "warnings": 306,
  "findings": [
   {
    "level": "WARN",
@@ -215,6 +215,24 @@
   },
   {
    "level": "WARN",
+   "autopilot": "candidate-pack",
+   "code": "long-how",
+   "message": "step consent: how-note is 89 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "candidate-pack",
+   "code": "long-how",
+   "message": "step summary: how-note is 90 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "candidate-pack",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "care-for-a-parent",
    "code": "no-path",
    "message": "in no path in paths.json"
@@ -314,6 +332,18 @@
    "autopilot": "cold-outreach-kit",
    "code": "long-how",
    "message": "step hook: how-note is 102 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "collect-client-documents",
+   "code": "long-how",
+   "message": "step messages: how-note is 107 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "collect-client-documents",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -581,6 +611,30 @@
   },
   {
    "level": "WARN",
+   "autopilot": "front-desk-day",
+   "code": "long-how",
+   "message": "step diary: how-note is 144 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "front-desk-day",
+   "code": "long-how",
+   "message": "step replies: how-note is 142 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "front-desk-day",
+   "code": "long-how",
+   "message": "step sort: how-note is 119 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "front-desk-day",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "get-found-locally",
    "code": "long-how",
    "message": "step checklist: how-note is 85 words (over 80)"
@@ -797,6 +851,24 @@
   },
   {
    "level": "WARN",
+   "autopilot": "job-day-pack",
+   "code": "long-how",
+   "message": "step facts: how-note is 99 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "job-day-pack",
+   "code": "long-how",
+   "message": "step sheet: how-note is 135 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "job-day-pack",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
    "autopilot": "keep-my-skills-native",
    "code": "long-how",
    "message": "step update: how-note is 150 words (over 80)"
@@ -998,6 +1070,36 @@
    "autopilot": "mobile-app-health-check",
    "code": "long-how",
    "message": "step fix: how-note is 107 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "month-end-close-pack",
+   "code": "long-how",
+   "message": "step match: how-note is 90 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "month-end-close-pack",
+   "code": "long-how",
+   "message": "step open: how-note is 95 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "month-end-close-pack",
+   "code": "long-how",
+   "message": "step pack: how-note is 116 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "month-end-close-pack",
+   "code": "long-how",
+   "message": "step totals: how-note is 88 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "month-end-close-pack",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -1230,6 +1332,18 @@
   {
    "level": "WARN",
    "autopilot": "quote-a-job",
+   "code": "long-how",
+   "message": "step brief: how-note is 87 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "quote-a-job",
+   "code": "long-how",
+   "message": "step quote: how-note is 81 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "quote-a-job",
    "code": "no-path",
    "message": "in no path in paths.json"
   },
@@ -1262,6 +1376,66 @@
    "autopilot": "refresh-my-website",
    "code": "long-how",
    "message": "step redesign: how-note is 81 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "rent-and-renewals",
+   "code": "long-how",
+   "message": "step leases: how-note is 88 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "rent-and-renewals",
+   "code": "long-how",
+   "message": "step notes: how-note is 114 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "rent-and-renewals",
+   "code": "long-how",
+   "message": "step renewals: how-note is 81 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "rent-and-renewals",
+   "code": "long-how",
+   "message": "step rent: how-note is 101 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "rent-and-renewals",
+   "code": "no-path",
+   "message": "in no path in paths.json"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "repair-request-to-fix",
+   "code": "long-how",
+   "message": "step contractor: how-note is 92 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "repair-request-to-fix",
+   "code": "long-how",
+   "message": "step log: how-note is 117 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "repair-request-to-fix",
+   "code": "long-how",
+   "message": "step tenant: how-note is 116 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "repair-request-to-fix",
+   "code": "long-how",
+   "message": "step urgent: how-note is 154 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "repair-request-to-fix",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",
@@ -1436,6 +1610,30 @@
    "autopilot": "ship-a-mobile-release",
    "code": "long-how",
    "message": "step release: how-note is 124 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "shortlist-candidates",
+   "code": "long-how",
+   "message": "step hide: how-note is 112 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "shortlist-candidates",
+   "code": "long-how",
+   "message": "step must-haves: how-note is 98 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "shortlist-candidates",
+   "code": "long-how",
+   "message": "step review: how-note is 85 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "shortlist-candidates",
+   "code": "no-path",
+   "message": "in no path in paths.json"
   },
   {
    "level": "WARN",

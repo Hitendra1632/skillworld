@@ -1,0 +1,151 @@
+{
+ "slug": "run-a-clinic-or-salon",
+ "title": "From a full phone to a full diary",
+ "company": "Clinic or salon",
+ "audience": "founder",
+ "duration": "First week, then every day",
+ "needs": [
+  "code execution"
+ ],
+ "one_liner": "Run the front desk of a clinic or salon: be found nearby, sort booking messages, fill gaps, cut missed appointments and read the week.",
+ "inputs": [
+  {
+   "name": "place",
+   "ask": "What kind of clinic or salon is it, where, and who works there?",
+   "required": true
+  },
+  {
+   "name": "where",
+   "ask": "Where are you: too few bookings, too many messages, or too many missed visits?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the run-a-clinic-or-salon workflow for: <what my business does and where I am>",
+ "rules": [
+  "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**People.** Patient and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+  "**Front desk only.** No symptoms, diagnosis, treatment or results in any file; health questions go to a clinician unanswered. A reply to a review never confirms that someone was a patient or client."
+ ],
+ "stages": [
+  {
+   "id": "get-found-locally",
+   "title": "Be found nearby",
+   "goal": "Feed `place` to business and place. Ask for facts. No health claims, results or before-and-after promises.",
+   "run": [
+    {
+     "autopilot": "get-found-locally"
+    }
+   ],
+   "saves": [
+    "business-facts.md",
+    "profile-text.md",
+    "profile-checklist.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (run the front desk)?",
+    "options": {
+     "continue": "front-desk-day",
+     "revise": "get-found-locally",
+     "skip the next one": "cut-no-shows"
+    }
+   }
+  },
+  {
+   "id": "front-desk-day",
+   "title": "Run the front desk",
+   "goal": "Opening hours come from get-found-locally/business-facts.md; the person confirms them. Ask for bookings, messages and waiting_list. From the second day, start from the real diary, not yesterday's day-plan.csv.",
+   "run": [
+    {
+     "autopilot": "front-desk-day"
+    }
+   ],
+   "saves": [
+    "message-list.csv",
+    "day-plan.csv",
+    "reply-drafts.md",
+    "handover.md"
+   ],
+   "repeat": "daily",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (stop missed visits)?",
+    "options": {
+     "continue": "cut-no-shows",
+     "revise": "front-desk-day",
+     "skip the next one": "reviews-to-fixes"
+    }
+   }
+  },
+  {
+   "id": "cut-no-shows",
+   "title": "Stop missed visits",
+   "goal": "Ask for real records of who came; day-plan.csv shows plans, not who came. Initials only. Reuse the cancel rule from front-desk-day and ask before changing it.",
+   "run": [
+    {
+     "autopilot": "cut-no-shows"
+    }
+   ],
+   "saves": [
+    "booking-picture.md",
+    "booking-rules.md",
+    "messages.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (learn from reviews)?",
+    "options": {
+     "continue": "reviews-to-fixes",
+     "revise": "cut-no-shows",
+     "skip the next one": "weekly-business-report"
+    }
+   }
+  },
+  {
+   "id": "reviews-to-fixes",
+   "title": "Learn from reviews",
+   "goal": "Ask for reviews with names and health details taken out. Replies never say or hint that someone was there, what for, or how it went: thank them, and ask them to phone. No offers in public replies.",
+   "run": [
+    {
+     "autopilot": "reviews-to-fixes"
+    }
+   ],
+   "saves": [
+    "themes.md",
+    "fix-list.md",
+    "replies-final.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (read the week)?",
+    "options": {
+     "continue": "weekly-business-report",
+     "revise": "reviews-to-fixes",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "weekly-business-report",
+   "title": "Read the week",
+   "goal": "Ask for this week's real visits, missed visits and takings. Counts from message-list.csv and bookings are allowed, each with its file and dates. No names or initials, no health details.",
+   "run": [
+    {
+     "autopilot": "weekly-business-report"
+    }
+   ],
+   "saves": [
+    "numbers.csv",
+    "digest.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "weekly-business-report"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

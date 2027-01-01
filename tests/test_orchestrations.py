@@ -167,7 +167,7 @@ class CompanyLines(unittest.TestCase):
     def test_a_long_line_still_says_every_rule_once(self):
         """Long lines say what is the same at every stage in the rules. Nothing may be lost."""
         for slug, d in DEFS.items():
-            if len(d["stages"]) <= O.LONG: continue
+            if len(d["stages"]) <= O.LONG and not d.get("company"): continue
             md = open(os.path.join(ROOT, "orchestrations", slug, "SKILL.md")).read()
             for must in ("`files-saved`", "says PASS", "wait for the answer", "<stage-id>-<run number>", "MAP.md"): self.assertIn(must, md, slug)
             self.assertEqual(re.findall(r"^(\d+)\. \*\*", md.split("## Rules")[1].split("## Repeating")[0], flags=re.M)[-1], str(10 + len(d["rules"]) + 1 + (1 if "11. Some results" in md else 0)), slug)

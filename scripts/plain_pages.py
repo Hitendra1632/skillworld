@@ -107,7 +107,7 @@ def stops(f, g, root, sample=None):
         hands = f'<p class="quiet"><b>It hands on:</b> {E(s["hands"])}</p>' if s.get("hands") else ""
         gets = f'<p class="quiet"><b>You get:</b> {E(", ".join(t for _, _, t in w[jobs[0]]["gets"][:3]))}</p>' if sample and jobs else ""
         rep = {"weekly": "every week", "monthly": "every month", "daily": "every day"}.get(stage.get("repeat"))
-        again = f'<p class="quiet">This one repeats {rep}, for as long as you want.</p>' if rep else ""
+        again = f'<p class="quiet">This one repeats {rep}, for as long as you want.</p>' if rep else '<p class="quiet">Do this one again for each new one.</p>' if stage.get("repeat") == "per-slice" and f.get("company") else ""
         ex = f'<p class="example"><b>Example, made up:</b> {E(sample["stops"][i])}</p>' if sample else ""
         link = f'<p class="quiet">Only need this part? <a href="{root}autopilots/{jobs[0]}/">{E(w[jobs[0]]["card"])}</a></p>' if jobs else ""
         lis += f'<li class="stop"><div><h3>{E(s["name"])}</h3><p>{E(s["what"])}</p>{ex}{gets}{hands}{again}{ask}{link}</div></li>'
@@ -143,5 +143,6 @@ def companies_body(flows, root="../"):
         who = f'<p class="quiet">The example is {E(sample["name"])}. The company and its numbers are made up.</p>' if sample else ""
         out += (f'<div class="co" data-company="{f["slug"]}" id="c-{f["slug"]}">{HP.goal_row(f, g, root, level="h2", title=g["company"])}'
                 f'<p>{n} stops. You can start at any stop.</p><details class="every"><summary>See each stop{", with an example" if sample else ""}</summary>{who}{stops(f, g, root, sample)}</details></div>')
+    jump = "".join(f'<a class="pill" href="#c-{f["slug"]}">{E(g["company"])}</a>' for f, g in ls)
     return (GOALWORDS() + '<section><div class="in"><h1 class="plainh1">Find your kind of company</h1><p class="sub">Each one is a line of jobs in the right order. Copy the words and paste them in your AI, which has to be able to open links.</p>'
-            f'{HP.LEGEND}{out}</div></section>')
+            f'<nav class="picks" aria-label="Kinds of company">{jump}</nav>{HP.LEGEND}{out}</div></section>')

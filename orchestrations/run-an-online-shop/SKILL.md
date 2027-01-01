@@ -30,7 +30,7 @@ Before collecting inputs, run the `autopilot-connect` skill **once** for every c
 11. **Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.
 12. **One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.
 13. **People.** Customer and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.
-14. **The same at every stage.** Repeating or looping stages save into `<stage-id>-<run number>/`. Judge checks 'standard' means: `files-saved`, every saved file exists and is not empty (wc -c); `<autopilot>-passed`, its autopilot-run.json, copied into the stage folder, says PASS. At a gate, wait for the answer: continue is the next stage, revise is this one again, skip the next one jumps over it, done ends.
+14. **The same at every stage.** Repeating or looping stages save into `<stage-id>-<run number>/`. Where a goal names a stage's folder, use the run for the same job or client, and say which. Judge checks 'standard' means: `files-saved`, every saved file exists and is not empty (wc -c); `<autopilot>-passed`, its autopilot-run.json, copied into the stage folder, says PASS. At a gate, wait for the answer: continue is the next stage, revise is this one again, skip the next one jumps over it, done ends.
 
 ## Repeating stages
 

@@ -10,7 +10,7 @@
   "inputs": [
     {
       "name": "job",
-      "ask": "What does the customer want done? Paste their message or your notes from the visit, with any sizes or counts.",
+      "ask": "What does the customer want done? Paste their message or your notes from the visit, with any sizes or counts. You can attach photos.",
       "required": true
     },
     {
@@ -48,7 +48,7 @@
       ],
       "produces": "job-brief.md",
       "checkpoint": true,
-      "how": "Headings: What the customer wants, Sizes and counts, Included, Not included, Still to ask, My terms. Only what was said; each size 'measured', 'from the customer' or [measure]. Suggest likely exclusions as questions, not facts. Work with gas, electrics, structure or asbestos: [check: who is allowed to do this here]. List what could change the price. Unknown terms stay [ADD]. Leave out customer phone and address. Pause.",
+      "how": "Headings: What the customer wants, Sizes and counts, Included, Not included, Still to ask, My terms. Only what was said; each size 'measured', 'from the customer' or [measure]. Photo: say what you see; anything unclear becomes a question under Still to ask, never a size, count or cause. Suggest likely exclusions as questions, not facts. Work with gas, electrics, structure or asbestos: [check: who is allowed to do this here]. List what could change the price. Unknown terms stay [ADD]. Leave out customer phone and address. Pause.",
       "model_tier": "standard",
       "plain": "Writing down the job and what is unclear"
     },
@@ -77,7 +77,7 @@
       ],
       "produces": "quote.md",
       "checkpoint": true,
-      "how": "One page: business, [customer name], date, job in plain words, included, not included, still to agree, price per option, tax or [check], start, how to pay, valid until, how to say yes. Totals exactly as price-sheet.csv; change prices there first. Hide mark-up, costs, private notes. Any size or price open: call it an estimate, name what is not priced. No claim of licence, insurance, guarantee or reviews unless they said so. Missing terms: [ADD]. Pause.",
+      "how": "One page: business, [customer name], date, job in plain words, included, not included, still to agree, price per option, tax or [check], start, how to pay, valid until, how to say yes. Totals exactly as price-sheet.csv; change prices there first. Hide mark-up, costs, private notes. Any size or price open: call it an estimate, name what is not priced. No claim of licence, certificate, insurance, guarantee or reviews unless they name it: which one and since when. Missing terms: [ADD]. Pause.",
       "model_tier": "standard",
       "plain": "Writing the quote"
     },
@@ -236,7 +236,7 @@
       "copywriting"
     ]
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "difficulty": "starter",
   "added": "2027-01-01",
   "connections": []

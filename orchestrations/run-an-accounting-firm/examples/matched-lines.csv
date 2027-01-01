@@ -1,0 +1,15 @@
+row,bank_ids,book_ids,bank_amount,book_amount,difference,status,why
+M01,B001,L001,412.50,412.50,0.00,matched,same amount and date
+M02,B002,L002,-148.00,-118.00,-30.00,explained,"Priya: the bill says 148.00, typed as 118.00. Books not changed"
+M03,B003 B006,L003,-48.00,-24.00,-24.00,possible,"two equal payments, 3 and 8 Dec; the books have one, 5 Dec. Possibly a repeated payment"
+M04,B004,L004,366.20,366.20,0.00,matched,same amount and date
+M05,B005,L005,-212.40,-212.40,0.00,matched,same amount and date
+M06,B007,L006,298.75,298.75,0.00,matched,same amount and date
+M07,B008,L007,431.10,431.10,0.00,matched,same amount and date
+M08,B009,L008,-850.00,-850.00,0.00,matched,same amount and date
+M09,B010,L009,-96.35,-96.35,0.00,matched,same amount and date
+M10,B011,L010,389.60,389.60,0.00,matched,same amount and date
+M11,B012,L011,-67.80,-67.80,0.00,matched,same amount and date
+M12,B013,L012,512.25,512.25,0.00,matched,same amount and date
+M13,B014,L013,-150.00,-150.00,0.00,matched,same amount and date
+M14,B015,,-7.20,0.00,-7.20,explained,Priya: the monthly account fee. Not in the books yet

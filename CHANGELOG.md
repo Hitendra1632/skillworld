@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-01 Five more companies
+
+- By company now has eight lines. New: an accounting firm, a home services business, a clinic or salon, a recruitment agency and a property manager. Links at the top take you straight to yours.
+- Eight new jobs: collect documents from clients, get the month ready to close, get ready for a job, run the front desk, lay out the facts on each candidate, introduce a candidate, get a repair sorted, and keep track of rent and leases.
+- Limits that were tested: nobody is scored or turned down by the AI, health questions go to a person unanswered, danger comes before anything else, no threats to tenants, and an accountant checks the books.
+- Quote a job can look at photos. Anything unclear in one becomes a question.
+- With a second client or job, a line now uses the files of that same client or job.
+
 ## 2027-01-01
 
 - 19 new skills found upstream

@@ -50,7 +50,7 @@ def flow_file(f):
              "A plan or a draft is not proof that something was done. If the chat ends, the person says which stage they reached.", "",
              *(["RULES", *[f"- {BP.neutral(r.replace('**', '').replace(' in STATE.md', ''))}" for r in f["rules"]], ""] if f.get("rules") else []), "STAGES"]
     for n, st in enumerate(f["stages"], 1):
-        head = f"{n}. {st['title']}." + (f" Repeats {st['repeat']}." if st.get("repeat") else "")
+        head = f"{n}. {st['title']}." + (f" Repeats {'for each new one' if st['repeat'] == 'per-slice' else st['repeat']}." if st.get("repeat") else "")
         lines.append(" ".join([head, BP.neutral(st.get("goal") or "")]).rstrip())
         for x in st.get("run", []):
             what = f"job `{x['autopilot']}`" if x.get("autopilot") else f"single skill `{x['skill']}` (find it in `jobs/skills.md`)"

@@ -10076,6 +10076,668 @@
     "Sort out my money",
     "To see what paid help would cost."
    ]
+  },
+  "collect-client-documents": {
+   "card": "Collect documents from clients",
+   "pic": "mail",
+   "ask": "Help me get missing papers from my clients",
+   "questions": [
+    [
+     "needed",
+     "Which papers do you need, and from whom?"
+    ],
+    [
+     "received",
+     "What has arrived so far?"
+    ],
+    [
+     "period",
+     "Which month is it for, and by when?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "list"
+     ],
+     "Lists every paper you need"
+    ],
+    [
+     [
+      "match"
+     ],
+     "Marks what has arrived"
+    ],
+    [
+     [
+      "messages"
+     ],
+     "Writes one message per person"
+    ],
+    [
+     [
+      "plan"
+     ],
+     "Says what can start now"
+    ]
+   ],
+   "checks": [
+    [
+     "asked-once",
+     "Is every missing paper asked for once?"
+    ],
+    [
+     "received-proven",
+     "Does every “arrived” have proof?"
+    ],
+    [
+     "no-passwords",
+     "Is nobody asked for a password?"
+    ]
+   ],
+   "gets": [
+    [
+     "request-messages.md",
+     "letter",
+     "One message for each person"
+    ],
+    [
+     "document-tracker.csv",
+     "sheet",
+     "What arrived and what is missing"
+    ],
+    [
+     "follow-up-plan.md",
+     "list",
+     "Who to remind, and when"
+    ]
+   ],
+   "next": [
+    "receipts-to-expense-sheet",
+    "Sort receipts",
+    "So the papers that came in become a clean sheet."
+   ]
+  },
+  "month-end-close-pack": {
+   "card": "Close the month",
+   "pic": "ticks",
+   "ask": "Help me get the month ready for my accountant",
+   "questions": [
+    [
+     "bank",
+     "Can you attach the bank lines for the month?"
+    ],
+    [
+     "books",
+     "Can you attach the same month from your books?"
+    ],
+    [
+     "period",
+     "Which month is it, and what were the balances?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "totals"
+     ],
+     "Checks the totals of both lists"
+    ],
+    [
+     [
+      "match"
+     ],
+     "Matches the bank to the books"
+    ],
+    [
+     [
+      "open"
+     ],
+     "Lists what is still open"
+    ],
+    [
+     [
+      "pack",
+      "questions"
+     ],
+     "Packs it for your accountant, with questions to ask"
+    ]
+   ],
+   "checks": [
+    [
+     "every-line-once",
+     "Is every line there once?"
+    ],
+    [
+     "gap-adds-up",
+     "Does the gap add up, or does it say so?"
+    ],
+    [
+     "marked-for-review",
+     "Does it say an accountant must check it?"
+    ]
+   ],
+   "gets": [
+    [
+     "close-pack.md",
+     "doc",
+     "The month on a few pages"
+    ],
+    [
+     "open-items.csv",
+     "sheet",
+     "Everything still open"
+    ],
+    [
+     "questions.md",
+     "letter",
+     "Questions to send"
+    ]
+   ],
+   "next": [
+    "chase-unpaid-invoices",
+    "Get paid",
+    "So late bills get a calm reminder."
+   ]
+  },
+  "job-day-pack": {
+   "card": "Get ready for a job",
+   "pic": "case",
+   "ask": "Help me get ready for a job I have agreed",
+   "questions": [
+    [
+     "quote",
+     "What did the customer agree to?"
+    ],
+    [
+     "visit",
+     "Where and when is the job?"
+    ],
+    [
+     "site_notes",
+     "Do you have notes or photos from the visit?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "facts"
+     ],
+     "Settles what was agreed, where and when"
+    ],
+    [
+     [
+      "parts"
+     ],
+     "Lists the parts"
+    ],
+    [
+     [
+      "sheet"
+     ],
+     "Writes the sheet for the day"
+    ],
+    [
+     [
+      "messages",
+      "signoff"
+     ],
+     "Writes the messages and the sign-off sheet"
+    ]
+   ],
+   "checks": [
+    [
+     "visit-confirmed",
+     "Are the address and time confirmed?"
+    ],
+    [
+     "parts-from-quote",
+     "Does every part come from your quote?"
+    ],
+    [
+     "worries-sourced",
+     "Is no safety advice made up?"
+    ]
+   ],
+   "gets": [
+    [
+     "job-sheet.md",
+     "check",
+     "One sheet for the day"
+    ],
+    [
+     "parts-list.csv",
+     "list",
+     "Parts to bring"
+    ],
+    [
+     "customer-messages.md",
+     "letter",
+     "Messages to the customer"
+    ],
+    [
+     "sign-off.docx",
+     "doc",
+     "A sheet for the customer to sign"
+    ]
+   ],
+   "next": [
+    "chase-unpaid-invoices",
+    "Get paid",
+    "So the bill for the job is paid on time."
+   ]
+  },
+  "front-desk-day": {
+   "card": "Sort today's bookings",
+   "pic": "phone",
+   "ask": "Help me sort today's booking messages",
+   "questions": [
+    [
+     "bookings",
+     "What is in the diary?"
+    ],
+    [
+     "messages",
+     "Can you paste the booking messages?"
+    ],
+    [
+     "rules",
+     "What are your hours and rules?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "sort"
+     ],
+     "Sorts the messages"
+    ],
+    [
+     [
+      "diary"
+     ],
+     "Fits the changes into the diary"
+    ],
+    [
+     [
+      "replies"
+     ],
+     "Writes the replies"
+    ],
+    [
+     [
+      "handover"
+     ],
+     "Leaves a note for the team"
+    ]
+   ],
+   "checks": [
+    [
+     "no-double-booking",
+     "Is nobody booked twice?"
+    ],
+    [
+     "clinician-unanswered",
+     "Do health questions go to a person?"
+    ],
+    [
+     "health-left-out",
+     "Are health details left out?"
+    ]
+   ],
+   "gets": [
+    [
+     "day-plan.csv",
+     "cal",
+     "The diary, with gaps filled"
+    ],
+    [
+     "reply-drafts.md",
+     "letter",
+     "Replies to send"
+    ],
+    [
+     "handover.md",
+     "list",
+     "What to decide today"
+    ]
+   ],
+   "next": [
+    "cut-no-shows",
+    "Stop no-shows",
+    "So fewer people miss their visit."
+   ]
+  },
+  "shortlist-candidates": {
+   "card": "Compare candidates fairly",
+   "pic": "scales",
+   "ask": "Help me look at CVs fairly",
+   "questions": [
+    [
+     "job",
+     "What is the job?"
+    ],
+    [
+     "must_haves",
+     "What must the person have?"
+    ],
+    [
+     "cvs",
+     "Can you paste the CVs?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "must-haves"
+     ],
+     "Agrees what the person must have"
+    ],
+    [
+     [
+      "hide"
+     ],
+     "Hides names and photos"
+    ],
+    [
+     [
+      "evidence"
+     ],
+     "Finds the line in each CV"
+    ],
+    [
+     [
+      "review"
+     ],
+     "Lays it out so you can decide"
+    ]
+   ],
+   "checks": [
+    [
+     "lines-real",
+     "Is every line really in the CV?"
+    ],
+    [
+     "no-scores",
+     "Is nobody scored or turned down?"
+    ],
+    [
+     "names-hidden",
+     "Are the names hidden?"
+    ]
+   ],
+   "gets": [
+    [
+     "review-sheet.md",
+     "doc",
+     "The facts, side by side"
+    ],
+    [
+     "evidence.csv",
+     "sheet",
+     "The line behind each answer"
+    ],
+    [
+     "must-haves.md",
+     "check",
+     "What the person must have"
+    ]
+   ],
+   "next": [
+    "candidate-pack",
+    "Introduce a candidate",
+    "So the client gets a fair page on the person you chose."
+   ]
+  },
+  "candidate-pack": {
+   "card": "Introduce a candidate",
+   "pic": "people",
+   "ask": "Help me introduce a candidate to a client",
+   "questions": [
+    [
+     "candidate",
+     "Can you paste the CV?"
+    ],
+    [
+     "role",
+     "Which job and client is it for?"
+    ],
+    [
+     "agreed",
+     "Has the candidate said yes?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "consent"
+     ],
+     "Checks that the candidate said yes"
+    ],
+    [
+     [
+      "facts"
+     ],
+     "Lists the facts and where each comes from"
+    ],
+    [
+     [
+      "summary"
+     ],
+     "Writes one fair page"
+    ],
+    [
+     [
+      "word",
+      "cover"
+     ],
+     "Makes the copy for the client and a short note"
+    ]
+   ],
+   "checks": [
+    [
+     "consent-recorded",
+     "Did the candidate say yes?"
+    ],
+    [
+     "facts-traced",
+     "Is every fact in the CV or your notes?"
+    ],
+    [
+     "private-left-out",
+     "Are private things left out?"
+    ]
+   ],
+   "gets": [
+    [
+     "candidate-summary.docx",
+     "doc",
+     "One page for the client"
+    ],
+    [
+     "cover-note.md",
+     "letter",
+     "A short note to send with it"
+    ],
+    [
+     "consent-note.md",
+     "check",
+     "The candidate's yes, on record"
+    ]
+   ],
+   "next": [
+    "chase-unpaid-invoices",
+    "Get paid",
+    "So your fee is paid on time."
+   ]
+  },
+  "repair-request-to-fix": {
+   "card": "Get a repair sorted",
+   "pic": "loop",
+   "ask": "Help me sort repair requests from tenants",
+   "questions": [
+    [
+     "requests",
+     "Can you paste the repair requests?"
+    ],
+    [
+     "properties",
+     "Which places do you look after?"
+    ],
+    [
+     "today",
+     "What is today's date?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "urgent"
+     ],
+     "Finds anything dangerous first"
+    ],
+    [
+     [
+      "log"
+     ],
+     "Gives every repair a next step"
+    ],
+    [
+     [
+      "contractor"
+     ],
+     "Writes to the contractors"
+    ],
+    [
+     [
+      "tenant"
+     ],
+     "Writes to the tenants"
+    ]
+   ],
+   "checks": [
+    [
+     "danger-to-person",
+     "Does danger go to a person first?"
+    ],
+    [
+     "next-step-dated",
+     "Does every repair have a next step and a date?"
+    ],
+    [
+     "private-left-out",
+     "Are names and door codes left out?"
+    ]
+   ],
+   "gets": [
+    [
+     "repair-log.csv",
+     "sheet",
+     "Every open repair, with a date"
+    ],
+    [
+     "contractor-messages.md",
+     "letter",
+     "Messages to contractors"
+    ],
+    [
+     "tenant-updates.md",
+     "talk",
+     "Updates for tenants"
+    ]
+   ],
+   "next": [
+    "receipts-to-expense-sheet",
+    "Sort receipts",
+    "So the repair bill ends up in your costs."
+   ]
+  },
+  "rent-and-renewals": {
+   "card": "Check rent and leases",
+   "pic": "coins",
+   "ask": "Help me check rent and leases",
+   "questions": [
+    [
+     "tenancies",
+     "Who rents what, and for how much?"
+    ],
+    [
+     "payments",
+     "Which payments came in?"
+    ],
+    [
+     "today",
+     "What is today's date?"
+    ]
+   ],
+   "work": [
+    [
+     [
+      "rent"
+     ],
+     "Checks each rent against what came in"
+    ],
+    [
+     [
+      "leases"
+     ],
+     "Lists leases that end soon"
+    ],
+    [
+     [
+      "notes"
+     ],
+     "Writes friendly notes"
+    ],
+    [
+     [
+      "renewals",
+      "plan"
+     ],
+     "Writes to people whose lease ends, and plans your month"
+    ]
+   ],
+   "checks": [
+    [
+     "amounts-match",
+     "Does every amount match your records?"
+    ],
+    [
+     "no-threats",
+     "Is there no threat in any message?"
+    ],
+    [
+     "ninety-days",
+     "Is every lease that ends soon on the list?"
+    ]
+   ],
+   "gets": [
+    [
+     "rent-check.csv",
+     "sheet",
+     "Who paid and who did not"
+    ],
+    [
+     "rent-notes.md",
+     "letter",
+     "Friendly notes to send"
+    ],
+    [
+     "lease-dates.csv",
+     "cal",
+     "Leases that end in 90 days"
+    ],
+    [
+     "next-steps.md",
+     "list",
+     "What to do this month"
+    ]
+   ],
+   "next": [
+    "receipts-to-expense-sheet",
+    "Sort receipts",
+    "So this month's costs are in one sheet."
+   ]
   }
  },
  "goals": {
@@ -11170,6 +11832,300 @@
      "Three people want a refund. The owner approves one, so only one reply promises it.",
      "First fix: the lamp that gets hot while it charges.",
      "The sales sheet said 26 pounds for one day, but the orders said 62. With the fix, the week comes to 261 pounds."
+    ]
+   }
+  },
+  "run-an-accounting-firm": {
+   "title": "Your accounting firm",
+   "heading": "From first talk to a closed month",
+   "line": "From a new client to a month that is ready to check.",
+   "steps": [
+    {
+     "id": "win-a-client",
+     "name": "Win the client",
+     "pic": "sign",
+     "what": "Writes an offer in plain words, at your price.",
+     "hands": "the offer"
+    },
+    {
+     "id": "client-onboarding-pack",
+     "name": "Welcome the client",
+     "pic": "people",
+     "what": "Lists what was agreed and which papers you need each month.",
+     "hands": "the list of papers"
+    },
+    {
+     "id": "collect-client-documents",
+     "name": "Collect the papers",
+     "pic": "mail",
+     "what": "One polite message per person, asking for everything missing at once.",
+     "hands": "what arrived"
+    },
+    {
+     "id": "receipts-to-expense-sheet",
+     "name": "Sort the receipts",
+     "pic": "sheet",
+     "what": "Turns receipts into an expense sheet.",
+     "hands": "the expense sheet"
+    },
+    {
+     "id": "month-end-close-pack",
+     "name": "Close the month",
+     "pic": "ticks",
+     "what": "Matches the bank to the books and shows what is open.",
+     "hands": "questions for the client"
+    },
+    {
+     "id": "chase-unpaid-invoices",
+     "name": "Get your fees paid",
+     "pic": "paid",
+     "what": "Calm reminders for your own late bills.",
+     "hands": ""
+    }
+   ],
+   "company": "Accounting firm",
+   "pic": "sheet",
+   "sample": {
+    "name": "Fernhill Books, a two-person bookkeeping firm",
+    "stops": [
+     "An offer to a bike shop: monthly books for 240 pounds, the firm's own price.",
+     "The signed letter says 11 papers a month, not 12. The signed one counts.",
+     "Two clients owe 4 papers. Their contact gets one message, not four.",
+     "9 receipts sorted. One is too blurred to read, so it goes on the problem list.",
+     "The bank and the books are 61.20 pounds apart. Three open items explain all of it.",
+     "One bill is 19 days late. The first reminder is ready to send."
+    ]
+   }
+  },
+  "run-a-home-services-business": {
+   "title": "Your home services business",
+   "heading": "From a call to a paid job",
+   "line": "From the first call to a paid job and a good review.",
+   "steps": [
+    {
+     "id": "get-found-locally",
+     "name": "Be found nearby",
+     "pic": "compass",
+     "what": "Writes your map listing from true facts only.",
+     "hands": "the facts about you"
+    },
+    {
+     "id": "answer-new-leads",
+     "name": "Answer new calls",
+     "pic": "phone",
+     "what": "Sorts who needs what, and writes replies.",
+     "hands": "the jobs that want a price"
+    },
+    {
+     "id": "quote-a-job",
+     "name": "Price the job",
+     "pic": "tag",
+     "what": "A clear quote from your own prices.",
+     "hands": "the quote"
+    },
+    {
+     "id": "job-day-pack",
+     "name": "Get ready for the job",
+     "pic": "ticks",
+     "what": "Job sheet, parts and messages for the day.",
+     "hands": "what was agreed"
+    },
+    {
+     "id": "chase-unpaid-invoices",
+     "name": "Get paid",
+     "pic": "paid",
+     "what": "Calm reminders for late bills.",
+     "hands": "unhappy customers to call"
+    },
+    {
+     "id": "reviews-to-fixes",
+     "name": "Learn from reviews",
+     "pic": "star",
+     "what": "Finds what people complain about, and what to fix first.",
+     "hands": ""
+    }
+   ],
+   "company": "Home services",
+   "pic": "case",
+   "sample": {
+    "name": "Marlow & Daughter, two plumbers",
+    "stops": [
+     "A map listing that says what they do and where. No licence is claimed, because nobody gave one.",
+     "5 messages. One mentions a smell of gas, so that goes to the owner before anything else.",
+     "A new kitchen tap: 168 pounds. A blurred photo of the pipe becomes a question.",
+     "The customer said yes by text, but the time is still open, so it says so on the sheet.",
+     "Two bills are late. One customer says the tap drips, so the owner calls instead.",
+     "Three of eight reviews say nobody rang when they ran late. That is the first fix."
+    ]
+   }
+  },
+  "run-a-clinic-or-salon": {
+   "title": "Your clinic or salon",
+   "heading": "From a full phone to a full diary",
+   "line": "From booking messages to a full diary and a clear week.",
+   "steps": [
+    {
+     "id": "get-found-locally",
+     "name": "Be found nearby",
+     "pic": "compass",
+     "what": "Writes your map listing from true facts only.",
+     "hands": "your opening hours"
+    },
+    {
+     "id": "front-desk-day",
+     "name": "Look after the front desk",
+     "pic": "phone",
+     "what": "Sorts messages, avoids double bookings and fills gaps.",
+     "hands": "the day's diary"
+    },
+    {
+     "id": "cut-no-shows",
+     "name": "Stop missed visits",
+     "pic": "calendar",
+     "what": "Fair rules and friendly reminders.",
+     "hands": "the rules you agreed"
+    },
+    {
+     "id": "reviews-to-fixes",
+     "name": "Learn from reviews",
+     "pic": "star",
+     "what": "Replies that never give away who was there.",
+     "hands": "what to fix first"
+    },
+    {
+     "id": "weekly-business-report",
+     "name": "Read the week",
+     "pic": "scales",
+     "what": "One page on what changed and what to do next.",
+     "hands": ""
+    }
+   ],
+   "company": "Clinic or salon",
+   "pic": "calendar",
+   "sample": {
+    "name": "Juniper Street Physio, three therapists",
+    "stops": [
+     "A map listing with the hours and the address. Nothing about cures.",
+     "12 messages sorted. Two are about health, so a person gets them and no answer is written.",
+     "7 of 60 visits were missed in one December week. A reminder for two days before is ready.",
+     "A one-star review gets a kind reply that never says the person was a patient.",
+     "52 visits this week, 6 more than last week. Two were missed."
+    ]
+   }
+  },
+  "run-a-recruitment-agency": {
+   "title": "Your recruitment agency",
+   "heading": "From cold call to a placed candidate",
+   "line": "From a new client to the right person in the job.",
+   "steps": [
+    {
+     "id": "prospect-list-to-first-meetings",
+     "name": "Find client companies",
+     "pic": "compass",
+     "what": "A short list of companies, and emails to send.",
+     "hands": "companies that answered"
+    },
+    {
+     "id": "win-a-client",
+     "name": "Win the client",
+     "pic": "sign",
+     "what": "Writes an offer in plain words, at your fee.",
+     "hands": "the offer"
+    },
+    {
+     "id": "hire-someone",
+     "name": "Write the job",
+     "pic": "doc",
+     "what": "A clear job ad and fair questions.",
+     "hands": "the must-haves"
+    },
+    {
+     "id": "shortlist-candidates",
+     "name": "Lay out the facts",
+     "pic": "ticks",
+     "what": "Shows what each CV really says. You decide.",
+     "hands": "who you chose"
+    },
+    {
+     "id": "candidate-pack",
+     "name": "Introduce the candidate",
+     "pic": "people",
+     "what": "A fair page for the client, after the candidate says yes.",
+     "hands": "the introduction"
+    },
+    {
+     "id": "chase-unpaid-invoices",
+     "name": "Get your fee paid",
+     "pic": "paid",
+     "what": "Calm reminders for late bills.",
+     "hands": ""
+    }
+   ],
+   "company": "Recruitment agency",
+   "pic": "people",
+   "sample": {
+    "name": "Oakline People, a three-person agency",
+    "stops": [
+     "10 food companies nearby, each with a reason to call.",
+     "An offer at the agency's own fee. It promises no number of candidates.",
+     "A job ad for a night shift leader. “Young and dynamic” is taken out.",
+     "4 CVs, 5 must-haves. Nobody gets a score. One licence is “not found”, so it becomes a question.",
+     "The candidate had said yes to a different company, so nothing is shared until they say yes to this one.",
+     "The person started on 4 January. The fee is 12 days late, so a reminder is ready."
+    ]
+   }
+  },
+  "run-a-property-business": {
+   "title": "Your property business",
+   "heading": "From a new tenant to a calm month",
+   "line": "From the first question to repairs done and rent checked.",
+   "steps": [
+    {
+     "id": "answer-new-leads",
+     "name": "Answer new people",
+     "pic": "speech",
+     "what": "Writes replies to people who want a place. You choose.",
+     "hands": "who wants what"
+    },
+    {
+     "id": "repair-request-to-fix",
+     "name": "Get repairs sorted",
+     "pic": "loop",
+     "what": "Danger first, then a next step and a date for each one.",
+     "hands": "what is still open"
+    },
+    {
+     "id": "rent-and-renewals",
+     "name": "Check rent and leases",
+     "pic": "calendar",
+     "what": "Friendly notes, and leases that end soon.",
+     "hands": "what came in"
+    },
+    {
+     "id": "receipts-to-expense-sheet",
+     "name": "Sort the costs",
+     "pic": "sheet",
+     "what": "Turns bills into a sheet, place by place.",
+     "hands": "what it cost"
+    },
+    {
+     "id": "weekly-business-report",
+     "name": "Read the month",
+     "pic": "scales",
+     "what": "One page on what changed and what to do next.",
+     "hands": ""
+    }
+   ],
+   "company": "Property manager",
+   "pic": "shop",
+   "sample": {
+    "name": "Harbour Row Homes, 14 flats for five owners",
+    "stops": [
+     "6 people want the free flat. Each gets the same facts and the same questions.",
+     "Water near a fuse box goes to the manager at once, before any message is written.",
+     "13 of 14 rents came in. The one that did not gets a friendly note.",
+     "7 bills sorted. A price that was only agreed, not billed, is left out.",
+     "Rent in: 12,350 pounds. Costs: 1,904. Two repairs are still open."
     ]
    }
   }

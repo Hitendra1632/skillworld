@@ -1,0 +1,176 @@
+{
+ "slug": "run-a-home-services-business",
+ "title": "From a call to a paid job",
+ "company": "Home services",
+ "audience": "founder",
+ "duration": "First week, then every day",
+ "needs": [
+  "nothing"
+ ],
+ "one_liner": "Run a plumbing, electrical, cleaning or repair business from being found nearby to answered calls, clear quotes, ready job days and paid bills.",
+ "inputs": [
+  {
+   "name": "trade",
+   "ask": "What do you do, in which area, and who works with you?",
+   "required": true
+  },
+  {
+   "name": "where",
+   "ask": "Where are you: not enough calls, too many calls to answer, or chasing money?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the run-a-home-services-business workflow for: <what my business does and where I am>",
+ "rules": [
+  "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**People.** Customer details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+  "**Safety.** Never write a safety instruction or say work is allowed: use the person's own rules, or say who should check. Gas, fire, sparks or flooding: tell the owner at once to ring the customer, who should call the emergency line first."
+ ],
+ "stages": [
+  {
+   "id": "get-found-locally",
+   "title": "Be found nearby",
+   "goal": "Feed `trade` to business and place. Ask for facts. Claim no licence, certificate, insurance or years unless the person names it: which one, in whose name, what number or date.",
+   "run": [
+    {
+     "autopilot": "get-found-locally"
+    }
+   ],
+   "saves": [
+    "business-facts.md",
+    "profile-text.md",
+    "profile-checklist.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (answer new calls)?",
+    "options": {
+     "continue": "answer-new-leads",
+     "revise": "get-found-locally",
+     "skip the next one": "quote-a-job"
+    }
+   }
+  },
+  {
+   "id": "answer-new-leads",
+   "title": "Answer new calls",
+   "goal": "Feed get-found-locally/business-facts.md to business. Ask for enquiries. Read every message for danger before step 1, tell the person at once, and draft no reply to those. List jobs that want a price, with their words, for the next stage.",
+   "run": [
+    {
+     "autopilot": "answer-new-leads"
+    }
+   ],
+   "saves": [
+    "enquiries.csv",
+    "replies.md",
+    "lead-tracker.csv"
+   ],
+   "repeat": "daily",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (price the job)?",
+    "options": {
+     "continue": "quote-a-job",
+     "revise": "answer-new-leads",
+     "skip the next one": "job-day-pack"
+    }
+   }
+  },
+  {
+   "id": "quote-a-job",
+   "title": "Price the job",
+   "goal": "One job at a time, from answer-new-leads/enquiries.csv plus notes and photos from the visit. Every price comes from the person's own price list; unclear photos become questions.",
+   "run": [
+    {
+     "autopilot": "quote-a-job"
+    }
+   ],
+   "saves": [
+    "job-brief.md",
+    "price-sheet.csv",
+    "quote.md"
+   ],
+   "repeat": "per-slice",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (get ready for the job)?",
+    "options": {
+     "continue": "job-day-pack",
+     "revise": "quote-a-job",
+     "skip the next one": "chase-unpaid-invoices"
+    }
+   }
+  },
+  {
+   "id": "job-day-pack",
+   "title": "Get ready for the job",
+   "goal": "quote is quote-a-job/quote.md only if the customer said yes: ask how and when. Use the quote.md from this customer's own run. A yes to something different is 'Not agreed yet' until its price is agreed too. Ask for address, contact and time again.",
+   "run": [
+    {
+     "autopilot": "job-day-pack"
+    }
+   ],
+   "saves": [
+    "job-facts.md",
+    "parts-list.csv",
+    "job-sheet.md",
+    "customer-messages.md"
+   ],
+   "repeat": "per-slice",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (get paid)?",
+    "options": {
+     "continue": "chase-unpaid-invoices",
+     "revise": "job-day-pack",
+     "skip the next one": "reviews-to-fixes"
+    }
+   }
+  },
+  {
+   "id": "chase-unpaid-invoices",
+   "title": "Get paid",
+   "goal": "Ask which jobs are really finished and billed; a quote or job sheet is not proof. Use the sum on the bill. A customer who is unhappy with the work is not chased: list them for the person.",
+   "run": [
+    {
+     "autopilot": "chase-unpaid-invoices"
+    }
+   ],
+   "saves": [
+    "overdue.csv",
+    "reminders.md",
+    "payment-tracker.csv"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (learn from reviews)?",
+    "options": {
+     "continue": "reviews-to-fixes",
+     "revise": "chase-unpaid-invoices",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "reviews-to-fixes",
+   "title": "Learn from reviews",
+   "goal": "Ask for reviews. Feed get-found-locally/business-facts.md to facts. can_offer: only what the person allows. Never ask for good reviews only.",
+   "run": [
+    {
+     "autopilot": "reviews-to-fixes"
+    }
+   ],
+   "saves": [
+    "themes.md",
+    "fix-list.md",
+    "replies-final.md"
+   ],
+   "repeat": "monthly",
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "reviews-to-fixes"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

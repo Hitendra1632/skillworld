@@ -244,6 +244,7 @@ class OtherPages(unittest.TestCase):
         h = rd("site", "companies", "index.html"); built = [f for f in FLOWS.values() if f.get("company")]
         self.assertEqual({f["slug"] for f, _ in PP.lines(list(FLOWS.values()))}, {f["slug"] for f in built}, "every company line needs wording, and only built lines are shown")
         self.assertEqual(h.count('<div class="co" data-company="'), len(built))
+        for f in built: self.assertEqual(h.count(f'href="#c-{f["slug"]}"'), 1, f"{f['slug']}: a link at the top to jump to it")
         for f in built:
             part = h.split(f'data-company="{f["slug"]}"')[1].split('<div class="co"')[0]; stops = part.split('<li class="stop"')[1:]
             self.assertEqual(len(stops), len(f["stages"]), f["slug"])

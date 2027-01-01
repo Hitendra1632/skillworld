@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/"
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 FIXED = (2020, 1, 1, 0, 0, 0)
-SENSITIVE_AUTOPILOTS = {"win-a-client", "investor-update", "nda-and-contract-starter"}
+SENSITIVE_AUTOPILOTS = {"win-a-client", "investor-update", "nda-and-contract-starter", "month-end-close-pack", "rent-and-renewals"}
 
 STATE_TMPL = """# STATE: {title}
 
@@ -152,7 +152,7 @@ LONG = 6   # more stages than this: what is the same for every stage is said onc
 
 
 def conductor(o, rmap, names):
-    stg = []; long_ = len(o["stages"]) > LONG
+    stg = []; long_ = len(o["stages"]) > LONG or bool(o.get("company"))
     for n, s in enumerate(o["stages"], 1):
         par = " These items are independent: run them side by side with subagents if this tool has them, otherwise one after another." if s.get("parallel") and len(s["run"]) > 1 else ""
         rep = f" **Repeating stage ({s['repeat']}).** After the first run, say how to repeat it (see Repeating stages), then continue to the next stage." if s.get("repeat") else ""
@@ -163,7 +163,7 @@ def conductor(o, rmap, names):
         if long_:
             opts = (s.get("gate") or {}).get("options") or {}; ids = [x["id"] for x in o["stages"]] + ["END", "END"]
             usual = opts == ({"continue": ids[n], "revise": s["id"], "skip the next one": ids[n + 1]} if n < len(o["stages"]) else {"done": "END", "revise": s["id"]})
-            if rep: rep = f" Repeats {s['repeat']}."
+            if rep: rep = f" Repeats {'for each new one' if s['repeat'] == 'per-slice' else s['repeat']}."
             if gate and usual: gate = f' **Gate (after the judge has checked the stage):** ask "{s["gate"]["ask"]}"'
             checks = "standard" if not s.get("done_when") else judge_line(o, s).split(": ", 1)[1]
             stg.append(f"{n}. **{s['id']}: {s['title']}.**{rep} {s.get('goal', '')}{par}\n   " + "\n   ".join(f"- {item_line(it, rmap)}" if "skill" in it or it.get("how") else f"- autopilot `autopilot-{it['autopilot']}`" for it in s["run"])
@@ -179,7 +179,7 @@ def conductor(o, rmap, names):
         n_rule += 1; sens = "\n11. Some results contain legal or financial drafts. Say clearly that they are drafts for a qualified professional to review, not advice.\n"
     more = list(o.get("rules", []))
     if long_:
-        more.append("**The same at every stage.** Repeating or looping stages save into `<stage-id>-<run number>/`. Judge checks 'standard' means: `files-saved`, every saved file exists and is not empty (wc -c); `<autopilot>-passed`, its autopilot-run.json, copied into the stage folder, says PASS. At a gate, wait for the answer: continue is the next stage, revise is this one again, skip the next one jumps over it, done ends.")
+        more.append("**The same at every stage.** Repeating or looping stages save into `<stage-id>-<run number>/`. Where a goal names a stage's folder, use the run for the same job or client, and say which. Judge checks 'standard' means: `files-saved`, every saved file exists and is not empty (wc -c); `<autopilot>-passed`, its autopilot-run.json, copied into the stage folder, says PASS. At a gate, wait for the answer: continue is the next stage, revise is this one again, skip the next one jumps over it, done ends.")
     sens = sens.rstrip("\n") + "".join(f"\n{n_rule + k}. {r}" for k, r in enumerate(more, 1)) + ("\n" if sens.endswith("\n") and not more else "")
     the_map = mermaid(o) if not long_ else " → ".join(s["title"] for s in o["stages"]) + ". `MAP.md` has the drawing."
     union = {c["id"]: c for s in o["stages"] for it in s["run"] if "autopilot" in it for c in rmap[it["autopilot"]].get("connections", [])}

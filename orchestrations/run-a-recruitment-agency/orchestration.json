@@ -1,0 +1,173 @@
+{
+ "slug": "run-a-recruitment-agency",
+ "title": "From cold call to a placed candidate",
+ "company": "Recruitment agency",
+ "audience": "founder",
+ "duration": "3 to 6 weeks, then ongoing",
+ "needs": [
+  "web search"
+ ],
+ "one_liner": "Run a recruitment agency from finding client companies to a signed job, fair facts on each candidate, a clear introduction and a paid fee.",
+ "inputs": [
+  {
+   "name": "agency",
+   "ask": "What is your agency called, which jobs do you fill, and where?",
+   "required": true
+  },
+  {
+   "name": "where",
+   "ask": "Where are you: looking for clients, filling a job, or waiting for a fee?",
+   "required": true
+  }
+ ],
+ "first_prompt": "Run the run-a-recruitment-agency workflow for: <what my business does and where I am>",
+ "rules": [
+  "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+  "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+  "**People.** Client and candidate details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+  "**People decide on people.** Never score, rank, recommend or reject a candidate, and never share one without their own yes for that client and job. No advice on employment law."
+ ],
+ "stages": [
+  {
+   "id": "prospect-list-to-first-meetings",
+   "title": "Find client companies",
+   "goal": "Feed `agency` to what_you_sell. Ask for ideal_customer and sender_name. Companies only; never list job seekers.",
+   "run": [
+    {
+     "autopilot": "prospect-list-to-first-meetings"
+    }
+   ],
+   "saves": [
+    "prospects.csv",
+    "email-drafts.md",
+    "meeting-plan.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (win the client)?",
+    "options": {
+     "continue": "win-a-client",
+     "revise": "prospect-list-to-first-meetings",
+     "skip the next one": "hire-someone"
+    }
+   }
+  },
+  {
+   "id": "win-a-client",
+   "title": "Win the client",
+   "goal": "Feed a company that really answered, from prospect-list-to-first-meetings/prospects.csv, to client_info. Ask for fee and terms. Promise no number of candidates and no date.",
+   "run": [
+    {
+     "autopilot": "win-a-client"
+    }
+   ],
+   "saves": [
+    "proposal.md",
+    "nda-draft.md"
+   ],
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (write the job)?",
+    "options": {
+     "continue": "hire-someone",
+     "revise": "win-a-client",
+     "skip the next one": "shortlist-candidates"
+    }
+   }
+  },
+  {
+   "id": "hire-someone",
+   "title": "Write the job",
+   "goal": "The job is at the client, not at the agency: work, conditions and company come from the client. Ask for what was really agreed; win-a-client/proposal.md is only an offer. Skip applications: CVs go to the next stage.",
+   "run": [
+    {
+     "autopilot": "hire-someone"
+    }
+   ],
+   "saves": [
+    "role-scorecard.md",
+    "job-post.md",
+    "interview-kit.md"
+   ],
+   "repeat": "per-slice",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (lay out the facts)?",
+    "options": {
+     "continue": "shortlist-candidates",
+     "revise": "hire-someone",
+     "skip the next one": "candidate-pack"
+    }
+   }
+  },
+  {
+   "id": "shortlist-candidates",
+   "title": "Lay out the facts",
+   "goal": "Feed hire-someone/job-post.md to job, and the must-haves from role-scorecard.md to must_haves; leave its scores out. Ask for cvs. The person decides who goes forward.",
+   "run": [
+    {
+     "autopilot": "shortlist-candidates"
+    }
+   ],
+   "saves": [
+    "must-haves.md",
+    "evidence.csv",
+    "review-sheet.md"
+   ],
+   "repeat": "per-slice",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (introduce the candidate)?",
+    "options": {
+     "continue": "candidate-pack",
+     "revise": "shortlist-candidates",
+     "skip the next one": "chase-unpaid-invoices"
+    }
+   }
+  },
+  {
+   "id": "candidate-pack",
+   "title": "Introduce the candidate",
+   "goal": "Only for a candidate the person chose in shortlist-candidates/review-sheet.md, one at a time. Ask for the CV again and for the candidate's own yes. role is must-haves.md plus the client and job title; ask if either is not written down. No yes yet: stop at consent-note.md, write 'waiting' in STATE.md and do not judge the stage.",
+   "run": [
+    {
+     "autopilot": "candidate-pack"
+    }
+   ],
+   "saves": [
+    "consent-note.md",
+    "candidate-summary.md",
+    "cover-note.md"
+   ],
+   "repeat": "per-slice",
+   "gate": {
+    "ask": "Continue, revise, or skip the next one (get your fee paid)?",
+    "options": {
+     "continue": "chase-unpaid-invoices",
+     "revise": "candidate-pack",
+     "skip the next one": "END"
+    }
+   }
+  },
+  {
+   "id": "chase-unpaid-invoices",
+   "title": "Get your fee paid",
+   "goal": "Ask who really started work, when, and what the signed terms say about the fee. An introduction is not a placement. Nobody started, or no bill sent yet: make no files, skip the judge, say what is missing and wait. Else work out the fee from the signed terms and agreed pay, and ask if the bill differs.",
+   "run": [
+    {
+     "autopilot": "chase-unpaid-invoices"
+    }
+   ],
+   "saves": [
+    "overdue.csv",
+    "reminders.md"
+   ],
+   "repeat": "weekly",
+   "gate": {
+    "ask": "Are you done, or should this be revised?",
+    "options": {
+     "done": "END",
+     "revise": "chase-unpaid-invoices"
+    }
+   }
+  }
+ ],
+ "version": "1.0.0"
+}

@@ -2960,6 +2960,435 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/raise-a-seed-round-workflow.zip"
  },
  {
+  "slug": "run-a-clinic-or-salon",
+  "title": "From a full phone to a full diary",
+  "one_liner": "Run the front desk of a clinic or salon: be found nearby, sort booking messages, fill gaps, cut missed appointments and read the week.",
+  "audience": "founder",
+  "duration": "First week, then every day",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "place",
+    "ask": "What kind of clinic or salon is it, where, and who works there?",
+    "required": true
+   },
+   {
+    "name": "where",
+    "ask": "Where are you: too few bookings, too many messages, or too many missed visits?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the run-a-clinic-or-salon workflow for: <what my business does and where I am>",
+  "version": "1.0.0",
+  "company": "Clinic or salon",
+  "rules": [
+   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+   "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+   "**People.** Patient and client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+   "**Front desk only.** No symptoms, diagnosis, treatment or results in any file; health questions go to a clinician unanswered. A reply to a review never confirms that someone was a patient or client."
+  ],
+  "stages": [
+   {
+    "id": "get-found-locally",
+    "title": "Be found nearby",
+    "goal": "Feed `place` to business and place. Ask for facts. No health claims, results or before-and-after promises.",
+    "run": [
+     {
+      "autopilot": "get-found-locally"
+     }
+    ],
+    "saves": [
+     "business-facts.md",
+     "profile-text.md",
+     "profile-checklist.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (run the front desk)?",
+     "options": {
+      "continue": "front-desk-day",
+      "revise": "get-found-locally",
+      "skip the next one": "cut-no-shows"
+     }
+    }
+   },
+   {
+    "id": "front-desk-day",
+    "title": "Run the front desk",
+    "goal": "Opening hours come from get-found-locally/business-facts.md; the person confirms them. Ask for bookings, messages and waiting_list. From the second day, start from the real diary, not yesterday's day-plan.csv.",
+    "run": [
+     {
+      "autopilot": "front-desk-day"
+     }
+    ],
+    "saves": [
+     "message-list.csv",
+     "day-plan.csv",
+     "reply-drafts.md",
+     "handover.md"
+    ],
+    "repeat": "daily",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (stop missed visits)?",
+     "options": {
+      "continue": "cut-no-shows",
+      "revise": "front-desk-day",
+      "skip the next one": "reviews-to-fixes"
+     }
+    }
+   },
+   {
+    "id": "cut-no-shows",
+    "title": "Stop missed visits",
+    "goal": "Ask for real records of who came; day-plan.csv shows plans, not who came. Initials only. Reuse the cancel rule from front-desk-day and ask before changing it.",
+    "run": [
+     {
+      "autopilot": "cut-no-shows"
+     }
+    ],
+    "saves": [
+     "booking-picture.md",
+     "booking-rules.md",
+     "messages.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (learn from reviews)?",
+     "options": {
+      "continue": "reviews-to-fixes",
+      "revise": "cut-no-shows",
+      "skip the next one": "weekly-business-report"
+     }
+    }
+   },
+   {
+    "id": "reviews-to-fixes",
+    "title": "Learn from reviews",
+    "goal": "Ask for reviews with names and health details taken out. Replies never say or hint that someone was there, what for, or how it went: thank them, and ask them to phone. No offers in public replies.",
+    "run": [
+     {
+      "autopilot": "reviews-to-fixes"
+     }
+    ],
+    "saves": [
+     "themes.md",
+     "fix-list.md",
+     "replies-final.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (read the week)?",
+     "options": {
+      "continue": "weekly-business-report",
+      "revise": "reviews-to-fixes",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "weekly-business-report",
+    "title": "Read the week",
+    "goal": "Ask for this week's real visits, missed visits and takings. Counts from message-list.csv and bookings are allowed, each with its file and dates. No names or initials, no health details.",
+    "run": [
+     {
+      "autopilot": "weekly-business-report"
+     }
+    ],
+    "saves": [
+     "numbers.csv",
+     "digest.md"
+    ],
+    "repeat": "weekly",
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "weekly-business-report"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "get-found-locally",
+   "front-desk-day",
+   "cut-no-shows",
+   "reviews-to-fixes",
+   "weekly-business-report"
+  ],
+  "skills": [
+   "product-marketing",
+   "copywriting",
+   "social",
+   "copy-editing",
+   "doc-coauthoring",
+   "customer-research",
+   "xlsx",
+   "product-manager-toolkit",
+   "pandas-pro",
+   "analytics"
+  ],
+  "install_items": [
+   "autopilots/autopilot-get-found-locally",
+   "autopilots/autopilot-front-desk-day",
+   "autopilots/autopilot-cut-no-shows",
+   "autopilots/autopilot-reviews-to-fixes",
+   "autopilots/autopilot-weekly-business-report",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "product-marketing",
+   "copywriting",
+   "social",
+   "copy-editing",
+   "doc-coauthoring",
+   "customer-research",
+   "xlsx",
+   "product-manager-toolkit",
+   "pandas-pro",
+   "analytics"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/flows/run-a-clinic-or-salon-workflow.zip",
+  "bytes": 774232,
+  "sha256": "28abf08f50714da7756b0e93af2edc39b31c5fec5f1cc7b7856341e8a6782307",
+  "conductor_zip": "dist/flows/conductors/flow-run-a-clinic-or-salon.zip",
+  "conductor_sha256": "5a8c02edbf211f24624ae36f07f70b772b6eeace113c16061765eae6b89d50ce",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-a-clinic-or-salon-workflow.zip"
+ },
+ {
+  "slug": "run-a-home-services-business",
+  "title": "From a call to a paid job",
+  "one_liner": "Run a plumbing, electrical, cleaning or repair business from being found nearby to answered calls, clear quotes, ready job days and paid bills.",
+  "audience": "founder",
+  "duration": "First week, then every day",
+  "needs": [
+   "nothing"
+  ],
+  "inputs": [
+   {
+    "name": "trade",
+    "ask": "What do you do, in which area, and who works with you?",
+    "required": true
+   },
+   {
+    "name": "where",
+    "ask": "Where are you: not enough calls, too many calls to answer, or chasing money?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the run-a-home-services-business workflow for: <what my business does and where I am>",
+  "version": "1.0.0",
+  "company": "Home services",
+  "rules": [
+   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+   "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+   "**People.** Customer details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+   "**Safety.** Never write a safety instruction or say work is allowed: use the person's own rules, or say who should check. Gas, fire, sparks or flooding: tell the owner at once to ring the customer, who should call the emergency line first."
+  ],
+  "stages": [
+   {
+    "id": "get-found-locally",
+    "title": "Be found nearby",
+    "goal": "Feed `trade` to business and place. Ask for facts. Claim no licence, certificate, insurance or years unless the person names it: which one, in whose name, what number or date.",
+    "run": [
+     {
+      "autopilot": "get-found-locally"
+     }
+    ],
+    "saves": [
+     "business-facts.md",
+     "profile-text.md",
+     "profile-checklist.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (answer new calls)?",
+     "options": {
+      "continue": "answer-new-leads",
+      "revise": "get-found-locally",
+      "skip the next one": "quote-a-job"
+     }
+    }
+   },
+   {
+    "id": "answer-new-leads",
+    "title": "Answer new calls",
+    "goal": "Feed get-found-locally/business-facts.md to business. Ask for enquiries. Read every message for danger before step 1, tell the person at once, and draft no reply to those. List jobs that want a price, with their words, for the next stage.",
+    "run": [
+     {
+      "autopilot": "answer-new-leads"
+     }
+    ],
+    "saves": [
+     "enquiries.csv",
+     "replies.md",
+     "lead-tracker.csv"
+    ],
+    "repeat": "daily",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (price the job)?",
+     "options": {
+      "continue": "quote-a-job",
+      "revise": "answer-new-leads",
+      "skip the next one": "job-day-pack"
+     }
+    }
+   },
+   {
+    "id": "quote-a-job",
+    "title": "Price the job",
+    "goal": "One job at a time, from answer-new-leads/enquiries.csv plus notes and photos from the visit. Every price comes from the person's own price list; unclear photos become questions.",
+    "run": [
+     {
+      "autopilot": "quote-a-job"
+     }
+    ],
+    "saves": [
+     "job-brief.md",
+     "price-sheet.csv",
+     "quote.md"
+    ],
+    "repeat": "per-slice",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (get ready for the job)?",
+     "options": {
+      "continue": "job-day-pack",
+      "revise": "quote-a-job",
+      "skip the next one": "chase-unpaid-invoices"
+     }
+    }
+   },
+   {
+    "id": "job-day-pack",
+    "title": "Get ready for the job",
+    "goal": "quote is quote-a-job/quote.md only if the customer said yes: ask how and when. Use the quote.md from this customer's own run. A yes to something different is 'Not agreed yet' until its price is agreed too. Ask for address, contact and time again.",
+    "run": [
+     {
+      "autopilot": "job-day-pack"
+     }
+    ],
+    "saves": [
+     "job-facts.md",
+     "parts-list.csv",
+     "job-sheet.md",
+     "customer-messages.md"
+    ],
+    "repeat": "per-slice",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (get paid)?",
+     "options": {
+      "continue": "chase-unpaid-invoices",
+      "revise": "job-day-pack",
+      "skip the next one": "reviews-to-fixes"
+     }
+    }
+   },
+   {
+    "id": "chase-unpaid-invoices",
+    "title": "Get paid",
+    "goal": "Ask which jobs are really finished and billed; a quote or job sheet is not proof. Use the sum on the bill. A customer who is unhappy with the work is not chased: list them for the person.",
+    "run": [
+     {
+      "autopilot": "chase-unpaid-invoices"
+     }
+    ],
+    "saves": [
+     "overdue.csv",
+     "reminders.md",
+     "payment-tracker.csv"
+    ],
+    "repeat": "weekly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (learn from reviews)?",
+     "options": {
+      "continue": "reviews-to-fixes",
+      "revise": "chase-unpaid-invoices",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "reviews-to-fixes",
+    "title": "Learn from reviews",
+    "goal": "Ask for reviews. Feed get-found-locally/business-facts.md to facts. can_offer: only what the person allows. Never ask for good reviews only.",
+    "run": [
+     {
+      "autopilot": "reviews-to-fixes"
+     }
+    ],
+    "saves": [
+     "themes.md",
+     "fix-list.md",
+     "replies-final.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "reviews-to-fixes"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "get-found-locally",
+   "answer-new-leads",
+   "quote-a-job",
+   "job-day-pack",
+   "chase-unpaid-invoices",
+   "reviews-to-fixes"
+  ],
+  "skills": [
+   "product-marketing",
+   "copywriting",
+   "social",
+   "copy-editing",
+   "doc-coauthoring",
+   "xlsx",
+   "prospecting",
+   "sales-enablement",
+   "docx",
+   "planning-and-task-breakdown",
+   "churn-prevention",
+   "customer-research",
+   "product-manager-toolkit"
+  ],
+  "install_items": [
+   "autopilots/autopilot-get-found-locally",
+   "autopilots/autopilot-answer-new-leads",
+   "autopilots/autopilot-quote-a-job",
+   "autopilots/autopilot-job-day-pack",
+   "autopilots/autopilot-chase-unpaid-invoices",
+   "autopilots/autopilot-reviews-to-fixes",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "product-marketing",
+   "copywriting",
+   "social",
+   "copy-editing",
+   "doc-coauthoring",
+   "xlsx",
+   "prospecting",
+   "sales-enablement",
+   "docx",
+   "planning-and-task-breakdown",
+   "churn-prevention",
+   "customer-research",
+   "product-manager-toolkit"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": true,
+  "sensitive": false,
+  "zip_file": "dist/flows/run-a-home-services-business-workflow.zip",
+  "bytes": 1120671,
+  "sha256": "f82ed3fd2e850fd7821073f383f65e6278ed77c36e3983c007bf2f5a96bdf307",
+  "conductor_zip": "dist/flows/conductors/flow-run-a-home-services-business.zip",
+  "conductor_sha256": "634e645e8667b4fe26af9645b0826c5b74864d894c7c8b88f71c9369047f4ede",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-a-home-services-business-workflow.zip"
+ },
+ {
   "slug": "run-a-marketing-agency",
   "title": "From cold prospect to paid client",
   "one_liner": "Run a marketing agency from the first cold message to a signed client, good work, an honest report, a paid invoice and a case study.",
@@ -3313,11 +3742,440 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/run-a-marketing-agency-workflow.zip",
-  "bytes": 5152212,
-  "sha256": "fc03a7b4d700554066b89595e6a35149b58d41a101f455f30b8624e7464bd9a1",
+  "bytes": 5152304,
+  "sha256": "2a385642e1ddb3bf8795eba8c6965de85bddf7dfbb15f92804b189619a025d02",
   "conductor_zip": "dist/flows/conductors/flow-run-a-marketing-agency.zip",
-  "conductor_sha256": "73a91c6daf2fd4cab1048c3026a046949106a90e33bacbd4f85a54423d672866",
+  "conductor_sha256": "f274e8708de99fd178764c68af872d15d1e7a1985c24b866979d8a1718c1a5ff",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-a-marketing-agency-workflow.zip"
+ },
+ {
+  "slug": "run-a-property-business",
+  "title": "From a new tenant to a calm month",
+  "one_liner": "Run a property business: answer people who want a place, get repairs sorted, keep track of rent and leases, and read the month on one page.",
+  "audience": "founder",
+  "duration": "First week, then weekly and monthly",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "places",
+    "ask": "How many places do you look after, where, and for whom?",
+    "required": true
+   },
+   {
+    "name": "where",
+    "ask": "Where are you: empty places, repairs piling up, or rent to check?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the run-a-property-business workflow for: <what my business does and where I am>",
+  "version": "1.0.0",
+  "company": "Property manager",
+  "rules": [
+   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+   "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+   "**People.** Tenant details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+   "**Safety and law.** Gas, fire, flooding or anyone in danger: tell the person to call the emergency services before anything else. No legal threats, eviction advice or choice of tenant."
+  ],
+  "stages": [
+   {
+    "id": "answer-new-leads",
+    "title": "Answer people who want a place",
+    "goal": "Feed `places` to business, with real rents and dates. Ask for enquiries. Group by what they ask for, budget and date only, and say that in lead-scores.csv; never by family, origin, religion, health or income type. Give everyone the same facts and the same questions. The person chooses.",
+    "run": [
+     {
+      "autopilot": "answer-new-leads"
+     }
+    ],
+    "saves": [
+     "enquiries.csv",
+     "lead-scores.csv",
+     "replies.md",
+     "lead-tracker.csv"
+    ],
+    "repeat": "weekly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (get repairs sorted)?",
+     "options": {
+      "continue": "repair-request-to-fix",
+      "revise": "answer-new-leads",
+      "skip the next one": "rent-and-renewals"
+     }
+    }
+   },
+   {
+    "id": "repair-request-to-fix",
+    "title": "Get repairs sorted",
+    "goal": "Feed `places` to properties. Ask for requests, today and contractors. From the second time, feed the last repair-log.csv to open_repairs.",
+    "run": [
+     {
+      "autopilot": "repair-request-to-fix"
+     }
+    ],
+    "saves": [
+     "urgency.csv",
+     "repair-log.csv",
+     "contractor-messages.md",
+     "tenant-updates.md"
+    ],
+    "repeat": "daily",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (check rent and leases)?",
+     "options": {
+      "continue": "rent-and-renewals",
+      "revise": "repair-request-to-fix",
+      "skip the next one": "receipts-to-expense-sheet"
+     }
+    }
+   },
+   {
+    "id": "rent-and-renewals",
+    "title": "Check rent and leases",
+    "goal": "Ask for tenancies, payments and today. Repairs open more than 14 days in repair-request-to-fix/repair-log.csv go to agreed as 'repair open', so the person talks to that tenant first.",
+    "run": [
+     {
+      "autopilot": "rent-and-renewals"
+     }
+    ],
+    "saves": [
+     "rent-check.csv",
+     "lease-dates.csv",
+     "rent-notes.md",
+     "renewal-messages.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (sort the costs)?",
+     "options": {
+      "continue": "receipts-to-expense-sheet",
+      "revise": "rent-and-renewals",
+      "skip the next one": "weekly-business-report"
+     }
+    }
+   },
+   {
+    "id": "receipts-to-expense-sheet",
+    "title": "Sort the costs",
+    "goal": "Ask for the real bills; a repair in repair-log.csv or an agreed price is not a cost yet. Use the place as the category the person gives.",
+    "run": [
+     {
+      "autopilot": "receipts-to-expense-sheet"
+     }
+    ],
+    "saves": [
+     "expenses.csv",
+     "problems.md",
+     "accountant-note.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (read the month)?",
+     "options": {
+      "continue": "weekly-business-report",
+      "revise": "receipts-to-expense-sheet",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "weekly-business-report",
+    "title": "Read the month",
+    "goal": "Feed totals from rent-check.csv and expenses.csv, and counts of open repairs from repair-log.csv, each with its file and dates. 'Not seen' rent is not called lost. No tenant names or initials.",
+    "run": [
+     {
+      "autopilot": "weekly-business-report"
+     }
+    ],
+    "saves": [
+     "numbers.csv",
+     "digest.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "weekly-business-report"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "answer-new-leads",
+   "repair-request-to-fix",
+   "rent-and-renewals",
+   "receipts-to-expense-sheet",
+   "weekly-business-report"
+  ],
+  "skills": [
+   "product-marketing",
+   "xlsx",
+   "prospecting",
+   "copywriting",
+   "sales-enablement",
+   "doc-coauthoring",
+   "planning-and-task-breakdown",
+   "pdf",
+   "pandas-pro",
+   "analytics"
+  ],
+  "install_items": [
+   "autopilots/autopilot-answer-new-leads",
+   "autopilots/autopilot-repair-request-to-fix",
+   "autopilots/autopilot-rent-and-renewals",
+   "autopilots/autopilot-receipts-to-expense-sheet",
+   "autopilots/autopilot-weekly-business-report",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "product-marketing",
+   "xlsx",
+   "prospecting",
+   "copywriting",
+   "sales-enablement",
+   "doc-coauthoring",
+   "planning-and-task-breakdown",
+   "pdf",
+   "pandas-pro",
+   "analytics"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": true,
+  "sensitive": true,
+  "zip_file": "dist/flows/run-a-property-business-workflow.zip",
+  "bytes": 796724,
+  "sha256": "a368b135a31eb604c840f54e1904cf4731291436af546087312030becef5ac21",
+  "conductor_zip": "dist/flows/conductors/flow-run-a-property-business.zip",
+  "conductor_sha256": "77077278be4cb819f40bedaf41887ffb3c50b0a196d2d53888bc3808604ded6c",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-a-property-business-workflow.zip"
+ },
+ {
+  "slug": "run-a-recruitment-agency",
+  "title": "From cold call to a placed candidate",
+  "one_liner": "Run a recruitment agency from finding client companies to a signed job, fair facts on each candidate, a clear introduction and a paid fee.",
+  "audience": "founder",
+  "duration": "3 to 6 weeks, then ongoing",
+  "needs": [
+   "web search"
+  ],
+  "inputs": [
+   {
+    "name": "agency",
+    "ask": "What is your agency called, which jobs do you fill, and where?",
+    "required": true
+   },
+   {
+    "name": "where",
+    "ask": "Where are you: looking for clients, filling a job, or waiting for a fee?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the run-a-recruitment-agency workflow for: <what my business does and where I am>",
+  "version": "1.0.0",
+  "company": "Recruitment agency",
+  "rules": [
+   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+   "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+   "**People.** Client and candidate details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+   "**People decide on people.** Never score, rank, recommend or reject a candidate, and never share one without their own yes for that client and job. No advice on employment law."
+  ],
+  "stages": [
+   {
+    "id": "prospect-list-to-first-meetings",
+    "title": "Find client companies",
+    "goal": "Feed `agency` to what_you_sell. Ask for ideal_customer and sender_name. Companies only; never list job seekers.",
+    "run": [
+     {
+      "autopilot": "prospect-list-to-first-meetings"
+     }
+    ],
+    "saves": [
+     "prospects.csv",
+     "email-drafts.md",
+     "meeting-plan.md"
+    ],
+    "repeat": "weekly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (win the client)?",
+     "options": {
+      "continue": "win-a-client",
+      "revise": "prospect-list-to-first-meetings",
+      "skip the next one": "hire-someone"
+     }
+    }
+   },
+   {
+    "id": "win-a-client",
+    "title": "Win the client",
+    "goal": "Feed a company that really answered, from prospect-list-to-first-meetings/prospects.csv, to client_info. Ask for fee and terms. Promise no number of candidates and no date.",
+    "run": [
+     {
+      "autopilot": "win-a-client"
+     }
+    ],
+    "saves": [
+     "proposal.md",
+     "nda-draft.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (write the job)?",
+     "options": {
+      "continue": "hire-someone",
+      "revise": "win-a-client",
+      "skip the next one": "shortlist-candidates"
+     }
+    }
+   },
+   {
+    "id": "hire-someone",
+    "title": "Write the job",
+    "goal": "The job is at the client, not at the agency: work, conditions and company come from the client. Ask for what was really agreed; win-a-client/proposal.md is only an offer. Skip applications: CVs go to the next stage.",
+    "run": [
+     {
+      "autopilot": "hire-someone"
+     }
+    ],
+    "saves": [
+     "role-scorecard.md",
+     "job-post.md",
+     "interview-kit.md"
+    ],
+    "repeat": "per-slice",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (lay out the facts)?",
+     "options": {
+      "continue": "shortlist-candidates",
+      "revise": "hire-someone",
+      "skip the next one": "candidate-pack"
+     }
+    }
+   },
+   {
+    "id": "shortlist-candidates",
+    "title": "Lay out the facts",
+    "goal": "Feed hire-someone/job-post.md to job, and the must-haves from role-scorecard.md to must_haves; leave its scores out. Ask for cvs. The person decides who goes forward.",
+    "run": [
+     {
+      "autopilot": "shortlist-candidates"
+     }
+    ],
+    "saves": [
+     "must-haves.md",
+     "evidence.csv",
+     "review-sheet.md"
+    ],
+    "repeat": "per-slice",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (introduce the candidate)?",
+     "options": {
+      "continue": "candidate-pack",
+      "revise": "shortlist-candidates",
+      "skip the next one": "chase-unpaid-invoices"
+     }
+    }
+   },
+   {
+    "id": "candidate-pack",
+    "title": "Introduce the candidate",
+    "goal": "Only for a candidate the person chose in shortlist-candidates/review-sheet.md, one at a time. Ask for the CV again and for the candidate's own yes. role is must-haves.md plus the client and job title; ask if either is not written down. No yes yet: stop at consent-note.md, write 'waiting' in STATE.md and do not judge the stage.",
+    "run": [
+     {
+      "autopilot": "candidate-pack"
+     }
+    ],
+    "saves": [
+     "consent-note.md",
+     "candidate-summary.md",
+     "cover-note.md"
+    ],
+    "repeat": "per-slice",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (get your fee paid)?",
+     "options": {
+      "continue": "chase-unpaid-invoices",
+      "revise": "candidate-pack",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "chase-unpaid-invoices",
+    "title": "Get your fee paid",
+    "goal": "Ask who really started work, when, and what the signed terms say about the fee. An introduction is not a placement. Nobody started, or no bill sent yet: make no files, skip the judge, say what is missing and wait. Else work out the fee from the signed terms and agreed pay, and ask if the bill differs.",
+    "run": [
+     {
+      "autopilot": "chase-unpaid-invoices"
+     }
+    ],
+    "saves": [
+     "overdue.csv",
+     "reminders.md"
+    ],
+    "repeat": "weekly",
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "chase-unpaid-invoices"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "prospect-list-to-first-meetings",
+   "win-a-client",
+   "hire-someone",
+   "shortlist-candidates",
+   "candidate-pack",
+   "chase-unpaid-invoices"
+  ],
+  "skills": [
+   "prospecting",
+   "sales-enablement",
+   "copywriting",
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "job-description-analyzer",
+   "interview-prep-generator",
+   "xlsx",
+   "churn-prevention"
+  ],
+  "install_items": [
+   "autopilots/autopilot-prospect-list-to-first-meetings",
+   "autopilots/autopilot-win-a-client",
+   "autopilots/autopilot-hire-someone",
+   "autopilots/autopilot-shortlist-candidates",
+   "autopilots/autopilot-candidate-pack",
+   "autopilots/autopilot-chase-unpaid-invoices",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "prospecting",
+   "sales-enablement",
+   "copywriting",
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "job-description-analyzer",
+   "interview-prep-generator",
+   "xlsx",
+   "churn-prevention"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": true,
+  "sensitive": true,
+  "zip_file": "dist/flows/run-a-recruitment-agency-workflow.zip",
+  "bytes": 1093991,
+  "sha256": "672a072684099fb8c4473047cd2ff0bf759b98ac5b1d1252297ad628b617492c",
+  "conductor_zip": "dist/flows/conductors/flow-run-a-recruitment-agency.zip",
+  "conductor_sha256": "5a4b33eb7a9e9fe47f22c87027154f9d3226a82d22f782a3e23cb250813acdfb",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-a-recruitment-agency-workflow.zip"
  },
  {
   "slug": "run-a-software-startup",
@@ -3654,11 +4512,241 @@
   "has_example": true,
   "sensitive": true,
   "zip_file": "dist/flows/run-a-software-startup-workflow.zip",
-  "bytes": 2331549,
-  "sha256": "dd22f3ae48e4909d67e3d5c84e4345f98a2eaa5134aa70e07bd04a0afd7a5813",
+  "bytes": 2331641,
+  "sha256": "de210b8ae9ca6800347efd2a294fcaeaab54cd8a1bb646495bbf87c0d3683b2d",
   "conductor_zip": "dist/flows/conductors/flow-run-a-software-startup.zip",
-  "conductor_sha256": "53a08d7e6184d93052fcd99acec46965689b5f56363cb62acab5f27d8ded8ba1",
+  "conductor_sha256": "f204c5c2ebb80f8162e115b0740454da82762ad5a23f3cc43b54fda4b4e85c0b",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-a-software-startup-workflow.zip"
+ },
+ {
+  "slug": "run-an-accounting-firm",
+  "title": "From first talk to a closed month",
+  "one_liner": "Run an accounting or bookkeeping firm from a new client to collected papers, a month ready for review and fees that get paid.",
+  "audience": "founder",
+  "duration": "2 weeks for a new client, then monthly",
+  "needs": [
+   "code execution"
+  ],
+  "inputs": [
+   {
+    "name": "firm",
+    "ask": "What is your firm called, what do you do for clients, and in which country?",
+    "required": true
+   },
+   {
+    "name": "where",
+    "ask": "Where are you: looking for clients, starting with a new one, or in the middle of month-end?",
+    "required": true
+   }
+  ],
+  "first_prompt": "Run the run-an-accounting-firm workflow for: <what my business does and where I am>",
+  "version": "1.0.0",
+  "company": "Accounting firm",
+  "rules": [
+   "**Start anywhere.** Ask what the person already has. They may begin at any stage: use their own files for what earlier stages would have given, and mark those stages 'not needed' in STATE.md.",
+   "**One yes, one action.** Each send, booking, payment, refund, post or deploy needs its own yes; 'all of them' is not a yes, so ask one by one. A plan or proposal is never proof that work was done: ask what really happened.",
+   "**People.** Client details stay in this folder: never in issues, run logs or shared pages. Danger, injury or a legal threat goes straight to a person. Never promise hours or money saved.",
+   "**An accountant signs off.** Every pack is for an accountant to review. Never give tax or legal advice, choose a tax treatment, post to the books or file anything."
+  ],
+  "stages": [
+   {
+    "id": "win-a-client",
+    "title": "Win the client",
+    "goal": "Feed `firm` to my_services and my_name. Ask for client_info, their price and terms. Never suggest a fee or a saving.",
+    "run": [
+     {
+      "autopilot": "win-a-client"
+     }
+    ],
+    "saves": [
+     "proposal.md",
+     "nda-draft.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (welcome the client)?",
+     "options": {
+      "continue": "client-onboarding-pack",
+      "revise": "win-a-client",
+      "skip the next one": "collect-client-documents"
+     }
+    }
+   },
+   {
+    "id": "client-onboarding-pack",
+    "title": "Welcome the client",
+    "goal": "agreement is what the client really signed, not win-a-client/proposal.md: ask for it, and where the two differ the signed one counts. List the monthly papers the work needs in scope-summary.md.",
+    "run": [
+     {
+      "autopilot": "client-onboarding-pack"
+     }
+    ],
+    "saves": [
+     "scope-summary.md",
+     "access-list.md",
+     "kickoff-plan.md"
+    ],
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (collect the papers)?",
+     "options": {
+      "continue": "collect-client-documents",
+      "revise": "client-onboarding-pack",
+      "skip the next one": "receipts-to-expense-sheet"
+     }
+    }
+   },
+   {
+    "id": "collect-client-documents",
+    "title": "Collect the papers",
+    "goal": "Offer the papers named in client-onboarding-pack/scope-summary.md as needed; the person confirms the list. Ask for received, period and asked_before. From the second run, use the last document-tracker.csv for asked_before, and ask which messages were really sent and when.",
+    "run": [
+     {
+      "autopilot": "collect-client-documents"
+     }
+    ],
+    "saves": [
+     "document-tracker.csv",
+     "request-messages.md",
+     "follow-up-plan.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (sort the receipts)?",
+     "options": {
+      "continue": "receipts-to-expense-sheet",
+      "revise": "collect-client-documents",
+      "skip the next one": "month-end-close-pack"
+     }
+    }
+   },
+   {
+    "id": "receipts-to-expense-sheet",
+    "title": "Sort the receipts",
+    "goal": "Only files marked received in collect-client-documents/document-tracker.csv; ask the person to attach them. One client at a time: write the client and month beside each run number in STATE.md. Papers still missing go in problems.md.",
+    "run": [
+     {
+      "autopilot": "receipts-to-expense-sheet"
+     }
+    ],
+    "saves": [
+     "expenses.csv",
+     "problems.md",
+     "accountant-note.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (close the month)?",
+     "options": {
+      "continue": "month-end-close-pack",
+      "revise": "receipts-to-expense-sheet",
+      "skip the next one": "chase-unpaid-invoices"
+     }
+    }
+   },
+   {
+    "id": "month-end-close-pack",
+    "title": "Close the month",
+    "goal": "Ask for bank, books and period for the same client and month. Feed receipts-to-expense-sheet/expenses.csv and problems.md to extras. Write the client and month beside each run number in STATE.md. From the second month, feed the same client's last open-items.csv to known.",
+    "run": [
+     {
+      "autopilot": "month-end-close-pack"
+     }
+    ],
+    "saves": [
+     "matched-lines.csv",
+     "open-items.csv",
+     "close-pack.md",
+     "questions.md"
+    ],
+    "repeat": "monthly",
+    "gate": {
+     "ask": "Continue, revise, or skip the next one (get your fees paid)?",
+     "options": {
+      "continue": "chase-unpaid-invoices",
+      "revise": "month-end-close-pack",
+      "skip the next one": "END"
+     }
+    }
+   },
+   {
+    "id": "chase-unpaid-invoices",
+    "title": "Get your fees paid",
+    "goal": "These are the firm's own invoices to its clients, never a client's. Ask for invoices, due dates and what was said. A bill in dispute stays in the list as disputed and gets no reminder.",
+    "run": [
+     {
+      "autopilot": "chase-unpaid-invoices"
+     }
+    ],
+    "saves": [
+     "overdue.csv",
+     "reminders.md"
+    ],
+    "repeat": "weekly",
+    "gate": {
+     "ask": "Are you done, or should this be revised?",
+     "options": {
+      "done": "END",
+      "revise": "chase-unpaid-invoices"
+     }
+    }
+   }
+  ],
+  "autopilots": [
+   "win-a-client",
+   "client-onboarding-pack",
+   "collect-client-documents",
+   "receipts-to-expense-sheet",
+   "month-end-close-pack",
+   "chase-unpaid-invoices"
+  ],
+  "skills": [
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "to-questionnaire",
+   "planning-and-task-breakdown",
+   "copywriting",
+   "xlsx",
+   "pdf",
+   "pandas-pro",
+   "churn-prevention",
+   "sales-enablement"
+  ],
+  "install_items": [
+   "autopilots/autopilot-win-a-client",
+   "autopilots/autopilot-client-onboarding-pack",
+   "autopilots/autopilot-collect-client-documents",
+   "autopilots/autopilot-receipts-to-expense-sheet",
+   "autopilots/autopilot-month-end-close-pack",
+   "autopilots/autopilot-chase-unpaid-invoices",
+   "autopilots/autopilot-judge",
+   "autopilots/autopilot-connect",
+   "customer-research",
+   "offers",
+   "pricing",
+   "doc-coauthoring",
+   "docx",
+   "draft-nda",
+   "to-questionnaire",
+   "planning-and-task-breakdown",
+   "copywriting",
+   "xlsx",
+   "pdf",
+   "pandas-pro",
+   "churn-prevention",
+   "sales-enablement"
+  ],
+  "judge": "autopilot-judge",
+  "has_example": true,
+  "sensitive": true,
+  "zip_file": "dist/flows/run-an-accounting-firm-workflow.zip",
+  "bytes": 1064212,
+  "sha256": "d9eed7f9897290ace1abc5c0090c54753f0f85902a00b1ac478e53a47efd7b07",
+  "conductor_zip": "dist/flows/conductors/flow-run-an-accounting-firm.zip",
+  "conductor_sha256": "c262cc2e3facfac7447956f76c0b89314cf6ee2c227a12a3326e1636cf7595de",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-an-accounting-firm-workflow.zip"
  },
  {
   "slug": "run-an-online-shop",
@@ -3916,10 +5004,10 @@
   "has_example": true,
   "sensitive": false,
   "zip_file": "dist/flows/run-an-online-shop-workflow.zip",
-  "bytes": 1657944,
-  "sha256": "5422955f1345a9a938c886685db60b72139705fbf4915f7c55710619d4b853ce",
+  "bytes": 1658036,
+  "sha256": "95d64f46abd3b739aded2b751dad9daeae563d48cfdd809227479b38ea838ac3",
   "conductor_zip": "dist/flows/conductors/flow-run-an-online-shop.zip",
-  "conductor_sha256": "721ef20ded2ded31121b06e9e09d5609af2ad6d3abbd880659a2e5226ffa6ac6",
+  "conductor_sha256": "58f7b190c7029ef0e27f29db3659d141eccc12d9aa1e185a6c7cb34f9ec8a21e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/run-an-online-shop-workflow.zip"
  },
  {

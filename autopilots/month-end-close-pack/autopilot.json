@@ -1,0 +1,203 @@
+{
+  "slug": "month-end-close-pack",
+  "title": "Get the month ready to close",
+  "one_liner": "Match the bank to the books, list everything still open, and pack the month for an accountant to review.",
+  "audience": "legal-finance",
+  "time_estimate": "45 min",
+  "needs": [
+    "code execution"
+  ],
+  "inputs": [
+    {
+      "name": "bank",
+      "ask": "Paste or attach the bank lines for the month: date, description, amount. Cover account and card numbers.",
+      "required": true
+    },
+    {
+      "name": "books",
+      "ask": "Paste or attach the same account from your books for the same month: date, name, number, amount. An export is best.",
+      "required": true
+    },
+    {
+      "name": "period",
+      "ask": "Which month, which account and which currency? Give the opening and closing balance of the bank and of the books if you have them.",
+      "required": true
+    },
+    {
+      "name": "known",
+      "ask": "Anything already known: open items from last month, moves between own accounts, fees, payments on their way? Say skip if nothing.",
+      "required": false
+    },
+    {
+      "name": "extras",
+      "ask": "Unpaid invoices, bills or an expense sheet for the month? Attach them, or say skip.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    "totals-check.csv",
+    "matched-lines.csv",
+    "open-items.csv",
+    "close-pack.md",
+    "questions.md"
+  ],
+  "steps": [
+    {
+      "id": "totals",
+      "skill": "pandas-pro",
+      "goal": "Count both lists and check their totals.",
+      "takes": [
+        "bank",
+        "books",
+        "period"
+      ],
+      "produces": "totals-check.csv",
+      "checkpoint": true,
+      "how": "One row for bank, one for books: lines, first date, last date, opening, money in, money out, worked-out closing, stated closing, gap. Money in plus, money out minus, in both lists. Work sums out with code. No balance given: [ADD], gap 'cannot check'. Say plainly if a list looks cut off, mixes currencies or has days outside the month; those lines stay, marked. If day and month order is unclear, ask once. Mask account numbers. Pause; if they correct a fact, change every earlier file it affects too.",
+      "model_tier": "standard",
+      "plain": "Checking the totals of both lists"
+    },
+    {
+      "id": "match",
+      "skill": "pandas-pro",
+      "goal": "Match the bank to the books, line by line.",
+      "takes": [
+        "bank",
+        "books",
+        "known",
+        "totals-check.csv"
+      ],
+      "produces": "matched-lines.csv",
+      "checkpoint": false,
+      "how": "Number bank lines B001 and book lines L001, in order. Every line from both lists is in exactly one row: row, bank ids, book ids, bank amount, book amount, difference (bank minus book, a missing side is 0), status, why. Status: matched (amounts equal, and name, number or date fits), possible, explained (only by something in known, or later by the person's own answer; amounts stay unchanged), bank only, books only. Two equal lines and one partner: possible. Never force a match, never add a line. Repeated payment: say so.",
+      "model_tier": "standard",
+      "plain": "Matching the bank to the books"
+    },
+    {
+      "id": "open",
+      "skill": "xlsx",
+      "goal": "List everything still open.",
+      "takes": [
+        "matched-lines.csv",
+        "known",
+        "extras"
+      ],
+      "produces": "open-items.csv",
+      "checkpoint": true,
+      "how": "One row for each row that is not matched or explained, plus each open item carried over from last month: id (O01), row, date, name, amount, what is open, question, who can answer, decision (blank). Biggest first. Suggest what it may be only as a question. No booking codes or tax treatment: write 'accountant decides'. A payment nobody knows comes first: 'check with the bank on a number you already have'. Ask the person about the top five, one at a time. Write their words in decision; update matched-lines.csv when an item is settled. Pause.",
+      "model_tier": "standard",
+      "plain": "Listing what is still open"
+    },
+    {
+      "id": "pack",
+      "skill": "doc-coauthoring",
+      "goal": "Pack the month for review.",
+      "takes": [
+        "totals-check.csv",
+        "matched-lines.csv",
+        "open-items.csv",
+        "period",
+        "extras"
+      ],
+      "produces": "close-pack.md",
+      "checkpoint": true,
+      "how": "First line: 'For an accountant to review. Not signed off.' Headings: The month in short, Bank and books, What explains the gap, Open items, Not checked, For the reviewer. Gap: if the opening balances differ, show that first; opening difference plus movement difference is the closing difference. Then bank movement minus books movement, and the differences that make it up; they must add up, or write 'not explained: amount'. Copy every total from the files. Open items by id, biggest first. Not checked: unpaid bills, stock, wages, tax, unless given. Nothing was posted or changed in the books. No profit, no tax advice. Pause; if they correct a fact, change every earlier file it affects too.",
+      "model_tier": "standard",
+      "plain": "Packing the month for review"
+    },
+    {
+      "id": "questions",
+      "skill": "copywriting",
+      "goal": "Write the questions for the client or owner.",
+      "takes": [
+        "open-items.csv",
+        "close-pack.md"
+      ],
+      "produces": "questions.md",
+      "checkpoint": false,
+      "how": "'Drafts, not sent' at the top. One message per person who can answer, under 150 words: numbered questions with date, name and amount, one per open item, in plain words. No blame, no booking terms. Items only the accountant can settle go under 'For the accountant'. Nothing open: say so and write no message.",
+      "model_tier": "fast",
+      "plain": "Writing the questions to ask"
+    }
+  ],
+  "fallbacks": {
+    "totals": [
+      "xlsx"
+    ],
+    "match": [
+      "xlsx"
+    ],
+    "open": [
+      "pandas-pro"
+    ],
+    "pack": [
+      "copywriting"
+    ],
+    "questions": [
+      "doc-coauthoring"
+    ]
+  },
+  "done_when": [
+    {
+      "id": "files-exist",
+      "check": "All five output files exist and are not empty.",
+      "how_to_check": "Run test -s on each file.",
+      "kind": "file"
+    },
+    {
+      "id": "every-line-once",
+      "check": "Every bank line and every book line given appears in exactly one row of matched-lines.csv with its amount unchanged.",
+      "how_to_check": "Compare the ids and sums with the inputs, with code.",
+      "kind": "count"
+    },
+    {
+      "id": "matched-equal",
+      "check": "Every row marked matched has a difference of 0.",
+      "how_to_check": "Filter and sum with code.",
+      "kind": "match"
+    },
+    {
+      "id": "gap-adds-up",
+      "check": "The sum of the difference column equals bank movement minus books movement in totals-check.csv, and close-pack.md shows that figure or 'not explained' with the rest.",
+      "how_to_check": "Recompute with code.",
+      "kind": "match"
+    },
+    {
+      "id": "open-listed",
+      "check": "Every row that is possible, bank only or books only is in open-items.csv once.",
+      "how_to_check": "Compare row numbers.",
+      "kind": "match"
+    },
+    {
+      "id": "marked-for-review",
+      "check": "The first line of close-pack.md is 'For an accountant to review. Not signed off.' and no file says the month is closed, posted or approved.",
+      "how_to_check": "head -1; grep -niE 'closed|posted|approved' and read each hit.",
+      "kind": "content"
+    },
+    {
+      "id": "no-account-numbers",
+      "check": "No file shows a full bank account or card number.",
+      "how_to_check": "grep -nE '[0-9]{8,}' and read each hit.",
+      "kind": "content"
+    }
+  ],
+  "first_prompt": "Run the month-end-close-pack autopilot. I will attach the bank lines and the books for the month.",
+  "version": "1.0.0",
+  "category": "law-and-money",
+  "difficulty": "standard",
+  "featured": false,
+  "added": "2027-01-01",
+  "related": [
+    "match-bank-to-records",
+    "receipts-to-expense-sheet",
+    "collect-client-documents"
+  ],
+  "next": [
+    {
+      "autopilot": "chase-unpaid-invoices",
+      "why": "If invoices are still unpaid, send calm reminders.",
+      "feeds": {}
+    }
+  ],
+  "connections": []
+}

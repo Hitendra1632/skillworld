@@ -192,7 +192,7 @@ def home_body(autopilots, flows, summary, grouped, search, goal_words):
         f'<div class="facts">{facts}</div><p><a href="watch/">Watch a job being done</a></p></div></section>'
         f'<section id="jobs" class="white"><div class="in"><h2>All {n_jobs} jobs</h2><p class="sub">Tap any job to see what you get and start it.</p>{job_list(grouped, words)}</div></section>'
         f'<section id="goals"><div class="in"><h2>{n_goals} bigger goals</h2><p class="sub">When one job isn’t enough, these join several in the right order. Each step hands its result to the next.</p>{LEGEND}'
-        '<p class="company quiet">Running a company? There is a whole line of jobs for <a href="companies/">a startup, an agency or an online shop</a>.</p>'
+        '<p class="company quiet">Running a company? There is a whole line of jobs for <a href="companies/">your kind, from a startup to a salon</a>.</p>'
         f'{rows}<p class="allgoals js-only"><button type="button" class="b line" id="moregoals" aria-expanded="false" data-all="Show all {n_goals} bigger goals">Show all {n_goals} bigger goals</button></p></div></section>'
         f'<section id="file" class="onefile-band"><div class="in"><div><h2>Use it often? Keep all {n_jobs} jobs in one file.</h2><p>Add one file to your AI, once. After that you just say what you need, and it picks the right job by itself.</p></div><a class="b" href="get/">Get the one file</a></div></section>')
 
