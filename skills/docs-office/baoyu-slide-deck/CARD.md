@@ -6,7 +6,7 @@
 - **You get:** An outline plus generated slide images.
 - **Needs:** api-key, terminal
 - **Level:** engineer
-- **Score:** 84.6/100
+- **Score:** 84.5/100
 
 **Try this in Claude:**
 

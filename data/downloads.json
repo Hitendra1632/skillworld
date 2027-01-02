@@ -80,7 +80,7 @@
   "too_large": false,
   "zip_file": "dist/zips/design-system.zip",
   "bytes": 73634,
-  "sha256": "dc6c2ea3e9816ffb19b72967658dc3f084436aa793785a113f9a774e51f35966",
+  "sha256": "9df57bb349ccf4671c11f866ea805716e9d5937ef61b7476bad7ca8219c93490",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-system.zip"
  },
  {
@@ -443,8 +443,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/design.zip",
-  "bytes": 123416,
-  "sha256": "ec97d226a75836b22aa8901837d95f8938ed79d1cf4ba810db0c8e30839299be",
+  "bytes": 124733,
+  "sha256": "2c4db6d99f517712e4f720217e7c8569f6c5d46802c73c5395794f55b6e47192",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design.zip"
  },
  {
@@ -1298,7 +1298,7 @@
   "too_large": false,
   "zip_file": "dist/zips/planning-with-files.zip",
   "bytes": 251454,
-  "sha256": "4e421d51b5edb4568d9ac3a447152044cc88883fe54df7d3bb960c7dba93cf33",
+  "sha256": "9395da1dec34fc6b7df3127dd464c8c33efdf949a3543879bc8d3dff9fea887e",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/planning-with-files.zip"
  },
  {
@@ -2156,20 +2156,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/breakdown-diagnosis.zip"
  },
  {
-  "name": "baoyu-diagram",
-  "zip_name": "baoyu-diagram",
-  "vertical": "design-frontend",
-  "folder": "skills/design-frontend/baoyu-diagram",
-  "score": 88.6,
-  "repo": "JimLiu/baoyu-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/baoyu-diagram.zip",
-  "bytes": 26780,
-  "sha256": "0fdbfdc788d30936e679f7c7779d640f7c46555c1f10b26860ee1e67564059b6",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-diagram.zip"
- },
- {
   "name": "writing-for-agents",
   "zip_name": "writing-for-agents",
   "vertical": "writing",
@@ -2196,6 +2182,20 @@
   "bytes": 27104,
   "sha256": "71e186d27d90e6889425dada01e3020d03f482d8ab5c32396032f91e1026fc6c",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/build-mcp-app.zip"
+ },
+ {
+  "name": "baoyu-diagram",
+  "zip_name": "baoyu-diagram",
+  "vertical": "design-frontend",
+  "folder": "skills/design-frontend/baoyu-diagram",
+  "score": 88.5,
+  "repo": "JimLiu/baoyu-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/baoyu-diagram.zip",
+  "bytes": 26780,
+  "sha256": "1bd737db2d3e0c71467198659859c6885bf38b16172ea2e49db8c81798d2b7dc",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-diagram.zip"
  },
  {
   "name": "caveman-compress",
@@ -3682,20 +3682,6 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/rails-security.zip"
  },
  {
-  "name": "design-consultation",
-  "zip_name": "design-consultation",
-  "vertical": "design-frontend",
-  "folder": "skills/design-frontend/design-consultation",
-  "score": 86.3,
-  "repo": "garrytan/gstack",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/design-consultation.zip",
-  "bytes": 49530,
-  "sha256": "931a225234b2c2fea86d853a93036014e7e46fadb9d186c8134972913069a2a3",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-consultation.zip"
- },
- {
   "name": "hallmark",
   "zip_name": "hallmark",
   "vertical": "design-frontend",
@@ -3706,8 +3692,22 @@
   "too_large": false,
   "zip_file": "dist/zips/hallmark.zip",
   "bytes": 5274509,
-  "sha256": "e6715881087df7f4d39ea14ca9f2ef921429d5b7910d08b66e0268e47b3a8caa",
+  "sha256": "dbc1ef679a75b24d8d5d5559261e8462ed28df8b65c2fbe325911a7d2cb02708",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/hallmark.zip"
+ },
+ {
+  "name": "design-consultation",
+  "zip_name": "design-consultation",
+  "vertical": "design-frontend",
+  "folder": "skills/design-frontend/design-consultation",
+  "score": 86.2,
+  "repo": "garrytan/gstack",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/design-consultation.zip",
+  "bytes": 49530,
+  "sha256": "61f3896c0c5fa26e01c7ad977059cb1586aeabd8023f34452f22320aec542ea2",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/design-consultation.zip"
  },
  {
   "name": "langchain-architecture",
@@ -4162,56 +4162,14 @@
   "zip_name": "baoyu-slide-deck",
   "vertical": "docs-office",
   "folder": "skills/docs-office/baoyu-slide-deck",
-  "score": 84.6,
+  "score": 84.5,
   "repo": "JimLiu/baoyu-skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/baoyu-slide-deck.zip",
   "bytes": 62402,
-  "sha256": "509771eec8708a364de932e804cd507a387cad3f70ad6034384df7e6eb56d830",
+  "sha256": "fc025632695fa63c3c57cb90e10eaccae6ca9f5f619c5fc48980da7a4a3b6aa9",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-slide-deck.zip"
- },
- {
-  "name": "baoyu-article-illustrator",
-  "zip_name": "baoyu-article-illustrator",
-  "vertical": "writing",
-  "folder": "skills/writing/baoyu-article-illustrator",
-  "score": 84.6,
-  "repo": "JimLiu/baoyu-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/baoyu-article-illustrator.zip",
-  "bytes": 61681,
-  "sha256": "4d13ab5655ef49934606ee54064a216983bad2c1786d41d3fb2f3abe9f95a6da",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-article-illustrator.zip"
- },
- {
-  "name": "baoyu-cover-image",
-  "zip_name": "baoyu-cover-image",
-  "vertical": "writing",
-  "folder": "skills/writing/baoyu-cover-image",
-  "score": 84.6,
-  "repo": "JimLiu/baoyu-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/baoyu-cover-image.zip",
-  "bytes": 47580,
-  "sha256": "f8348948d55a0dc86a8ad1da946b097fca2cf9cb3472d3e1df48b988a2392fa6",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-cover-image.zip"
- },
- {
-  "name": "baoyu-post-to-wechat",
-  "zip_name": "baoyu-post-to-wechat",
-  "vertical": "writing",
-  "folder": "skills/writing/baoyu-post-to-wechat",
-  "score": 84.6,
-  "repo": "JimLiu/baoyu-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/baoyu-post-to-wechat.zip",
-  "bytes": 99295,
-  "sha256": "10fb1593b076c8196f9e178cb966afd81754301b2bacb70125c09693fe828c68",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-post-to-wechat.zip"
  },
  {
   "name": "flutter-expert",
@@ -4226,6 +4184,48 @@
   "bytes": 12207,
   "sha256": "192e6f6ab97af3e047b188ee32cd1532b0a314c9de118ed0f31104522c1d3107",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/flutter-expert.zip"
+ },
+ {
+  "name": "baoyu-article-illustrator",
+  "zip_name": "baoyu-article-illustrator",
+  "vertical": "writing",
+  "folder": "skills/writing/baoyu-article-illustrator",
+  "score": 84.5,
+  "repo": "JimLiu/baoyu-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/baoyu-article-illustrator.zip",
+  "bytes": 61681,
+  "sha256": "a70b58ed5c83033049baa372d520f9fdcc1b770b89b4664dd9c477bbac228ad8",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-article-illustrator.zip"
+ },
+ {
+  "name": "baoyu-cover-image",
+  "zip_name": "baoyu-cover-image",
+  "vertical": "writing",
+  "folder": "skills/writing/baoyu-cover-image",
+  "score": 84.5,
+  "repo": "JimLiu/baoyu-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/baoyu-cover-image.zip",
+  "bytes": 47580,
+  "sha256": "d40f17faf33ab70ffb04d9bd22c9efbc0d8df3899941612c51fce28a74611be2",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-cover-image.zip"
+ },
+ {
+  "name": "baoyu-post-to-wechat",
+  "zip_name": "baoyu-post-to-wechat",
+  "vertical": "writing",
+  "folder": "skills/writing/baoyu-post-to-wechat",
+  "score": 84.5,
+  "repo": "JimLiu/baoyu-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/baoyu-post-to-wechat.zip",
+  "bytes": 99295,
+  "sha256": "99aef0ea74ad18b2e1bae33b13fe6edd5a464d210be49772a2a35b67bc5b8963",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-post-to-wechat.zip"
  },
  {
   "name": "attack-surface-analysis",
@@ -4461,8 +4461,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/manim-video.zip",
-  "bytes": 47133,
-  "sha256": "0fd95d406bd2f1d3c36f3357446a11c5383ee2f1d08c7f20bfd06cea9f8c7edf",
+  "bytes": 47132,
+  "sha256": "ca66a79a92b3c121edadaae23e74e0ca5c2ebddc04691e4ee51c5824187753ac",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/manim-video.zip"
  },
  {
@@ -4498,13 +4498,13 @@
   "zip_name": "baoyu-url-to-markdown",
   "vertical": "docs-office",
   "folder": "skills/docs-office/baoyu-url-to-markdown",
-  "score": 83.6,
+  "score": 83.5,
   "repo": "JimLiu/baoyu-skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/baoyu-url-to-markdown.zip",
-  "bytes": 94674,
-  "sha256": "a7ba1c46f56dd18051d3b315d981f1cc1a9d9cc677ed968c39f6392710d4434f",
+  "bytes": 94673,
+  "sha256": "7bfd1f407e7072e50384e881facd976b444c391a6c8aa8435e26560f83d71759",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-url-to-markdown.zip"
  },
  {
@@ -4977,13 +4977,13 @@
   "zip_name": "javascript-animation",
   "vertical": "media",
   "folder": "skills/media/javascript-animation",
-  "score": 81.0,
+  "score": 81.1,
   "repo": "iart-ai/motion-skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/javascript-animation.zip",
   "bytes": 33881,
-  "sha256": "5e10b6d37152dffa4a7a51b5e64b47e7482b9afcac635d66d81e7a10c64a4429",
+  "sha256": "aca67e59362836aa226e64226df9994b6100344342a4c566844f90c9069c7fe0",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/javascript-animation.zip"
  },
  {
@@ -5019,13 +5019,13 @@
   "zip_name": "baoyu-image-gen",
   "vertical": "media",
   "folder": "skills/media/baoyu-image-gen",
-  "score": 80.6,
+  "score": 80.5,
   "repo": "JimLiu/baoyu-skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/baoyu-image-gen.zip",
-  "bytes": 117787,
-  "sha256": "b6203b31558d396d26dd2baa448ec18b81cd9a1c864290ef813206fa31e332b6",
+  "bytes": 117786,
+  "sha256": "574dd0f7b050227be36d831361aebc71c67e1e0093a2dd6f1f48e65617a4ca5f",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-image-gen.zip"
  },
  {
@@ -5033,13 +5033,13 @@
   "zip_name": "baoyu-translate",
   "vertical": "writing",
   "folder": "skills/writing/baoyu-translate",
-  "score": 80.6,
+  "score": 80.5,
   "repo": "JimLiu/baoyu-skills",
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/baoyu-translate.zip",
-  "bytes": 20069,
-  "sha256": "e760d2ea4d757de0d548f654af591129441153b38a79fc3e3232626e91098cda",
+  "bytes": 20068,
+  "sha256": "bae6c82dca598cd30fec5f5f14fac0543ae79f8a7897a7a757f2f8e098b13012",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/baoyu-translate.zip"
  },
  {
@@ -5057,6 +5057,20 @@
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/avoid-ai-writing.zip"
  },
  {
+  "name": "repo-launch-video",
+  "zip_name": "repo-launch-video",
+  "vertical": "media",
+  "folder": "skills/media/repo-launch-video",
+  "score": 80.1,
+  "repo": "iart-ai/motion-skills",
+  "dropped_files": [],
+  "too_large": false,
+  "zip_file": "dist/zips/repo-launch-video.zip",
+  "bytes": 8473,
+  "sha256": "ac6d7045260f79d7199af9df292dfc9bcb092784bf5c822853fdf43e416b2895",
+  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repo-launch-video.zip"
+ },
+ {
   "name": "stripe-integration",
   "zip_name": "stripe-integration",
   "vertical": "product-strategy",
@@ -5069,20 +5083,6 @@
   "bytes": 6396,
   "sha256": "2f10c8a622500fe7dbaa8f0f590541b9410aecbb388264872e6255541f889b77",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/stripe-integration.zip"
- },
- {
-  "name": "repo-launch-video",
-  "zip_name": "repo-launch-video",
-  "vertical": "media",
-  "folder": "skills/media/repo-launch-video",
-  "score": 80.0,
-  "repo": "iart-ai/motion-skills",
-  "dropped_files": [],
-  "too_large": false,
-  "zip_file": "dist/zips/repo-launch-video.zip",
-  "bytes": 8473,
-  "sha256": "f126234f8ddf7764160dc38c4b2f14284ff4d1bd25b097972fa3e22454ced506",
-  "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/repo-launch-video.zip"
  },
  {
   "name": "embedded-iot-mentor",
@@ -5680,8 +5680,8 @@
   "dropped_files": [],
   "too_large": false,
   "zip_file": "dist/zips/ffmpeg-skill.zip",
-  "bytes": 8443,
-  "sha256": "13a320663fd40e1163c5ff0fe8a553834123f56f1d7944dee1a8f1b793af627b",
+  "bytes": 8466,
+  "sha256": "49fd846f12709885f5547aa0fd8f9152e71f05f6652b9ca93bf19c934cf82307",
   "download_url": "https://github.com/Hitendra1632/skillworld/releases/download/skills-latest/ffmpeg-skill.zip"
  },
  {

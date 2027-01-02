@@ -10,4 +10,4 @@ Rank 10 in Media, Video & Audio. Beat 1 similar skill(s).
 
 Also considered:
 
-- manim-video (affaan-m/ECC) — 77.9
+- manim-video (affaan-m/ECC) — 78.0

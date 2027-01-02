@@ -6,7 +6,7 @@
 - **You get:** A published WeChat article or image post.
 - **Needs:** terminal, api-key
 - **Level:** engineer
-- **Score:** 84.6/100
+- **Score:** 84.5/100
 
 **Try this in Claude:**
 
