@@ -3,7 +3,7 @@
 **Fixes small web app quirks so it feels like an installed phone app.**
 
 - **Who it's for:** Web developers targeting phones
-- **You get:** Mobile fixes for tap flashes, viewport height and inputs.
+- **You get:** Mobile fixes for tap flashes, viewport height, inputs and the keyboard covering buttons.
 - **Needs:** code execution
 - **Level:** engineer
 - **Score:** 87.1/100

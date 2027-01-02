@@ -6,7 +6,7 @@
 - **You get:** An edited video with burned-in captions and project notes
 - **Needs:** a terminal, ElevenLabs API key
 - **Level:** engineer
-- **Score:** 77.8/100
+- **Score:** 77.7/100
 
 **Try this in Claude:**
 

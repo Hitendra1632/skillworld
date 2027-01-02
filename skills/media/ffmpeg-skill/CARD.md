@@ -3,10 +3,10 @@
 **Edits video and audio on your own computer with FFmpeg.**
 
 - **Who it's for:** Creators editing recordings, reels and shorts
-- **You get:** Edited video and audio files with checks on the result, and captions timed to your script if you have one
+- **You get:** Edited video and audio files with checks on the result, and captions timed to your script or song words.
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 72.8/100
+- **Score:** 72.9/100
 
 **Try this in Claude:**
 

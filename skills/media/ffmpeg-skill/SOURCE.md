@@ -4,6 +4,6 @@ Vendored by skillworld from **[kajisho5/ffmpeg-skill](https://github.com/kajisho
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **72.8** | 16.2/25 | 10.0/10 | 15/15 | 14.6/30 | 15/15 | 2/5 |
+| **72.9** | 16.3/25 | 10.0/10 | 15/15 | 14.6/30 | 15/15 | 2/5 |
 
 Rank 58 in Media, Video & Audio. Beat 0 similar skill(s).

@@ -4,6 +4,6 @@ Vendored by skillworld from **[Orchestra-Research/AI-Research-SKILLs](https://gi
 
 | Score | Adoption | Freshness | Spec | Quality | Safety | Curation |
 |---|---|---|---|---|---|---|
-| **83.5** | 13.5/25 | 8.1/10 | 15/15 | 30/30 | 15/15 | 2/5 |
+| **83.5** | 13.5/25 | 8.0/10 | 15/15 | 30/30 | 15/15 | 2/5 |
 
 Rank 12 in Documents & Office. Beat 0 similar skill(s).

@@ -6,7 +6,7 @@
 - **You get:** A planned and rendered animation video
 - **Needs:** a terminal
 - **Level:** engineer
-- **Score:** 83.8/100
+- **Score:** 83.7/100
 
 **Try this in Claude:**
 

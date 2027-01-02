@@ -6,7 +6,7 @@
 - **You get:** One self-contained HTML file with a figure that reacts to the pointer
 - **Needs:** code execution
 - **Level:** intermediate
-- **Score:** 81.4/100
+- **Score:** 81.3/100
 
 **Try this in Claude:**
 
