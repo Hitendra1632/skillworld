@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027-01-02
+
+- ➕ entered final set: `lynote-ai/ai-study-guide-maker::ai-tutor`
+
+## 2027-01-02
+
+- 22 new skills found upstream
+
+## 2027-01-02
+
+- 8 new skills found upstream
+
 ## 2027-01-02 A clearer home page
 
 - The home page now shows how it works: skills click together into an autopilot, and autopilots click together into a whole plan. Choose a job and see its real skills join up, with the name of who made each one.

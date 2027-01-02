@@ -120,6 +120,7 @@ One line per skill: what it does, author, licence, and its folder in this reposi
 - pptx: Creates and edits PowerPoint slide decks. By anthropics (Apache-2.0). `skills/docs-office/pptx`
 - presenting-conference-talks: Makes conference talk slides and speaker notes from a research paper. By Orchestra-Research (MIT). `skills/docs-office/presenting-conference-talks`
 - xlsx: Reads, edits and creates spreadsheets and CSV files. By anthropics (Apache-2.0). `skills/docs-office/xlsx`
+- ai-tutor: Teaches and quizzes you from your own notes, with a daily plan up to your exam. By lynote-ai (MIT). `skills/education/ai-tutor`
 - k12-check-for-understanding: Makes a short maths check that shows how students are thinking. By anthropics (Apache-2.0). `skills/education/k12-check-for-understanding`
 - k12-lesson-differentiation: Adapts a lesson for students below, at and above grade level. By anthropics (Apache-2.0). `skills/education/k12-lesson-differentiation`
 - k12-lesson-plan-creation: Builds a school lesson plan with student pages, ready to print. By anthropics (Apache-2.0). `skills/education/k12-lesson-plan-creation`

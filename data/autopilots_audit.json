@@ -1,7 +1,7 @@
 {
  "autopilots": 132,
  "errors": 0,
- "warnings": 344,
+ "warnings": 345,
  "findings": [
   {
    "level": "WARN",
@@ -175,25 +175,25 @@
    "level": "WARN",
    "autopilot": "bills-to-approve",
    "code": "long-how",
-   "message": "step check: how-note is 119 words (over 80)"
+   "message": "step check: how-note is 130 words (over 80)"
   },
   {
    "level": "WARN",
    "autopilot": "bills-to-approve",
    "code": "long-how",
-   "message": "step note: how-note is 86 words (over 80)"
+   "message": "step note: how-note is 88 words (over 80)"
   },
   {
    "level": "WARN",
    "autopilot": "bills-to-approve",
    "code": "long-how",
-   "message": "step queue: how-note is 153 words (over 80)"
+   "message": "step queue: how-note is 146 words (over 80)"
   },
   {
    "level": "WARN",
    "autopilot": "bills-to-approve",
    "code": "long-how",
-   "message": "step read: how-note is 123 words (over 80)"
+   "message": "step read: how-note is 127 words (over 80)"
   },
   {
    "level": "WARN",
@@ -265,7 +265,13 @@
    "level": "WARN",
    "autopilot": "candidate-pack",
    "code": "long-how",
-   "message": "step consent: how-note is 89 words (over 80)"
+   "message": "step consent: how-note is 94 words (over 80)"
+  },
+  {
+   "level": "WARN",
+   "autopilot": "candidate-pack",
+   "code": "long-how",
+   "message": "step facts: how-note is 82 words (over 80)"
   },
   {
    "level": "WARN",
@@ -313,25 +319,25 @@
    "level": "WARN",
    "autopilot": "cash-forecast",
    "code": "long-how",
-   "message": "step check: how-note is 98 words (over 80)"
+   "message": "step check: how-note is 102 words (over 80)"
   },
   {
    "level": "WARN",
    "autopilot": "cash-forecast",
    "code": "long-how",
-   "message": "step lines: how-note is 129 words (over 80)"
+   "message": "step lines: how-note is 131 words (over 80)"
   },
   {
    "level": "WARN",
    "autopilot": "cash-forecast",
    "code": "long-how",
-   "message": "step model: how-note is 103 words (over 80)"
+   "message": "step model: how-note is 106 words (over 80)"
   },
   {
    "level": "WARN",
    "autopilot": "cash-forecast",
    "code": "long-how",
-   "message": "step read: how-note is 118 words (over 80)"
+   "message": "step read: how-note is 122 words (over 80)"
   },
   {
    "level": "WARN",

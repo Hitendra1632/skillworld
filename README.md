@@ -487,9 +487,9 @@ scripts/                      fetch.py (pull) and evaluate.py (score, rank, buil
 Every skill here belongs to its upstream author and keeps its upstream license. Each vendored folder has a `SOURCE.md` linking back and a copy of the upstream license (`LICENSE.txt` or `UPSTREAM-LICENSE`). Only repos with permissive licenses (MIT, Apache-2.0, CC-BY) are vendored. If you're an author and want a skill removed or re-pointed, open an issue. The skillworld scripts and docs are MIT.
 
 
-## The final set (363 skills)
+## The final set (364 skills)
 
-_Last updated 2027-01-01 · 8624 skills scored from 117 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
+_Last updated 2027-01-02 · 8654 skills scored from 120 repos. Full ranking: [LEADERBOARD.md](LEADERBOARD.md)._
 
 
 <details><summary><b>Mobile Development</b> — 20 skills</summary>
@@ -519,7 +519,7 @@ _Last updated 2027-01-01 · 8624 skills scored from 117 repos. Full ranking: [LE
 
 </details>
 
-<details><summary><b>Education & Teaching</b> — 5 skills</summary>
+<details><summary><b>Education & Teaching</b> — 6 skills</summary>
 
 | Skill | Score | From | What it does |
 |---|--:|---|---|
@@ -528,6 +528,7 @@ _Last updated 2027-01-01 · 8624 skills scored from 117 repos. Full ranking: [LE
 | [`socratic-tutor`](skills/education/socratic-tutor) | 73.7 | [janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) | Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic: diag |
 | [`k12-check-for-understanding`](skills/education/k12-check-for-understanding) | 73.1 | [anthropics/k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills/tree/main/plugin/skills/k12-check-for-understanding) | Creates a Check for Understanding (CFU) for a math topic or standard: 1–3 targeted formative items whose distractors com |
 | [`k12-lesson-differentiation`](skills/education/k12-lesson-differentiation) | 73.1 | [anthropics/k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills/tree/main/plugin/skills/k12-lesson-differentiation) | Adapts an existing K-12 lesson (math, ELA, science, or social studies) for students at different proficiency levels (bel |
+| [`ai-tutor`](skills/education/ai-tutor) | 70.6 | [lynote-ai/ai-study-guide-maker](https://github.com/lynote-ai/ai-study-guide-maker/tree/main/skills/ai-tutor) | A study agent for the user's own materials (notes, PDFs, slides, transcripts in a folder) that works toward their exam d |
 
 </details>
 
@@ -569,7 +570,7 @@ _Last updated 2027-01-01 · 8624 skills scored from 117 repos. Full ranking: [LE
 | [`job-research`](skills/career/job-research) | 64.7 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/job-research) | Research current job opportunities from a user's search brief using connected Scout tools, available public-web search o |
 | [`linkedin-search-plan`](skills/career/linkedin-search-plan) | 52.2 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/linkedin-search-plan) | Translate a job-search brief into focused role and location queries, ordinary LinkedIn search links and a bounded Scout  |
 | [`job-search-brief`](skills/career/job-search-brief) | 49.5 | [ArsenOria/tau-job-research-skills](https://github.com/ArsenOria/tau-job-research-skills/tree/main/skills/job-search-brief) | Turn a CV, experience summary and stated preferences into an evidence-based job-search brief. Use when the user wants to |
-| [`job-check`](skills/career/job-check) | 45.7 | [pedrambuilds/job-search-skill](https://github.com/pedrambuilds/job-search-skill/tree/main/skills/job-check) | Keeps fake and risky job postings off the list: asks for money or bank details, interviews only by chat app, a personal  |
+| [`job-check`](skills/career/job-check) | 45.6 | [pedrambuilds/job-search-skill](https://github.com/pedrambuilds/job-search-skill/tree/main/skills/job-check) | Keeps fake and risky job postings off the list: asks for money or bank details, interviews only by chat app, a personal  |
 
 </details>
 
@@ -712,7 +713,7 @@ _Last updated 2027-01-01 · 8624 skills scored from 117 repos. Full ranking: [LE
 | [`playground`](skills/design-frontend/playground) | 86.1 | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/playground/skills/playground) | Creates interactive HTML playgrounds — self-contained single-file explorers that let users configure something visually  |
 | [`frontend-design`](skills/design-frontend/frontend-design) | 83.7 | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthe |
 | [`stageshow`](skills/design-frontend/stageshow) | 82.7 | [benjitaylor/skills](https://github.com/benjitaylor/skills/tree/main/stageshow) | Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. Browser |
-| [`hairline-create`](skills/design-frontend/hairline-create) | 81.4 | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline/tree/main/skills/hairline-create) | Use when someone asks for a new Hairline figure, or runs /hairline-create with an idea. Draws one isometric line figure  |
+| [`hairline-create`](skills/design-frontend/hairline-create) | 81.3 | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline/tree/main/skills/hairline-create) | Use when someone asks for a new Hairline figure, or runs /hairline-create with an idea. Draws one isometric line figure  |
 
 </details>
 
@@ -925,20 +926,20 @@ _Last updated 2027-01-01 · 8624 skills scored from 117 repos. Full ranking: [LE
 | [`imagegen`](skills/media/imagegen) | 84.0 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/imagegen) | Use when the user asks to generate or edit images via the OpenAI Image API (for example: generate image, edit/inpaint/ma |
 | [`luma-imagegen`](skills/media/luma-imagegen) | 84.0 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/creative-design/luma-imagegen) | Use when the user asks to generate images via the Luma AI API (Dream Machine / Photon); collects a prompt and options in |
 | [`sora`](skills/media/sora) | 84.0 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/video/sora) | Use when the user asks to generate, remix, poll, list, download, or delete Sora videos via OpenAI\u2019s video API using |
-| [`manim-video`](skills/media/manim-video) | 83.8 | [browser-use/video-use](https://github.com/browser-use/video-use/tree/main/skills/manim-video) | Production pipeline for mathematical and technical animations using Manim Community Edition. Creates 3Blue1Brown-style e |
+| [`manim-video`](skills/media/manim-video) | 83.7 | [browser-use/video-use](https://github.com/browser-use/video-use/tree/main/skills/manim-video) | Production pipeline for mathematical and technical animations using Manim Community Edition. Creates 3Blue1Brown-style e |
 | [`rea-video`](skills/media/rea-video) | 83.7 | [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video/tree/main/skills/rea-video) | 逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标 |
 | [`brag`](skills/media/brag) | 83.2 | [latent-spaces/brag](https://github.com/latent-spaces/brag/tree/main/skills/brag) | Turn the current project website into a short, polished, shareable launch video using Hyperframes. Use when someone says |
 | [`transcribe`](skills/media/transcribe) | 82.0 | [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/media/transcribe) | Transcribe audio files to text with optional diarization and known-speaker hints. Use when a user asks to transcribe spe |
 | [`remotion-motion-graphics`](skills/media/remotion-motion-graphics) | 81.4 | [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill/tree/main/remotion-motion-graphics) | Create and edit professional motion graphics videos with Remotion (React-based video). Use this skill EVERY time the use |
 | [`tasteforge-video`](skills/media/tasteforge-video) | 81.4 | [affaan-m/ECC](https://github.com/affaan-m/ECC/tree/main/skills/tasteforge-video) | Use for file-driven multimodal image, video, and 3D-asset discovery; taste interviews; distill or apply workflows; style |
-| [`javascript-animation`](skills/media/javascript-animation) | 81.1 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills/tree/master/skills/javascript-animation) | This skill should be used when the user asks to "draw every frame in JavaScript", "make an animation with no image asset |
+| [`javascript-animation`](skills/media/javascript-animation) | 81.0 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills/tree/master/skills/javascript-animation) | This skill should be used when the user asks to "draw every frame in JavaScript", "make an animation with no image asset |
 | [`baoyu-image-gen`](skills/media/baoyu-image-gen) | 80.6 | [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills/tree/main/skills/baoyu-image-gen) | AI image generation with OpenAI GPT Image 2.5, Azure OpenAI, Google, OpenRouter, DashScope, Z.AI GLM-Image, MiniMax, Jim |
-| [`repo-launch-video`](skills/media/repo-launch-video) | 80.1 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills/tree/master/skills/repo-launch-video) | Make a short launch or release video for a software project from its own repository. Reads the README, package manifest, |
+| [`repo-launch-video`](skills/media/repo-launch-video) | 80.0 | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills/tree/master/skills/repo-launch-video) | Make a short launch or release video for a software project from its own repository. Reads the README, package manifest, |
 | [`video-shotcraft`](skills/media/video-shotcraft) | 78.5 | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft/tree/main/.) | Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the In |
-| [`video-use`](skills/media/video-use) | 77.8 | [browser-use/video-use](https://github.com/browser-use/video-use/tree/main/.) | Edit any video by conversation. Transcribe, cut, color grade, generate overlay animations, burn subtitles — for talking  |
+| [`video-use`](skills/media/video-use) | 77.7 | [browser-use/video-use](https://github.com/browser-use/video-use/tree/main/.) | Edit any video by conversation. Transcribe, cut, color grade, generate overlay animations, burn subtitles — for talking  |
 | [`cinematic-film`](skills/media/cinematic-film) | 74.8 | [Moh4696/cinematic-skill](https://github.com/Moh4696/cinematic-skill/tree/main/skills/cinematic-film) | Makes narrated cinematic films entirely from code, on any subject. One continuous camera glides over one designed world  |
 | [`autoclip`](skills/media/autoclip) | 74.0 | [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip/tree/main/skills/autoclip) | 用 AutoClip 把一条 YouTube / B 站链接，或本地长视频（讲座、访谈、播客、课程），做成各平台成片、封面、发布文案和 ZIP 发布包。 当用户要「出片」「做封面」「写发布文案」「打包发布」「从这个链接做短视频」时使用。 只 |
-| [`ffmpeg-skill`](skills/media/ffmpeg-skill) | 72.8 | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/main/skills/ffmpeg-skill) | Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that fol |
+| [`ffmpeg-skill`](skills/media/ffmpeg-skill) | 72.9 | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill/tree/main/skills/ffmpeg-skill) | Edits video and sound with one command that checks its own result - cut, join, crossfade, resize, vertical 9:16 that fol |
 
 </details>
 

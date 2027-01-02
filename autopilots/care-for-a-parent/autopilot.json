@@ -82,7 +82,7 @@
       ],
       "produces": "care-week.csv",
       "checkpoint": true,
-      "how": "Columns: day, time, what is needed, who, backup, status. Cover only needs in care-needs.md. Put a person only at times, and for help, they can give (phoning is not bathing), status 'to ask' until they agree; otherwise who is 'GAP'. No backup: 'none'. Count tasks per person in the chat. Medicine rows say 'as on health-page.md', no doses. Times unknown: [time]. No example rows. Helper changes: update care-needs.md too. Pause.",
+      "how": "Columns: day, time, what is needed, who, backup, status. Cover only needs in care-needs.md. Put a person only at times, and for help, they can give (phoning is not bathing), status 'to ask' until they agree; otherwise who is 'GAP'. No backup: 'none'. Count tasks per person in the chat. Medicine rows say 'as on health-page.md', no doses. Times unknown: [time]. Never a person suspected of harm. No example rows. Helper changes: update care-needs.md too. Pause.",
       "model_tier": "standard",
       "plain": "Sharing out the week"
     },

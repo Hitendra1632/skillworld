@@ -89,7 +89,8 @@
     "wondelai/skills::monetizing-innovation": "product-strategy",
     "wondelai/skills::obviously-awesome": "product-strategy",
     "wondelai/skills::lean-analytics": "product-strategy",
-    "wondelai/skills::storybrand-messaging": "marketing-growth"
+    "wondelai/skills::storybrand-messaging": "marketing-growth",
+    "lynote-ai/ai-study-guide-maker::ai-tutor": "education"
   },
   "exclude": {
     "thedotmack/claude-mem::*": "Needs the claude-mem plugin and its database; install the plugin instead of the loose skills.",
@@ -251,7 +252,8 @@
     "affaan-m/ECC::prompt-caching-strategy",
     "alirezarezvani/claude-skills::agent-designer",
     "Moh4696/cinematic-skill::cinematic-film",
-    "wondelai/skills::negotiation"
+    "wondelai/skills::negotiation",
+    "lynote-ai/ai-study-guide-maker::ai-tutor"
   ],
   "extra_triggers": {
     "test-my-camera-move": [
@@ -614,6 +616,7 @@
     "affaan-m/ECC::prompt-caching-strategy": "Added 2026-12-28 for the cut-my-ai-bill autopilot: over the bar, but its category was full. data-ai went from 25 to 26 so nothing is pushed out.",
     "alirezarezvani/claude-skills::agent-designer": "Added 2026-12-28 for the build-an-ai-agent autopilot: over the bar, but filed under design by mistake and cut. Moved to agents-skills, which went from 15 to 16. Its three scripts only read their input and write their output.",
     "Moh4696/cinematic-skill::cinematic-film": "Added 2026-12-28 for the make-a-documentary autopilot, after its two test films rendered. media went from 20 to 21 so repo-launch-video, which launch-video falls back on, stays. Its scripts download only pictures, fonts and map outlines; its installer is not vendored.",
-    "wondelai/skills::negotiation": "Added 2027-01-01: no other skill in the set prepares a pay, offer or contract negotiation. Instructions only, no scripts. Career goes from 13 to 14, so nothing is pushed out."
+    "wondelai/skills::negotiation": "Added 2027-01-01: no other skill in the set prepares a pay, offer or contract negotiation. Instructions only, no scripts. Career goes from 13 to 14, so nothing is pushed out.",
+    "lynote-ai/ai-study-guide-maker::ai-tutor": "Added 2027-01-02: education is the thinnest vertical and no education winner lets a student study their own notes toward an exam date. SKILL.md and its one script read in full: standard library only, no network, every change needs a yes."
   }
 }

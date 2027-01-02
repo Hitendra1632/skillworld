@@ -779,7 +779,7 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb"
+  "source_hash": "68c7945ff641c9ba7a173e71bc166d7ed59d30d3e2a3745d4adb89ee66e74769"
  },
  {
   "name": "visual-design-foundations",
@@ -935,8 +935,7 @@
    "code execution"
   ],
   "level": "intermediate",
-  "source_hash": "60c6951607fd8baf393d49ddf512eb43ef0445f1a172b519af9cc3f62621a710",
-  "stale": true
+  "source_hash": "871108447834282603df757b2f83e405d0817720d854104a728ffb81364ef9c6"
  },
  {
   "name": "canvas-design",
@@ -967,12 +966,12 @@
   "one_liner": "Fixes small web app quirks so it feels like an installed phone app.",
   "who_its_for": "Web developers targeting phones",
   "try_this": "Make my web app feel native on a phone and fix the 100vh bug.",
-  "you_get": "Mobile fixes for tap flashes, viewport height and inputs.",
+  "you_get": "Mobile fixes for tap flashes, viewport height, inputs and the keyboard covering buttons.",
   "needs": [
    "code execution"
   ],
   "level": "engineer",
-  "source_hash": "eae237a933b6d8e7675603c93f352e61375f00d2eadf53a7c02733a9f8417a7e"
+  "source_hash": "1401eb2f33f3d983a3dda4496fc4af2083d9c21f9a02f9433b49ec99bc8e2171"
  },
  {
   "name": "design-shotgun",
@@ -1482,6 +1481,18 @@
   ],
   "level": "beginner",
   "source_hash": "01fa34f4a5a657b3e9af471abccf382a3d0e992b763ce0638e5f8500d132a716"
+ },
+ {
+  "name": "ai-tutor",
+  "one_liner": "Teaches and quizzes you from your own notes, with a daily plan up to your exam.",
+  "who_its_for": "Students with notes, PDFs or slides and an exam date",
+  "try_this": "Teach me from the notes in this folder. My biology final is on 12 May.",
+  "you_get": "A chapter path that quotes your files, a daily plan, quizzes, flashcards and a record of what you have mastered.",
+  "needs": [
+   "code execution"
+  ],
+  "level": "beginner",
+  "source_hash": "e908781dd0bf728757b37f00533fd07e91f4362183b7793a1c51d8c70ed787af"
  },
  {
   "name": "systematic-debugging",
@@ -2824,13 +2835,12 @@
   "one_liner": "Edits video and audio on your own computer with FFmpeg.",
   "who_its_for": "Creators editing recordings, reels and shorts",
   "try_this": "Cut <video file> into a 9:16 clip with captions and loudness fixed for YouTube.",
-  "you_get": "Edited video and audio files with checks on the result, and captions timed to your script if you have one",
+  "you_get": "Edited video and audio files with checks on the result, and captions timed to your script or song words.",
   "needs": [
    "a terminal"
   ],
   "level": "engineer",
-  "source_hash": "2c06c5bfe26d26eefb648290bcf12b090ff7521dea57ba327e4c5c10e02d980e",
-  "stale": true
+  "source_hash": "5a9795cb44df880856297968f90b16efa949b100e7f397a4aa058afbf5f24520"
  },
  {
   "name": "jetpack-compose-performance",

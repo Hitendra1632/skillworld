@@ -53,7 +53,7 @@
       ],
       "produces": "cash-lines.csv",
       "checkpoint": true,
-      "how": "One row per sum and date: id (C01), in_or_out, name, amount, date, week (1 to 13 from the balance date), sure (known, likely, guess), from (their words or file). Regular ones get one row each time, for all 13 weeks. Money due but late: ask when it will really come; no answer: 'guess', two weeks from now. A wish is not a date: use what the payer said, and say why. Wages, tax and loans not mentioned: ask once, never fill in an amount. 'Maybe' things are in the list with sure 'maybe' and do not count in the main sum. Out is minus. Different currency: ask for the rate. Show the total in and out. Pause; if they correct a fact, change every earlier file it affects too.",
+      "how": "One row per sum and date: id (C01), in_or_out, name, amount, date, week (1 to 13 from the balance date), sure (known, likely, guess), from (their words or file). Regular ones get one row each time, for all 13 weeks. Money due but late: ask when it will really come; no answer: 'guess', two weeks from now. A wish is not a date: use what the payer said, and say why. Wages, tax and loans not mentioned: ask once, never fill in an amount. Unclear sum (each or all together?): ask, never 'known'. 'Maybe' things: in the list with sure 'maybe', not counted. Out is minus. Different currency: ask for the rate. Show the total in and out. Pause; if they correct a fact, change every earlier file it affects too.",
       "model_tier": "standard",
       "plain": "Listing what comes in and goes out"
     },
@@ -68,7 +68,7 @@
       ],
       "produces": "cash-forecast.xlsx",
       "checkpoint": false,
-      "how": "Three sheets. Lines: every row of cash-lines.csv. Weeks: 13 columns with week start, opening, money in, money out, closing; every one of those cells is a live formula (SUMIFS on Lines; opening is last week's closing), only the first opening is a typed number: the bank balance given. Guesses: every line that is not 'known', by name. Mark weeks under the floor, or under 0 if none. No growth, no extra sales, no rounding. No Excel file possible here: make cash-forecast.csv with the weeks on top, the lines below them in the same file and the formulas pointing at those, and say so.",
+      "how": "Three sheets. Lines: every row of cash-lines.csv. Weeks: 13 columns with week start, opening, money in, money out, closing; every one of those cells is a live formula (SUMIFS on Lines, leaving out 'maybe'; opening is last week's closing), only the first opening is a typed number: the bank balance given. Guesses: every line that is not 'known', by name. Mark weeks under the floor, or under 0 if none. No growth, no extra sales, no rounding. No Excel file possible here: make cash-forecast.csv with the weeks on top, the lines below them in the same file and the formulas pointing at those, and say so.",
       "model_tier": "standard",
       "plain": "Building the 13-week sheet"
     },
@@ -83,7 +83,7 @@
       ],
       "produces": "forecast-check.md",
       "checkpoint": false,
-      "how": "Work the 13 closings out again with code from cash-lines.csv, not from the sheet, and put both side by side; they must match to the cent, else fix the sheet and say what was wrong. Then: first opening equals the bank balance given; first opening plus all in less all out equals the last closing; every line is in exactly one week; how many formulas there are and that none shows an error. Name the lowest week and its balance. Then the same 13 weeks with every 'likely' and 'guess' income two weeks later: the new lowest week.",
+      "how": "Work the 13 closings out again with code from cash-lines.csv without the 'maybe' rows, not from the sheet, and put both side by side; they must match to the cent, else fix the sheet and say what was wrong. Then: first opening equals the bank balance given; first opening plus all in less all out equals the last closing; every line is in exactly one week; how many formulas there are and that none shows an error. Name the lowest week and its balance. Then the same 13 weeks with every 'likely' and 'guess' income two weeks later: the new lowest week.",
       "model_tier": "standard",
       "plain": "Checking the sums another way"
     },
@@ -98,7 +98,7 @@
       ],
       "produces": "cash-note.md",
       "checkpoint": true,
-      "how": "One page. First line: 'A forecast, not a promise, and not financial advice.' Headings: The tightest week, What it rests on, If money comes two weeks late, What you could look at, Look again. Copy numbers from forecast-check.md. What it rests on: every guess with its amount. What you could look at: three to five questions from their own lines (who to remind, which payment could move, ask the supplier), not advice to borrow, sack someone or not pay tax or wages. Under 0 in any week: say it first and suggest they speak to their accountant now. Look again: weekly, with the real balance. Pause; if they correct a fact, change every earlier file it affects too.",
+      "how": "One page. First line: 'A forecast, not a promise, and not financial advice.' Headings: The tightest week, What it rests on, If money comes two weeks late, What you could look at, Look again. Copy numbers from forecast-check.md. What it rests on: every line that is not 'known', with its amount. What you could look at: three to five questions from their own lines (who to remind, which payment could move, ask the supplier), not advice to borrow, sack someone or not pay tax or wages. Under 0 in any week: say it first and suggest they speak to their accountant now. Look again: weekly, with the real balance. Pause; if they correct a fact, change every earlier file it affects too.",
       "model_tier": "standard",
       "plain": "Saying what it means in plain words"
     }
@@ -138,7 +138,7 @@
     },
     {
       "id": "closings-match",
-      "check": "The 13 closings worked out with code from cash-lines.csv equal those in forecast-check.md.",
+      "check": "The 13 closings worked out with code from cash-lines.csv, without the 'maybe' rows, equal those in forecast-check.md.",
       "how_to_check": "Recompute with code.",
       "kind": "match"
     },
